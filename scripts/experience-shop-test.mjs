@@ -101,16 +101,17 @@ try {
       .find(([, id]) => id === product.id)?.[0];
     assert.ok(article, `${product.name} has a server-rendered product card`);
     assert.ok(article.includes(`data-experience-hostname="${product.hostname}"`), `${product.name} displays its configured host`);
-    assert.ok(article.includes(`href="https://${product.hostname}/"`), `${product.name} links to its official product website`);
+    assert.ok(!article.includes(`href="https://${product.hostname}/"`), `${product.name} has no redundant legacy site CTA`);
     assert.ok(article.includes(`href="/experiences/${product.slug}/"`), `${product.name} links to its local Experience detail`);
-    assert.ok(article.includes('target="_blank"') && article.includes('rel="noopener noreferrer"'), `${product.name} external link opens safely`);
-    assert.ok(article.includes('Official site for current app details'), `${product.name} frames the official site as its current-information destination`);
+    assert.equal((article.match(new RegExp(`href="/experiences/${product.slug}/"`, "gu")) ?? []).length, 1, `${product.name} has one primary detail CTA`);
+    for (const section of ["privacy", "terms"]) assert.ok(article.includes(`href="/${section}/${product.slug}/"`), `${product.name} retains ${section} link`);
     assert.ok(article.includes(staticProductSlugs.has(product.slug) ? 'Read product overview' : 'Read app showcase'), `${product.name} card action matches its editorial overview or static showcase route`);
     assert.ok(htmlEntities(article).includes(product.name), `${product.name} is visible in the card`);
     assert.ok(!/square|checkout|cart|payment/iu.test(article), `${product.name} is not presented as commerce or checkout`);
 
     const detailPath = `/experiences/${product.slug}/`;
     const detailHtml = await readFile(path.join(dist, 'experiences', product.slug, 'index.html'), 'utf8');
+    assert.doesNotMatch(detailHtml, /<a\b[^>]*href="(?:https:\/\/nocharge\.net)?\/experiences\/[^"#?]+\/"[^>]*>\s*(?:visit|official)/iu, `${product.name} has no self-referential official CTA`);
     assert.ok(detailHtml.includes(`href="https://nocharge.net${detailPath}"`), `${product.name} has its own canonical detail URL`);
     const isStaticProduct = staticProductSlugs.has(product.slug);
     if (isStaticProduct) {
@@ -125,14 +126,14 @@ try {
       assert.equal((detailHtml.match(/data-app-legal-link="terms"/gu) ?? []).length, 1, `${product.name} links its app terms page exactly once`);
       assert.ok(!detailHtml.includes('interactive-viewport') && !detailHtml.includes('data-demo=') && !detailHtml.includes('detail-instructions'), `${product.name} static route contains no preview runtime or demo shell`);
       assert.ok(!detailHtml.includes('experience-detail-after-interaction'), `${product.name} static route has no post-demo ad reservation`);
-      assert.ok(detailHtml.includes(`data-official-product-link="${product.slug}"`), `${product.name} links to its official product website`);
+      assert.ok(!detailHtml.includes(`data-official-product-link="${product.slug}"`), `${product.name} has no redundant official site CTA`);
       assert.ok(!detailHtml.includes('data-product-website-link=') && !detailHtml.includes('data-google-play-link=') && !detailHtml.includes('data-itchio-link='), `${product.name} does not expose unapproved third-party destinations`);
       assert.ok(!detailHtml.includes('href="/shop/"') && !detailHtml.includes('play.google.com') && !detailHtml.includes('apps.apple.com'), `${product.name} has no Shop or app-store link`);
       assert.doesNotMatch(htmlEntities(detailHtml), /Google Play|App Store|\bdownload\b|NoCharge Shop/iu, `${product.name} has no store/download callout in its server-rendered route`);
       const anchorHrefs = [...detailHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/giu)].map((match) => htmlEntities(match[1]));
       const officialUrl = `https://${product.hostname}/`;
-      assert.equal(anchorHrefs.filter((href) => href === officialUrl).length, 1, `${product.name} has exactly one official external link`);
-      assert.ok(anchorHrefs.every((href) => href.startsWith('/') || href.startsWith('#') || href === officialUrl), `${product.name} links only to its official host and internal NoCharge pages`);
+      assert.equal(anchorHrefs.filter((href) => href === officialUrl).length, 0, `${product.name} has no legacy product site link`);
+      assert.ok(anchorHrefs.every((href) => href.startsWith('/') || href.startsWith('#')), `${product.name} links only to internal NoCharge pages`);
       assert.ok(detailHtml.includes('data-companion-resource-slot='), `${product.name} reserves an internal companion-resource slot`);
       const expectedAssetIds = product.slug === 'profivue' ? ['NC-PV-01', 'NC-PV-02', 'NC-PV-03'] : ['NC-RS-01', 'NC-RS-02'];
       const imageTags = [...detailHtml.matchAll(/<img\b[^>]*>/giu)].map((match) => match[0]);
@@ -179,7 +180,7 @@ try {
       assert.equal((detailHtml.match(/data-app-legal-link="privacy"/gu) ?? []).length, 1, `${product.name} links its app privacy route`);
       assert.equal((detailHtml.match(/data-app-legal-link="terms"/gu) ?? []).length, 1, `${product.name} links its app terms route`);
       assert.ok(detailHtml.includes(`data-legal-status="${legalStatus}"`), `${product.name} exposes its verified or draft legal status accurately`);
-      assert.ok(detailHtml.includes(`data-product-website-link="${product.slug}"`), `${product.name} links to its official product website`);
+      assert.ok(!detailHtml.includes(`data-product-website-link="${product.slug}"`), `${product.name} has no redundant product site CTA`);
       assert.ok(detailHtml.includes(`data-google-play-link="${product.slug}"`), `${product.name} links to its verified Play listing`);
       assert.ok(detailHtml.includes(`data-itchio-link="${product.slug}"`), `${product.name} distinguishes the separate creator-hosted itch.io project`);
       for (const heading of ['Overview', 'What the publisher describes', 'Platform &amp; Availability', 'FAQ']) {
@@ -187,7 +188,6 @@ try {
       }
       const externalHrefs = [...detailHtml.matchAll(/<a\b[^>]*\bhref="(https:\/\/[^"]+)"[^>]*>/giu)].map((match) => htmlEntities(match[1]));
       const expectedExternalHrefs = [
-        `https://${product.hostname}/`,
         product.slug === 'coosjoint'
           ? 'https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe'
           : 'https://play.google.com/store/apps/details?id=com.ittybittybites.the2secondwitness',
@@ -283,7 +283,7 @@ try {
     if (routeHtml === experiencesHtml) assert.ok(routeHtml.includes('href="/experiences/"'), 'Experiences navigation remains available');
   }
 
-  console.log('Experience / hidden-Shop checks passed: five static Experience pages, four official app destinations, three release showcases, two editorial mini-sites, click-only approved trailers, app-specific legal routes, no store links, and no route conflicts.');
+  console.log('Experience / hidden-Shop checks passed: five static Experience pages, four app landing pages, three release showcases, two editorial mini-sites, click-only approved trailers, app-specific legal routes, no store links, and no route conflicts.');
 } finally {
   await vite.close();
 }

@@ -29,7 +29,7 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     name: "Coo's Joint: Coffee Idle",
     category: 'Games & Entertainment',
     hostname: 'coosjoint.nocharge.net',
-    summary: 'Read a static showcase for the Android app, follow the separate creator-hosted itch.io prototype, and visit the official product website for current details.',
+    summary: 'Explore the Android app showcase and the separate creator-hosted itch.io prototype.',
     status: 'published',
   },
   {
@@ -38,7 +38,7 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     name: 'The 2-Second Witness',
     category: 'Games & Entertainment',
     hostname: 'twosecondwitness.nocharge.net',
-    summary: 'Read a static showcase for the Android app, follow the separate creator-hosted itch.io project, and visit the official product website for current details.',
+    summary: 'Explore the Android app showcase and the separate creator-hosted itch.io project.',
     status: 'published',
   },
   {
@@ -47,7 +47,7 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     name: 'ProfiVue',
     category: 'Productivity & Utilities',
     hostname: 'profivue.nocharge.net',
-    summary: 'Review ProfiVue’s reseller calculator for marketplace fees, estimated profit, and pricing decisions; check the official ITTYBITTYBITES product website for current app details.',
+    summary: 'Review ProfiVue’s reseller calculator for marketplace fees, estimated profit, and pricing decisions.',
     status: 'published',
   },
   {
@@ -56,7 +56,7 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     name: 'RideSide',
     category: 'Productivity & Utilities',
     hostname: 'rideside.nocharge.net',
-    summary: 'See how RideSide organizes boat and personal-watercraft checklists and ride notes; check the official ITTYBITTYBITES product website for current app details.',
+    summary: 'See how RideSide organizes boat and personal-watercraft checklists and ride notes.',
     status: 'published',
   },
 ] as const satisfies readonly ExperienceProduct[];

@@ -40,15 +40,6 @@ export function ExperienceMiniSite({ entry }: { entry: EditorialExperienceItem }
             </div>
           )}
 
-          <a
-            className="button button--primary experience-mini-site__official-link"
-            href={entry.productWebsiteUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-official-product-link={entry.slug}
-          >
-            Visit the official {entry.title} website <span aria-hidden="true">↗</span>
-          </a>
           <AppLegalLinks appSlug={entry.appLegalSlug} />
         </div>
         <aside className="experience-mini-site__editorial-note" aria-label="Editorial scope note">
@@ -57,7 +48,7 @@ export function ExperienceMiniSite({ entry }: { entry: EditorialExperienceItem }
           </span>
           <p>
             This NoCharge page is an independent editorial overview. Described features are publisher statements,
-            not independently tested guarantees; check the official site for current product details.
+            not independently tested guarantees; verify current product details before relying on them.
           </p>
         </aside>
 

@@ -2,7 +2,6 @@ import { Link } from 'react-router';
 import { SectionHeading } from './Primitives';
 import {
   EXPERIENCE_PRODUCT_CATEGORIES,
-  getExperienceProductUrl,
   getPublishedExperienceProducts,
   type ExperienceProductCategory,
 } from '../content/experienceProducts';
@@ -46,8 +45,8 @@ export function ExperienceProductDirectory({
               title={category}
             >
               {isGamesGroup
-                ? 'Static app showcases and release notes for independent games. Visit each official site or release page for current build details.'
-                : 'Editorial overviews for everyday Android utilities. Review described workflows here, then check the official site for current app details.'}
+                ? 'Explore app showcases and release notes for independent games.'
+                : 'Explore editorial overviews and described workflows for everyday Android utilities.'}
             </SectionHeading>
             {categoryProducts.length > 0 ? (
               <div className={`ittybitty-products__grid${isGamesGroup ? ' ittybitty-products__grid--bento-games' : ' ittybitty-products__grid--bento-utilities'}`}>
@@ -78,10 +77,8 @@ export function ExperienceProductDirectory({
                         <p>{product.summary}</p>
                         <div className="ittybitty-product-card__availability">
                           <span className="experience-platform-badge">{isEditorial ? 'Product overview' : 'App showcase'}</span>
-                          <span className="experience-platform-badge experience-platform-badge--external">Official site for current app details</span>
                         </div>
                         <div className="ittybitty-product-card__bottom">
-                          <code>{product.hostname}</code>
                           <div className="ittybitty-product-card__actions">
                             <Link
                               className="button button--primary"
@@ -94,16 +91,6 @@ export function ExperienceProductDirectory({
                             >
                               {isEditorial ? 'Read product overview' : 'Read app showcase'}
                             </Link>
-                            <a
-                              className="button button--secondary"
-                              href={getExperienceProductUrl(product)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`Visit ${product.name} product website at ${product.hostname} (opens in a new tab)`}
-                              data-experience-product-link={product.slug}
-                            >
-                              Official product site <span aria-hidden="true">↗</span>
-                            </a>
                           </div>
                           {theme?.appLegalSlug && (
                             <div className="ittybitty-product-card__legal" aria-label={`${product.name} legal documents`}>
