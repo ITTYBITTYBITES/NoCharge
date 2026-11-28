@@ -19,6 +19,7 @@
     "test:experience-shop-browser": "node scripts/playwright-experience-shop-test.mjs",
     "test:content-browser": "node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:ads-placement-browser && npm run test:experience-shop-browser",
     "test:playwright": "node scripts/playwright-holiday-test.mjs",
+    "test:theme-state-browser": "node scripts/playwright-theme-state-test.mjs",
     "test": "npm run build && npm run test:calendar && npm run test:ambient-mixer && npm run test:ambient-mixer-browser && node scripts/smoke-test.mjs && npm run test:content && npm run test:assets && npm run test:assets-browser && npm run test:content-browser && npm run test:playwright",
     "test:ambient-mixer": "node scripts/ambient-mixer-test.mjs",
     "test:ambient-mixer-browser": "node scripts/playwright-ambient-mixer-test.mjs"

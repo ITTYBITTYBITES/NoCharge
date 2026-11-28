@@ -154,8 +154,8 @@ try {
       const productEntry = registry.getPublishedBySlug('experiences', product.slug);
       assert.ok(softwareApplication && productFaq && productWebPage && productEntry?.kind === 'experience' && productEntry.presentation === 'editorial-mini-site', `${product.name} has matching software, WebPage, and FAQ schema nodes`);
       assert.equal(softwareApplication.operatingSystem, 'Android', `${product.name} software schema uses only the publisher-described platform`);
-      assert.equal(softwareApplication.url, officialUrl, `${product.name} software schema links only to the official product site`);
-      assert.deepEqual(softwareApplication.sameAs, [officialUrl], `${product.name} schema contains no store or third-party destination`);
+      assert.equal(softwareApplication.url, `https://nocharge.net${detailPath}`, `${product.name} software schema uses its local app site`);
+      assert.equal(softwareApplication.sameAs, undefined, `${product.name} schema contains no unverified product host or third-party destination`);
       assert.equal(softwareApplication.publisher.name, 'ITTYBITTYBITES', `${product.name} schema attributes the publisher separately from NoCharge`);
       assert.deepEqual(softwareApplication.featureList, [...productEntry.documentation.keyFeatures], `${product.name} software features match its authored editorial copy`);
       assert.deepEqual(
@@ -214,7 +214,7 @@ try {
       assert.ok(app && faq && entry?.kind === 'experience' && entry.presentation === 'showcase', `${product.name} JSON-LD identifies the app without calling the page a web game`);
       assert.equal(app.operatingSystem, 'Android', `${product.name} structured data reflects its Android app platform`);
       assert.equal(app.url, entry.googlePlayUrl, `${product.name} structured data uses the verified Android listing URL`);
-      assert.deepEqual(app.sameAs, [entry.productWebsiteUrl, entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean), `${product.name} structured data links the distinct approved product, release, and social destinations`);
+      assert.deepEqual(app.sameAs, [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean), `${product.name} structured data links the distinct approved product, release, and social destinations`);
       if (product.slug === 'coosjoint') {
         const videoGame = graphNodes(schema, 'VideoGame')[0];
         assert.ok(videoGame && videoGame['@id'] === app['@id'], 'Coo’s Joint includes a VideoGame type on its existing static app entity');
@@ -265,6 +265,28 @@ try {
   assert.equal(barnRoadApplication.operatingSystem, 'Web browser', 'BRC structured data describes the creator-hosted browser project');
   assert.equal(barnRoadApplication.url, 'https://ittybittybites.itch.io/barn-road-chronicles-act-1/', 'BRC schema points to the creator-hosted listing, not a NoCharge demo');
   assert.ok(!('offers' in barnRoadApplication) && !('aggregateRating' in barnRoadApplication) && !('isAccessibleForFree' in barnRoadApplication), 'BRC schema invents no pricing, rating, or free-access claim');
+
+  // Audit every rendered link on the directory and all five micro-sites, not
+  // just their cards. External releases are separately allowlisted above.
+  for (const route of ['/experiences/', ...expectedExperienceSlugs.map((slug) => `/experiences/${slug}/`)]) {
+    const html = await readFile(path.join(dist, route, 'index.html'), 'utf8');
+    const anchors = [...html.matchAll(/<a\b[^>]*>/giu)].map(([tag]) => tag);
+    for (const tag of anchors) {
+      const href = htmlEntities(tag.match(/\bhref="([^"]*)"/iu)?.[1] ?? '');
+      assert.ok(href && href !== '#', `${route} has no empty or placeholder anchor`);
+      const url = new URL(href, `https://nocharge.net${route}`);
+      assert.ok(!expectedProducts.some(({ hostname }) => url.hostname === hostname), `${route} does not link to a legacy product host`);
+      if (url.origin !== 'https://nocharge.net') continue;
+      if (route !== '/experiences/' && !url.hash) assert.notEqual(url.pathname, route, `${route} has no circular app-site link`);
+      const target = await readFile(path.join(dist, url.pathname, 'index.html'), 'utf8');
+      if (url.hash) {
+        const id = decodeURIComponent(url.hash.slice(1));
+        const ids = [...target.matchAll(/\bid="([^"]+)"/gu)].map((match) => htmlEntities(match[1]));
+        assert.ok(ids.includes(id), `${route} fragment target exists: ${href}`);
+      }
+    }
+    assert.ok(html.includes('href="/experiences/"'), `${route} retains Experiences navigation`);
+  }
 
   for (const slug of ['orbit-lab', 'pocket-beat']) {
     assert.ok(!routePaths.includes(`/experiences/${slug}/`), `${slug} has no public Experience route`);

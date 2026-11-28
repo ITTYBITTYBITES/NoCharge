@@ -87,6 +87,10 @@ equal(resolveHolidayEvent(makeDate(2026, 1, 3))?.id, 'new-years-day', 'New Year 
 equal(resolveHolidayEvent(makeDate(2027, 1, 2))?.id, 'new-years-day', 'New Year week handles next calendar year');
 equal(resolveHolidayEvent(makeDate(2026, 6, 4)), null, 'ordinary date has no event');
 equal(resolveHolidayEvent(new Date(Number.NaN)), null, 'invalid date resolves to no event');
+for (const day of [25, 27, 28, 29]) {
+  equal(resolveSeasonalSelection({ date: makeDate(2026, 11, day), preference: 'auto' }).event?.id === 'thanksgiving', false, `Thanksgiving does not linger on November ${day}`);
+}
+
 
 equal(parseLocalPreviewDate('2026-02-14')?.getDate(), 14, 'valid preview date parses locally');
 equal(parseLocalPreviewDate('2026-02-30'), null, 'impossible preview date is rejected');
@@ -187,7 +191,7 @@ const expectedWindowTypes: Readonly<Record<string, HolidayWindowType>> = {
   'easter-sunday': 'week',
   'memorial-day': 'week',
   'labor-day': 'week',
-  thanksgiving: 'week',
+  thanksgiving: 'day',
   'winter-holiday-season': 'range',
 };
 equal(holidayCalendar.length, 16, 'all requested event dates plus winter range are registered');

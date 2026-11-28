@@ -22,8 +22,6 @@ export function ExperienceMicroSiteFooter({
         <p className="eyebrow">{theme.publisher} · {theme.themeName}</p>
         <p className="experience-microsite-footer__title">{appName}</p>
         <p className="experience-microsite-footer__meta">
-          <span>Official page: https://nocharge.net/experiences/{theme.slug}/</span>
-          <span aria-hidden="true">·</span>
           <span>Developer contact: {theme.supportEmail}</span>
         </p>
       </div>
