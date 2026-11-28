@@ -1,0 +1,9 @@
+{
+  "name": "NoCharge",
+  "short_name": "NoCharge",
+  "icons": [
+    { "src": "icon-512.png?v=2", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#20252b",
+  "background_color": "#20252b"
+}

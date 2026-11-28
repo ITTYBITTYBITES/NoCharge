@@ -241,6 +241,18 @@ try {
   for (const route of site.prerenderPages.map((page) => page.path)) {
     const html = await readFile(htmlPathForRoute(route), 'utf8');
     prerenderedHtml.set(route, html);
+    for (const file of ['favicon.svg', 'favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png']) {
+      assert.ok(html.includes(`${file}?v=2`), `${route} uses the cache-busted V2 ${file}`);
+    }
+    if (route.startsWith('/experiences/')) {
+      for (const [, rawHref, rawLabel] of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>([\s\S]*?)<\/a>/giu)) {
+        const href = htmlEntities(rawHref);
+        const label = htmlEntities(rawLabel.replace(/<[^>]*>/gu, '')).trim();
+        const target = new URL(href, 'https://nocharge.net');
+        assert.ok(!(target.origin === 'https://nocharge.net' && target.pathname.replace(/\/?$/u, '/') === route
+          && /(?:visit.*official|official.*(?:site|website))/iu.test(label)), `${route} has no self-referential official-site CTA`);
+      }
+    }
     const internalShopAnchors = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/giu)].map(([, href]) => href);
     assert.ok(internalShopAnchors.every((href) => !href.startsWith('/shop/')), `${route} has no active Shop anchor`);
     assert.ok(!html.includes('https://store.nocharge.net'), `${route} has no external store destination`);
@@ -490,8 +502,8 @@ try {
         const articleHtml = html.match(/<article\b[^>]*data-static-experience-route=[\s\S]*?<\/article>/u)?.[0] ?? '';
         assert.ok(articleHtml, `static product route has a semantic mini-site article: ${page.path}`);
         const hrefs = [...articleHtml.matchAll(/\bhref="([^"]+)"/gu)].map((match) => htmlEntities(match[1]));
-        assert.ok(hrefs.includes(entry.productWebsiteUrl), `static page links directly to its one official product site: ${page.path}`);
-        assert.ok(hrefs.every((href) => href.startsWith('/') && !href.startsWith('/shop/') || href === entry.productWebsiteUrl), `static page links only to official product and internal NoCharge resources, never Shop or stores: ${page.path}`);
+        assert.ok(!hrefs.includes(entry.productWebsiteUrl), `static page has no redundant legacy product site link: ${page.path}`);
+        assert.ok(hrefs.every((href) => href.startsWith('/') && !href.startsWith('/shop/') || href.startsWith('#')), `static page links only to internal NoCharge resources, never Shop or stores: ${page.path}`);
         assert.ok(!hrefs.some((href) => /play\.google|apps\.apple|\/shop\/|\bdownload\b/iu.test(href)), `static page has no store, download, or Shop destinations: ${page.path}`);
         const imageAssets = entry.documentation.artwork;
         assert.equal(imageAssets.length, page.path.includes('profivue') ? 3 : 2, `static product mini-site has its scoped local artwork count: ${page.path}`);
@@ -544,7 +556,7 @@ try {
         }
         const hrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gu)].map((match) => htmlEntities(match[1]));
         const externalHrefs = hrefs.filter((href) => href.startsWith('https://'));
-        assert.deepEqual(externalHrefs, expectedSameAs, `static showcase renders no unapproved external destination: ${page.path}`);
+        assert.deepEqual(externalHrefs, [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean), `static showcase renders only release and social destinations: ${page.path}`);
       } else {
         assert.equal(application.operatingSystem, 'Web browser', `locally authored Experience schema describes browser delivery: ${page.path}`);
         assert.equal(application.url, `https://nocharge.net${page.path}`, `interactive Experience application URL matches its canonical route: ${page.path}`);

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { Resvg } from '@resvg/resvg-js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -62,6 +63,9 @@ await readFile(path.join(dist, '.nojekyll'), 'utf8');
 const notFound = await readFile(path.join(dist, '404.html'), 'utf8');
 assert.ok(notFound.includes('This page isn’t here.'), 'custom 404 is pre-rendered');
 assert.ok(notFound.includes('noindex,nofollow'), '404 is excluded from indexing');
+for (const file of ['favicon.svg', 'favicon.ico', 'favicon-16x16.png', 'favicon-32x32.png', 'apple-touch-icon.png']) {
+  assert.ok(notFound.includes(`${file}?v=2`), `404 uses the cache-busted V2 ${file}`);
+}
 assert.ok(notFound.includes('data-prerendered-path="/__nocharge_not_found__/"'), '404 is marked separately so an unknown URL is not hydrated as a valid route');
 
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
@@ -82,5 +86,30 @@ assert.ok(css.includes('.mobile-menu-toggle'), 'mobile navigation control styles
 
 const robots = await readFile(path.join(dist, 'robots.txt'), 'utf8');
 assert.ok(robots.includes('Sitemap: https://nocharge.net/sitemap.xml'), 'robots points to the generated sitemap');
+
+// Check that all deployed images match the vector source, including each ICO frame.
+const iconSvg = await readFile(path.join(root, 'public/favicon.svg'));
+const iconFiles = new Map([[16, 'favicon-16x16.png'], [32, 'favicon-32x32.png'], [180, 'apple-touch-icon.png'], [512, 'icon-512.png']]);
+const renderIcon = (size) => new Resvg(iconSvg, { fitTo: { mode: 'width', value: size } }).render().asPng();
+for (const file of ['favicon.svg', 'favicon.ico', ...iconFiles.values(), 'site.webmanifest']) {
+  assert.deepEqual(await readFile(path.join(dist, file)), await readFile(path.join(root, 'public', file)), `${file} is copied unchanged to dist`);
+}
+for (const [size, file] of iconFiles) {
+  assert.deepEqual(await readFile(path.join(root, 'public', file)), renderIcon(size), `${file} matches the V2 vector`);
+}
+const ico = await readFile(path.join(root, 'public/favicon.ico'));
+assert.equal(ico.readUInt16LE(0), 0);
+assert.equal(ico.readUInt16LE(2), 1);
+assert.equal(ico.readUInt16LE(4), 3);
+for (const [index, size] of [16, 32, 48].entries()) {
+  const pos = 6 + index * 16;
+  assert.equal(ico.readUInt8(pos), size);
+  assert.equal(ico.readUInt8(pos + 1), size);
+  const length = ico.readUInt32LE(pos + 8);
+  const offset = ico.readUInt32LE(pos + 12);
+  assert.deepEqual(ico.subarray(offset, offset + length), renderIcon(size), `ICO ${size}px PNG frame matches the V2 vector`);
+}
+const manifest = JSON.parse(await readFile(path.join(dist, 'site.webmanifest'), 'utf8'));
+assert.ok(manifest.icons.some((icon) => icon.src === 'icon-512.png?v=2' && icon.sizes === '512x512'), 'manifest uses the cache-busted V2 512px icon');
 
 console.log(`Static smoke checks passed for ${routes.length} routes, 404, SEO, sitemap, navigation, and responsive/accessibility hooks.`);

@@ -129,12 +129,7 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
         <div className="experience-showcase__prose">
           {documentation.platformAndAvailability.map((paragraph, index) => <p key={`platform-${index}`}>{paragraph}</p>)}
         </div>
-        <div className="experience-showcase__links" aria-label="Official product, release, and social destinations">
-          {entry.productWebsiteUrl && (
-            <a className="button button--secondary" href={entry.productWebsiteUrl} target="_blank" rel="noopener noreferrer" data-product-website-link={entry.slug}>
-              Official product website <span aria-hidden="true">↗</span>
-            </a>
-          )}
+        <div className="experience-showcase__links" aria-label="Release and social destinations">
           {entry.googlePlayUrl && (
             <a className="button button--primary" href={entry.googlePlayUrl} target="_blank" rel="noopener noreferrer" data-google-play-link={entry.slug}>
               Google Play app listing <span aria-hidden="true">↗</span>

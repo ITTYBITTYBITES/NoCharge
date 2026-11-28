@@ -156,11 +156,9 @@ async function inspectStaticMiniSite(page, slug, mode, viewport, event) {
   assert.equal(await article.locator('[data-ad-slot]').count(), 0, `${slug} has no post-demo ad slot (${mode}/${viewport.name}/${event})`);
   assert.equal(await page.locator('a[href="/shop/"]').count(), 0, `${slug} route has no Shop link in shared navigation or content (${mode}/${viewport.name}/${event})`);
 
-  const officialHref = slug === 'profivue' ? 'https://profivue.nocharge.net/' : 'https://rideside.nocharge.net/';
   const links = await article.locator('a[href]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')));
-  assert.ok(links.includes(officialHref), `${slug} links to its official NoCharge product site`);
-  assert.ok(links.every((href) => href?.startsWith('/') || href === officialHref), `${slug} links only to its official site and internal NoCharge resources`);
-  assert.equal(await article.locator(`a[href^="https://"]`).count(), 1, `${slug} has exactly one external product destination`);
+  assert.ok(links.every((href) => href?.startsWith('/') || href?.startsWith('#')), `${slug} links only to internal NoCharge resources`);
+  assert.equal(await article.locator('a[href^="https://"]').count(), 0, `${slug} has no redundant external product destination`);
   assert.equal(await article.locator('a[href*="play.google.com"], a[href*="apps.apple.com"], a[href^="/shop/"]').count(), 0,
     `${slug} contains no store, app-store, or Shop destinations`);
   assert.doesNotMatch(await page.locator('body').innerText(), /Google Play|App Store|\bdownload\b|NoCharge Shop/iu,
@@ -246,14 +244,13 @@ async function inspectStaticShowcase(page, slug, mode, viewport, event) {
     assert.equal(await article.locator('[data-youtube-trailer], [data-app-legal-links]').count(), 0, 'BRC has no YouTube trailer or app legal route');
     assert.equal(await article.locator('[data-h5-game-id], [data-h5-ad-slot], [data-h5-adapter-status]').count(), 0, 'BRC has no H5 Games Ads runtime or placement');
   } else {
-    const productHost = slug === 'coosjoint' ? 'coosjoint.nocharge.net' : 'twosecondwitness.nocharge.net';
     const playUrl = slug === 'coosjoint'
       ? 'https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe'
       : 'https://play.google.com/store/apps/details?id=com.ittybittybites.the2secondwitness';
     const itchUrl = slug === 'coosjoint'
       ? 'https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate'
       : 'https://ittybittybites.itch.io/2-second-witness';
-    const expectedExternalLinks = [`https://${productHost}/`, playUrl, itchUrl,
+    const expectedExternalLinks = [playUrl, itchUrl,
       ...(slug === 'coosjoint' ? ['https://www.facebook.com/profile.php?id=61596369614569'] : [])];
     assert.deepEqual(externalLinks, expectedExternalLinks, `${slug} has only its approved product, release, and social destinations`);
     if (slug === 'coosjoint') {
@@ -367,9 +364,7 @@ try {
         assert.equal(await card.count(), 1, `${product.name} product card exists exactly once`);
         assert.equal(await card.getAttribute('data-experience-category'), product.category, `${product.name} category is exact`);
         assert.equal(await card.getAttribute('data-experience-hostname'), product.hostname, `${product.name} product host is exact`);
-        assert.equal(await card.locator('a[data-experience-product-link]').getAttribute('href'), `https://${product.hostname}/`, `${product.name} external link points only to its official app site`);
-        assert.equal(await card.locator('a[data-experience-product-link]').getAttribute('target'), '_blank', `${product.name} product link opens separately`);
-        assert.equal(await card.locator('a[data-experience-product-link]').getAttribute('rel'), 'noopener noreferrer', `${product.name} external link uses safe isolation`);
+        assert.equal(await card.locator('a[data-experience-product-link]').count(), 0, `${product.name} has no duplicate product site CTA`);
         assert.equal(await card.locator('a[data-experience-detail-link]').getAttribute('href'), `/experiences/${product.slug}/`, `${product.name} has its own local product route`);
         const isEditorialProduct = product.slug === 'profivue' || product.slug === 'rideside';
         assert.equal(await card.locator('a[data-experience-detail-link]').getAttribute('data-experience-detail-kind'), isEditorialProduct ? 'editorial-mini-site' : 'showcase', `${product.name} directory link advertises its correct static detail type`);
