@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './Phase3BTools.css';
 
 type Scene = 'meadow' | 'stream' | 'night' | 'soft-tones';
-type AudioGraph = { context: AudioContext; master: GainNode; nodes: AudioScheduledSourceNode[] };
+type AudioGraph = { context: AudioContext; master: GainNode; noise: GainNode; tones: GainNode; nodes: AudioScheduledSourceNode[] };
 const scenes: { id: Scene; label: string; description: string }[] = [
   { id: 'meadow', label: 'Meadow air', description: 'Soft filtered noise with two quiet, sustained tones.' },
   { id: 'stream', label: 'Flowing stream', description: 'A brighter filtered-noise texture with a slow low tone.' },
@@ -41,12 +41,12 @@ function addNoise(context: AudioContext, master: GainNode, nodes: AudioScheduled
   filter.frequency.value = color === 'low' ? 560 : 1250;
   filter.Q.value = 0.45;
   const level = context.createGain();
-  level.gain.value = 0.42;
+  level.gain.value = 0.42 * 0.22;
   source.connect(filter);
   filter.connect(level);
   level.connect(master);
-  source.start();
   nodes.push(source);
+  source.start();
 }
 
 function addTone(context: AudioContext, master: GainNode, nodes: AudioScheduledSourceNode[], frequency: number, waveform: OscillatorType, gain = 0.08) {
@@ -54,127 +54,167 @@ function addTone(context: AudioContext, master: GainNode, nodes: AudioScheduledS
   const level = context.createGain();
   oscillator.type = waveform;
   oscillator.frequency.value = frequency;
-  level.gain.value = gain;
+  level.gain.value = gain * 0.22;
   oscillator.connect(level);
   level.connect(master);
-  oscillator.start();
   nodes.push(oscillator);
+  oscillator.start();
 }
 
-function buildScene(context: AudioContext, master: GainNode, nodes: AudioScheduledSourceNode[], scene: Scene) {
+function buildScene(context: AudioContext, noise: GainNode, tones: GainNode, nodes: AudioScheduledSourceNode[], scene: Scene) {
   if (scene === 'meadow') {
-    addNoise(context, master, nodes, 'low');
-    addTone(context, master, nodes, 174.61, 'sine', 0.055);
-    addTone(context, master, nodes, 261.63, 'sine', 0.035);
+    addNoise(context, noise, nodes, 'low');
+    addTone(context, tones, nodes, 174.61, 'sine', 0.055);
+    addTone(context, tones, nodes, 261.63, 'sine', 0.035);
   } else if (scene === 'stream') {
-    addNoise(context, master, nodes, 'bright');
-    addTone(context, master, nodes, 130.81, 'triangle', 0.045);
+    addNoise(context, noise, nodes, 'bright');
+    addTone(context, tones, nodes, 130.81, 'triangle', 0.045);
   } else if (scene === 'night') {
-    addNoise(context, master, nodes, 'low');
-    addTone(context, master, nodes, 110, 'sine', 0.055);
-    addTone(context, master, nodes, 164.81, 'sine', 0.035);
+    addNoise(context, noise, nodes, 'low');
+    addTone(context, tones, nodes, 110, 'sine', 0.055);
+    addTone(context, tones, nodes, 164.81, 'sine', 0.035);
   } else {
-    addTone(context, master, nodes, 130.81, 'sine', 0.065);
-    addTone(context, master, nodes, 164.81, 'sine', 0.045);
-    addTone(context, master, nodes, 196, 'sine', 0.035);
+    addTone(context, tones, nodes, 130.81, 'sine', 0.065);
+    addTone(context, tones, nodes, 164.81, 'sine', 0.045);
+    addTone(context, tones, nodes, 196, 'sine', 0.035);
   }
+}
+
+function stopNodes(nodes: AudioScheduledSourceNode[]) {
+  for (const node of nodes.splice(0)) {
+    try { node.stop(); } catch { /* A source may not have started or may already have stopped. */ }
+    try { node.disconnect(); } catch { /* Disconnect is best-effort cleanup. */ }
+  }
+}
+
+function disposeGraph(graph: AudioGraph) {
+  stopNodes(graph.nodes);
+  for (const node of [graph.noise, graph.tones, graph.master]) {
+    try { node.disconnect(); } catch { /* Cleanup must not prevent closing the context. */ }
+  }
+  if (graph.context.state !== 'closed') void graph.context.close().catch(() => undefined);
 }
 
 export default function AmbientMixer() {
   const initial = selectedFromUrl();
   const [scene, setScene] = useState<Scene>(initial.scene);
   const [volume, setVolume] = useState(initial.volume);
-  const [playing, setPlaying] = useState(false);
+  const [noiseVolume, setNoiseVolume] = useState(100);
+  const [toneVolume, setToneVolume] = useState(100);
+  const [muted, setMuted] = useState(false);
+  const [playback, setPlayback] = useState<'stopped' | 'starting' | 'playing'>('stopped');
   const [status, setStatus] = useState('Stopped. Choose a scene and press Play to create audio.');
   const graphRef = useRef<AudioGraph | null>(null);
-  const activeRef = useRef(false);
-  const resumeAfterHidden = useRef(false);
   const sceneRef = useRef(scene);
-  sceneRef.current = scene;
+  const volumeRef = useRef(volume);
+  const noiseRef = useRef(noiseVolume);
+  const tonesRef = useRef(toneVolume);
+  const mutedRef = useRef(muted);
 
-  const stopAudio = (announce = true) => {
+  const clearGraph = () => {
     const graph = graphRef.current;
-    graphRef.current = null;
-    activeRef.current = false;
-    resumeAfterHidden.current = false;
-    if (graph) {
-      for (const node of graph.nodes) {
-        try { node.stop(); } catch { /* A source may already have ended. */ }
-        try { node.disconnect(); } catch { /* Disconnect is best-effort cleanup. */ }
-      }
-      graph.master.disconnect();
-      void graph.context.close().catch(() => undefined);
-    }
-    setPlaying(false);
-    if (announce) setStatus('Stopped. No sound is being generated.');
+    graphRef.current = null; // Invalidate any pending resume before releasing the graph.
+    if (graph) disposeGraph(graph);
   };
 
-  const startAudio = async (nextScene: Scene, nextVolume = volume) => {
-    stopAudio(false);
+  const stopAudio = (message = 'Stopped. No sound is being generated.') => {
+    clearGraph();
+    setPlayback('stopped');
+    setStatus(message);
+  };
+
+  const startAudio = async () => {
+    if (graphRef.current) return;
     let context: AudioContext | null = null;
-    const nodes: AudioScheduledSourceNode[] = [];
-    let master: GainNode | null = null;
+    let graph: AudioGraph | null = null;
     try {
       context = createContext();
-      master = context.createGain();
-      master.gain.value = (nextVolume / 100) * 0.22;
+      // Invoke resume immediately in the Play gesture, before constructing the scene.
+      const resumed = context.resume();
+      // Handle a rejection even if graph construction itself throws before the await.
+      void resumed.catch(() => undefined);
+      const master = context.createGain();
+      const noise = context.createGain();
+      const tones = context.createGain();
+      graph = { context, master, noise, tones, nodes: [] };
+      graphRef.current = graph;
+      master.gain.value = mutedRef.current ? 0 : volumeRef.current / 100;
+      noise.gain.value = noiseRef.current / 100;
+      tones.gain.value = tonesRef.current / 100;
+      noise.connect(master);
+      tones.connect(master);
       master.connect(context.destination);
-      buildScene(context, master, nodes, nextScene);
-      await context.resume();
-      graphRef.current = { context, master, nodes };
-      activeRef.current = true;
-      setPlaying(true);
-      setStatus(`${scenes.find((item) => item.id === nextScene)?.label ?? 'Scene'} playing at ${nextVolume} percent volume.`);
+      buildScene(context, noise, tones, graph.nodes, sceneRef.current);
+      setPlayback('starting');
+      setStatus('Starting audio… You can press Stop to cancel.');
+      await resumed;
+      if (graphRef.current !== graph) return;
+      if (context.state !== 'running') throw new Error('The browser did not start the audio context.');
+      setPlayback('playing');
+      setStatus(`${scenes.find((item) => item.id === sceneRef.current)?.label ?? 'Scene'} playing at ${volumeRef.current} percent volume${mutedRef.current ? ' (muted)' : ''}.`);
     } catch (error) {
-      for (const node of nodes) {
-        try { node.stop(); } catch { /* A partially created source may not have started. */ }
-      }
-      master?.disconnect();
-      if (context) void context.close().catch(() => undefined);
-      setPlaying(false);
-      activeRef.current = false;
+      // A stopped or replaced graph must never be allowed to update the UI later.
+      if (graph && graphRef.current !== graph) return;
+      if (graph) clearGraph();
+      else if (context && context.state !== 'closed') void context.close().catch(() => undefined);
+      setPlayback('stopped');
       const message = error instanceof Error ? error.message : 'The audio graph could not start.';
-      setStatus(`Audio unavailable: ${message} Choose Stop or try again after a user gesture.`);
+      setStatus(`Audio unavailable: ${message} Press Play to try again.`);
     }
   };
 
   useEffect(() => {
     const onVisibility = () => {
-      const graph = graphRef.current;
-      if (!graph) return;
-      if (document.visibilityState === 'hidden') {
-        resumeAfterHidden.current = activeRef.current;
-        if (activeRef.current) {
-          void graph.context.suspend().then(() => setStatus('Paused while this page is hidden.')).catch(() => setStatus('Audio paused because the page became hidden.'));
-        }
-      } else if (resumeAfterHidden.current && graphRef.current === graph) {
-        resumeAfterHidden.current = false;
-        void graph.context.resume().then(() => setStatus(`${scenes.find((item) => item.id === sceneRef.current)?.label ?? 'Scene'} resumed after the page became visible.`)).catch(() => {
-          setStatus('Audio did not resume automatically. Press Play to start it again.');
-          setPlaying(false);
-          activeRef.current = false;
-        });
+      if (document.visibilityState === 'hidden' && graphRef.current) {
+        stopAudio('Paused while this page is hidden. Press Play to start again.');
       }
     };
-    const onPageHide = () => stopAudio(false);
+    const onPageHide = () => {
+      if (graphRef.current) stopAudio('Stopped. Press Play to start again.');
+    };
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('pagehide', onPageHide);
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('pagehide', onPageHide);
-      stopAudio(false);
+      clearGraph();
     };
   }, []);
 
   const changeVolume = (next: number) => {
+    volumeRef.current = next;
     setVolume(next);
     const graph = graphRef.current;
-    if (graph) graph.master.gain.setTargetAtTime((next / 100) * 0.22, graph.context.currentTime, 0.06);
-    if (activeRef.current) setStatus(`${scenes.find((item) => item.id === scene)?.label ?? 'Scene'} playing at ${next} percent volume.`);
+    if (graph) graph.master.gain.value = mutedRef.current ? 0 : next / 100;
+    if (playback === 'playing') setStatus(`${scenes.find((item) => item.id === sceneRef.current)?.label ?? 'Scene'} playing at ${next} percent volume${mutedRef.current ? ' (muted)' : ''}.`);
+  };
+  const changeChannel = (channel: 'noise' | 'tones', next: number) => {
+    if (channel === 'noise') { noiseRef.current = next; setNoiseVolume(next); }
+    else { tonesRef.current = next; setToneVolume(next); }
+    const graph = graphRef.current;
+    if (graph) graph[channel].gain.value = next / 100;
+  };
+  const toggleMute = () => {
+    const next = !mutedRef.current;
+    mutedRef.current = next;
+    setMuted(next);
+    const graph = graphRef.current;
+    if (graph) graph.master.gain.value = next ? 0 : volumeRef.current / 100;
+    setStatus(next ? 'Muted. Playback can continue silently.' : `Unmuted. Volume is ${volumeRef.current} percent.`);
   };
   const changeScene = (next: Scene) => {
+    sceneRef.current = next;
     setScene(next);
-    if (activeRef.current) void startAudio(next);
+    const graph = graphRef.current;
+    if (!graph) return;
+    try {
+      stopNodes(graph.nodes);
+      buildScene(graph.context, graph.noise, graph.tones, graph.nodes, next);
+      setStatus(playback === 'starting' ? 'Starting audio… You can press Stop to cancel.' : `${scenes.find((item) => item.id === next)?.label ?? 'Scene'} playing at ${volumeRef.current} percent volume${mutedRef.current ? ' (muted)' : ''}.`);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'The audio graph could not be built.';
+      stopAudio(`Audio unavailable: ${message} Press Play to try again.`);
+    }
   };
 
   return (
@@ -189,14 +229,21 @@ export default function AmbientMixer() {
         <label className="phase3b-tool__field">Volume <output>{volume}%</output>
           <input aria-label="Soundscape volume" type="range" min="0" max="100" value={volume} onChange={(event) => changeVolume(Number(event.target.value))} />
         </label>
+        <label className="phase3b-tool__field">Noise <output>{noiseVolume}%</output>
+          <input aria-label="Noise volume" type="range" min="0" max="100" value={noiseVolume} onChange={(event) => changeChannel('noise', Number(event.target.value))} />
+        </label>
+        <label className="phase3b-tool__field">Tones <output>{toneVolume}%</output>
+          <input aria-label="Tones volume" type="range" min="0" max="100" value={toneVolume} onChange={(event) => changeChannel('tones', Number(event.target.value))} />
+        </label>
       </div>
       <p className="phase3b-tool__note">{scenes.find((item) => item.id === scene)?.description}</p>
       <div className="phase3b-tool__actions">
-        <button className="button button--primary" type="button" onClick={() => void startAudio(scene)} disabled={playing}>Play soundscape</button>
-        <button className="button button--secondary" type="button" onClick={() => stopAudio()} disabled={!playing}>Stop</button>
+        <button className="button button--primary" type="button" onClick={() => void startAudio()} disabled={playback !== 'stopped'}>Play soundscape</button>
+        <button className="button button--secondary" type="button" onClick={toggleMute} aria-pressed={muted}>{muted ? 'Unmute' : 'Mute'}</button>
+        <button className="button button--secondary" type="button" onClick={() => stopAudio()} disabled={playback === 'stopped'}>Stop</button>
       </div>
       <p className="phase3b-tool__status" role="status" aria-live="polite">{status}</p>
-      <p className="phase3b-tool__note">Changing the scene while it is playing restarts the chosen sound after the selection gesture. Hiding the tab suspends playback; leaving the page stops it. This tool writes no sound preference or selection to storage.</p>
+      <p className="phase3b-tool__note">Changing the scene updates the active sound. Hiding the tab stops audio; press Play again when you return. Leaving the page also stops it. This tool writes no sound preference or selection to storage.</p>
     </div>
   );
 }
