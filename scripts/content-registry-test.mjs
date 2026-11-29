@@ -316,7 +316,7 @@ try {
   assert.ok(privacyHtml.includes('through your email provider'), 'Privacy explains that sending a report email happens outside in-page game and tool processing');
   assert.ok(!privacyHtml.includes('data-privacy-content-status='), 'Privacy has no obsolete review-required marker');
   assert.ok(privacyHtml.includes('nocharge-theme') && privacyHtml.includes('nocharge-seasonal-mode'), 'Privacy names both browser-local theme preference keys');
-  assert.ok(privacyHtml.includes('The current Arcade source does not save game scores in browser storage'), 'Privacy accurately states that V2 game scores are not persisted to localStorage');
+  assert.ok(privacyHtml.includes('Twenty Forty-Eight stores its best score and highest tile'), 'Privacy discloses local game records');
   assert.ok(privacyHtml.includes('does not operate a server-side database for Arcade play or tool entries'), 'Privacy states the no-account/no-game-database boundary');
   assert.ok(privacyHtml.includes('no configured third-party analytics provider') && privacyHtml.includes('no unsolicited third-party request when a page is opened'), 'Privacy discloses zero configured analytics and no third-party page-load request');
   assert.ok(!privacyHtml.includes('/shop/') && !privacyHtml.includes('store.nocharge.net') && privacyHtml.includes('Google Play') && privacyHtml.includes('itch.io') && privacyHtml.includes('YouTube player is created only after you press its Play button'), 'Privacy describes click-only Experience destinations without store references');

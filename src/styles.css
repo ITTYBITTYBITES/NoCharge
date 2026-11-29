@@ -3371,3 +3371,23 @@ svg { display: block; }
 .game-merge-feedback { color: var(--text-accent); font-weight: 800; animation: merge-feedback .6s ease-out both; }
 @keyframes merge-feedback { from { opacity: 0; transform: translateY(6px); } 35% { opacity: 1; } to { opacity: 0; transform: translateY(-8px); } }
 @media (prefers-reduced-motion: reduce) { .game-merge-feedback { animation: none; } }
+.nonogram-board { touch-action: none; }
+.nonogram-board.is-revealed .phase4c-nonogram-cell.mark-1 { background: var(--nonogram-color); border-color: var(--nonogram-color); color: white; }
+.nonogram-reveal { font-weight: 800; color: var(--text-accent); }
+.twenty-forty-eight-cell.tile-spawn { animation: tile-spawn .18s ease-out both; }
+.twenty-forty-eight-cell.tile-slide-left { animation: tile-left .16s ease-out both; }
+.twenty-forty-eight-cell.tile-slide-right { animation: tile-right .16s ease-out both; }
+.twenty-forty-eight-cell.tile-slide-up { animation: tile-up .16s ease-out both; }
+.twenty-forty-eight-cell.tile-slide-down { animation: tile-down .16s ease-out both; }
+.twenty-forty-eight-cell.tile-merge { animation-duration: .22s; }
+@keyframes tile-spawn { from { transform: scale(.55); opacity: .25; } to { transform: scale(1); opacity: 1; } }
+@keyframes tile-left { from { transform: translateX(15%); } to { transform: translateX(0); } }
+@keyframes tile-right { from { transform: translateX(-15%); } to { transform: translateX(0); } }
+@keyframes tile-up { from { transform: translateY(15%); } to { transform: translateY(0); } }
+@keyframes tile-down { from { transform: translateY(-15%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .twenty-forty-eight-cell.tile-spawn, .twenty-forty-eight-cell.tile-slide-left, .twenty-forty-eight-cell.tile-slide-right, .twenty-forty-eight-cell.tile-slide-up, .twenty-forty-eight-cell.tile-slide-down { animation: none; } }
+.twenty-forty-eight-cell.tile-128 { background: #d8eab1; color: #18250d; }
+.twenty-forty-eight-cell.tile-256 { background: #c0de92; color: #18250d; }
+.twenty-forty-eight-cell.tile-512 { background: #9ece73; color: #18250d; }
+.twenty-forty-eight-cell.tile-1024 { background: #f1cb6c; color: #302000; }
+.twenty-forty-eight-cell.tile-2048 { background: #edaa4b; color: #302000; }

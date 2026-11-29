@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
 import { useLocalArcadeAudio } from './useLocalArcadeAudio';
+import { readSliceRecords, updateSliceRecords } from './game-storage';
 
 const SIDE = 4;
 const INITIAL_SEED = 0x2048cafe;
@@ -90,6 +91,10 @@ function directionForKey(key: string): Direction | null {
 }
 
 export default function TwentyFortyEight() {
+  const [best, setBest] = useState(0);
+  const [highest, setHighest] = useState(0);
+  const [combo, setCombo] = useState(0);
+  const [motion, setMotion] = useState<{ direction: Direction; changed: number[]; spawned: number; merge: boolean } | null>(null);
   const [assisted, setAssisted] = useState(false);
   const [undoUsed, setUndoUsed] = useState(false);
   const [gained, setGained] = useState(0);
@@ -116,6 +121,8 @@ export default function TwentyFortyEight() {
     setAssisted(false);
     setUndoUsed(false);
     setGained(0);
+    setCombo(0);
+    setMotion(null);
     setBoard(startingBoard());
     setScore(0);
     setMoves(0);
@@ -137,6 +144,10 @@ export default function TwentyFortyEight() {
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); audio.pause(); }, [audio.pause]);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); audio.resume(); }, [audio.resume]);
   const runtime = useArcadeGameRuntime({ init: reset, start, pause, resume, destroy: audio.destroy });
+
+  useEffect(() => {
+    try { const records = readSliceRecords(window.localStorage); setBest(records.best); setHighest(records.highest); } catch { /* Storage can be unavailable. */ }
+  }, []);
 
   useEffect(() => {
     if (!pendingBreak || reported.current) return;
@@ -163,7 +174,16 @@ export default function TwentyFortyEight() {
     setMoves(nextMoves);
     setScore(nextScore);
     setGained(result.gained);
-    audio.play(260 + Math.min(12, Math.log2(Math.max(2, result.gained || 2))) * 35);
+    setCombo(result.gained ? combo + 1 : 0);
+    setMotion({ direction, changed: result.board.flatMap((tile, index) => tile && tile !== board[index] ? [index] : []), spawned: spawned.board.findIndex((tile, index) => tile !== result.board[index]), merge: result.gained > 0 });
+    const newBest = !assisted && nextScore > best;
+    const nextHighest = Math.max(...spawned.board);
+    if (!assisted) {
+      setBest(Math.max(best, nextScore)); setHighest(Math.max(highest, nextHighest));
+      try { updateSliceRecords(window.localStorage, { best: nextScore, highest: nextHighest }); } catch { /* Storage can be unavailable. */ }
+    }
+    audio.play(result.gained ? 260 + Math.min(12, Math.log2(result.gained)) * 35 : 200);
+    if (newBest && best > 0) { audio.play(660, .12); audio.play(880, .24); }
 
     const crossedMilestone = !milestoneReached && spawned.board.some((tile) => tile >= 2048);
     if (crossedMilestone) setMilestoneReached(true);
@@ -176,7 +196,7 @@ export default function TwentyFortyEight() {
     } else {
       setMessage(`Moved ${direction}. ${result.gained > 0 ? `You merged tiles for ${result.gained} points.` : 'No tiles merged.'}`);
     }
-  }, [audio.play, board, gameOver, milestoneReached, moves, score, started]);
+  }, [audio.play, board, gameOver, milestoneReached, moves, score, started, assisted, best, highest, combo]);
 
   const handleBoardKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     const direction = directionForKey(event.key);
@@ -206,7 +226,7 @@ export default function TwentyFortyEight() {
       if (revision.current !== expectedRevision) return;
       revision.current += 1;
       setBoard(saved.board); setScore(saved.score); setMoves(saved.moves); randomState.current = saved.seed;
-      setMilestoneReached(saved.milestone); setGameOver(false); setPendingBreak(null); reported.current = false;
+      setMilestoneReached(saved.milestone); setMotion(null); setCombo(0); setGained(0); setGameOver(false); setPendingBreak(null); reported.current = false;
       setAssisted(true); setUndoUsed(true); snapshot.current = null;
       setMessage('Last move restored. This run is assisted.');
     });
@@ -223,6 +243,8 @@ export default function TwentyFortyEight() {
     <div className="interactive-module game-module arcade-twenty-forty-eight" data-game-state={paused ? 'paused' : gameOver ? 'game-over' : started ? 'playing' : 'idle'}>
       <div className="module-scoreboard" aria-label="Twenty Forty-Eight score">
         <div><span>Score</span><output aria-label="Score">{score}</output></div>
+        <div><span>Best score</span><output>{best}</output></div>
+        <div><span>Highest tile</span><output>{highest}</output></div>
         <div><span>Moves</span><output aria-label="Moves">{moves}</output></div>
         <div><span>Milestone</span><output>{milestoneReached ? '2048 reached' : '2048'}</output></div>
       </div>
@@ -230,7 +252,7 @@ export default function TwentyFortyEight() {
       <div className="twenty-forty-eight-layout">
         <div className="twenty-forty-eight-board" role="grid" aria-label="Twenty Forty-Eight 4 by 4 board. Focus here and use arrow keys or W A S D." tabIndex={0} onKeyDown={handleBoardKeyDown} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => { touchStart.current = null; }}>
           {board.map((tile, index) => (
-            <div className={`twenty-forty-eight-cell${tile ? ` tile-${Math.min(tile, 4096)}` : ' is-empty'}`} role="gridcell" aria-label={`Row ${Math.floor(index / SIDE) + 1}, column ${index % SIDE + 1}, ${tile || 'empty'}`} key={index}>
+            <div className={`twenty-forty-eight-cell${tile ? ` tile-${Math.min(tile, 4096)}` : ' is-empty'}${motion?.spawned === index ? ' tile-spawn' : motion?.changed.includes(index) ? ` tile-slide-${motion.direction}${motion.merge ? ' tile-merge' : ''}` : ''}`} role="gridcell" aria-label={`Row ${Math.floor(index / SIDE) + 1}, column ${index % SIDE + 1}, ${tile || 'empty'}`} key={`${index}-${motion && (motion.spawned === index || motion.changed.includes(index)) ? moves : 0}`}>
               {tile > 0 ? tile : ''}
             </div>
           ))}
@@ -243,7 +265,7 @@ export default function TwentyFortyEight() {
           ))}
         </div>
       </div>
-      {gained > 0 && <p className="game-merge-feedback" aria-hidden="true" key={`${moves}-${gained}`}>+{gained}</p>}
+      {gained > 0 && <p className="game-merge-feedback" aria-hidden="true" key={`${moves}-${gained}`}>+{gained}{combo > 1 ? ` · ${combo} merge streak` : ''}</p>}
       {assisted && <p>Assisted run.</p>}
       <div className="module-actions">
         <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused}>{gameOver ? 'New run' : started ? 'Restart run' : 'Begin run'}</button>

@@ -114,7 +114,7 @@
     "path": "/articles/how-nocharge-saves-scores-without-an-account/",
     "title": "Does NoCharge V2 save game scores?",
     "seoTitle": "Does NoCharge V2 save game scores? | NoCharge",
-    "description": "NoCharge V2 does not persist game scores or provide a score-history dashboard. Browser storage is used for theme preferences, not game results.",
+    "description": "Twenty Forty-Eight and Nonogram keep local records without a score-history account or cross-device sync.",
     "category": "Platform · privacy",
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-11-24"
@@ -274,7 +274,7 @@
     "path": "/articles/nonogram-on-nocharge-clues-and-a11y/",
     "title": "Nonogram on NoCharge: Clues and Accessibility",
     "seoTitle": "Nonogram on NoCharge: Clues and Accessibility · NoCharge",
-    "description": "Current NoCharge Nonogram offers formula-derived 5×5 and 10×10 patterns, visible run clues, three-state cells, and no saved completion count.",
+    "description": "Current NoCharge Nonogram offers a library of 5×5 and 10×10 patterns, visible run clues, marking tools, and local completion tracking.",
     "category": "Nonogram",
     "publishedAt": "2026-08-22",
     "updatedAt": "2026-11-24"
@@ -304,7 +304,7 @@
     "path": "/articles/puzzle-generation-method/",
     "title": "How NoCharge builds current puzzle starts",
     "seoTitle": "How NoCharge builds current puzzle starts · NoCharge",
-    "description": "An implementation-level look at deterministic Lights Out and Minesweeper, formula-derived Nonogram clues, fixed Sudoku boards, and the limits of those methods.",
+    "description": "An implementation-level look at deterministic Lights Out and Minesweeper, Nonogram picture clues, fixed Sudoku boards, and the limits of those methods.",
     "category": "Platform · trust",
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24"
@@ -444,7 +444,7 @@
     "path": "/articles/where-high-scores-go/",
     "title": "What NoCharge V2 stores in your browser",
     "seoTitle": "What NoCharge V2 stores in your browser | NoCharge",
-    "description": "NoCharge V2 does not save game scores. Theme preferences use two localStorage keys; the Storage Inspector scans only nocharge:-prefixed names and never reads values.",
+    "description": "Twenty Forty-Eight and Nonogram store local records; the Storage Inspector lists nocharge:-prefixed names without reading values.",
     "category": "Platform · privacy",
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24"
