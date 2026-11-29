@@ -132,6 +132,8 @@ export interface H5GameAdCallbacks {
   onAfterAd?: () => void;
   /** A dismissed rewarded ad must not grant the game reward. */
   onAdDismissed?: () => void;
+  /** Called only when a rewarded view has completed. */
+  onAdViewed?: () => void;
   /** Always advance a preroll caller; it also runs when this adapter is inactive. */
   onBreakDone?: (result: H5GameAdBreakResult) => void;
 }
@@ -193,3 +195,18 @@ export const h5GamesAdsAdapter: H5GamesAdsAdapter = Object.freeze({
 export function initializeH5GamesAds(context: GameAdEligibility): Promise<{ status: 'inactive' }> {
   return h5GamesAdsAdapter.init(context);
 }
+
+/** Development-only simulation; never loads a network provider or represents a real ad. */
+export const previewRewardAdapter: Pick<H5GamesAdsAdapter, 'requestBreak'> = {
+  async requestBreak(request) {
+    if (!import.meta.env.DEV || request.type !== 'reward') return { status: 'inactive', type: request.type };
+    request.onBeforeAd?.();
+    try {
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 600));
+      request.onAdViewed?.();
+    } finally {
+      request.onAfterAd?.();
+    }
+    return { status: 'inactive', type: request.type };
+  },
+};

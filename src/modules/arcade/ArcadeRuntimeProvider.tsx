@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { PropsWithChildren } from 'react';
-import { h5GamesAdsAdapter } from '../../integrations/advertising';
+import { h5GamesAdsAdapter, previewRewardAdapter } from '../../integrations/advertising';
 import type {
   ArcadeBreakEvent,
   ArcadeBreakPoint,
@@ -13,11 +13,13 @@ interface ArcadeRuntimeContextValue {
   register(runtime: ArcadeGameRuntime): () => void;
   start(): void;
   requestBreak(point: ArcadeBreakPoint, event: ArcadeBreakEvent): Promise<void>;
+  requestRewardedBreak(name: string, grant: () => void): Promise<void>;
 }
 
 export interface ArcadeGameRuntimeHandle extends ArcadeGameRuntime {
   /** Requests the coordinator to dispatch the lifecycle start action when unpaused. */
   begin(): void;
+  requestRewardedBreak(name: string, grant: () => void): Promise<void>;
 }
 
 const ArcadeRuntimeContext = createContext<ArcadeRuntimeContextValue | null>(null);
@@ -37,7 +39,7 @@ export function ArcadeRuntimeProvider({
     coordinatorRef.current = new ArcadeRuntimeCoordinator({
       contentId,
       allowedBreakpoints,
-      adapter: h5GamesAdsAdapter,
+      adapter: import.meta.env.DEV ? previewRewardAdapter : h5GamesAdsAdapter,
       onBreakpoint: setLastBreakpoint,
       onPauseStateChange: setPaused,
     });
@@ -49,7 +51,8 @@ export function ArcadeRuntimeProvider({
   const requestBreak = useCallback(async (point: ArcadeBreakPoint, event: ArcadeBreakEvent) => {
     await coordinator.requestBreak(point, event);
   }, [coordinator]);
-  const contextValue = useMemo(() => ({ register, start, requestBreak }), [register, start, requestBreak]);
+  const requestRewardedBreak = useCallback((name: string, grant: () => void) => coordinator.requestRewardedBreak(name, grant), [coordinator]);
+  const contextValue = useMemo(() => ({ register, start, requestBreak, requestRewardedBreak }), [register, start, requestBreak, requestRewardedBreak]);
 
   useEffect(() => {
     const generation = ++effectGeneration.current;
@@ -112,5 +115,5 @@ export function useArcadeGameRuntime(
 
   useEffect(() => context.register(runtime), [context, runtime]);
   const begin = useCallback(() => context.start(), [context]);
-  return useMemo(() => ({ ...runtime, begin }), [runtime, begin]);
+  return useMemo(() => ({ ...runtime, begin, requestRewardedBreak: context.requestRewardedBreak }), [runtime, begin, context.requestRewardedBreak]);
 }

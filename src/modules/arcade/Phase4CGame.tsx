@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useLocalArcadeAudio } from './useLocalArcadeAudio';
 import {
   allCheckersLegalMoves,
   BEACON_NAMES,
@@ -49,6 +50,9 @@ const contrastRatio = (foreground: string, background: string) => {
 const textColorForFill = (hex: string) => contrastRatio('#111111', hex) >= contrastRatio('#fffefa', hex) ? '#111111' : '#fffefa';
 
 export function Phase4CGame({ game }: { game: Phase4cGameId }) {
+  const audio = useLocalArcadeAudio();
+  const [nonogramTool, setNonogramTool] = useState<1 | 2>(1);
+  const revisionRef = useRef(0);
   const [model, setModel] = useState<Phase4cState>(() => createInitialPhase4cState(game));
   const [beaconAnchor, setBeaconAnchor] = useState(0);
   const [checkersTarget, setCheckersTarget] = useState(40);
@@ -70,6 +74,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   const drawingPointsRef = useRef<Array<{ x: number; y: number }> | null>(null);
 
   const reset = useCallback(() => {
+    revisionRef.current += 1;
     if (timerRef.current !== null) window.clearInterval(timerRef.current);
     timerRef.current = null;
     setModel(createInitialPhase4cState(game));
@@ -95,27 +100,32 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     setStarted(true);
     setMessage(PASS_AND_PLAY_GAMES.has(game) ? startingTurnMessage(game) : `${TITLES[game]} started. Use the labeled board and controls to play.`);
   }, [game]);
-  const pause = useCallback(() => { pausedRef.current = true; setPaused(true); }, []);
-  const resume = useCallback(() => { pausedRef.current = false; setPaused(false); }, []);
+  const pause = useCallback(() => { pausedRef.current = true; setPaused(true); audio.pause(); }, [audio.pause]);
+  const resume = useCallback(() => { pausedRef.current = false; setPaused(false); audio.resume(); }, [audio.resume]);
   const destroy = useCallback(() => {
     if (timerRef.current !== null) window.clearInterval(timerRef.current);
     timerRef.current = null;
     drawingPointsRef.current = null;
+    audio.destroy();
     setDraftPoints(null);
-  }, []);
+  }, [audio.destroy]);
   const runtime = useArcadeGameRuntime({ init, start, pause, resume, destroy });
 
   const act = useCallback((action: Phase4cAction) => {
     const setupAction = action.type === 'mode' || action.type === 'size';
     if (pausedRef.current || model.complete || (!started && !setupAction)) return;
     const result = phase4cTransition(game, model, action);
-    if (result.state !== model) setModel(result.state);
+    if (result.state !== model) {
+      revisionRef.current += 1;
+      setModel(result.state);
+      if (game === 'nonogram' && (action.type === 'mark' || action.type === 'toggle')) audio.play(result.state.complete ? 660 : action.mark === 2 ? 290 : 420);
+    }
     if (result.message) setMessage(result.message);
     if (action.type === 'flip' && result.state.mismatch) setMismatchToken((token) => token + 1);
     if (result.breakpoint && result.outcome) {
       setPendingBreak({ outcome: result.outcome, round: Number(model.round ?? 1), breakpoint: result.breakpoint });
     }
-  }, [game, model, started]);
+  }, [game, model, started, audio.play]);
   const actRef = useRef(act);
   actRef.current = act;
 
@@ -148,6 +158,20 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     timerRef.current = timer;
     return () => { window.clearInterval(timer); if (timerRef.current === timer) timerRef.current = null; };
   }, [game, model, started, paused]);
+
+  const requestNonogramHint = () => {
+    const revision = revisionRef.current;
+    const index = model.marks.findIndex((mark: number, i: number) => mark !== (model.solution[i] ? 1 : 2));
+    if (index < 0) return;
+    void runtime.requestRewardedBreak('nonogram-cell-hint', () => {
+      if (revision !== revisionRef.current) return;
+      revisionRef.current += 1;
+      const result = phase4cTransition('nonogram', model, { type: 'hint', index });
+      setModel(result.state);
+      if (result.breakpoint && result.outcome) setPendingBreak({ outcome: result.outcome, round: 1, breakpoint: result.breakpoint });
+      setMessage('A cell was revealed. This puzzle is assisted.');
+    });
+  };
 
   const beginOrRestart = () => {
     if (model.complete || started) reset();
@@ -366,15 +390,22 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
             {actionButton('5 by 5', { type: 'size', size: 5 }, { pressed: size === 5, setup: true })}
             {actionButton('10 by 10', { type: 'size', size: 10 }, { pressed: size === 10, setup: true })}
           </div>
+          <div className="phase4c-piece-row" role="group" aria-label="Nonogram marking tool">
+            <button type="button" className="button button--secondary" aria-pressed={nonogramTool === 1} onClick={() => setNonogramTool(1)}>Fill</button>
+            <button type="button" className="button button--secondary" aria-pressed={nonogramTool === 2} onClick={() => setNonogramTool(2)}>Mark empty X</button>
+            <button type="button" className="button button--secondary" aria-pressed={audio.enabled} disabled={paused} onClick={audio.toggle}>Sound {audio.enabled ? 'on' : 'off'}</button>
+            {import.meta.env.DEV && <button type="button" className="button button--secondary" disabled={disabled} onClick={requestNonogramHint}>Simulate reward: cell hint (no ad)</button>}
+          </div>
+          {model.assisted && <p>Assisted puzzle</p>}
           {size === 10 && <div className="phase4c-coordinate-controls" role="group" aria-label="Touch-friendly Nonogram cell selection">
             <label>Row<select value={Math.floor(model.selected / size) + 1} disabled={disabled} onChange={(event) => act({ type: 'select', index: (Number(event.target.value) - 1) * size + model.selected % size })}>{Array.from({ length: size }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label>
             <label>Column<select value={model.selected % size + 1} disabled={disabled} onChange={(event) => act({ type: 'select', index: Math.floor(model.selected / size) * size + Number(event.target.value) - 1 })}>{Array.from({ length: size }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label>
-            <button className="button button--primary" type="button" disabled={disabled} onClick={() => act({ type: 'toggle', index: model.selected })}>Mark selected cell</button>
+            <button className="button button--primary" type="button" disabled={disabled} onClick={() => act({ type: 'mark', index: model.selected, mark: model.marks[model.selected] === nonogramTool ? 0 : nonogramTool })}>Mark selected cell</button>
           </div>}
           <div className="phase4c-nonogram-wrap">
             <div className="phase4c-nonogram-clues" style={{ gridTemplateColumns: `repeat(${size}, minmax(0, 1fr))` }} aria-label="Column clues">{model.columnClues.map((clue: number[], index: number) => <span key={index} aria-label={`Column ${index + 1}: ${clue.join(', ') || 'no filled cells'}`}>{clue.join(' ') || '·'}</span>)}</div>
             <div className={`phase4c-grid phase4c-grid--${size} nonogram-board`} role="grid" aria-label={`${size} by ${size} Nonogram cells`}>
-              {model.marks.map((mark: number, index: number) => <button key={index} className={`phase4c-nonogram-cell mark-${mark}${model.selected === index ? ' is-selected' : ''}`} type="button" aria-label={`Row ${Math.floor(index / size) + 1} clue ${model.rowClues[Math.floor(index / size)].join(', ')}, column ${index % size + 1} clue ${model.columnClues[index % size].join(', ')}, ${mark === 1 ? 'filled' : mark === 2 ? 'marked empty' : 'unknown'}`} aria-pressed={model.selected === index} disabled={disabled} onClick={() => act({ type: 'toggle', index })}>{mark === 1 ? '■' : mark === 2 ? '×' : ''}</button>)}
+              {model.marks.map((mark: number, index: number) => <button key={index} className={`phase4c-nonogram-cell mark-${mark}${model.selected === index ? ' is-selected' : ''}`} type="button" aria-label={`Row ${Math.floor(index / size) + 1} clue ${model.rowClues[Math.floor(index / size)].join(', ')}, column ${index % size + 1} clue ${model.columnClues[index % size].join(', ')}, ${mark === 1 ? 'filled' : mark === 2 ? 'marked empty' : 'unknown'}`} aria-pressed={model.selected === index} disabled={disabled} onClick={() => act({ type: 'mark', index, mark: model.marks[index] === nonogramTool ? 0 : nonogramTool })}>{mark === 1 ? '■' : mark === 2 ? '×' : ''}</button>)}
             </div>
             <div className="phase4c-nonogram-row-clues" aria-label="Row clues">{model.rowClues.map((clue: number[], index: number) => <span key={index}>R{index + 1}: {clue.join(' ') || '·'}</span>)}</div>
           </div>

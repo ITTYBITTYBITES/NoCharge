@@ -32,6 +32,8 @@ export class ArcadeRuntimeCoordinator {
   private runtime: ArcadeGameRuntime | null = null;
   private readonly pauseReasons = new Set<ArcadePauseReason>();
   private disposed = false;
+  private generation = 0;
+  private rewardPending = false;
 
   constructor(private readonly options: ArcadeRuntimeCoordinatorOptions) {}
 
@@ -50,6 +52,7 @@ export class ArcadeRuntimeCoordinator {
 
   start(): void {
     if (this.disposed || this.pauseReasons.size > 0) return;
+    this.generation += 1;
     this.runtime?.start();
   }
 
@@ -65,27 +68,47 @@ export class ArcadeRuntimeCoordinator {
     this.notifyPauseState();
   }
 
-  requestBreak(point: ArcadeBreakPoint, event: ArcadeBreakEvent): Promise<H5GameAdBreakResult> {
-    if (this.disposed || !this.options.allowedBreakpoints.includes(point)) {
-      return Promise.resolve({ status: 'inactive', type: 'next' });
-    }
+  // Terminal notifications remain observable, but never request an interstitial.
+  requestBreak(point: ArcadeBreakPoint, _event: ArcadeBreakEvent): Promise<H5GameAdBreakResult> {
+    if (!this.disposed && this.options.allowedBreakpoints.includes(point)) this.options.onBreakpoint?.(point);
+    return Promise.resolve({ status: 'inactive', type: 'next' });
+  }
 
-    this.options.onBreakpoint?.(point);
-    const request: H5GameAdBreakRequest = {
-      type: 'next',
-      name: `${this.options.contentId}:${point}:${event.outcome}:round-${event.round}`,
-      onBeforeAd: () => this.setPauseReason('ad-break', true),
-      onAfterAd: () => this.setPauseReason('ad-break', false),
-      // Rewarded inventory is not used by Arcade lifecycle callbacks.
-      onAdDismissed: () => {},
-      onBreakDone: () => {},
-    };
-    return this.options.adapter.requestBreak(request);
+  /** Called only from an explicit reward control. No provider is enabled here. */
+  async requestRewardedBreak(name: string, grant: () => void): Promise<void> {
+    if (this.disposed || !this.runtime || this.rewardPending || this.pauseReasons.size > 0) return;
+    this.rewardPending = true;
+    const generation = this.generation;
+    const runtime = this.runtime;
+    let granted = false;
+    let dismissed = false;
+    let finished = false;
+    try {
+      await this.options.adapter.requestBreak({
+        type: 'reward', name: `${this.options.contentId}:${name}`,
+        onBeforeAd: () => { if (!finished && !this.disposed && this.runtime === runtime) this.setPauseReason('ad-break', true); },
+        onAfterAd: () => { if (!finished) this.setPauseReason('ad-break', false); },
+        onAdDismissed: () => { dismissed = true; },
+        onAdViewed: () => {
+          if (!finished && !dismissed && !granted && !this.disposed && this.runtime === runtime && this.generation === generation) {
+            granted = true;
+            grant();
+          }
+        },
+      });
+    } catch {
+      // A provider failure cannot grant a reward or strand the game paused.
+    } finally {
+      finished = true;
+      this.setPauseReason('ad-break', false);
+      this.rewardPending = false;
+    }
   }
 
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.generation += 1;
     const runtime = this.runtime;
     this.runtime = null;
     this.pauseReasons.clear();
@@ -95,6 +118,8 @@ export class ArcadeRuntimeCoordinator {
   private unregister(runtime: ArcadeGameRuntime): void {
     if (this.runtime !== runtime) return;
     this.runtime = null;
+    this.generation += 1;
+    this.setPauseReason('ad-break', false);
     runtime.destroy();
     if (!this.disposed) this.notifyPauseState();
   }

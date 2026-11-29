@@ -352,8 +352,12 @@ export function phase4cTransition(game: Phase4cGameId, state: Phase4cState, acti
     case 'nonogram': {
       if (action.type === 'size') return { state: makeNonogramState(action.size), message: `${action.size} by ${action.size} picture puzzle selected.` };
       if (action.type === 'select') return { state: { ...next, selected: action.index }, message: `Row ${Math.floor(action.index / next.size) + 1}, column ${action.index % next.size + 1} selected.` };
-      if (action.type === 'toggle') {
-        const index = action.index; next.marks[index] = (next.marks[index] + 1) % 3; next.selected = index;
+      if (action.type === 'toggle' || action.type === 'mark' || action.type === 'hint') {
+        const index = action.index;
+        if (!Number.isInteger(index) || index < 0 || index >= next.marks.length) return { state, message: '' };
+        next.marks[index] = action.type === 'hint' ? (next.solution[index] ? 1 : 2) : action.type === 'mark' ? action.mark : (next.marks[index] + 1) % 3;
+        if (action.type === 'hint') next.assisted = true;
+        next.selected = index;
         const solved = next.solution.every((filled: boolean, cell: number) => !filled || next.marks[cell] === 1)
           && next.marks.every((mark: number, cell: number) => mark !== 1 || next.solution[cell]);
         if (solved) return complete('win', 'Every required run is filled and no extra cell is marked. Picture solved.');
