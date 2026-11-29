@@ -425,9 +425,7 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
     const schemaType: string | string[] = entry.slug === 'coosjoint'
       ? [applicationType, 'VideoGame']
       : applicationType;
-    const sameAs = editorial
-      ? [entry.productWebsiteUrl]
-      : [entry.productWebsiteUrl, entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter((value): value is string => Boolean(value));
+    const sameAs = [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter((value): value is string => Boolean(value));
     return {
       '@context': 'https://schema.org',
       '@graph': [
@@ -450,9 +448,7 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
           description: entry.summary,
           applicationCategory: entry.category,
           operatingSystem: androidApp ? 'Android' : 'Web browser',
-          url: editorial
-            ? entry.productWebsiteUrl
-            : showcase ? entry.googlePlayUrl ?? entry.itchIoUrl ?? canonical : canonical,
+          url: showcase ? entry.googlePlayUrl ?? entry.itchIoUrl ?? canonical : canonical,
           sameAs: sameAs.length ? sameAs : undefined,
           ...(!editorial && !showcase ? { isAccessibleForFree: true } : {}),
           ...(!editorial ? { datePublished: entry.publishedAt, dateModified: entry.updatedAt } : {}),

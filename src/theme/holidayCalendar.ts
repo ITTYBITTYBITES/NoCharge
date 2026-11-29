@@ -196,7 +196,7 @@ export const holidayCalendar = [
     label: 'Thanksgiving',
     badge: 'Thanksgiving',
     greeting: 'A little room for gratitude.',
-    windowType: 'week',
+    windowType: 'day',
     priority: 100,
     dateRule: { type: 'nth-weekday', month: 11, weekday: 4, occurrence: 4 },
   },

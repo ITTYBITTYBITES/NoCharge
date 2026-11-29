@@ -111,8 +111,34 @@ export function SeasonalThemeProvider({ children }: PropsWithChildren) {
       startTransition(() => setState(next));
       applyRootState(next);
     };
+    // Re-resolve on local date changes even when the tab stays open, and when a
+    // suspended tab returns (timers can be delayed while it is in the background).
+    let midnightTimer: number;
+    const refresh = () => {
+      const preference = parsePreference(document.documentElement.dataset.eventPreference) ?? 'auto';
+      const next = getResolution(preference);
+      setState(next);
+      applyRootState(next);
+      window.clearTimeout(midnightTimer);
+      const now = new Date();
+      const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      midnightTimer = window.setTimeout(refresh, Math.max(1, midnight.getTime() - now.getTime()));
+    };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') refresh();
+    };
+    const now = new Date();
+    const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    midnightTimer = window.setTimeout(refresh, Math.max(1, midnight.getTime() - now.getTime()));
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    window.addEventListener('focus', refresh);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => {
+      window.clearTimeout(midnightTimer);
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('focus', refresh);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
   }, []);
 
   const value = useMemo<SeasonalThemeContextValue>(() => ({

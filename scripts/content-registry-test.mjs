@@ -488,8 +488,8 @@ try {
       assert.ok(!('offers' in application) && !('aggregateRating' in application), `Experience schema invents no price, rating, or store offer: ${page.path}`);
       if (entry.presentation === 'editorial-mini-site') {
         assert.equal(application.operatingSystem, 'Android', `product SoftwareApplication uses the publisher-described platform: ${page.path}`);
-        assert.equal(application.url, entry.productWebsiteUrl, `product SoftwareApplication points only to its official site: ${page.path}`);
-        assert.deepEqual(application.sameAs, [entry.productWebsiteUrl], `product application schema exposes no store or third-party links: ${page.path}`);
+        assert.equal(application.url, `https://nocharge.net${page.path}`, `product SoftwareApplication points to its local app site: ${page.path}`);
+        assert.equal(application.sameAs, undefined, `product application schema exposes no unverified site or third-party links: ${page.path}`);
         assert.equal(application.publisher.name, 'ITTYBITTYBITES', `product schema names the listing publisher without assigning NoCharge authorship: ${page.path}`);
         assert.ok(!('isAccessibleForFree' in application), `product pricing/accessibility is not inferred from the editorial page: ${page.path}`);
         for (const heading of ['Direct answer', 'Overview', 'Described features', 'Workflows and decisions', 'Use cases', 'A look at the product', 'Platform, availability, and what to verify', 'Frequently asked questions', 'Companion Guides &amp; Tools']) {
@@ -516,7 +516,7 @@ try {
         const androidApp = Boolean(entry.googlePlayUrl);
         assert.equal(application.operatingSystem, androidApp ? 'Android' : 'Web browser', `showcase schema reflects the verified app or browser-project platform: ${page.path}`);
         assert.equal(application.url, entry.googlePlayUrl ?? entry.itchIoUrl ?? `https://nocharge.net${page.path}`, `showcase schema points to its verified external release destination: ${page.path}`);
-        const expectedSameAs = [entry.productWebsiteUrl, entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean);
+        const expectedSameAs = [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean);
         assert.deepEqual(application.sameAs, expectedSameAs, `showcase schema contains only approved product, release, and social destinations: ${page.path}`);
         if (entry.slug === 'coosjoint') {
           const videoGame = graphNodes(structuredData, 'VideoGame')[0];

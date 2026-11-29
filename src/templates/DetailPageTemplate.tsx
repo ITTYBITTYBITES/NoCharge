@@ -190,13 +190,8 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
                     <p className="eyebrow">Where it runs</p>
                     <h2 id="experience-platform-title">Platform &amp; Availability</h2>
                     {entry.documentation.platformAndAvailability.map((paragraph, index) => <p key={`experience-platform-${index}`}>{paragraph}</p>)}
-                    {(entry.productWebsiteUrl || entry.googlePlayUrl || entry.itchIoUrl) && (
+                    {(entry.googlePlayUrl || entry.itchIoUrl) && (
                       <div className="experience-platform-links" aria-label="Official product and game destinations">
-                        {entry.productWebsiteUrl && (
-                          <a className="button button--secondary" href={entry.productWebsiteUrl} target="_blank" rel="noopener noreferrer" data-product-website-link={entry.slug}>
-                            Official product website <span aria-hidden="true">↗</span>
-                          </a>
-                        )}
                         {entry.googlePlayUrl && (
                           <a className="button button--primary" href={entry.googlePlayUrl} target="_blank" rel="noopener noreferrer" data-google-play-link={entry.slug}>
                             Google Play <span aria-hidden="true">↗</span>
@@ -207,7 +202,6 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
                             itch.io browser prototype <span aria-hidden="true">↗</span>
                           </a>
                         )}
-                        {!entry.googlePlayUrl && entry.productWebsiteUrl && <span className="experience-platform-badge">Android availability: see product site</span>}
                       </div>
                     )}
                   </section>
