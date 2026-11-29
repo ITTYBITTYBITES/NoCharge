@@ -7,14 +7,14 @@ function PrivacyPolicy() {
         <SectionHeading id="privacy-information-title" eyebrow="First-party site information" title="Information and processing" />
         <div className="prose">
           <p>NoCharge V2 does not require a user account and does not operate a server-side database for Arcade play or tool entries. The site is delivered as static pages. The hosting provider necessarily handles page requests and may process technical request information under its own policies; NoCharge does not receive a game score or tool input through a NoCharge account or game-service endpoint.</p>
-          <p>Game and tool behavior varies by page. Current Arcade boards, scores, and most tool inputs are held in the open page and may reset when it is reloaded or closed. The current Arcade source does not save game scores in browser storage. Tools generally process entered values in the browser; the Singing Bowl Engine represents its shareable arrangement in the URL fragment rather than saving it to a NoCharge server.</p>
+          <p>Game and tool behavior varies by page. Current Arcade boards, scores, and most tool inputs are held in the open page and may reset when it is reloaded or closed. Twenty Forty-Eight stores its best score and highest tile, and Nonogram stores completed puzzle identifiers, locally in this browser. Tools generally process entered values in the browser; the Singing Bowl Engine represents its shareable arrangement in the URL fragment rather than saving it to a NoCharge server.</p>
         </div>
       </section>
 
       <section className="section-spacing" aria-labelledby="privacy-storage-title">
         <SectionHeading id="privacy-storage-title" eyebrow="Your browser" title="Local storage and preferences" />
         <div className="prose">
-          <p>The site uses this browser’s <code>localStorage</code> for two interface preferences: <code>nocharge-theme</code> stores the selected base theme, and <code>nocharge-seasonal-mode</code> stores the seasonal-theme preference. These values are local to the browser profile and are not game scores or account records. If browser settings block or clear local storage, a preference may not persist.</p>
+          <p>The site uses this browser’s <code>localStorage</code> for interface preferences and game records: <code>nocharge-theme</code> stores the selected base theme, and <code>nocharge-seasonal-mode</code> stores the seasonal-theme preference. The key nocharge:arcade-slice-v1 stores Twenty Forty-Eight records and Nonogram completion identifiers. These values are local to the browser profile and are not account records. If browser settings block or clear local storage, a preference may not persist.</p>
           <p>The Storage Inspector is a user-initiated, read-only tool. After you press its scan button, it lists a narrow set of local-storage key names; it does not read stored values or change browser data. Use your browser’s site-data controls to clear local preferences. NoCharge does not provide an account-based export or deletion feature because this site has no user accounts or server-side game database.</p>
         </div>
       </section>

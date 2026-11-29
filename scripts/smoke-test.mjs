@@ -41,6 +41,14 @@ for (const [route, expectedTitle, indexable] of routes) {
   assert.deepEqual(references.filter((id) => !ids.includes(id)), [], `aria-labelledby targets exist on ${route}`);
 }
 
+const arcadeHub = await readFile(path.join(dist, 'arcade', 'index.html'), 'utf8');
+const flagship = arcadeHub.match(/<section class="flagship-games"[\s\S]*?<\/section>/u)?.[0];
+assert.ok(flagship, 'flagship shelf is prerendered on the arcade hub');
+for (const slug of ['sudoku-9x9', 'nonogram', 'minesweeper', 'word-search', 'freecell']) {
+  assert.ok(flagship.includes(`href="/arcade/${slug}/"`), `flagship links to canonical ${slug} route`);
+}
+assert.equal((flagship.match(/data-entry-slug=/gu) ?? []).length, 5, 'flagship shelf contains exactly five games');
+
 const home = await readFile(path.join(dist, 'index.html'), 'utf8');
 assert.ok(home.includes('<html lang="en" data-event="none" data-event-preference="auto">'), 'prerendered HTML remains event-neutral and deterministic');
 assert.ok(home.includes('id="nocharge-holiday-calendar" type="application/json">['), 'the early client bootstrap receives the typed holiday registry');

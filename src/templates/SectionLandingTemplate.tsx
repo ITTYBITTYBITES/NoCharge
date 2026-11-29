@@ -8,6 +8,8 @@ import { getSectionDefinition } from '../content/sections';
 import { getPublishedBySection } from '../content/registry';
 import type { ContentSection } from '../content/schemas';
 
+const FLAGSHIP_GAME_SLUGS = ['sudoku-9x9', 'nonogram', 'minesweeper', 'word-search', 'freecell'] as const;
+
 type SortOrder = 'featured' | 'newest' | 'title';
 
 const directoryAdSlots: Record<ContentSection, AdSlotId> = {
@@ -135,6 +137,20 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
       )}
 
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} />}
+
+      {section === 'arcade' && initialCategory === undefined && (
+        <section className="flagship-games" aria-labelledby="flagship-games-title">
+          <SectionHeading id="flagship-games-title" eyebrow="Curated collection" title="Flagship games">
+            Five deeper puzzles and classics to settle into. Explore the full library below.
+          </SectionHeading>
+          <div className="catalog-grid">
+            {FLAGSHIP_GAME_SLUGS.map((slug) => {
+              const entry = entries.find((item) => item.slug === slug);
+              return entry ? <ContentCard key={entry.id} entry={entry} /> : null;
+            })}
+          </div>
+        </section>
+      )}
 
       <section className="catalog-directory" aria-labelledby="directory-title">
         <SectionHeading

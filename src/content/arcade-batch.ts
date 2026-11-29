@@ -300,7 +300,7 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
       ],
       controls: [
         'Focus the board region and press an arrow key or W, A, S, or D to slide in that direction. The board takes keyboard input only while it has focus, so arrows remain available for normal page navigation elsewhere.',
-        'For pointer or touch play, use the four clearly labeled direction buttons. They are standard buttons and accept Enter or Space when focused. The button path and the keyboard path call the same move function and produce the same score.',
+        'For pointer or touch play, use the four clearly labeled direction buttons; on touch screens you can also swipe the board. They are standard buttons and accept Enter or Space when focused. The button path and the keyboard path call the same move function and produce the same score.',
         'Begin run and New run start from the same seeded arrangement and local spawn sequence, which makes a reset reproducible. Sound remains off until selected, uses short generated tones, and pauses together with input when the page loses visibility or focus.',
       ],
       rulesAndScoring: [

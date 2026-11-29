@@ -178,21 +178,52 @@ try {
   assert.deepEqual(runtimeEvents.slice(0, 4), ['init', 'start', 'pause:hidden', 'resume'], 'the coordinator dispatches typed lifecycle start/pause/resume actions');
   const naturalEvent = { outcome: 'win', round: 1 };
   await coordinator.requestBreak('round-end', naturalEvent);
-  assert.equal(requestedBreaks[0]?.type, 'next', 'a completed round maps only to the adapter next break type');
-  assert.equal(requestedBreaks[0]?.name, 'arcade-simon:round-end:win:round-1', 'the break name records the natural boundary and result');
-  assert.deepEqual(emittedBreakpoints, ['round-end'], 'only the allowed natural boundary is emitted');
-  requestedBreaks[0]?.onBeforeAd?.();
-  requestedBreaks[0]?.onAfterAd?.();
-  assert.ok(runtimeEvents.includes('pause:ad-break') && runtimeEvents.filter((event) => event === 'resume').length === 2,
-    'approved future ad callbacks pause and restore only through the game lifecycle');
-  const requestedBeforeInvalid = requestedBreaks.length;
+  await coordinator.requestBreak('game-over', naturalEvent);
   await coordinator.requestBreak('routine-move', naturalEvent);
-  assert.equal(requestedBreaks.length, requestedBeforeInvalid, 'routine moves cannot reach the H5 adapter');
-  await coordinator.requestBreak('game-over', { outcome: 'loss', round: 1 });
-  assert.equal(requestedBreaks.length, requestedBeforeInvalid + 1, 'the terminal state is the other registered natural boundary');
+  assert.equal(requestedBreaks.length, 0, 'terminal notifications never request automatic ads');
+  assert.deepEqual(emittedBreakpoints, ['round-end', 'game-over']);
+  let grants = 0;
+  await coordinator.requestRewardedBreak('test', () => { grants += 1; });
+  const reward = requestedBreaks[0];
+  assert.equal(reward.type, 'reward');
+  // Late callbacks after a completed request must be ignored.
+  reward.onAdViewed();
+  assert.equal(grants, 0);
+
+  let resolveReward;
+  const pendingRequests = [];
+  const pendingCoordinator = new arcadeRuntime.ArcadeRuntimeCoordinator({
+    contentId: 'test', allowedBreakpoints: [],
+    adapter: { requestBreak: (request) => { pendingRequests.push(request); return new Promise((resolve) => { resolveReward = resolve; }); } },
+  });
+  const stopPending = pendingCoordinator.register(mockRuntime);
+  const promise = pendingCoordinator.requestRewardedBreak('hint', () => { grants += 1; });
+  const current = pendingRequests[0];
+  current.onBeforeAd();
+  pendingCoordinator.setPauseReason('hidden', true);
+  current.onAdViewed(); current.onAdViewed();
+  assert.equal(grants, 1, 'view grants once');
+  current.onAfterAd();
+  assert.equal(runtimeEvents.at(-1), 'pause:ad-break', 'ad end cannot clear hidden pause');
+  pendingCoordinator.setPauseReason('hidden', false);
+  resolveReward({ status: 'inactive', type: 'reward' });
+  await promise;
+  const dismissedPromise = pendingCoordinator.requestRewardedBreak('hint', () => { grants += 1; });
+  pendingRequests[1].onAdDismissed(); pendingRequests[1].onAdViewed();
+  resolveReward({ status: 'inactive', type: 'reward' }); await dismissedPromise;
+  assert.equal(grants, 1, 'dismissal does not grant');
+  const restartedPromise = pendingCoordinator.requestRewardedBreak('hint', () => { grants += 1; });
+  pendingCoordinator.start(); pendingRequests[2].onAdViewed();
+  resolveReward({ status: 'inactive', type: 'reward' }); await restartedPromise;
+  assert.equal(grants, 1, 'restart invalidates an outstanding reward');
+  const stalePromise = pendingCoordinator.requestRewardedBreak('hint', () => { grants += 1; });
+  stopPending(); pendingRequests[3].onAdViewed();
+  resolveReward({ status: 'inactive', type: 'reward' }); await stalePromise;
+  assert.equal(grants, 1, 'unmounted game cannot receive a reward');
+  pendingCoordinator.dispose();
   unregisterRuntime();
   coordinator.dispose();
-  assert.equal(runtimeEvents.filter((event) => event === 'destroy').length, 1, 'unmount destroys a registered game exactly once');
+  assert.equal(runtimeEvents.filter((event) => event === 'destroy').length, 2, 'each registered game is destroyed exactly once');
 
   const htmlPaths = new Map();
   for (const route of site.prerenderPages.map((page) => page.path)) {

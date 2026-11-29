@@ -40,14 +40,14 @@ export function useLocalArcadeAudio() {
     void context.resume().catch(() => {});
   }, [getContext, stopTones]);
 
-  const play = useCallback((frequency = 440) => {
+  const play = useCallback((frequency = 440, delay = 0) => {
     if (!enabledRef.current) return;
     const context = getContext();
     if (!context) return;
     void context.resume().catch(() => {});
     const oscillator = context.createOscillator();
     const gain = context.createGain();
-    const now = context.currentTime;
+    const now = context.currentTime + Math.max(0, delay);
     oscillator.type = 'sine';
     oscillator.frequency.setValueAtTime(frequency, now);
     gain.gain.setValueAtTime(0.0001, now);

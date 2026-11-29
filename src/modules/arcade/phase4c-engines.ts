@@ -1,4 +1,5 @@
 import type { ArcadeGameOutcome } from '../../content/schemas';
+import { getNonogramPuzzle } from './nonogram-puzzles';
 
 export type Phase4cGameId =
   | 'beacon-lattice' | 'checkers' | 'color-flip' | 'dots-and-boxes'
@@ -107,16 +108,14 @@ export function makeSudokuState(size: 6 | 9): Phase4cState {
   return { size, board, initial: [...board], solution, selected: 5, mistakes: 0, complete: false };
 }
 
-export function makeNonogramState(size: 5 | 10): Phase4cState {
-  const solution = Array.from({ length: size * size }, (_, index) => {
-    const row = Math.floor(index / size); const column = index % size;
-    const center = (size - 1) / 2;
-    return Math.abs(row - center) + Math.abs(column - center) <= (size === 5 ? 2 : 5);
-  });
-  const clues = (line: boolean[]) => line.join('').split('0').filter(Boolean).map((run) => run.length);
+export function makeNonogramState(size: 5 | 10, id = `diamond-${size}`): Phase4cState {
+  const puzzle = getNonogramPuzzle(id);
+  if (!puzzle || puzzle.size !== size) throw new Error('Unknown Nonogram puzzle');
+  const solution = puzzle.rows.join('').split('').map((cell) => cell === '1');
+  const clues = (line: boolean[]) => line.map(Number).join('').split('0').filter(Boolean).map((run) => run.length);
   const rowClues = Array.from({ length: size }, (_, row) => clues(solution.slice(row * size, (row + 1) * size)));
   const columnClues = Array.from({ length: size }, (_, column) => clues(Array.from({ length: size }, (_, row) => solution[row * size + column]!)));
-  return { size, solution, marks: Array(size * size).fill(0), rowClues, columnClues, selected: 0, complete: false };
+  return { size, puzzleId: puzzle.id, title: puzzle.title, color: puzzle.color, solution, marks: Array(size * size).fill(0), rowClues, columnClues, selected: 0, complete: false };
 }
 
 export function makeWordSearchState(): Phase4cState {
@@ -351,9 +350,14 @@ export function phase4cTransition(game: Phase4cGameId, state: Phase4cState, acti
     case 'nine-mens-morris': return morrisAction(next, action, complete);
     case 'nonogram': {
       if (action.type === 'size') return { state: makeNonogramState(action.size), message: `${action.size} by ${action.size} picture puzzle selected.` };
+      if (action.type === 'puzzle') { const puzzle = getNonogramPuzzle(action.id); return puzzle ? { state: makeNonogramState(puzzle.size, puzzle.id), message: `${puzzle.title} selected.` } : { state, message: 'Unknown puzzle.' }; }
       if (action.type === 'select') return { state: { ...next, selected: action.index }, message: `Row ${Math.floor(action.index / next.size) + 1}, column ${action.index % next.size + 1} selected.` };
-      if (action.type === 'toggle') {
-        const index = action.index; next.marks[index] = (next.marks[index] + 1) % 3; next.selected = index;
+      if (action.type === 'toggle' || action.type === 'mark' || action.type === 'hint') {
+        const index = action.index;
+        if (!Number.isInteger(index) || index < 0 || index >= next.marks.length) return { state, message: '' };
+        next.marks[index] = action.type === 'hint' ? (next.solution[index] ? 1 : 2) : action.type === 'mark' ? action.mark : (next.marks[index] + 1) % 3;
+        if (action.type === 'hint') next.assisted = true;
+        next.selected = index;
         const solved = next.solution.every((filled: boolean, cell: number) => !filled || next.marks[cell] === 1)
           && next.marks.every((mark: number, cell: number) => mark !== 1 || next.solution[cell]);
         if (solved) return complete('win', 'Every required run is filled and no extra cell is marked. Picture solved.');
