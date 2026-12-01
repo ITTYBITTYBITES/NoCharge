@@ -316,6 +316,8 @@ try {
   assert.ok(privacyHtml.includes('through your email provider'), 'Privacy explains that sending a report email happens outside in-page game and tool processing');
   assert.ok(!privacyHtml.includes('data-privacy-content-status='), 'Privacy has no obsolete review-required marker');
   assert.ok(privacyHtml.includes('nocharge-theme') && privacyHtml.includes('nocharge-seasonal-mode'), 'Privacy names both browser-local theme preference keys');
+  assert.ok(privacyHtml.includes('brc_act1_state') && privacyHtml.includes('brc_act1_mute'), 'Privacy names Barn Road Chronicles local save and audio keys');
+  assert.ok(privacyHtml.includes('optional call sign') && privacyHtml.includes('does not send those values to a NoCharge game service'), 'Privacy describes local-only BRC game data');
   assert.ok(privacyHtml.includes('Twenty Forty-Eight stores its best score and highest tile'), 'Privacy discloses local game records');
   assert.ok(privacyHtml.includes('does not operate a server-side database for Arcade play or tool entries'), 'Privacy states the no-account/no-game-database boundary');
   assert.ok(privacyHtml.includes('no configured third-party analytics provider') && privacyHtml.includes('no unsolicited third-party request when a page is opened'), 'Privacy discloses zero configured analytics and no third-party page-load request');
@@ -325,12 +327,12 @@ try {
   assert.ok(site.getPageSEO('/privacy/').description.includes('local browser preferences'), 'Privacy SEO metadata describes current browser-storage behavior');
   assert.ok(sitemapPaths.includes('/privacy/'), 'Privacy is included in the sitemap');
   assert.ok(!termsHtml.includes('data-terms-content-status='), 'Terms has no obsolete review-required marker');
-  assert.ok(termsHtml.includes('static browser Arcade') && termsHtml.includes('client-side utilities') && termsHtml.includes('Quiet Setup'), 'Terms describes the static Arcade, client-side utilities, and Quiet Setup');
+  assert.ok(termsHtml.includes('browser Arcade') && termsHtml.includes('client-side utilities') && termsHtml.includes('Quiet Setup'), 'Terms describes the browser Arcade, client-side utilities, and Quiet Setup');
   assert.ok(!termsHtml.includes('/shop/') && !termsHtml.includes('store.nocharge.net') && termsHtml.includes('Experience links'), 'Terms removes the hidden Shop handoff and describes Experience links');
-  assert.ok(termsHtml.includes('static showcases') && termsHtml.includes('app-specific legal routes'), 'Terms describes static Experience showcases and separates app-specific policies');
+  assert.ok(termsHtml.includes('locally hosted game') && termsHtml.includes('static Android release showcases') && termsHtml.includes('app-specific legal routes'), 'Terms distinguishes the local game, app showcases, and app-specific policies');
   assert.ok(!/unfinished|scaffold|placeholder|review-required/iu.test(termsHtml), 'Terms contains no obsolete placeholder or review wording');
   assert.equal(site.getPageSEO('/terms/').robots, 'index,follow', 'Terms is approved for indexing');
-  assert.ok(site.getPageSEO('/terms/').description.includes('static Experience showcases'), 'Terms SEO metadata describes the current V2 scope');
+  assert.ok(site.getPageSEO('/terms/').description.includes('local HTML5 Experience'), 'Terms SEO metadata describes the current V2 scope');
   assert.ok(sitemapPaths.includes('/terms/'), 'Terms is included in the sitemap');
   assert.equal(app.pageRouteIdForPath('/contact/'), 'contact', 'the Contact route remains a distinct site page');
   assert.ok(site.getPageSEO('/contact/').description.includes('accessibility-barrier reports'), 'Contact SEO describes the limited reporting channel');
@@ -558,11 +560,26 @@ try {
         const externalHrefs = hrefs.filter((href) => href.startsWith('https://'));
         assert.deepEqual(externalHrefs, [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean), `static showcase renders only release and social destinations: ${page.path}`);
       } else {
+        assert.equal(entry.slug, 'barn-road-chronicles', `BRC is the published local interactive Experience: ${page.path}`);
         assert.equal(application.operatingSystem, 'Web browser', `locally authored Experience schema describes browser delivery: ${page.path}`);
         assert.equal(application.url, `https://nocharge.net${page.path}`, `interactive Experience application URL matches its canonical route: ${page.path}`);
+        assert.deepEqual(application.sameAs, [entry.itchIoUrl], `BRC schema retains only the verified optional itch.io listing: ${page.path}`);
+        assert.equal(application.publisher.name, 'ITTYBITTYBITES', `BRC schema attributes the supplied game to its publisher: ${page.path}`);
+        assert.ok(graphNodes(structuredData, 'VideoGame').some((game) => game['@id'] === application['@id']), `BRC also uses the VideoGame schema type: ${page.path}`);
+        assert.ok(!('isAccessibleForFree' in application), `BRC schema makes no unsupported price or free-access claim: ${page.path}`);
+        assert.ok(html.includes('data-experience-page="interactive-demo"') && html.includes('data-arcade-runtime-contract="nocharge-arcade-v1"'), `BRC has an interactive route wired to the existing safe game lifecycle: ${page.path}`);
+        assert.ok(html.includes('data-h5-candidate="true"') && html.includes('data-h5-candidate-status="deferred"'), `BRC is marked as a deferred future candidate only: ${page.path}`);
         assert.ok(html.includes('interactive-viewport'), `local interactive Experience has a prerendered module shell: ${page.path}`);
-        assert.ok(html.includes('data-ad-slot="experience-detail-after-interaction"'), `local Experience keeps its approved post-interaction ad reservation: ${page.path}`);
-        assert.ok(!html.includes('data-youtube-trailer='), `an interactive Experience has no app trailer: ${page.path}`);
+        assert.ok(html.includes('data-itchio-link="barn-road-chronicles"')
+          && html.includes(`href="${entry.itchIoUrl}"`), `BRC keeps its verified itch.io listing as an optional outbound link: ${page.path}`);
+        assert.ok(html.includes('data-app-microsite-footer="barn-road-chronicles"')
+          && html.includes('href="/privacy/"') && html.includes('href="/terms/"'), `BRC footer links to general NoCharge policies only: ${page.path}`);
+        assert.ok(!html.includes('/privacy/barn-road-chronicles/') && !html.includes('/terms/barn-road-chronicles/'), `BRC does not create an Android legal route: ${page.path}`);
+        assert.ok(!html.includes('data-ad-slot=') && !html.includes('data-h5-game-id=') && !html.includes('data-h5-ad-slot='), `BRC has no ad placement or H5 ad runtime: ${page.path}`);
+        assert.ok(!/<iframe\b/iu.test(html), `BRC game iframe is mounted only after client hydration: ${page.path}`);
+        assert.ok(html.includes('How Act I Works') && !html.includes('data-youtube-trailer='), `BRC documents the actual Act I and has no remote trailer: ${page.path}`);
+        const externalHrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gu)].map((match) => htmlEntities(match[1])).filter((href) => href.startsWith('https://'));
+        assert.deepEqual(externalHrefs, [entry.itchIoUrl], `BRC renders only its verified creator-hosted destination: ${page.path}`);
       }
     }
 

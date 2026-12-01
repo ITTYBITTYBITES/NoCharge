@@ -23,7 +23,7 @@ Install Node.js 24 LTS once, extract the workspace, and double-click [`Start-NoC
 - `/tools/` — Tools
 - `/guides/` — Guides
 - `/discover/` — Discover
-- `/shop/` — Shop directory
+- `/shop/` — hidden, `noindex` Shop route; no store destination is active
 - `/shop/:brandSlug/` — gated individual brand/store landing page; only complete, published records are built
 - `/arcade/:slug/` and `/arcade/categories/:slug/` — gated game and game-category templates
 - `/experiences/:slug/` — gated app-experience template
@@ -31,9 +31,9 @@ Install Node.js 24 LTS once, extract the workspace, and double-click [`Start-NoC
 - `/guides/:slug/` — gated article template
 - `/discover/collections/:slug/` — gated collection template
 - `/about/` — About
-- `/contact/` — Contact scaffold
-- `/privacy/` — Privacy scaffold; legal review required
-- `/terms/` — Terms scaffold; legal review required
+- `/contact/` — limited accessibility-barrier reporting details
+- `/privacy/` — current NoCharge website privacy policy
+- `/terms/` — current NoCharge website terms
 - `404.html` — GitHub Pages not-found page
 
 All public pages have page-specific titles and descriptions, canonical/OG metadata, and robots directives. The homepage is indexable; empty destination/support pages and the 404 page are `noindex`. The generated sitemap lists only indexable pages. The homepage has minimal WebSite JSON-LD; no content schema is emitted for empty pages.
@@ -56,7 +56,7 @@ Square Online is expected to own products, inventory, cart, checkout, payments, 
 
 ## ITTYBITTYBITES application directory
 
-`/experiences/` has two independent kinds of destinations: published in-browser ExperienceItems remain in `src/content/registry.ts` with their existing local detail routes, while dedicated ITTYBITTYBITES product websites are configured separately in `src/content/experienceProducts.ts`. The product directory groups apps under Games & Entertainment and Productivity & Utilities and links to `coosjoint.nocharge.net`, `twosecondwitness.nocharge.net`, `profivue.nocharge.net`, and `rideside.nocharge.net` using HTTPS. These are application sites—not Square Online storefronts—and are never added to `src/integrations/storefronts.ts`. The Shop route, storefront registry, and external-commerce boundary remain separate.
+`/experiences/` includes the locally hosted Barn Road Chronicles: Act 1 HTML5 game, two static Android release showcases, and two editorial product overviews. Its separate ITTYBITTYBITES product directory lives in `src/content/experienceProducts.ts` and groups four Android destinations under Games & Interactive Releases and Practical Utilities: `coosjoint.nocharge.net`, `twosecondwitness.nocharge.net`, `profivue.nocharge.net`, and `rideside.nocharge.net`. Those publisher sites are optional HTTPS destinations—not Square Online storefronts—and are never added to `src/integrations/storefronts.ts`. The Shop route, storefront registry, and external-commerce boundary remain separate. BRC’s supplied Act I game assets live under `public/experiences/barn-road-chronicles/game/`; its itch.io listing is an optional outbound link, and no live advertising provider is enabled.
 
 ## Future integrations
 

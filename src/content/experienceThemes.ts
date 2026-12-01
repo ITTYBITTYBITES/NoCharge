@@ -35,7 +35,7 @@ export interface ExperienceThemeMeta {
   headerStamp: string;
   mastheadBadge: string;
   publisher: string;
-  supportEmail: string;
+  supportEmail?: string;
   appLegalSlug?: AppLegalSlug;
   trailerStageEyebrow?: string;
   trailerStageHeading?: string;
@@ -114,25 +114,24 @@ export const experienceThemes: Readonly<Record<ExperienceThemeSlug, ExperienceTh
     themeName: 'Weathered Field Journal & Lantern Storyboard',
     motifBadge: 'Lantern Field Journal',
     categoryBadge: 'Game',
-    platformBadge: 'HTML5 Prototype · itch.io',
-    headerStamp: 'ACT I · FIELD JOURNAL & STORYBOARD',
-    mastheadBadge: 'HTML5 Prototype · Release Micro-Site',
+    platformBadge: 'Local HTML5 · Browser Game',
+    headerStamp: 'ACT I · LOCAL FIELD JOURNAL',
+    mastheadBadge: 'Playable HTML5 · Local Build',
     publisher: 'ITTYBITTYBITES',
-    supportEmail: 'hello@nocharge.net',
     sectionEyebrows: {
-      intro: 'Prologue · Creator-Hosted Dispatch',
+      intro: 'Act I · Play in Browser',
       overview: 'Chapter I · Field Context',
       features: 'Chapter II · Lantern Storyboard',
-      availability: 'Chapter III · Trailhead & Release',
+      availability: 'Chapter III · Local Build & Release',
       faq: 'Chapter IV · Margin Notes & FAQ',
     },
     featureBoardLabel: 'STORYBOARD PLATES · ACT I NOTES',
     featureItemPrefixes: ['Plate 01', 'Plate 02', 'Plate 03', 'Plate 04', 'Plate 05'],
     fieldLedger: [
-      { label: 'Format', value: 'HTML5 Browser Prototype' },
-      { label: 'Host', value: 'Creator-Owned itch.io Page' },
-      { label: 'Input Focus', value: 'Mobile-First · Touch-First' },
-      { label: 'H5 Ads Status', value: 'Future Candidate (Deferred)' },
+      { label: 'Format', value: 'Supplied HTML5 Act I Build' },
+      { label: 'Primary Host', value: 'Local NoCharge Browser Route' },
+      { label: 'Input', value: 'Touch & Pointer Controls' },
+      { label: 'Live Ads', value: 'Disabled · No Provider Loaded' },
     ],
   },
   profivue: {

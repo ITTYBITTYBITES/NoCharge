@@ -37,7 +37,7 @@ export function DiscoverPage() {
       <PageIntro
         eyebrow="05 / Find something"
         title="Good things, ready to explore."
-        lead="Browse every published NoCharge game, app or release showcase, tool, and guide from one place. Filter by section, category, tag, or featured pick."
+        lead="Browse the local Barn Road Chronicles game, Android app and release pages, practical tools, and guides from one place. Filter by section, category, tag, or featured pick."
         breadcrumb={[{ label: 'Discover' }]}
         status={false}
       />

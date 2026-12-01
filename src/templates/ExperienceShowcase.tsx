@@ -8,7 +8,6 @@ import type { ShowcaseExperienceItem } from '../content/schemas';
 export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem }) {
   const documentation = entry.documentation;
   const prefix = `showcase-${entry.slug}`;
-  const isBrc = entry.slug === 'barn-road-chronicles';
   const legalRecord = getAppLegalRecord(entry.appLegalSlug);
   const legalIsDraft = legalRecord?.status === 'publisher-draft';
   const theme = getExperienceTheme(entry.slug);
@@ -43,12 +42,8 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
       >
         <div className="experience-showcase__intro-copy">
           <p className="eyebrow">{eyebrows.intro}</p>
-          <h2 id={`${prefix}-release-title`}>{isBrc ? 'A creator-hosted HTML5 prototype' : 'An Android app showcase'}</h2>
-          <p>
-            {isBrc
-              ? 'This NoCharge page is an outbound listing for the creator-hosted itch.io project. It does not embed the game, load its assets, or provide a local demo.'
-              : 'This NoCharge page is a static product showcase. It does not reproduce the Android app or load a gameplay module.'}
-          </p>
+          <h2 id={`${prefix}-release-title`}>An Android app showcase</h2>
+          <p>This NoCharge page is a static product showcase. It does not reproduce the Android app or load a gameplay module.</p>
           {personality === 'casefile' && (
             <div className="experience-showcase__dossier-strip">
               <span>STATUS // STATIC DOSSIER</span>
@@ -137,7 +132,7 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
           )}
           {entry.itchIoUrl && (
             <a className="button button--secondary" href={entry.itchIoUrl} target="_blank" rel="noopener noreferrer" data-itchio-link={entry.slug}>
-              {isBrc ? 'Open on itch.io' : 'Separate itch.io project'} <span aria-hidden="true">↗</span>
+              Separate itch.io project <span aria-hidden="true">↗</span>
             </a>
           )}
           {entry.facebookUrl && (

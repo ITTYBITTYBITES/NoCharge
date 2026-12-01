@@ -307,16 +307,16 @@ try {
   }
   assert.deepEqual(new Set(witnessRows.map((row) => row.asset_id)), expectedWitnessIds, 'every NC-2SW manifest row is an expected source or optimized registry asset');
 
-  // BRC remains an outbound-only static showcase. Its clean-room concept art is kept as a
-  // provenance archive, but no preview module, runtime registry, or demo stylesheet ships.
+  // The clean-room BRC concept art remains a provenance archive, separate from
+  // the supplied local HTML5 game bundle and its scene/vehicle/audio assets.
   const barnRoadRows = manifest.filter((row) => /^NC-BRC-\d{2}(?:-OPT)?$/u.test(row.asset_id));
   assert.equal(barnRoadRows.length, 28, 'the provenance manifest retains fourteen BRC source/derivative pairs');
   assert.equal(new Set(barnRoadRows.map((row) => row.asset_id)).size, 28, 'all archived NC-BRC source and derivative IDs are unique');
   const barnRoadReadme = await readFile(path.join(root, 'assets/application-identities/barn-road-chronicles/README.md'), 'utf8');
-  assert.ok(barnRoadReadme.includes('not copies, traces, crops, color edits, or derivatives of the itch.io listing'), 'BRC attribution explicitly prohibits reuse of listing art');
-  assert.ok(barnRoadReadme.includes('static outbound showcase'), 'BRC attribution records the current outbound-only presentation');
-  assert.ok(barnRoadReadme.includes('runtime identity registry have been removed'), 'BRC attribution states that no local artwork registry or preview is shipped');
-  assert.doesNotMatch(experienceRegistrySource, /BarnRoadChroniclesPreview|barnRoadChroniclesIdentityRegistry|NC-BRC-\d{2}/u, 'the published registry has no BRC preview or artwork import');
+  assert.ok(barnRoadReadme.includes('not copies, traces, crops, recolors, or derivatives of the itch.io listing'), 'BRC attribution explicitly prohibits reuse of listing art');
+  assert.ok(barnRoadReadme.includes('none of these concept SVGs is imported, bundled, or rendered by the game'), 'BRC attribution distinguishes the archived concept art from the live local game');
+  assert.ok(barnRoadReadme.includes('No live H5 Games Ads provider or placement is enabled'), 'BRC attribution records the inactive H5 advertising boundary');
+  assert.doesNotMatch(experienceRegistrySource, /BarnRoadChroniclesPreview|barnRoadChroniclesIdentityRegistry|NC-BRC-\d{2}/u, 'the published registry does not import the archived concept-art identities');
   const stylesSource = await readFile(path.join(root, 'src/styles.css'), 'utf8');
   assert.doesNotMatch(stylesSource, /brc-demo|Barn Road Chronicles field vignette/u, 'the global stylesheet has no retired BRC demo rules');
   await assert.rejects(readFile(path.join(root, 'src/modules/experiences/BarnRoadChroniclesPreview.tsx'), 'utf8'), { code: 'ENOENT' }, 'the orphaned BRC local prototype component is removed');
@@ -335,10 +335,10 @@ try {
     assert.ok(sourceRow && optimizedRow, `${id} and its archived derivative have manifest entries`);
     assert.match(sourceRow.generation_status, /Original hand-authored vector artwork for NOCHARGE V2 Phase 5B-3/u, `${id} records clean-room BRC authorship`);
     assert.match(sourceRow.approval_status, /explicit Phase 5B-3 request for Barn Road Chronicles only/u, `${id} records route-scoped authorization`);
-    assert.match(sourceRow.website_integration_status, /^Not integrated into the published static Experience route \/experiences\/barn-road-chronicles\/; retained in the source\/optimized asset archive for provenance\/audit only and not imported, bundled, or rendered\.$/u, `${id} is clearly recorded as archived, not as demo artwork`);
+    assert.match(sourceRow.website_integration_status, /^Not integrated into the locally playable Experience route \/experiences\/barn-road-chronicles\/; retained in the source\/optimized asset archive for provenance\/audit only and not imported, bundled, or rendered\.$/u, `${id} is clearly recorded as archived, not as local game artwork`);
     assert.equal(sourceRow.optimized_filename, optimizedRow.filename, `${id} points to its registered lossless derivative`);
     assert.equal(optimizedRow.optimized_filename, '', `${id}-OPT does not claim a second derivative`);
-    assert.match(optimizedRow.website_integration_status, /^Not integrated into the published static Experience route \/experiences\/barn-road-chronicles\//u, `${id}-OPT is also marked as archive-only`);
+    assert.match(optimizedRow.website_integration_status, /^Not integrated into the locally playable Experience route \/experiences\/barn-road-chronicles\//u, `${id}-OPT is also marked as archive-only`);
     assert.equal(sourceRow.dimensions_px, optimizedRow.dimensions_px, `${id}-OPT preserves the audited source dimensions`);
     assert.equal(sourceRow.format, 'SVG', `${id} is recorded as original vector art`);
     assert.equal(optimizedRow.format, 'SVG', `${id}-OPT is recorded as a vector derivative`);

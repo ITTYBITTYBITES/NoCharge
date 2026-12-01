@@ -14,18 +14,20 @@ export function ExperienceMicroSiteFooter({
   return (
     <footer
       className="experience-microsite-footer"
-      aria-label={`${appName} app site details and policies`}
+      aria-label={`${appName} Experience details and policies`}
       data-app-microsite-footer={theme.slug}
       data-experience-theme-name={theme.themeName}
     >
       <div className="experience-microsite-footer__identity">
         <p className="eyebrow">{theme.publisher} · {theme.themeName}</p>
         <p className="experience-microsite-footer__title">{appName}</p>
-        <p className="experience-microsite-footer__meta">
-          <span>Developer contact: {theme.supportEmail}</span>
-        </p>
+        {theme.supportEmail && (
+          <p className="experience-microsite-footer__meta">
+            <span>Developer contact: {theme.supportEmail}</span>
+          </p>
+        )}
       </div>
-      <nav className="experience-microsite-footer__nav" aria-label={`${appName} legal and site links`}>
+      <nav className="experience-microsite-footer__nav" aria-label={`${appName} policy and directory links`}>
         {theme.appLegalSlug ? (
           <>
             <Link to={`/privacy/${theme.appLegalSlug}/`} data-microsite-footer-link="privacy">
@@ -46,7 +48,7 @@ export function ExperienceMicroSiteFooter({
           </>
         )}
         <Link to="/experiences/" data-microsite-footer-link="directory">
-          All App Experiences
+          Browse all Experiences
         </Link>
       </nav>
     </footer>

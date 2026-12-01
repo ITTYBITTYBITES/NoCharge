@@ -410,7 +410,8 @@ try {
           assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index,follow', 'Terms is indexable after the recorded content approval');
           await page.getByRole('heading', { name: 'Android apps are not covered by these website terms', exact: true }).waitFor({ state: 'visible' });
           assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, 'Terms contains no Shop or store handoff');
-          assert.ok((await page.locator('.page-intro__lead').innerText()).includes('static Experience showcases'), 'the Terms lead describes the Experience pages as static showcases');
+          const termsLead = await page.locator('.page-intro__lead').innerText();
+          assert.ok(termsLead.includes('local HTML5 Experience') && termsLead.includes('static Android release showcases'), 'the Terms lead distinguishes the local HTML5 game from static Android showcases');
         }
         if (route.path === '/shop/') {
           assert.equal(await page.locator('[data-shop-status="hidden"]').count(), 1, 'the direct Shop route remains accessible in a hidden state');
@@ -543,13 +544,14 @@ try {
 
         currentRoute = '/arcade/ (category filtering)';
         await page.goto(pathWithEvent('/arcade/'), { waitUntil: 'domcontentloaded' });
-        await page.locator('.catalog-card').first().waitFor({ state: 'visible' });
-        assert.equal(await page.locator('.catalog-card').count(), 28, 'Arcade directory lists ten baseline games and eighteen Phase 4C rebuilds');
+        const arcadeDirectoryCards = page.locator('.catalog-directory .catalog-card');
+        await arcadeDirectoryCards.first().waitFor({ state: 'visible' });
+        assert.equal(await arcadeDirectoryCards.count(), 28, 'the Arcade directory lists ten baseline games and eighteen Phase 4C rebuilds, separate from five flagship cards');
         await page.locator('select[aria-label="Filter by category"]').selectOption({ label: 'Puzzle' });
-        assert.equal(await page.locator('.catalog-card').count(), 3, 'Puzzle filter returns Pattern Pairs, Lights Out, and Twenty Forty-Eight');
-        assert.ok((await page.locator('.catalog-card h3').allInnerTexts()).some((title) => title.includes('Lights Out')), 'category filter includes a rebuilt logic game');
+        assert.equal(await arcadeDirectoryCards.count(), 3, 'Puzzle filter returns Pattern Pairs, Lights Out, and Twenty Forty-Eight');
+        assert.ok((await arcadeDirectoryCards.locator('h3').allInnerTexts()).some((title) => title.includes('Lights Out')), 'category filter includes a rebuilt logic game');
         await page.locator('select[aria-label="Filter by category"]').selectOption('all');
-        assert.equal(await page.locator('.catalog-card').count(), 28, 'resetting the category filter restores all published Arcade entries');
+        assert.equal(await arcadeDirectoryCards.count(), 28, 'resetting the category filter restores all published Arcade directory entries');
         interactionChecks += 1;
 
         currentRoute = '/arcade/categories/puzzle/';
@@ -591,6 +593,12 @@ try {
         await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).waitFor({ state: 'visible' });
         await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).click();
         await page.locator('.detail-header h1').getByText('Barn Road Chronicles: Act 1', { exact: true }).waitFor({ state: 'visible' });
+        const barnRoadFrame = page.frameLocator('iframe.barn-road-game__frame');
+        await barnRoadFrame.locator('#game-viewport').waitFor({ state: 'visible' });
+        await page.waitForLoadState('networkidle');
+        assert.equal(await barnRoadFrame.locator('.scene-view').count(), 5, 'the search result opens the same-origin local BRC game with all five scenes');
+        assert.equal(await page.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the local same-origin game frame does not trigger a false shell-window blur pause');
+        assert.equal(await barnRoadFrame.locator('body.runtime-paused').count(), 0, 'the local game is not covered by a false pause overlay on initial load');
         interactionChecks += 1;
 
         currentRoute = '/arcade/pattern-pairs/ (game interaction)';
@@ -977,8 +985,8 @@ try {
         assert.equal(await page.locator('.phase4c-nonogram-cell.mark-1').count(), 1, 'Nonogram supports a labeled large-grid coordinate control');
         await verifyArcadePauseResume(page, 'Nonogram', true);
         await page.getByRole('button', { name: 'Reset to seeded start' }).click();
-        assert.equal(await page.locator('.phase4c-nonogram-cell').count(), 25, 'Nonogram reset returns to the deterministic five-by-five opening');
-        assert.equal(await page.getByRole('button', { name: '5 by 5' }).getAttribute('aria-pressed'), 'true', 'Nonogram reset restores its default puzzle size');
+        assert.equal(await page.locator('.phase4c-nonogram-cell').count(), 100, 'Nonogram reset returns to the deterministic opening for the selected 10 by 10 puzzle');
+        assert.equal(await page.getByRole('button', { name: '10 by 10' }).getAttribute('aria-pressed'), 'true', 'Nonogram reset preserves the selected puzzle size');
         interactionChecks += 1;
 
         currentRoute = '/arcade/pass-the-picture/ (direct canvas turns and local export)';

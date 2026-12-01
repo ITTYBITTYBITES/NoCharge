@@ -37,6 +37,7 @@ export type InteractiveModuleId =
   | 'draft-game'
   | 'coos-joint-coffee-idle'
   | 'two-second-witness'
+  | 'barn-road-chronicles'
   | 'word-counter'
   | 'json-workbench'
   | 'contrast-checker'
@@ -206,7 +207,8 @@ export interface InteractiveExperienceItem extends ExperienceItemBase {
   presentation?: 'interactive-demo';
   moduleId:
     | 'coos-joint-coffee-idle'
-    | 'two-second-witness';
+    | 'two-second-witness'
+    | 'barn-road-chronicles';
   moduleLoader: InteractiveModuleLoader;
   instructions: string;
   controls: readonly string[];

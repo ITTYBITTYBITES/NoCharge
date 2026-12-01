@@ -15,7 +15,6 @@ const baseRoutes = [
 const staticShowcaseRoutes = new Set([
   '/experiences/coosjoint/',
   '/experiences/twosecondwitness/',
-  '/experiences/barn-road-chronicles/',
 ]);
 const staticEditorialRoutes = new Set(['/experiences/profivue/', '/experiences/rideside/']);
 const staticExperienceRoutes = new Set([...staticShowcaseRoutes, ...staticEditorialRoutes]);
@@ -46,7 +45,10 @@ async function collectPrerenderedRoutes(directory) {
     if (entry.isDirectory()) routes.push(...await collectPrerenderedRoutes(entryPath));
     else if (entry.isFile() && entry.name === 'index.html') {
       const relativeDirectory = path.relative(dist, path.dirname(entryPath));
-      routes.push(!relativeDirectory || relativeDirectory === '.' ? '/' : `/${relativeDirectory.split(path.sep).join('/')}/`);
+      const normalizedDirectory = relativeDirectory.split(path.sep).join('/');
+      // This is a locally served game payload, not an app prerender route.
+      if (normalizedDirectory === 'experiences/barn-road-chronicles/game') continue;
+      routes.push(!relativeDirectory || relativeDirectory === '.' ? '/' : `/${normalizedDirectory}/`);
     }
   }
   return routes;
@@ -182,9 +184,19 @@ try {
                 await article.locator(`[data-experience-showcase="${slug}"][data-static-experience="true"][data-nocharge-demo="absent"]`).waitFor({ state: 'visible' });
               }
               assert.equal(await page.locator('.interactive-module, .interactive-viewport, [data-demo]').count(), 0,
-                `${route} remains a static showcase/editorial page rather than a loaded demo`);
+                `${route} remains a static Android showcase/editorial page rather than a loaded demo`);
             } else {
               await page.locator('.interactive-module').waitFor({ state: 'visible' });
+              if (route === '/experiences/barn-road-chronicles/') {
+                const article = page.locator('article[data-experience-page="interactive-demo"]');
+                assert.equal(await article.getAttribute('data-h5-candidate-status'), 'deferred', 'BRC stays a deferred-only H5 Games Ads candidate');
+                assert.equal(await article.locator('[data-ad-slot], [data-h5-game-id], [data-h5-ad-slot]').count(), 0, 'BRC has no advertising placement or provider runtime');
+                const gameFrame = page.frameLocator('iframe.barn-road-game__frame');
+                await gameFrame.locator('#game-viewport').waitFor({ state: 'visible' });
+                await gameFrame.locator(`html[data-theme="${mode}"]`).waitFor({ state: 'attached' });
+                assert.equal(await gameFrame.locator('.scene-view').count(), 5, 'the local BRC game has all five scenes in every seasonal theme');
+                assert.equal(await gameFrame.locator('html').getAttribute('data-theme'), mode, 'the selected light/dark theme reaches the local BRC frame');
+              }
             }
           }
 
