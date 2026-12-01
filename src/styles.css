@@ -924,18 +924,18 @@ svg { display: block; }
 .barn-road-game__reward .button { min-height: 42px; white-space: nowrap; }
 .barn-road-game__reward-status { grid-column: 1 / -1; min-height: 16px; margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.5; }
 .barn-road-game__frame-shell { min-width: 0; overflow: hidden; border: 1px solid var(--border-medium); border-radius: 16px; background: #06080c; box-shadow: 0 14px 36px rgba(20, 22, 25, .16); }
-.barn-road-game__frame { display: block; width: 100%; height: min(78dvh, 900px); min-height: 560px; border: 0; background: #06080c; }
+.brc-native-root { position: relative; display: block; width: 100%; height: min(78dvh, 900px); min-height: 560px; overflow: hidden; }
 .barn-road-game__runtime-note { margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.6; }
 @media (max-width: 760px) {
   .barn-road-game__console { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .barn-road-game__frame { height: min(76dvh, 820px); min-height: 540px; }
+  .brc-native-root { height: min(76dvh, 820px); min-height: 540px; }
 }
 @media (max-width: 520px) {
   .barn-road-game { gap: 12px; padding: 12px; border-radius: 14px; }
   .barn-road-game__reward { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .barn-road-game__reward .button { width: 100%; }
   .barn-road-game__frame-shell { margin-inline: -1px; border-radius: 12px; }
-  .barn-road-game__frame { height: min(72dvh, 760px); min-height: 520px; }
+  .brc-native-root { height: min(72dvh, 760px); min-height: 520px; }
 }
 .module-loading, .module-error { padding: 28px; border: 1px dashed var(--border-strong); border-radius: 16px; background: var(--surface-muted); color: var(--text-secondary); font-size: 13px; }
 .module-error strong { display: block; color: var(--ink); }

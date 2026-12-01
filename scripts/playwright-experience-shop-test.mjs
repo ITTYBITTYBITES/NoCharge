@@ -311,22 +311,19 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
   assert.equal(await article.locator('[data-app-legal-links], [data-app-legal-link], [data-ad-slot], [data-h5-game-id], [data-h5-ad-slot]').count(), 0,
     'BRC has no Android-specific legal route, display-ad slot, or H5 ad placement');
   assert.equal(await article.locator('.experience-documentation h2').count() >= 5, true, 'BRC documents its local game and Act I');
-  assert.equal(await article.locator('iframe.barn-road-game__frame').count(), 1, 'BRC embeds one same-origin local game frame');
-  const frame = page.locator('iframe.barn-road-game__frame');
-  assert.equal(await frame.getAttribute('src'), '/experiences/barn-road-chronicles/game/index.html', 'the iframe source is the local production game document');
-  assert.equal(await frame.getAttribute('title'), 'Barn Road Chronicles: Act 1 — local browser game', 'the game frame has an accessible title');
-  assert.equal(await article.locator('.barn-road-game__frame-shell[data-game-controls-separated="true"]').count(), 1, 'shell controls remain separate from the responsive game frame');
+  assert.equal(await article.locator('iframe').count(), 0, 'BRC contains no iframe');
+  assert.equal(await article.locator('.brc-native-root').count(), 1, 'BRC mounts the native game container directly');
+  assert.equal(await article.locator('.barn-road-game__frame-shell[data-game-controls-separated="true"]').count(), 1, 'shell controls remain separate from the responsive game container');
   const externalLinks = await article.locator('a[href^="https://"]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')));
   assert.deepEqual(externalLinks, ['https://ittybittybites.itch.io/barn-road-chronicles-act-1/'], 'the only external BRC link is the optional verified itch.io destination');
 
-  const game = page.frameLocator('iframe.barn-road-game__frame');
+  const game = article.locator('.brc-native-root');
   await game.locator('#game-viewport').waitFor({ state: 'visible' });
-  await game.locator(`html[data-theme="${mode}"]`).waitFor({ state: 'attached' });
   assert.equal(await game.locator('.scene-view').count(), 5, 'the supplied local game retains all five scenes');
   assert.equal(await game.locator('#game-viewport').getAttribute('data-view'), 'view-exterior', 'the game opens at Barn Gate');
-  assert.equal(await game.locator('html').getAttribute('data-theme'), mode, `the NoCharge ${mode} theme reaches the local game`);
-  assert.equal(await article.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the same-origin game frame does not trigger a false shell-window blur pause');
-  assert.equal(await game.locator('body.runtime-paused').count(), 0, 'the focused local game is not covered by a false pause overlay');
+  assert.equal(await page.locator('html').getAttribute('data-theme'), mode, `the NoCharge ${mode} theme is active on the native game`);
+  assert.equal(await article.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the native game does not trigger a false shell-window blur pause');
+  assert.equal(await article.locator('.brc-native-root.runtime-paused').count(), 0, 'the focused local game is not covered by a false pause overlay');
   assert.equal(await page.locator('iframe').count(), 1, 'no remote trailer or other iframe is mounted');
 
   if (exerciseGame) {
