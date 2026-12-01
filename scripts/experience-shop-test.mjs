@@ -235,7 +235,7 @@ try {
 
   const barnRoadHtml = await readFile(path.join(dist, 'experiences', 'barn-road-chronicles', 'index.html'), 'utf8');
   const barnRoadGameRoot = path.join(dist, 'experiences', 'barn-road-chronicles', 'game');
-  const barnRoadGameHtml = await readFile(path.join(barnRoadGameRoot, 'index.html'), 'utf8');
+  await assert.rejects(readFile(path.join(barnRoadGameRoot, 'index.html'), 'utf8'), { code: 'ENOENT' }, 'the standalone iframe wrapper HTML is removed');
   const barnRoadEntry = registry.getPublishedBySlug('experiences', 'barn-road-chronicles');
   assert.ok(experiencesHtml.includes('Barn Road Chronicles: Act 1') && experiencesHtml.includes('data-local-game="barn-road-chronicles"')
     && experiencesHtml.includes('Play Act 1'), 'the Experiences directory publishes a locally playable Barn Road Chronicles game card');
@@ -292,12 +292,14 @@ try {
     'assets/audio/narration/breaker-restore.mp3', 'assets/audio/narration/tarp-reveal.mp3',
     'assets/audio/narration/restore-50.mp3', 'assets/audio/narration/act1-finale.mp3',
   ];
+  const barnRoadNativeSource = await readFile(path.join(root, 'src', 'modules', 'experiences', 'barnRoadGameMarkup.ts'), 'utf8')
+    + await readFile(path.join(root, 'src', 'modules', 'experiences', 'initBarnRoadGame.js'), 'utf8');
   for (const assetPath of gameAssetPaths) {
-    assert.ok(barnRoadGameHtml.includes(assetPath), `local BRC document references ${assetPath}`);
+    assert.ok(barnRoadNativeSource.includes(`/experiences/barn-road-chronicles/game/${assetPath}`), `local BRC native module references ${assetPath}`);
     const asset = await readFile(path.join(barnRoadGameRoot, assetPath));
     assert.ok(asset.byteLength > 1_000, `local BRC asset is copied into the production build: ${assetPath}`);
   }
-  assert.doesNotMatch(barnRoadGameHtml, /data-fallback|https?:\/\/|<iframe\b|SpeechSynthesis|speechSynthesis|adsbygoogle|googlesyndication|doubleclick\.net|adsterra/iu,
+  assert.doesNotMatch(barnRoadNativeSource, /data-fallback|https?:\/\/|<iframe\b|SpeechSynthesis|speechSynthesis|adsbygoogle|googlesyndication|doubleclick\.net|adsterra/iu,
     'the local game bundle has no external fallbacks, speech service, remote iframe, or advertising provider');
 
   // Audit every rendered link on the directory and all five Experience routes,

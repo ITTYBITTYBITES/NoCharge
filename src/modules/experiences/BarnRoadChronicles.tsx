@@ -1,45 +1,37 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useArcadeGameRuntime } from '../arcade/ArcadeRuntimeProvider';
-
-const GAME_URL = '/experiences/barn-road-chronicles/game/index.html';
-type GameMessage = 'pause' | 'resume' | 'theme' | 'rewarded-clue';
-type GameTheme = 'light' | 'dark';
+import { barnRoadGameMarkup } from './barnRoadGameMarkup';
+import { initBarnRoadGame, type BrcGameController } from './initBarnRoadGame';
+import './barnRoadChroniclesGame.css';
 
 export default function BarnRoadChronicles() {
-  const frameRef = useRef<HTMLIFrameElement>(null);
+  const gameRootRef = useRef<HTMLDivElement>(null);
+  const controllerRef = useRef<BrcGameController | null>(null);
   const runtimePaused = useRef(false);
-  const [frameReady, setFrameReady] = useState(false);
+  const [gameReady, setGameReady] = useState(false);
   const [rewardPending, setRewardPending] = useState(false);
-  const [clueCount, setClueCount] = useState(0);
   const [rewardStatus, setRewardStatus] = useState('');
 
-  const postToGame = useCallback((type: GameMessage, value?: GameTheme) => {
-    const target = frameRef.current?.contentWindow;
-    if (!target) return;
-    target.postMessage(
-      { source: 'nocharge-brc-shell', type, ...(value ? { value } : {}) },
-      window.location.origin,
-    );
-  }, []);
+  const isRewardedAvailable = import.meta.env.DEV;
 
   const runtimeActions = useMemo(() => ({
     init() {},
     start() {
-      postToGame(runtimePaused.current ? 'pause' : 'resume');
+      controllerRef.current?.setRuntimePaused(runtimePaused.current);
     },
     pause() {
       runtimePaused.current = true;
-      postToGame('pause');
+      controllerRef.current?.setRuntimePaused(true);
     },
     resume() {
       runtimePaused.current = false;
-      postToGame('resume');
+      controllerRef.current?.setRuntimePaused(false);
     },
     destroy() {
       runtimePaused.current = true;
-      postToGame('pause');
+      controllerRef.current?.setRuntimePaused(true);
     },
-  }), [postToGame]);
+  }), []);
   const runtime = useArcadeGameRuntime(runtimeActions);
 
   useEffect(() => {
@@ -47,36 +39,38 @@ export default function BarnRoadChronicles() {
   }, [runtime.begin]);
 
   useEffect(() => {
-    const sendTheme = () => {
-      const theme: GameTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-      postToGame('theme', theme);
-    };
-    sendTheme();
-    const observer = new MutationObserver(sendTheme);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    return () => observer.disconnect();
-  }, [postToGame]);
+    const rootEl = gameRootRef.current;
+    if (!rootEl) return;
 
-  const onGameLoaded = useCallback(() => {
-    setFrameReady(true);
-    const theme: GameTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-    postToGame('theme', theme);
-    postToGame(runtimePaused.current ? 'pause' : 'resume');
-  }, [postToGame]);
+    const controller = initBarnRoadGame(rootEl);
+    controllerRef.current = controller;
+    controller.setRuntimePaused(runtimePaused.current);
+    setGameReady(true);
+
+    return () => {
+      controller.destroy();
+      controllerRef.current = null;
+      setGameReady(false);
+    };
+  }, []);
 
   const requestClue = useCallback(async () => {
-    if (!frameReady || rewardPending) return;
+    if (!gameReady || rewardPending || !isRewardedAvailable) return;
     setRewardPending(true);
     setRewardStatus('Checking whether an optional reward is available…');
     let granted = false;
     try {
       await runtime.requestRewardedBreak('field-clue', () => {
         granted = true;
-        setClueCount((count) => count + 1);
-        setRewardStatus(import.meta.env.DEV
-          ? 'Preview reward viewed. A field clue is unlocked.'
-          : 'Reward view complete. A field clue is unlocked.');
-        postToGame('rewarded-clue');
+        setRewardStatus('Preview reward viewed. A field clue is unlocked.');
+        const controller = controllerRef.current;
+        if (controller) {
+          if (runtimePaused.current) {
+            controller.pendingRewardClue = true;
+          } else {
+            controller.revealRewardClue();
+          }
+        }
       });
     } finally {
       setRewardPending(false);
@@ -84,7 +78,7 @@ export default function BarnRoadChronicles() {
         setRewardStatus('Rewarded clues are unavailable right now; no clue was unlocked.');
       }
     }
-  }, [frameReady, postToGame, rewardPending, runtime]);
+  }, [gameReady, isRewardedAvailable, rewardPending, runtime]);
 
   return (
     <div className="interactive-module barn-road-game" data-barn-road-game="local-build">
@@ -96,35 +90,37 @@ export default function BarnRoadChronicles() {
         </div>
         <div className="barn-road-game__reward" data-reward-action="explicit-click-only">
           <div>
-            <p className="barn-road-game__reward-label">Optional field clue</p>
+            <p className="barn-road-game__reward-label">Need a Field Clue?</p>
             <p className="barn-road-game__reward-copy">
-              Only this button can request a clue. No live ad network is enabled; development may simulate a completed reward view, while production grants nothing when the provider is inactive.
+              {isRewardedAvailable
+                ? "Stuck on Silas's trail? Watch a short optional ad to uncover one extra hint for your current scene. No ads ever play automatically."
+                : "Stuck on Silas's trail? Optional video-reward clues are unlocking soon—every scene is 100% solvable on your own."}
             </p>
           </div>
-          <button
-            className="button button--secondary"
-            type="button"
-            onClick={() => void requestClue()}
-            disabled={!frameReady || rewardPending}
-            aria-describedby="barn-road-clue-status"
-          >
-            {rewardPending ? 'Checking reward…' : clueCount > 0 ? 'Ask for another clue' : 'Request a clue'}
-          </button>
-          <p id="barn-road-clue-status" className="barn-road-game__reward-status" role="status" aria-live="polite">
-            {rewardStatus || (frameReady ? 'Clues are optional. The game is playable without them.' : 'Loading the local game…')}
-          </p>
+          {isRewardedAvailable && (
+            <button
+              className="button button--secondary"
+              type="button"
+              onClick={() => void requestClue()}
+              disabled={!gameReady || rewardPending}
+              aria-describedby="barn-road-clue-status"
+            >
+              {rewardPending ? 'Checking reward…' : 'Watch Ad for a Clue'}
+            </button>
+          )}
+          {rewardStatus && (
+            <p id="barn-road-clue-status" className="barn-road-game__reward-status" role="status" aria-live="polite">
+              {rewardStatus}
+            </p>
+          )}
         </div>
       </section>
 
       <div className="barn-road-game__frame-shell" data-game-controls-separated="true">
-        <iframe
-          ref={frameRef}
-          className="barn-road-game__frame"
-          src={GAME_URL}
-          title="Barn Road Chronicles: Act 1 — local browser game"
-          loading="eager"
-          onLoad={onGameLoaded}
-          allowFullScreen
+        <div
+          ref={gameRootRef}
+          className="brc-native-root"
+          dangerouslySetInnerHTML={{ __html: barnRoadGameMarkup }}
         />
       </div>
       <p className="barn-road-game__runtime-note">

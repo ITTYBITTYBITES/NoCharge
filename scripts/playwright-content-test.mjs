@@ -593,12 +593,13 @@ try {
         await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).waitFor({ state: 'visible' });
         await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).click();
         await page.locator('.detail-header h1').getByText('Barn Road Chronicles: Act 1', { exact: true }).waitFor({ state: 'visible' });
-        const barnRoadFrame = page.frameLocator('iframe.barn-road-game__frame');
-        await barnRoadFrame.locator('#game-viewport').waitFor({ state: 'visible' });
+        assert.equal(await page.locator('iframe').count(), 0, 'the BRC page contains no iframe');
+        const barnRoadRoot = page.locator('.brc-native-root');
+        await barnRoadRoot.locator('#game-viewport').waitFor({ state: 'visible' });
         await page.waitForLoadState('networkidle');
-        assert.equal(await barnRoadFrame.locator('.scene-view').count(), 5, 'the search result opens the same-origin local BRC game with all five scenes');
-        assert.equal(await page.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the local same-origin game frame does not trigger a false shell-window blur pause');
-        assert.equal(await barnRoadFrame.locator('body.runtime-paused').count(), 0, 'the local game is not covered by a false pause overlay on initial load');
+        assert.equal(await barnRoadRoot.locator('.scene-view').count(), 5, 'the search result opens the native local BRC game with all five scenes');
+        assert.equal(await page.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the native local game does not trigger a false shell-window blur pause');
+        assert.equal(await page.locator('.brc-native-root.runtime-paused').count(), 0, 'the local game is not covered by a false pause overlay on initial load');
         interactionChecks += 1;
 
         currentRoute = '/arcade/pattern-pairs/ (game interaction)';
