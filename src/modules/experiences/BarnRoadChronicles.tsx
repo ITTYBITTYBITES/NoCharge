@@ -103,7 +103,7 @@ export default function BarnRoadChronicles() {
               type="button"
               onClick={() => void requestClue()}
               disabled={!gameReady || rewardPending}
-              aria-describedby="barn-road-clue-status"
+              aria-describedby={rewardStatus ? 'barn-road-clue-status' : undefined}
             >
               {rewardPending ? 'Checking reward…' : 'Watch Ad for a Clue'}
             </button>
@@ -120,6 +120,7 @@ export default function BarnRoadChronicles() {
         <div
           ref={gameRootRef}
           className="brc-native-root"
+          data-dev-nav={import.meta.env.DEV ? 'true' : undefined}
           dangerouslySetInnerHTML={{ __html: barnRoadGameMarkup }}
         />
       </div>

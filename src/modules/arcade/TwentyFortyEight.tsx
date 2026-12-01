@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent, PointerEvent } from 'react';
+import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
 import { useLocalArcadeAudio } from './useLocalArcadeAudio';
 import { readSliceRecords, updateSliceRecords } from './game-storage';
@@ -7,7 +7,11 @@ import { readSliceRecords, updateSliceRecords } from './game-storage';
 const SIDE = 4;
 const INITIAL_SEED = 0x2048cafe;
 export type Direction = 'up' | 'down' | 'left' | 'right';
-type MoveResult = { board: number[]; gained: number; changed: boolean };
+export interface CellMoveMeta {
+  steps: number;
+  merged: boolean;
+}
+type MoveResult = { board: number[]; gained: number; changed: boolean; cellMeta: CellMoveMeta[] };
 type BreakEvent = { outcome: 'loss'; round: number };
 
 export function startingBoard(): number[] {
@@ -17,25 +21,35 @@ export function startingBoard(): number[] {
   return board;
 }
 
-function collapseLine(line: number[]): { values: number[]; gained: number } {
-  const tiles = line.filter((tile) => tile > 0);
+function collapseLine(line: number[]): { values: number[]; gained: number; meta: CellMoveMeta[] } {
+  const nonZero: Array<{ value: number; from: number }> = [];
+  for (let index = 0; index < line.length; index += 1) {
+    if (line[index]! > 0) nonZero.push({ value: line[index]!, from: index });
+  }
   const merged: number[] = [];
+  const meta: CellMoveMeta[] = Array.from({ length: SIDE }, () => ({ steps: 0, merged: false }));
   let gained = 0;
-  for (let index = 0; index < tiles.length; index += 1) {
-    if (tiles[index] === tiles[index + 1]) {
-      const value = tiles[index]! * 2;
+  for (let index = 0; index < nonZero.length; index += 1) {
+    const current = nonZero[index]!;
+    const next = nonZero[index + 1];
+    const dest = merged.length;
+    if (next !== undefined && current.value === next.value) {
+      const value = current.value * 2;
       merged.push(value);
+      meta[dest] = { steps: Math.max(1, next.from - dest), merged: true };
       gained += value;
       index += 1;
     } else {
-      merged.push(tiles[index]!);
+      merged.push(current.value);
+      meta[dest] = { steps: Math.max(0, current.from - dest), merged: false };
     }
   }
-  return { values: [...merged, ...Array.from({ length: SIDE - merged.length }, () => 0)], gained };
+  return { values: [...merged, ...Array.from({ length: SIDE - merged.length }, () => 0)], gained, meta };
 }
 
 export function moveBoard(board: number[], direction: Direction): MoveResult {
   const next = [...board];
+  const cellMeta: CellMoveMeta[] = Array.from({ length: SIDE * SIDE }, () => ({ steps: 0, merged: false }));
   let gained = 0;
   for (let line = 0; line < SIDE; line += 1) {
     let indexes = direction === 'left' || direction === 'right'
@@ -44,9 +58,18 @@ export function moveBoard(board: number[], direction: Direction): MoveResult {
     if (direction === 'right' || direction === 'down') indexes = [...indexes].reverse();
     const collapsed = collapseLine(indexes.map((index) => board[index]!));
     gained += collapsed.gained;
-    indexes.forEach((index, position) => { next[index] = collapsed.values[position]!; });
+    indexes.forEach((index, position) => {
+      next[index] = collapsed.values[position]!;
+      cellMeta[index] = collapsed.meta[position]!;
+    });
   }
-  return { board: next, gained, changed: next.some((tile, index) => tile !== board[index]) };
+  const changed = next.some((tile, index) => tile !== board[index]);
+  return {
+    board: next,
+    gained,
+    changed,
+    cellMeta: changed ? cellMeta : Array.from({ length: SIDE * SIDE }, () => ({ steps: 0, merged: false })),
+  };
 }
 
 function nextRandom(seed: number): number {
@@ -92,15 +115,18 @@ function directionForKey(key: string): Direction | null {
 
 export default function TwentyFortyEight() {
   const [best, setBest] = useState(0);
-  const [highest, setHighest] = useState(0);
+  const [highest, setHighest] = useState(2);
   const [combo, setCombo] = useState(0);
-  const [motion, setMotion] = useState<{ direction: Direction; changed: number[]; spawned: number; merge: boolean } | null>(null);
+  const [newBestAchieved, setNewBestAchieved] = useState(false);
+  const [motion, setMotion] = useState<{ direction: Direction; cellMeta: CellMoveMeta[]; spawned: number; merge: boolean } | null>(null);
   const [assisted, setAssisted] = useState(false);
   const [undoUsed, setUndoUsed] = useState(false);
   const [gained, setGained] = useState(0);
   const revision = useRef(0);
+  const priorBestRef = useRef(0);
+  const celebratedBestRef = useRef(false);
   const snapshot = useRef<{ board: number[]; score: number; moves: number; seed: number; milestone: boolean } | null>(null);
-  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const [board, setBoard] = useState<number[]>(() => startingBoard());
   const [score, setScore] = useState(0);
   const [moves, setMoves] = useState(0);
@@ -118,10 +144,12 @@ export default function TwentyFortyEight() {
   const reset = useCallback(() => {
     revision.current += 1;
     snapshot.current = null;
+    celebratedBestRef.current = false;
     setAssisted(false);
     setUndoUsed(false);
     setGained(0);
     setCombo(0);
+    setNewBestAchieved(false);
     setMotion(null);
     setBoard(startingBoard());
     setScore(0);
@@ -138,15 +166,27 @@ export default function TwentyFortyEight() {
   }, []);
   const start = useCallback(() => {
     reset();
+    try {
+      priorBestRef.current = readSliceRecords(window.localStorage).best;
+    } catch {
+      priorBestRef.current = best;
+    }
     setStarted(true);
     setMessage('Run started. Slide in any direction.');
-  }, [reset]);
+  }, [best, reset]);
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); audio.pause(); }, [audio.pause]);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); audio.resume(); }, [audio.resume]);
   const runtime = useArcadeGameRuntime({ init: reset, start, pause, resume, destroy: audio.destroy });
 
   useEffect(() => {
-    try { const records = readSliceRecords(window.localStorage); setBest(records.best); setHighest(records.highest); } catch { /* Storage can be unavailable. */ }
+    try {
+      const records = readSliceRecords(window.localStorage);
+      priorBestRef.current = records.best;
+      setBest(records.best);
+      setHighest(Math.max(2, records.highest));
+    } catch {
+      /* Storage can be unavailable. */
+    }
   }, []);
 
   useEffect(() => {
@@ -170,20 +210,47 @@ export default function TwentyFortyEight() {
     randomState.current = spawned.randomState;
     const nextMoves = moves + 1;
     const nextScore = score + result.gained;
+    const nextCombo = result.gained ? combo + 1 : 0;
+    const spawnedIndex = spawned.board.findIndex((tile, index) => tile !== result.board[index]);
+    const highestMerged = result.cellMeta.reduce((max, meta, idx) => (meta.merged ? Math.max(max, result.board[idx]!) : max), 0);
+
     setBoard(spawned.board);
     setMoves(nextMoves);
     setScore(nextScore);
     setGained(result.gained);
-    setCombo(result.gained ? combo + 1 : 0);
-    setMotion({ direction, changed: result.board.flatMap((tile, index) => tile && tile !== board[index] ? [index] : []), spawned: spawned.board.findIndex((tile, index) => tile !== result.board[index]), merge: result.gained > 0 });
-    const newBest = !assisted && nextScore > best;
+    setCombo(nextCombo);
+    setMotion({
+      direction,
+      cellMeta: result.cellMeta,
+      spawned: spawnedIndex,
+      merge: result.gained > 0,
+    });
+
     const nextHighest = Math.max(...spawned.board);
+    let beatPriorBest = false;
     if (!assisted) {
-      setBest(Math.max(best, nextScore)); setHighest(Math.max(highest, nextHighest));
+      if (priorBestRef.current > 0 && nextScore > priorBestRef.current && !celebratedBestRef.current) {
+        celebratedBestRef.current = true;
+        beatPriorBest = true;
+        setNewBestAchieved(true);
+      }
+      setBest(Math.max(best, nextScore));
+      setHighest(Math.max(highest, nextHighest));
       try { updateSliceRecords(window.localStorage, { best: nextScore, highest: nextHighest }); } catch { /* Storage can be unavailable. */ }
     }
-    audio.play(result.gained ? 260 + Math.min(12, Math.log2(result.gained)) * 35 : 200);
-    if (newBest && best > 0) { audio.play(660, .12); audio.play(880, .24); }
+
+    if (beatPriorBest) {
+      audio.play(523.25, 0, 0.12, 'triangle');
+      audio.play(659.25, 0.08, 0.13, 'triangle');
+      audio.play(783.99, 0.17, 0.2, 'triangle');
+    } else if (result.gained > 0) {
+      const tier = Math.max(2, Math.log2(highestMerged || 4));
+      const rootFreq = Math.min(784, Math.round(230 * (2 ** ((tier - 2) / 6)) + nextCombo * 12));
+      audio.play(rootFreq, 0, 0.11, 'triangle');
+      audio.play(Math.round(rootFreq * 1.498), 0.045, 0.13, 'sine');
+    } else {
+      audio.play(196, 0, 0.06, 'triangle');
+    }
 
     const crossedMilestone = !milestoneReached && spawned.board.some((tile) => tile >= 2048);
     if (crossedMilestone) setMilestoneReached(true);
@@ -206,15 +273,16 @@ export default function TwentyFortyEight() {
   };
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== 'touch' || !started || paused || gameOver) return;
-    touchStart.current = { x: event.clientX, y: event.clientY };
-    event.currentTarget.setPointerCapture(event.pointerId);
+    if (!started || paused || gameOver || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    pointerStart.current = { x: event.clientX, y: event.clientY };
+    try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* Synthetic pointer events may not capture. */ }
   };
   const handlePointerUp = (event: PointerEvent<HTMLDivElement>) => {
-    const start = touchStart.current;
-    touchStart.current = null;
-    if (!start) return;
-    const dx = event.clientX - start.x; const dy = event.clientY - start.y;
+    const startPoint = pointerStart.current;
+    pointerStart.current = null;
+    if (!startPoint) return;
+    const dx = event.clientX - startPoint.x;
+    const dy = event.clientY - startPoint.y;
     const direction = directionForSwipe(dx, dy);
     if (direction) slide(direction);
   };
@@ -222,13 +290,27 @@ export default function TwentyFortyEight() {
     const saved = snapshot.current;
     if (!saved || undoUsed) return;
     const expectedRevision = revision.current;
-    void runtime.requestRewardedBreak('undo-last-move', () => {
+    const placement = gameOver ? 'second-chance-undo' : 'undo-last-move';
+    void runtime.requestRewardedBreak(placement, () => {
       if (revision.current !== expectedRevision) return;
       revision.current += 1;
-      setBoard(saved.board); setScore(saved.score); setMoves(saved.moves); randomState.current = saved.seed;
-      setMilestoneReached(saved.milestone); setMotion(null); setCombo(0); setGained(0); setGameOver(false); setPendingBreak(null); reported.current = false;
-      setAssisted(true); setUndoUsed(true); snapshot.current = null;
-      setMessage('Last move restored. This run is assisted.');
+      setBoard(saved.board);
+      setScore(saved.score);
+      setMoves(saved.moves);
+      randomState.current = saved.seed;
+      setMilestoneReached(saved.milestone);
+      setMotion(null);
+      setCombo(0);
+      setGained(0);
+      setGameOver(false);
+      setPendingBreak(null);
+      reported.current = false;
+      setAssisted(true);
+      setUndoUsed(true);
+      snapshot.current = null;
+      audio.play(392, 0, 0.1, 'triangle');
+      audio.play(523.25, 0.07, 0.14, 'triangle');
+      setMessage('Last move restored. This run is assisted; unassisted records stay unchanged.');
     });
   };
 
@@ -242,20 +324,58 @@ export default function TwentyFortyEight() {
   return (
     <div className="interactive-module game-module arcade-twenty-forty-eight" data-game-state={paused ? 'paused' : gameOver ? 'game-over' : started ? 'playing' : 'idle'}>
       <div className="module-scoreboard" aria-label="Twenty Forty-Eight score">
-        <div><span>Score</span><output aria-label="Score">{score}</output></div>
-        <div><span>Best score</span><output>{best}</output></div>
-        <div><span>Highest tile</span><output>{highest}</output></div>
+        <div className="twenty-forty-eight-score-cell">
+          <span>Score</span>
+          <output aria-label="Score">{score}</output>
+          {gained > 0 && (
+            <span className="game-merge-feedback" aria-hidden="true" key={`${moves}-${gained}`}>
+              +{gained}{combo > 1 ? ` · ×${combo}` : ''}
+            </span>
+          )}
+        </div>
+        <div><span>Best score</span><output aria-label="Best score">{best}{newBestAchieved && !assisted ? ' ★' : ''}</output></div>
+        <div><span>Highest tile</span><output aria-label="Highest tile">{Math.max(highest, ...board)}</output></div>
         <div><span>Moves</span><output aria-label="Moves">{moves}</output></div>
-        <div><span>Milestone</span><output>{milestoneReached ? '2048 reached' : '2048'}</output></div>
+        <div><span>Milestone</span><output>{assisted ? 'Assisted' : milestoneReached ? '2048 reached' : '2048'}</output></div>
       </div>
       <p className="module-live-status" role="status" aria-live="polite">{paused ? 'Paused. The board and score are unchanged.' : message}</p>
       <div className="twenty-forty-eight-layout">
-        <div className="twenty-forty-eight-board" role="grid" aria-label="Twenty Forty-Eight 4 by 4 board. Focus here and use arrow keys or W A S D." tabIndex={0} onKeyDown={handleBoardKeyDown} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => { touchStart.current = null; }}>
-          {board.map((tile, index) => (
-            <div className={`twenty-forty-eight-cell${tile ? ` tile-${Math.min(tile, 4096)}` : ' is-empty'}${motion?.spawned === index ? ' tile-spawn' : motion?.changed.includes(index) ? ` tile-slide-${motion.direction}${motion.merge ? ' tile-merge' : ''}` : ''}`} role="gridcell" aria-label={`Row ${Math.floor(index / SIDE) + 1}, column ${index % SIDE + 1}, ${tile || 'empty'}`} key={`${index}-${motion && (motion.spawned === index || motion.changed.includes(index)) ? moves : 0}`}>
-              {tile > 0 ? tile : ''}
-            </div>
-          ))}
+        <div
+          className="twenty-forty-eight-board"
+          role="grid"
+          aria-label="Twenty Forty-Eight 4 by 4 board. Focus here and use arrow keys or W A S D."
+          tabIndex={0}
+          onKeyDown={handleBoardKeyDown}
+          onPointerDown={handlePointerDown}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => { pointerStart.current = null; }}
+        >
+          {board.map((tile, index) => {
+            const cellMotion = motion?.cellMeta[index];
+            const isSpawn = motion?.spawned === index;
+            const isMoved = Boolean(tile && cellMotion && (cellMotion.steps > 0 || cellMotion.merged));
+            const cellClasses = [
+              'twenty-forty-eight-cell',
+              tile ? `tile-${Math.min(tile, 4096)}` : 'is-empty',
+              isSpawn ? 'tile-spawn' : '',
+              !isSpawn && isMoved && motion ? `tile-slide-${motion.direction}` : '',
+              !isSpawn && cellMotion?.merged ? 'tile-merge' : '',
+            ].filter(Boolean).join(' ');
+            const cellStyle = !isSpawn && cellMotion && cellMotion.steps > 0
+              ? ({ '--slide-steps': String(cellMotion.steps) } as CSSProperties)
+              : undefined;
+            return (
+              <div
+                className={cellClasses}
+                style={cellStyle}
+                role="gridcell"
+                aria-label={`Row ${Math.floor(index / SIDE) + 1}, column ${index % SIDE + 1}, ${tile || 'empty'}`}
+                key={`${index}-${isSpawn || isMoved ? moves : 0}`}
+              >
+                {tile > 0 ? tile : ''}
+              </div>
+            );
+          })}
         </div>
         <div className="twenty-forty-eight-pad" role="group" aria-label="Slide the board">
           {movementButtons.map((item) => (
@@ -265,12 +385,14 @@ export default function TwentyFortyEight() {
           ))}
         </div>
       </div>
-      {gained > 0 && <p className="game-merge-feedback" aria-hidden="true" key={`${moves}-${gained}`}>+{gained}{combo > 1 ? ` · ${combo} merge streak` : ''}</p>}
-      {assisted && <p>Assisted run.</p>}
       <div className="module-actions">
         <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused}>{gameOver ? 'New run' : started ? 'Restart run' : 'Begin run'}</button>
         <button className="button button--secondary" type="button" aria-pressed={audio.enabled} onClick={audio.toggle} disabled={paused}>Sound {audio.enabled ? 'on' : 'off'}</button>
-        {import.meta.env.DEV && <button className="button button--secondary" type="button" onClick={requestUndo} disabled={paused || !snapshot.current || undoUsed}>Simulate reward: undo last move (no ad)</button>}
+        {import.meta.env.DEV && (
+          <button className="button button--secondary" type="button" onClick={requestUndo} disabled={paused || !snapshot.current || undoUsed}>
+            {gameOver ? 'Watch Ad for Second Chance' : 'Watch Ad to Undo Move'}
+          </button>
+        )}
         <p>Matching tiles merge once per slide. Reaching 2048 does not stop the run; no legal moves do.</p>
       </div>
     </div>

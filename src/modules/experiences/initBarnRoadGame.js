@@ -1,8 +1,10 @@
 export function initBarnRoadGame(rootEl) {
-    /* Keep every game timer frozen across an optional rewarded break. */
+    /* Keep every game timer frozen across an optional rewarded break without mutating global window timers. */
     var runtimePaused = false;
     var runtimeTimerRecords = new Map();
     var runtimeTimerId = 0;
+    var lifecycleAbort = new AbortController();
+    var lifecycleSignal = lifecycleAbort.signal;
     var nativeSetTimeout = window.setTimeout.bind(window);
     var nativeClearTimeout = window.clearTimeout.bind(window);
 
@@ -40,19 +42,20 @@ export function initBarnRoadGame(rootEl) {
       return record.id;
     }
 
-    window.setTimeout = function (callback, delay) {
+    var setTimeout = function (callback, delay) {
       return createRuntimeTimer(callback, delay, false, Array.prototype.slice.call(arguments, 2));
     };
-    window.setInterval = function (callback, delay) {
+    var setInterval = function (callback, delay) {
       return createRuntimeTimer(callback, delay, true, Array.prototype.slice.call(arguments, 2));
     };
-    window.clearTimeout = window.clearInterval = function (id) {
+    var clearTimeout = function (id) {
       var record = runtimeTimerRecords.get(id);
       if (!record) { nativeClearTimeout(id); return; }
       record.cancelled = true;
       if (record.nativeId !== null) nativeClearTimeout(record.nativeId);
       runtimeTimerRecords.delete(id);
     };
+    var clearInterval = clearTimeout;
 
     function pauseRuntimeTimers() {
       var now = performance.now();
@@ -74,7 +77,7 @@ export function initBarnRoadGame(rootEl) {
        PRODUCTION ENGINE — Phase 1
        Scene plates, vehicle art, postcard, and narration are served locally.
        ============================================================ */
-    (function BRC() {
+    return (function BRC() {
       'use strict';
 
       var STORAGE_KEY = 'brc_act1_state';
@@ -1228,9 +1231,9 @@ export function initBarnRoadGame(rootEl) {
           this.ctx = this.canvas.getContext('2d');
           this.resize();
           var self = this;
-          window.addEventListener('resize', function () { self.resize(); });
-          document.addEventListener('visibilitychange', function () { self.kick(); });
-          window.addEventListener('pageshow', function () { self.kick(); });
+          window.addEventListener('resize', function () { self.resize(); }, { signal: lifecycleSignal });
+          document.addEventListener('visibilitychange', function () { self.kick(); }, { signal: lifecycleSignal });
+          window.addEventListener('pageshow', function () { self.kick(); }, { signal: lifecycleSignal });
           this.kick();
         },
         resize: function () {
@@ -1987,8 +1990,8 @@ export function initBarnRoadGame(rootEl) {
           Narration.prime();
           if (window.FX) FX.kick();
         }
-        document.addEventListener('pointerdown', armUnlock, true);
-        document.addEventListener('touchstart', armUnlock, { capture: true, passive: true });
+        rootEl.addEventListener('pointerdown', armUnlock, { capture: true, signal: lifecycleSignal });
+        rootEl.addEventListener('touchstart', armUnlock, { capture: true, passive: true, signal: lifecycleSignal });
         document.getElementById('game-viewport').addEventListener('pointerdown', armUnlock);
         document.getElementById('btn-mute').addEventListener('click', function () {
           SoundEngine.toggleMute();
@@ -2030,8 +2033,8 @@ export function initBarnRoadGame(rootEl) {
           if (e.target.id === 'letter-root') hideLetter();
         });
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape' && document.getElementById('letter-root').classList.contains('open')) hideLetter();
-        });
+          if (e.key === 'Escape' && document.getElementById('letter-root')?.classList.contains('open')) hideLetter();
+        }, { signal: lifecycleSignal });
 
         document.getElementById('inspect-close').addEventListener('click', function () {
           setScrim('inspect-modal', false);
@@ -2191,14 +2194,14 @@ export function initBarnRoadGame(rootEl) {
             var hit = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
             z.classList.toggle('drop-hot', hit && z.getAttribute('data-drop') === dragState.id);
           });
-        });
+        }, { signal: lifecycleSignal });
         window.addEventListener('pointerup', function (e) {
           if (!dragState.id) return;
           if (dragState.active) dropItem(dragState.id, e.clientX, e.clientY);
           dragState.id = null;
           dragState.active = false;
           ghostOff();
-        });
+        }, { signal: lifecycleSignal });
 
         var stage = document.getElementById('postcard-stage');
         function onMagDown(e, src) {
@@ -2269,10 +2272,10 @@ export function initBarnRoadGame(rootEl) {
           hs.classList.toggle('is-open');
         });
 
-        window.addEventListener('resize', layoutScene);
+        window.addEventListener('resize', layoutScene, { signal: lifecycleSignal });
         window.addEventListener('orientationchange', function () {
           setTimeout(layoutScene, 120);
-        });
+        }, { signal: lifecycleSignal });
 
         document.querySelectorAll('.background-layer img, .overlay-asset').forEach(function (img) {
           if (img.complete) return;
@@ -2335,27 +2338,27 @@ export function initBarnRoadGame(rootEl) {
         window.addEventListener('pointermove', function (e) {
           if (!restorePainting) return;
           onRestoreMove(e, 'pointer');
-        });
+        }, { signal: lifecycleSignal });
         window.addEventListener('pointerup', function (e) {
           if (!restorePainting) return;
           onRestoreUp(e, 'pointer');
-        });
+        }, { signal: lifecycleSignal });
         window.addEventListener('pointercancel', function (e) {
           if (!restorePainting) return;
           onRestoreUp(e, 'pointer');
-        });
+        }, { signal: lifecycleSignal });
         window.addEventListener('touchmove', function (e) {
           if (!restorePainting) return;
           onRestoreMove(e, 'touch');
-        }, { passive: false });
+        }, { passive: false, signal: lifecycleSignal });
         window.addEventListener('touchend', function (e) {
           if (!restorePainting) return;
           onRestoreUp(e, 'touch');
-        }, { passive: false });
+        }, { passive: false, signal: lifecycleSignal });
         window.addEventListener('touchcancel', function (e) {
           if (!restorePainting) return;
           onRestoreUp(e, 'touch');
-        }, { passive: false });
+        }, { passive: false, signal: lifecycleSignal });
 
         bindPlayerNameModal();
         document.getElementById('btn-step-out').addEventListener('click', function () {
@@ -2616,8 +2619,9 @@ export function initBarnRoadGame(rootEl) {
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
       else init();
 
-      window.BRC = {
+      var brcController = {
         getState: function () { return GameState; },
+        pendingRewardClue: false,
         switchView: switchView,
         saveState: saveState,
         resetState: resetState,
@@ -2643,24 +2647,32 @@ export function initBarnRoadGame(rootEl) {
           } else {
             resumeRuntimeTimers();
             SoundEngine.resumeAfterRuntime();
-            if (document.getElementById('arrival-overlay').classList.contains('open')) runHeadlights();
-            if (window.BRC.pendingRewardClue) {
-              window.BRC.pendingRewardClue = false;
-              window.BRC.revealRewardClue();
+            if (document.getElementById('arrival-overlay')?.classList.contains('open')) runHeadlights();
+            if (brcController.pendingRewardClue) {
+              brcController.pendingRewardClue = false;
+              brcController.revealRewardClue();
             }
             FX.kick();
           }
         },
         destroy: function () {
-          window.BRC.setRuntimePaused(true);
+          brcController.setRuntimePaused(true);
+          lifecycleAbort.abort();
+          Narration.silence();
+          if (SoundEngine.ctx && SoundEngine.ctx.state !== 'closed') {
+            try { SoundEngine.ctx.close(); } catch (e) {}
+            SoundEngine.ctx = null;
+          }
           runtimeTimerRecords.forEach(function (record) {
             record.cancelled = true;
             if (record.nativeId !== null) nativeClearTimeout(record.nativeId);
           });
           runtimeTimerRecords.clear();
+          if (window.BRC === brcController) delete window.BRC;
         }
       };
 
-      return window.BRC;
+      window.BRC = brcController;
+      return brcController;
     })();
 }
