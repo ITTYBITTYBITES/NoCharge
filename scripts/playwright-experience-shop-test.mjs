@@ -311,6 +311,7 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
   assert.equal(await article.locator('[data-app-legal-links], [data-app-legal-link], [data-ad-slot], [data-h5-game-id], [data-h5-ad-slot]').count(), 0,
     'BRC has no Android-specific legal route, display-ad slot, or H5 ad placement');
   assert.equal(await article.locator('.experience-documentation h2').count() >= 5, true, 'BRC documents its local game and Act I');
+  await article.locator('.brc-native-root').waitFor({ state: 'visible' });
   assert.equal(await article.locator('iframe').count(), 0, 'BRC contains no iframe');
   assert.equal(await article.locator('.brc-native-root').count(), 1, 'BRC mounts the native game container directly');
   assert.equal(await article.locator('.barn-road-game__frame-shell[data-game-controls-separated="true"]').count(), 1, 'shell controls remain separate from the responsive game container');
@@ -324,23 +325,23 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
   assert.equal(await page.locator('html').getAttribute('data-theme'), mode, `the NoCharge ${mode} theme is active on the native game`);
   assert.equal(await article.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the native game does not trigger a false shell-window blur pause');
   assert.equal(await article.locator('.brc-native-root.runtime-paused').count(), 0, 'the focused local game is not covered by a false pause overlay');
-  assert.equal(await page.locator('iframe').count(), 1, 'no remote trailer or other iframe is mounted');
+  assert.equal(await page.locator('iframe').count(), 0, 'no remote trailer or other iframe is mounted');
 
   if (exerciseGame) {
-    await frame.scrollIntoViewIfNeeded();
+    await game.scrollIntoViewIfNeeded();
     const nameModal = game.locator('#player-name-modal');
     assert.equal(await nameModal.getAttribute('aria-hidden'), 'false', 'a new local save asks for an optional call sign');
     await game.locator('#player-name-input').fill('Scout');
     await game.locator('#btn-name-confirm').click();
-    await page.waitForFunction(() => document.querySelector('iframe.barn-road-game__frame')?.contentDocument?.querySelector('#player-name-modal')?.getAttribute('aria-hidden') === 'true');
-    const savedCallSign = await game.locator('body').evaluate(() => JSON.parse(localStorage.getItem('brc_act1_state') ?? '{}').playerName);
+    await page.waitForFunction(() => document.querySelector('.brc-native-root #player-name-modal')?.getAttribute('aria-hidden') === 'true');
+    const savedCallSign = await page.evaluate(() => JSON.parse(localStorage.getItem('brc_act1_state') ?? '{}').playerName);
     assert.equal(savedCallSign, 'Scout', 'the optional call sign is stored with the browser-local game progress');
     await game.locator('#btn-step-out.ready').click();
     assert.equal(await game.locator('#arrival-overlay').getAttribute('aria-hidden'), 'true', 'the player can step out of the optional arrival sequence');
     await game.locator('button[aria-label="Inspect Mailbox"]').click();
     await game.locator('#inspect-modal[aria-hidden="false"]').waitFor({ state: 'visible' });
     await game.locator('#btn-collect').click();
-    const savedInventory = await game.locator('body').evaluate(() => JSON.parse(localStorage.getItem('brc_act1_state') ?? '{}').inventory);
+    const savedInventory = await page.evaluate(() => JSON.parse(localStorage.getItem('brc_act1_state') ?? '{}').inventory);
     assert.deepEqual(savedInventory.map(({ id }) => id).sort(), ['magnifying-glass', 'postcard-1958'], 'collecting the mailbox loot persists the game state locally');
 
     await page.evaluate(() => {
@@ -348,19 +349,19 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
       document.dispatchEvent(new Event('visibilitychange'));
     });
     await page.locator('.arcade-runtime-provider[data-arcade-paused="true"]').waitFor({ state: 'attached' });
-    await game.locator('body.runtime-paused').waitFor({ state: 'visible' });
+    await article.locator('.brc-native-root.runtime-paused').waitFor({ state: 'visible' });
     await page.evaluate(() => {
       Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
       document.dispatchEvent(new Event('visibilitychange'));
       window.dispatchEvent(new Event('focus'));
     });
     await page.locator('.arcade-runtime-provider[data-arcade-paused="false"]').waitFor({ state: 'attached' });
-    await game.locator('body:not(.runtime-paused)').waitFor({ state: 'visible' });
+    await article.locator('.brc-native-root:not(.runtime-paused)').waitFor({ state: 'visible' });
 
-    const clueButton = page.getByRole('button', { name: 'Request a clue' });
-    await clueButton.click();
-    await page.waitForFunction(() => document.querySelector('#barn-road-clue-status')?.textContent?.includes('no clue was unlocked'));
-    assert.equal((await clueButton.innerText()).trim(), 'Request a clue', 'the inactive production adapter grants no clue');
+    const rewardCard = article.locator('.barn-road-game__reward');
+    assert.equal((await rewardCard.locator('.barn-road-game__reward-label').innerText()).trim(), 'Need a Field Clue?', 'BRC presents polished player-facing clue copy');
+    assert.ok((await rewardCard.locator('.barn-road-game__reward-copy').innerText()).includes('every scene is 100% solvable on your own'), 'production clue copy confirms every scene is solvable without ads');
+    assert.equal(await rewardCard.locator('button').count(), 0, 'the inactive production adapter exposes no ad button before H5 Ads approval');
     assert.ok(!(await game.locator('#pickup-toast').innerText()).includes('FIELD CLUE'), 'no field clue appears without a completed rewarded view');
   }
   brcInteractiveChecks += 1;

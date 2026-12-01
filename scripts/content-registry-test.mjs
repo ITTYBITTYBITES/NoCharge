@@ -576,7 +576,7 @@ try {
           && html.includes('href="/privacy/"') && html.includes('href="/terms/"'), `BRC footer links to general NoCharge policies only: ${page.path}`);
         assert.ok(!html.includes('/privacy/barn-road-chronicles/') && !html.includes('/terms/barn-road-chronicles/'), `BRC does not create an Android legal route: ${page.path}`);
         assert.ok(!html.includes('data-ad-slot=') && !html.includes('data-h5-game-id=') && !html.includes('data-h5-ad-slot='), `BRC has no ad placement or H5 ad runtime: ${page.path}`);
-        assert.ok(!/<iframe\b/iu.test(html), `BRC game iframe is mounted only after client hydration: ${page.path}`);
+        assert.ok(!/<iframe\b/iu.test(html), `BRC mounts natively with zero iframes: ${page.path}`);
         assert.ok(html.includes('How Act I Works') && !html.includes('data-youtube-trailer='), `BRC documents the actual Act I and has no remote trailer: ${page.path}`);
         const externalHrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gu)].map((match) => htmlEntities(match[1])).filter((href) => href.startsWith('https://'));
         assert.deepEqual(externalHrefs, [entry.itchIoUrl], `BRC renders only its verified creator-hosted destination: ${page.path}`);

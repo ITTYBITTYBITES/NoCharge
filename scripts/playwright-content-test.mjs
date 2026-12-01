@@ -772,6 +772,17 @@ try {
         await page.getByRole('button', { name: 'Restart run' }).click();
         assert.deepEqual(await page.locator('.twenty-forty-eight-cell').allInnerTexts(), initialTiles, 'restarting Twenty Forty-Eight restores the same seeded board');
         assert.equal(await page.locator('[aria-label="Score"]').innerText(), '0', 'restarting Twenty Forty-Eight clears score');
+        const soundToggle2048 = page.getByRole('button', { name: /^Sound (on|off)$/u });
+        await soundToggle2048.click();
+        assert.equal(await soundToggle2048.getAttribute('aria-pressed'), 'true', 'Twenty Forty-Eight procedural Web Audio toggle activates');
+        await page.locator('.twenty-forty-eight-board').focus();
+        await page.locator('.twenty-forty-eight-board').press('ArrowLeft');
+        await page.locator('.twenty-forty-eight-board').press('ArrowDown');
+        assert.ok(Number(await page.locator('[aria-label="Score"]').innerText()) >= 4, 'merging tiles awards points');
+        assert.equal(await page.locator('.game-merge-feedback').count(), 1, 'merge shows non-layout-shifting +points feedback');
+        const stored2048 = await page.evaluate(() => JSON.parse(localStorage.getItem('nocharge:arcade-slice-v1') ?? '{}'));
+        assert.ok(stored2048.best >= 4 && stored2048.highest >= 4, 'Twenty Forty-Eight persists Best Score and Highest Tile locally');
+        assert.doesNotMatch(await page.locator('.arcade-twenty-forty-eight').innerText(), /Simulate reward:/iu, 'Twenty Forty-Eight exposes zero raw diagnostic ad strings');
         interactionChecks += 1;
 
         currentRoute = '/arcade/word-loom/ (duplicate feedback, invalid guess, and pause)';
@@ -988,6 +999,24 @@ try {
         await page.getByRole('button', { name: 'Reset to seeded start' }).click();
         assert.equal(await page.locator('.phase4c-nonogram-cell').count(), 100, 'Nonogram reset returns to the deterministic opening for the selected 10 by 10 puzzle');
         assert.equal(await page.getByRole('button', { name: '10 by 10' }).getAttribute('aria-pressed'), 'true', 'Nonogram reset preserves the selected puzzle size');
+        await page.getByLabel('Choose Nonogram puzzle').selectOption('cross-5');
+        await page.getByRole('button', { name: 'Start game' }).click();
+        await page.getByRole('button', { name: 'Mark empty X' }).click();
+        await page.locator('.phase4c-nonogram-cell[data-nonogram-index="0"]').dispatchEvent('click', { detail: 0 });
+        assert.equal(await page.locator('.phase4c-nonogram-cell.mark-2').count(), 1, 'Mark empty X records empty mark');
+        await page.getByRole('button', { name: 'Fill' }).click();
+        for (const cellIdx of [2, 7, 10, 11, 12, 13, 14, 17, 22]) {
+          await page.locator(`.phase4c-nonogram-cell[data-nonogram-index="${cellIdx}"]`).dispatchEvent('click', { detail: 0 });
+        }
+        await page.locator('.nonogram-board.is-revealed').waitFor({ state: 'visible' });
+        assert.equal((await page.locator('.nonogram-reveal').innerText()).trim(), 'Picture complete: Cross!', 'solving Nonogram reveals pixel-art completion banner');
+        const revealColors = await page.locator('.nonogram-board.is-revealed .phase4c-nonogram-cell.mark-1').evaluateAll(
+          (els) => [...new Set(els.map((el) => el.style.getPropertyValue('--nonogram-cell-color').trim()).filter(Boolean))],
+        );
+        assert.ok(revealColors.length >= 2, 'completed Nonogram reveals multi-tone full-color pixel art');
+        const storedNonogram = await page.evaluate(() => JSON.parse(localStorage.getItem('nocharge:arcade-slice-v1') ?? '{}'));
+        assert.ok(Array.isArray(storedNonogram.completed) && storedNonogram.completed.includes('cross-5'), 'completed Nonogram puzzle ID persists locally');
+        assert.doesNotMatch(await nonogram.innerText(), /Simulate reward:/iu, 'Nonogram exposes zero raw diagnostic ad strings');
         interactionChecks += 1;
 
         currentRoute = '/arcade/pass-the-picture/ (direct canvas turns and local export)';

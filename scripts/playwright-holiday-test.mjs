@@ -122,43 +122,49 @@ try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   for (const mode of modes) {
     for (const viewport of viewports) {
-      const context = await browser.newContext({
-        viewport: { width: viewport.width, height: viewport.height },
-        colorScheme: mode,
-        timezoneId: 'America/New_York',
-        reducedMotion: 'reduce',
-      });
-      await context.addInitScript((theme) => {
-        try {
-          localStorage.setItem('nocharge-theme', theme);
-          localStorage.setItem('nocharge-seasonal-mode', 'auto');
-        } catch {
-          // Page assertions will expose a storage/bootstrap mismatch if blocked.
-        }
-      }, mode);
-      const page = await context.newPage();
-      page.setDefaultTimeout(8_000);
-      page.setDefaultNavigationTimeout(15_000);
-      let currentRoute = '';
-      let currentEvent = '';
-      let currentViewport = viewport.name;
-      let currentMode = mode;
-      page.on('pageerror', (error) => pageErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, message: error.message }));
-      page.on('console', (message) => {
-        if (message.type() === 'error') consoleErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, message: message.text() });
-      });
-      page.on('requestfailed', (request) => requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: request.url(), error: request.failure()?.errorText ?? 'unknown' }));
-      page.on('response', (response) => {
-        if (response.status() >= 400 && response.url().startsWith(origin)) {
-          requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: response.url(), error: `HTTP ${response.status()}` });
-        }
-      });
+      const eventQueue = [...events];
+      const workerCount = Math.min(4, eventQueue.length);
+      await Promise.all(Array.from({ length: workerCount }, async () => {
+        const context = await browser.newContext({
+          viewport: { width: viewport.width, height: viewport.height },
+          colorScheme: mode,
+          timezoneId: 'America/New_York',
+          reducedMotion: 'reduce',
+        });
+        await context.addInitScript((theme) => {
+          try {
+            localStorage.setItem('nocharge-theme', theme);
+            localStorage.setItem('nocharge-seasonal-mode', 'auto');
+          } catch {
+            // Page assertions will expose a storage/bootstrap mismatch if blocked.
+          }
+        }, mode);
+        const page = await context.newPage();
+        page.setDefaultTimeout(12_000);
+        page.setDefaultNavigationTimeout(20_000);
+        let currentRoute = '';
+        let currentEvent = '';
+        const currentViewport = viewport.name;
+        const currentMode = mode;
+        page.on('pageerror', (error) => pageErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, message: error.message }));
+        page.on('console', (message) => {
+          if (message.type() === 'error') consoleErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, message: message.text() });
+        });
+        page.on('requestfailed', (request) => requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: request.url(), error: request.failure()?.errorText ?? 'unknown' }));
+        page.on('response', (response) => {
+          if (response.status() >= 400 && response.url().startsWith(origin)) {
+            requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: response.url(), error: `HTTP ${response.status()}` });
+          }
+        });
 
-      for (const event of events) {
-        currentEvent = event.id;
-        modeViewportEventChecks += 1;
-        let eventTokenValues;
-        for (const route of routes) {
+        try {
+          while (eventQueue.length > 0) {
+            const event = eventQueue.shift();
+            if (!event) break;
+            currentEvent = event.id;
+            modeViewportEventChecks += 1;
+            let eventTokenValues;
+            for (const route of routes) {
           currentRoute = route;
           const url = new URL(route, origin);
           url.searchParams.set('previewEvent', event.id);
@@ -191,11 +197,11 @@ try {
                 const article = page.locator('article[data-experience-page="interactive-demo"]');
                 assert.equal(await article.getAttribute('data-h5-candidate-status'), 'deferred', 'BRC stays a deferred-only H5 Games Ads candidate');
                 assert.equal(await article.locator('[data-ad-slot], [data-h5-game-id], [data-h5-ad-slot]').count(), 0, 'BRC has no advertising placement or provider runtime');
-                const gameFrame = page.frameLocator('iframe.barn-road-game__frame');
-                await gameFrame.locator('#game-viewport').waitFor({ state: 'visible' });
-                await gameFrame.locator(`html[data-theme="${mode}"]`).waitFor({ state: 'attached' });
-                assert.equal(await gameFrame.locator('.scene-view').count(), 5, 'the local BRC game has all five scenes in every seasonal theme');
-                assert.equal(await gameFrame.locator('html').getAttribute('data-theme'), mode, 'the selected light/dark theme reaches the local BRC frame');
+                assert.equal(await page.locator('iframe').count(), 0, 'BRC mounts natively without any iframe');
+                const gameRoot = article.locator('.brc-native-root');
+                await gameRoot.locator('#game-viewport').waitFor({ state: 'visible' });
+                assert.equal(await gameRoot.locator('.scene-view').count(), 5, 'the local BRC game has all five scenes in every seasonal theme');
+                assert.equal(await page.locator('html').getAttribute('data-theme'), mode, 'the selected light/dark theme reaches the native BRC mount');
               }
             }
           }
@@ -392,9 +398,11 @@ try {
             && document.querySelector('.seasonal-control')?.getAttribute('data-active') === 'true';
         }, { eventId: event.id, theme: mode });
         datePreviewChecks += 1;
-      }
-
-      await context.close();
+          }
+        } finally {
+          await context.close();
+        }
+      }));
     }
   }
 

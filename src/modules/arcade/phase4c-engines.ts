@@ -115,7 +115,7 @@ export function makeNonogramState(size: 5 | 10, id = `diamond-${size}`): Phase4c
   const clues = (line: boolean[]) => line.map(Number).join('').split('0').filter(Boolean).map((run) => run.length);
   const rowClues = Array.from({ length: size }, (_, row) => clues(solution.slice(row * size, (row + 1) * size)));
   const columnClues = Array.from({ length: size }, (_, column) => clues(Array.from({ length: size }, (_, row) => solution[row * size + column]!)));
-  return { size, puzzleId: puzzle.id, title: puzzle.title, color: puzzle.color, solution, marks: Array(size * size).fill(0), rowClues, columnClues, selected: 0, complete: false };
+  return { size, puzzleId: puzzle.id, title: puzzle.title, color: puzzle.color, cellColors: puzzle.cellColors, solution, marks: Array(size * size).fill(0), rowClues, columnClues, selected: 0, complete: false };
 }
 
 export function makeWordSearchState(): Phase4cState {

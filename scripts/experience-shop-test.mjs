@@ -265,7 +265,7 @@ try {
   assert.ok(barnRoadHtml.includes('data-h5-candidate="true"') && barnRoadHtml.includes('data-h5-candidate-status="deferred"'), 'BRC is labelled only as a deferred future H5 Games Ads candidate');
   assert.ok(!barnRoadHtml.includes('data-h5-game-id=') && !barnRoadHtml.includes('data-h5-ad-slot=')
     && !barnRoadHtml.includes('data-ad-slot=') && !barnRoadHtml.includes('ca-pub-'), 'BRC has no game-ad runtime, placement, publisher ID, or live ad');
-  assert.ok(!barnRoadHtml.includes('data-youtube-trailer=') && !/<iframe\b/iu.test(barnRoadHtml), 'the local game iframe is mounted after hydration and there is no remote trailer iframe in prerendered HTML');
+  assert.ok(!barnRoadHtml.includes('data-youtube-trailer=') && !/<iframe\b/iu.test(barnRoadHtml), 'the local game mounts natively and there is no iframe in prerendered HTML');
   assert.ok(!barnRoadHtml.includes('data-experience-showcase="barn-road-chronicles"')
     && !barnRoadHtml.includes('data-nocharge-demo="absent"') && !barnRoadHtml.includes('BarnRoadChroniclesPreview'), 'BRC no longer uses the retired static showcase or preview runtime');
   const brcExternalHrefs = [...barnRoadHtml.matchAll(/<a\b[^>]*\bhref="(https:\/\/[^"]+)"[^>]*>/giu)].map((match) => htmlEntities(match[1]));

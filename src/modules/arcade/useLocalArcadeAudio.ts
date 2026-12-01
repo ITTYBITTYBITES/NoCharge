@@ -8,9 +8,11 @@ export function useLocalArcadeAudio() {
   const oscillatorsRef = useRef(new Set<OscillatorNode>());
 
   const getContext = useCallback((): AudioContext | null => {
-    if (typeof window === 'undefined' || typeof window.AudioContext !== 'function') return null;
+    if (typeof window === 'undefined') return null;
+    const AudioCtor = window.AudioContext ?? (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (typeof AudioCtor !== 'function') return null;
     try {
-      contextRef.current ??= new window.AudioContext();
+      contextRef.current ??= new AudioCtor();
       return contextRef.current;
     } catch {
       return null;
@@ -40,7 +42,7 @@ export function useLocalArcadeAudio() {
     void context.resume().catch(() => {});
   }, [getContext, stopTones]);
 
-  const play = useCallback((frequency = 440, delay = 0) => {
+  const play = useCallback((frequency = 440, delay = 0, duration = 0.15, type: OscillatorType = 'sine') => {
     if (!enabledRef.current) return;
     const context = getContext();
     if (!context) return;
@@ -48,11 +50,12 @@ export function useLocalArcadeAudio() {
     const oscillator = context.createOscillator();
     const gain = context.createGain();
     const now = context.currentTime + Math.max(0, delay);
-    oscillator.type = 'sine';
+    const safeDuration = Math.max(0.04, duration);
+    oscillator.type = type;
     oscillator.frequency.setValueAtTime(frequency, now);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.055, now + 0.012);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.052, now + 0.012);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + safeDuration);
     oscillator.connect(gain);
     gain.connect(context.destination);
     oscillatorsRef.current.add(oscillator);
@@ -62,7 +65,7 @@ export function useLocalArcadeAudio() {
       try { gain.disconnect(); } catch { /* Already disconnected. */ }
     };
     oscillator.start(now);
-    oscillator.stop(now + 0.17);
+    oscillator.stop(now + safeDuration + 0.02);
   }, [getContext]);
 
   const pause = useCallback(() => {
