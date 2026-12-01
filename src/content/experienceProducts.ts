@@ -1,11 +1,11 @@
 /**
  * ITTYBITTYBITES application websites listed by the NoCharge Experiences
- * directory. This data is separate from the static app showcases, editorial
+ * directory. This data is separate from Experience detail pages, editorial
  * overviews, and the independent Shop destination.
  */
 export const EXPERIENCE_PRODUCT_CATEGORIES = [
-  'Games & Entertainment',
-  'Productivity & Utilities',
+  'Games & Interactive Releases',
+  'Practical Utilities',
 ] as const;
 
 export type ExperienceProductCategory = (typeof EXPERIENCE_PRODUCT_CATEGORIES)[number];
@@ -18,6 +18,8 @@ export interface ExperienceProduct {
   category: ExperienceProductCategory;
   /** Exact configured host; product sites are external app destinations, not stores. */
   hostname: string;
+  /** Visible release/platform badge, kept separate from the route category. */
+  platform: string;
   summary: string;
   status: ExperienceProductStatus;
 }
@@ -27,36 +29,40 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     id: 'ittybittybites-product-coosjoint',
     slug: 'coosjoint',
     name: "Coo's Joint: Coffee Idle",
-    category: 'Games & Entertainment',
+    category: 'Games & Interactive Releases',
     hostname: 'coosjoint.nocharge.net',
-    summary: 'Explore the Android app showcase and the separate creator-hosted itch.io prototype.',
+    platform: 'Android · itch.io prototype',
+    summary: 'A cozy-noir idle café with layered story progression. Intended for adults 18+; explore its official listings and trailer.',
     status: 'published',
   },
   {
     id: 'ittybittybites-product-twosecondwitness',
     slug: 'twosecondwitness',
     name: 'The 2-Second Witness',
-    category: 'Games & Entertainment',
+    category: 'Games & Interactive Releases',
     hostname: 'twosecondwitness.nocharge.net',
-    summary: 'Explore the Android app showcase and the separate creator-hosted itch.io project.',
+    platform: 'Android · itch.io project',
+    summary: 'Quick observation and reflex modes challenge visual recall, reverse sequences, odd-one-out choices, and patterns.',
     status: 'published',
   },
   {
     id: 'ittybittybites-product-profivue',
     slug: 'profivue',
     name: 'ProfiVue',
-    category: 'Productivity & Utilities',
+    category: 'Practical Utilities',
     hostname: 'profivue.nocharge.net',
-    summary: 'Review ProfiVue’s reseller calculator for marketplace fees, estimated profit, and pricing decisions.',
+    platform: 'Android · reseller utility',
+    summary: 'Compare estimated net profit, ROI, margin, break-even, marketplace fees, tax reserve, and sourcing assumptions.',
     status: 'published',
   },
   {
     id: 'ittybittybites-product-rideside',
     slug: 'rideside',
     name: 'RideSide',
-    category: 'Productivity & Utilities',
+    category: 'Practical Utilities',
     hostname: 'rideside.nocharge.net',
-    summary: 'See how RideSide organizes boat and personal-watercraft checklists and ride notes.',
+    platform: 'Android · boat & PWC logbook',
+    summary: 'Build riding checklists, keep craft specifications close, and organize reusable templates and trip notes.',
     status: 'published',
   },
 ] as const satisfies readonly ExperienceProduct[];
@@ -89,7 +95,7 @@ export function validateExperienceProducts(products: readonly ExperienceProduct[
     if (!product.hostname.trim() || hostnames.has(product.hostname)) issues.push(`duplicate or empty product host: ${product.hostname}`);
     if (!EXPERIENCE_PRODUCT_CATEGORIES.includes(product.category)) issues.push(`unknown category for ${product.id}`);
     if (!isSafeExperienceProductHost(product.hostname)) issues.push(`unsafe or non-product host for ${product.id}: ${product.hostname}`);
-    if (!product.name.trim() || !product.summary.trim()) issues.push(`missing directory copy for ${product.id}`);
+    if (!product.name.trim() || !product.summary.trim() || !product.platform.trim()) issues.push(`missing directory copy or platform badge for ${product.id}`);
     ids.add(product.id);
     slugs.add(product.slug);
     hostnames.add(product.hostname);

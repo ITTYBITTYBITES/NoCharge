@@ -12,6 +12,7 @@ import { InteractiveModuleSlot } from '../modules/InteractiveModuleSlot';
 import { getExperienceTheme } from '../content/experienceThemes';
 import { ExperienceMiniSite } from './ExperienceMiniSite';
 import { ExperienceShowcase } from './ExperienceShowcase';
+import { ExperienceMicroSiteFooter } from '../components/ExperienceMicroSiteFooter';
 
 function anchorFor(heading: string): string {
   return heading.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '');
@@ -51,6 +52,8 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
       data-static-experience-route={entry.kind === 'experience' && (entry.presentation === 'editorial-mini-site' || entry.presentation === 'showcase') ? entry.slug : undefined}
       data-experience-theme={experienceTheme?.slug}
       data-experience-personality={experienceTheme?.personality}
+      data-h5-candidate={entry.kind === 'experience' && entry.h5GamesAdsCandidate ? 'true' : undefined}
+      data-h5-candidate-status={entry.kind === 'experience' && entry.h5GamesAdsCandidate ? 'deferred' : undefined}
     >
       <Breadcrumbs items={[{ label: section.title, href: section.path }, { label: entry.title }]} />
       <header className="detail-header">
@@ -168,7 +171,16 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
             </>
           ) : (
             <>
-              <InteractiveModuleSlot moduleId={entry.moduleId} moduleLoader={entry.moduleLoader} title={entry.title} />
+              {entry.kind === 'experience' && entry.slug === 'barn-road-chronicles' ? (
+                <InteractiveModuleSlot
+                  moduleId={entry.moduleId}
+                  moduleLoader={entry.moduleLoader}
+                  title={entry.title}
+                  arcadeRuntime={{ contentId: entry.id, allowedBreakpoints: [] }}
+                />
+              ) : (
+                <InteractiveModuleSlot moduleId={entry.moduleId} moduleLoader={entry.moduleLoader} title={entry.title} />
+              )}
               {entry.kind === 'experience' && (
                 <div className="experience-documentation" aria-label={`${entry.title} experience documentation`}>
                   <section className="experience-documentation__section" aria-labelledby="experience-overview-title">
@@ -182,8 +194,8 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
                     <ul>{entry.documentation.keyFeatures.map((feature, index) => <li key={`experience-feature-${index}`}>{feature}</li>)}</ul>
                   </section>
                   <section className="experience-documentation__section" aria-labelledby="experience-demo-works-title">
-                    <p className="eyebrow">Inside the preview</p>
-                    <h2 id="experience-demo-works-title">How the Demo Works</h2>
+                    <p className="eyebrow">{entry.slug === 'barn-road-chronicles' ? 'Inside Act I' : 'Inside the preview'}</p>
+                    <h2 id="experience-demo-works-title">{entry.slug === 'barn-road-chronicles' ? 'How Act I Works' : 'How the Demo Works'}</h2>
                     {entry.documentation.howDemoWorks.map((paragraph, index) => <p key={`experience-demo-${index}`}>{paragraph}</p>)}
                   </section>
                   <section className="experience-documentation__section" aria-labelledby="experience-platform-title">
@@ -199,7 +211,7 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
                         )}
                         {entry.itchIoUrl && (
                           <a className="button button--secondary" href={entry.itchIoUrl} target="_blank" rel="noopener noreferrer" data-itchio-link={entry.slug}>
-                            itch.io browser prototype <span aria-hidden="true">↗</span>
+                            {entry.slug === 'barn-road-chronicles' ? 'Optional creator-hosted itch.io listing' : 'itch.io browser prototype'} <span aria-hidden="true">↗</span>
                           </a>
                         )}
                       </div>
@@ -249,7 +261,10 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
                 </div>
               )}
               {entry.kind === 'tool' && <AdSlot slotId="tools-detail-post-documentation" />}
-              {entry.kind === 'experience' && <AdSlot slotId="experience-detail-after-interaction" />}
+              {entry.kind === 'experience' && entry.slug !== 'barn-road-chronicles' && <AdSlot slotId="experience-detail-after-interaction" />}
+              {entry.kind === 'experience' && entry.slug === 'barn-road-chronicles' && (
+                <ExperienceMicroSiteFooter slug={entry.slug} appName={entry.title} />
+              )}
             </>
           )}
         </>

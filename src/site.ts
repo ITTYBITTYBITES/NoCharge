@@ -101,7 +101,7 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
 const sectionPages = CONTENT_SECTIONS.map((section) => {
   const count = getPublishedBySection(section.id).length;
   const description = section.id === 'experiences'
-    ? 'Browse static app and game-release showcases alongside editorial product overviews, with clear platform notes and official destinations.'
+    ? 'Play the local Barn Road Chronicles HTML5 game, explore Android game releases, and browse practical utilities with clear platform notes and verified destinations.'
     : `${section.description} Browse ${count} published ${count === 1 ? 'entry' : 'entries'} in the ${section.title} directory.`;
   return {
     path: section.path,
@@ -123,7 +123,7 @@ export const sitePages = [
     seo: pageSEO(
       '/',
       'NoCharge — Play, explore, get things done',
-      'Play browser games, explore static app and game-release showcases, use practical local-first tools, and read original guides on NoCharge.',
+      'Play browser games including the local Barn Road Chronicles HTML5 build, explore Android releases, use practical tools, and read original guides on NoCharge.',
       true,
       {
         '@context': 'https://schema.org',
@@ -137,7 +137,7 @@ export const sitePages = [
             '@id': SITE_WEBSITE_ID,
             name: SITE_NAME,
             url: SITE_HOME_URL,
-            description: 'A home for browser games, product and game showcases, local-first tools, and useful guides.',
+            description: 'A home for browser games, Android release showcases, local-first tools, and useful guides.',
             inLanguage: 'en',
             publisher: { '@id': SITE_ORGANIZATION_ID },
           },
@@ -149,7 +149,7 @@ export const sitePages = [
   {
     path: '/discover/',
     title: 'Discover',
-    seo: pageSEO('/discover/', 'Discover the NoCharge library', 'Browse all published NoCharge games, static app and release showcases, local-first tools, and original guides. Filter by section, category, tag, or featured status.', true),
+    seo: pageSEO('/discover/', 'Discover the NoCharge library', 'Browse published NoCharge browser games including the local Barn Road Chronicles build, Android release pages, local-first tools, and original guides. Filter by section, category, tag, or featured status.', true),
   },
   {
     path: '/search/',
@@ -164,7 +164,7 @@ export const sitePages = [
   {
     path: '/about/',
     title: 'About NoCharge',
-    seo: pageSEO('/about/', 'About NoCharge', 'Learn what NoCharge offers: browser games, static app and release showcases, local-first tools, and original guides.'),
+    seo: pageSEO('/about/', 'About NoCharge', 'Learn what NoCharge offers: browser games including a local HTML5 mystery, Android release showcases, local-first tools, and original guides.'),
   },
   {
     path: '/contact/',
@@ -189,7 +189,7 @@ export const sitePages = [
   {
     path: '/terms/',
     title: 'Terms',
-    seo: pageSEO('/terms/', 'Terms of Use | NoCharge', 'Terms for the NoCharge browser Arcade, client-side utilities, Quiet Setup articles, static Experience showcases, and external links; app policies are separate.', true),
+    seo: pageSEO('/terms/', 'Terms of Use | NoCharge', 'Terms for the NoCharge browser Arcade, local HTML5 Experience, client-side utilities, Quiet Setup articles, and external release links; app policies are separate.', true),
   },
 ] as const;
 
@@ -420,9 +420,10 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
     const faqId = `${canonical}#faq`;
     const editorial = entry.presentation === 'editorial-mini-site';
     const showcase = entry.presentation === 'showcase';
+    const localGame = entry.slug === 'barn-road-chronicles';
     const androidApp = editorial || showcase && Boolean(entry.googlePlayUrl);
     const applicationType = androidApp ? 'SoftwareApplication' : 'WebApplication';
-    const schemaType: string | string[] = entry.slug === 'coosjoint'
+    const schemaType: string | string[] = entry.slug === 'coosjoint' || localGame
       ? [applicationType, 'VideoGame']
       : applicationType;
     const sameAs = [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter((value): value is string => Boolean(value));
@@ -450,14 +451,14 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
           operatingSystem: androidApp ? 'Android' : 'Web browser',
           url: showcase ? entry.googlePlayUrl ?? entry.itchIoUrl ?? canonical : canonical,
           sameAs: sameAs.length ? sameAs : undefined,
-          ...(!editorial && !showcase ? { isAccessibleForFree: true } : {}),
+          ...(!editorial && !showcase && !localGame ? { isAccessibleForFree: true } : {}),
           ...(!editorial ? { datePublished: entry.publishedAt, dateModified: entry.updatedAt } : {}),
           keywords: [...entry.tags],
           featureList: [...entry.documentation.keyFeatures],
           inLanguage: 'en',
           mainEntityOfPage: { '@id': webpageId },
           isPartOf: { '@id': SITE_WEBSITE_ID },
-          ...(editorial || showcase
+          ...(editorial || showcase || localGame
             ? { publisher: { '@type': 'Organization', name: 'ITTYBITTYBITES' } }
             : { creator: organizationReference() }),
         },

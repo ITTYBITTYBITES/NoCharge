@@ -10,8 +10,8 @@ import { getExperienceTheme } from '../content/experienceThemes';
 export type StudioCategoryFilter = 'all' | 'games' | 'productivity';
 
 const filterToCategory: Record<Exclude<StudioCategoryFilter, 'all'>, ExperienceProductCategory> = {
-  games: 'Games & Entertainment',
-  productivity: 'Productivity & Utilities',
+  games: 'Games & Interactive Releases',
+  productivity: 'Practical Utilities',
 };
 
 export function ExperienceProductDirectory({
@@ -31,7 +31,7 @@ export function ExperienceProductDirectory({
         const categoryIndex = EXPERIENCE_PRODUCT_CATEGORIES.indexOf(category);
         const categoryProducts = products.filter((product) => product.category === category);
         const headingId = `ittybitty-category-${categoryIndex + 1}`;
-        const isGamesGroup = category === 'Games & Entertainment';
+        const isGamesGroup = category === 'Games & Interactive Releases';
         return (
           <section
             key={category}
@@ -41,18 +41,22 @@ export function ExperienceProductDirectory({
           >
             <SectionHeading
               id={headingId}
-              eyebrow={isGamesGroup ? 'IttyBittyBites · Independent Games' : 'IttyBittyBites · Local-First Utilities'}
+              eyebrow={isGamesGroup ? 'IttyBittyBites · Games & Releases' : 'IttyBittyBites · Practical Workflows'}
               title={category}
             >
               {isGamesGroup
-                ? 'Explore app showcases and release notes for independent games.'
-                : 'Explore editorial overviews and described workflows for everyday Android utilities.'}
+                ? 'Play Barn Road Chronicles locally, then explore the Android releases and their official destinations.'
+                : 'Compare reseller estimates and organize boat or personal-watercraft checklists, craft notes, and trip details.'}
             </SectionHeading>
             {categoryProducts.length > 0 ? (
               <div className={`ittybitty-products__grid${isGamesGroup ? ' ittybitty-products__grid--bento-games' : ' ittybitty-products__grid--bento-utilities'}`}>
                 {categoryProducts.map((product) => {
                   const theme = getExperienceTheme(product.slug);
                   const isEditorial = product.slug === 'profivue' || product.slug === 'rideside';
+                  const detailAction = product.slug === 'coosjoint' ? 'Explore café release'
+                    : product.slug === 'twosecondwitness' ? 'See reflex modes'
+                      : product.slug === 'profivue' ? 'Review reseller metrics'
+                        : 'Explore riding checklists';
                   return (
                     <article
                       key={product.id}
@@ -69,7 +73,7 @@ export function ExperienceProductDirectory({
                         </div>
                         <div className="ittybitty-product-card__chips">
                           <span className="studio-chip studio-chip--category">{theme?.categoryBadge ?? (isEditorial ? 'Productivity' : 'Game')}</span>
-                          <span className="studio-chip studio-chip--platform">{isEditorial ? 'Android Utility' : 'Android'}</span>
+                          <span className="studio-chip studio-chip--platform">{product.platform}</span>
                         </div>
                       </div>
                       <div className="ittybitty-product-card__body">
@@ -83,13 +87,11 @@ export function ExperienceProductDirectory({
                             <Link
                               className="button button--primary"
                               to={`/experiences/${product.slug}/`}
-                              aria-label={isEditorial
-                                ? `Read the ${product.name} product overview`
-                                : `Read the ${product.name} app showcase`}
+                              aria-label={`${detailAction}: ${product.name}`}
                               data-experience-detail-link={product.slug}
                               data-experience-detail-kind={isEditorial ? 'editorial-mini-site' : 'showcase'}
                             >
-                              {isEditorial ? 'Read product overview' : 'Read app showcase'}
+                              {detailAction}
                             </Link>
                           </div>
                           {theme?.appLegalSlug && (
@@ -108,30 +110,34 @@ export function ExperienceProductDirectory({
                   <article
                     className="ittybitty-prototype-card"
                     data-card-theme="barn-road-chronicles"
-                    data-experience-category="Games & Entertainment"
+                    data-experience-category="Games & Interactive Releases"
+                    data-local-game="barn-road-chronicles"
                   >
                     <div className="ittybitty-prototype-card__banner">
                       <span className="ittybitty-product-card__brand">ITTYBITTYBITES</span>
                       <span className="ittybitty-product-card__motif">{brcTheme?.motifBadge ?? 'Lantern Field Journal'}</span>
                       <div className="ittybitty-product-card__chips">
-                        <span className="studio-chip studio-chip--category">Game</span>
-                        <span className="studio-chip studio-chip--platform">HTML5 Prototype</span>
+                        <span className="studio-chip studio-chip--category">Playable game</span>
+                        <span className="studio-chip studio-chip--platform">HTML5 · local browser</span>
                       </div>
                     </div>
                     <div className="ittybitty-prototype-card__body">
                       <div className="ittybitty-prototype-card__copy">
                         <h3>Barn Road Chronicles: Act 1</h3>
                         <p>
-                          Touch-first HTML5 point-and-click mystery prototype hosted by ITTYBITTYBITES on itch.io. Read the field-journal release showcase and outbound launch details.
+                          Play the supplied Act 1 build here: inspect the 1958 postcard, restore the barn circuit, free the Apex Atom, and follow Silas’s trail across five responsive scenes.
                         </p>
                       </div>
                       <div className="ittybitty-prototype-card__actions">
-                        <span className="experience-platform-badge">Release showcase</span>
+                        <span className="experience-platform-badge">Locally playable · no live ads</span>
                         <Link
                           className="button button--primary"
                           to="/experiences/barn-road-chronicles/"
+                          aria-label="Play Barn Road Chronicles: Act 1"
+                          data-experience-detail-link="barn-road-chronicles"
+                          data-experience-detail-kind="interactive-demo"
                         >
-                          Read release showcase
+                          Play Act 1
                         </Link>
                       </div>
                     </div>

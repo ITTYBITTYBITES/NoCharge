@@ -203,17 +203,17 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'coosjoint',
     status: 'published',
     title: "Coo's Joint: Coffee Idle",
-    summary: "Coo's Joint is an Android idle café game from ITTYBITTYBITES. This NoCharge page is a static showcase featuring the Google Play listing, itch.io prototype, and click-only trailer.",
+    summary: "Coo's Joint is an Android idle café game from ITTYBITTYBITES, pairing cozy-noir storytelling with café progression. This showcase links its official listings and click-to-load trailer; intended for adults 18+.",
     section: 'experiences',
     kind: 'experience',
-    category: 'Games & Entertainment',
-    tags: ['idle game', 'coffee', 'Android', 'itch.io prototype', 'official trailer'],
+    category: 'Games & Interactive Releases',
+    tags: ['idle game', 'cozy noir', 'café progression', 'Android', 'itch.io prototype', '18+'],
     featured: true,
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
     seo: {
       title: "Coo's Joint: Coffee Idle — official app showcase | NoCharge Experiences",
-      description: "A static showcase for Coo's Joint with links to its official Android listing, separate itch.io prototype, and click-to-load YouTube trailer. No NoCharge gameplay demo is hosted here.",
+      description: "Explore Coo's Joint's cozy-noir café progression, its 18+ audience note, official Android listing, separate itch.io prototype, and click-to-load trailer.",
     },
     presentation: 'showcase',
     relatedSlugs: ['session-planner', 'ambient-mixer', 'a-local-first-workflow-for-browser-tools'],
@@ -225,13 +225,13 @@ export const contentRegistry: readonly CatalogEntry[] = [
     appLegalSlug: 'coosjoint',
     documentation: {
       overview: [
-        "The Google Play listing presents Coo's Joint: Idle Coffee as a portrait-format, single-player idle café game. This NoCharge Experience is a release showcase, not a playable copy or a promise that its features match the current build.",
+        "The Google Play listing presents Coo's Joint: Idle Coffee as a portrait-format, single-player idle café game. Its cozy-noir framing pairs a growing café with story progression; this NoCharge page is a release showcase, not a copy of the Android build.",
         'ITTYBITTYBITES also has a separate HTML5 prototype listing on itch.io. That creator-hosted project is distinct from the Android app; check each official destination for its current status, release notes, and availability.',
       ],
       keyFeatures: [
-        "The publisher's Google Play listing describes a progression-based café game; the live listing is the source for current Android release details.",
+        "The publisher describes an idle café loop with cozy-noir atmosphere and progression; the live listing is the source for current Android release details.",
+        'The publisher supplies an 18+ audience note for this release. Review the current official listing for any detailed age-rating or content guidance.',
         'A separate creator-owned itch.io page is labeled Prototype; it is not embedded in this NoCharge page.',
-        'This route links to the verified app listing without hosting a game build.',
         'The official YouTube trailer is poster-first and loads only when a visitor presses Play.',
       ],
       platformAndAvailability: [
@@ -243,6 +243,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
         { question: 'Can I play a Coo’s Joint demo on this NoCharge page?', answer: 'No. This route is an app showcase with outbound links. The Android app and the separate itch.io prototype remain on their official destinations; no local game demo or remote game embed is provided here.' },
         { question: 'Where can I check the Android release?', answer: 'Use the Google Play app-details link on this page for the current Android listing, supported-device information, publisher disclosures, and availability.' },
         { question: 'Does the trailer load automatically?', answer: 'No. The page first shows a local poster with a Play button. A YouTube player is created only after you select that button.' },
+        { question: 'Who is Coo’s Joint intended for?', answer: 'The publisher supplies an 18+ audience note for this release. Check the current Google Play listing and the game’s own notices for up-to-date age and content information.' },
       ],
     },
   },
@@ -251,17 +252,17 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'twosecondwitness',
     status: 'published',
     title: 'The 2-Second Witness',
-    summary: 'The 2-Second Witness is an Android memory game from ITTYBITTYBITES. This static showcase features the Google Play listing, itch.io project, and click-only trailer; it contains no NoCharge gameplay demo.',
+    summary: 'The 2-Second Witness is an Android observation-and-reflex game from ITTYBITTYBITES, with short memory challenges that turn pattern recognition into a timed response. This showcase links its official releases and trailer.',
     section: 'experiences',
     kind: 'experience',
-    category: 'Games & Entertainment',
-    tags: ['memory game', 'observation', 'Android', 'itch.io project', 'official trailer'],
+    category: 'Games & Interactive Releases',
+    tags: ['memory game', 'reflex modes', 'observation', 'Android', 'itch.io project', 'official trailer'],
     featured: false,
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
     seo: {
       title: 'The 2-Second Witness — official app showcase | NoCharge Experiences',
-      description: 'A static showcase for The 2-Second Witness with its official Android listing, separate itch.io project, and click-to-load YouTube trailer. No NoCharge gameplay demo is hosted here.',
+      description: 'Explore The 2-Second Witness observation and reflex modes, with timed pattern tasks, official Android and itch.io links, and a click-to-load trailer.',
     },
     presentation: 'showcase',
     relatedSlugs: ['focus-order-demo', 'word-scoring', 'a-practical-guide-to-interface-contrast'],
@@ -272,13 +273,13 @@ export const contentRegistry: readonly CatalogEntry[] = [
     appLegalSlug: 'twosecondwitness',
     documentation: {
       overview: [
-        'The Google Play app-details page describes The 2-Second Witness as an Android memory game with timed pattern tasks and progression. This NoCharge Experience is a release showcase, not a playable copy or a substitute for the current app listing.',
+        'The Google Play app-details page describes The 2-Second Witness as an Android observation-and-memory game: take in a short visual pattern, then respond before the moment passes. Its reflex modes make recall a quick decision as well as a memory test; this NoCharge page is a release showcase, not a copy of the current app build.',
         'The creator-owned itch.io page is a separate HTML5 project marked in development in the listing reviewed for this page. It is not embedded here; use each official destination for its current build, release status, and availability.',
       ],
       keyFeatures: [
-        'The Play listing names reverse-sequence, odd-one-out, and pattern-matching challenges; check the live listing for the current release description.',
+        'Short observation windows lead into quick responses that test visual recall, pattern recognition, and reflexes.',
+        'The Play listing names reverse-sequence, odd-one-out, and pattern-matching modes; check the live listing for the current mode set and rules.',
         'The separate itch.io page presents a creator-hosted HTML5 project and is not represented as the Android app build.',
-        'This NoCharge route provides official destinations and publisher-supplied app policy links without a local game runtime.',
         'The official YouTube trailer uses a local poster and loads only after an explicit Play action.',
       ],
       platformAndAvailability: [
@@ -290,6 +291,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
         { question: 'Is there a 2-Second Witness browser demo here?', answer: 'No. This route is a static showcase with official links. It does not recreate the Android game, embed the itch.io project, or load any gameplay module.' },
         { question: 'Where are the Android and browser project pages?', answer: 'The Google Play app-details page and the separate creator-owned itch.io project are linked in the Platform and Availability section. Check each for current release information.' },
         { question: 'Will the YouTube trailer contact Google when this page opens?', answer: 'No. The initial poster is local markup. The privacy-enhanced YouTube player is added only after the visitor presses Play.' },
+        { question: 'Which reflex modes are described?', answer: 'The reviewed Play listing names reverse-sequence, odd-one-out, and pattern-matching tasks. The live listing is the source for the current mode set, timing, and rules.' },
       ],
     },
   },
@@ -298,43 +300,60 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'barn-road-chronicles',
     status: 'published',
     title: 'Barn Road Chronicles: Act 1',
-    summary: 'ITTYBITTYBITES lists Barn Road Chronicles: Act 1 as an HTML5 itch.io prototype. This NoCharge page is an outbound release showcase only; BRC is a future H5 Games Ads candidate.',
+    summary: 'Play the locally hosted HTML5 point-and-click mystery from ITTYBITTYBITES. Explore five connected scenes, solve the 1958 lock and barn-circuit puzzles, and restore the Apex Atom.',
     section: 'experiences',
     kind: 'experience',
-    category: 'Games & Entertainment',
-    tags: ['mystery', 'point-and-click', 'HTML5', 'itch.io prototype', 'future H5 Games Ads candidate'],
+    category: 'Games & Interactive Releases',
+    tags: ['mystery', 'point-and-click', 'touch controls', 'five scenes', 'HTML5', 'local browser save'],
     featured: false,
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
     seo: {
-      title: 'Barn Road Chronicles: Act 1 — itch.io release | NoCharge Experiences',
-      description: 'Open the creator-hosted HTML5 prototype on itch.io. This page is an outbound showcase only: Barn Road Chronicles is a future H5 Games Ads candidate, with no NoCharge browser demo or live ads.',
+      title: 'Barn Road Chronicles: Act 1 — play the local HTML5 mystery | NoCharge Experiences',
+      description: 'Play Barn Road Chronicles locally: explore five scenes, solve the 1958 lock, restore the barn circuit and Apex Atom, and follow Silas’s trail. No live ads or external game embed.',
     },
-    presentation: 'showcase',
+    presentation: 'interactive-demo',
     h5GamesAdsCandidate: true,
+    moduleId: 'barn-road-chronicles',
+    moduleLoader: () => import('../modules/experiences/BarnRoadChronicles'),
+    instructions: 'Explore the five connected scenes by inspecting highlighted objects, collecting useful items, and combining what you find with the barn’s locks and machinery. The game saves your progress in this browser and keeps its images, effects, and narration local to NoCharge.',
+    controls: [
+      'Tap a glowing hotspot on touch screens, or click it with a mouse, to inspect a scene object.',
+      'Tap or click an inventory item to use it; on desktop, you can also drag items onto a matching hotspot.',
+      'Use the on-screen dial buttons or swipe the lock tumblers; drag the flywheel clockwise and swipe down each tarp rope.',
+      'In the Restoration Bay, choose a tool and scrub or spray with a pointer or touch gesture. Use the in-game Audio button to mute or unmute sound.',
+    ],
     relatedSlugs: ['session-planner', 'focus-order-demo', 'a-local-first-workflow-for-browser-tools'],
     itchIoUrl: 'https://ittybittybites.itch.io/barn-road-chronicles-act-1/',
     documentation: {
       overview: [
-        'ITTYBITTYBITES lists Barn Road Chronicles: Act 1 as an HTML5 project on itch.io and marks the available build Prototype. The creator’s listing offers the game through itch.io’s Run game / Click to launch flow; this NoCharge page does not embed that player, fetch its assets, or claim to reproduce the game.',
-        'The listing frames Act 1 as a mobile-first, touch-first point-and-click mystery, with a postcard clue, exploration, and a dark barn circuit in the creator’s description. It also describes browser save and optional audio. Those details describe the itch.io listing only; the creator controls the build, controls, and current availability.',
+        'Barn Road Chronicles: Act 1 is an HTML5 point-and-click mystery from ITTYBITTYBITES. The actual supplied build is hosted locally on this NoCharge route, so the game runs in a responsive, same-origin frame instead of an itch.io embed or a fabricated reconstruction.',
+        'Follow the trail through Barn Gate, Outer Barn, Zen Chamber, Restoration Bay, and Open Road. These five scenes carry the story from the 1958 postcard clue through a dark barn circuit and the restoration of Silas’s Apex Atom; three chapter cards mark the larger turns.',
       ],
       keyFeatures: [
-        'The creator’s itch.io page identifies the browser project as HTML5 and labels the currently listed build Prototype.',
-        'The listing describes touch-first inspection, large targets, and safe-area spacing for its mobile-first presentation.',
-        'The creator’s page mentions browser save and optional audio, including rain or barn ambience and voiceover.',
-        'This NoCharge route contains one creator-owned itch.io destination and no local gameplay or third-party game iframe.',
-        'Barn Road Chronicles is identified only as a future H5 Games Ads candidate; no live monetization is active here.',
+        'Five illustrated scenes connect object inspection, inventory pickups, environmental clues, and a story-led finale.',
+        'Solve the 1958 padlock, restore the breaker with parts from the barn, uncover the tarp, turn the flywheel, and work through a hands-on vehicle restoration.',
+        'Responsive pointer and touch input supports hotspot taps, item use and dragging, swipe gestures, dial controls, and restoration tools.',
+        'Progress and the audio preference save in this browser. Scene art and supplied narration files are served locally; procedural effects use the browser’s built-in Web Audio API.',
+        'An optional field-clue request is available only through an explicit button. Live advertising is disabled; the development preview may simulate a completed reward view, but an inactive production provider grants no clue.',
+        'BRC remains a future H5 Games Ads candidate only. No Google H5 script, publisher ID, display-ad slot, or automatic interstitial is active.',
+      ],
+      howDemoWorks: [
+        'Act I opens at Barn Gate. Inspect the mailbox, collect the magnifying glass and postcard, reveal the date, and use 1958 on the four-tumbler lock. In Outer Barn, search the tool chest, high shelf, and tractor cab for the parts needed to bring the breaker online.',
+        'The Zen Chamber leads to the hidden tarp and crank puzzle. After opening Restoration Bay, use the cleaning and paint tools to bring the Apex Atom back; the Open Road scene closes this act. Save data stays in browser localStorage, and the optional clue control never runs automatically.',
+        'The reward control calls the existing runtime coordinator only after the player presses it. If a reward view is confirmed, the game receives a clue from its current scene; if the provider is inactive or the view is dismissed, no production clue is granted.',
       ],
       platformAndAvailability: [
-        'Open the ITTYBITTYBITES itch.io page below to reach the creator-hosted browser build and current release notes. The listing was marked Prototype when reviewed; availability and status can change.',
-        'The source listing presents a browser HTML5 project. This NoCharge route offers an outbound launch path only: the build was not embedded or mirrored because its direct player URL and host framing policy could not be verified cleanly.',
-        'H5 Games Ads status: future candidate only. This route has no embedded game, Google provider script, publisher ID, or live ad placement. Google test ads cannot be exercised until a publisher ID is explicitly authorized and a verifiable build integration is available.',
+        'This route runs the supplied HTML5 build from local NoCharge assets and adapts its viewport to desktop and mobile screens. It uses no external image fallback, web font, third-party script, speech service, or remote game player.',
+        'The verified ITTYBITTYBITES itch.io listing remains available as an optional outbound project destination. Its release notes and hosted version can change independently from the locally hosted build on this page.',
+        'Advertising remains hard-disabled. Development uses the existing safe simulated reward adapter after an explicit clue click; production uses the inactive adapter, pauses and resumes through the runtime lifecycle, and grants only on an `adViewed` callback. No interstitial is requested automatically.',
       ],
       faq: [
-        { question: 'Can I play Barn Road Chronicles inside this NoCharge page?', answer: 'No. The page links to the creator’s itch.io listing. The direct player URL and framing behavior were not verified, so no iframe or fabricated local demo is provided.' },
-        { question: 'Is Barn Road Chronicles an Android or Google Play app?', answer: 'No Android or Google Play release is represented on this page. The reviewed release destination is the creator-owned itch.io HTML5 project.' },
-        { question: 'Are Google H5 Games Ads running for BRC?', answer: 'No. BRC is only a future candidate. The Google SDK, publisher ID, live ads, and test-mode requests are absent; test mode is blocked pending an authorized publisher ID and a verifiable integration path.' },
+        { question: 'Can I play Barn Road Chronicles on this NoCharge page?', answer: 'Yes. The supplied Act 1 HTML5 build runs locally here with its scene art and narration stored on this site. The itch.io listing is a separate optional destination; this page does not embed its remote player.' },
+        { question: 'What scenes and puzzles are in Act 1?', answer: 'Explore Barn Gate, Outer Barn, Zen Chamber, Restoration Bay, and Open Road. The story includes the 1958 lock, a barn-circuit repair, a tarp and flywheel sequence, and restoring the Apex Atom.' },
+        { question: 'What controls work on phones and desktops?', answer: 'Tap or click highlighted objects, select inventory items, and use the on-screen controls. Drag-and-drop, swipes, dial buttons, a clockwise flywheel gesture, and pointer-based restoration support the puzzles on touch screens and desktop.' },
+        { question: 'Does the optional clue button show a live ad?', answer: 'No live ad provider is enabled. The development build can simulate a reward view; production remains inactive and grants no clue unless a provider later reports a completed `adViewed` event. The button is always player-triggered.' },
+        { question: 'Does Barn Road Chronicles create app-specific legal pages?', answer: 'No. BRC is an HTML5 browser experience, not an Android app. The footer links to the general NoCharge Privacy and Terms pages; the four existing Android privacy and terms route pairs remain unchanged.' },
       ],
     },
   },
@@ -346,8 +365,8 @@ export const contentRegistry: readonly CatalogEntry[] = [
     summary: 'ProfiVue is an Android reseller calculator for marketplace fees, estimated profit, ROI, margin, and break-even price; this NoCharge overview summarizes its described workflows and limitations.',
     section: 'experiences',
     kind: 'experience',
-    category: 'Productivity & Utilities',
-    tags: ['reselling', 'profit calculator', 'marketplace fees', 'pricing', 'ROI', 'Android'],
+    category: 'Practical Utilities',
+    tags: ['reselling', 'profit calculator', 'marketplace fees', 'pricing', 'ROI', 'tax reserve', 'Android'],
     featured: false,
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
@@ -448,11 +467,11 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'rideside',
     status: 'published',
     title: 'RideSide',
-    summary: 'RideSide is a boat and personal-watercraft organizer for checklists, watercraft details, and ride notes, with reusable templates and weather information when available.',
+    summary: 'RideSide is an Android boat and personal-watercraft organizer for before, during, and after-ride checklists, craft specifications, reusable templates, and trip notes.',
     section: 'experiences',
     kind: 'experience',
-    category: 'Productivity & Utilities',
-    tags: ['watercraft', 'boating', 'personal watercraft', 'checklists', 'ride notes', 'weather', 'Android'],
+    category: 'Practical Utilities',
+    tags: ['watercraft', 'boating', 'personal watercraft', 'ride checklists', 'craft specifications', 'ride notes', 'Android'],
     featured: false,
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
@@ -467,12 +486,12 @@ export const contentRegistry: readonly CatalogEntry[] = [
     documentation: {
       directAnswer: 'RideSide is a boat and personal-watercraft organizer that keeps reusable checklists, watercraft details, and ride notes together. Its current public description also mentions a weather snapshot when available and says ride information can be kept on-device without an account.',
       overview: [
-        'RideSide: Checklist is described as a digital notebook for boat and personal-watercraft owners. Its stated purpose is to keep preparation lists, craft information, and trip notes in one place, rather than asking a rider to reconstruct those details from separate notes each time.',
+        'RideSide: Checklist is described as a digital notebook for boat and personal-watercraft owners. It brings riding checklists, craft specifications, and trip notes together, so riders can keep the details they need close to a repeatable outing routine.',
         'The product description refers to checklists for before, during, or after a ride; reusable templates; records about boats or PWCs; and notes about trips, locations, and costs. It also mentions a weather snapshot when available. These details do not establish live navigation, dispatch, continuous location tracking, or a guaranteed forecast source.',
       ],
       keyFeatures: [
-        'Create checklists for items to prepare before, monitor during, or review after a boat or personal-watercraft ride.',
-        'Keep information and notes about boats and PWCs together so a rider can refer back to details about their own watercraft.',
+        'Create riding checklists for items to prepare before, monitor during, or review after a boat or personal-watercraft outing.',
+        'Keep boat and PWC craft specifications near the checklist and ride notes. Make, model, year, and registration are useful examples to verify against the fields in the current build, not guaranteed fields.',
         'Save ride notes; a listing image shows a sample location and cost, but verify which note fields the current product actually supports.',
         'Start from reusable checklist templates when a routine ride does not need a list built from scratch.',
         'View a weather snapshot for a ride location when the feature is available; the description does not promise coverage or freshness in every place.',
@@ -494,7 +513,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
           summary: 'Treat the app as an organizer for reference information and confirm exactly which detail fields are available.',
           steps: [
             'Select the boat or personal watercraft associated with the outing, if the current app offers that choice.',
-            'Keep the craft information you want to remember in the fields the app actually provides; do not assume that it records every maintenance or registration detail.',
+            'Add the craft specifications the current build actually supports; make, model, year, and registration are examples to check, not claims that every field is present.',
             'After a ride, add the location, cost, or other personal notes that are useful for your own history.',
             'Check the available backup, export, and deletion behavior before using the app for sensitive or important records.',
           ],
@@ -1008,13 +1027,22 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
         if (!approvedTrailerId && experience.youtubeTrailers !== undefined) {
           issue('invalid-content', 'Only Coo’s Joint and The 2-Second Witness may publish a YouTube trailer.');
         }
-        if (experience.slug === 'barn-road-chronicles') {
-          if (!experience.h5GamesAdsCandidate || experience.googlePlayUrl || experience.productWebsiteUrl || experience.appLegalSlug) {
-            issue('invalid-content', 'Barn Road Chronicles must remain an itch.io-only future H5 Games Ads candidate.');
-          }
-        } else if (experience.appLegalSlug !== experience.slug || !isValidGooglePlayUrl(experience.googlePlayUrl)) {
+        if (experience.slug !== 'barn-road-chronicles'
+          && (experience.appLegalSlug !== experience.slug || !isValidGooglePlayUrl(experience.googlePlayUrl))) {
           issue('invalid-content', 'Android app showcases require their matching app-specific legal route and a verified Google Play URL.');
         }
+      }
+      if (experience.slug === 'barn-road-chronicles'
+        && (experience.presentation !== 'interactive-demo'
+          || experience.moduleId !== 'barn-road-chronicles'
+          || !experience.h5GamesAdsCandidate
+          || !isValidItchIoUrl(experience.itchIoUrl)
+          || experience.googlePlayUrl !== undefined
+          || experience.productWebsiteUrl !== undefined
+          || experience.appLegalSlug !== undefined
+          || experience.facebookUrl !== undefined
+          || experience.youtubeTrailers !== undefined)) {
+        issue('invalid-content', 'Barn Road Chronicles must publish its local HTML5 game, verified optional itch.io listing, no app-store destinations, and only a deferred H5 Games Ads candidate.');
       }
       if (!documentation || !Array.isArray(documentation.faq) || documentation.faq.length < 3
         || documentation.faq.some((item) => !item || !nonEmptyString(item.question) || item.question.trim().length < 15

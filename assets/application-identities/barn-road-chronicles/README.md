@@ -1,15 +1,14 @@
-# Barn Road Chronicles: Act 1 — isolated artwork archive
+# Barn Road Chronicles — archived concept-art record
 
-This directory contains a clean-room set of original SVG illustrations authored for NOCHARGE V2 Phase 5B-3 on 2026-11-16. The images are new NoCharge concept drawings, not copies, traces, crops, color edits, or derivatives of the itch.io listing, its screenshots, title treatment, icons, or promotional art.
+This directory contains 14 original, clean-room SVG illustrations authored for NOCHARGE V2 Phase 5B-3 on 2026-11-16. They are concept artwork for an earlier local-vignette idea, not copies, traces, crops, recolors, or derivatives of the itch.io listing, screenshots, title treatment, icons, or promotional art.
 
 ## Factual review and attribution
 
-- **Primary factual reference:** ITTYBITTYBITES’ Barn Road Chronicles: Act 1 listing — <https://ittybittybites.itch.io/barn-road-chronicles-act-1/>. Listing details were used only for attributed copy about the creator-hosted prototype; its prose and visual media were not reused.
-- **Art attribution:** Original vector drawings created for this project. No outside artist, image, icon pack, logo, font file, raster reference, or listing artwork is included. The manifest records each source and lossless derivative under an `NC-BRC-*` ID.
-- **Archived concept:** The scene, emblem, and evidence drawings were authored for an earlier local-vignette concept. They are not a verified reproduction of the itch.io game and are not shown on the current NoCharge route.
-- **Scope:** `/experiences/barn-road-chronicles/` only. Attribution and audit only; these assets are not shared NoCharge branding, Experience-directory product art, Arcade art, Tool art, or Shop assets.
-- **Current integration:** None. BRC remains an itch.io-only static outbound showcase. Its direct player URL and framing policy are unverified, so the NoCharge route does not embed itch.io, load game assets, or publish a local player/demo. The orphaned preview component and runtime identity registry have been removed; no published Experience entry imports these illustrations.
-- **Technical notes:** The SVG files use theme/event tokens and contain no linked resources, scripts, raster images, external fonts, or network URLs. Source and optimized files remain only in this attribution archive and canonical manifest; they are not imported, bundled, or rendered by the current site.
+- **Primary factual reference:** ITTYBITTYBITES’ Barn Road Chronicles: Act 1 listing — <https://ittybittybites.itch.io/barn-road-chronicles-act-1/>. It informed attributed product copy; its prose and visual media were not reused in these drawings.
+- **Art attribution:** Original vector drawings created for this project. No outside artist, image, icon pack, logo, font file, raster reference, or listing artwork is included. Each source and lossless derivative has an `NC-BRC-*` ID in `assets/manifest.csv`.
+- **Current playable build:** `/experiences/barn-road-chronicles/` runs the supplied local HTML5 Act I game from `public/experiences/barn-road-chronicles/game/`. The game’s scene art is separate from this archive; none of these concept SVGs is imported, bundled, or rendered by the game.
+- **Runtime integration:** `src/content/registry.ts` publishes Barn Road Chronicles as an `interactive-demo`, and `src/modules/experiences/BarnRoadChronicles.tsx` mounts the same-origin game frame. The verified itch.io listing is optional; it is not embedded. No live H5 Games Ads provider or placement is enabled. The optional clue control is player-triggered, and production grants no clue while the provider is inactive.
+- **Asset boundary:** The `NC-BRC-*` illustrations remain in this attribution archive and the canonical manifest only. They are not shared NoCharge branding, directory artwork, Arcade assets, or entries in the restricted icon registry. Keep the local game’s copied images and audio separate from that icon registry.
 
 ## Inventory
 
@@ -30,4 +29,6 @@ This directory contains a clean-room set of original SVG illustrations authored 
 | `NC-BRC-13` | `NC-BRC-13-OPT` | `token-tarp.svg` | 96 × 96 | Canvas-cover concept |
 | `NC-BRC-14` | `NC-BRC-14-OPT` | `token-apex-atom.svg` | 96 × 96 | Original reveal illustration concept |
 
-Each source has one adjacent whitespace-minified derivative in `optimized/`. The derivatives preserve the authored vector geometry and colors; neither source nor derivative is requested by the public BRC page. Exact file paths, sizes, dimensions, IDs, and the non-integration status are recorded in `assets/manifest.csv`.
+Each source has one adjacent whitespace-minified derivative in `optimized/`. The derivatives preserve the authored vector geometry and colors; neither source nor derivative is requested by the public BRC route. Exact paths, sizes, dimensions, IDs, and archive-only status are recorded in `assets/manifest.csv`.
+
+The SVGs use theme/event tokens and contain no linked resources, scripts, raster images, external fonts, or network URLs. The local HTML5 game uses its own supplied scene, vehicle, and narration assets under `public/experiences/barn-road-chronicles/game/assets/`.

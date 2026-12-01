@@ -13,14 +13,15 @@ const viewports = [
   { name: 'mobile-390', width: 390, height: 844 },
 ];
 const products = [
-  { id: 'ittybittybites-product-coosjoint', slug: 'coosjoint', name: "Coo's Joint: Coffee Idle", category: 'Games & Entertainment', hostname: 'coosjoint.nocharge.net' },
-  { id: 'ittybittybites-product-twosecondwitness', slug: 'twosecondwitness', name: 'The 2-Second Witness', category: 'Games & Entertainment', hostname: 'twosecondwitness.nocharge.net' },
-  { id: 'ittybittybites-product-profivue', slug: 'profivue', name: 'ProfiVue', category: 'Productivity & Utilities', hostname: 'profivue.nocharge.net' },
-  { id: 'ittybittybites-product-rideside', slug: 'rideside', name: 'RideSide', category: 'Productivity & Utilities', hostname: 'rideside.nocharge.net' },
+  { id: 'ittybittybites-product-coosjoint', slug: 'coosjoint', name: "Coo's Joint: Coffee Idle", category: 'Games & Interactive Releases', hostname: 'coosjoint.nocharge.net', platform: 'Android · itch.io prototype', action: 'Explore café release' },
+  { id: 'ittybittybites-product-twosecondwitness', slug: 'twosecondwitness', name: 'The 2-Second Witness', category: 'Games & Interactive Releases', hostname: 'twosecondwitness.nocharge.net', platform: 'Android · itch.io project', action: 'See reflex modes' },
+  { id: 'ittybittybites-product-profivue', slug: 'profivue', name: 'ProfiVue', category: 'Practical Utilities', hostname: 'profivue.nocharge.net', platform: 'Android · reseller utility', action: 'Review reseller metrics' },
+  { id: 'ittybittybites-product-rideside', slug: 'rideside', name: 'RideSide', category: 'Practical Utilities', hostname: 'rideside.nocharge.net', platform: 'Android · boat & PWC logbook', action: 'Explore riding checklists' },
 ];
 const staticExperienceSlugs = ['profivue', 'rideside'];
-const showcaseExperienceSlugs = ['coosjoint', 'twosecondwitness', 'barn-road-chronicles'];
-const experienceSlugs = [...showcaseExperienceSlugs, ...staticExperienceSlugs];
+const showcaseExperienceSlugs = ['coosjoint', 'twosecondwitness'];
+const interactiveExperienceSlugs = ['barn-road-chronicles'];
+const experienceSlugs = [...showcaseExperienceSlugs, ...interactiveExperienceSlugs, ...staticExperienceSlugs];
 const experiencesHtml = await readFile(path.join(dist, 'experiences', 'index.html'), 'utf8');
 const calendarMatch = experiencesHtml.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/u);
 assert.ok(calendarMatch, 'production shell embeds the seasonal event registry');
@@ -54,6 +55,7 @@ let miniSiteContrastChecks = 0;
 let miniSiteImageChecks = 0;
 let staticShowcaseChecks = 0;
 let staticShowcaseContrastChecks = 0;
+let brcInteractiveChecks = 0;
 let trailerClickChecks = 0;
 
 function routeUrl(route, event = 'halloween') {
@@ -113,7 +115,7 @@ async function inspectBarnRoadDirectory(page, mode, viewport, event) {
       event: document.documentElement.dataset.event,
     };
   });
-  assert.equal(result.category, 'Games & Entertainment', `Barn Road Chronicles is categorized in Games & Entertainment (${mode}/${event})`);
+  assert.equal(result.category, 'Games & Interactive Releases', `Barn Road Chronicles is categorized with games and interactive releases (${mode}/${event})`);
   assert.equal(result.href, '/experiences/barn-road-chronicles/', `the directory card points only to the local BRC route (${mode}/${event})`);
   assert.deepEqual(result.links, ['/experiences/barn-road-chronicles/'], `the BRC card does not publish an unverified external product destination (${mode}/${event})`);
   assert.ok(result.title.includes('Barn Road Chronicles: Act 1'), `the BRC title remains readable in the directory (${mode}/${event})`);
@@ -238,41 +240,34 @@ async function inspectStaticShowcase(page, slug, mode, viewport, event) {
   assert.equal(await page.locator('iframe').count(), 0, `${slug} does not create a remote iframe before a trailer click`);
   assert.equal(await article.locator('.experience-showcase__faq > div').count() >= 3, true, `${slug} has its static FAQ entries`);
   const externalLinks = await article.locator('a[href^="https://"]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')));
-  if (slug === 'barn-road-chronicles') {
-    assert.deepEqual(externalLinks, ['https://ittybittybites.itch.io/barn-road-chronicles-act-1/'], 'BRC has one external itch.io destination and no legal or app store URLs');
-    assert.equal(await article.locator('[data-h5-candidate="true"][data-h5-candidate-status="deferred"]').count(), 1, 'BRC is marked as deferred future H5 Games Ads candidate only');
-    assert.equal(await article.locator('[data-youtube-trailer], [data-app-legal-links]').count(), 0, 'BRC has no YouTube trailer or app legal route');
-    assert.equal(await article.locator('[data-h5-game-id], [data-h5-ad-slot], [data-h5-adapter-status]').count(), 0, 'BRC has no H5 Games Ads runtime or placement');
+  const playUrl = slug === 'coosjoint'
+    ? 'https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe'
+    : 'https://play.google.com/store/apps/details?id=com.ittybittybites.the2secondwitness';
+  const itchUrl = slug === 'coosjoint'
+    ? 'https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate'
+    : 'https://ittybittybites.itch.io/2-second-witness';
+  const expectedExternalLinks = [playUrl, itchUrl,
+    ...(slug === 'coosjoint' ? ['https://www.facebook.com/profile.php?id=61596369614569'] : [])];
+  assert.deepEqual(externalLinks, expectedExternalLinks, `${slug} has only its approved product, release, and social destinations`);
+  if (slug === 'coosjoint') {
+    const facebookLink = article.locator('[data-facebook-link="coosjoint"]');
+    assert.equal(await facebookLink.count(), 1, 'Coo’s Joint publishes one static Facebook profile link');
+    assert.equal(await facebookLink.getAttribute('href'), 'https://www.facebook.com/profile.php?id=61596369614569', 'Facebook anchor points to the exact requested profile');
+    assert.equal(await facebookLink.getAttribute('target'), '_blank', 'Facebook destination opens separately');
+    assert.equal(await facebookLink.getAttribute('rel'), 'noopener noreferrer', 'Facebook destination uses safe isolation');
+    assert.match((await facebookLink.innerText()).trim(), /Coo.s Joint on Facebook/u, 'Facebook destination is visibly labeled');
   } else {
-    const playUrl = slug === 'coosjoint'
-      ? 'https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe'
-      : 'https://play.google.com/store/apps/details?id=com.ittybittybites.the2secondwitness';
-    const itchUrl = slug === 'coosjoint'
-      ? 'https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate'
-      : 'https://ittybittybites.itch.io/2-second-witness';
-    const expectedExternalLinks = [playUrl, itchUrl,
-      ...(slug === 'coosjoint' ? ['https://www.facebook.com/profile.php?id=61596369614569'] : [])];
-    assert.deepEqual(externalLinks, expectedExternalLinks, `${slug} has only its approved product, release, and social destinations`);
-    if (slug === 'coosjoint') {
-      const facebookLink = article.locator('[data-facebook-link="coosjoint"]');
-      assert.equal(await facebookLink.count(), 1, 'Coo’s Joint publishes one static Facebook profile link');
-      assert.equal(await facebookLink.getAttribute('href'), 'https://www.facebook.com/profile.php?id=61596369614569', 'Facebook anchor points to the exact requested profile');
-      assert.equal(await facebookLink.getAttribute('target'), '_blank', 'Facebook destination opens separately');
-      assert.equal(await facebookLink.getAttribute('rel'), 'noopener noreferrer', 'Facebook destination uses safe isolation');
-      assert.match((await facebookLink.innerText()).trim(), /Coo.s Joint on Facebook/u, 'Facebook destination is visibly labeled');
-    } else {
-      assert.equal(await article.locator('[data-facebook-link]').count(), 0, `${slug} has no unrelated Facebook destination`);
-    }
-    assert.equal(await article.locator('[data-app-legal-links]').count(), 1, `${slug} has one app-policy link group`);
-    assert.equal(await article.locator('[data-app-legal-link="privacy"]').count(), 1, `${slug} has one privacy link`);
-    assert.equal(await article.locator('[data-app-legal-link="terms"]').count(), 1, `${slug} has one terms link`);
-    const expectedLegalStatus = 'source-provided';
-    assert.equal(await article.locator(`[data-app-legal-links][data-legal-source-status="${expectedLegalStatus}"]`).count(), 1, `${slug} policy links carry their correct source status`);
-    assert.equal(await article.locator('[data-youtube-trailer]').count(), 1, `${slug} has one approved click-only trailer`);
-    const expectedVideo = slug === 'coosjoint' ? 'bNMkbd4iv-g' : 'tOFySpe6yt0';
-    assert.equal(await article.locator('[data-youtube-video-id]').getAttribute('data-youtube-video-id'), expectedVideo, `${slug} uses its approved trailer ID`);
-    assert.equal(await article.locator(`[data-trailer-play="${slug}"]`).count(), 1, `${slug} offers one explicit Play action`);
+    assert.equal(await article.locator('[data-facebook-link]').count(), 0, `${slug} has no unrelated Facebook destination`);
   }
+  assert.equal(await article.locator('[data-app-legal-links]').count(), 1, `${slug} has one app-policy link group`);
+  assert.equal(await article.locator('[data-app-legal-link="privacy"]').count(), 1, `${slug} has one privacy link`);
+  assert.equal(await article.locator('[data-app-legal-link="terms"]').count(), 1, `${slug} has one terms link`);
+  const expectedLegalStatus = 'source-provided';
+  assert.equal(await article.locator(`[data-app-legal-links][data-legal-source-status="${expectedLegalStatus}"]`).count(), 1, `${slug} policy links carry their correct source status`);
+  assert.equal(await article.locator('[data-youtube-trailer]').count(), 1, `${slug} has one approved click-only trailer`);
+  const expectedVideo = slug === 'coosjoint' ? 'bNMkbd4iv-g' : 'tOFySpe6yt0';
+  assert.equal(await article.locator('[data-youtube-video-id]').getAttribute('data-youtube-video-id'), expectedVideo, `${slug} uses its approved trailer ID`);
+  assert.equal(await article.locator(`[data-trailer-play="${slug}"]`).count(), 1, `${slug} offers one explicit Play action`);
 
   const audit = await shell.evaluate((root) => {
     const candidates = [...root.querySelectorAll('h2, h3, p, li, dt, dd, a, button, .eyebrow, .youtube-trailer__eyebrow, .youtube-trailer__note')];
@@ -302,6 +297,76 @@ async function inspectStaticShowcase(page, slug, mode, viewport, event) {
     staticShowcaseContrastChecks += 1;
   }
   staticShowcaseChecks += 1;
+}
+
+async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = false) {
+  const article = page.locator('article[data-experience-page="interactive-demo"]');
+  assert.equal(await article.count(), 1, `BRC has one interactive Experience article (${mode}/${viewport.name}/${event})`);
+  assert.equal(await article.getAttribute('data-experience-theme'), 'barn-road-chronicles', 'BRC applies its local-game theme');
+  assert.equal(await article.getAttribute('data-h5-candidate'), 'true', 'BRC only marks future H5 Games Ads candidacy');
+  assert.equal(await article.getAttribute('data-h5-candidate-status'), 'deferred', 'BRC ad candidacy remains deferred');
+  assert.equal(await article.locator('[data-app-microsite-footer="barn-road-chronicles"]').count(), 1, 'BRC renders its dedicated footer');
+  assert.equal(await article.locator('[data-microsite-footer-link="site-privacy"]').getAttribute('href'), '/privacy/', 'BRC uses general NoCharge Privacy');
+  assert.equal(await article.locator('[data-microsite-footer-link="site-terms"]').getAttribute('href'), '/terms/', 'BRC uses general NoCharge Terms');
+  assert.equal(await article.locator('[data-app-legal-links], [data-app-legal-link], [data-ad-slot], [data-h5-game-id], [data-h5-ad-slot]').count(), 0,
+    'BRC has no Android-specific legal route, display-ad slot, or H5 ad placement');
+  assert.equal(await article.locator('.experience-documentation h2').count() >= 5, true, 'BRC documents its local game and Act I');
+  assert.equal(await article.locator('iframe.barn-road-game__frame').count(), 1, 'BRC embeds one same-origin local game frame');
+  const frame = page.locator('iframe.barn-road-game__frame');
+  assert.equal(await frame.getAttribute('src'), '/experiences/barn-road-chronicles/game/index.html', 'the iframe source is the local production game document');
+  assert.equal(await frame.getAttribute('title'), 'Barn Road Chronicles: Act 1 — local browser game', 'the game frame has an accessible title');
+  assert.equal(await article.locator('.barn-road-game__frame-shell[data-game-controls-separated="true"]').count(), 1, 'shell controls remain separate from the responsive game frame');
+  const externalLinks = await article.locator('a[href^="https://"]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')));
+  assert.deepEqual(externalLinks, ['https://ittybittybites.itch.io/barn-road-chronicles-act-1/'], 'the only external BRC link is the optional verified itch.io destination');
+
+  const game = page.frameLocator('iframe.barn-road-game__frame');
+  await game.locator('#game-viewport').waitFor({ state: 'visible' });
+  await game.locator(`html[data-theme="${mode}"]`).waitFor({ state: 'attached' });
+  assert.equal(await game.locator('.scene-view').count(), 5, 'the supplied local game retains all five scenes');
+  assert.equal(await game.locator('#game-viewport').getAttribute('data-view'), 'view-exterior', 'the game opens at Barn Gate');
+  assert.equal(await game.locator('html').getAttribute('data-theme'), mode, `the NoCharge ${mode} theme reaches the local game`);
+  assert.equal(await article.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the same-origin game frame does not trigger a false shell-window blur pause');
+  assert.equal(await game.locator('body.runtime-paused').count(), 0, 'the focused local game is not covered by a false pause overlay');
+  assert.equal(await page.locator('iframe').count(), 1, 'no remote trailer or other iframe is mounted');
+
+  if (exerciseGame) {
+    await frame.scrollIntoViewIfNeeded();
+    const nameModal = game.locator('#player-name-modal');
+    assert.equal(await nameModal.getAttribute('aria-hidden'), 'false', 'a new local save asks for an optional call sign');
+    await game.locator('#player-name-input').fill('Scout');
+    await game.locator('#btn-name-confirm').click();
+    await page.waitForFunction(() => document.querySelector('iframe.barn-road-game__frame')?.contentDocument?.querySelector('#player-name-modal')?.getAttribute('aria-hidden') === 'true');
+    const savedCallSign = await game.locator('body').evaluate(() => JSON.parse(localStorage.getItem('brc_act1_state') ?? '{}').playerName);
+    assert.equal(savedCallSign, 'Scout', 'the optional call sign is stored with the browser-local game progress');
+    await game.locator('#btn-step-out.ready').click();
+    assert.equal(await game.locator('#arrival-overlay').getAttribute('aria-hidden'), 'true', 'the player can step out of the optional arrival sequence');
+    await game.locator('button[aria-label="Inspect Mailbox"]').click();
+    await game.locator('#inspect-modal[aria-hidden="false"]').waitFor({ state: 'visible' });
+    await game.locator('#btn-collect').click();
+    const savedInventory = await game.locator('body').evaluate(() => JSON.parse(localStorage.getItem('brc_act1_state') ?? '{}').inventory);
+    assert.deepEqual(savedInventory.map(({ id }) => id).sort(), ['magnifying-glass', 'postcard-1958'], 'collecting the mailbox loot persists the game state locally');
+
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    await page.locator('.arcade-runtime-provider[data-arcade-paused="true"]').waitFor({ state: 'attached' });
+    await game.locator('body.runtime-paused').waitFor({ state: 'visible' });
+    await page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.dispatchEvent(new Event('focus'));
+    });
+    await page.locator('.arcade-runtime-provider[data-arcade-paused="false"]').waitFor({ state: 'attached' });
+    await game.locator('body:not(.runtime-paused)').waitFor({ state: 'visible' });
+
+    const clueButton = page.getByRole('button', { name: 'Request a clue' });
+    await clueButton.click();
+    await page.waitForFunction(() => document.querySelector('#barn-road-clue-status')?.textContent?.includes('no clue was unlocked'));
+    assert.equal((await clueButton.innerText()).trim(), 'Request a clue', 'the inactive production adapter grants no clue');
+    assert.ok(!(await game.locator('#pickup-toast').innerText()).includes('FIELD CLUE'), 'no field clue appears without a completed rewarded view');
+  }
+  brcInteractiveChecks += 1;
 }
 
 try {
@@ -345,14 +410,14 @@ try {
       let response = await page.goto(routeUrl('/experiences/'), { waitUntil: 'domcontentloaded' });
       assert.equal(response?.status(), 200, 'the Experiences directory returns HTTP 200');
       await waitForTheme(page, mode, 'halloween');
-      await page.getByRole('heading', { name: 'Games & Entertainment', exact: true }).waitFor({ state: 'visible' });
-      await page.getByRole('heading', { name: 'Productivity & Utilities', exact: true }).waitFor({ state: 'visible' });
+      await page.getByRole('heading', { name: 'Games & Interactive Releases', exact: true }).waitFor({ state: 'visible' });
+      await page.getByRole('heading', { name: 'Practical Utilities', exact: true }).waitFor({ state: 'visible' });
       assert.equal(await page.locator('[data-experience-product-directory="ittybittybites"] .ittybitty-product-card').count(), 4,
         'all four ITTYBITTYBITES app cards render in Experiences');
       assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, 'Shop and store links are absent from the Experiences shell');
       assert.equal(await page.locator('.primary-nav a[href="/experiences/"]').count(), 1, 'Experiences navigation remains available');
       assert.equal(await page.locator('.catalog-filters select').count(), 3, 'existing Experience filters remain available');
-      assert.equal(await page.locator('.catalog-grid .catalog-card').count(), 5, 'three static showcases and two editorial overviews remain searchable');
+      assert.equal(await page.locator('.catalog-grid .catalog-card').count(), 5, 'the local BRC game, two static release showcases, and two editorial overviews remain searchable');
       assert.equal(await page.locator('a[href="https://store.nocharge.net"]').count(), 0, 'the Experiences directory has no NoCharge store destination or commerce CTA');
       assert.equal(await page.locator('main a[href^="https://play.google.com"], main a[download], main [data-nocharge-store-link]').count(), 0, 'the Experiences directory does not promote downloads, app-store installs, or NoCharge commerce');
       await inspectBarnRoadDirectory(page, mode, viewport, 'halloween');
@@ -366,9 +431,10 @@ try {
         assert.equal(await card.getAttribute('data-experience-hostname'), product.hostname, `${product.name} product host is exact`);
         assert.equal(await card.locator('a[data-experience-product-link]').count(), 0, `${product.name} has no duplicate product site CTA`);
         assert.equal(await card.locator('a[data-experience-detail-link]').getAttribute('href'), `/experiences/${product.slug}/`, `${product.name} has its own local product route`);
+        assert.equal(await card.locator('.studio-chip--platform').textContent(), product.platform, `${product.name} platform badge preserves its source label`);
         const isEditorialProduct = product.slug === 'profivue' || product.slug === 'rideside';
-        assert.equal(await card.locator('a[data-experience-detail-link]').getAttribute('data-experience-detail-kind'), isEditorialProduct ? 'editorial-mini-site' : 'showcase', `${product.name} directory link advertises its correct static detail type`);
-        assert.equal((await card.locator('a[data-experience-detail-link]').innerText()).trim(), isEditorialProduct ? 'Read product overview' : 'Read app showcase', `${product.name} action does not imply a local demo`);
+        assert.equal(await card.locator('a[data-experience-detail-link]').getAttribute('data-experience-detail-kind'), isEditorialProduct ? 'editorial-mini-site' : 'showcase', `${product.name} directory link advertises its editorial overview or static showcase`);
+        assert.equal((await card.locator('a[data-experience-detail-link]').innerText()).trim(), product.action, `${product.name} card uses its specific release or utility action`);
         productLinkChecks += 1;
       }
       await expectNoOverflow(page, `${mode}/${viewport.name}/experiences`, viewport.width);
@@ -411,8 +477,15 @@ try {
 
       for (const event of eventIds) {
         for (const slug of experienceSlugs) {
+          if (interactiveExperienceSlugs.includes(slug) && event !== 'halloween') continue;
           currentEvent = event;
           currentRoute = `/experiences/${slug}/`;
+          if (interactiveExperienceSlugs.includes(slug)) {
+            await page.evaluate(() => {
+              localStorage.removeItem('brc_act1_state');
+              localStorage.removeItem('brc_act1_mute');
+            });
+          }
           const externalRequestCountBeforeRoute = externalRequests.length;
           response = await page.goto(routeUrl(currentRoute, event), { waitUntil: 'domcontentloaded' });
           assert.equal(response?.status(), 200, `${currentRoute} renders (${mode}/${viewport.name}/${event})`);
@@ -422,39 +495,36 @@ try {
           } else if (showcaseExperienceSlugs.includes(slug)) {
             await inspectStaticShowcase(page, slug, mode, viewport, event);
             assert.equal(externalRequests.length, externalRequestCountBeforeRoute, `${slug} makes no external request on initial page load`);
-            if (slug !== 'barn-road-chronicles') {
-              const legalSlug = slug;
-              const privacyLink = page.locator(`[data-app-legal-link="privacy"]`);
-              const termsLink = page.locator(`[data-app-legal-link="terms"]`);
-              assert.equal(await privacyLink.getAttribute('href'), `/privacy/${legalSlug}/`, `${slug} privacy link targets its own policy route`);
-              assert.equal(await termsLink.getAttribute('href'), `/terms/${legalSlug}/`, `${slug} terms link targets its own policy route`);
-              const playButton = page.locator(`[data-trailer-play="${slug}"]`);
-              const videoId = slug === 'coosjoint' ? 'bNMkbd4iv-g' : 'tOFySpe6yt0';
-              const externalCountBeforePlay = externalRequests.length;
-              assert.equal(await page.locator('iframe').count(), 0, `${slug} has no remote video iframe before Play`);
-              assert.equal(externalRequests.length, externalCountBeforePlay, `${slug} makes no external request before explicit Play`);
-              await page.route('https://www.youtube-nocookie.com/**', async (route) => {
-                await route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Trailer request intercepted by test</title>' });
-              });
-              const trailerRequestPromise = page.waitForRequest((request) => request.url().startsWith(`https://www.youtube-nocookie.com/embed/${videoId}`));
-              await playButton.click();
-              const trailerRequest = await trailerRequestPromise;
-              assert.ok(trailerRequest.url().includes(`/${videoId}?autoplay=1`), `${slug} loads its approved trailer only after the visitor clicks Play`);
-              const player = page.locator(`[data-youtube-player="${slug}"]`);
-              await player.waitFor({ state: 'attached' });
-              assert.equal(await player.getAttribute('src'), `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`, `${slug} uses the privacy-enhanced YouTube embed URL`);
-              const explicitRequests = externalRequests.slice(externalCountBeforePlay);
-              assert.equal(explicitRequests.length, 1, `${slug} creates exactly one external request after the Play action`);
-              assert.ok(explicitRequests[0].url.startsWith(`https://www.youtube-nocookie.com/embed/${videoId}`), `${slug} explicit external request targets only the approved video`);
-              externalRequests.splice(externalCountBeforePlay, explicitRequests.length);
-              await page.unroute('https://www.youtube-nocookie.com/**');
-              trailerClickChecks += 1;
-            } else {
-              assert.equal(await page.locator('[data-trailer-play]').count(), 0, 'BRC does not add a trailer or video integration');
-              assert.equal(await page.locator('[data-app-legal-links]').count(), 0, 'BRC does not add an Android legal route or Play Console policy');
-            }
+            const privacyLink = page.locator('[data-app-legal-link="privacy"]');
+            const termsLink = page.locator('[data-app-legal-link="terms"]');
+            assert.equal(await privacyLink.getAttribute('href'), `/privacy/${slug}/`, `${slug} privacy link targets its own policy route`);
+            assert.equal(await termsLink.getAttribute('href'), `/terms/${slug}/`, `${slug} terms link targets its own policy route`);
+            const playButton = page.locator(`[data-trailer-play="${slug}"]`);
+            const videoId = slug === 'coosjoint' ? 'bNMkbd4iv-g' : 'tOFySpe6yt0';
+            const externalCountBeforePlay = externalRequests.length;
+            assert.equal(await page.locator('iframe').count(), 0, `${slug} has no remote video iframe before Play`);
+            assert.equal(externalRequests.length, externalCountBeforePlay, `${slug} makes no external request before explicit Play`);
+            await page.route('https://www.youtube-nocookie.com/**', async (route) => {
+              await route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Trailer request intercepted by test</title>' });
+            });
+            const trailerRequestPromise = page.waitForRequest((request) => request.url().startsWith(`https://www.youtube-nocookie.com/embed/${videoId}`));
+            await playButton.click();
+            const trailerRequest = await trailerRequestPromise;
+            assert.ok(trailerRequest.url().includes(`/${videoId}?autoplay=1`), `${slug} loads its approved trailer only after the visitor clicks Play`);
+            const player = page.locator(`[data-youtube-player="${slug}"]`);
+            await player.waitFor({ state: 'attached' });
+            assert.equal(await player.getAttribute('src'), `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`, `${slug} uses the privacy-enhanced YouTube embed URL`);
+            const explicitRequests = externalRequests.slice(externalCountBeforePlay);
+            assert.equal(explicitRequests.length, 1, `${slug} creates exactly one external request after the Play action`);
+            assert.ok(explicitRequests[0].url.startsWith(`https://www.youtube-nocookie.com/embed/${videoId}`), `${slug} explicit external request targets only the approved video`);
+            externalRequests.splice(externalCountBeforePlay, explicitRequests.length);
+            await page.unroute('https://www.youtube-nocookie.com/**');
+            trailerClickChecks += 1;
+          } else if (interactiveExperienceSlugs.includes(slug)) {
+            await inspectLocalBarnRoad(page, mode, viewport, event, mode === 'light' && viewport.name === 'desktop-1440');
+            assert.equal(externalRequests.length, externalRequestCountBeforeRoute, 'BRC makes no third-party request on load or play without selecting its optional external link');
           } else {
-            assert.fail(`${slug} is not a supported static Experience presentation`);
+            assert.fail(`${slug} is not a supported Experience presentation`);
           }
           await expectNoOverflow(page, `${mode}/${viewport.name}/${event}/${slug}`, viewport.width);
           experiencePaletteChecks += 1;
@@ -466,12 +536,13 @@ try {
     }
   }
 
-  assert.equal(experiencePaletteChecks, 5 * 16 * 2 * 2, 'all five static Experiences are visited in both themes, both required widths, and all 16 event palettes');
+  assert.equal(experiencePaletteChecks, 4 * 16 * 2 * 2 + 1 * 2 * 2, 'four static Experiences cover all 16 palettes and the local BRC game covers both themes and viewports');
   assert.equal(miniSitePaletteChecks, 2 * 16 * 2 * 2, 'both editorial mini-sites receive contrast audits in both themes, both widths, and all 16 palettes');
   assert.equal(miniSiteImageChecks, 5 * 16 * 2 * 2, 'all five local mini-site images load in every required palette/theme/viewport state');
   assert.ok(miniSiteContrastChecks >= miniSitePaletteChecks * 35, 'static mini-site text clears 4.5:1 in every required state');
-  assert.equal(staticShowcaseChecks, 3 * 16 * 2 * 2, 'all three static app/release showcases are audited in both themes, both widths, and all 16 palettes');
+  assert.equal(staticShowcaseChecks, 2 * 16 * 2 * 2, 'both static Android release showcases are audited in both themes, both widths, and all 16 palettes');
   assert.ok(staticShowcaseContrastChecks >= staticShowcaseChecks * 12, 'static showcase text clears 4.5:1 in every required state');
+  assert.equal(brcInteractiveChecks, 2 * 2, 'the BRC interactive route and local game frame render in both themes and viewports');
   assert.equal(trailerClickChecks, 2 * 16 * 2 * 2, 'both official trailers create their external iframe only after an explicit Play click');
   assert.equal(brcDirectoryChecks, 2 * 2, 'the Barn Road Chronicles directory card is checked at both widths in both themes');
   assert.ok(brcDirectoryContrastChecks >= brcDirectoryChecks * 5, 'Barn Road Chronicles directory copy is contrast-audited for every theme and width');
@@ -480,7 +551,7 @@ try {
   assert.deepEqual(failedRequests, [], 'Experience and Shop routes have no unexpected failed requests');
   assert.deepEqual(pageErrors, [], 'Experience and Shop routes have no uncaught page errors');
   assert.deepEqual(consoleErrors, [], 'Experience and Shop routes have no console errors');
-  console.log(`Experience / Shop browser checks passed: ${routeChecks} route visits; ${experiencePaletteChecks} static Experience/theme/viewport visits across 16 seasonal palettes; ${miniSitePaletteChecks} editorial mini-site palette checks (${miniSiteContrastChecks} contrast checks, ${miniSiteImageChecks} image loads); ${staticShowcaseChecks} static showcase palette checks (${staticShowcaseContrastChecks} contrast checks); ${trailerClickChecks} explicit trailer loads; ${expectedTrailerAborts.length} expected YouTube aborts during route teardown; ${productLinkChecks} exact app links; ${viewportChecks} overflow checks; app legal routes, source status, and Shop handoff verified; zero unapproved external, unexpected failed, page, or console requests.`)
+  console.log(`Experience / Shop browser checks passed: ${routeChecks} route visits; ${experiencePaletteChecks} Experience/theme/viewport visits (256 static palette checks and four local BRC checks); ${miniSitePaletteChecks} editorial mini-site palette checks (${miniSiteContrastChecks} contrast checks, ${miniSiteImageChecks} image loads); ${staticShowcaseChecks} static showcase palette checks (${staticShowcaseContrastChecks} contrast checks); ${trailerClickChecks} explicit trailer loads; ${expectedTrailerAborts.length} expected YouTube aborts during route teardown; ${productLinkChecks} exact app links; ${viewportChecks} overflow checks; app legal routes, source status, and Shop handoff verified; zero unapproved external, unexpected failed, page, or console requests.`)
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.httpServer.close(resolve));

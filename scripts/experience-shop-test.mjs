@@ -16,15 +16,14 @@ const vite = await createServer({
 });
 
 const expectedProducts = [
-  { id: 'ittybittybites-product-coosjoint', slug: 'coosjoint', name: "Coo's Joint: Coffee Idle", category: 'Games & Entertainment', hostname: 'coosjoint.nocharge.net' },
-  { id: 'ittybittybites-product-twosecondwitness', slug: 'twosecondwitness', name: 'The 2-Second Witness', category: 'Games & Entertainment', hostname: 'twosecondwitness.nocharge.net' },
-  { id: 'ittybittybites-product-profivue', slug: 'profivue', name: 'ProfiVue', category: 'Productivity & Utilities', hostname: 'profivue.nocharge.net' },
-  { id: 'ittybittybites-product-rideside', slug: 'rideside', name: 'RideSide', category: 'Productivity & Utilities', hostname: 'rideside.nocharge.net' },
+  { id: 'ittybittybites-product-coosjoint', slug: 'coosjoint', name: "Coo's Joint: Coffee Idle", category: 'Games & Interactive Releases', hostname: 'coosjoint.nocharge.net', platform: 'Android · itch.io prototype', action: 'Explore café release' },
+  { id: 'ittybittybites-product-twosecondwitness', slug: 'twosecondwitness', name: 'The 2-Second Witness', category: 'Games & Interactive Releases', hostname: 'twosecondwitness.nocharge.net', platform: 'Android · itch.io project', action: 'See reflex modes' },
+  { id: 'ittybittybites-product-profivue', slug: 'profivue', name: 'ProfiVue', category: 'Practical Utilities', hostname: 'profivue.nocharge.net', platform: 'Android · reseller utility', action: 'Review reseller metrics' },
+  { id: 'ittybittybites-product-rideside', slug: 'rideside', name: 'RideSide', category: 'Practical Utilities', hostname: 'rideside.nocharge.net', platform: 'Android · boat & PWC logbook', action: 'Explore riding checklists' },
 ];
 const expectedExperienceSlugs = ['barn-road-chronicles', ...expectedProducts.map((product) => product.slug)].sort();
 const staticProductSlugs = new Set(['profivue', 'rideside']);
 const showcaseProductSlugs = new Set(['coosjoint', 'twosecondwitness']);
-const staticShowcaseSlugs = new Set([...showcaseProductSlugs, 'barn-road-chronicles']);
 
 function graphNodes(structuredData, type) {
   const nodes = Array.isArray(structuredData?.['@graph']) ? structuredData['@graph'] : [structuredData];
@@ -44,10 +43,11 @@ try {
   ]);
 
   const products = productDirectory.getPublishedExperienceProducts();
-  assert.deepEqual(products.map(({ id, slug, name, category, hostname }) => ({ id, slug, name, category, hostname })), expectedProducts,
-    'the four requested ITTYBITTYBITES destinations retain their approved product names, categories, and hosts');
-  assert.deepEqual(productDirectory.EXPERIENCE_PRODUCT_CATEGORIES, ['Games & Entertainment', 'Productivity & Utilities'],
-    'both required product categories are available');
+  assert.deepEqual(products.map(({ id, slug, name, category, hostname, platform }) => ({ id, slug, name, category, hostname, platform })),
+    expectedProducts.map(({ id, slug, name, category, hostname, platform }) => ({ id, slug, name, category, hostname, platform })),
+    'the four requested ITTYBITTYBITES destinations retain their approved names, categories, hosts, and platform labels');
+  assert.deepEqual(productDirectory.EXPERIENCE_PRODUCT_CATEGORIES, ['Games & Interactive Releases', 'Practical Utilities'],
+    'the game/release and practical utility categories are available');
   assert.deepEqual(productDirectory.validateExperienceProducts(), [], 'the product-site registry passes uniqueness and URL validation');
   assert.equal(new Set(products.map((product) => product.id)).size, 4, 'product IDs are unique');
   assert.equal(new Set(products.map((product) => product.slug)).size, 4, 'product slugs are unique');
@@ -58,7 +58,7 @@ try {
 
   const currentExperiences = registry.getPublishedBySection('experiences');
   assert.deepEqual(currentExperiences.map(({ slug }) => slug).sort(), expectedExperienceSlugs,
-    'the five published Experiences are static showcases or editorial product overviews, with no local interactive demos');
+    'the five published Experiences include the local BRC game, two release showcases, and two editorial product overviews');
   assert.ok(products.every((product) => {
     const entry = registry.getPublishedBySlug('experiences', product.slug);
     return entry?.kind === 'experience' && entry.id !== product.id && entry.productWebsiteUrl === productDirectory.getExperienceProductUrl(product)
@@ -78,7 +78,7 @@ try {
   const routePaths = site.prerenderPages.map((page) => page.path);
   assert.equal(routePaths.filter((route) => route === '/experiences/').length, 1, 'the Experiences directory route is unique');
   assert.equal(routePaths.filter((route) => route === '/shop/').length, 1, 'the Shop directory route remains unique');
-  assert.equal(routePaths.filter((route) => route.startsWith('/experiences/')).length, 6, 'one directory and five published static Experience detail routes are prerendered');
+  assert.equal(routePaths.filter((route) => route.startsWith('/experiences/')).length, 6, 'one directory and five published Experience detail routes are prerendered');
   assert.equal(routePaths.filter((route) => /^(?:\/privacy|\/terms)\/(?:coosjoint|twosecondwitness|profivue|rideside)\/$/u.test(route)).length, 8, 'all eight app-specific privacy/terms pages are prerendered');
   assert.equal(new Set(routePaths).size, routePaths.length, 'the new routes introduce no prerender conflicts');
   for (const slug of expectedExperienceSlugs) assert.ok(routePaths.includes(`/experiences/${slug}/`), `${slug} has a local canonical Experience detail route`);
@@ -92,8 +92,8 @@ try {
   assert.ok(!/href="(?:\/shop\/|https:\/\/store\.nocharge\.net)/u.test(shopHtml), 'the hidden Shop route has no Shop or store link');
   assert.ok(!experiencesHtml.includes('https://store.nocharge.net'), 'the Experiences directory remains free of the Shop/store destination');
   assert.ok(experiencesHtml.includes('data-experience-product-directory="ittybittybites"'), 'the Experiences directory renders the separate ITTYBITTYBITES listing');
-  assert.ok(experiencesHtml.includes('data-experience-category-group="Games &amp; Entertainment"'), 'Games & Entertainment is rendered');
-  assert.ok(experiencesHtml.includes('data-experience-category-group="Productivity &amp; Utilities"'), 'Productivity & Utilities is rendered');
+  assert.ok(experiencesHtml.includes('data-experience-category-group="Games &amp; Interactive Releases"'), 'Games & Interactive Releases is rendered');
+  assert.ok(experiencesHtml.includes('data-experience-category-group="Practical Utilities"'), 'Practical Utilities is rendered');
   for (const slug of expectedExperienceSlugs) assert.ok(experiencesHtml.includes(`href="/experiences/${slug}/"`), `${slug} has a directory detail link`);
 
   for (const product of expectedProducts) {
@@ -105,7 +105,8 @@ try {
     assert.ok(article.includes(`href="/experiences/${product.slug}/"`), `${product.name} links to its local Experience detail`);
     assert.equal((article.match(new RegExp(`href="/experiences/${product.slug}/"`, "gu")) ?? []).length, 1, `${product.name} has one primary detail CTA`);
     for (const section of ["privacy", "terms"]) assert.ok(article.includes(`href="/${section}/${product.slug}/"`), `${product.name} retains ${section} link`);
-    assert.ok(article.includes(staticProductSlugs.has(product.slug) ? 'Read product overview' : 'Read app showcase'), `${product.name} card action matches its editorial overview or static showcase route`);
+    assert.ok(htmlEntities(article).includes(product.platform), `${product.name} displays its platform and product-kind label`);
+    assert.ok(article.includes(product.action), `${product.name} card action describes its specific release or utility workflow`);
     assert.ok(htmlEntities(article).includes(product.name), `${product.name} is visible in the card`);
     assert.ok(!/square|checkout|cart|payment/iu.test(article), `${product.name} is not presented as commerce or checkout`);
 
@@ -233,41 +234,74 @@ try {
   }
 
   const barnRoadHtml = await readFile(path.join(dist, 'experiences', 'barn-road-chronicles', 'index.html'), 'utf8');
-  assert.ok(experiencesHtml.includes('Barn Road Chronicles: Act 1'), 'the Experiences directory publishes a local Barn Road Chronicles showcase card');
-  assert.ok(barnRoadHtml.includes('data-experience-showcase="barn-road-chronicles"') && barnRoadHtml.includes('data-nocharge-demo="absent"'), 'BRC is a static outbound showcase with no NoCharge demo');
-  assert.ok(barnRoadHtml.includes('data-experience-theme="barn-road-chronicles"') && barnRoadHtml.includes('data-app-microsite-footer="barn-road-chronicles"'), 'BRC renders its dedicated visual theme and standalone micro-site footer');
+  const barnRoadGameRoot = path.join(dist, 'experiences', 'barn-road-chronicles', 'game');
+  const barnRoadGameHtml = await readFile(path.join(barnRoadGameRoot, 'index.html'), 'utf8');
+  const barnRoadEntry = registry.getPublishedBySlug('experiences', 'barn-road-chronicles');
+  assert.ok(experiencesHtml.includes('Barn Road Chronicles: Act 1') && experiencesHtml.includes('data-local-game="barn-road-chronicles"')
+    && experiencesHtml.includes('Play Act 1'), 'the Experiences directory publishes a locally playable Barn Road Chronicles game card');
+  assert.ok(barnRoadEntry?.kind === 'experience' && barnRoadEntry.presentation === 'interactive-demo'
+    && barnRoadEntry.moduleId === 'barn-road-chronicles' && typeof barnRoadEntry.moduleLoader === 'function'
+    && barnRoadEntry.h5GamesAdsCandidate === true, 'BRC registry selects the actual local interactive module and defers any H5 ads consideration');
+  assert.ok(barnRoadEntry.kind === 'experience' && barnRoadEntry.itchIoUrl === 'https://ittybittybites.itch.io/barn-road-chronicles-act-1/'
+    && !barnRoadEntry.googlePlayUrl && !barnRoadEntry.productWebsiteUrl && !barnRoadEntry.appLegalSlug,
+  'BRC retains its verified optional creator-hosted listing and no app-store/product policy destinations');
+  assert.ok(barnRoadHtml.includes('data-experience-page="interactive-demo"')
+    && barnRoadHtml.includes('data-arcade-runtime-contract="nocharge-arcade-v1"')
+    && barnRoadHtml.includes('interactive-viewport'), 'BRC prerenders an interactive module shell wired to the existing safe lifecycle contract');
+  assert.ok(barnRoadHtml.includes('data-experience-theme="barn-road-chronicles"')
+    && barnRoadHtml.includes('data-app-microsite-footer="barn-road-chronicles"'), 'BRC renders its dedicated visual theme and general-policy footer');
   assert.ok(barnRoadHtml.includes('data-itchio-link="barn-road-chronicles"')
-    && barnRoadHtml.includes('href="https://ittybittybites.itch.io/barn-road-chronicles-act-1/"'), 'BRC links only to the verified creator-owned itch.io HTML5 listing');
+    && barnRoadHtml.includes('href="https://ittybittybites.itch.io/barn-road-chronicles-act-1/"'), 'BRC links to the verified creator-owned itch.io listing as an optional destination');
   assert.ok(!barnRoadHtml.includes('data-product-website-link="barn-road-chronicles"')
     && !barnRoadHtml.includes('data-google-play-link="barn-road-chronicles"')
     && !barnRoadHtml.includes('/privacy/barn-road-chronicles/')
     && !barnRoadHtml.includes('/terms/barn-road-chronicles/'), 'BRC has no invented product website, Android listing, or app-policy route');
-  for (const detail of ['HTML5', 'itch.io', 'mobile-first', 'touch-first', 'browser save', 'optional audio', 'Prototype', 'point-and-click', 'future H5 Games Ads candidate']) {
+  for (const detail of ['HTML5', 'itch.io', 'five scenes', 'browser save', 'audio preference', 'narration files are served locally', 'same-origin frame', 'future H5 Games Ads candidate']) {
     assert.ok(htmlEntities(barnRoadHtml).toLocaleLowerCase().includes(detail.toLocaleLowerCase()), `Barn Road Chronicles has source-scoped editorial about ${detail}`);
   }
-  for (const heading of ['Overview', 'What the publisher describes', 'Platform &amp; Availability', 'FAQ']) {
-    assert.ok(barnRoadHtml.includes(heading), `Barn Road Chronicles has prerendered static ${heading} documentation`);
+  for (const heading of ['Overview', 'Key Features', 'How Act I Works', 'Platform &amp; Availability', 'FAQ']) {
+    assert.ok(barnRoadHtml.includes(heading), `Barn Road Chronicles has prerendered interactive documentation for ${heading}`);
   }
-  assert.ok(barnRoadHtml.includes('data-h5-candidate="true"') && barnRoadHtml.includes('data-h5-candidate-status="deferred"'), 'BRC is labelled only as a future H5 Games Ads candidate');
+  assert.ok(barnRoadHtml.includes('data-h5-candidate="true"') && barnRoadHtml.includes('data-h5-candidate-status="deferred"'), 'BRC is labelled only as a deferred future H5 Games Ads candidate');
   assert.ok(!barnRoadHtml.includes('data-h5-game-id=') && !barnRoadHtml.includes('data-h5-ad-slot=')
     && !barnRoadHtml.includes('data-ad-slot=') && !barnRoadHtml.includes('ca-pub-'), 'BRC has no game-ad runtime, placement, publisher ID, or live ad');
-  assert.ok(!barnRoadHtml.includes('data-youtube-trailer=') && !/<iframe\b/iu.test(barnRoadHtml), 'BRC has no remote trailer or game embed');
-  assert.ok(!barnRoadHtml.includes('BarnRoadChroniclesPreview') && !barnRoadHtml.includes('interactive-viewport') && !barnRoadHtml.includes('data-demo='), 'BRC static HTML does not contain its retired local preview runtime');
+  assert.ok(!barnRoadHtml.includes('data-youtube-trailer=') && !/<iframe\b/iu.test(barnRoadHtml), 'the local game iframe is mounted after hydration and there is no remote trailer iframe in prerendered HTML');
+  assert.ok(!barnRoadHtml.includes('data-experience-showcase="barn-road-chronicles"')
+    && !barnRoadHtml.includes('data-nocharge-demo="absent"') && !barnRoadHtml.includes('BarnRoadChroniclesPreview'), 'BRC no longer uses the retired static showcase or preview runtime');
   const brcExternalHrefs = [...barnRoadHtml.matchAll(/<a\b[^>]*\bhref="(https:\/\/[^"]+)"[^>]*>/giu)].map((match) => htmlEntities(match[1]));
-  assert.deepEqual(brcExternalHrefs, ['https://ittybittybites.itch.io/barn-road-chronicles-act-1/'], 'BRC publishes one itch.io destination and no Play Store or product subdomain');
+  assert.deepEqual(brcExternalHrefs, ['https://ittybittybites.itch.io/barn-road-chronicles-act-1/'], 'BRC publishes only its verified optional itch.io destination');
   const barnRoadSchemaMatch = barnRoadHtml.match(/<script\s+id="structured-data"\s+type="application\/ld\+json">([\s\S]*?)<\/script>/u);
   assert.ok(barnRoadSchemaMatch, 'Barn Road Chronicles has prerendered JSON-LD');
   const barnRoadSchema = JSON.parse(barnRoadSchemaMatch[1]);
   const barnRoadApplication = graphNodes(barnRoadSchema, 'WebApplication')[0];
+  const barnRoadVideoGame = graphNodes(barnRoadSchema, 'VideoGame')[0];
   const barnRoadFaq = graphNodes(barnRoadSchema, 'FAQPage')[0];
-  assert.ok(barnRoadApplication && barnRoadFaq, 'Barn Road Chronicles keeps WebApplication and FAQ structured data for its external HTML5 project');
-  assert.deepEqual(barnRoadApplication.sameAs, ['https://ittybittybites.itch.io/barn-road-chronicles-act-1/'], 'BRC structured data includes only the verified itch.io destination');
-  assert.equal(barnRoadApplication.operatingSystem, 'Web browser', 'BRC structured data describes the creator-hosted browser project');
-  assert.equal(barnRoadApplication.url, 'https://ittybittybites.itch.io/barn-road-chronicles-act-1/', 'BRC schema points to the creator-hosted listing, not a NoCharge demo');
+  assert.ok(barnRoadApplication && barnRoadVideoGame && barnRoadFaq, 'Barn Road Chronicles has WebApplication, VideoGame, and FAQ structured data for the local HTML5 build');
+  assert.equal(barnRoadApplication.url, 'https://nocharge.net/experiences/barn-road-chronicles/', 'BRC schema points to its actual local playable route');
+  assert.deepEqual(barnRoadApplication.sameAs, ['https://ittybittybites.itch.io/barn-road-chronicles-act-1/'], 'BRC structured data includes only the verified optional itch.io destination');
+  assert.equal(barnRoadApplication.operatingSystem, 'Web browser', 'BRC structured data describes browser delivery');
+  assert.equal(barnRoadApplication.publisher.name, 'ITTYBITTYBITES', 'BRC structured data identifies the game publisher');
   assert.ok(!('offers' in barnRoadApplication) && !('aggregateRating' in barnRoadApplication) && !('isAccessibleForFree' in barnRoadApplication), 'BRC schema invents no pricing, rating, or free-access claim');
 
-  // Audit every rendered link on the directory and all five micro-sites, not
-  // just their cards. External releases are separately allowlisted above.
+  const gameAssetPaths = [
+    'assets/scenes/barn-gate.jpg', 'assets/scenes/outer-barn.jpg', 'assets/scenes/zen-chamber.jpg',
+    'assets/scenes/restoration-bay.jpg', 'assets/scenes/open-road.jpg', 'assets/ui/postcard-1958.jpg',
+    'assets/vehicles/apex-atom-clean.png', 'assets/vehicles/apex-atom-dirty.png',
+    'assets/audio/narration/gate-monologue.mp3', 'assets/audio/narration/mailbox-inspect.mp3',
+    'assets/audio/narration/padlock-unlock.mp3', 'assets/audio/narration/barn-enter.mp3',
+    'assets/audio/narration/breaker-restore.mp3', 'assets/audio/narration/tarp-reveal.mp3',
+    'assets/audio/narration/restore-50.mp3', 'assets/audio/narration/act1-finale.mp3',
+  ];
+  for (const assetPath of gameAssetPaths) {
+    assert.ok(barnRoadGameHtml.includes(assetPath), `local BRC document references ${assetPath}`);
+    const asset = await readFile(path.join(barnRoadGameRoot, assetPath));
+    assert.ok(asset.byteLength > 1_000, `local BRC asset is copied into the production build: ${assetPath}`);
+  }
+  assert.doesNotMatch(barnRoadGameHtml, /data-fallback|https?:\/\/|<iframe\b|SpeechSynthesis|speechSynthesis|adsbygoogle|googlesyndication|doubleclick\.net|adsterra/iu,
+    'the local game bundle has no external fallbacks, speech service, remote iframe, or advertising provider');
+
+  // Audit every rendered link on the directory and all five Experience routes,
+  // not just their cards. External releases are separately allowlisted above.
   for (const route of ['/experiences/', ...expectedExperienceSlugs.map((slug) => `/experiences/${slug}/`)]) {
     const html = await readFile(path.join(dist, route, 'index.html'), 'utf8');
     const anchors = [...html.matchAll(/<a\b[^>]*>/giu)].map(([tag]) => tag);
@@ -305,7 +339,7 @@ try {
     if (routeHtml === experiencesHtml) assert.ok(routeHtml.includes('href="/experiences/"'), 'Experiences navigation remains available');
   }
 
-  console.log('Experience / hidden-Shop checks passed: five static Experience pages, four app landing pages, three release showcases, two editorial mini-sites, click-only approved trailers, app-specific legal routes, no store links, and no route conflicts.');
+  console.log('Experience / hidden-Shop checks passed: five Experience routes (local BRC game, two static release showcases, two editorial overviews), four product records, click-only approved trailers, app-specific legal routes, no store links, and no route conflicts.');
 } finally {
   await vite.close();
 }

@@ -57,7 +57,19 @@ export function ArcadeRuntimeProvider({
   useEffect(() => {
     const generation = ++effectGeneration.current;
     const syncVisibility = () => coordinator.setPauseReason('hidden', document.visibilityState !== 'visible');
-    const onBlur = () => coordinator.setPauseReason('blur', true);
+    const onBlur = () => {
+      const focusedElement = document.activeElement;
+      if (focusedElement instanceof HTMLIFrameElement && document.hasFocus()) {
+        try {
+          // Focusing the same-origin BRC frame blurs the shell window without
+          // leaving the page; the frame owns input and must stay playable.
+          if (focusedElement.contentWindow?.location.origin === window.location.origin) return;
+        } catch {
+          // Cross-origin frames still count as leaving this page's focus.
+        }
+      }
+      coordinator.setPauseReason('blur', true);
+    };
     const onFocus = () => coordinator.setPauseReason('blur', false);
 
     syncVisibility();

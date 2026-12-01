@@ -14,7 +14,7 @@ export const CONTENT_SECTIONS: readonly SectionDefinition[] = [
     id: 'experiences',
     title: 'App Experiences',
     eyebrow: '02 / Try',
-    description: 'Browse static app and game-release showcases alongside editorial product overviews, with clear platform notes and official destinations.',
+    description: 'Play a local HTML5 mystery, explore Android game releases, and browse Practical Utilities for resellers and boat or PWC riders.',
     path: '/experiences/',
     icon: 'apps',
     assetIconId: null,

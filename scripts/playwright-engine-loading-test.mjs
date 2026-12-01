@@ -50,9 +50,9 @@ try {
 }
 
 assert.equal(engines.filter(({ section }) => section === 'arcade').length, 28, 'all 28 published Arcade engines are covered');
-assert.equal(engines.filter(({ section }) => section === 'experiences').length, 0, 'all published Experiences are static and have no local engine');
-assert.equal(engines.length, 28, 'the audit covers only the 28 published Arcade engines');
-assert.equal(staticExperienceRoutes.length, 5, 'all five published Experience routes are static showcases or editorial mini-sites');
+assert.equal(engines.filter(({ section }) => section === 'experiences').length, 1, 'Barn Road Chronicles is the one published Experience with a local engine');
+assert.equal(engines.length, 29, 'the audit covers 28 published Arcade engines and one local Experience engine');
+assert.equal(staticExperienceRoutes.length, 4, 'the two Android showcases and two editorial product overviews remain static');
 assert.equal(prerenderPaths.length, 334, 'the engine audit covers the complete 334-route prerender set');
 assert.equal(new Set(prerenderPaths).size, prerenderPaths.length, 'the prerender set has no duplicate route paths');
 
@@ -186,7 +186,7 @@ try {
     `**Generated:** ${report.generatedAt}  `,
     `**Coverage:** ${report.prerenderRouteCount} prerendered routes; ${report.checks.detailEngineRoutes} detail engines (${report.publishedEngineCounts.arcade} Arcade, ${report.publishedEngineCounts.experiences} Experiences).`,
     '',
-    'Each published Arcade route requested exactly its own engine chunk. All five static Experience routes and every other non-engine prerendered route requested none of these chunks. Each route ran in a fresh browser context to avoid cache masking.',
+    'Each published Arcade route and the local Barn Road Chronicles Experience requested exactly its own engine chunk. The two Android showcases, two editorial Experience overviews, and every other non-engine prerendered route requested none of these chunks. Each route ran in a fresh browser context to avoid cache masking.',
     '',
     `- Routes with no Arcade/Experience engine: ${report.checks.routesWithNoArcadeOrExperienceEngine}.`,
     `- Internal HTTP errors: ${report.checks.internalHttpErrors}; failed requests: ${report.checks.failedRequests}.`,
@@ -196,7 +196,7 @@ try {
     '',
   ].join('\n');
   await writeFile(path.join(reportDirectory, 'engine-loading-browser-results.md'), markdown);
-  console.log(`Engine loading browser checks passed: ${engines.filter(({ section }) => section === 'arcade').length} Arcade engines loaded only on their own detail routes; ${engines.filter(({ section }) => section === 'experiences').length} Experience engines; ${staticExperienceRoutes.length} static Experience routes; ${routeResults.length - engines.length} other prerender routes loaded no engine chunks; zero internal HTTP errors, failed requests, console/page errors, or external requests.`);
+  console.log(`Engine loading browser checks passed: ${engines.filter(({ section }) => section === 'arcade').length} Arcade engines and ${engines.filter(({ section }) => section === 'experiences').length} local Experience engine loaded only on their own detail routes; ${staticExperienceRoutes.length} static Experience routes; ${routeResults.length - engines.length} other prerender routes loaded no engine chunks; zero internal HTTP errors, failed requests, console/page errors, or external requests.`);
   console.log(`Report: ${path.join(reportDirectory, 'engine-loading-browser-results.md')}`);
 } finally {
   await browser?.close();

@@ -159,7 +159,7 @@ equal(rushResult.state.score, 4, 'Word Tile Rush awards one point for each lette
 equal(rushResult.state.rowsAdded, 1, 'Word Tile Rush raises the grid after an accepted word');
 
 assertValidContentRegistry(contentRegistry);
-equal(contentRegistry.length, 53, 'registry contains 28 Arcade games, five static Experiences, 18 Tools, and two Guides');
+equal(contentRegistry.length, 53, 'registry contains 28 Arcade games, five Experiences, 18 Tools, and two Guides');
 const expectedCounts = { arcade: 28, experiences: 5, tools: 18, guides: 2 } as const;
 for (const [section, expected] of Object.entries(expectedCounts) as [keyof typeof expectedCounts, number][]) {
   equal(getPublishedBySection(section).length, expected, `${section} has the expected published entry count`);
@@ -167,7 +167,7 @@ for (const [section, expected] of Object.entries(expectedCounts) as [keyof typeo
 
 equal(getPublishedEntries().length, 53, 'published selector returns all valid, gated registry entries');
 const publishedExperiences = getPublishedBySection('experiences');
-equal(publishedExperiences.length, 5, 'three static app/release showcases and two editorial product overviews are published');
+equal(publishedExperiences.length, 5, 'one local interactive game, two static release showcases, and two editorial product overviews are published');
 for (const experience of publishedExperiences) {
   const hasExpectedDocumentation = experience.kind === 'experience'
     && experience.documentation.overview.length >= 2
@@ -182,7 +182,7 @@ for (const experience of publishedExperiences) {
       : experience.presentation === 'showcase'
         ? !experience.documentation.howDemoWorks && !('moduleLoader' in experience)
         : experience.documentation.howDemoWorks.length >= 2);
-  truthy(hasExpectedDocumentation, `${experience.slug} has the documentation required by its static or interactive presentation`);
+  truthy(hasExpectedDocumentation, `${experience.slug} has the documentation required by its published presentation`);
   truthy(experience.kind === 'experience' && getRelatedEntries(experience, 3).length > 0,
     `${experience.slug} resolves its authored related registry entries`);
 }
@@ -229,20 +229,23 @@ equal(publishedExperiences.filter((entry) => entry.kind === 'experience' && entr
   'the two verified app projects and the verified BRC prototype publish their own itch.io destinations');
 const barnRoadChroniclesExperience = getPublishedBySlug('experiences', 'barn-road-chronicles');
 truthy(barnRoadChroniclesExperience?.kind === 'experience'
-  && barnRoadChroniclesExperience.presentation === 'showcase'
-  && !('moduleId' in barnRoadChroniclesExperience)
-  && !('moduleLoader' in barnRoadChroniclesExperience)
+  && barnRoadChroniclesExperience.presentation === 'interactive-demo'
+  && barnRoadChroniclesExperience.moduleId === 'barn-road-chronicles'
+  && typeof barnRoadChroniclesExperience.moduleLoader === 'function'
+  && barnRoadChroniclesExperience.instructions.length >= 40
+  && barnRoadChroniclesExperience.controls.length > 0
+  && barnRoadChroniclesExperience.category === 'Games & Interactive Releases'
   && barnRoadChroniclesExperience.itchIoUrl === 'https://ittybittybites.itch.io/barn-road-chronicles-act-1/'
   && !barnRoadChroniclesExperience.productWebsiteUrl
   && !barnRoadChroniclesExperience.googlePlayUrl
   && !barnRoadChroniclesExperience.appLegalSlug
   && barnRoadChroniclesExperience.h5GamesAdsCandidate === true,
-'Barn Road Chronicles is an itch.io-only static showcase and future H5 Games Ads candidate without a local demo or app-store destination');
+'Barn Road Chronicles publishes the local HTML5 module, verified optional itch.io listing, no app-store destination, and deferred H5 candidate status');
 truthy(barnRoadChroniclesExperience?.kind === 'experience'
-  && barnRoadChroniclesExperience.documentation.overview.some((paragraph) => paragraph.includes('HTML5'))
+  && barnRoadChroniclesExperience.documentation.overview.some((paragraph) => paragraph.includes('hosted locally'))
   && barnRoadChroniclesExperience.documentation.keyFeatures.some((feature) => feature.includes('future H5 Games Ads candidate'))
-  && barnRoadChroniclesExperience.documentation.platformAndAvailability.some((paragraph) => paragraph.includes('Prototype')),
-'Barn Road Chronicles documents its creator-hosted prototype, future candidate status, and availability in its own copy');
+  && barnRoadChroniclesExperience.documentation.platformAndAvailability.some((paragraph) => paragraph.includes('hard-disabled')),
+'Barn Road Chronicles documents the local build, future candidate status, and disabled advertising in its own copy');
 const brcWithUnverifiedItchHost = contentRegistry.map((entry) => entry.slug === 'barn-road-chronicles' && entry.kind === 'experience' && entry.presentation !== 'editorial-mini-site'
   ? { ...entry, itchIoUrl: 'https://another-creator.itch.io/barn-road-chronicles-act-1/' }
   : entry);
@@ -255,9 +258,15 @@ const brcWithoutVerifiedTrailingSlash = contentRegistry.map((entry) => entry.slu
 truthy(validateContentRegistry(brcWithoutVerifiedTrailingSlash).some((issue) => issue.code === 'invalid-content'
   && issue.slug === 'barn-road-chronicles' && issue.message.includes('itchIoUrl')),
 'Barn Road Chronicles requires its exact verified creator listing path');
-const firstExperience = getPublishedBySlug('experiences', 'barn-road-chronicles');
+const brcWithoutFutureCandidate = contentRegistry.map((entry) => entry.slug === 'barn-road-chronicles' && entry.kind === 'experience'
+  ? { ...entry, h5GamesAdsCandidate: false }
+  : entry);
+truthy(validateContentRegistry(brcWithoutFutureCandidate).some((issue) => issue.code === 'invalid-content'
+  && issue.slug === 'barn-road-chronicles' && issue.message.includes('deferred H5 Games Ads candidate')),
+'Barn Road Chronicles remains deferred-only and cannot enable a live H5 Games Ads provider');
+const firstExperience = getPublishedBySlug('experiences', 'coosjoint');
 truthy(firstExperience?.kind === 'experience' && firstExperience.presentation === 'showcase',
-  'a static Experience record is available for publication-gate fixtures');
+  'a static showcase Experience is available for publication-gate fixtures');
 const incompleteExperience = {
   ...firstExperience,
   id: 'test-incomplete-experience',
@@ -357,7 +366,7 @@ truthy(searchSite('pattern pairs').some((item) => item.id === 'arcade-pattern-pa
 truthy(searchSite('clear board').some((item) => item.id === 'arcade-pattern-pairs'), 'search matches summary words');
 truthy(searchSite('developer utilities').some((item) => item.id === 'tool-json-workbench'), 'search matches categories');
 truthy(searchSite('contrast checker').some((item) => item.id === 'tool-contrast-checker'), 'search includes the published contrast utility');
-truthy(searchSite('HTML5 prototype').some((item) => item.id === 'experience-barn-road-chronicles'), 'search includes the static itch.io-only BRC showcase');
+truthy(searchSite('HTML5').some((item) => item.id === 'experience-barn-road-chronicles'), 'search includes the locally playable BRC Act I build');
 equal(getPublishedBySlug('experiences', 'orbit-lab'), undefined, 'Orbit Lab has no published Experience route');
 equal(getPublishedBySlug('experiences', 'pocket-beat'), undefined, 'Pocket Beat has no published Experience route');
 equal(searchSite('orbit lab').length, 0, 'Orbit Lab is absent from the published search index');

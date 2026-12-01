@@ -25,8 +25,8 @@ const studioFilterOptions: readonly {
   catalogCategory: string;
 }[] = [
   { id: 'all', label: 'All', catalogCategory: 'all' },
-  { id: 'games', label: 'Games', catalogCategory: 'Games & Entertainment' },
-  { id: 'productivity', label: 'Productivity', catalogCategory: 'Productivity & Utilities' },
+  { id: 'games', label: 'Games', catalogCategory: 'Games & Interactive Releases' },
+  { id: 'productivity', label: 'Practical Utilities', catalogCategory: 'Practical Utilities' }
 ];
 
 export function SectionLandingTemplate({ section, initialCategory }: { section: ContentSection; initialCategory?: string }) {
@@ -42,9 +42,9 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
     if (initialCategory !== undefined) setCategory(initialCategory);
   }, [initialCategory]);
 
-  const studioFilter: StudioCategoryFilter = category === 'Games & Entertainment'
+  const studioFilter: StudioCategoryFilter = category === 'Games & Interactive Releases'
     ? 'games'
-    : category === 'Productivity & Utilities'
+    : category === 'Practical Utilities'
       ? 'productivity'
       : 'all';
 
@@ -69,12 +69,12 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   };
 
   const introLead = section === 'experiences'
-    ? 'Browse static app and game-release showcases alongside editorial product overviews. Each page identifies its platform and links to an official destination.'
+    ? 'Play the local Barn Road Chronicles build, explore Android game releases, and compare practical boating and reseller utilities. Platform notes and legal links stay close to each release.'
     : definition.description;
 
   const isExperiences = section === 'experiences';
-  const gameCount = isExperiences ? entries.filter((entry) => entry.category === 'Games & Entertainment').length : 0;
-  const utilityCount = isExperiences ? entries.filter((entry) => entry.category === 'Productivity & Utilities').length : 0;
+  const gameCount = isExperiences ? entries.filter((entry) => entry.category === 'Games & Interactive Releases').length : 0;
+  const utilityCount = isExperiences ? entries.filter((entry) => entry.category === 'Practical Utilities').length : 0;
 
   return (
     <div
@@ -96,14 +96,14 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
               <p className="studio-hero__kicker">ITTYBITTYBITES STUDIO GALLERY</p>
               <p className="studio-hero__headline">An IttyBittyBites Experience</p>
               <p className="studio-hero__subcopy">
-                Independent Android games with atmospheric worlds alongside local-first everyday utilities — each presented in its own dedicated micro-site.
+                A local browser mystery, independent Android game releases, and practical marine and reseller utilities — each with clear controls, platform notes, and current destinations.
               </p>
             </div>
             <div className="studio-hero__controls">
               <div className="studio-hero__stats" aria-label="Studio catalog breakdown">
                 <span className="studio-stat">{entries.length} Published Releases</span>
                 <span className="studio-stat">{gameCount} Games</span>
-                <span className="studio-stat">{utilityCount} Productivity Utilities</span>
+                <span className="studio-stat">{utilityCount} Practical Utilities</span>
               </div>
               <div className="studio-filter-pills" role="group" aria-label="Filter IttyBittyBites showcase by category">
                 {studioFilterOptions.map((option) => {
@@ -155,12 +155,12 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
       <section className="catalog-directory" aria-labelledby="directory-title">
         <SectionHeading
           id="directory-title"
-          eyebrow={isExperiences ? 'Apps and authored experiences' : 'Published library'}
+          eyebrow={isExperiences ? 'Apps, releases, and local play' : 'Published library'}
           title={isExperiences ? 'Explore the Experience library.' : `Browse ${definition.title.toLocaleLowerCase()}.`}
           aside={<span className="catalog-count">{entries.length} published {entries.length === 1 ? 'entry' : 'entries'}</span>}
         >
           {isExperiences
-            ? 'This library includes static app and release showcases plus editorial product overviews. Filter by category or tag, then choose how you want the entries ordered.'
+            ? 'Browse the local Barn Road Chronicles game, two Android game showcases, and practical RideSide and ProfiVue overviews. Filter by Games & Interactive Releases or Practical Utilities, then sort by title or update date.'
             : 'Filter by category or tag, then choose how you want the directory ordered. Only published entries appear here.'}
         </SectionHeading>
         <div className="catalog-filters" aria-label={`${definition.title} filters`}>
