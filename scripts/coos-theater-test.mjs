@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import React from 'react';
 import TestRenderer, { act } from 'react-test-renderer';
 import { createServer } from 'vite';
@@ -19,6 +19,14 @@ try {
   assert.equal(new Set(theaterSeries.map((s) => s.slug)).size, theaterSeries.length);
   const episodes = theaterSeries.flatMap((series) => series.episodes);
   assert.equal(new Set(episodes.map((e) => e.youtubeVideoId)).size, episodes.length);
+  assert.equal(episodes.length, 18, 'the theater lists all 18 verified animated shorts');
+  assert.equal(new Set(episodes.map((e) => e.posterImage)).size, episodes.length, 'every episode references a unique local poster');
+  for (const episode of episodes) {
+    assert.match(episode.posterImage, /^\/images\/coosjoint\/theater\/[\w-]+\.(?:png|jpg|jpeg|webp)$/u, `${episode.id} uses a local theater poster path`);
+    assert((await stat(`public${episode.posterImage}`)).size > 0, 'poster asset exists');
+    assert(html.includes(`src="${episode.posterImage}"`), 'poster is prerendered');
+    assert.ok(!/https?:\/\//u.test(episode.posterImage), `${episode.id} poster is not a remote URL`);
+  }
   for (const series of theaterSeries) {
     assert(html.includes(`id="series-${series.slug}"`));
     for (const episode of series.episodes) {
@@ -32,8 +40,13 @@ try {
   assert(graph.some((x) => x['@type'] === 'FAQPage'));
   let tree;
   act(() => { tree = TestRenderer.create(React.createElement('div', null,
-    ...episodes.slice(0, 2).map((e) => React.createElement(ClickToLoadYouTubeTrailer, { key: e.id, title: e.title, videoId: e.youtubeVideoId, experienceSlug: e.id })))); });
+    ...episodes.slice(0, 2).map((e) => React.createElement(ClickToLoadYouTubeTrailer, { key: e.id, title: e.title, videoId: e.youtubeVideoId, experienceSlug: e.id, posterImage: e.posterImage, posterAlt: `${e.title} poster artwork` })))); });
   assert.equal(tree.root.findAllByType('iframe').length, 0);
+  assert.equal(tree.root.findAllByType('img').length, 2);
+  assert.equal(tree.root.findAllByType('img')[0].props.src, episodes[0].posterImage);
+  assert.doesNotMatch(html, /youtube-trailer__eyebrow|youtube-trailer__note|youtube-trailer__play"/);
+  const showcase = await readFile('dist/experiences/coosjoint/index.html', 'utf8');
+  assert.match(showcase, /class="experience-showcase__cta" href="\/experiences\/coosjoint\/theater\/"/);
   const buttons = tree.root.findAllByType('button');
   assert.equal(buttons.length, 2);
   assert.equal(buttons[0].props['data-trailer-click-only'], 'true');
