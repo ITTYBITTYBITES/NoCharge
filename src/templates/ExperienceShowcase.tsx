@@ -42,14 +42,9 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
       >
         <div className="experience-showcase__intro-copy">
           <p className="eyebrow">{eyebrows.intro}</p>
-          <h2 id={`${prefix}-release-title`}>An Android app showcase</h2>
-          <p>This NoCharge page is a static product showcase. It does not reproduce the Android app or load a gameplay module.</p>
-          {personality === 'casefile' && (
-            <div className="experience-showcase__dossier-strip">
-              <span>STATUS // STATIC DOSSIER</span>
-              <span>RUNTIME // NONE HOSTED</span>
-            </div>
-          )}
+          <h2 id={`${prefix}-release-title`}>{`What is ${entry.title}?`}</h2>
+          <p className="experience-showcase__direct-answer">{documentation.directAnswer ?? entry.summary}</p>
+          <p className="experience-showcase__showcase-note">Official release showcase on NoCharge with verified Android and itch.io links, legal policies, and a click-to-load trailer.</p>
           {entry.appLegalSlug && <AppLegalLinks appSlug={entry.appLegalSlug} draft={legalIsDraft} />}
         </div>
 

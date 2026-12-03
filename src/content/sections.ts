@@ -14,7 +14,7 @@ export const CONTENT_SECTIONS: readonly SectionDefinition[] = [
     id: 'experiences',
     title: 'App Experiences',
     eyebrow: '02 / Try',
-    description: 'Play a local HTML5 mystery, explore Android game releases, and browse Practical Utilities for resellers and boat or PWC riders.',
+    description: 'Play Barn Road Chronicles: Act 1 locally, explore Coo\'s Joint: Coffee Idle and The 2-Second Witness, and review ProfiVue and RideSide utilities.',
     path: '/experiences/',
     icon: 'apps',
     assetIconId: null,

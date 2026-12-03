@@ -54,6 +54,17 @@ function pageSEO(
   };
 }
 
+function experienceSchemaTypes(entry: Extract<PublishedCatalogEntry, { kind: 'experience' }>): string[] {
+  if (entry.slug === 'barn-road-chronicles') return ['WebApplication', 'VideoGame'];
+  if (entry.slug === 'coosjoint' || entry.slug === 'twosecondwitness') return ['SoftwareApplication', 'VideoGame'];
+  return ['SoftwareApplication', 'MobileApplication'];
+}
+
+function experienceApplicationCategory(entry: Extract<PublishedCatalogEntry, { kind: 'experience' }>): string {
+  if (entry.category === 'Games & Interactive Releases') return 'GameApplication';
+  return entry.slug === 'profivue' ? 'FinanceApplication' : 'UtilitiesApplication';
+}
+
 function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Record<string, unknown> {
   const canonical = new URL(section.path, SITE_URL).toString();
   const base = {
@@ -64,13 +75,10 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
     description: section.description,
   };
 
-  // Keep Arcade and Experiences schema unchanged; the requested directory
-  // entities are the published Tools and Guides collections.
-  if (section.id !== 'tools' && section.id !== 'guides') return base;
+  if (section.id !== 'tools' && section.id !== 'guides' && section.id !== 'experiences') return base;
 
   const entries = getPublishedBySection(section.id);
-  const itemType = section.id === 'tools' ? 'WebApplication' : 'Article';
-  const itemAnchor = section.id === 'tools' ? 'application' : 'article';
+  const itemAnchor = section.id === 'guides' ? 'article' : 'application';
   return {
     ...base,
     '@id': `${canonical}#directory`,
@@ -81,14 +89,19 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
       name: section.title,
       numberOfItems: entries.length,
       itemListOrder: 'https://schema.org/ItemListUnordered',
-      itemListElement: entries.map((entry) => {
+      itemListElement: entries.map((entry, index) => {
         const itemUrl = new URL(getContentPath(entry), SITE_URL).toString();
+        const itemType = entry.kind === 'experience'
+          ? experienceSchemaTypes(entry)
+          : section.id === 'tools' ? 'WebApplication' : 'Article';
         return {
           '@type': 'ListItem',
+          ...(section.id === 'experiences' ? { position: index + 1 } : {}),
           item: {
             '@type': itemType,
             '@id': `${itemUrl}#${itemAnchor}`,
             name: entry.title,
+            ...(entry.kind === 'experience' && entry.alternateNames?.length ? { alternateName: [...entry.alternateNames] } : {}),
             description: entry.summary,
             url: itemUrl,
           },
@@ -101,7 +114,7 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
 const sectionPages = CONTENT_SECTIONS.map((section) => {
   const count = getPublishedBySection(section.id).length;
   const description = section.id === 'experiences'
-    ? 'Play the local Barn Road Chronicles HTML5 game, explore Android game releases, and browse practical utilities with clear platform notes and verified destinations.'
+    ? 'Play Barn Road Chronicles: Act 1 locally, explore Coo\'s Joint: Coffee Idle and The 2-Second Witness, and review ProfiVue and RideSide utilities from ITTYBITTYBITES.'
     : `${section.description} Browse ${count} published ${count === 1 ? 'entry' : 'entries'} in the ${section.title} directory.`;
   return {
     path: section.path,
@@ -422,11 +435,9 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
     const showcase = entry.presentation === 'showcase';
     const localGame = entry.slug === 'barn-road-chronicles';
     const androidApp = editorial || showcase && Boolean(entry.googlePlayUrl);
-    const applicationType = androidApp ? 'SoftwareApplication' : 'WebApplication';
-    const schemaType: string | string[] = entry.slug === 'coosjoint' || localGame
-      ? [applicationType, 'VideoGame']
-      : applicationType;
-    const sameAs = [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter((value): value is string => Boolean(value));
+    const schemaType = experienceSchemaTypes(entry);
+    const trailerUrls = (entry.youtubeTrailers ?? []).map((trailer) => `https://youtu.be/${trailer.videoId}`);
+    const sameAs = [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl, ...trailerUrls].filter((value): value is string => Boolean(value));
     return {
       '@context': 'https://schema.org',
       '@graph': [
@@ -446,20 +457,30 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
           '@type': schemaType,
           '@id': applicationId,
           name: entry.title,
+          ...(entry.alternateNames?.length ? { alternateName: [...entry.alternateNames] } : {}),
           description: entry.summary,
-          applicationCategory: entry.category,
+          applicationCategory: experienceApplicationCategory(entry),
           operatingSystem: androidApp ? 'Android' : 'Web browser',
-          url: showcase ? entry.googlePlayUrl ?? entry.itchIoUrl ?? canonical : canonical,
-          sameAs: sameAs.length ? sameAs : undefined,
+          url: canonical,
+          ...(sameAs.length ? { sameAs } : {}),
           ...(!editorial && !showcase && !localGame ? { isAccessibleForFree: true } : {}),
-          ...(!editorial ? { datePublished: entry.publishedAt, dateModified: entry.updatedAt } : {}),
+          datePublished: entry.publishedAt,
+          dateModified: entry.updatedAt,
           keywords: [...entry.tags],
           featureList: [...entry.documentation.keyFeatures],
           inLanguage: 'en',
           mainEntityOfPage: { '@id': webpageId },
           isPartOf: { '@id': SITE_WEBSITE_ID },
           ...(editorial || showcase || localGame
-            ? { publisher: { '@type': 'Organization', name: 'ITTYBITTYBITES' } }
+            ? {
+                publisher: {
+                  '@type': 'Organization',
+                  '@id': `${SITE_HOME_URL}#ittybittybites`,
+                  name: 'ITTYBITTYBITES',
+                  url: `${SITE_URL}/experiences/`,
+                  sameAs: ['https://ittybittybites.itch.io/'],
+                },
+              }
             : { creator: organizationReference() }),
         },
         {

@@ -74,7 +74,7 @@ export const experienceThemes: Readonly<Record<ExperienceThemeSlug, ExperienceTh
     trailerStageHeading: 'Feature Trailer · Click to Load',
     trailerNote: 'Curated poster stage · YouTube loads only on play',
     sectionEyebrows: {
-      intro: 'House Release & Screening',
+      intro: 'Direct answer · Official Release',
       overview: 'House Notes · Context',
       features: 'House Menu · At a Glance',
       availability: 'Where to Find the Joint',
@@ -99,7 +99,7 @@ export const experienceThemes: Readonly<Record<ExperienceThemeSlug, ExperienceTh
     trailerStageHeading: 'Evidence Monitor · Click to Load',
     trailerNote: 'Locked offline · YouTube loads only on play',
     sectionEyebrows: {
-      intro: 'Dossier // Official Release Destinations',
+      intro: 'Direct answer // Official Release',
       overview: 'Section 01 // Case Brief',
       features: 'Section 02 // Evidence Log',
       availability: 'Section 03 // Chain of Custody',

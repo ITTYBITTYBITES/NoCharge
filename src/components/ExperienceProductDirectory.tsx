@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { SectionHeading } from './Primitives';
 import {
   EXPERIENCE_PRODUCT_CATEGORIES,
+  getExperienceProductUrl,
   getPublishedExperienceProducts,
   type ExperienceProductCategory,
 } from '../content/experienceProducts';
@@ -63,7 +64,7 @@ export function ExperienceProductDirectory({
                       className="ittybitty-product-card"
                       data-experience-product-id={product.id}
                       data-experience-category={product.category}
-                      data-experience-hostname={product.hostname}
+                      data-experience-canonical={getExperienceProductUrl(product)}
                       data-card-theme={product.slug}
                     >
                       <div className="ittybitty-product-card__banner">
@@ -86,7 +87,7 @@ export function ExperienceProductDirectory({
                           <div className="ittybitty-product-card__actions">
                             <Link
                               className="button button--primary"
-                              to={`/experiences/${product.slug}/`}
+                              to={product.canonicalPath}
                               aria-label={`${detailAction}: ${product.name}`}
                               data-experience-detail-link={product.slug}
                               data-experience-detail-kind={isEditorial ? 'editorial-mini-site' : 'showcase'}

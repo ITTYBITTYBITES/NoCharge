@@ -121,6 +121,13 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
         <ExperienceMiniSite entry={entry} />
       ) : (
         <>
+          {entry.kind === 'experience' && entry.documentation.directAnswer && (
+            <section className="experience-direct-answer" aria-labelledby="experience-direct-answer-title">
+              <p className="eyebrow">Direct answer</p>
+              <h2 id="experience-direct-answer-title">{`What is ${entry.title}?`}</h2>
+              <p>{entry.documentation.directAnswer}</p>
+            </section>
+          )}
           <section className="detail-instructions" aria-labelledby="instructions-title">
             <div>
               <p className="eyebrow">How it works</p>

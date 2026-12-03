@@ -3,9 +3,12 @@
  *
  * Add one entry per approved merchandise brand/app when content is ready. Each
  * entry owns its own internal landing-page slug, external Square Online URL,
- * optional NoCharge subdomain alias (for example, witness.nocharge.net or
- * coos.nocharge.net), and page metadata. The registry is intentionally empty
- * during Phase 1: no stores, brands, or domains are configured.
+ * optional NoCharge subdomain alias, and page metadata. The registry is
+ * intentionally empty during Phase 1: no stores, brands, or domains are
+ * configured. Note: legacy app experience subdomains (coosjoint.nocharge.net,
+ * coos.nocharge.net, twosecondwitness.nocharge.net, witness.nocharge.net,
+ * profivue.nocharge.net, and rideside.nocharge.net) are retired and consolidated
+ * to canonical https://nocharge.net/experiences/{slug}/ URLs.
  */
 export interface StorefrontBrand {
   id: string;
