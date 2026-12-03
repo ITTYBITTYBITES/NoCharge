@@ -3490,3 +3490,14 @@ svg { display: block; }
     transition: none;
   }
 }
+
+.theater-page { max-width: 1200px; }
+.theater-hero { padding: 2rem; border-radius: 1.25rem; background: var(--surface-muted); }
+.theater-jump { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; padding: 1.5rem 0; }
+.theater-jump strong { width: 100%; }
+.theater-series { padding: 2rem 0; border-top: 1px solid currentColor; scroll-margin-top: 2rem; }
+.theater-logline { font-size: 1.2rem; font-weight: 600; }
+.theater-note { font-size: .9rem; opacity: .8; }
+.theater-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.theater-card { border: 1px solid currentColor; border-radius: 1rem; overflow: hidden; }
+.theater-card__body { padding: 1rem; }

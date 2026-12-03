@@ -10,6 +10,7 @@ export type PageRouteId =
   | 'home'
   | 'arcadeHub'
   | 'experiencesHub'
+  | 'coosTheater'
   | 'toolsHub'
   | 'guidesHub'
   | 'discover'
@@ -42,6 +43,7 @@ type PageLoader = () => Promise<{ default: ComponentType }>;
 const pageLoaders: Record<PageRouteId, PageLoader> = {
   home: () => import('./pages/HomePage').then(({ HomePage }) => ({ default: HomePage })),
   arcadeHub: () => import('./pages/ArcadePage').then(({ ArcadePage }) => ({ default: ArcadePage })),
+  coosTheater: () => import('./pages/CoosJointTheaterPage').then(({ CoosJointTheaterPage }) => ({ default: CoosJointTheaterPage })),
   experiencesHub: () => import('./pages/ExperiencesPage').then(({ ExperiencesPage }) => ({ default: ExperiencesPage })),
   toolsHub: () => import('./pages/ToolsPage').then(({ ToolsPage }) => ({ default: ToolsPage })),
   guidesHub: () => import('./pages/GuidesPage').then(({ GuidesPage }) => ({ default: GuidesPage })),
@@ -71,6 +73,7 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   home: lazy(pageLoaders.home),
   arcadeHub: lazy(pageLoaders.arcadeHub),
   experiencesHub: lazy(pageLoaders.experiencesHub),
+  coosTheater: lazy(pageLoaders.coosTheater),
   toolsHub: lazy(pageLoaders.toolsHub),
   guidesHub: lazy(pageLoaders.guidesHub),
   discover: lazy(pageLoaders.discover),
@@ -105,6 +108,7 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   const route = normalizePath(pathname);
   if (route === '/') return 'home';
   if (route === '/arcade/') return 'arcadeHub';
+  if (route === '/experiences/coosjoint/theater/') return 'coosTheater';
   if (route === '/experiences/') return 'experiencesHub';
   if (route === '/tools/') return 'toolsHub';
   if (route === '/guides/') return 'guidesHub';
@@ -262,6 +266,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/shop/:brandSlug/" element={page('storefrontBrand')} />
       <Route path="/arcade/categories/:slug/" element={page('arcadeCategory')} />
       <Route path="/arcade/:slug/" element={page('arcadeDetail')} />
+      <Route path="/experiences/coosjoint/theater/" element={page('coosTheater')} />
       <Route path="/experiences/:slug/" element={page('experienceDetail')} />
       <Route path="/tools/:slug/" element={page('toolsDetail')} />
       <Route path="/guides/:slug/" element={page('guideDetail')} />

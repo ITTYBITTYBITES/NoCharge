@@ -136,6 +136,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
         />
       )}
 
+      {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} />}
 
       {section === 'arcade' && initialCategory === undefined && (

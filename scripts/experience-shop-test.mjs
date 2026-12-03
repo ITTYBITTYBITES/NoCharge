@@ -78,7 +78,7 @@ try {
   const routePaths = site.prerenderPages.map((page) => page.path);
   assert.equal(routePaths.filter((route) => route === '/experiences/').length, 1, 'the Experiences directory route is unique');
   assert.equal(routePaths.filter((route) => route === '/shop/').length, 1, 'the Shop directory route remains unique');
-  assert.equal(routePaths.filter((route) => route.startsWith('/experiences/')).length, 6, 'one directory and five published Experience detail routes are prerendered');
+  assert.equal(routePaths.filter((route) => route.startsWith('/experiences/')).length, 7, 'one directory, five Experience detail routes and the theater are prerendered');
   assert.equal(routePaths.filter((route) => /^(?:\/privacy|\/terms)\/(?:coosjoint|twosecondwitness|profivue|rideside)\/$/u.test(route)).length, 8, 'all eight app-specific privacy/terms pages are prerendered');
   assert.equal(new Set(routePaths).size, routePaths.length, 'the new routes introduce no prerender conflicts');
   for (const slug of expectedExperienceSlugs) assert.ok(routePaths.includes(`/experiences/${slug}/`), `${slug} has a local canonical Experience detail route`);

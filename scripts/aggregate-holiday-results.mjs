@@ -30,17 +30,17 @@ const events = JSON.parse(calendarMatch[1]);
 assert.equal(events.length, 16, 'the production holiday registry contains 16 palettes');
 const sitemapHtml = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 const sitemapRoutes = [...sitemapHtml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(([, url]) => new URL(url).pathname);
-assert.equal(sitemapRoutes.length, 330, 'the canonical sitemap contains 330 URLs');
+assert.equal(sitemapRoutes.length, 331, 'the canonical sitemap contains 331 URLs');
 const baseRoutes = [
   '/', '/arcade/', '/experiences/', '/tools/', '/guides/', '/discover/', '/search/', '/shop/',
   '/about/', '/contact/', '/advertising/', '/privacy/', '/terms/',
 ];
 const prerenderedRoutes = [...new Set(await collectPrerenderedRoutes(dist))].sort();
-assert.equal(prerenderedRoutes.length, 334, 'the production build contains all 334 prerendered HTML routes');
+assert.equal(prerenderedRoutes.length, 335, 'the production build contains all 335 prerendered HTML routes');
 const sitemapAndBaseRoutes = new Set([...baseRoutes, ...sitemapRoutes]);
 const noindexPrerenderedRoutes = prerenderedRoutes.filter((route) => !sitemapAndBaseRoutes.has(route));
 const allRoutes = [...new Set([...baseRoutes, ...sitemapRoutes, ...noindexPrerenderedRoutes])];
-assert.equal(allRoutes.length, 334, 'the holiday matrix inventory includes all 334 prerendered routes, including noindex routes');
+assert.equal(allRoutes.length, 335, 'the holiday matrix inventory includes all 335 prerendered routes, including noindex routes');
 assert.ok([...baseRoutes, ...sitemapRoutes].every((route) => prerenderedRoutes.includes(route)),
   'all required base and sitemap URLs exist in the prerendered route inventory');
 
@@ -100,7 +100,7 @@ const checks = {
   visibleTextContrastFailures: sumCheck('visibleTextContrastFailures'),
   minimumContrastRatio: 4.5,
 };
-assert.equal(checks.routeChecks, routeVisitCount, 'aggregate route visits equal 334 routes × 16 palettes × two modes × two viewports');
+assert.equal(checks.routeChecks, routeVisitCount, 'aggregate route visits equal 335 routes × 16 palettes × two modes × two viewports');
 if (checks.pageErrors || checks.consoleErrors || checks.requestErrors || checks.horizontalOverflowFailures || checks.visibleTextContrastFailures) {
   failures.push({ message: 'At least one aggregate browser, request, overflow, or contrast check failed.' });
 }
@@ -196,7 +196,7 @@ const markdown = [
   '',
   '## Result details',
   '',
-  `The full machine-readable result is <code>${outputStem}.json</code>. ${report.result === 'PASS' ? 'All requested Playwright matrix checks passed across all 334 routes and 16 seasonal palettes.' : 'See its failures array and the per-batch reports for diagnostics.'}`,
+  `The full machine-readable result is <code>${outputStem}.json</code>. ${report.result === 'PASS' ? 'All requested Playwright matrix checks passed across all 335 routes and 16 seasonal palettes.' : 'See its failures array and the per-batch reports for diagnostics.'}`,
 ].join('\n');
 await writeFile(path.join(reportDirectory, `${outputStem}.md`), markdown);
 
