@@ -403,6 +403,24 @@ try {
         if (new URL(request.url()).origin !== origin) externalRequests.push({ mode, viewport: viewport.name, route: currentRoute, event: currentEvent, url: request.url() });
       });
 
+      currentRoute = '/experiences/coosjoint/theater/';
+      currentEvent = 'halloween';
+      await page.goto(routeUrl(currentRoute), { waitUntil: 'networkidle' });
+      const posters = page.locator('[data-poster-image]');
+      assert.equal(await posters.count(), 18, 'all eighteen episode posters render');
+      for (const poster of await posters.all()) {
+        await poster.scrollIntoViewIfNeeded();
+        await poster.evaluate((image) => image.decode());
+        assert.equal(await poster.evaluate((image) => image.naturalWidth), 1600, 'local optimized poster loads');
+        assert.ok(await poster.getAttribute('alt'), 'episode artwork has accessible alternative text');
+      }
+      assert.equal(await page.locator('iframe').count(), 0, 'theater does not load players before activation');
+      assert.equal(externalRequests.length, 0, 'local posters make no third-party requests');
+      const firstPoster = page.locator('[data-trailer-click-only]').first();
+      await firstPoster.focus();
+      assert.equal(await firstPoster.evaluate((button) => button === document.activeElement), true, 'poster is keyboard focusable');
+      await expectNoOverflow(page, `${mode}/${viewport.name}/theater`, viewport.width);
+
       currentRoute = '/experiences/';
       currentEvent = 'halloween';
       let response = await page.goto(routeUrl('/experiences/'), { waitUntil: 'domcontentloaded' });

@@ -11,7 +11,7 @@ export function CoosJointTheaterPage() {
     {theaterSeries.map((series) => <section className="theater-series" id={`series-${series.slug}`} key={series.id}>
       <p className="eyebrow">{series.status} · {series.episodes.length} listed shorts</p><h2>{series.title}</h2><p className="theater-logline">{series.logline}</p><p>{series.summary}</p><p><strong>Setting:</strong> {series.settingNotes}</p><p><strong>Featured characters:</strong> {series.featuredCharacters.length ? series.featuredCharacters.join(', ') : 'Details awaiting verification.'}</p>
       <p className="theater-note">{series.catalogNote}</p><div className="theater-grid">{series.episodes.map((episode) => <article className="theater-card" key={episode.id}>
-        <ClickToLoadYouTubeTrailer title={`${series.title} — ${episode.title}`} videoId={episode.youtubeVideoId} experienceSlug={`${series.slug}-${episode.id}`} eyebrowLabel="Animated short · YouTube" />
+        <ClickToLoadYouTubeTrailer title={`${series.title} — ${episode.title}`} videoId={episode.youtubeVideoId} experienceSlug={`${series.slug}-${episode.id}`} eyebrowLabel="Animated short · Coo's Joint Theater" posterImage={episode.posterImage} posterAlt={`${episode.title} — ${series.title} poster artwork`} />
         <div className="theater-card__body"><h3>{episode.episodeNumber ? `Episode ${episode.episodeNumber}: ` : ''}{episode.title}</h3><p>{episode.synopsis}</p>{episode.publishDate && <p>Published <time dateTime={episode.publishDate}>{episode.publishDate}</time></p>}{episode.duration && <p>Duration: {episode.duration}</p>}{episode.keyBeats.length > 0 && <ul>{episode.keyBeats.map((beat) => <li key={beat}>{beat}</li>)}</ul>}<p>{episode.tags.join(' · ')}</p></div>
       </article>)}</div>
     </section>)}

@@ -6,12 +6,16 @@ export function ClickToLoadYouTubeTrailer({
   experienceSlug,
   eyebrowLabel = 'Official trailer · YouTube',
   noteLabel = 'Click to load · no video request before play',
+  posterImage,
+  posterAlt,
 }: {
   title: string;
   videoId: string;
   experienceSlug: string;
   eyebrowLabel?: string;
   noteLabel?: string;
+  posterImage?: string;
+  posterAlt?: string;
 }) {
   const [requested, setRequested] = useState(false);
   return (
@@ -29,17 +33,37 @@ export function ClickToLoadYouTubeTrailer({
         />
       ) : (
         <button
-          className="youtube-trailer__poster"
+          className={`youtube-trailer__poster${posterImage ? ' youtube-trailer__poster--artwork' : ''}`}
           type="button"
           onClick={() => setRequested(true)}
-          aria-label={`Play ${title}. Loads YouTube only after you select this button.`}
+          aria-label={posterImage
+            ? `Play ${title}. Loads the animated short only after you select this button.`
+            : `Play ${title}. Loads YouTube only after you select this button.`}
           data-trailer-play={experienceSlug}
           data-trailer-click-only="true"
         >
-          <span className="youtube-trailer__eyebrow">{eyebrowLabel}</span>
-          <span className="youtube-trailer__play" aria-hidden="true">▶</span>
-          <span className="youtube-trailer__title">{title}</span>
-          <span className="youtube-trailer__note">{noteLabel}</span>
+          {posterImage ? (
+            <>
+              <img
+                className="youtube-trailer__poster-image"
+                src={posterImage}
+                alt={posterAlt ?? ''}
+                width="1600"
+                height="900"
+                loading="lazy"
+                decoding="async"
+                data-poster-image={experienceSlug}
+              />
+              <span className="youtube-trailer__poster-play" aria-hidden="true">Play</span>
+            </>
+          ) : (
+            <>
+              <span className="youtube-trailer__eyebrow">{eyebrowLabel}</span>
+              <span className="youtube-trailer__play" aria-hidden="true">▶</span>
+              <span className="youtube-trailer__title">{title}</span>
+              <span className="youtube-trailer__note">{noteLabel}</span>
+            </>
+          )}
         </button>
       )}
     </div>
