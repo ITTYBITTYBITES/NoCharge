@@ -67,3 +67,7 @@
 - **Summary**: Boat, personal watercraft (PWC), and jet ski checklist organizer for Android that keeps before/during/after-ride checklists, reusable templates, craft specifications, trip notes, and an optional weather snapshot together on-device without requiring an account.
 - **App Legal Pages**: `https://nocharge.net/privacy/rideside/` | `https://nocharge.net/terms/rideside/`
 - **Retired Subdomains**: `rideside.nocharge.net`
+
+## Coo's Joint Theater
+- **Canonical URL**: `https://nocharge.net/experiences/coosjoint/theater/`
+- Animated Coo's Joint / Coos Joint shorts connected to Coo's Joint: Coffee Idle by ITTYBITTYBITES. Series include 5:00 AM — Pre-Open, Parkside, Closing Time and Seasonal Specials. Episode videos load only after a visitor selects play. Game trailers are not included.

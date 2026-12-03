@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test:calendar": "node scripts/holiday-calendar-test.mjs",
-    "test:content": "node scripts/content-registry-test.mjs && npm run test:ads-placement && npm run test:experience-shop",
+    "test:content": "node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && npm run test:ads-placement && npm run test:experience-shop",
     "test:assets": "node scripts/asset-registry-test.mjs",
     "test:assets-browser": "node scripts/playwright-asset-test.mjs",
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",

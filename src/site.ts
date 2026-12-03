@@ -11,6 +11,7 @@ import { getPublishedStorefronts, getStorefrontBySlug } from './integrations/sto
 import articlesCatalog from './content/articlesCatalog.json';
 import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
+import { theaterFaq, theaterSeries } from './content/coosJointTheater';
 import { setupArticleCatalog } from './content/setupContent';
 export { footerNavigation, primaryNavigation } from './siteNavigation';
 
@@ -129,7 +130,21 @@ const sectionPages = CONTENT_SECTIONS.map((section) => {
   };
 });
 
+const theaterPath = '/experiences/coosjoint/theater/';
+const theaterUrl = `${SITE_URL}${theaterPath}`;
+const theaterDescription = "Explore Coo's Joint and Coos Joint animated series and episodes, connected to Coo's Joint: Coffee Idle by ITTYBITTYBITES.";
+const theaterSchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': ['WebPage', 'CollectionPage'], '@id': `${theaterUrl}#page`, url: theaterUrl, name: "Coo's Joint Theater", description: theaterDescription, hasPart: theaterSeries.map((series) => ({ '@id': `${theaterUrl}#series-${series.slug}` })) },
+    ...theaterSeries.map((series) => ({ '@type': 'CreativeWorkSeries', '@id': `${theaterUrl}#series-${series.slug}`, name: series.title, alternateName: series.alternateNames, description: series.summary, url: `${theaterUrl}#series-${series.slug}`, hasPart: series.episodes.map((episode) => ({ '@id': `${theaterUrl}#episode-${series.slug}-${episode.id}` })) })),
+    ...theaterSeries.flatMap((series) => series.episodes.map((episode) => ({ '@type': 'VideoObject', '@id': `${theaterUrl}#episode-${series.slug}-${episode.id}`, name: episode.title, description: episode.synopsis, url: `https://youtu.be/${episode.youtubeVideoId}`, ...(episode.publishDate ? { uploadDate: episode.publishDate } : {}), ...(episode.duration ? { duration: episode.duration } : {}) }))),
+    { '@type': 'FAQPage', mainEntity: theaterFaq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) },
+  ],
+};
+
 export const sitePages = [
+  { path: theaterPath, title: "Coo's Joint Theater", seo: pageSEO(theaterPath, "Coo's Joint Theater | NoCharge", theaterDescription, true, theaterSchema) },
   {
     path: '/',
     title: 'Home',

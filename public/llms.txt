@@ -26,3 +26,4 @@
 ## Optional Full Context
 
 - [Full LLM Reference](https://nocharge.net/llms-full.txt): Extended entity summaries, verified URLs, platform details, and Q&A for all five ITTYBITTYBITES experiences.
+- [Coo's Joint Theater](https://nocharge.net/experiences/coosjoint/theater/): Animated shorts from the Coo's Joint / Coos Joint universe, including 5:00 AM, Parkside and Closing Time. Game trailers remain on their experience pages.

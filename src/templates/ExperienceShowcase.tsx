@@ -44,6 +44,7 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
           <p className="eyebrow">{eyebrows.intro}</p>
           <h2 id={`${prefix}-release-title`}>{`What is ${entry.title}?`}</h2>
           <p className="experience-showcase__direct-answer">{documentation.directAnswer ?? entry.summary}</p>
+          {entry.slug === 'coosjoint' && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
           <p className="experience-showcase__showcase-note">Official release showcase on NoCharge with verified Android and itch.io links, legal policies, and a click-to-load trailer.</p>
           {entry.appLegalSlug && <AppLegalLinks appSlug={entry.appLegalSlug} draft={legalIsDraft} />}
         </div>

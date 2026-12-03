@@ -149,8 +149,8 @@ try {
   assert.equal(redirectPlan.currentV2Snapshot.livePathsDispositioned, 52, 'all 52 previously unaccounted paths have explicit decisions');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsUnresolved, 0, 'no live path is left undispositioned');
   assert.equal(redirectPlan.currentV2Snapshot.publishedDetailRoutes, 53, 'the published detail-route target is 53');
-  assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, 334, 'the current prerender inventory includes 210 Quiet Setup details, 48 Articles details, and both editorial hubs');
-  assert.equal(redirectPlan.currentV2Snapshot.canonicalSitemapUrls, 330, 'the current canonical sitemap includes all approved site and app Privacy and Terms routes and excludes noindex routes');
+  assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, 335, 'the current prerender inventory includes 210 Quiet Setup details, 48 Articles details, and both editorial hubs');
+  assert.equal(redirectPlan.currentV2Snapshot.canonicalSitemapUrls, 331, 'the current canonical sitemap includes all approved site and app Privacy and Terms routes and excludes noindex routes');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupPages, 210, 'the route ledger records all 210 Quiet Setup detail pages');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonLinkInstances, 284, 'the route ledger records all 284 preserved Amazon link instances');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonSearchUrls, 109, 'the route ledger records 109 distinct Amazon search URLs');
@@ -217,8 +217,8 @@ try {
     assert.ok(!pathRedirectBySource.has(retirement.path), `${retirement.path} is not captured by a redirect proposal`);
   }
   assert.equal(pathParityManifest.accounting.exactV2Routes + pathParityManifest.accounting.proposedRedirectMatches + pathParityManifest.accounting.explicitRetirementsNoRedirect, 363, 'exact routes, redirect proposals, and explicit retirements account for every live path');
-  assert.equal(sitemapPaths.length, 330, 'the canonical sitemap publishes exactly 330 indexable URLs including all four Android app Privacy and Terms routes');
-  assert.equal(site.prerenderPages.length, 334, 'the static build prerenders 334 HTML routes including 210 Quiet Setup details and the full Articles catalog');
+  assert.equal(sitemapPaths.length, 331, 'the canonical sitemap publishes exactly 331 indexable URLs including all four Android app Privacy and Terms routes');
+  assert.equal(site.prerenderPages.length, 335, 'the static build prerenders 335 HTML routes including 210 Quiet Setup details and the full Articles catalog');
   assert.equal(site.publishedContentPages.length, 53, 'all 53 published registry entries receive detail prerenders');
   assert.equal(site.publishedContentPages.length, registry.getPublishedEntries().length, 'every published registry entry automatically creates a detail prerender/SEO route');
   assert.deepEqual(
