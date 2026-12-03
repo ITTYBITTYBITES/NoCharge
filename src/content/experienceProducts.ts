@@ -16,8 +16,10 @@ export interface ExperienceProduct {
   slug: string;
   name: string;
   category: ExperienceProductCategory;
-  /** Exact configured host; product sites are external app destinations, not stores. */
-  hostname: string;
+  /** Canonical NoCharge detail path; legacy *.nocharge.net subdomains consolidate here. */
+  canonicalPath: string;
+  /** Retired experience subdomains documented for 301 consolidation only. */
+  retiredSubdomains: readonly string[];
   /** Visible release/platform badge, kept separate from the route category. */
   platform: string;
   summary: string;
@@ -30,9 +32,10 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     slug: 'coosjoint',
     name: "Coo's Joint: Coffee Idle",
     category: 'Games & Interactive Releases',
-    hostname: 'coosjoint.nocharge.net',
+    canonicalPath: '/experiences/coosjoint/',
+    retiredSubdomains: ['coosjoint.nocharge.net', 'coos.nocharge.net'],
     platform: 'Android · itch.io prototype',
-    summary: 'A cozy-noir idle café with layered story progression. Intended for adults 18+; explore its official listings and trailer.',
+    summary: "Cozy-noir Android idle clicker and café progression game (also searched as Coos Joint or Coo's Joint: Idle Coffee). Intended for adults 18+; explore official links and trailer.",
     status: 'published',
   },
   {
@@ -40,9 +43,10 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     slug: 'twosecondwitness',
     name: 'The 2-Second Witness',
     category: 'Games & Interactive Releases',
-    hostname: 'twosecondwitness.nocharge.net',
+    canonicalPath: '/experiences/twosecondwitness/',
+    retiredSubdomains: ['twosecondwitness.nocharge.net', 'witness.nocharge.net'],
     platform: 'Android · itch.io project',
-    summary: 'Quick observation and reflex modes challenge visual recall, reverse sequences, odd-one-out choices, and patterns.',
+    summary: 'Fast-paced observation, visual memory, and reflex challenge game for Android (also searched as Two Second Witness or 2 Second Witness), with a separate itch.io HTML5 project.',
     status: 'published',
   },
   {
@@ -50,9 +54,10 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     slug: 'profivue',
     name: 'ProfiVue',
     category: 'Practical Utilities',
-    hostname: 'profivue.nocharge.net',
+    canonicalPath: '/experiences/profivue/',
+    retiredSubdomains: ['profivue.nocharge.net'],
     platform: 'Android · reseller utility',
-    summary: 'Compare estimated net profit, ROI, margin, break-even, marketplace fees, tax reserve, and sourcing assumptions.',
+    summary: 'Reseller profit and marketplace fee calculator for Android (also searched as Profi Vue) to compare estimated net profit, ROI, margin, break-even price, and tax reserve.',
     status: 'published',
   },
   {
@@ -60,24 +65,22 @@ export const experienceProducts: readonly ExperienceProduct[] = [
     slug: 'rideside',
     name: 'RideSide',
     category: 'Practical Utilities',
-    hostname: 'rideside.nocharge.net',
+    canonicalPath: '/experiences/rideside/',
+    retiredSubdomains: ['rideside.nocharge.net'],
     platform: 'Android · boat & PWC logbook',
-    summary: 'Build riding checklists, keep craft specifications close, and organize reusable templates and trip notes.',
+    summary: 'Boat, personal watercraft (PWC), and jet ski checklist app for Android (also searched as Ride Side / RideSide: Checklist) with craft specifications and trip notes.',
     status: 'published',
   },
 ] as const satisfies readonly ExperienceProduct[];
 
-function isSafeExperienceProductHost(hostname: string): boolean {
+function isSafeExperienceCanonicalPath(slug: string, canonicalPath: string): boolean {
   try {
-    const url = new URL(`https://${hostname}/`);
-    return url.protocol === 'https:'
-      && url.hostname === hostname
-      && url.port === ''
-      && url.pathname === '/'
+    const url = new URL(canonicalPath, 'https://nocharge.net');
+    return url.origin === 'https://nocharge.net'
+      && url.pathname === `/experiences/${slug}/`
       && url.search === ''
       && url.hash === ''
-      && url.hostname.endsWith('.nocharge.net')
-      && !url.hostname.includes('square');
+      && !url.href.includes('square');
   } catch {
     return false;
   }
@@ -87,18 +90,22 @@ export function validateExperienceProducts(products: readonly ExperienceProduct[
   const issues: string[] = [];
   const ids = new Set<string>();
   const slugs = new Set<string>();
-  const hostnames = new Set<string>();
+  const canonicalPaths = new Set<string>();
 
   for (const product of products) {
     if (!product.id.trim() || ids.has(product.id)) issues.push(`duplicate or empty product ID: ${product.id}`);
     if (!product.slug.trim() || slugs.has(product.slug)) issues.push(`duplicate or empty product slug: ${product.slug}`);
-    if (!product.hostname.trim() || hostnames.has(product.hostname)) issues.push(`duplicate or empty product host: ${product.hostname}`);
+    if (!product.canonicalPath.trim() || canonicalPaths.has(product.canonicalPath)) issues.push(`duplicate or empty canonical path: ${product.canonicalPath}`);
     if (!EXPERIENCE_PRODUCT_CATEGORIES.includes(product.category)) issues.push(`unknown category for ${product.id}`);
-    if (!isSafeExperienceProductHost(product.hostname)) issues.push(`unsafe or non-product host for ${product.id}: ${product.hostname}`);
+    if (!isSafeExperienceCanonicalPath(product.slug, product.canonicalPath)) issues.push(`unsafe or invalid canonical path for ${product.id}: ${product.canonicalPath}`);
+    if (!Array.isArray(product.retiredSubdomains) || product.retiredSubdomains.length === 0
+      || product.retiredSubdomains.some((host) => !host.endsWith('.nocharge.net') || host.includes('square'))) {
+      issues.push(`invalid retiredSubdomains list for ${product.id}`);
+    }
     if (!product.name.trim() || !product.summary.trim() || !product.platform.trim()) issues.push(`missing directory copy or platform badge for ${product.id}`);
     ids.add(product.id);
     slugs.add(product.slug);
-    hostnames.add(product.hostname);
+    canonicalPaths.add(product.canonicalPath);
   }
 
   return issues;
@@ -117,6 +124,6 @@ export function getPublishedExperienceProducts(category?: ExperienceProductCateg
   return experienceProducts.filter((product) => product.status === 'published' && (!category || product.category === category));
 }
 
-export function getExperienceProductUrl(product: Pick<ExperienceProduct, 'hostname'>): string {
-  return `https://${product.hostname}/`;
+export function getExperienceProductUrl(product: Pick<ExperienceProduct, 'canonicalPath'>): string {
+  return new URL(product.canonicalPath, 'https://nocharge.net').toString();
 }

@@ -450,6 +450,11 @@ svg { display: block; }
 .experience-showcase__intro h2, .experience-showcase__section > h2 { margin: 0 0 12px; color: var(--ink); font-size: clamp(23px, 3.2vw, 32px); line-height: 1.12; letter-spacing: -.05em; }
 .experience-showcase__intro p:not(.eyebrow), .experience-showcase__section > p:not(.eyebrow), .experience-showcase__section li, .experience-showcase__faq dd p { color: var(--text-secondary); font-size: 13px; line-height: 1.8; }
 .experience-showcase__intro p:not(.eyebrow) { margin: 0; }
+.experience-showcase__intro p.experience-showcase__showcase-note { margin-top: 10px; font-size: 12px; opacity: .92; }
+.experience-direct-answer { width: min(100%, 980px); margin: 0 auto 20px; padding: clamp(18px, 3vw, 26px); border: 1px solid var(--border-medium); border-radius: 18px; background: var(--surface-muted); }
+.experience-direct-answer .eyebrow { margin: 0 0 6px; }
+.experience-direct-answer h2 { margin: 0 0 10px; color: var(--ink); font-size: clamp(20px, 2.8vw, 26px); line-height: 1.15; letter-spacing: -.04em; }
+.experience-direct-answer p:not(.eyebrow) { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.75; }
 .experience-showcase__section { min-width: 0; padding-bottom: 23px; border-bottom: 1px solid var(--border-soft); scroll-margin-top: 110px; }
 .experience-showcase__section > .eyebrow { margin: 0 0 7px; }
 .experience-showcase__section > p:not(.eyebrow) { max-width: 850px; margin: 0 0 13px; }

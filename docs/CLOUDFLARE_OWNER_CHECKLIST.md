@@ -27,6 +27,7 @@ Repository code cannot apply Cloudflare dashboard settings. Every item below is 
 
 - [ ] After a deployment, use **Caching → Configuration → Purge Cache**. Prefer purging only changed URLs; use purge-everything only when a broad stale deployment requires it.
 - [ ] Open `https://nocharge.net/ads.txt` directly and confirm the one expected public line remains reachable as plain text.
+- [ ] Open `https://nocharge.net/llms.txt` and `https://nocharge.net/llms-full.txt` and confirm they return HTTP 200 plain text.
 - [ ] In browser developer tools, inspect the main document under **Network → Headers**. Confirm the CSP and baseline response headers are response headers, not only the repository’s meta CSP.
 - [ ] Check Console and Network while testing AdSense, CMP, analytics consent transitions, all four games, platform articles, and collections. Do not click live advertisements.
 - [ ] Recheck DNS and mail delivery after any DNS edit.

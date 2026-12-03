@@ -1,0 +1,69 @@
+# NoCharge — Full Entity & Experience Reference
+
+> Canonical site: `https://nocharge.net/`. Publisher for Experience apps and games: `ITTYBITTYBITES`. All legacy `*.nocharge.net` experience subdomains consolidate to `https://nocharge.net/experiences/{slug}/`.
+
+## 1. Coo's Joint: Coffee Idle (`https://nocharge.net/experiences/coosjoint/`)
+
+- **Canonical URL**: `https://nocharge.net/experiences/coosjoint/`
+- **Alternate / Search Variants**: `Coos Joint`, `Coos Joint: Coffee Idle`, `Coo's Joint: Idle Coffee`, `Coo's Joint: Idle Coffee Syndicate`
+- **Category**: Game (`SoftwareApplication`, `VideoGame`, `GameApplication`)
+- **Publisher**: ITTYBITTYBITES
+- **Platform**: Android (Google Play) + separate creator-hosted HTML5 prototype (`itch.io`)
+- **Audience Note**: Intended for adults 18+ per publisher notice
+- **Summary**: Portrait-format, single-player cozy-noir idle clicker and café progression game where players grow a late-night espresso speakeasy alongside layered story progression.
+- **Verified External Links**:
+  - Google Play: `https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe`
+  - itch.io Prototype: `https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate`
+  - Facebook: `https://www.facebook.com/profile.php?id=61596369614569`
+  - Official Trailer: `https://youtu.be/bNMkbd4iv-g` (poster-first click-to-load on NoCharge)
+- **App Legal Pages**: `https://nocharge.net/privacy/coosjoint/` | `https://nocharge.net/terms/coosjoint/`
+- **Retired Subdomains**: `coosjoint.nocharge.net`, `coos.nocharge.net`
+
+## 2. The 2-Second Witness (`https://nocharge.net/experiences/twosecondwitness/`)
+
+- **Canonical URL**: `https://nocharge.net/experiences/twosecondwitness/`
+- **Alternate / Search Variants**: `Two Second Witness`, `2 Second Witness`, `2-Second Witness`
+- **Category**: Game (`SoftwareApplication`, `VideoGame`, `GameApplication`)
+- **Publisher**: ITTYBITTYBITES
+- **Platform**: Android (Google Play) + separate creator-hosted HTML5 project (`itch.io`)
+- **Summary**: Fast-paced observation, visual memory, and reflex challenge game where players study a brief visual pattern and respond under a tight timer across reverse-sequence, odd-one-out, pattern-matching, and reflex challenges.
+- **Verified External Links**:
+  - Google Play: `https://play.google.com/store/apps/details?id=com.ittybittybites.the2secondwitness`
+  - itch.io Project: `https://ittybittybites.itch.io/2-second-witness`
+  - Official Trailer: `https://youtu.be/tOFySpe6yt0` (poster-first click-to-load on NoCharge)
+- **App Legal Pages**: `https://nocharge.net/privacy/twosecondwitness/` | `https://nocharge.net/terms/twosecondwitness/`
+- **Retired Subdomains**: `twosecondwitness.nocharge.net`, `witness.nocharge.net`
+
+## 3. Barn Road Chronicles: Act 1 (`https://nocharge.net/experiences/barn-road-chronicles/`)
+
+- **Canonical URL**: `https://nocharge.net/experiences/barn-road-chronicles/`
+- **Alternate / Search Variants**: `Barn Road Chronicles`, `Barn Road Chronicles Act 1`, `Barn Road Chronicles: Act I`
+- **Category**: Playable HTML5 Game (`WebApplication`, `VideoGame`, `GameApplication`)
+- **Publisher**: ITTYBITTYBITES
+- **Platform**: Locally hosted HTML5 game playable directly in desktop and mobile browsers on NoCharge (no live ads)
+- **Summary**: HTML5 point-and-click mystery across five connected scenes (Barn Gate, Outer Barn, Zen Chamber, Restoration Bay, Open Road), featuring the 1958 padlock, barn-circuit repair, flywheel and tarp puzzle, and Apex Atom restoration with local narration and browser saves.
+- **Verified External Links**:
+  - Optional Creator Listing (itch.io): `https://ittybittybites.itch.io/barn-road-chronicles-act-1/`
+- **Site Legal Pages**: `https://nocharge.net/privacy/` | `https://nocharge.net/terms/`
+
+## 4. ProfiVue (`https://nocharge.net/experiences/profivue/`)
+
+- **Canonical URL**: `https://nocharge.net/experiences/profivue/`
+- **Alternate / Search Variants**: `Profi Vue`, `ProfiVue Reseller Calculator`
+- **Category**: Practical Utility (`SoftwareApplication`, `MobileApplication`, `FinanceApplication`)
+- **Publisher**: ITTYBITTYBITES
+- **Platform**: Android mobile productivity utility (editorial product overview on NoCharge)
+- **Summary**: Reseller profit and marketplace fee calculator for Android: select a marketplace profile (eBay, Amazon, Poshmark, Mercari, Etsy, Depop, Facebook Marketplace, or custom profiles), enter item cost, expected sale price, shipping, packaging, and optional tax reserve, and review estimated net profit, ROI, margin, and break-even price.
+- **App Legal Pages**: `https://nocharge.net/privacy/profivue/` | `https://nocharge.net/terms/profivue/`
+- **Retired Subdomains**: `profivue.nocharge.net`
+
+## 5. RideSide (`https://nocharge.net/experiences/rideside/`)
+
+- **Canonical URL**: `https://nocharge.net/experiences/rideside/`
+- **Alternate / Search Variants**: `Ride Side`, `RideSide: Checklist`, `RideSide: Jet Ski & PWC Checklist`
+- **Category**: Practical Utility (`SoftwareApplication`, `MobileApplication`, `UtilitiesApplication`)
+- **Publisher**: ITTYBITTYBITES
+- **Platform**: Android mobile productivity utility (editorial product overview on NoCharge)
+- **Summary**: Boat, personal watercraft (PWC), and jet ski checklist organizer for Android that keeps before/during/after-ride checklists, reusable templates, craft specifications, trip notes, and an optional weather snapshot together on-device without requiring an account.
+- **App Legal Pages**: `https://nocharge.net/privacy/rideside/` | `https://nocharge.net/terms/rideside/`
+- **Retired Subdomains**: `rideside.nocharge.net`

@@ -5,7 +5,7 @@ import { BrandMark } from '../components/Brand';
 import { ArrowIcon, SearchIcon } from '../components/Icons';
 import { DestinationRow, SectionHeading, StatusBadge, TextLink } from '../components/Primitives';
 import { CONTENT_SECTIONS } from '../content/sections';
-import { getFeaturedEntries, getFacets, getPublishedEntries } from '../content/registry';
+import { getFeaturedEntries, getFacets, getPublishedBySection, getPublishedEntries } from '../content/registry';
 
 const tints = ['lime', 'peach', 'blue', 'lilac'] as const;
 const sectionDestinations = CONTENT_SECTIONS.map((section, index) => {
@@ -52,6 +52,7 @@ export function HomePage() {
   const featured = CONTENT_SECTIONS
     .map((section) => getFeaturedEntries(section.id)[0])
     .filter((entry) => entry !== undefined);
+  const experienceEntries = getPublishedBySection('experiences');
   const libraryCount = getPublishedEntries().length;
 
   return (
@@ -93,6 +94,15 @@ export function HomePage() {
         </SectionHeading>
         <div className="catalog-grid home-featured__grid">
           {featured.map((entry) => <ContentCard key={entry.id} entry={entry} />)}
+        </div>
+      </section>
+
+      <section className="home-experiences section-spacing" aria-labelledby="home-experiences-title">
+        <SectionHeading id="home-experiences-title" eyebrow="ITTYBITTYBITES Apps &amp; Games" title="Explore all five app experiences." aside={<TextLink to="/experiences/">View Experiences directory</TextLink>}>
+          Play Barn Road Chronicles: Act 1 locally in your browser, explore Android releases Coo&apos;s Joint: Coffee Idle and The 2-Second Witness, and review ProfiVue and RideSide utilities.
+        </SectionHeading>
+        <div className="catalog-grid home-experiences__grid">
+          {experienceEntries.map((entry) => <ContentCard key={entry.id} entry={entry} compact />)}
         </div>
       </section>
 

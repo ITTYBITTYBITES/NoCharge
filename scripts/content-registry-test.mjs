@@ -479,7 +479,13 @@ try {
       assert.equal(webpage.description, entry.summary, `Experience WebPage description matches visible summary: ${page.path}`);
       assert.equal(application.name, entry.title, `Experience application name matches visible title: ${page.path}`);
       assert.equal(application.description, entry.summary, `Experience application description matches visible summary: ${page.path}`);
-      assert.equal(application.applicationCategory, entry.category, `Experience application category matches registry metadata: ${page.path}`);
+      const expectedCategory = entry.category === 'Games & Interactive Releases'
+        ? 'GameApplication'
+        : entry.slug === 'profivue' ? 'FinanceApplication' : 'UtilitiesApplication';
+      assert.equal(application.applicationCategory, expectedCategory, `Experience application category uses standard schema category: ${page.path}`);
+      assert.deepEqual(application.alternateName, [...(entry.alternateNames ?? [])], `Experience alternateName matches search variants: ${page.path}`);
+      assert.equal(application.datePublished, entry.publishedAt, `Experience application datePublished matches metadata: ${page.path}`);
+      assert.equal(application.dateModified, entry.updatedAt, `Experience application dateModified matches metadata: ${page.path}`);
       assert.deepEqual(application.keywords, [...entry.tags], `Experience keywords match registry tags: ${page.path}`);
       assert.deepEqual(application.featureList, [...entry.documentation.keyFeatures], `Experience schema features match authored documentation: ${page.path}`);
       assert.deepEqual(
@@ -504,7 +510,7 @@ try {
         const articleHtml = html.match(/<article\b[^>]*data-static-experience-route=[\s\S]*?<\/article>/u)?.[0] ?? '';
         assert.ok(articleHtml, `static product route has a semantic mini-site article: ${page.path}`);
         const hrefs = [...articleHtml.matchAll(/\bhref="([^"]+)"/gu)].map((match) => htmlEntities(match[1]));
-        assert.ok(!hrefs.includes(entry.productWebsiteUrl), `static page has no redundant legacy product site link: ${page.path}`);
+        assert.ok(hrefs.every((href) => !href.includes('.nocharge.net')), `static page has no legacy subdomain link: ${page.path}`);
         assert.ok(hrefs.every((href) => href.startsWith('/') && !href.startsWith('/shop/') || href.startsWith('#')), `static page links only to internal NoCharge resources, never Shop or stores: ${page.path}`);
         assert.ok(!hrefs.some((href) => /play\.google|apps\.apple|\/shop\/|\bdownload\b/iu.test(href)), `static page has no store, download, or Shop destinations: ${page.path}`);
         const imageAssets = entry.documentation.artwork;
@@ -517,14 +523,17 @@ try {
       } else if (entry.presentation === 'showcase') {
         const androidApp = Boolean(entry.googlePlayUrl);
         assert.equal(application.operatingSystem, androidApp ? 'Android' : 'Web browser', `showcase schema reflects the verified app or browser-project platform: ${page.path}`);
-        assert.equal(application.url, entry.googlePlayUrl ?? entry.itchIoUrl ?? `https://nocharge.net${page.path}`, `showcase schema points to its verified external release destination: ${page.path}`);
-        const expectedSameAs = [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean);
-        assert.deepEqual(application.sameAs, expectedSameAs, `showcase schema contains only approved product, release, and social destinations: ${page.path}`);
-        if (entry.slug === 'coosjoint') {
-          const videoGame = graphNodes(structuredData, 'VideoGame')[0];
-          assert.ok(videoGame && videoGame['@id'] === application['@id'], 'Coo’s Joint VideoGame JSON-LD uses the same app entity');
-          assert.deepEqual(videoGame.sameAs, expectedSameAs, 'Coo’s Joint VideoGame sameAs includes the verified Facebook profile');
-        }
+        assert.equal(application.url, `https://nocharge.net${page.path}`, `showcase schema aligns url with canonical experience route: ${page.path}`);
+        const expectedSameAs = [
+          entry.googlePlayUrl,
+          entry.itchIoUrl,
+          entry.facebookUrl,
+          ...(entry.youtubeTrailers ?? []).map((trailer) => `https://youtu.be/${trailer.videoId}`),
+        ].filter(Boolean);
+        assert.deepEqual(application.sameAs, expectedSameAs, `showcase schema contains only approved product, release, trailer, and social destinations: ${page.path}`);
+        const videoGame = graphNodes(structuredData, 'VideoGame')[0];
+        assert.ok(videoGame && videoGame['@id'] === application['@id'], `${entry.slug} VideoGame JSON-LD uses the same app entity`);
+        assert.ok(htmlEntities(html).includes(`What is ${entry.title}?`), `showcase leads with a clear entity definition: ${page.path}`);
         if (entry.facebookUrl) {
           const facebookLink = html.match(/<a\b(?=[^>]*\bdata-facebook-link="coosjoint")[^>]*>/u)?.[0];
           assert.ok(facebookLink, 'Coo’s Joint Facebook destination is a prerendered static anchor');
@@ -640,9 +649,12 @@ try {
   assert.equal(organization.name, 'NoCharge', 'organization name matches the visible site brand');
   assert.equal(organization.url, 'https://nocharge.net/', 'organization identity resolves to the canonical homepage');
   assert.equal(website.publisher['@id'], organization['@id'], 'WebSite publisher is linked to the NoCharge organization entity');
-  assert.ok(homeHtml.includes('NoCharge brings together browser games, product and game showcases, practical local-first tools, and useful guides.'), 'homepage visibly explains the NoCharge entity and its scope');
+  assert.ok(homeHtml.includes('NoCharge brings together small browser games, product and game showcases, practical local-first tools, and useful guides.'), 'homepage visibly explains the NoCharge entity and its scope');
+  for (const exp of registry.getPublishedBySection('experiences')) {
+    assert.ok(homeHtml.includes(`href="/experiences/${exp.slug}/"`), `homepage links directly to experience ${exp.slug}`);
+  }
 
-  for (const sectionId of ['tools', 'guides']) {
+  for (const sectionId of ['experiences', 'tools', 'guides']) {
     const section = registry.CONTENT_SECTIONS.find((candidate) => candidate.id === sectionId);
     const directoryData = section && structuredDataByPath.get(section.path);
     const entries = registry.getPublishedBySection(sectionId);
@@ -665,6 +677,14 @@ try {
     for (const entry of registry.getPublishedBySection(section.id)) {
       assert.ok(visibleHtml.includes(entry.title), `section directory ${section.path} includes published ${entry.title}`);
     }
+  }
+
+  const llmsTxt = await readFile(path.join(dist, 'llms.txt'), 'utf8');
+  const llmsFullTxt = await readFile(path.join(dist, 'llms-full.txt'), 'utf8');
+  for (const exp of registry.getPublishedBySection('experiences')) {
+    const canonicalUrl = `https://nocharge.net/experiences/${exp.slug}/`;
+    assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists canonical URL for ${exp.slug}`);
+    assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists canonical URL for ${exp.slug}`);
   }
 
   const discoverHtml = prerenderedHtml.get('/discover/');

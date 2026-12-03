@@ -13,10 +13,10 @@ const viewports = [
   { name: 'mobile-390', width: 390, height: 844 },
 ];
 const products = [
-  { id: 'ittybittybites-product-coosjoint', slug: 'coosjoint', name: "Coo's Joint: Coffee Idle", category: 'Games & Interactive Releases', hostname: 'coosjoint.nocharge.net', platform: 'Android · itch.io prototype', action: 'Explore café release' },
-  { id: 'ittybittybites-product-twosecondwitness', slug: 'twosecondwitness', name: 'The 2-Second Witness', category: 'Games & Interactive Releases', hostname: 'twosecondwitness.nocharge.net', platform: 'Android · itch.io project', action: 'See reflex modes' },
-  { id: 'ittybittybites-product-profivue', slug: 'profivue', name: 'ProfiVue', category: 'Practical Utilities', hostname: 'profivue.nocharge.net', platform: 'Android · reseller utility', action: 'Review reseller metrics' },
-  { id: 'ittybittybites-product-rideside', slug: 'rideside', name: 'RideSide', category: 'Practical Utilities', hostname: 'rideside.nocharge.net', platform: 'Android · boat & PWC logbook', action: 'Explore riding checklists' },
+  { id: 'ittybittybites-product-coosjoint', slug: 'coosjoint', name: "Coo's Joint: Coffee Idle", category: 'Games & Interactive Releases', canonicalPath: '/experiences/coosjoint/', retiredSubdomains: ['coosjoint.nocharge.net', 'coos.nocharge.net'], platform: 'Android · itch.io prototype', action: 'Explore café release' },
+  { id: 'ittybittybites-product-twosecondwitness', slug: 'twosecondwitness', name: 'The 2-Second Witness', category: 'Games & Interactive Releases', canonicalPath: '/experiences/twosecondwitness/', retiredSubdomains: ['twosecondwitness.nocharge.net', 'witness.nocharge.net'], platform: 'Android · itch.io project', action: 'See reflex modes' },
+  { id: 'ittybittybites-product-profivue', slug: 'profivue', name: 'ProfiVue', category: 'Practical Utilities', canonicalPath: '/experiences/profivue/', retiredSubdomains: ['profivue.nocharge.net'], platform: 'Android · reseller utility', action: 'Review reseller metrics' },
+  { id: 'ittybittybites-product-rideside', slug: 'rideside', name: 'RideSide', category: 'Practical Utilities', canonicalPath: '/experiences/rideside/', retiredSubdomains: ['rideside.nocharge.net'], platform: 'Android · boat & PWC logbook', action: 'Explore riding checklists' },
 ];
 const staticExperienceSlugs = ['profivue', 'rideside'];
 const showcaseExperienceSlugs = ['coosjoint', 'twosecondwitness'];
@@ -426,7 +426,7 @@ try {
         const card = page.locator(`[data-experience-product-id="${product.id}"]`);
         assert.equal(await card.count(), 1, `${product.name} product card exists exactly once`);
         assert.equal(await card.getAttribute('data-experience-category'), product.category, `${product.name} category is exact`);
-        assert.equal(await card.getAttribute('data-experience-hostname'), product.hostname, `${product.name} product host is exact`);
+        assert.equal(await card.getAttribute('data-experience-canonical'), `https://nocharge.net${product.canonicalPath}`, `${product.name} canonical URL is exact`);
         assert.equal(await card.locator('a[data-experience-product-link]').count(), 0, `${product.name} has no duplicate product site CTA`);
         assert.equal(await card.locator('a[data-experience-detail-link]').getAttribute('href'), `/experiences/${product.slug}/`, `${product.name} has its own local product route`);
         assert.equal(await card.locator('.studio-chip--platform').textContent(), product.platform, `${product.name} platform badge preserves its source label`);
@@ -448,7 +448,11 @@ try {
       assert.equal(await page.locator('.storefront-card').count(), 0, 'the hidden Shop route renders no storefront cards');
       assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, 'the hidden Shop route has no internal or external store links');
       assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow', 'the Shop route remains noindex');
-      for (const product of products) assert.equal(await page.locator(`a[href="https://${product.hostname}/"]`).count(), 0, `${product.name} does not leak into Shop`);
+      for (const product of products) {
+        for (const retiredHost of product.retiredSubdomains) {
+          assert.equal(await page.locator(`a[href="https://${retiredHost}/"]`).count(), 0, `${product.name} (${retiredHost}) does not leak into Shop`);
+        }
+      }
       await expectNoOverflow(page, `${mode}/${viewport.name}/shop`, viewport.width);
       routeChecks += 1;
 

@@ -16,10 +16,10 @@ const vite = await createServer({
 });
 
 const expectedProducts = [
-  { id: 'ittybittybites-product-coosjoint', slug: 'coosjoint', name: "Coo's Joint: Coffee Idle", category: 'Games & Interactive Releases', hostname: 'coosjoint.nocharge.net', platform: 'Android · itch.io prototype', action: 'Explore café release' },
-  { id: 'ittybittybites-product-twosecondwitness', slug: 'twosecondwitness', name: 'The 2-Second Witness', category: 'Games & Interactive Releases', hostname: 'twosecondwitness.nocharge.net', platform: 'Android · itch.io project', action: 'See reflex modes' },
-  { id: 'ittybittybites-product-profivue', slug: 'profivue', name: 'ProfiVue', category: 'Practical Utilities', hostname: 'profivue.nocharge.net', platform: 'Android · reseller utility', action: 'Review reseller metrics' },
-  { id: 'ittybittybites-product-rideside', slug: 'rideside', name: 'RideSide', category: 'Practical Utilities', hostname: 'rideside.nocharge.net', platform: 'Android · boat & PWC logbook', action: 'Explore riding checklists' },
+  { id: 'ittybittybites-product-coosjoint', slug: 'coosjoint', name: "Coo's Joint: Coffee Idle", category: 'Games & Interactive Releases', canonicalPath: '/experiences/coosjoint/', retiredSubdomains: ['coosjoint.nocharge.net', 'coos.nocharge.net'], platform: 'Android · itch.io prototype', action: 'Explore café release' },
+  { id: 'ittybittybites-product-twosecondwitness', slug: 'twosecondwitness', name: 'The 2-Second Witness', category: 'Games & Interactive Releases', canonicalPath: '/experiences/twosecondwitness/', retiredSubdomains: ['twosecondwitness.nocharge.net', 'witness.nocharge.net'], platform: 'Android · itch.io project', action: 'See reflex modes' },
+  { id: 'ittybittybites-product-profivue', slug: 'profivue', name: 'ProfiVue', category: 'Practical Utilities', canonicalPath: '/experiences/profivue/', retiredSubdomains: ['profivue.nocharge.net'], platform: 'Android · reseller utility', action: 'Review reseller metrics' },
+  { id: 'ittybittybites-product-rideside', slug: 'rideside', name: 'RideSide', category: 'Practical Utilities', canonicalPath: '/experiences/rideside/', retiredSubdomains: ['rideside.nocharge.net'], platform: 'Android · boat & PWC logbook', action: 'Explore riding checklists' },
 ];
 const expectedExperienceSlugs = ['barn-road-chronicles', ...expectedProducts.map((product) => product.slug)].sort();
 const staticProductSlugs = new Set(['profivue', 'rideside']);
@@ -43,18 +43,18 @@ try {
   ]);
 
   const products = productDirectory.getPublishedExperienceProducts();
-  assert.deepEqual(products.map(({ id, slug, name, category, hostname, platform }) => ({ id, slug, name, category, hostname, platform })),
-    expectedProducts.map(({ id, slug, name, category, hostname, platform }) => ({ id, slug, name, category, hostname, platform })),
-    'the four requested ITTYBITTYBITES destinations retain their approved names, categories, hosts, and platform labels');
+  assert.deepEqual(products.map(({ id, slug, name, category, canonicalPath, platform }) => ({ id, slug, name, category, canonicalPath, platform })),
+    expectedProducts.map(({ id, slug, name, category, canonicalPath, platform }) => ({ id, slug, name, category, canonicalPath, platform })),
+    'the four requested ITTYBITTYBITES destinations retain their approved names, categories, canonical paths, and platform labels');
   assert.deepEqual(productDirectory.EXPERIENCE_PRODUCT_CATEGORIES, ['Games & Interactive Releases', 'Practical Utilities'],
     'the game/release and practical utility categories are available');
   assert.deepEqual(productDirectory.validateExperienceProducts(), [], 'the product-site registry passes uniqueness and URL validation');
   assert.equal(new Set(products.map((product) => product.id)).size, 4, 'product IDs are unique');
   assert.equal(new Set(products.map((product) => product.slug)).size, 4, 'product slugs are unique');
-  assert.equal(new Set(products.map((product) => product.hostname)).size, 4, 'product hosts are unique');
+  assert.equal(new Set(products.map((product) => product.canonicalPath)).size, 4, 'canonical paths are unique');
   assert.ok(products.every((product) => product.status === 'published'), 'all four requested product destinations are published');
-  assert.ok(products.every((product) => productDirectory.getExperienceProductUrl(product) === `https://${product.hostname}/`),
-    'product-site links use HTTPS and the exact configured host');
+  assert.ok(products.every((product) => productDirectory.getExperienceProductUrl(product) === `https://nocharge.net/experiences/${product.slug}/`),
+    'product URLs resolve to canonical https://nocharge.net/experiences/{slug}/ targets');
 
   const currentExperiences = registry.getPublishedBySection('experiences');
   assert.deepEqual(currentExperiences.map(({ slug }) => slug).sort(), expectedExperienceSlugs,
@@ -66,14 +66,14 @@ try {
         ? entry.presentation === 'editorial-mini-site' && entry.moduleLoader === undefined && Boolean(entry.appLegalSlug)
         : entry.presentation === 'showcase' && entry.moduleLoader === undefined && Boolean(entry.appLegalSlug)
           && entry.youtubeTrailers?.length === 1);
-  }), 'product-site records remain separate from static showcase and editorial detail entries, with no local product demo modules');
+  }), 'product directory records align with canonical static showcase and editorial detail entries, with no local product demo modules');
 
   assert.equal(storefronts.STOREFRONT_PROVIDER, 'Square Online', 'the Shop provider remains Square Online');
   assert.deepEqual(storefronts.storefrontBrands, [], 'the existing Square storefront registry remains empty and untouched');
   assert.deepEqual(storefronts.getPublishedStorefronts(), [], 'no Square storefront is published or repurposed as an application');
   assert.deepEqual(storefronts.getPublishedStorefronts().map((store) => store.squareStorefrontUrl), [], 'no Square URLs are activated');
-  assert.ok(products.every((product) => !storefronts.storefrontBrands.some((store) => store.id === product.id || store.slug === product.slug || store.nochargeSubdomain === product.hostname)),
-    'no app product or product host enters the storefront registry');
+  assert.ok(products.every((product) => !storefronts.storefrontBrands.some((store) => store.id === product.id || store.slug === product.slug || product.retiredSubdomains.includes(store.nochargeSubdomain ?? ''))),
+    'no app product or retired subdomain enters the storefront registry');
 
   const routePaths = site.prerenderPages.map((page) => page.path);
   assert.equal(routePaths.filter((route) => route === '/experiences/').length, 1, 'the Experiences directory route is unique');
@@ -87,7 +87,7 @@ try {
 
   const experiencesHtml = await readFile(path.join(dist, 'experiences', 'index.html'), 'utf8');
   const shopHtml = await readFile(path.join(dist, 'shop', 'index.html'), 'utf8');
-  assert.match(experiencesHtml, /coosjoint\.nocharge\.net/i, 'Experiences metadata includes its application showcase');
+  assert.doesNotMatch(experiencesHtml, /(?:coosjoint|twosecondwitness|profivue|rideside|coos|witness)\.nocharge\.net/i, 'Experiences directory does not advertise retired experience subdomains');
   assert.ok(shopHtml.includes('data-shop-status="hidden"'), 'the directly accessible Shop route is marked hidden');
   assert.ok(!/href="(?:\/shop\/|https:\/\/store\.nocharge\.net)/u.test(shopHtml), 'the hidden Shop route has no Shop or store link');
   assert.ok(!experiencesHtml.includes('https://store.nocharge.net'), 'the Experiences directory remains free of the Shop/store destination');
@@ -100,8 +100,8 @@ try {
     const article = [...experiencesHtml.matchAll(/<article\b[^>]*data-experience-product-id="([^"]+)"[^>]*>[\s\S]*?<\/article>/gu)]
       .find(([, id]) => id === product.id)?.[0];
     assert.ok(article, `${product.name} has a server-rendered product card`);
-    assert.ok(article.includes(`data-experience-hostname="${product.hostname}"`), `${product.name} displays its configured host`);
-    assert.ok(!article.includes(`href="https://${product.hostname}/"`), `${product.name} has no redundant legacy site CTA`);
+    assert.ok(article.includes(`data-experience-canonical="https://nocharge.net/experiences/${product.slug}/"`), `${product.name} displays its canonical URL target`);
+    assert.ok(!article.includes('.nocharge.net'), `${product.name} card does not advertise retired subdomains`);
     assert.ok(article.includes(`href="/experiences/${product.slug}/"`), `${product.name} links to its local Experience detail`);
     assert.equal((article.match(new RegExp(`href="/experiences/${product.slug}/"`, "gu")) ?? []).length, 1, `${product.name} has one primary detail CTA`);
     for (const section of ["privacy", "terms"]) assert.ok(article.includes(`href="/${section}/${product.slug}/"`), `${product.name} retains ${section} link`);
@@ -132,8 +132,9 @@ try {
       assert.ok(!detailHtml.includes('href="/shop/"') && !detailHtml.includes('play.google.com') && !detailHtml.includes('apps.apple.com'), `${product.name} has no Shop or app-store link`);
       assert.doesNotMatch(htmlEntities(detailHtml), /Google Play|App Store|\bdownload\b|NoCharge Shop/iu, `${product.name} has no store/download callout in its server-rendered route`);
       const anchorHrefs = [...detailHtml.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/giu)].map((match) => htmlEntities(match[1]));
-      const officialUrl = `https://${product.hostname}/`;
-      assert.equal(anchorHrefs.filter((href) => href === officialUrl).length, 0, `${product.name} has no legacy product site link`);
+      for (const retiredHost of product.retiredSubdomains) {
+        assert.equal(anchorHrefs.filter((href) => href.includes(retiredHost)).length, 0, `${product.name} has no legacy subdomain link (${retiredHost})`);
+      }
       assert.ok(anchorHrefs.every((href) => href.startsWith('/') || href.startsWith('#')), `${product.name} links only to internal NoCharge pages`);
       assert.ok(detailHtml.includes('data-companion-resource-slot='), `${product.name} reserves an internal companion-resource slot`);
       const expectedAssetIds = product.slug === 'profivue' ? ['NC-PV-01', 'NC-PV-02', 'NC-PV-03'] : ['NC-RS-01', 'NC-RS-02'];
@@ -214,13 +215,19 @@ try {
       const entry = registry.getPublishedBySlug('experiences', product.slug);
       assert.ok(app && faq && entry?.kind === 'experience' && entry.presentation === 'showcase', `${product.name} JSON-LD identifies the app without calling the page a web game`);
       assert.equal(app.operatingSystem, 'Android', `${product.name} structured data reflects its Android app platform`);
-      assert.equal(app.url, entry.googlePlayUrl, `${product.name} structured data uses the verified Android listing URL`);
-      assert.deepEqual(app.sameAs, [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean), `${product.name} structured data links the distinct approved product, release, and social destinations`);
-      if (product.slug === 'coosjoint') {
-        const videoGame = graphNodes(schema, 'VideoGame')[0];
-        assert.ok(videoGame && videoGame['@id'] === app['@id'], 'Coo’s Joint includes a VideoGame type on its existing static app entity');
-        assert.ok(videoGame.sameAs.includes('https://www.facebook.com/profile.php?id=61596369614569'), 'Coo’s Joint VideoGame sameAs includes the Facebook profile');
-      }
+      assert.equal(app.url, `https://nocharge.net${detailPath}`, `${product.name} structured data aligns url with canonical experience route`);
+      assert.deepEqual(app.alternateName, [...(entry.alternateNames ?? [])], `${product.name} structured data includes its search variants as alternateName`);
+      const expectedSameAs = [
+        entry.googlePlayUrl,
+        entry.itchIoUrl,
+        entry.facebookUrl,
+        ...(entry.youtubeTrailers ?? []).map((trailer) => `https://youtu.be/${trailer.videoId}`),
+      ].filter(Boolean);
+      assert.deepEqual(app.sameAs, expectedSameAs, `${product.name} structured data links the distinct approved product, release, trailer, and social destinations`);
+      const videoGame = graphNodes(schema, 'VideoGame')[0];
+      assert.ok(videoGame && videoGame['@id'] === app['@id'], `${product.name} includes a VideoGame type on its app entity`);
+      assert.ok(htmlEntities(detailHtml).includes(`What is ${entry.title}?`), `${product.name} leads with a direct entity definition`);
+      assert.ok(!detailHtml.includes('STATUS // STATIC DOSSIER'), `${product.name} does not lead with a negative static dossier block`);
       assert.equal(app.publisher.name, 'ITTYBITTYBITES', `${product.name} structured data names its app publisher`);
       assert.ok(!('offers' in app) && !('aggregateRating' in app) && !('isAccessibleForFree' in app), `${product.name} structured data invents no pricing, rating, or free-access claim`);
       assert.deepEqual(faq.mainEntity.map((item) => [item.name, item.acceptedAnswer.text]),

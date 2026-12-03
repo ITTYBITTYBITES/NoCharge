@@ -203,7 +203,8 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'coosjoint',
     status: 'published',
     title: "Coo's Joint: Coffee Idle",
-    summary: "Coo's Joint is an Android idle café game from ITTYBITTYBITES, pairing cozy-noir storytelling with café progression. This showcase links its official listings and click-to-load trailer; intended for adults 18+.",
+    alternateNames: ['Coos Joint', 'Coos Joint: Coffee Idle', "Coo's Joint: Idle Coffee", "Coo's Joint: Idle Coffee Syndicate"],
+    summary: "Coo's Joint: Coffee Idle (also searched as Coos Joint or Coo's Joint: Idle Coffee) is a cozy-noir Android idle clicker and café progression game by ITTYBITTYBITES for adults 18+. Explore gameplay details, official Android and itch.io links, and the trailer.",
     section: 'experiences',
     kind: 'experience',
     category: 'Games & Interactive Releases',
@@ -212,38 +213,40 @@ export const contentRegistry: readonly CatalogEntry[] = [
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
     seo: {
-      title: "Coo's Joint: Coffee Idle — official app showcase | NoCharge Experiences",
-      description: "Explore Coo's Joint's cozy-noir café progression, its 18+ audience note, official Android listing, separate itch.io prototype, and click-to-load trailer.",
+      title: "Coo's Joint: Coffee Idle (Coos Joint) — Cozy-Noir Android Idle Game | NoCharge",
+      description: "Coo's Joint: Coffee Idle (also searched as Coos Joint or Coo's Joint: Idle Coffee) is an 18+ cozy-noir Android idle café game by ITTYBITTYBITES. Explore mechanics, official listings, and trailer.",
     },
     presentation: 'showcase',
     relatedSlugs: ['session-planner', 'ambient-mixer', 'a-local-first-workflow-for-browser-tools'],
-    productWebsiteUrl: 'https://coosjoint.nocharge.net/',
+    productWebsiteUrl: 'https://nocharge.net/experiences/coosjoint/',
     googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe',
     itchIoUrl: 'https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate',
     facebookUrl: COO_JOINT_FACEBOOK_URL,
     youtubeTrailers: [{ title: "Coo's Joint official trailer", videoId: 'bNMkbd4iv-g' }],
     appLegalSlug: 'coosjoint',
     documentation: {
+      directAnswer: "Coo's Joint: Coffee Idle (also searched as Coos Joint or Coo's Joint: Idle Coffee) is a portrait-format, single-player cozy-noir idle clicker and café progression game for Android by ITTYBITTYBITES, intended for adults 18+. Players build and upgrade a late-night espresso speakeasy alongside layered story progression on Android, with a separate HTML5 prototype (Coo's Joint: Idle Coffee Syndicate) hosted on itch.io.",
       overview: [
-        "The Google Play listing presents Coo's Joint: Idle Coffee as a portrait-format, single-player idle café game. Its cozy-noir framing pairs a growing café with story progression; this NoCharge page is a release showcase, not a copy of the Android build.",
-        'ITTYBITTYBITES also has a separate HTML5 prototype listing on itch.io. That creator-hosted project is distinct from the Android app; check each official destination for its current status, release notes, and availability.',
+        "Coo's Joint: Coffee Idle (listed on Google Play as Coo's Joint: Idle Coffee and commonly searched as Coos Joint) is a portrait-format, single-player idle café game by ITTYBITTYBITES. Its cozy-noir framing pairs a growing late-night café with story progression; this NoCharge page serves as the official release hub linking verified Android, itch.io, and social destinations.",
+        "ITTYBITTYBITES also maintains a separate HTML5 prototype listing on itch.io titled Coo's Joint: Idle Coffee Syndicate. That creator-hosted browser project is distinct from the Android release; check each official destination for its current build status, release notes, and availability.",
       ],
       keyFeatures: [
-        "The publisher describes an idle café loop with cozy-noir atmosphere and progression; the live listing is the source for current Android release details.",
-        'The publisher supplies an 18+ audience note for this release. Review the current official listing for any detailed age-rating or content guidance.',
-        'A separate creator-owned itch.io page is labeled Prototype; it is not embedded in this NoCharge page.',
-        'The official YouTube trailer is poster-first and loads only when a visitor presses Play.',
+        "Cozy-noir idle clicker and café progression loop in portrait orientation, pairing espresso counter upgrades with atmospheric story progression.",
+        'Intended for adults 18+ per the publisher’s audience note; check the live Google Play listing for current content ratings and age guidance.',
+        'Available as an official Android release on Google Play, alongside a separate creator-hosted HTML5 prototype on itch.io.',
+        'Official YouTube trailer uses a local poster-first player that loads YouTube only after an explicit Play click.',
       ],
       platformAndAvailability: [
-        'For the Android release, use the Google Play app-details page linked below. Device support, release status, store disclosures, and availability can change; the live listing is the current source.',
-        'The creator-hosted itch.io page describes a separate HTML5 prototype. Opening that destination leaves NoCharge and uses the creator’s current build and page information.',
-        'The trailer player starts as a local poster. It creates a YouTube embed only after an explicit play click, so the showcase makes no YouTube or Google video request on initial load.',
+        'For the Android release, use the Google Play app-details page linked below. Device support, pricing, store disclosures, and availability can change; the live listing is the current source.',
+        'The creator-hosted itch.io page describes a separate HTML5 prototype (Coo’s Joint: Idle Coffee Syndicate). Opening that destination leaves NoCharge and uses the creator’s current build and page information.',
+        'The trailer player starts as a local poster. It creates a YouTube embed only after an explicit play click, so this page makes no YouTube or Google video request on initial load.',
       ],
       faq: [
-        { question: 'Can I play a Coo’s Joint demo on this NoCharge page?', answer: 'No. This route is an app showcase with outbound links. The Android app and the separate itch.io prototype remain on their official destinations; no local game demo or remote game embed is provided here.' },
-        { question: 'Where can I check the Android release?', answer: 'Use the Google Play app-details link on this page for the current Android listing, supported-device information, publisher disclosures, and availability.' },
-        { question: 'Does the trailer load automatically?', answer: 'No. The page first shows a local poster with a Play button. A YouTube player is created only after you select that button.' },
-        { question: 'Who is Coo’s Joint intended for?', answer: 'The publisher supplies an 18+ audience note for this release. Check the current Google Play listing and the game’s own notices for up-to-date age and content information.' },
+        { question: "What kind of game is Coo's Joint: Coffee Idle?", answer: "Coo's Joint: Coffee Idle (also searched as Coos Joint or Coo's Joint: Idle Coffee) is a portrait-format, single-player cozy-noir idle clicker and café progression game from ITTYBITTYBITES where you grow a late-night espresso joint alongside story progression." },
+        { question: "What platforms is Coo's Joint available on?", answer: "Coo's Joint: Coffee Idle is published for Android on Google Play (com.ittybittybites.cooscafe). ITTYBITTYBITES also hosts a separate HTML5 prototype titled Coo's Joint: Idle Coffee Syndicate on itch.io." },
+        { question: "Who is Coo's Joint intended for?", answer: 'The publisher supplies an 18+ audience note for this release. Check the current Google Play listing and the game’s own notices for up-to-date age and content information.' },
+        { question: 'How do pricing, monetization, and device compatibility work?', answer: 'Pricing, any optional store disclosures, and supported Android versions are managed on the live Google Play listing. Check Google Play for current Android details and itch.io for the separate HTML5 prototype status.' },
+        { question: 'Can I watch the trailer or play a demo on this NoCharge page?', answer: 'You can watch the official click-to-load trailer directly on this page after selecting Play. NoCharge links out to the Android release and separate itch.io prototype rather than hosting a local build here.' },
       ],
     },
   },
@@ -252,7 +255,8 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'twosecondwitness',
     status: 'published',
     title: 'The 2-Second Witness',
-    summary: 'The 2-Second Witness is an Android observation-and-reflex game from ITTYBITTYBITES, with short memory challenges that turn pattern recognition into a timed response. This showcase links its official releases and trailer.',
+    alternateNames: ['Two Second Witness', '2 Second Witness', '2-Second Witness'],
+    summary: 'The 2-Second Witness (also searched as Two Second Witness or 2 Second Witness) is a fast-paced observation, memory, and reflex challenge game for Android by ITTYBITTYBITES, with a separate itch.io HTML5 project.',
     section: 'experiences',
     kind: 'experience',
     category: 'Games & Interactive Releases',
@@ -261,37 +265,39 @@ export const contentRegistry: readonly CatalogEntry[] = [
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
     seo: {
-      title: 'The 2-Second Witness — official app showcase | NoCharge Experiences',
-      description: 'Explore The 2-Second Witness observation and reflex modes, with timed pattern tasks, official Android and itch.io links, and a click-to-load trailer.',
+      title: 'The 2-Second Witness (Two Second Witness) — Android Memory & Reflex Game | NoCharge',
+      description: 'The 2-Second Witness (also searched as Two Second Witness or 2 Second Witness) is a fast-paced observation, memory, and reflex game for Android by ITTYBITTYBITES. Explore modes, official links, and trailer.',
     },
     presentation: 'showcase',
     relatedSlugs: ['focus-order-demo', 'word-scoring', 'a-practical-guide-to-interface-contrast'],
-    productWebsiteUrl: 'https://twosecondwitness.nocharge.net/',
+    productWebsiteUrl: 'https://nocharge.net/experiences/twosecondwitness/',
     googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.ittybittybites.the2secondwitness',
     itchIoUrl: 'https://ittybittybites.itch.io/2-second-witness',
     youtubeTrailers: [{ title: 'The 2-Second Witness official trailer', videoId: 'tOFySpe6yt0' }],
     appLegalSlug: 'twosecondwitness',
     documentation: {
+      directAnswer: 'The 2-Second Witness (also searched as Two Second Witness or 2 Second Witness) is a fast-paced observation, visual memory, and reflex challenge game for Android by ITTYBITTYBITES. Players study a brief visual pattern before the clock runs out and respond under pressure across Stroop-style reflex, reverse-sequence, odd-one-out, and pattern-matching modes, alongside a separate itch.io HTML5 project.',
       overview: [
-        'The Google Play app-details page describes The 2-Second Witness as an Android observation-and-memory game: take in a short visual pattern, then respond before the moment passes. Its reflex modes make recall a quick decision as well as a memory test; this NoCharge page is a release showcase, not a copy of the current app build.',
-        'The creator-owned itch.io page is a separate HTML5 project marked in development in the listing reviewed for this page. It is not embedded here; use each official destination for its current build, release status, and availability.',
+        'The 2-Second Witness (commonly searched as Two Second Witness or 2 Second Witness) is an Android observation, memory, and reflex game by ITTYBITTYBITES: take in a short visual pattern, then respond before the moment passes. Its quick challenge modes test visual recall, pattern recognition, and reaction speed together.',
+        'ITTYBITTYBITES also maintains a separate creator-owned HTML5 project page on itch.io (2-second-witness), marked in development in the reviewed listing. Use each official destination for its current build, release status, and availability.',
       ],
       keyFeatures: [
-        'Short observation windows lead into quick responses that test visual recall, pattern recognition, and reflexes.',
-        'The Play listing names reverse-sequence, odd-one-out, and pattern-matching modes; check the live listing for the current mode set and rules.',
-        'The separate itch.io page presents a creator-hosted HTML5 project and is not represented as the Android app build.',
-        'The official YouTube trailer uses a local poster and loads only after an explicit Play action.',
+        'Brief two-second observation windows transition into rapid responses that test visual recall, pattern recognition, and reflexes.',
+        'Publisher-described modes include reverse-sequence recall, odd-one-out spotting, pattern matching, and Stroop-style reflex challenges; check Google Play for the live mode list.',
+        'Published for Android on Google Play alongside a separate creator-hosted HTML5 project on itch.io.',
+        'Official YouTube trailer uses a local poster stage and loads only after an explicit Play action.',
       ],
       platformAndAvailability: [
-        'For the Android release and current device availability, use the Google Play app-details page linked below. Store descriptions and publisher disclosures can change over time.',
+        'For the Android release, pricing disclosures, and current device availability, use the Google Play app-details page linked below. Store descriptions and publisher disclosures can change over time.',
         'The creator’s itch.io project is a separate browser destination. Its page controls the project status and the current playable or in-development build; NoCharge does not embed or certify it.',
         'The trailer is click-to-load. Until a visitor chooses Play, this route makes no YouTube or Google video request and creates no remote player iframe.',
       ],
       faq: [
-        { question: 'Is there a 2-Second Witness browser demo here?', answer: 'No. This route is a static showcase with official links. It does not recreate the Android game, embed the itch.io project, or load any gameplay module.' },
-        { question: 'Where are the Android and browser project pages?', answer: 'The Google Play app-details page and the separate creator-owned itch.io project are linked in the Platform and Availability section. Check each for current release information.' },
-        { question: 'Will the YouTube trailer contact Google when this page opens?', answer: 'No. The initial poster is local markup. The privacy-enhanced YouTube player is added only after the visitor presses Play.' },
-        { question: 'Which reflex modes are described?', answer: 'The reviewed Play listing names reverse-sequence, odd-one-out, and pattern-matching tasks. The live listing is the source for the current mode set, timing, and rules.' },
+        { question: 'What kind of game is The 2-Second Witness?', answer: 'The 2-Second Witness (also searched as Two Second Witness or 2 Second Witness) is a fast-paced observation, memory, and reflex challenge game from ITTYBITTYBITES where you study a short visual pattern and answer quickly under time pressure.' },
+        { question: 'Which gameplay modes are in The 2-Second Witness?', answer: 'The reviewed Google Play listing highlights reverse-sequence recall, odd-one-out detection, pattern-matching rounds, and reflex-style challenges. Check the live Google Play listing for the current mode lineup and rules.' },
+        { question: 'Where can I get The 2-Second Witness?', answer: 'The official Android app is published on Google Play (com.ittybittybites.the2secondwitness), and a separate HTML5 project (2-second-witness) is hosted on ITTYBITTYBITES’s itch.io page.' },
+        { question: 'How do pricing, device requirements, and updates work?', answer: 'Check the live Google Play listing for current pricing, store disclosures, updates, and supported Android devices, and check the itch.io project page for the separate browser build status.' },
+        { question: 'Does this NoCharge page host the game or load the trailer automatically?', answer: 'NoCharge serves as the official release page linking Google Play and itch.io rather than hosting the Android build locally, and the trailer loads YouTube only after you press Play.' },
       ],
     },
   },
@@ -300,7 +306,8 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'barn-road-chronicles',
     status: 'published',
     title: 'Barn Road Chronicles: Act 1',
-    summary: 'Play the locally hosted HTML5 point-and-click mystery from ITTYBITTYBITES. Explore five connected scenes, solve the 1958 lock and barn-circuit puzzles, and restore the Apex Atom.',
+    alternateNames: ['Barn Road Chronicles', 'Barn Road Chronicles Act 1', 'Barn Road Chronicles: Act I'],
+    summary: 'Play Barn Road Chronicles: Act 1 (Act I of Barn Road Chronicles) directly in your browser on NoCharge—a locally hosted HTML5 point-and-click mystery by ITTYBITTYBITES across five illustrated scenes.',
     section: 'experiences',
     kind: 'experience',
     category: 'Games & Interactive Releases',
@@ -309,8 +316,8 @@ export const contentRegistry: readonly CatalogEntry[] = [
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
     seo: {
-      title: 'Barn Road Chronicles: Act 1 — play the local HTML5 mystery | NoCharge Experiences',
-      description: 'Play Barn Road Chronicles locally: explore five scenes, solve the 1958 lock, restore the barn circuit and Apex Atom, and follow Silas’s trail. No live ads or external game embed.',
+      title: 'Barn Road Chronicles: Act 1 (Act I) — Play the Local HTML5 Mystery | NoCharge',
+      description: 'Play Barn Road Chronicles: Act 1 (Act I of Barn Road Chronicles) locally on NoCharge: explore five scenes, solve the 1958 lock, restore the barn circuit and Apex Atom, with browser saves and no live ads.',
     },
     presentation: 'interactive-demo',
     h5GamesAdsCandidate: true,
@@ -326,9 +333,10 @@ export const contentRegistry: readonly CatalogEntry[] = [
     relatedSlugs: ['session-planner', 'focus-order-demo', 'a-local-first-workflow-for-browser-tools'],
     itchIoUrl: 'https://ittybittybites.itch.io/barn-road-chronicles-act-1/',
     documentation: {
+      directAnswer: 'Barn Road Chronicles: Act 1 (Act I of Barn Road Chronicles) is a locally hosted HTML5 point-and-click mystery game by ITTYBITTYBITES that you can play directly in your browser on NoCharge. Follow Silas’s trail through five illustrated scenes—Barn Gate, Outer Barn, Zen Chamber, Restoration Bay, and Open Road—solving the 1958 padlock, barn-circuit repair, and Apex Atom restoration with local narration, touch and mouse controls, and browser saves.',
       overview: [
-        'Barn Road Chronicles: Act 1 is an HTML5 point-and-click mystery from ITTYBITTYBITES. The actual supplied build is hosted locally on this NoCharge route, so the game runs in a responsive, same-origin frame instead of an itch.io embed or a fabricated reconstruction.',
-        'Follow the trail through Barn Gate, Outer Barn, Zen Chamber, Restoration Bay, and Open Road. These five scenes carry the story from the 1958 postcard clue through a dark barn circuit and the restoration of Silas’s Apex Atom; three chapter cards mark the larger turns.',
+        'Barn Road Chronicles: Act 1 (also referenced as Barn Road Chronicles or Act I) is an HTML5 point-and-click mystery from ITTYBITTYBITES. The actual supplied build is hosted locally on this NoCharge route, so the game runs in a responsive, same-origin frame instead of an itch.io embed or a fabricated reconstruction.',
+        'Follow the trail through Barn Gate, Outer Barn, Zen Chamber, Restoration Bay, and Open Road. These five scenes carry Act I from the 1958 postcard clue through a dark barn circuit and the restoration of Silas’s Apex Atom; three chapter cards mark the larger turns.',
       ],
       keyFeatures: [
         'Five illustrated scenes connect object inspection, inventory pickups, environmental clues, and a story-led finale.',
@@ -362,7 +370,8 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'profivue',
     status: 'published',
     title: 'ProfiVue',
-    summary: 'ProfiVue is an Android reseller calculator for marketplace fees, estimated profit, ROI, margin, and break-even price; this NoCharge overview summarizes its described workflows and limitations.',
+    alternateNames: ['Profi Vue', 'ProfiVue Reseller Calculator'],
+    summary: 'ProfiVue (also searched as Profi Vue) is a reseller profit and fee calculator for Android by ITTYBITTYBITES, helping sellers estimate marketplace fees, net profit, ROI, margin, and break-even price.',
     section: 'experiences',
     kind: 'experience',
     category: 'Practical Utilities',
@@ -371,15 +380,15 @@ export const contentRegistry: readonly CatalogEntry[] = [
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
     seo: {
-      title: 'ProfiVue — reseller profit and fee calculator | NoCharge Experiences',
-      description: 'Learn how ProfiVue describes marketplace fee, profit, ROI, margin, break-even, and tax-reserve estimates for resellers. Verify current coverage before relying on an estimate.',
+      title: 'ProfiVue (Profi Vue) — Android Reseller Profit & Fee Calculator | NoCharge',
+      description: 'ProfiVue (Profi Vue) is a reseller profit and marketplace fee calculator for Android by ITTYBITTYBITES for ROI, margin, break-even price, and tax-reserve estimates.',
     },
     presentation: 'editorial-mini-site',
     appLegalSlug: 'profivue',
     relatedSlugs: ['json-workbench', 'storage-inspector', 'a-local-first-workflow-for-browser-tools'],
-    productWebsiteUrl: 'https://profivue.nocharge.net/',
+    productWebsiteUrl: 'https://nocharge.net/experiences/profivue/',
     documentation: {
-      directAnswer: 'ProfiVue is an Android calculator for resale pricing: select a marketplace profile, enter an item cost, expected selling price, and related expenses, then review estimated profit, ROI, margin, and break-even price. Its public description also lists a tax reserve and custom profiles.',
+      directAnswer: 'ProfiVue (also searched as Profi Vue) is a reseller profit and fee calculator for Android by ITTYBITTYBITES: select a marketplace profile, enter an item cost, expected selling price, and related expenses, then review estimated profit, ROI, margin, and break-even price. Its public description also lists a tax reserve and custom profiles.',
       overview: [
         'ProfiVue is presented as a profit-and-fee calculator for people who source items to resell. Its described calculation brings together an acquisition cost, an expected sale amount, marketplace charges, shipping, packaging, and other expenses so a seller can estimate what a transaction may leave behind.',
         'The current public description names eBay, Amazon, Poshmark, Mercari, Etsy, Depop, and Facebook Marketplace, and also refers to custom profiles for local or niche channels. This overview restates those public details; it does not guarantee that every fee schedule, market, field, or calculation remains current.',
@@ -459,6 +468,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
         { question: 'Does a tax-reserve percentage make the result tax advice?', answer: 'No. The described tax reserve is an input for estimating a set-aside; it does not establish a user’s tax liability, replace professional advice, or guarantee that a calculation fits a specific jurisdiction.' },
         { question: 'Are marketplace fees guaranteed to be current?', answer: 'No fee schedule should be treated as permanent. Check the applicable marketplace rules and profile assumptions for the transaction you are considering, then confirm the current product behavior before relying on an estimate.' },
         { question: 'Can Sell For or Pay Max determine a safe purchase price or required sale price?', answer: 'The public feature list names both controls, but this overview has not independently verified their current inputs, outputs, or calculation rules. Confirm the current behavior and assumptions before using either result for a decision.' },
+        { question: 'What platform is ProfiVue available on, and what should I verify in-app?', answer: 'ProfiVue is presented as an Android mobile productivity utility by ITTYBITTYBITES. Before relying on any figure, verify in-app that the chosen marketplace profile matches current fee rules, confirm how Sell For, Pay Max, and tax-reserve inputs calculate in your installed version, and review backup or CSV export settings.' },
       ],
     },
   },
@@ -467,26 +477,27 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'rideside',
     status: 'published',
     title: 'RideSide',
-    summary: 'RideSide is an Android boat and personal-watercraft organizer for before, during, and after-ride checklists, craft specifications, reusable templates, and trip notes.',
+    alternateNames: ['Ride Side', 'RideSide: Checklist', 'RideSide: Jet Ski & PWC Checklist'],
+    summary: 'RideSide (also searched as Ride Side and published as RideSide: Checklist) is an Android boat, personal watercraft (PWC), and jet ski checklist organizer for pre-ride routines, craft specifications, and trip notes.',
     section: 'experiences',
     kind: 'experience',
     category: 'Practical Utilities',
-    tags: ['watercraft', 'boating', 'personal watercraft', 'ride checklists', 'craft specifications', 'ride notes', 'Android'],
+    tags: ['watercraft', 'boating', 'personal watercraft', 'jet ski', 'ride checklists', 'craft specifications', 'ride notes', 'Android'],
     featured: false,
     publishedAt: PUBLISHED_ON,
     updatedAt: PUBLISHED_ON,
     seo: {
-      title: 'RideSide — boat and personal-watercraft checklists | NoCharge Experiences',
-      description: 'Explore RideSide’s described checklists, watercraft details, trip notes, templates, and weather snapshot for boat and PWC rides. Verify current behavior before using the app.',
+      title: 'RideSide (Ride Side) — Boat, PWC & Jet Ski Checklist App | NoCharge',
+      description: 'RideSide (Ride Side / RideSide: Checklist) is an Android boat, personal watercraft (PWC), and jet ski checklist, craft-log, and trip-note organizer by ITTYBITTYBITES.',
     },
     presentation: 'editorial-mini-site',
     appLegalSlug: 'rideside',
     relatedSlugs: ['session-planner', 'random-activity', 'a-local-first-workflow-for-browser-tools'],
-    productWebsiteUrl: 'https://rideside.nocharge.net/',
+    productWebsiteUrl: 'https://nocharge.net/experiences/rideside/',
     documentation: {
-      directAnswer: 'RideSide is a boat and personal-watercraft organizer that keeps reusable checklists, watercraft details, and ride notes together. Its current public description also mentions a weather snapshot when available and says ride information can be kept on-device without an account.',
+      directAnswer: 'RideSide (also searched as Ride Side and published as RideSide: Checklist) is an Android boat, personal watercraft (PWC), and jet ski checklist organizer that keeps reusable checklists, watercraft details, and ride notes together. Its current public description also mentions a weather snapshot when available and says ride information can be kept on-device without an account.',
       overview: [
-        'RideSide: Checklist is described as a digital notebook for boat and personal-watercraft owners. It brings riding checklists, craft specifications, and trip notes together, so riders can keep the details they need close to a repeatable outing routine.',
+        'RideSide: Checklist (commonly searched as RideSide or Ride Side) is described as a digital notebook for boat, personal watercraft (PWC), and jet ski owners. It brings riding checklists, craft specifications, and trip notes together, so riders can keep the details they need close to a repeatable outing routine.',
         'The product description refers to checklists for before, during, or after a ride; reusable templates; records about boats or PWCs; and notes about trips, locations, and costs. It also mentions a weather snapshot when available. These details do not establish live navigation, dispatch, continuous location tracking, or a guaranteed forecast source.',
       ],
       keyFeatures: [
@@ -564,6 +575,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
         { question: 'Does RideSide provide live navigation or driver dispatch?', answer: 'Those capabilities are not established by the product description reviewed for this overview. Do not infer route tracking, navigation, or driver dispatch from the product name; verify the current product scope before relying on it.' },
         { question: 'Is the weather snapshot always available?', answer: 'No such guarantee is stated. The description qualifies weather information as available when possible, so check its location coverage, source, and freshness and use a current marine forecast for safety decisions.' },
         { question: 'Does RideSide need an account, and what about privacy?', answer: 'The product description says ride information is stored on-device and an account is not required. A separate published data disclosure mentions device or other identifiers; confirm the current privacy, backup, and deletion behavior before entering sensitive records.' },
+        { question: 'What platform is RideSide available on, and what should I verify in-app?', answer: 'RideSide is presented as an Android mobile productivity utility for boat, personal-watercraft (PWC), and jet ski riders by ITTYBITTYBITES. Before relying on it on the water, verify in-app which watercraft specification fields, checklist templates, backup or deletion controls, and weather-snapshot sources are active in your installed version.' },
       ],
     },
   },
@@ -618,14 +630,16 @@ function nonEmptyString(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0;
 }
 
-function isValidProductWebsiteUrl(value: unknown): value is string {
+function isValidProductWebsiteUrl(value: unknown, expectedSlug?: string): value is string {
   if (!nonEmptyString(value)) return false;
   try {
     const url = new URL(value);
+    const expectedPath = expectedSlug ? `/experiences/${expectedSlug}/` : null;
     return url.protocol === 'https:'
-      && url.hostname.endsWith('.nocharge.net')
+      && url.hostname === 'nocharge.net'
       && url.port === ''
-      && url.pathname === '/'
+      && /^\/experiences\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(url.pathname)
+      && (expectedPath === null || url.pathname === expectedPath)
       && url.search === ''
       && url.hash === ''
       && !url.username
@@ -994,8 +1008,8 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
           || documentation.evaluationQuestions.some((question) => !nonEmptyString(question) || question.trim().length < 35)) {
           issue('invalid-content', 'editorial Experience pages require at least three product-evaluation questions.');
         }
-        if (!isValidProductWebsiteUrl(experience.productWebsiteUrl)) {
-          issue('invalid-content', 'editorial Experience pages require a direct HTTPS official NoCharge product website URL.');
+        if (!isValidProductWebsiteUrl(experience.productWebsiteUrl, experience.slug)) {
+          issue('invalid-content', 'editorial Experience pages require a canonical HTTPS NoCharge experience URL.');
         }
         if (experience.googlePlayUrl !== undefined || experience.itchIoUrl !== undefined) {
           issue('invalid-content', 'editorial Experience pages cannot link to app stores or third-party projects.');
@@ -1016,6 +1030,9 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
       if (showcase) {
         if (experience.moduleId || experience.moduleLoader || experience.instructions || experience.controls) {
           issue('invalid-content', 'Static showcase Experiences cannot declare an interactive module, instructions, or controls.');
+        }
+        if (!nonEmptyString(documentation?.directAnswer) || documentation.directAnswer.trim().length < 80) {
+          issue('invalid-content', 'Static showcase Experiences require a substantive direct-answer entity definition.');
         }
         const approvedTrailerId = experience.slug === 'coosjoint' ? 'bNMkbd4iv-g'
           : experience.slug === 'twosecondwitness' ? 'tOFySpe6yt0' : undefined;
@@ -1052,8 +1069,8 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
       if (!Array.isArray(experience.relatedSlugs) || experience.relatedSlugs.length === 0) {
         issue('invalid-related-link', 'published experiences require related published entries.');
       }
-      if (experience.productWebsiteUrl !== undefined && !isValidProductWebsiteUrl(experience.productWebsiteUrl)) {
-        issue('invalid-content', 'experience productWebsiteUrl must be a direct HTTPS NoCharge product host.');
+      if (experience.productWebsiteUrl !== undefined && !isValidProductWebsiteUrl(experience.productWebsiteUrl, experience.slug)) {
+        issue('invalid-content', 'experience productWebsiteUrl must be the canonical HTTPS NoCharge experience URL.');
       }
       if (experience.googlePlayUrl !== undefined && !isValidGooglePlayUrl(experience.googlePlayUrl)) {
         issue('invalid-content', 'experience googlePlayUrl must be a direct verified Google Play app-details URL.');

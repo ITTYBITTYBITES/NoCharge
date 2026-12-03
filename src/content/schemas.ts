@@ -186,7 +186,9 @@ export type ExperienceAppLegalSlug = 'coosjoint' | 'twosecondwitness' | 'profivu
 
 interface ExperienceItemBase extends CatalogEntryBase<'experiences', 'experience'> {
   relatedSlugs: readonly string[];
-  /** Official application website; separate from the NoCharge route and Shop. */
+  /** Alternate names and common unpunctuated search variants for structured data. */
+  alternateNames?: readonly string[];
+  /** Canonical application page URL on NoCharge; legacy subdomains consolidate here. */
   productWebsiteUrl?: string;
   /** Only populated when the owner supplies a verified official Google Play URL. */
   googlePlayUrl?: string;
@@ -222,8 +224,8 @@ export interface ShowcaseExperienceItem extends ExperienceItemBase {
   instructions?: never;
   controls?: never;
   documentation: ExperienceDocumentation & {
+    directAnswer: string;
     howDemoWorks?: never;
-    directAnswer?: never;
     workflows?: never;
     useCases?: never;
     evaluationQuestions?: never;

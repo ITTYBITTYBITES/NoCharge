@@ -189,16 +189,16 @@ for (const experience of publishedExperiences) {
 for (const slug of ['coosjoint', 'twosecondwitness']) {
   const productExperience = getPublishedBySlug('experiences', slug);
   truthy(productExperience?.kind === 'experience' && productExperience.presentation === 'showcase'
-    && !('moduleLoader' in productExperience) && productExperience.productWebsiteUrl?.startsWith('https://')
+    && !('moduleLoader' in productExperience) && productExperience.productWebsiteUrl === `https://nocharge.net/experiences/${slug}/`
     && productExperience.appLegalSlug === slug && productExperience.youtubeTrailers?.length === 1,
-  `${slug} is a static app showcase with its matching legal route, product site, and click-only trailer`);
+  `${slug} is a static app showcase with its matching legal route, canonical product URL, and click-only trailer`);
 }
 for (const slug of ['profivue', 'rideside']) {
   const productExperience = getPublishedBySlug('experiences', slug);
   truthy(productExperience?.kind === 'experience' && productExperience.presentation === 'editorial-mini-site'
-    && !('moduleLoader' in productExperience) && productExperience.productWebsiteUrl?.startsWith('https://')
+    && !('moduleLoader' in productExperience) && productExperience.productWebsiteUrl === `https://nocharge.net/experiences/${slug}/`
     && productExperience.documentation.workflows.length >= 2 && productExperience.documentation.artwork.length >= 1,
-  `${slug} is a static editorial mini-site with local artwork, workflows, and no demo loader`);
+  `${slug} is a static editorial mini-site with local artwork, workflows, canonical product URL, and no demo loader`);
 }
 const coosJointExperience = getPublishedBySlug('experiences', 'coosjoint');
 truthy(coosJointExperience?.kind === 'experience'
@@ -275,7 +275,7 @@ const incompleteExperience = {
   status: 'published' as const,
   seo: { title: 'Incomplete Experience Fixture | NoCharge', description: 'A unique fixture to verify the Experience publication gate rejects missing documentation.' },
   relatedSlugs: ['session-planner'],
-  documentation: { overview: [], keyFeatures: [], platformAndAvailability: [], faq: [] },
+  documentation: { directAnswer: '', overview: [], keyFeatures: [], platformAndAvailability: [], faq: [] },
 };
 truthy(validateContentRegistry([incompleteExperience]).some((issue) => issue.code === 'invalid-content'),
   'published Experiences without all five substantive documentation sections are rejected');
