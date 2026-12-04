@@ -36,6 +36,28 @@ const blockedNetworkPatterns = [
 ];
 const approvedSandboxTokens = ['allow-popups', 'allow-popups-to-escape-sandbox', 'allow-same-origin', 'allow-scripts'];
 const AD_SANDBOX_REPORT_VALUE = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
+const adSlotHorizontalPaddingPx = 32;
+const approvedLayoutUnits = {
+  'home-footer': ['728x90', '320x50'],
+  'arcade-hub-footer': ['728x90', '320x50'],
+  'experiences-hub-footer': ['728x90', '320x50'],
+  'tools-hub-footer': ['728x90', '320x50'],
+  'guides-hub-footer': ['728x90', '320x50'],
+  'discover-footer': ['728x90', '320x50'],
+  'arcade-detail-companion': ['728x90', '320x50'],
+  'experience-detail-after-interaction': ['728x90', '320x50'],
+  'tools-detail-post-documentation': ['728x90', '300x250'],
+  'guides-detail-mid-editorial': ['728x90', '300x250'],
+};
+
+function expectedUnitFor(slotId, slotClientWidth) {
+  const available = slotClientWidth - adSlotHorizontalPaddingPx;
+  for (const unit of approvedLayoutUnits[slotId]) {
+    const [width] = unit.split('x').map(Number);
+    if (available >= width) return unit;
+  }
+  return null;
+}
 const approvedAdsterraKeys = {
   '728x90': 'a199226578c2c0b962341e6036074857',
   '300x250': 'bbf27229842bc99d26b859e45478df34',
@@ -111,7 +133,7 @@ async function waitForAdFrame(page, slotId) {
   return page.locator(`[data-ad-slot="${slotId}"]`);
 }
 
-async function checkAdFrameContract(page, slot, slotId, route, viewport, isFullWidthZone = true) {
+async function checkAdFrameContract(page, slot, slotId, route, viewport) {
   const state = await slot.evaluate((element) => {
     const frame = element.querySelector('iframe[data-ad-frame]');
     const slotRect = element.getBoundingClientRect();
@@ -134,6 +156,7 @@ async function checkAdFrameContract(page, slot, slotId, route, viewport, isFullW
       topNavigationDenied: frame.getAttribute('data-ad-frame-top-navigation'),
       labelText: element.querySelector('.ad-slot__label')?.textContent?.trim() ?? '',
       labelVisible: getComputedStyle(element.querySelector('.ad-slot__label')).visibility,
+      slotClientWidth: element.clientWidth,
       frameInsideSlot: frameRect.left >= slotRect.left - 1 && frameRect.right <= slotRect.right + 1,
     };
   });
@@ -157,14 +180,8 @@ async function checkAdFrameContract(page, slot, slotId, route, viewport, isFullW
   assert.ok(state.frameInsideSlot, `${route} ${slotId} frame fits inside its slot without horizontal overflow`);
 
   assert.ok(Object.keys(approvedAdsterraKeys).includes(state.unit), `${route} ${slotId} uses one of the three approved sizes`);
-  if (viewport.width >= 728 && isFullWidthZone) {
-    // A full-width zone on a desktop viewport always fits the 728px leaderboard,
-    // so it must select it rather than a smaller unit.
-    assert.equal(state.unit, '728x90', `${route} ${slotId} uses the 728×90 leaderboard on a ${viewport.width}px viewport`);
-  }
-  if (viewport.width < 728 && isFullWidthZone) {
-    assert.equal(state.unit, '320x50', `${route} ${slotId} uses the 320×50 mobile leaderboard at ${viewport.width}px`);
-  }
+  assert.equal(state.unit, expectedUnitFor(slotId, state.slotClientWidth),
+    `${route} ${slotId} selects the largest approved unit that fits ${state.slotClientWidth}px (${viewport.name})`);
   adFrameChecks += 1;
   return state;
 }
@@ -442,13 +459,13 @@ try {
         await slot.waitFor({ state: 'attached' });
         const zone = await slot.getAttribute('data-ad-zone');
         const pageType = await slot.getAttribute('data-ad-page-type');
-        await waitForAdFrame(page, placement.slotId);
+        await waitForAdFrame(page, placement.slotId, { load: true });
         await checkActiveSlotDom(page, placement.slotId, placement.route, zone, pageType);
         const visual = await checkSlotVisual(page, placement.slotId, `${mode}/${viewport.name}/${placement.route}`, viewport.width);
         assert.ok(visual.contrastRatio >= 4.5, `${placement.route} ad label keeps WCAG AA contrast`);
-        const isNarrowColumnZone = placement.slotId === 'guides-detail-mid-editorial';
-        await checkAdFrameContract(page, slot, placement.slotId, placement.route, viewport, !isNarrowColumnZone);
+        await checkAdFrameContract(page, slot, placement.slotId, placement.route, viewport);
         await checkAdIframesOnPage(page, placement.route);
+        await checkAdFrameSandboxEnforcement(page, slot, placement.slotId, placement.route);
         assert.equal(await page.evaluate(() => document.cookie), '', `${placement.route} sets no first-party cookies`);
         assert.equal(await page.locator('script[src]').evaluateAll((scripts) => scripts.every((script) => new URL(script.src, location.href).origin === location.origin)), true,
           `${placement.route} injects no top-level third-party script`);
@@ -541,7 +558,7 @@ try {
     await stubAdsterraNetwork(hostileContext);
     const hostilePage = await hostileContext.newPage();
     await hostilePage.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
-    await waitForAdFrame(hostilePage, 'home-footer');
+    await waitForAdFrame(hostilePage, 'home-footer', { load: true });
     const hostileSlot = hostilePage.locator('[data-ad-slot="home-footer"]');
     await checkAdFrameSandboxEnforcement(hostilePage, hostileSlot, 'home-footer', '/');
     const spawn = await hostilePage.evaluate(() => {
