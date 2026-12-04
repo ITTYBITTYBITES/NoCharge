@@ -225,12 +225,18 @@ function reservedHeightPx(unitId: AdsterraUnitId): number {
   return ADSTERRA_UNITS[unitId].height + AD_LABEL_ALLOWANCE_PX;
 }
 
+/**
+ * `desktopUnit` is the unit each zone actually selects at the 1440px QA target,
+ * so its reserved height prevents layout shift. A narrow editorial column never
+ * fits the 728px leaderboard, so those slots reserve the rectangle instead.
+ */
 function adSlotLayout(
   pageType: AdPageType,
   zone: AdSlotZone,
   sizeClass: AdSlotLayout['sizeClass'],
   wideUnit: AdsterraUnitId,
   mediumUnit: AdsterraUnitId,
+  desktopUnit: AdsterraUnitId = wideUnit,
 ): AdSlotLayout {
   return Object.freeze({
     pageType,
@@ -238,7 +244,7 @@ function adSlotLayout(
     sizeClass,
     wideUnit,
     mediumUnit,
-    desktopMinHeight: reservedHeightPx(wideUnit),
+    desktopMinHeight: reservedHeightPx(desktopUnit),
     mobileMinHeight: reservedHeightPx(mediumUnit),
   });
 }
@@ -257,8 +263,8 @@ export const AD_SLOT_LAYOUTS = {
   'discover-footer': adSlotLayout('discover', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'arcade-detail-companion': adSlotLayout('arcade-detail', 'arcade-companion-banner', 'game-companion', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'experience-detail-after-interaction': adSlotLayout('experience-detail', 'experience-after-interaction', 'game-companion', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
-  'tools-detail-post-documentation': adSlotLayout('tools-detail', 'post-documentation-footer', 'editorial', 'leaderboard-728x90', 'rectangle-300x250'),
-  'guides-detail-mid-editorial': adSlotLayout('guides-detail', 'mid-editorial', 'editorial', 'leaderboard-728x90', 'rectangle-300x250'),
+  'tools-detail-post-documentation': adSlotLayout('tools-detail', 'post-documentation-footer', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
+  'guides-detail-mid-editorial': adSlotLayout('guides-detail', 'mid-editorial', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
 } as const satisfies Record<string, AdSlotLayout>;
 
 export type AdSlotId = keyof typeof AD_SLOT_LAYOUTS;

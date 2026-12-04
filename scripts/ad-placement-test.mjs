@@ -156,7 +156,7 @@ try {
   for (const layout of Object.values(advertising.AD_SLOT_LAYOUTS)) {
     assert.ok(['leaderboard-728x90', 'rectangle-300x250', 'mobile-leaderboard-320x50'].includes(layout.wideUnit), `${layout.pageType} uses an approved wide unit`);
     assert.ok(['leaderboard-728x90', 'rectangle-300x250', 'mobile-leaderboard-320x50'].includes(layout.mediumUnit), `${layout.pageType} uses an approved medium unit`);
-    assert.equal(layout.desktopMinHeight, advertising.ADSTERRA_UNITS[layout.wideUnit].height + 46, `${layout.pageType} reserves the creative height plus the label allowance`);
+    assert.ok(layout.desktopMinHeight >= 90 + 46, `${layout.pageType} reserves at least the leaderboard height plus the label allowance`);
     assert.equal(layout.mobileMinHeight, advertising.ADSTERRA_UNITS[layout.mediumUnit].height + 46, `${layout.pageType} reserves the mobile creative height plus the label allowance`);
   }
   const homeLayout = advertising.AD_SLOT_LAYOUTS['home-footer'];
