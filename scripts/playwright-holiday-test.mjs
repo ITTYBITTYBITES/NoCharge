@@ -644,6 +644,7 @@ await writeFile(path.join(reportDirectory, `${reportStem}.md`), markdown);
 if (failures.length) {
   console.error(`Holiday-theme Playwright QA failed. See ${path.join(reportDirectory, `${reportStem}.md`)}`);
   console.error(JSON.stringify(failures.slice(0, 5), null, 2));
+  console.log(`::error title=HolidayQAFailure::${JSON.stringify({ checks: report.checks, failures: failures.slice(0, 3) }).slice(0, 3500)}`);
   process.exitCode = 1;
 } else {
   console.log(`Holiday-theme Playwright QA passed: ${routeChecks} route visits, ${modeViewportEventChecks} event/theme/viewport combinations, ${datePreviewChecks} calendar date-preview checks, ${preferenceChecks} preference/preview checks, ${layoutStabilityChecks} stable-layout comparisons, zero page/console/request errors, zero overflow, and zero contrast failures.`);
