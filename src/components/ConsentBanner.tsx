@@ -16,7 +16,7 @@ export function ConsentBanner() {
       <div className="consent-banner__copy">
         <p className="consent-banner__title" id="consent-banner-title">Analytics preference</p>
         <p className="consent-banner__text">
-          Anonymous analytics helps improve the games and tools on NoCharge. No display ads are active, and you can change this anytime in Analytics Settings.{' '}
+          Anonymous analytics helps improve the games and tools on NoCharge. Banners are served separately by Adsterra in sandboxed frames, and you can change your analytics choice anytime in Analytics Settings.{' '}
           <Link className="consent-banner__link" to="/privacy/">Privacy Policy</Link>
         </p>
       </div>

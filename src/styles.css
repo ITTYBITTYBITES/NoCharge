@@ -1198,26 +1198,29 @@ svg { display: block; }
 .detail-back-link a { text-decoration: underline; text-decoration-color: var(--line-dark); text-underline-offset: 3px; }
 
 /*
- * Dormant ad reservations keep future activation from shifting page content.
- * The `preview` status is set only by local browser QA; production components
- * always emit `inactive` until the central Phase 6 configuration changes.
+ * Reserved ad slots keep the Adsterra banner from shifting page content. The
+ * creative is measured against its container before it is mounted, and each
+ * banner lives in a strictly sandboxed frame that cannot navigate the page.
+ * The `preview` status is set only by local browser QA.
  */
 .ad-slot {
   display: grid;
   width: 100%;
   min-width: 0;
   min-height: var(--ad-slot-height-desktop);
-  place-content: center;
+  align-content: center;
   justify-items: center;
-  padding: 12px 16px;
+  gap: 6px;
+  padding: 8px 16px;
   overflow: hidden;
-  border: 1px dashed var(--event-border);
+  border: 1px solid var(--event-border);
   border-radius: 12px;
   background: var(--event-surface);
   color: var(--event-text);
   text-align: center;
 }
 .ad-slot__label { color: inherit; font-size: 10px; line-height: 1.4; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.ad-slot__frame { display: block; border: 0; background: transparent; }
 .ad-slot[data-ad-status="inactive"] { visibility: hidden; border-color: transparent; background: transparent; color: transparent; }
 .ad-slot[data-ad-status="preview"] { visibility: visible; }
 .ad-slot--home-footer { margin-top: 64px; }
@@ -1230,7 +1233,7 @@ svg { display: block; }
 .arcade-game-ad-layout > .ad-slot { margin: 0; }
 
 @media (max-width: 680px) {
-  .ad-slot { min-height: var(--ad-slot-height-mobile); padding-inline: 12px; }
+  .ad-slot { min-height: var(--ad-slot-height-mobile); padding: 6px 12px; }
   .ad-slot--home-footer { margin-top: 48px; }
   .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer, .ad-slot--tools-hub-footer,
   .ad-slot--guides-hub-footer, .ad-slot--discover-footer { margin-top: 32px; }

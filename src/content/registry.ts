@@ -317,7 +317,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
     updatedAt: PUBLISHED_ON,
     seo: {
       title: 'Barn Road Chronicles: Act 1 (Act I) — Play the Local HTML5 Mystery | NoCharge',
-      description: 'Play Barn Road Chronicles: Act 1 (Act I of Barn Road Chronicles) locally on NoCharge: explore five scenes, solve the 1958 lock, restore the barn circuit and Apex Atom, with browser saves and no live ads.',
+      description: 'Play Barn Road Chronicles: Act 1 (Act I of Barn Road Chronicles) locally on NoCharge: explore five scenes, solve the 1958 lock, restore the barn circuit and Apex Atom, with browser saves and ad-free gameplay.',
     },
     presentation: 'interactive-demo',
     h5GamesAdsCandidate: true,
@@ -343,7 +343,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
         'Solve the 1958 padlock, restore the breaker with parts from the barn, uncover the tarp, turn the flywheel, and work through a hands-on vehicle restoration.',
         'Responsive pointer and touch input supports hotspot taps, item use and dragging, swipe gestures, dial controls, and restoration tools.',
         'Progress and the audio preference save in this browser. Scene art and supplied narration files are served locally; procedural effects use the browser’s built-in Web Audio API.',
-        'An optional field-clue request is available only through an explicit button. Live advertising is disabled; the development preview may simulate a completed reward view, but an inactive production provider grants no clue.',
+        'An optional field-clue request is available only through an explicit button. Video-reward advertising is disabled; the development preview may simulate a completed reward view, but an inactive production provider grants no clue. Site-wide display banners live outside the play area.',
         'BRC remains a future H5 Games Ads candidate only. No Google H5 script, publisher ID, display-ad slot, or automatic interstitial is active.',
       ],
       howDemoWorks: [
@@ -354,7 +354,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
       platformAndAvailability: [
         'This route runs the supplied HTML5 build from local NoCharge assets and adapts its viewport to desktop and mobile screens. It uses no external image fallback, web font, third-party script, speech service, or remote game player.',
         'The verified ITTYBITTYBITES itch.io listing remains available as an optional outbound project destination. Its release notes and hosted version can change independently from the locally hosted build on this page.',
-        'Advertising remains hard-disabled. Development uses the existing safe simulated reward adapter after an explicit clue click; production uses the inactive adapter, pauses and resumes through the runtime lifecycle, and grants only on an `adViewed` callback. No interstitial is requested automatically.',
+        'Video advertising remains hard-disabled. Development uses the existing safe simulated reward adapter after an explicit clue click; production uses the inactive adapter, pauses and resumes through the runtime lifecycle, and grants only on an `adViewed` callback. No interstitial is requested automatically, and the site-wide display banner sits outside this game surface.',
       ],
       faq: [
         { question: 'Can I play Barn Road Chronicles on this NoCharge page?', answer: 'Yes. The supplied Act 1 HTML5 build runs locally here with its scene art and narration stored on this site. The itch.io listing is a separate optional destination; this page does not embed its remote player.' },

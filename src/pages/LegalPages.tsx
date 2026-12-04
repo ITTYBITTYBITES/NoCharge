@@ -22,8 +22,18 @@ function PrivacyPolicy() {
       <section className="section-spacing" aria-labelledby="privacy-tracking-title">
         <SectionHeading id="privacy-tracking-title" eyebrow="Current V2 configuration" title="Cookies, analytics, and advertising" />
         <div className="prose">
-          <p>NoCharge V2 uses consent-gated Google Analytics 4 (GA4, Measurement ID <code>G-GYQ8TEM6DS</code>) to understand aggregate page views and improve the site’s games and tools, configured with IP anonymization enabled and advertising storage signals denied. Display advertising remains completely inactive: AdSense and H5 Games Ads placements and adapters remain dormant, and no ad-network scripts are loaded. The Barn Road Chronicles clue control can use a local development-only reward simulation after an explicit click; production has no active ad provider and grants no clue when it is inactive.</p>
+          <p>NoCharge V2 uses consent-gated Google Analytics 4 (GA4, Measurement ID <code>G-GYQ8TEM6DS</code>) to understand aggregate page views and improve the site’s games and tools, configured with IP anonymization enabled and advertising storage signals denied. AdSense and H5 Games Ads placements and adapters remain dormant. The Barn Road Chronicles clue control can use a local development-only reward simulation after an explicit click; production runs the inactive adapter and grants no clue when it is inactive.</p>
           <p>Analytics defaults are region-aware based on your browser timezone and locale when no <code>nocharge:consent</code> entry is stored yet. For visitors whose browser indicates the EEA, UK, or Switzerland (or when timezone detection is unavailable), analytics stays off (denied) by default until you choose Accept on the consent banner or turn on Analytics Settings in the footer; choosing Decline suppresses the banner for 180 days (6 months) before asking again. For visitors outside those regions (for example, in the US), <code>nocharge:consent</code> defaults to accepted without showing a banner, and you can opt out in one click anytime using the Analytics Settings toggle in the footer (which honors the same 180-day opt-out window before re-prompting, sets Google’s opt-out flag, and clears <code>_ga</code> cookies). A third-party destination may use its own cookies or similar technologies after you choose to open it; those practices are governed by that destination’s notices and controls.</p>
+        </div>
+      </section>
+
+      <section className="section-spacing" aria-labelledby="privacy-display-ads-title">
+        <SectionHeading id="privacy-display-ads-title" eyebrow="Third-party banners" title="Display ads served by Adsterra" />
+        <div className="prose">
+          <p>NoCharge serves standard display banner ads through Adsterra on pages that reserve an advertising space. Three banner sizes are used: a 728×90 leaderboard, a 300×250 medium rectangle, and a 320×50 mobile leaderboard. Each banner appears in its own area, away from game boards and tool controls, so it never covers playable content.</p>
+          <p>Every Adsterra banner runs inside a separate, sandboxed frame. The frame’s sandbox does not include <code>allow-top-navigation</code> or <code>allow-top-navigation-by-user-activation</code>, so an ad script cannot redirect, replace, or otherwise take over this page or open a hijacked browser tab. Selecting an ad opens its destination in a new tab and leaves <code>nocharge.net</code> as it is. The ad frame is lazy-loaded and sends the <code>no-referrer-when-downgrade</code> referrer policy.</p>
+          <p>Adsterra and its advertising partners may use cookies or similar local identifiers, and they may record standard non-personal device and browser telemetry such as truncated IP-derived region, browser type, viewport size, and ad impression or click events. That data is processed under Adsterra’s and its partners’ own privacy policies, not by a NoCharge account. NoCharge does not sell personal information and does not receive your name, email address, or payment details through a banner. Adsterra banners do not use the consent gate for GA4 analytics; the <code>nocharge:consent</code> record controls analytics only.</p>
+          <p>You can manage or delete cookies and local storage for any site, including those set inside ad frames, in your browser’s settings or its per-site data controls. Blocking third-party cookies or installing an ad-blocking extension may prevent a banner from showing; games and tools keep working without it. Some browsers also let you block all third-party storage or reset site data when a tab closes.</p>
         </div>
       </section>
 
@@ -65,10 +75,19 @@ function TermsOfUse() {
         </div>
       </section>
 
+      <section className="section-spacing" aria-labelledby="terms-display-ads-title">
+        <SectionHeading id="terms-display-ads-title" eyebrow="Third-party advertising" title="Display banners and ad destinations" />
+        <div className="prose">
+          <p>Some NoCharge pages display banner advertisements served by a third-party advertising network, Adsterra. The banners are separated from gameplay and tool controls, and each one loads only inside a sandboxed frame. NoCharge does not create, review, or endorse the offers or destinations shown in those banners, and no purchase is ever required to play a game or use a tool.</p>
+          <p>Adsterra and the advertisers behind each banner are responsible for the content of their ads, for the destinations they lead to, and for the way those destinations handle your information. Selecting an ad opens an external destination that is governed by that third party’s own terms, privacy policy, and availability. Review those terms before you interact with an offer. NoCharge is not a party to any transaction you enter into with an advertiser.</p>
+          <p>Automated click-fraud, bot traffic, artificially generated impressions or clicks, and any attempt to bypass or remove the iframe sandbox protections around a banner are prohibited. Do not tamper with advertising code, inject scripts into an ad frame, or use the site in a way that creates invalid ad activity. NoCharge may block access or report abusive traffic to the advertising network.</p>
+        </div>
+      </section>
+
       <section className="section-spacing" aria-labelledby="terms-external-title">
         <SectionHeading id="terms-external-title" eyebrow="Separate destinations" title="Experience links" />
         <div className="prose">
-          <p><a href="/experiences/">Experiences</a> includes one locally hosted game, Barn Road Chronicles: Act 1, alongside static Android release showcases and product overviews. The local game uses same-origin files and has no live ad network. Its optional itch.io listing and other official destinations open only when selected; YouTube trailers load only after an explicit Play action. Third-party sites and services have their own terms, privacy notices, and availability.</p>
+          <p><a href="/experiences/">Experiences</a> includes one locally hosted game, Barn Road Chronicles: Act 1, alongside static Android release showcases and product overviews. The local game uses same-origin files, and site-wide banner advertising is kept outside its play area. Its optional itch.io listing and other official destinations open only when selected; YouTube trailers load only after an explicit Play action. Third-party sites and services have their own terms, privacy notices, and availability.</p>
         </div>
       </section>
 
@@ -87,8 +106,8 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
   const isPrivacy = kind === 'privacy';
   const title = isPrivacy ? 'Privacy' : 'Terms of use';
   const lead = isPrivacy
-    ? 'How the current NoCharge V2 website handles browser preferences, game and tool activity, and optional links to external services.'
-    : 'Terms for the NoCharge V2 website, including its browser Arcade, local HTML5 Experience, client-side utilities, Quiet Setup articles, and static Android release showcases.';
+    ? 'How the NoCharge V2 website handles browser preferences, game and tool activity, Adsterra display banners, and optional links to external services.'
+    : 'Terms for the NoCharge V2 website, including its browser Arcade, local HTML5 Experience, client-side utilities, Quiet Setup articles, static Android release showcases, and third-party display banners.';
 
   return (
     <div className="page-container destination-page legal-page">

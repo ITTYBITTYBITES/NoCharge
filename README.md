@@ -1,6 +1,6 @@
 # NoCharge V2
 
-The React + Vite + TypeScript static site for nocharge.net. Production builds pre-render the public routes and generate a sitemap and GitHub Pages 404 page. Analytics and advertising integrations are inactive by default.
+The React + Vite + TypeScript static site for nocharge.net. Production builds pre-render the public routes and generate a sitemap and GitHub Pages 404 page. Analytics is consent-gated, and display banners are served by Adsterra inside strict sandboxed frames.
 
 ## Run locally
 
@@ -56,15 +56,15 @@ Square Online is expected to own products, inventory, cart, checkout, payments, 
 
 ## ITTYBITTYBITES application directory
 
-`/experiences/` includes the locally hosted Barn Road Chronicles: Act 1 HTML5 game, two static Android release showcases, and two editorial product overviews. Its separate ITTYBITTYBITES product directory lives in `src/content/experienceProducts.ts` and groups four Android destinations under Games & Interactive Releases and Practical Utilities: `coosjoint.nocharge.net`, `twosecondwitness.nocharge.net`, `profivue.nocharge.net`, and `rideside.nocharge.net`. Those publisher sites are optional HTTPS destinations—not Square Online storefronts—and are never added to `src/integrations/storefronts.ts`. The Shop route, storefront registry, and external-commerce boundary remain separate. BRC’s supplied Act I game assets live under `public/experiences/barn-road-chronicles/game/`; its itch.io listing is an optional outbound link, and no live advertising provider is enabled.
+`/experiences/` includes the locally hosted Barn Road Chronicles: Act 1 HTML5 game, two static Android release showcases, and two editorial product overviews. Its separate ITTYBITTYBITES product directory lives in `src/content/experienceProducts.ts` and groups four Android destinations under Games & Interactive Releases and Practical Utilities: `coosjoint.nocharge.net`, `twosecondwitness.nocharge.net`, `profivue.nocharge.net`, and `rideside.nocharge.net`. Those publisher sites are optional HTTPS destinations—not Square Online storefronts—and are never added to `src/integrations/storefronts.ts`. The Shop route, storefront registry, and external-commerce boundary remain separate. BRC’s supplied Act I game assets live under `public/experiences/barn-road-chronicles/game/`; its itch.io listing is an optional outbound link, and no ad frame is placed inside the game's play area.
 
 ## Future integrations
 
 - `src/integrations/analytics.ts` — typed no-op events for games, tools, app experiences, guides, app-store outbound clicks, and brand-specific Square Online outbound clicks.
-- `src/integrations/advertising.ts` — disabled H5 Games Ads seam gated to explicitly eligible published games; other page types are ineligible.
+- `src/integrations/advertising.ts` — the three approved Adsterra display units (`728×90`, `300×250`, `320×50`), the sandboxed-frame document builder, and the still-dormant H5 Games Ads seam.
 - `src/search/index.ts` — empty search index and filter function; no fabricated searchable records.
 
-No analytics, ads, Square connection, account system, backend, or database is active.
+No Square connection, account system, backend, or database is active. AdSense and H5 Games Ads remain disabled; Adsterra display banners are the only active ad provider.
 
 ## Structure
 

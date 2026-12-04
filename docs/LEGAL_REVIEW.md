@@ -8,9 +8,9 @@ The public Terms of Use, Privacy page, and Advertising Disclosure are written in
 - [ ] Review the intended-audience statement (general-audience site, not directed to children) against the games, advertising relationship, and applicable child-privacy rules.
 - [ ] Review the warranty and limitation language for enforceability and required consumer-law carve-outs.
 - [ ] Review copyright ownership, licenses, artwork provenance, game audio, and the permitted-use language.
-- [ ] Review the Google AdSense relationship, the Google Privacy & messaging consent setup (including the publication status of the US state regulations message in the AdSense dashboard), provider policies, consent text, and any regional advertising obligations.
+- [ ] Review the Adsterra display-banner relationship: approved unit keys, the sandboxed-frame isolation (`allow-top-navigation` omitted), cookie/tracking language, Adsterra and partner privacy policies, and any regional advertising or consent obligations. AdSense and H5 Games Ads remain dormant and need no consent message while they stay off.
 - [ ] Review Google Analytics consent, cookie, and disclosure language against the deployment region and configuration.
-- [ ] Confirm privacy disclosures accurately match all deployed storage keys, analytics configuration, advertising integrations, and error-reporting behavior.
+- [ ] Confirm privacy disclosures accurately match all deployed storage keys, analytics configuration, advertising integrations, and error-reporting behavior, including the Adsterra banner disclosure and the third-party-terms, sandbox-bypass, and click-fraud provisions in Terms.
 - [ ] Set a review cadence and update the public effective/updated dates only after approved changes are deployed.
 
 Do not add alarming legal placeholders to public pages. Record the completed review and any approved jurisdictional text here or in the owner’s legal records before publishing such details.

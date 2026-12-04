@@ -5,10 +5,11 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubGa4Network } from './ga4-route-stub.mjs';
+import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const reportDirectory = path.join(root, '.nocharge-review', 'adsense-placement');
+const reportDirectory = path.join(root, '.nocharge-review', 'adsterra-placement');
 const modes = ['light', 'dark'];
 const viewports = [
   { name: 'desktop-1440', width: 1440, height: 1000 },
@@ -33,6 +34,35 @@ const blockedNetworkPatterns = [
   /googleadservices/i,
   /ca-pub-[\da-z-]+/i,
 ];
+const approvedSandboxTokens = ['allow-popups', 'allow-popups-to-escape-sandbox', 'allow-same-origin', 'allow-scripts'];
+const AD_SANDBOX_REPORT_VALUE = 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox';
+const adSlotHorizontalPaddingPx = 32;
+const approvedLayoutUnits = {
+  'home-footer': ['728x90', '320x50'],
+  'arcade-hub-footer': ['728x90', '320x50'],
+  'experiences-hub-footer': ['728x90', '320x50'],
+  'tools-hub-footer': ['728x90', '320x50'],
+  'guides-hub-footer': ['728x90', '320x50'],
+  'discover-footer': ['728x90', '320x50'],
+  'arcade-detail-companion': ['728x90', '320x50'],
+  'experience-detail-after-interaction': ['728x90', '320x50'],
+  'tools-detail-post-documentation': ['728x90', '300x250'],
+  'guides-detail-mid-editorial': ['728x90', '300x250'],
+};
+
+function expectedUnitFor(slotId, slotClientWidth) {
+  const available = slotClientWidth - adSlotHorizontalPaddingPx;
+  for (const unit of approvedLayoutUnits[slotId]) {
+    const [width] = unit.split('x').map(Number);
+    if (available >= width) return unit;
+  }
+  return null;
+}
+const approvedAdsterraKeys = {
+  '728x90': 'a199226578c2c0b962341e6036074857',
+  '300x250': 'bbf27229842bc99d26b859e45478df34',
+  '320x50': '40e152263863504f784358cd6dba0c2b',
+};
 
 const indexHtml = await readFile(path.join(dist, 'index.html'), 'utf8');
 const calendarMatch = indexHtml.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/);
@@ -57,8 +87,13 @@ const origin = `http://127.0.0.1:${address.port}`;
 let browser;
 const externalRequests = [];
 const blockedAdRequests = [];
+const adsterraRequests = [];
+const unexpectedAdsterraRequests = [];
+const unapprovedHostRequests = [];
 const failedRequests = [];
 const pageErrors = [];
+let adFrameChecks = 0;
+let sandboxEnforcementChecks = 0;
 let responsiveChecks = 0;
 let placementChecks = 0;
 let arcadeSafetyChecks = 0;
@@ -83,29 +118,124 @@ async function waitForTheme(page, mode, eventId) {
   { theme: mode, event: eventId });
 }
 
-async function revealForVisualQA(page, slotId) {
-  const slot = page.locator(`[data-ad-slot="${slotId}"]`);
-  await slot.waitFor({ state: 'attached' });
-  await slot.evaluate((element) => {
-    // This test-only marker reveals CSS; it does not alter the disabled adapter,
-    // network flag, or application config and cannot issue an ad request.
-    element.setAttribute('data-ad-status', 'preview');
-    element.setAttribute('aria-hidden', 'false');
-    element.style.transition = 'none';
-  });
-  // The global reduced-motion rule shortens all property transitions. Wait for
-  // its next style frame before measuring the preview colors/visibility.
+async function waitForAdFrame(page, slotId) {
+  // The slot measures its container after hydration and then mounts the largest
+  // approved creative that fits, so every placement check begins here.
   await page.waitForFunction((id) => {
-    const element = document.querySelector(`[data-ad-slot="${id}"]`);
-    if (!element || element.getAttribute('data-ad-status') !== 'preview') return false;
-    const style = getComputedStyle(element);
-    const label = element.querySelector('.ad-slot__label');
-    return style.visibility === 'visible'
-      && style.backgroundColor !== 'rgba(0, 0, 0, 0)'
-      && label
-      && getComputedStyle(label).color !== 'rgba(0, 0, 0, 0)';
+    const slot = document.querySelector(`[data-ad-slot="${id}"]`);
+    const frame = slot?.querySelector('iframe[data-ad-frame]');
+    return Boolean(frame && frame.getAttribute('sandbox') && slot.getAttribute('data-ad-unit'));
+  }, slotId, { timeout: 8_000 });
+  await page.waitForFunction((id) => {
+    const slot = document.querySelector(`[data-ad-slot="${id}"]`);
+    return getComputedStyle(slot).visibility === 'visible';
   }, slotId, { timeout: 5_000 });
-  return slot;
+  return page.locator(`[data-ad-slot="${slotId}"]`);
+}
+
+async function checkAdFrameContract(page, slot, slotId, route, viewport) {
+  const state = await slot.evaluate((element) => {
+    const frame = element.querySelector('iframe[data-ad-frame]');
+    const slotRect = element.getBoundingClientRect();
+    const frameRect = frame.getBoundingClientRect();
+    return {
+      frameCount: element.querySelectorAll('iframe').length,
+      sandbox: frame.getAttribute('sandbox'),
+      loading: frame.getAttribute('loading'),
+      referrerPolicy: frame.getAttribute('referrerpolicy'),
+      width: Number(frame.getAttribute('width')),
+      height: Number(frame.getAttribute('height')),
+      renderedWidth: frameRect.width,
+      renderedHeight: frameRect.height,
+      slotAttribute: element.getAttribute('data-ad-frame-sandbox'),
+      provider: element.getAttribute('data-ad-provider'),
+      enabled: element.getAttribute('data-ad-enabled'),
+      networkRequests: element.getAttribute('data-ad-network-requests'),
+      slotStatus: element.getAttribute('data-ad-status'),
+      unit: element.getAttribute('data-ad-unit'),
+      topNavigationDenied: frame.getAttribute('data-ad-frame-top-navigation'),
+      labelText: element.querySelector('.ad-slot__label')?.textContent?.trim() ?? '',
+      labelVisible: getComputedStyle(element.querySelector('.ad-slot__label')).visibility,
+      slotClientWidth: element.clientWidth,
+      frameInsideSlot: frameRect.left >= slotRect.left - 1 && frameRect.right <= slotRect.right + 1,
+    };
+  });
+
+  assert.equal(state.frameCount, 1, `${route} ${slotId} renders exactly one ad frame (${viewport})`);
+  assert.deepEqual(state.sandbox.split(/\s+/u).sort(), [...approvedSandboxTokens].sort(),
+    `${route} ${slotId} iframe sandbox is exactly the approved token set`);
+  assert.ok(!state.sandbox.includes('allow-top-navigation'), `${route} ${slotId} never grants allow-top-navigation`);
+  assert.equal(state.slotAttribute, state.sandbox, `${route} ${slotId} exposes the same sandbox value for verification`);
+  assert.equal(state.topNavigationDenied, 'denied', `${route} ${slotId} records that top navigation is denied`);
+  assert.equal(state.loading, 'lazy', `${route} ${slotId} ad frame is lazy-loaded`);
+  assert.equal(state.referrerPolicy, 'no-referrer-when-downgrade', `${route} ${slotId} ad frame uses the reviewed referrer policy`);
+  assert.equal(state.provider, 'adsterra', `${route} ${slotId} names Adsterra as the provider`);
+  assert.equal(state.enabled, 'true', `${route} ${slotId} is enabled`);
+  assert.equal(state.networkRequests, 'true', `${route} ${slotId} may request its creatives`);
+  assert.equal(state.slotStatus, 'active', `${route} ${slotId} reports the active status`);
+  assert.equal(state.labelText, 'Advertisement', `${route} ${slotId} keeps a visible Advertisement label`);
+  assert.equal(state.labelVisible, 'visible', `${route} ${slotId} label is not hidden`);
+  assert.equal(`${state.width}x${state.height}`, state.unit, `${route} ${slotId} frame attributes match its selected unit`);
+  assert.ok(state.renderedWidth > 0 && state.renderedHeight > 0, `${route} ${slotId} frame has a rendered size`);
+  assert.ok(state.frameInsideSlot, `${route} ${slotId} frame fits inside its slot without horizontal overflow`);
+
+  assert.ok(Object.keys(approvedAdsterraKeys).includes(state.unit), `${route} ${slotId} uses one of the three approved sizes`);
+  assert.equal(state.unit, expectedUnitFor(slotId, state.slotClientWidth),
+    `${route} ${slotId} selects the largest approved unit that fits ${state.slotClientWidth}px (${viewport.name})`);
+  adFrameChecks += 1;
+  return state;
+}
+
+async function checkAdFrameSandboxEnforcement(page, slot, slotId, route) {
+  // The frame's own document must contain the exact Adsterra snippet and must
+  // not be able to reach or replace the top-level page.
+  const frame = page.frameLocator(`[data-ad-slot="${slotId}"] iframe[data-ad-frame]`);
+  const snippet = await frame.locator('body').evaluate(() => ({
+    atOptionsKey: window.atOptions?.key ?? null,
+    atOptionsFormat: window.atOptions?.format ?? null,
+    atOptionsWidth: window.atOptions?.width ?? null,
+    atOptionsHeight: window.atOptions?.height ?? null,
+    deliveryScripts: [...document.querySelectorAll('script[src]')].map((script) => ({
+      src: script.getAttribute('src'),
+      cfasync: script.getAttribute('data-cfasync'),
+    })),
+    canNavigateTop: (() => {
+      try {
+        // A sandboxed frame without allow-top-navigation throws or silently
+        // confirms it cannot assign to the top location.
+        return window.top !== window.self && window.top.location === window.location;
+      } catch {
+        return false;
+      }
+    })(),
+    isTopFrame: window.top === window.self,
+  }));
+
+  assert.equal(snippet.isTopFrame, false, `${route} ${slotId} ad document is isolated in a child frame`);
+  assert.equal(snippet.canNavigateTop, false, `${route} ${slotId} ad document cannot access the top window location`);
+  assert.ok(snippet.atOptionsKey, `${route} ${slotId} frame defines atOptions`);
+  assert.equal(snippet.atOptionsFormat, 'iframe', `${route} ${slotId} atOptions uses the iframe format`);
+  assert.equal(approvedAdsterraKeys[`${snippet.atOptionsWidth}x${snippet.atOptionsHeight}`], snippet.atOptionsKey, `${route} ${slotId} atOptions key matches its approved size`);
+  const deliveryScripts = snippet.deliveryScripts.filter(({ src }) => src?.startsWith('https://bauval.org/'));
+  assert.equal(deliveryScripts.length, 1, `${route} ${slotId} frame loads exactly one Adsterra delivery script`);
+  assert.equal(deliveryScripts[0].src, `https://bauval.org/22/${snippet.atOptionsKey}`, `${route} ${slotId} delivery script targets the approved host and key`);
+  assert.equal(deliveryScripts[0].cfasync, 'false', `${route} ${slotId} delivery script keeps data-cfasync="false"`);
+
+  // Demonstrate the sandbox boundary: an attempted top-level redirect is refused.
+  const attempt = await frame.locator('body').evaluate(() => {
+    try {
+      window.top.location.href = 'https://evil.example/nocharge-hijack';
+      return 'assigned';
+    } catch {
+      return 'blocked';
+    }
+  });
+  sandboxEnforcementChecks += 1;
+  assert.notEqual(attempt, 'assigned', `${route} ${slotId} ad script cannot assign the top-level location`);
+  const topUrl = new URL(page.url());
+  assert.equal(topUrl.origin, origin, `${route} ${slotId} top-level document stays on the preview origin`);
+  assert.notEqual(topUrl.pathname, '/nocharge-hijack', `${route} ${slotId} top-level document was not redirected by the ad`);
+  return snippet;
 }
 
 async function checkNoHorizontalOverflow(page, label, width) {
@@ -146,11 +276,11 @@ async function checkSlotVisual(page, slotId, label, width) {
       slotClientWidth: element.clientWidth,
     };
   });
-  assert.equal(state.slotStatus, 'preview', `${label} is only in test-preview styling`);
-  assert.equal(state.enabled, 'false', `${label} remains functionally disabled while previewed`);
-  assert.equal(state.networkRequests, 'false', `${label} still disallows network activity while previewed`);
-  assert.equal(state.visible, true, `${label} label styling can be evaluated without activation (${JSON.stringify(state)})`);
-  assert.equal(state.text, 'Advertisements', `${label} uses an explicit future advertising label`);
+  assert.equal(state.slotStatus, 'active', `${label} reports the active Adsterra slot status`);
+  assert.equal(state.enabled, 'true', `${label} is functionally enabled`);
+  assert.equal(state.networkRequests, 'true', `${label} may request its stubbed Adsterra creative`);
+  assert.equal(state.visible, true, `${label} is visible without test-only styling (${JSON.stringify(state)})`);
+  assert.equal(state.text, 'Advertisement', `${label} uses an explicit advertising label`);
   assert.equal(state.fontSize, '10px', `${label} keeps the reserved high-visibility label style`);
   assert.ok(Number(state.fontWeight) >= 700, `${label} label is bold enough to distinguish from content`);
   assert.ok(state.width > 0 && state.height > 0, `${label} retains its reserved dimensions`);
@@ -162,25 +292,59 @@ async function checkSlotVisual(page, slotId, label, width) {
   return { ...state, contrastRatio: Number(ratio.toFixed(2)) };
 }
 
-async function checkDisabledDom(page, slotId, route, expectedZone, expectedPageType) {
+async function checkActiveSlotDom(page, slotId, route, expectedZone, expectedPageType) {
   const state = await page.locator(`[data-ad-slot="${slotId}"]`).evaluate((element) => ({
     slot: element.getAttribute('data-ad-slot'),
     zone: element.getAttribute('data-ad-zone'),
     pageType: element.getAttribute('data-ad-page-type'),
     status: element.getAttribute('data-ad-status'),
+    provider: element.getAttribute('data-ad-provider'),
     enabled: element.getAttribute('data-ad-enabled'),
     networkRequests: element.getAttribute('data-ad-network-requests'),
-    ariaHidden: element.getAttribute('aria-hidden'),
+    label: element.getAttribute('data-ad-label'),
+    role: element.getAttribute('role'),
+    ariaLabel: element.getAttribute('aria-labelledby')
+      ? document.getElementById(element.getAttribute('aria-labelledby'))?.textContent?.trim() ?? null
+      : null,
   }));
   assert.deepEqual(state, {
     slot: slotId,
     zone: expectedZone,
     pageType: expectedPageType,
-    status: 'inactive',
-    enabled: 'false',
-    networkRequests: 'false',
-    ariaHidden: 'true',
-  }, `${route} emits a verifiable but strictly inactive approved slot`);
+    status: 'active',
+    provider: 'adsterra',
+    enabled: 'true',
+    networkRequests: 'true',
+    label: 'Advertisement',
+    role: 'group',
+    ariaLabel: 'Advertisement',
+  }, `${route} emits a named, active Adsterra slot`);
+}
+
+async function checkAdIframesOnPage(page, route) {
+  const frames = await page.locator('iframe[data-ad-frame]').evaluateAll((elements) => elements.map((element) => {
+    const rect = element.getBoundingClientRect();
+    return {
+      sandbox: element.getAttribute('sandbox') ?? '',
+      loading: element.getAttribute('loading'),
+      referrerPolicy: element.getAttribute('referrerpolicy'),
+      top: rect.top,
+      bottom: rect.bottom,
+      width: rect.width,
+      height: rect.height,
+      unit: element.getAttribute('data-ad-frame'),
+    };
+  }));
+  assert.ok(frames.length > 0, `${route} renders at least one Adsterra frame`);
+  for (const frame of frames) {
+    assert.ok(!/allow-top-navigation/iu.test(frame.sandbox), `${route} ad frame sandbox omits allow-top-navigation`);
+    assert.ok(approvedSandboxTokens.every((token) => frame.sandbox.split(/\s+/u).includes(token)), `${route} ad frame sandbox carries the reviewed tokens`);
+    assert.equal(frame.loading, 'lazy', `${route} ad frame stays lazy`);
+    assert.equal(frame.referrerPolicy, 'no-referrer-when-downgrade', `${route} ad frame keeps the reviewed referrer policy`);
+    assert.ok(Object.keys(approvedAdsterraKeys).includes(frame.unit), `${route} ad frame uses an approved unit size`);
+    assert.ok(frame.width > 0 && frame.height > 0, `${route} ad frame occupies reserved space`);
+  }
+  return frames;
 }
 
 function intersects(a, b) {
@@ -247,6 +411,9 @@ try {
         timezoneId: 'America/New_York',
         reducedMotion: 'reduce',
       });
+      // CI must never make a live Adsterra call. Delivery and creative hosts are
+      // stubbed exactly like the GA4 route stub stubs Google Analytics.
+      await stubAdsterraNetwork(context, (url) => adsterraRequests.push(url));
       await context.addInitScript((theme) => {
         try {
           localStorage.setItem('nocharge-theme', theme);
@@ -262,12 +429,27 @@ try {
       page.on('request', (request) => {
         const requestUrl = request.url();
         if (requestIsBlockedAd(requestUrl)) blockedAdRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
-        if (new URL(requestUrl).origin !== origin) externalRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
+        if (new URL(requestUrl).origin === origin) return;
+        if (isAdsterraDeliveryUrl(requestUrl)) {
+          adsterraRequests.push(requestUrl);
+          if (!/^https:\/\/bauval\.org\/22\/[a-f0-9]{32}$/u.test(requestUrl)) {
+            unexpectedAdsterraRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
+          }
+          return;
+        }
+        if (/^https:\/\/\S*\.?bauval\.org\//iu.test(requestUrl)) {
+          adsterraRequests.push(requestUrl);
+          unexpectedAdsterraRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
+          return;
+        }
+        unapprovedHostRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
+        externalRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
       });
       page.on('requestfailed', (request) => failedRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: request.url(), reason: request.failure()?.errorText ?? 'unknown' }));
 
-      // Reveal each approved zone in a local-only visual preview; the application
-      // still reports data-ad-enabled=false and data-ad-network-requests=false.
+      // Every approved zone is visited with a stubbed Adsterra network so CI
+      // never makes a live external ad call. Each frame is verified for its
+      // sandbox, delivery host, unit size, and top-navigation denial.
       for (const placement of placements) {
         currentRoute = placement.route;
         const response = await page.goto(urlWithEvent(placement.route, 'halloween'), { waitUntil: 'domcontentloaded' });
@@ -277,12 +459,20 @@ try {
         await slot.waitFor({ state: 'attached' });
         const zone = await slot.getAttribute('data-ad-zone');
         const pageType = await slot.getAttribute('data-ad-page-type');
-        await checkDisabledDom(page, placement.slotId, placement.route, zone, pageType);
-        await revealForVisualQA(page, placement.slotId);
-        await checkSlotVisual(page, placement.slotId, `${mode}/${viewport.name}/${placement.route}`, viewport.width);
-        assert.equal(await page.evaluate(() => document.cookie), '', `${placement.route} does not set cookies`);
+        await waitForAdFrame(page, placement.slotId, { load: true });
+        await checkActiveSlotDom(page, placement.slotId, placement.route, zone, pageType);
+        const visual = await checkSlotVisual(page, placement.slotId, `${mode}/${viewport.name}/${placement.route}`, viewport.width);
+        assert.ok(visual.contrastRatio >= 4.5, `${placement.route} ad label keeps WCAG AA contrast`);
+        await checkAdFrameContract(page, slot, placement.slotId, placement.route, viewport);
+        await checkAdIframesOnPage(page, placement.route);
+        await checkAdFrameSandboxEnforcement(page, slot, placement.slotId, placement.route);
+        assert.equal(await page.evaluate(() => document.cookie), '', `${placement.route} sets no first-party cookies`);
         assert.equal(await page.locator('script[src]').evaluateAll((scripts) => scripts.every((script) => new URL(script.src, location.href).origin === location.origin)), true,
-          `${placement.route} loads only same-origin scripts`);
+          `${placement.route} injects no top-level third-party script`);
+        assert.equal(await page.locator('script[src*="bauval.org"]').count(), 0,
+          `${placement.route} keeps the Adsterra script out of the host document`);
+        assert.equal(await page.locator('[class*="popunder"], [class*="social-bar"], [class*="interstitial"]').count(), 0,
+          `${placement.route} renders no popunder, social bar, or interstitial element`);
         placementChecks += 1;
       }
 
@@ -295,7 +485,7 @@ try {
           await waitForTheme(page, mode, 'halloween');
           await page.locator('.interactive-module').waitFor({ state: 'visible' });
           const slotId = type === 'arcade' ? 'arcade-detail-companion' : 'tools-detail-post-documentation';
-          await revealForVisualQA(page, slotId);
+          await waitForAdFrame(page, slotId);
           const geometry = await geometryFor(page, slotId);
           assert.ok(geometry.interactive, `${route} has a live interactive surface for the spacing check`);
           const overlaps = geometry.controls.filter((control) => intersects(control, geometry.slot));
@@ -326,7 +516,7 @@ try {
         const response = await page.goto(urlWithEvent('/', event.id), { waitUntil: 'domcontentloaded' });
         assert.equal(response?.status(), 200, `home returns HTTP 200 for ${event.id}`);
         await waitForTheme(page, mode, event.id);
-        await revealForVisualQA(page, 'home-footer');
+        await waitForAdFrame(page, 'home-footer');
         const visual = await checkSlotVisual(page, 'home-footer', `${mode}/${viewport.name}/${event.id}`, viewport.width);
         eventContrast.set(`${viewport.name}/${event.id}/${mode}`, { text: visual.textColor, surface: visual.backgroundColor, ratio: visual.contrastRatio });
         paletteChecks += 1;
@@ -349,12 +539,53 @@ try {
     }
   }
 
-  assert.deepEqual(blockedAdRequests, [], 'the browser makes zero requests to known ad network endpoints');
-  assert.deepEqual(externalRequests, [], 'with analytics declined, the browser makes zero third-party network requests');
+  assert.deepEqual(blockedAdRequests, [], 'the browser makes zero requests to AdSense, DoubleClick, or H5 endpoints');
+  assert.deepEqual(externalRequests, [], 'with analytics declined, the browser makes zero unapproved third-party requests');
+  assert.deepEqual(unapprovedHostRequests, [], 'every non-origin request targets only the approved Adsterra delivery host');
+  assert.deepEqual(unexpectedAdsterraRequests, [], 'every Adsterra request uses the exact /22/<32-hex-key> delivery path');
+  assert.ok(adsterraRequests.length > 0, 'the stubbed Adsterra delivery script is requested from the sandboxed frames');
   assert.deepEqual(failedRequests, [], 'placement and detail visits have no failed requests');
   assert.deepEqual(pageErrors, [], 'placement and detail visits have no uncaught page errors');
 
-  // Verify GA4 is cleanly decoupled from disabled ads: a US visitor loads GA4 while ads remain strictly inactive.
+  // The sandbox contains a hostile delivery script: it may run, but it can never
+  // navigate the top-level page. Each frame is exercised with a real attempt.
+  {
+    const hostileContext = await browser.newContext({
+      viewport: { width: 1440, height: 1000 },
+      timezoneId: 'America/New_York',
+      locale: 'en-US',
+    });
+    await stubAdsterraNetwork(hostileContext);
+    const hostilePage = await hostileContext.newPage();
+    await hostilePage.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
+    await waitForAdFrame(hostilePage, 'home-footer', { load: true });
+    const hostileSlot = hostilePage.locator('[data-ad-slot="home-footer"]');
+    await checkAdFrameSandboxEnforcement(hostilePage, hostileSlot, 'home-footer', '/');
+    const spawn = await hostilePage.evaluate(() => {
+      const slot = document.querySelector('[data-ad-slot="home-footer"]');
+      const frame = slot?.querySelector('iframe[data-ad-frame]');
+      return {
+        frameSandbox: frame?.getAttribute('sandbox') ?? '',
+        frameAllowsTopNavigation: /allow-top-navigation/iu.test(frame?.getAttribute('sandbox') ?? ''),
+      };
+    });
+    assert.equal(spawn.frameAllowsTopNavigation, false, 'the mounted root ad frame never allows top navigation');
+    assert.equal(new URL(hostilePage.url()).pathname, '/', 'the hostile delivery script cannot change the top-level route');
+
+    // The legal pages must disclose the Adsterra frames to real visitors.
+    await hostilePage.goto(`${origin}/privacy/`, { waitUntil: 'domcontentloaded' });
+    await hostilePage.getByRole('heading', { name: 'Display ads served by Adsterra', exact: true }).waitFor({ state: 'visible' });
+    await hostilePage.getByText('allow-top-navigation', { exact: false }).first().waitFor({ state: 'visible' });
+    assert.equal(await hostilePage.locator('iframe').count(), 0, 'Privacy does not render an ad frame');
+    await hostilePage.goto(`${origin}/terms/`, { waitUntil: 'domcontentloaded' });
+    await hostilePage.getByRole('heading', { name: 'Display banners and ad destinations', exact: true }).waitFor({ state: 'visible' });
+    await hostilePage.getByText('click-fraud', { exact: false }).first().waitFor({ state: 'visible' });
+    await hostilePage.getByText('iframe sandbox protections', { exact: false }).first().waitFor({ state: 'visible' });
+    await hostileContext.close();
+  }
+
+  // Verify GA4 is cleanly decoupled from ad slots: a US visitor loads GA4 while
+  // the Adsterra frames still render independently of the analytics consent.
   const gaContext = await browser.newContext({
     viewport: { width: 1440, height: 1000 },
     timezoneId: 'America/New_York',
@@ -362,6 +593,7 @@ try {
   });
   const gaDecoupledRequests = [];
   await stubGa4Network(gaContext, (url) => gaDecoupledRequests.push(url));
+  await stubAdsterraNetwork(gaContext);
   const gaPage = await gaContext.newPage();
   const gaAdRequests = [];
   gaPage.on('request', (request) => {
@@ -370,7 +602,23 @@ try {
   await gaPage.goto(urlWithEvent('/', 'halloween'), { waitUntil: 'networkidle' });
   assert.ok(gaDecoupledRequests.some((url) => url.includes('G-GYQ8TEM6DS')), 'GA4 G-GYQ8TEM6DS loads for opted-in/US visitors');
   assert.deepEqual(gaAdRequests, [], 'AdSense and H5 ad endpoints remain strictly blocked even when GA4 is active');
-  assert.equal(await gaPage.locator('[data-ad-slot="home-footer"]').getAttribute('data-ad-status'), 'inactive', 'ad slot stays inactive when GA4 is active');
+  await waitForAdFrame(gaPage, 'home-footer');
+  assert.equal(await gaPage.locator('[data-ad-slot="home-footer"]').getAttribute('data-ad-status'), 'active', 'the Adsterra slot is active alongside GA4');
+  assert.equal(await gaPage.locator('[data-ad-slot="home-footer"] iframe[data-ad-frame]').count(), 1, 'the Adsterra frame mounts with GA4 accepted');
+
+  // Ads render regardless of analytics consent so GA4 stays decoupled from them.
+  const declinedContext = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    timezoneId: 'Europe/Berlin',
+    locale: 'de-DE',
+  });
+  await stubAdsterraNetwork(declinedContext);
+  const declinedPage = await declinedContext.newPage();
+  await declinedPage.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
+  await waitForAdFrame(declinedPage, 'home-footer');
+  assert.equal(await declinedPage.locator('script[src*="googletagmanager"]').count(), 0, 'a declined EEA visitor loads no GA4 script');
+  assert.equal(await declinedPage.locator('[data-ad-slot="home-footer"] iframe[data-ad-frame]').count(), 1, 'the Adsterra banner still renders when analytics is denied');
+  await declinedContext.close();
   await gaContext.close();
   assert.ok(arcadeSeparationMeasurements.length > 0, 'Arcade spacing was measured on every published game route');
   const minimumArcadeSeparationPx = Math.min(...arcadeSeparationMeasurements.map(({ separationPx }) => separationPx));
@@ -394,8 +642,15 @@ try {
       toolSeparationChecks,
       responsiveOverflowChecks: responsiveChecks,
       seasonalPaletteContrastChecks: paletteChecks,
+      adFrameChecks,
+      sandboxEnforcementChecks,
+      adsterraDeliveryRequests: adsterraRequests.length,
+      adsterraDeliveryHost: 'https://bauval.org',
+      adFrameSandbox: AD_SANDBOX_REPORT_VALUE,
+      adFrameReferrerPolicy: 'no-referrer-when-downgrade',
       blockedAdRequests: blockedAdRequests.length,
       externalRequests: externalRequests.length,
+      unapprovedHostRequests: unapprovedHostRequests.length,
       failedRequests: failedRequests.length,
       pageErrors: pageErrors.length,
     },
@@ -403,8 +658,9 @@ try {
       arcadeMinimumGameBoundaryPx: 160,
       toolMinimumDocumentationAndControlGapPx: 24,
       minimumAdLabelContrast: '4.5:1 WCAG AA',
-      slotPreviewIsLocalOnly: true,
-      liveAdStatusRemainsDisabled: true,
+      approvedUnits: approvedAdsterraKeys,
+      topNavigationFromAd: 'denied',
+      liveNetworkStubbed: true,
     },
   };
   await writeFile(path.join(reportDirectory, 'browser-results.json'), `${JSON.stringify(report, null, 2)}\n`);
@@ -415,23 +671,26 @@ try {
     `**Generated:** ${report.generatedAt}  `,
     `**Browser:** ${report.browser}`, '',
     '## Coverage', '',
-    `- Approved zones previewed (visual-only, still disabled): ${placementChecks} visits across ${placements.length} zone types, Light/Dark, and 1440px/390px.`,
+    `- Approved Adsterra zones verified: ${placementChecks} visits across ${placements.length} zone types, Light/Dark, and 1440px/390px.`,
     `- Arcade game safety spacing: ${arcadeSafetyChecks} route checks; minimum measured gap ${minimumArcadeSeparationPx}px (required: 160px).`,
     `- Tool documentation/control separation: ${toolSeparationChecks} route checks; at least 24px after the documentation/FAQ and from the nearest interactive control.`,
     `- Seasonal label contrast/overflow: ${paletteChecks} checks (16 palettes × Light/Dark × 1440px/390px); normal text meets 4.5:1.`,
     `- Horizontal overflow checks: ${responsiveChecks}; failures: 0.`,
-    `- Ad/analytics endpoint requests: ${blockedAdRequests.length}; any third-party request: ${externalRequests.length}; failed requests: ${failedRequests.length}; page errors: ${pageErrors.length}.`,
+    `- Sandboxed ad frame checks: ${adFrameChecks}; hostile top-navigation attempts blocked: ${sandboxEnforcementChecks}.`,
+    `- Adsterra delivery requests (stubbed): ${adsterraRequests.length} to https://bauval.org; unapproved hosts: ${unapprovedHostRequests.length}.`,
+    `- Denied ad endpoints: ${blockedAdRequests.length}; other third-party requests: ${externalRequests.length}; failed requests: ${failedRequests.length}; page errors: ${pageErrors.length}.`,
     '',
     '## Active safeguards', '',
-    '- Every rendered slot starts with `data-ad-status="inactive"`, `data-ad-enabled="false"`, and `data-ad-network-requests="false"`.',
-    '- The visual preview changes only the DOM status marker in Playwright. It does not change central configuration or invoke any ad adapter.',
-    '- No cookies, vendor scripts, publisher IDs, or third-party network requests were observed.',
+    '- Every banner renders in an iframe with `sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"`; no frame carries `allow-top-navigation`.',
+    '- Each frame is lazy-loaded with `referrerPolicy="no-referrer-when-downgrade"` and contains only the exact `atOptions` object and the `bauval.org/22/<key>` delivery script.',
+    '- Adsterra delivery and creative hosts are stubbed in CI; no live external ad request is made and no first-party cookie is set.',
+    '- No popunder, social bar, in-page push, or auto-interstitial element exists on any route.',
     '',
     'Full route lists and per-matrix counts are in `browser-results.json`.',
     '',
   ].join('\n');
   await writeFile(path.join(reportDirectory, 'browser-results.md'), markdown);
-  console.log(`Ad placement browser checks passed: ${placementChecks} approved-zone visits, ${arcadeSafetyChecks} Arcade spacing checks (minimum ${minimumArcadeSeparationPx}px; required 160px), ${toolSeparationChecks} Tool separation checks, ${paletteChecks} event contrast/overflow checks, and ${responsiveChecks} responsive overflow checks.`);
+  console.log(`Ad placement browser checks passed: ${placementChecks} Adsterra zone visits, ${adFrameChecks} sandboxed-frame checks, ${sandboxEnforcementChecks} hostile top-navigation attempts blocked, ${adsterraRequests.length} stubbed bauval.org requests, ${arcadeSafetyChecks} Arcade spacing checks (minimum ${minimumArcadeSeparationPx}px; required 160px), ${toolSeparationChecks} Tool separation checks, ${paletteChecks} event contrast/overflow checks, and ${responsiveChecks} responsive overflow checks.`);
   console.log(`Report: ${path.join(reportDirectory, 'browser-results.md')}`);
 } finally {
   await browser?.close();

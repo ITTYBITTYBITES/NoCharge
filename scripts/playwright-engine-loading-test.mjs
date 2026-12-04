@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { createServer, preview } from 'vite';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -96,6 +97,9 @@ try {
       timezoneId: 'UTC',
       serviceWorkers: 'block',
     });
+    // Sandboxed Adsterra banners are stubbed; they are still accounted for and
+    // can never be mistaken for an engine chunk or a third-party failure.
+    await stubAdsterraNetwork(context);
     const page = await context.newPage();
     page.setDefaultTimeout(12_000);
     page.setDefaultNavigationTimeout(20_000);
@@ -104,7 +108,7 @@ try {
 
     page.on('request', (request) => {
       const url = new URL(request.url());
-      if (url.origin !== origin) externalRequests.push({ route, url: request.url() });
+      if (url.origin !== origin && !/^https:\/\/bauval\.org\//u.test(request.url())) externalRequests.push({ route, url: request.url() });
       if (url.origin !== origin || !url.pathname.startsWith('/assets/') || !url.pathname.endsWith('.js')) return;
       requestedJsAssets.add(path.posix.basename(url.pathname));
       if (engines.some((engine) => engine.chunk === path.posix.basename(url.pathname))) {

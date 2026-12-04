@@ -296,8 +296,9 @@ try {
   const privacyHtml = prerenderedHtml.get('/privacy/');
   const termsHtml = prerenderedHtml.get('/terms/');
   assert.ok(advertisingHtml, 'the current V2 advertising disclosure route is prerendered');
-  assert.ok(advertisingHtml.includes('data-advertising-status=\"current-v2-no-display-ads\"'), 'the disclosure route identifies the current V2 advertising state');
-  assert.ok(advertisingHtml.includes('No display advertising is served in the current V2 build.'), 'the disclosure clearly states that V2 serves no display advertising');
+  assert.ok(advertisingHtml.includes('data-advertising-status=\"current-v2-adsterra-display\"'), 'the disclosure route identifies the current Adsterra display state');
+  assert.ok(advertisingHtml.includes('NoCharge serves standard display banners through Adsterra'), 'the disclosure clearly states that V2 serves Adsterra display banners');
+  assert.ok(advertisingHtml.includes('allow-top-navigation') && advertisingHtml.includes('sandboxed frame'), 'the disclosure explains the sandboxed ad frames and the denied top-level navigation');
   assert.ok(advertisingHtml.includes('AdSense and H5 Games Ads placements and adapters remain dormant'), 'AdSense and H5 placements are explicitly dormant');
   assert.ok(advertisingHtml.includes('The former non-Amazon affiliate program and its links are no longer used.'), 'the disclosure states that the former non-Amazon program and links are no longer used without naming retired identifiers or merchants');
   assert.ok(advertisingHtml.includes('nocharge-20') && advertisingHtml.includes('sponsored nofollow noopener noreferrer'), 'the active Amazon Associates tag and exact paid-link rel rule are stated');
@@ -306,7 +307,8 @@ try {
   assert.ok(advertisingHtml.includes('This article contains Amazon affiliate links. If you make a qualifying purchase through one of these links, NoCharge may earn a commission.'), 'the article-level Amazon disclosure appears verbatim');
   assert.ok(!/href="https:\/\/(?:www\.)?amazon\./iu.test(advertisingHtml), 'the disclosure route adds no Amazon outbound link');
   assert.equal(site.getPageSEO('/advertising/').robots, 'index,follow', 'the current advertising disclosure remains indexable');
-  assert.ok(site.getPageSEO('/advertising/').description.includes('AdSense and H5 Games Ads remain dormant'), 'advertising SEO metadata describes the current ad state');
+  assert.ok(site.getPageSEO('/advertising/').description.includes('Adsterra') && site.getPageSEO('/advertising/').description.includes('AdSense and H5 Games Ads remain dormant'),
+    'advertising SEO metadata describes the current Adsterra display state and the dormant AdSense/H5 networks');
   assert.ok(sitemapPaths.includes('/advertising/'), 'the advertising disclosure is present in the generated sitemap');
   assert.ok(contactHtml && privacyHtml && termsHtml, 'Contact, Privacy, and Terms routes are prerendered');
   assert.ok(contactHtml.includes('href="mailto:hello@nocharge.net"') && contactHtml.includes('accessibility-barrier reports only'), 'Contact preserves the public accessibility reporting address for that limited purpose');
@@ -321,7 +323,10 @@ try {
   assert.ok(privacyHtml.includes('Twenty Forty-Eight stores its best score and highest tile'), 'Privacy discloses local game records');
   assert.ok(privacyHtml.includes('does not operate a server-side database for Arcade play or tool entries'), 'Privacy states the no-account/no-game-database boundary');
   assert.ok(privacyHtml.includes('G-GYQ8TEM6DS') && privacyHtml.includes('nocharge:consent') && privacyHtml.includes('180 days') && privacyHtml.includes('Analytics Settings'), 'Privacy discloses consent-gated GA4, region-aware defaults, 180-day decline expiration, and footer opt-out');
-  assert.ok(privacyHtml.includes('AdSense and H5 Games Ads placements and adapters remain dormant'), 'Privacy discloses that display ads remain dormant');
+  assert.ok(privacyHtml.includes('Adsterra') && privacyHtml.includes('sandboxed frame') && privacyHtml.includes('allow-top-navigation'),
+    'Privacy discloses the Adsterra banners, their sandbox, and the denied top-level navigation');
+  assert.ok(privacyHtml.includes('cookies') && privacyHtml.includes('browser’s settings'), 'Privacy explains how visitors manage cookies and ad preferences in browser settings');
+  assert.ok(privacyHtml.includes('AdSense and H5 Games Ads placements and adapters remain dormant'), 'Privacy keeps AdSense and H5 Games Ads disclosed as dormant');
   assert.ok(!privacyHtml.includes('/shop/') && !privacyHtml.includes('store.nocharge.net') && privacyHtml.includes('Google Play') && privacyHtml.includes('itch.io') && privacyHtml.includes('YouTube player is created only after you press its Play button'), 'Privacy describes click-only Experience destinations without store references');
   assert.ok(!/incomplete|scaffold|approved source text is still required|review-required/iu.test(privacyHtml), 'Privacy contains no obsolete placeholder or review wording');
   assert.equal(site.getPageSEO('/privacy/').robots, 'index,follow', 'Privacy is approved for indexing');
