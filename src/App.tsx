@@ -5,6 +5,8 @@ import { SiteLayout } from './layouts/SiteLayout';
 import { usePageSEO } from './seo/usePageSEO';
 import { loadArticle } from './content/articleContent';
 import { loadSetupArticle } from './content/setupContent';
+import { useConsent } from './theme/ConsentProvider';
+import { trackPageView } from './integrations/analytics';
 
 export type PageRouteId =
   | 'home'
@@ -234,19 +236,54 @@ function RouteScrollManager() {
   return null;
 }
 
+function AnalyticsPageTracker({
+  pageSEO,
+  resolvedSeoPath,
+}: {
+  pageSEO: PageSEO | null;
+  resolvedSeoPath: string | null;
+}) {
+  const location = useLocation();
+  const { analyticsAccepted } = useConsent();
+  const initialPath = useRef(location.pathname);
+  const hasNavigated = useRef(false);
+
+  if (location.pathname !== initialPath.current) {
+    hasNavigated.current = true;
+  }
+
+  useEffect(() => {
+    if (!analyticsAccepted) return;
+    const pagePath = `${location.pathname}${location.search}`;
+    if (!hasNavigated.current) {
+      trackPageView(pagePath, document.title);
+      return;
+    }
+    if (resolvedSeoPath !== location.pathname || !pageSEO) return;
+    trackPageView(pagePath, pageSEO.title);
+  }, [analyticsAccepted, location.pathname, location.search, pageSEO, resolvedSeoPath]);
+
+  return null;
+}
+
 function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
   const location = useLocation();
   const initialPath = useRef(location.pathname);
+  const hasClientNavigated = useRef(false);
   const [pageSEO, setPageSEO] = useState<PageSEO | null>(null);
+  const [resolvedSeoPath, setResolvedSeoPath] = useState<string | null>(null);
 
   // Static HTML already has its final SEO metadata. Load the larger metadata
   // module only after client navigation, not during the initial route load.
   useEffect(() => {
-    if (initialPath.current === location.pathname) return;
+    if (initialPath.current === location.pathname && !hasClientNavigated.current) return;
+    hasClientNavigated.current = true;
     initialPath.current = location.pathname;
     let cancelled = false;
     void import('./site').then(({ getPageSEO }) => {
-      if (!cancelled) setPageSEO(getPageSEO(location.pathname));
+      if (cancelled) return;
+      setPageSEO(getPageSEO(location.pathname));
+      setResolvedSeoPath(location.pathname);
     });
     return () => { cancelled = true; };
   }, [location.pathname]);
@@ -255,7 +292,12 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
   const page = (routeId: PageRouteId) => <RoutedPage routeId={routeId} pageComponents={pageComponents} />;
 
   return (
-    <Routes>
+    <>
+      <AnalyticsPageTracker
+        pageSEO={pageSEO}
+        resolvedSeoPath={resolvedSeoPath}
+      />
+      <Routes>
       <Route path="/" element={page('home')} />
       <Route path="/arcade/" element={page('arcadeHub')} />
       <Route path="/experiences/" element={page('experiencesHub')} />
@@ -284,7 +326,8 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/privacy/:appSlug/" element={page('appLegal')} />
       <Route path="/terms/:appSlug/" element={page('appLegal')} />
       <Route path="*" element={page('notFound')} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
 

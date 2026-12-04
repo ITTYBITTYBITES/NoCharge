@@ -93,6 +93,7 @@ try {
     const expectedEngine = engineRoutes.get(route);
     const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
+      timezoneId: 'UTC',
       serviceWorkers: 'block',
     });
     const page = await context.newPage();

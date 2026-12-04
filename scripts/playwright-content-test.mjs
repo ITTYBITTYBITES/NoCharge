@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { stubGa4Network } from './ga4-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const reportDirectory = path.join(root, '.nocharge-review', 'content-phase4c');
@@ -335,6 +336,7 @@ try {
         timezoneId: 'America/New_York',
         reducedMotion: 'reduce',
       });
+      await stubGa4Network(context);
       await context.addInitScript((theme) => {
         try {
           localStorage.setItem('nocharge-theme', theme);
@@ -364,6 +366,7 @@ try {
         assert.equal(await page.locator('main#main-content').count(), 1, `${route.path} has the shared main landmark`);
         assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, `${route.path} has no active Shop or store link`);
         assert.equal(await page.locator('footer a[href="/advertising/"]').count(), 1, `${route.path} has the legal/footer Advertising Disclosure link`);
+        assert.equal(await page.locator('footer [data-analytics-toggle="true"]').count(), 1, `${route.path} has the footer Analytics Settings toggle`);
         if (route.path === '/advertising/') {
           assert.equal(await page.locator('[data-advertising-status="current-v2-no-display-ads"]').count(), 1, 'the advertising page identifies the current V2 configuration');
           await page.getByRole('heading', { name: 'Amazon Associates in Quiet Setup', exact: true }).waitFor({ state: 'visible' });

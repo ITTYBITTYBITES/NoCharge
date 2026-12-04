@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { stubGa4Network } from './ga4-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -131,10 +132,12 @@ try {
           timezoneId: 'America/New_York',
           reducedMotion: 'reduce',
         });
+        await stubGa4Network(context);
         await context.addInitScript((theme) => {
           try {
             localStorage.setItem('nocharge-theme', theme);
             localStorage.setItem('nocharge-seasonal-mode', 'auto');
+            localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
           } catch {
             // Page assertions will expose a storage/bootstrap mismatch if blocked.
           }
@@ -150,7 +153,19 @@ try {
         page.on('console', (message) => {
           if (message.type() === 'error') consoleErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, message: message.text() });
         });
-        page.on('requestfailed', (request) => requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: request.url(), error: request.failure()?.errorText ?? 'unknown' }));
+        page.on('requestfailed', (request) => {
+          const errorText = request.failure()?.errorText ?? 'unknown';
+          // Same-origin lazy images cancelled while navigating to the next route are expected aborts.
+          if (
+            errorText === 'net::ERR_ABORTED'
+            && !request.isNavigationRequest()
+            && request.resourceType() === 'image'
+            && request.url().startsWith(origin)
+          ) {
+            return;
+          }
+          requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: request.url(), error: errorText });
+        });
         page.on('response', (response) => {
           if (response.status() >= 400 && response.url().startsWith(origin)) {
             requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: response.url(), error: `HTTP ${response.status()}` });
@@ -409,6 +424,7 @@ try {
   // Exercise the independent saved seasonal preference, preview fallbacks,
   // primary-mode independence, and persistence in a real production browser.
   const preferenceContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark', timezoneId: 'America/New_York', reducedMotion: 'reduce' });
+  await stubGa4Network(preferenceContext);
   await preferenceContext.addInitScript(() => {
     try {
       if (localStorage.getItem('nocharge-theme') === null) localStorage.setItem('nocharge-theme', 'dark');

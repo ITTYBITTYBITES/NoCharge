@@ -15,15 +15,17 @@
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",
     "test:ads-placement": "node scripts/ad-placement-test.mjs",
     "test:ads-placement-browser": "node scripts/playwright-ad-placement-test.mjs",
+    "test:analytics": "node scripts/analytics-consent-test.mjs",
+    "test:analytics-browser": "node scripts/playwright-analytics-test.mjs",
     "test:experience-shop": "node scripts/experience-shop-test.mjs",
     "test:experience-shop-browser": "node scripts/playwright-experience-shop-test.mjs",
-    "test:content-browser": "node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:ads-placement-browser && npm run test:experience-shop-browser",
+    "test:content-browser": "node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:ads-placement-browser && npm run test:analytics-browser && npm run test:experience-shop-browser",
     "test:playwright": "node scripts/playwright-holiday-test.mjs",
     "test:theme-state-browser": "node scripts/playwright-theme-state-test.mjs",
     "test:ambient-mixer": "node scripts/ambient-mixer-test.mjs",
     "test:ambient-mixer-browser": "node scripts/playwright-ambient-mixer-test.mjs",
     "test:vertical-slice": "node scripts/vertical-slice-test.mjs",
-    "test": "npm run build && npm run test:calendar && npm run test:ambient-mixer && npm run test:vertical-slice && npm run test:ambient-mixer-browser && node scripts/smoke-test.mjs && npm run test:content && npm run test:assets && npm run test:assets-browser && npm run test:content-browser && npm run test:playwright"
+    "test": "npm run build && npm run test:calendar && npm run test:ambient-mixer && npm run test:vertical-slice && npm run test:analytics && npm run test:ambient-mixer-browser && node scripts/smoke-test.mjs && npm run test:content && npm run test:assets && npm run test:assets-browser && npm run test:content-browser && npm run test:playwright"
   },
   "dependencies": {
     "react": "^18.3.1",
