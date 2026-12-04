@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { stubGa4Network } from './ga4-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -133,6 +134,7 @@ try {
           reducedMotion: 'reduce',
         });
         await stubGa4Network(context);
+        await stubAdsterraNetwork(context);
         await context.addInitScript((theme) => {
           try {
             localStorage.setItem('nocharge-theme', theme);
@@ -212,7 +214,7 @@ try {
                 const article = page.locator('article[data-experience-page="interactive-demo"]');
                 assert.equal(await article.getAttribute('data-h5-candidate-status'), 'deferred', 'BRC stays a deferred-only H5 Games Ads candidate');
                 assert.equal(await article.locator('[data-ad-slot], [data-h5-game-id], [data-h5-ad-slot]').count(), 0, 'BRC has no advertising placement or provider runtime');
-                assert.equal(await page.locator('iframe').count(), 0, 'BRC mounts natively without any iframe');
+                assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, 'BRC mounts natively without any non-ad iframe');
                 const gameRoot = article.locator('.brc-native-root');
                 await gameRoot.locator('#game-viewport').waitFor({ state: 'visible' });
                 assert.equal(await gameRoot.locator('.scene-view').count(), 5, 'the local BRC game has all five scenes in every seasonal theme');
@@ -425,6 +427,7 @@ try {
   // primary-mode independence, and persistence in a real production browser.
   const preferenceContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark', timezoneId: 'America/New_York', reducedMotion: 'reduce' });
   await stubGa4Network(preferenceContext);
+  await stubAdsterraNetwork(preferenceContext);
   await preferenceContext.addInitScript(() => {
     try {
       if (localStorage.getItem('nocharge-theme') === null) localStorage.setItem('nocharge-theme', 'dark');

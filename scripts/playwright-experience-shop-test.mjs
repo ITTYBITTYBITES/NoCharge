@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -40,6 +41,7 @@ assert.ok(address && typeof address === 'object', 'production preview listens on
 const origin = `http://127.0.0.1:${address.port}`;
 let browser;
 const externalRequests = [];
+const adsterraRequests = [];
 const failedRequests = [];
 const expectedTrailerAborts = [];
 const pageErrors = [];
@@ -312,7 +314,7 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
     'BRC has no Android-specific legal route, display-ad slot, or H5 ad placement');
   assert.equal(await article.locator('.experience-documentation h2').count() >= 5, true, 'BRC documents its local game and Act I');
   await article.locator('.brc-native-root').waitFor({ state: 'visible' });
-  assert.equal(await article.locator('iframe').count(), 0, 'BRC contains no iframe');
+  assert.equal(await article.locator('iframe:not([data-ad-frame])').count(), 0, 'BRC contains no non-ad iframe');
   assert.equal(await article.locator('.brc-native-root').count(), 1, 'BRC mounts the native game container directly');
   assert.equal(await article.locator('.barn-road-game__frame-shell[data-game-controls-separated="true"]').count(), 1, 'shell controls remain separate from the responsive game container');
   const externalLinks = await article.locator('a[href^="https://"]').evaluateAll((elements) => elements.map((element) => element.getAttribute('href')));
@@ -325,7 +327,7 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
   assert.equal(await page.locator('html').getAttribute('data-theme'), mode, `the NoCharge ${mode} theme is active on the native game`);
   assert.equal(await article.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the native game does not trigger a false shell-window blur pause');
   assert.equal(await article.locator('.brc-native-root.runtime-paused').count(), 0, 'the focused local game is not covered by a false pause overlay');
-  assert.equal(await page.locator('iframe').count(), 0, 'no remote trailer or other iframe is mounted');
+  assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, 'no remote trailer or non-ad iframe is mounted');
 
   if (exerciseGame) {
     await game.scrollIntoViewIfNeeded();
@@ -377,6 +379,8 @@ try {
         reducedMotion: 'reduce',
         timezoneId: 'America/New_York',
       });
+      // Stub Adsterra so the sandboxed site-wide banners never make a live call.
+      await stubAdsterraNetwork(context);
       await context.addInitScript((theme) => {
         try {
           localStorage.setItem('nocharge-theme', theme);
@@ -401,7 +405,15 @@ try {
         failedRequests.push(failed);
       });
       page.on('request', (request) => {
-        if (new URL(request.url()).origin !== origin) externalRequests.push({ mode, viewport: viewport.name, route: currentRoute, event: currentEvent, url: request.url() });
+        const requestUrl = request.url();
+        if (new URL(requestUrl).origin === origin) return;
+        // The approved Adsterra delivery frame is stubbed and accounted for
+        // separately; every other third-party request is still a failure.
+        if (/^https:\/\/bauval\.org\//u.test(requestUrl)) {
+          adsterraRequests.push(requestUrl);
+          return;
+        }
+        externalRequests.push({ mode, viewport: viewport.name, route: currentRoute, event: currentEvent, url: requestUrl });
       });
 
       currentRoute = '/experiences/coosjoint/theater/';
@@ -415,7 +427,7 @@ try {
         assert.equal(await poster.evaluate((image) => image.naturalWidth), 1600, 'local optimized poster loads');
         assert.ok(await poster.getAttribute('alt'), 'episode artwork has accessible alternative text');
       }
-      assert.equal(await page.locator('iframe').count(), 0, 'theater does not load players before activation');
+      assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, 'theater does not load players before activation');
       assert.equal(externalRequests.length, 0, 'local posters make no third-party requests');
       const firstPoster = page.locator('[data-trailer-click-only]').first();
       await firstPoster.focus();
@@ -523,7 +535,7 @@ try {
             const playButton = page.locator(`[data-trailer-play="${slug}"]`);
             const videoId = slug === 'coosjoint' ? 'bNMkbd4iv-g' : 'tOFySpe6yt0';
             const externalCountBeforePlay = externalRequests.length;
-            assert.equal(await page.locator('iframe').count(), 0, `${slug} has no remote video iframe before Play`);
+            assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, `${slug} has no remote video iframe before Play`);
             assert.equal(externalRequests.length, externalCountBeforePlay, `${slug} makes no external request before explicit Play`);
             await page.route('https://www.youtube-nocookie.com/**', async (route) => {
               await route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Trailer request intercepted by test</title>' });

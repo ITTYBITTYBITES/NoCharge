@@ -205,19 +205,19 @@ export const sitePages = [
     seo: pageSEO(
       '/advertising/',
       'Advertising Disclosure | NoCharge',
-      'No display ads are served in V2; AdSense and H5 Games Ads remain dormant. Optional Amazon Associates paid links appear in Quiet Setup; the former non-Amazon program and its links are no longer used.',
+      'Standard display banners are served by Adsterra inside sandboxed frames, with no top-level navigation; AdSense and H5 Games Ads remain dormant. Optional Amazon Associates paid links appear in Quiet Setup; the former non-Amazon program and its links are no longer used.',
       true,
     ),
   },
   {
     path: '/privacy/',
     title: 'Privacy',
-    seo: pageSEO('/privacy/', 'Privacy | NoCharge', 'Privacy information for the NoCharge website: local browser preferences, in-page game and tool activity, external links, and the limited accessibility-barrier reporting address.', true),
+    seo: pageSEO('/privacy/', 'Privacy | NoCharge', 'Privacy information for the NoCharge website: local browser preferences, in-page game and tool activity, Adsterra display banners in sandboxed frames, consent-gated analytics, external links, and the limited accessibility-barrier reporting address.', true),
   },
   {
     path: '/terms/',
     title: 'Terms',
-    seo: pageSEO('/terms/', 'Terms of Use | NoCharge', 'Terms for the NoCharge browser Arcade, local HTML5 Experience, client-side utilities, Quiet Setup articles, and external release links; app policies are separate.', true),
+    seo: pageSEO('/terms/', 'Terms of Use | NoCharge', 'Terms for the NoCharge browser Arcade, local HTML5 Experience, client-side utilities, Quiet Setup articles, third-party display banners, and external release links; app policies are separate.', true),
   },
 ] as const;
 

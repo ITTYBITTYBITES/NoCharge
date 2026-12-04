@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubGa4Network } from './ga4-route-stub.mjs';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const reportDirectory = path.join(root, '.nocharge-review', 'content-phase4c');
@@ -331,12 +332,14 @@ try {
   for (const mode of modes) {
     for (const viewport of viewports) {
       const context = await browser.newContext({
+        // Adsterra delivery is stubbed so CI never makes a live external ad call.
         viewport: { width: viewport.width, height: viewport.height },
         colorScheme: mode,
         timezoneId: 'America/New_York',
         reducedMotion: 'reduce',
       });
       await stubGa4Network(context);
+      await stubAdsterraNetwork(context);
       await context.addInitScript((theme) => {
         try {
           localStorage.setItem('nocharge-theme', theme);
@@ -368,16 +371,17 @@ try {
         assert.equal(await page.locator('footer a[href="/advertising/"]').count(), 1, `${route.path} has the legal/footer Advertising Disclosure link`);
         assert.equal(await page.locator('footer [data-analytics-toggle="true"]').count(), 1, `${route.path} has the footer Analytics Settings toggle`);
         if (route.path === '/advertising/') {
-          assert.equal(await page.locator('[data-advertising-status="current-v2-no-display-ads"]').count(), 1, 'the advertising page identifies the current V2 configuration');
+          assert.equal(await page.locator('[data-advertising-status="current-v2-adsterra-display"]').count(), 1, 'the advertising page identifies the current Adsterra display configuration');
           await page.getByRole('heading', { name: 'Amazon Associates in Quiet Setup', exact: true }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-retired-title"]')
             .getByText('The former non-Amazon affiliate program and its links are no longer used.', { exact: false })
             .waitFor({ state: 'visible' });
           await page.getByText('As an Amazon Associate I earn from qualifying purchases.', { exact: false }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-display-title"]')
-            .getByText('No display advertising is served in the current V2 build.', { exact: false })
+            .getByText('NoCharge serves standard display banners through Adsterra', { exact: false })
             .waitFor({ state: 'visible' });
           await page.getByText('AdSense and H5 Games Ads placements and adapters remain dormant', { exact: false }).waitFor({ state: 'visible' });
+          await page.getByText('allow-top-navigation', { exact: false }).first().waitFor({ state: 'visible' });
         }
         if (route.path.startsWith('/setup/')) {
           const article = page.locator('.setup-article');
@@ -596,7 +600,7 @@ try {
         await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).waitFor({ state: 'visible' });
         await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).click();
         await page.locator('.detail-header h1').getByText('Barn Road Chronicles: Act 1', { exact: true }).waitFor({ state: 'visible' });
-        assert.equal(await page.locator('iframe').count(), 0, 'the BRC page contains no iframe');
+        assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, 'the BRC page contains no non-ad iframe and mounts its game natively');
         const barnRoadRoot = page.locator('.brc-native-root');
         await barnRoadRoot.locator('#game-viewport').waitFor({ state: 'visible' });
         await page.waitForLoadState('networkidle');

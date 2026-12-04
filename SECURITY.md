@@ -8,23 +8,25 @@ Please email **hello@nocharge.net** with a description, reproduction steps, and 
 
 The V2 source and generated output were audited for external scripts, frames, network APIs, images, fonts, and stylesheets:
 
-- **Google Analytics 4 (GA4, `G-GYQ8TEM6DS`):** Consent-gated via `nocharge:consent` (strict opt-in default for EEA/UK/CH or unavailable timezone; auto-accepted for non-EEA/UK/CH with one-click footer opt-out and 180-day opt-out window). When active, it dynamically loads `https://www.googletagmanager.com/gtag/js?id=G-GYQ8TEM6DS` and sends measurement beacons to `https://*.google-analytics.com` / `https://*.analytics.google.com` with advertising signals denied (`ad_storage`, `ad_user_data`, `ad_personalization`).
+- **Google Analytics 4 (GA4, `G-GYQ8TEM6DS`):** Consent-gated via `nocharge:consent` (strict opt-in default for EEA/UK/CH or unavailable timezone; auto-accepted for non-EEA/UK/CH with one-click footer opt-out and 180-day opt-out window). When active, it dynamically loads `https://www.googletagmanager.com/gtag/js?id=G-GYQ8TEM6DS` and sends measurement beacons to `https://*.google-analytics.com` / `https://*.analytics.google.com` with advertising signals denied (`ad_storage`, `ad_user_data`, `ad_personalization`). Analytics is decoupled from ad slots; it works whether or not an ad blocker hides a banner.
+- **Adsterra display banners (`728×90`, `300×250`, `320×50`):** Three approved units are delivered from `https://bauval.org` (unit script path `/22/<key>`). No `atOptions` object or delivery script is ever written into the host document. Each banner is rendered inside an isolated `<iframe>` whose `srcdoc` document contains the exact `atOptions` object (`'format': 'iframe'`, matching `'width'`/`'height'`) and `<script data-cfasync="false" src="https://bauval.org/22/<key>"></script>`. The frame carries `sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"`, `loading="lazy"`, and `referrerPolicy="no-referrer-when-downgrade"`.
+- **Top-level navigation is denied to ads.** `allow-top-navigation` and `allow-top-navigation-by-user-activation` are deliberately absent from every ad frame, so an ad script cannot redirect `window.top.location` or hijack an iOS Safari tab. An ad click opens a new tab/window and leaves `nocharge.net` intact. No popunder, social bar, in-page push, or auto-interstitial unit is approved anywhere on the site.
 - **YouTube click-to-load embeds:** `https://www.youtube-nocookie.com/embed/...` is loaded only after an explicit Play click; the app does not directly reference `www.youtube.com` or `i.ytimg.com` thumbnails.
-- **Advertising / CMP / affiliate runtime:** AdSense, H5 Games Ads, and retired affiliate scripts remain inactive in V2 (`VITE_ADS_ENABLED=false`, `VITE_H5_ADS_ENABLED=false`). Outbound links are navigations, not embedded resource loads.
+- **AdSense / H5 Games Ads / CMP / affiliate runtime:** AdSense and H5 Games Ads placements and adapters remain inactive in V2 (`VITE_ADS_ENABLED=false`, `VITE_H5_ADS_ENABLED=false`) and are hard-locked in `src/integrations/advertising.ts`. Retired affiliate scripts remain absent, apart from the optional Amazon Associates links described on `/advertising/`.
 
-The app has inline executable boot scripts and inline style attributes. Any strict CSP must allow the current inline scripts (prefer build-specific hashes) and inline styles, allow GA4 hosts above when analytics is active, and allow only the direct YouTube frame host. Recompute script hashes if the generated inline blocks change.
+The app has inline executable boot scripts and inline style attributes, and the site-wide `<meta http-equiv="Content-Security-Policy">` in `index.html` records the static baseline. A strict edge CSP must allow the current inline scripts (prefer build-specific hashes) and inline styles, allow the GA4 and Adsterra hosts above when those features are active, and allow only the direct YouTube frame host.
 
 ## Response headers and hosting boundary
 
-GitHub Pages does not provide configurable custom response headers through repository files. This repository does not contain or deploy the separate Cloudflare `nocharge-headers` Worker. Do not assume that CSP or other edge headers changed when this site repository is pushed. A live response check during release preparation showed that the current Cloudflare CSP should be verified for both the YouTube frame host and GA4 endpoints.
+GitHub Pages does not provide configurable custom response headers through repository files. This repository does not contain or deploy the separate Cloudflare `nocharge-headers` Worker. Do not assume that CSP or other edge headers changed when this site repository is pushed. A live response check during release preparation showed that the current Cloudflare CSP should be verified for the YouTube frame host, the GA4 endpoints, and the Adsterra delivery/creative hosts.
 
-The separately managed Worker should allow the following sources and preserve baseline headers (while keeping AdSense/DoubleClick hosts omitted while ads are disabled):
+The separately managed Worker should allow the following sources and preserve baseline headers. AdSense/DoubleClick hosts stay omitted while AdSense is disabled; Adsterra hosts are scoped to frames, scripts, connects, and creatives so a creative subframe can load, but nothing permits a top-level navigation:
 
 ```text
-script-src: 'self' <inline-hashes-or-policy> https://www.googletagmanager.com
-connect-src: 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com
-img-src: 'self' data: https://www.googletagmanager.com https://*.google-analytics.com
-frame-src: 'self' https://www.youtube-nocookie.com
+script-src: 'self' <inline-hashes-or-policy> https://www.googletagmanager.com https://bauval.org https://*.bauval.org
+connect-src: 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://bauval.org https://*.bauval.org https://*.adsterra.com https://*.highperformanceformat.com
+img-src: 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://bauval.org https://*.bauval.org https://*.adsterra.com https://*.highperformanceformat.com
+frame-src: 'self' https://www.youtube-nocookie.com https://bauval.org https://*.bauval.org https://*.adsterra.com https://*.highperformanceformat.com
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 ```

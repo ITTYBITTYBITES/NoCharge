@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const server = await preview({ logLevel: 'error', preview: { host: '127.0.0.1', port: 0 } });
 const address = server.httpServer.address();
@@ -10,10 +11,16 @@ let browser;
 try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
   const context = await browser.newContext({ timezoneId: 'UTC' });
+  // Only the sandboxed Adsterra delivery frame is allowed off-origin; it is stubbed.
+  await stubAdsterraNetwork(context);
   const page = await context.newPage();
   const external = [];
   const errors = [];
-  page.on('request', (request) => { if (new URL(request.url()).origin !== origin) external.push(request.url()); });
+  page.on('request', (request) => {
+    if (new URL(request.url()).origin === origin) return;
+    if (/^https:\/\/bauval\.org\//u.test(request.url())) return;
+    external.push(request.url());
+  });
   page.on('pageerror', (error) => errors.push(error.message));
   await page.addInitScript(() => {
     window.__contexts = [];

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubGa4Network } from './ga4-route-stub.mjs';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const viewports = [
@@ -204,6 +205,7 @@ try {
         reducedMotion: 'reduce',
       });
       await stubGa4Network(context);
+      await stubAdsterraNetwork(context);
       await context.addInitScript((selectedTheme) => {
         try {
           localStorage.setItem('nocharge-theme', selectedTheme);

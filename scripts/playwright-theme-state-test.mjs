@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const server = await preview({
@@ -15,6 +16,7 @@ try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'],
     ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
   const context = await browser.newContext({ colorScheme: 'light', timezoneId: 'UTC' });
+  await stubAdsterraNetwork(context);
   const page = await context.newPage();
   await page.clock.install({ time: new Date('2026-11-26T23:59:50Z') });
   await page.goto(origin, { waitUntil: 'networkidle' });

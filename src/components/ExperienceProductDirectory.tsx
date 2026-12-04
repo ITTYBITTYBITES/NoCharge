@@ -130,7 +130,7 @@ export function ExperienceProductDirectory({
                         </p>
                       </div>
                       <div className="ittybitty-prototype-card__actions">
-                        <span className="experience-platform-badge">Locally playable · no live ads</span>
+                        <span className="experience-platform-badge">Locally playable · ad-free play area</span>
                         <Link
                           className="button button--primary"
                           to="/experiences/barn-road-chronicles/"

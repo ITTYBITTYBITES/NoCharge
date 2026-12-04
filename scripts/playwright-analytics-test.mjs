@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubGa4Network } from './ga4-route-stub.mjs';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MEASUREMENT_ID = 'G-GYQ8TEM6DS';
@@ -41,6 +42,8 @@ try {
       locale: 'en-US',
     });
     await stubGa4Network(context, (url) => gaRequests.push(url));
+    // Banners are unrelated to the analytics consent under test; stub them.
+    await stubAdsterraNetwork(context);
     const page = await context.newPage();
     page.on('pageerror', (error) => pageErrors.push(error.message));
     page.on('console', (message) => {
@@ -133,6 +136,8 @@ try {
       locale: 'de-DE',
     });
     await stubGa4Network(context, (url) => gaRequests.push(url));
+    // Banners are unrelated to the analytics consent under test; stub them.
+    await stubAdsterraNetwork(context);
     const page = await context.newPage();
     page.on('pageerror', (error) => pageErrors.push(error.message));
     page.on('console', (message) => {
@@ -202,6 +207,8 @@ try {
       locale: 'en-US',
     });
     await stubGa4Network(context, (url) => gaRequests.push(url));
+    // Banners are unrelated to the analytics consent under test; stub them.
+    await stubAdsterraNetwork(context);
     const page = await context.newPage();
     page.on('pageerror', (error) => pageErrors.push(error.message));
     page.on('console', (message) => {

@@ -60,6 +60,23 @@ const blockedAdNetworkPatterns = [
   /ca-pub-[\da-z-]+/i,
 ];
 
+// Adsterra markup may exist only inside an iframe srcdoc document. If any of
+// these appear in the top-level HTML, the network leaked into the host DOM.
+const blockedAdsterraDocumentPatterns = [
+  /atOptions/iu,
+  /bauval\.org/iu,
+  /highperformanceformat/iu,
+  /adsterra\.com/iu,
+];
+
+// Video ads, popunders, social bars, and auto-interstitials are never approved.
+const blockedIntrusiveAdPatterns = [
+  /(?:invoke|load|show)\w*Popunder/iu,
+  /socialBarInvokeBreak/iu,
+  /AdsterraInterstitial/iu,
+  /inPagePush\s*\(/iu,
+];
+
 const blockedStaticAnalyticsPatterns = [
   /googletagmanager/i,
   /google-analytics/i,
@@ -71,12 +88,14 @@ try {
   const advertising = await vite.ssrLoadModule('/src/integrations/advertising.ts');
   const site = await vite.ssrLoadModule('/src/site.ts');
   const arcadeRuntime = await vite.ssrLoadModule('/src/modules/arcade/runtime.ts');
-  assert.equal(advertising.MONETIZATION_CONFIG.enabled, false, 'central monetization master switch is off');
-  assert.equal(advertising.MONETIZATION_CONFIG.networkRequestsAllowed, false, 'third-party network requests are disabled centrally');
+  assert.equal(advertising.MONETIZATION_CONFIG.enabled, true, 'the Adsterra display provider is active centrally');
+  assert.equal(advertising.MONETIZATION_CONFIG.networkRequestsAllowed, true, 'Adsterra delivery requests are allowed centrally');
   assert.equal(advertising.MONETIZATION_CONFIG.adsense.enabled, false, 'AdSense is disabled centrally');
   assert.equal(advertising.MONETIZATION_CONFIG.h5GamesAds.enabled, false, 'H5 Games Ads is disabled centrally');
-  assert.equal(advertising.getAdSlotStatus(), 'inactive', 'all rendered slot status derives as inactive');
-  assert.equal(advertising.H5_GAMES_ADS_ENABLED, false, 'H5 adapter cannot initialize in this phase');
+  assert.equal(advertising.MONETIZATION_CONFIG.adsterra.provider, 'adsterra', 'Adsterra is the only active display provider');
+  assert.equal(advertising.MONETIZATION_CONFIG.adsterra.deliveryHost, 'https://bauval.org', 'Adsterra delivery uses the approved host');
+  assert.equal(advertising.getAdSlotStatus(), 'active', 'all rendered slot status derives as active for Adsterra');
+  assert.equal(advertising.H5_GAMES_ADS_ENABLED, false, 'H5 adapter cannot initialize while H5 Games Ads stays off');
   assert.deepEqual(advertising.MONETIZATION_CONFIG.adsense, {
     enabled: false,
     requestedEnabled: false,
@@ -95,32 +114,57 @@ try {
   assert.equal(futureActivationRequest.adsense.requestedEnabled, true, 'VITE_ADS_ENABLED is read as future activation intent');
   assert.equal(futureActivationRequest.adsense.publisherIdValid, true, 'VITE_ADSENSE_CLIENT_ID is format-checked without being exposed');
   assert.equal(futureActivationRequest.h5GamesAds.requestedEnabled, true, 'VITE_H5_ADS_ENABLED is read as future activation intent');
-  assert.equal(futureActivationRequest.enabled, false, 'environment intent cannot bypass the Phase 6A activation lock');
-  assert.equal(futureActivationRequest.networkRequestsAllowed, false, 'environment intent cannot enable third-party requests');
-  assert.equal(futureActivationRequest.adsense.enabled, false, 'a valid ID and opt-in flag still do not activate AdSense in this phase');
-  assert.equal(futureActivationRequest.h5GamesAds.enabled, false, 'H5 opt-in still does not activate the adapter in this phase');
-  assert.equal(advertising.getAdSlotStatus(futureActivationRequest), 'inactive', 'slots stay dormant even when future activation variables are supplied');
+  assert.equal(futureActivationRequest.adsense.enabled, false, 'a valid ID and opt-in flag still do not activate AdSense');
+  assert.equal(futureActivationRequest.h5GamesAds.enabled, false, 'H5 opt-in still does not activate the adapter');
+  assert.equal(futureActivationRequest.adsterra.provider, 'adsterra', 'Adsterra remains the provider even with retired intent variables');
   const invalidPublisherRequest = advertising.createMonetizationConfig({
     VITE_ADSENSE_CLIENT_ID: 'publisher-placeholder',
     VITE_ADS_ENABLED: 'true',
   });
   assert.equal(invalidPublisherRequest.adsense.publisherIdValid, false, 'malformed publisher identifiers fail closed');
   assert.equal(invalidPublisherRequest.adsense.enabled, false, 'malformed publisher identifiers never activate AdSense');
-  assert.deepEqual(Object.keys(advertising.AD_SLOT_LAYOUTS), [
-    'home-footer',
-    'arcade-hub-footer',
-    'experiences-hub-footer',
-    'tools-hub-footer',
-    'guides-hub-footer',
-    'discover-footer',
-    'arcade-detail-companion',
-    'experience-detail-after-interaction',
-    'tools-detail-post-documentation',
-    'guides-detail-mid-editorial',
-  ], 'the central registry contains only the approved placement IDs');
-  for (const layout of Object.values(advertising.AD_SLOT_LAYOUTS)) {
-    assert.ok(['page-footer', 'directory-footer', 'arcade-companion-banner', 'experience-after-interaction', 'post-documentation-footer', 'mid-editorial'].includes(layout.zone), 'every slot maps to an approved zone');
+
+  // Adsterra unit registry and the sandboxed iframe document builder.
+  const expectedUnits = {
+    'leaderboard-728x90': { size: '728x90', width: 728, height: 90, key: 'a199226578c2c0b962341e6036074857' },
+    'rectangle-300x250': { size: '300x250', width: 300, height: 250, key: 'bbf27229842bc99d26b859e45478df34' },
+    'mobile-leaderboard-320x50': { size: '320x50', width: 320, height: 50, key: '40e152263863504f784358cd6dba0c2b' },
+  };
+  assert.deepEqual(Object.keys(advertising.ADSTERRA_UNITS), Object.keys(expectedUnits), 'exactly the three approved Adsterra units are registered');
+  for (const [unitId, expected] of Object.entries(expectedUnits)) {
+    const unit = advertising.ADSTERRA_UNITS[unitId];
+    assert.equal(unit.provider, 'adsterra', `${unitId} is an Adsterra unit`);
+    assert.equal(unit.size, expected.size, `${unitId} advertises its exact size`);
+    assert.equal(unit.width, expected.width, `${unitId} width matches its size token`);
+    assert.equal(unit.height, expected.height, `${unitId} height matches its size token`);
+    assert.equal(unit.key, expected.key, `${unitId} uses the issued Adsterra key`);
+    assert.equal(unit.scriptUrl, `https://bauval.org/22/${expected.key}`, `${unitId} loads its script from the approved delivery host`);
+    const frameDocument = advertising.buildAdsterraIframeDocument(unit);
+    assert.ok(frameDocument.includes(advertising.buildAdsterraAtOptionsScript(unit)), `${unitId} frame embeds the exact atOptions object`);
+    assert.ok(frameDocument.includes(`atOptions = { 'key' : '${expected.key}', 'format' : 'iframe', 'height' : ${expected.height}, 'width' : ${expected.width}, 'params' : {} };`),
+      `${unitId} atOptions uses the iframe format with matching width and height`);
+    assert.ok(frameDocument.includes(`<script type="text/javascript" data-cfasync="false" src="https://bauval.org/22/${expected.key}"></script>`),
+      `${unitId} frame loads data-cfasync="false" from the delivery host`);
+    assert.ok(!/window\.top|window\.parent\.location|top\.location|opener\.location/i.test(frameDocument), `${unitId} frame document contains no top-level navigation code`);
   }
+  assert.equal(advertising.AD_IFRAME_SANDBOX, 'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox', 'the approved frame sandbox is exactly the reviewed token set');
+  assert.deepEqual(advertising.AD_IFRAME_SANDBOX.split(' ').sort(), ['allow-popups', 'allow-popups-to-escape-sandbox', 'allow-same-origin', 'allow-scripts'],
+    'the ad sandbox grants scripts, same-origin, and popups only');
+  assert.ok(!advertising.AD_IFRAME_SANDBOX.includes('allow-top-navigation'), 'the ad sandbox never grants allow-top-navigation');
+  assert.equal(advertising.AD_IFRAME_REFERRER_POLICY, 'no-referrer-when-downgrade', 'ad frames use the reviewable referrer policy');
+  assert.deepEqual([...advertising.ADSTERRA_CREATIVE_HOSTS], ['https://*.adsterra.com', 'https://*.highperformanceformat.com'], 'creative subframe hosts are documented for the edge CSP');
+  for (const layout of Object.values(advertising.AD_SLOT_LAYOUTS)) {
+    assert.ok(['leaderboard-728x90', 'rectangle-300x250', 'mobile-leaderboard-320x50'].includes(layout.wideUnit), `${layout.pageType} uses an approved wide unit`);
+    assert.ok(['leaderboard-728x90', 'rectangle-300x250', 'mobile-leaderboard-320x50'].includes(layout.mediumUnit), `${layout.pageType} uses an approved medium unit`);
+    assert.equal(layout.desktopMinHeight, advertising.ADSTERRA_UNITS[layout.wideUnit].height + 46, `${layout.pageType} reserves the creative height plus the label allowance`);
+    assert.equal(layout.mobileMinHeight, advertising.ADSTERRA_UNITS[layout.mediumUnit].height + 46, `${layout.pageType} reserves the mobile creative height plus the label allowance`);
+  }
+  const homeLayout = advertising.AD_SLOT_LAYOUTS['home-footer'];
+  const editorialLayout = advertising.AD_SLOT_LAYOUTS['guides-detail-mid-editorial'];
+  assert.equal(advertising.resolveAdsterraUnit(homeLayout, 1164), 'leaderboard-728x90', 'a full-width desktop container selects the 728×90 leaderboard');
+  assert.equal(advertising.resolveAdsterraUnit(homeLayout, 340), 'mobile-leaderboard-320x50', 'a phone-width container selects the 320×50 leaderboard');
+  assert.equal(advertising.resolveAdsterraUnit(editorialLayout, 700), 'rectangle-300x250', 'an editorial column just under 728px selects the 300×250 rectangle');
+  assert.equal(advertising.resolveAdsterraUnit(editorialLayout, 290), null, 'a container narrower than every approved unit stays empty instead of cropping a creative');
 
   const eligibleGame = {
     contentId: 'arcade-pattern-pairs',
@@ -249,26 +293,43 @@ try {
       assert.ok(layout, `${route} ad slot ${slotId} exists in the central placement registry`);
       assert.equal(attribute(tag, 'data-ad-page-type'), layout.pageType, `${slotId} has its configured page type`);
       assert.equal(attribute(tag, 'data-ad-zone'), layout.zone, `${slotId} has its configured placement zone`);
-      assert.equal(attribute(tag, 'data-ad-status'), 'inactive', `${slotId} is explicitly inactive in prerendered HTML`);
-      assert.equal(attribute(tag, 'data-ad-enabled'), 'false', `${slotId} is not enabled in prerendered HTML`);
-      assert.equal(attribute(tag, 'data-ad-network-requests'), 'false', `${slotId} cannot initiate network requests`);
-      assert.equal(attribute(tag, 'data-ad-label'), 'Advertisement', `${slotId} carries the requested ad-label structure`);
-      assert.ok(html.includes('<span class="ad-slot__label" aria-hidden="true">Advertisements</span>'), `${slotId} contains the policy-clear future label`);
+      assert.equal(attribute(tag, 'data-ad-status'), 'active', `${slotId} is active in prerendered HTML`);
+      assert.equal(attribute(tag, 'data-ad-enabled'), 'true', `${slotId} is enabled in prerendered HTML`);
+      assert.equal(attribute(tag, 'data-ad-network-requests'), 'true', `${slotId} may request its Adsterra banner`);
+      assert.equal(attribute(tag, 'data-ad-provider'), 'adsterra', `${slotId} names Adsterra as its provider`);
+      assert.equal(attribute(tag, 'data-ad-label'), 'Advertisement', `${slotId} carries the required ad label`);
+      assert.ok(html.includes(`<span class="ad-slot__label" id="ad-slot-label-${slotId}">Advertisement</span>`), `${slotId} contains the visible Advertisement label that names the ad frame`);
       slotCount += 1;
     }
 
     for (const pattern of blockedAdNetworkPatterns) {
-      assert.ok(!pattern.test(html), `${route} contains no live ad endpoint or publisher ID (${pattern})`);
+      assert.ok(!pattern.test(html), `${route} contains no AdSense/DoubleClick endpoint or publisher ID (${pattern})`);
     }
     for (const pattern of blockedStaticAnalyticsPatterns) {
       assert.ok(!pattern.test(html), `${route} contains no static unsolicited analytics tag (${pattern})`);
     }
+    for (const pattern of blockedAdsterraDocumentPatterns) {
+      assert.ok(!pattern.test(html), `${route} never writes Adsterra markup into the host document (${pattern})`);
+    }
+
+    // Only same-origin scripts plus the Adsterra delivery host (which is confined
+    // to the iframe srcdoc) may appear; no top-level ad script is injected.
     const scriptSources = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/giu)].map((match) => match[1]);
     for (const source of scriptSources) {
       const url = new URL(source, 'https://nocharge.net');
-      assert.equal(url.origin, 'https://nocharge.net', `${route} loads only same-origin scripts`);
+      assert.equal(url.origin, 'https://nocharge.net', `${route} loads only same-origin top-level scripts`);
     }
-    assert.equal(matchesIn(html, /<iframe\b[^>]*\bsrc=/giu), 0, `${route} has no remote/ad iframe`);
+
+    // Every rendered ad frame must carry the exact sandbox and never grant
+    // top-level navigation. Prerendered HTML contains no ad iframe because the
+    // measured frame mounts after hydration; any iframe that does appear is
+    // verified here so an injected remote frame fails this suite.
+    const iframeTags = [...html.matchAll(/<iframe\b[^>]*>/giu)].map((match) => match[0]);
+    for (const iframeTag of iframeTags) {
+      assert.ok(attribute(iframeTag, 'sandbox'), `${route} ad frames must declare a sandbox attribute`);
+      assert.ok(!/allow-top-navigation/iu.test(attribute(iframeTag, 'sandbox') ?? ''), `${route} ad frames must never allow top-level navigation`);
+    }
+    assert.equal(matchesIn(html, /<iframe\b[^>]*\bsrc=/giu), 0, `${route} has no remote src iframe before hydration`);
   }
 
   const sellerRecord = 'google.com, pub-1566091161594729, DIRECT, f08c47fec0942fa0\n';
@@ -293,10 +354,25 @@ try {
     const bundle = await readFile(bundleFile, 'utf8');
     combinedBundle += `\n${bundle}`;
     for (const pattern of blockedAdNetworkPatterns) {
-      assert.ok(!pattern.test(bundle), `${path.relative(dist, bundleFile)} contains no live ad endpoint or publisher ID (${pattern})`);
+      assert.ok(!pattern.test(bundle), `${path.relative(dist, bundleFile)} contains no AdSense/DoubleClick endpoint or publisher ID (${pattern})`);
+    }
+    // Denial copy such as "no popunders, social bars, or auto-interstitials" is
+    // allowed; what must never ship is an actual offer-type loader.
+    for (const pattern of blockedIntrusiveAdPatterns) {
+      assert.ok(!pattern.test(bundle), `${path.relative(dist, bundleFile)} contains no live popunder, social-bar, or interstitial unit (${pattern})`);
     }
   }
-  assert.ok(combinedBundle.includes('G-GYQ8TEM6DS') && combinedBundle.includes('nocharge:consent'), 'production bundles carry consent-gated GA4 decoupled from disabled ad networks');
+  assert.ok(combinedBundle.includes('G-GYQ8TEM6DS') && combinedBundle.includes('nocharge:consent'), 'production bundles carry consent-gated GA4 decoupled from the Adsterra display provider');
+  assert.ok(combinedBundle.includes('allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox'), 'production bundles pin the reviewed ad-frame sandbox');
+  // Only the shared sandbox token constant may name a top-navigation token; the
+  // legal copy also explains that it is denied. No sandbox value may include it.
+  const grantedSandboxValues = [...combinedBundle.matchAll(/allow-top-navigation(?:-by-user-activation)?/gu)]
+    .filter((match) => combinedBundle.slice(Math.max(0, match.index - 80), match.index).includes('allow-scripts'));
+  assert.deepEqual(grantedSandboxValues, [], 'no ad sandbox value in any bundle grants top-level navigation');
+  for (const key of ['a199226578c2c0b962341e6036074857', 'bbf27229842bc99d26b859e45478df34', '40e152263863504f784358cd6dba0c2b']) {
+    assert.ok(combinedBundle.includes(key), `production bundles carry the approved Adsterra unit key ${key}`);
+  }
+  assert.ok(combinedBundle.includes('https://bauval.org') && combinedBundle.includes('/22/'), 'production bundles derive delivery URLs only from the approved Adsterra host');
 
   const notFound = routeHtml.get('/__404__/');
   assert.ok(notFound && !notFound.includes('data-ad-slot='), 'the 404 page has no ad slot');
@@ -304,6 +380,28 @@ try {
     const html = routeHtml.get(excludedRoute);
     assert.ok(html && !html.includes('data-ad-slot='), `${excludedRoute} is an excluded ad surface`);
   }
+
+  // The static HTML template carries no CSP meta tag. The production policy is a
+  // Cloudflare response header (see SECURITY.md); a meta tag would break the
+  // consent-gated GA4 loader and could iframe-block YouTube in some browsers.
+  const indexTemplate = await readFile(path.join(dist, 'index.html'), 'utf8');
+  assert.ok(!/<meta[^>]*http-equiv=["']Content-Security-Policy["']/iu.test(indexTemplate), 'index.html ships no CSP meta tag; the edge header owns the policy');
+
+  // The legal pages must disclose the Adsterra banners and their sandbox.
+  const privacyHtml = routeHtml.get('/privacy/');
+  const termsHtml = routeHtml.get('/terms/');
+  assert.ok(privacyHtml?.includes('Adsterra') && privacyHtml.includes('sandboxed frame'), 'Privacy discloses Adsterra display banners in sandboxed frames');
+  assert.ok(privacyHtml?.includes('allow-top-navigation'), 'Privacy explains that top-level navigation is denied to ad frames');
+  assert.ok(privacyHtml?.includes('no-referrer-when-downgrade'), 'Privacy documents the ad frame referrer policy');
+  assert.ok(privacyHtml?.includes('cookies') && privacyHtml.includes('browser’s settings'), 'Privacy explains cookie management in browser settings');
+  assert.ok(privacyHtml?.includes('G-GYQ8TEM6DS') && privacyHtml.includes('nocharge:consent') && privacyHtml.includes('180 days') && privacyHtml.includes('Analytics Settings'),
+    'Privacy preserves the GA4, consent, 180-day window, and footer Analytics Settings disclosures');
+  assert.ok(!/display advertising (?:remains|is) completely inactive/iu.test(privacyHtml ?? ''), 'Privacy no longer claims display advertising is inactive');
+  assert.ok(termsHtml?.includes('Adsterra') && termsHtml.includes('sandboxed frame'), 'Terms states that banners are served by a third-party network inside sandboxed frames');
+  assert.ok(termsHtml?.includes('third party’s own terms'), 'Terms states that external ad destinations are governed by third-party terms');
+  assert.ok(termsHtml?.includes('click-fraud') && termsHtml.includes('bot traffic') && termsHtml.includes('iframe sandbox protections'),
+    'Terms prohibits click-fraud, bot traffic, and sandbox bypass');
+  assert.ok(termsHtml?.includes('provided for general use') && termsHtml.includes('no purchase is required'), 'Terms keeps the existing free-to-play / as-is game and tool terms');
 
   const arcadeDetail = routeHtml.get('/arcade/pattern-pairs/');
   assert.ok(arcadeDetail, 'representative Arcade detail route is prerendered');
@@ -327,7 +425,7 @@ try {
   assert.ok(guideDetail, 'representative Guide detail route is prerendered');
   assert.ok(guideDetail.indexOf('class="guide-article-body"') < guideDetail.indexOf('data-ad-slot="guides-detail-mid-editorial"'), 'Guide slot is inside the editorial body at a section boundary');
 
-  console.log(`Ad placement static checks passed (${slotCount} approved, inactive slots across ${site.prerenderPages.length} prerender routes; zero live ad-network references; GA4 decoupled and consent-gated; H5 no-op lifecycle verified).`);
+  console.log(`Ad placement static checks passed (${slotCount} active Adsterra slots across ${site.prerenderPages.length} prerender routes; three approved units; sandboxed frames without top-level navigation; zero AdSense/DoubleClick references; GA4 decoupled and consent-gated; H5 no-op lifecycle verified).`);
 } finally {
   await vite.close();
 }

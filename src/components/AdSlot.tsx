@@ -1,31 +1,92 @@
-import type { CSSProperties } from 'react';
-import { AD_SLOT_LAYOUTS, getAdSlotStatus, MONETIZATION_CONFIG } from '../integrations/advertising';
-import type { AdSlotId } from '../integrations/advertising';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
+import {
+  AD_IFRAME_REFERRER_POLICY,
+  AD_IFRAME_SANDBOX,
+  AD_SLOT_LAYOUTS,
+  buildAdsterraIframeDocument,
+  getAdSlotStatus,
+  getAdsterraUnit,
+  MONETIZATION_CONFIG,
+  resolveAdsterraUnit,
+} from '../integrations/advertising';
+import type { AdSlotId, AdsterraUnitId } from '../integrations/advertising';
+
+/**
+ * Gap kept between the measured container and the creative so a narrow column
+ * is never cropped and its padding never produces horizontal overflow.
+ */
+const AD_SLOT_HORIZONTAL_PADDING_PX = 32;
 
 export function AdSlot({ slotId }: { slotId: AdSlotId }) {
   const layout = AD_SLOT_LAYOUTS[slotId];
   const status = getAdSlotStatus();
+  const isActive = status === 'active';
+  const slotRef = useRef<HTMLElement | null>(null);
+  const [unitId, setUnitId] = useState<AdsterraUnitId | null>(null);
   const dimensions = {
     '--ad-slot-height-desktop': `${layout.desktopMinHeight}px`,
     '--ad-slot-height-mobile': `${layout.mobileMinHeight}px`,
   } as CSSProperties;
 
+  useEffect(() => {
+    if (!isActive) return;
+    const slot = slotRef.current;
+    if (!slot || typeof ResizeObserver === 'undefined') return;
+    let measuredUnit: AdsterraUnitId | null = null;
+    const measure = () => {
+      const available = slot.clientWidth - AD_SLOT_HORIZONTAL_PADDING_PX;
+      const nextUnit = resolveAdsterraUnit(layout, available);
+      if (nextUnit === measuredUnit) return;
+      measuredUnit = nextUnit;
+      setUnitId(nextUnit);
+    };
+    measure();
+    // Observe the container, not the window, so a sidebar or column layout
+    // selects the largest creative that actually fits without overflow.
+    const observer = new ResizeObserver(measure);
+    observer.observe(slot);
+    return () => observer.disconnect();
+  }, [isActive, layout]);
+
+  const unit = isActive && unitId ? getAdsterraUnit(unitId) : null;
+  const labelId = `ad-slot-label-${slotId}`;
+
   return (
     <aside
+      ref={slotRef}
       className={`ad-slot ad-slot--${layout.sizeClass} ad-slot--${slotId}`}
-      role="complementary"
-      aria-label="Advertisement"
-      aria-hidden={status === 'inactive'}
+      role={unit ? 'group' : undefined}
+      aria-labelledby={unit ? labelId : undefined}
       data-ad-slot={slotId}
       data-ad-zone={layout.zone}
       data-ad-page-type={layout.pageType}
-      data-ad-status={status}
-      data-ad-enabled={String(status === 'active')}
-      data-ad-network-requests={String(status === 'active' && MONETIZATION_CONFIG.networkRequestsAllowed)}
+      data-ad-status={isActive ? 'active' : 'inactive'}
+      data-ad-enabled={String(isActive)}
+      data-ad-network-requests={String(isActive && MONETIZATION_CONFIG.networkRequestsAllowed)}
+      data-ad-provider={isActive ? 'adsterra' : 'none'}
+      data-ad-unit={unit?.size}
+      data-ad-frame-sandbox={unit ? AD_IFRAME_SANDBOX : undefined}
       data-ad-label="Advertisement"
       style={dimensions}
     >
-      <span className="ad-slot__label" aria-hidden="true">Advertisements</span>
+      <span className="ad-slot__label" id={labelId}>Advertisement</span>
+      {unit && (
+        <iframe
+          key={unit.size}
+          className="ad-slot__frame"
+          title="Advertisement"
+          width={unit.width}
+          height={unit.height}
+          srcDoc={buildAdsterraIframeDocument(unit)}
+          sandbox={AD_IFRAME_SANDBOX}
+          referrerPolicy={AD_IFRAME_REFERRER_POLICY}
+          loading="lazy"
+          scrolling="no"
+          data-ad-frame={unit.size}
+          data-ad-frame-host={MONETIZATION_CONFIG.adsterra.deliveryHost}
+          data-ad-frame-top-navigation="denied"
+        />
+      )}
     </aside>
   );
 }
