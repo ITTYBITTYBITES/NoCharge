@@ -153,7 +153,19 @@ try {
         page.on('console', (message) => {
           if (message.type() === 'error') consoleErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, message: message.text() });
         });
-        page.on('requestfailed', (request) => requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: request.url(), error: request.failure()?.errorText ?? 'unknown' }));
+        page.on('requestfailed', (request) => {
+          const errorText = request.failure()?.errorText ?? 'unknown';
+          // Same-origin lazy images cancelled while navigating to the next route are expected aborts.
+          if (
+            errorText === 'net::ERR_ABORTED'
+            && !request.isNavigationRequest()
+            && request.resourceType() === 'image'
+            && request.url().startsWith(origin)
+          ) {
+            return;
+          }
+          requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: request.url(), error: errorText });
+        });
         page.on('response', (response) => {
           if (response.status() >= 400 && response.url().startsWith(origin)) {
             requestErrors.push({ mode: currentMode, viewport: currentViewport, route: currentRoute, event: currentEvent, url: response.url(), error: `HTTP ${response.status()}` });
@@ -644,7 +656,6 @@ await writeFile(path.join(reportDirectory, `${reportStem}.md`), markdown);
 if (failures.length) {
   console.error(`Holiday-theme Playwright QA failed. See ${path.join(reportDirectory, `${reportStem}.md`)}`);
   console.error(JSON.stringify(failures.slice(0, 5), null, 2));
-  console.log(`::error title=HolidayQAFailure::${JSON.stringify({ checks: report.checks, failures: failures.slice(0, 3) }).slice(0, 3500)}`);
   process.exitCode = 1;
 } else {
   console.log(`Holiday-theme Playwright QA passed: ${routeChecks} route visits, ${modeViewportEventChecks} event/theme/viewport combinations, ${datePreviewChecks} calendar date-preview checks, ${preferenceChecks} preference/preview checks, ${layoutStabilityChecks} stable-layout comparisons, zero page/console/request errors, zero overflow, and zero contrast failures.`);

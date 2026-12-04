@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   resolveInitialConsentState,
   writeStoredConsent,
@@ -33,9 +33,11 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const initial = resolveInitialConsentState(Date.now());
     syncAnalyticsConsent(initial.accepted);
-    setAnalyticsAccepted(initial.accepted);
-    setBannerVisible(initial.showBanner);
-    setMounted(true);
+    startTransition(() => {
+      setAnalyticsAccepted(initial.accepted);
+      setBannerVisible(initial.showBanner);
+      setMounted(true);
+    });
   }, []);
 
   const acceptAnalytics = useCallback(() => {
@@ -60,17 +62,20 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     setBannerVisible(false);
   }, [analyticsAccepted]);
 
+  const value = useMemo<ConsentContextValue>(
+    () => ({
+      mounted,
+      analyticsAccepted,
+      bannerVisible,
+      acceptAnalytics,
+      declineAnalytics,
+      toggleAnalytics,
+    }),
+    [mounted, analyticsAccepted, bannerVisible, acceptAnalytics, declineAnalytics, toggleAnalytics],
+  );
+
   return (
-    <ConsentContext.Provider
-      value={{
-        mounted,
-        analyticsAccepted,
-        bannerVisible,
-        acceptAnalytics,
-        declineAnalytics,
-        toggleAnalytics,
-      }}
-    >
+    <ConsentContext.Provider value={value}>
       {children}
     </ConsentContext.Provider>
   );

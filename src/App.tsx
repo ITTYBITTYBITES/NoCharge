@@ -236,9 +236,31 @@ function RouteScrollManager() {
   return null;
 }
 
-function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
+function AnalyticsPageTracker({
+  pageSEO,
+  resolvedSeoPath,
+  hasClientNavigated,
+}: {
+  pageSEO: PageSEO | null;
+  resolvedSeoPath: string | null;
+  hasClientNavigated: boolean;
+}) {
   const location = useLocation();
   const { analyticsAccepted } = useConsent();
+
+  useEffect(() => {
+    if (!analyticsAccepted) return;
+    if (hasClientNavigated && resolvedSeoPath !== location.pathname) return;
+    const pagePath = `${location.pathname}${location.search}`;
+    const pageTitle = resolvedSeoPath === location.pathname && pageSEO ? pageSEO.title : document.title;
+    trackPageView(pagePath, pageTitle);
+  }, [analyticsAccepted, hasClientNavigated, location.pathname, location.search, pageSEO, resolvedSeoPath]);
+
+  return null;
+}
+
+function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
+  const location = useLocation();
   const initialPath = useRef(location.pathname);
   const hasClientNavigated = useRef(false);
   const [pageSEO, setPageSEO] = useState<PageSEO | null>(null);
@@ -260,18 +282,16 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
   }, [location.pathname]);
   usePageSEO(pageSEO);
 
-  useEffect(() => {
-    if (!analyticsAccepted) return;
-    if (hasClientNavigated.current && resolvedSeoPath !== location.pathname) return;
-    const pagePath = `${location.pathname}${location.search}`;
-    const pageTitle = resolvedSeoPath === location.pathname && pageSEO ? pageSEO.title : document.title;
-    trackPageView(pagePath, pageTitle);
-  }, [analyticsAccepted, location.pathname, location.search, pageSEO, resolvedSeoPath]);
-
   const page = (routeId: PageRouteId) => <RoutedPage routeId={routeId} pageComponents={pageComponents} />;
 
   return (
-    <Routes>
+    <>
+      <AnalyticsPageTracker
+        pageSEO={pageSEO}
+        resolvedSeoPath={resolvedSeoPath}
+        hasClientNavigated={hasClientNavigated.current}
+      />
+      <Routes>
       <Route path="/" element={page('home')} />
       <Route path="/arcade/" element={page('arcadeHub')} />
       <Route path="/experiences/" element={page('experiencesHub')} />
@@ -300,7 +320,8 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/privacy/:appSlug/" element={page('appLegal')} />
       <Route path="/terms/:appSlug/" element={page('appLegal')} />
       <Route path="*" element={page('notFound')} />
-    </Routes>
+      </Routes>
+    </>
   );
 }
 
