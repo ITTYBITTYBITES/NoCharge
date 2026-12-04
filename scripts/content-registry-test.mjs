@@ -320,7 +320,8 @@ try {
   assert.ok(privacyHtml.includes('optional call sign') && privacyHtml.includes('does not send those values to a NoCharge game service'), 'Privacy describes local-only BRC game data');
   assert.ok(privacyHtml.includes('Twenty Forty-Eight stores its best score and highest tile'), 'Privacy discloses local game records');
   assert.ok(privacyHtml.includes('does not operate a server-side database for Arcade play or tool entries'), 'Privacy states the no-account/no-game-database boundary');
-  assert.ok(privacyHtml.includes('no configured third-party analytics provider') && privacyHtml.includes('no unsolicited third-party request when a page is opened'), 'Privacy discloses zero configured analytics and no third-party page-load request');
+  assert.ok(privacyHtml.includes('G-GYQ8TEM6DS') && privacyHtml.includes('nocharge:consent') && privacyHtml.includes('180 days') && privacyHtml.includes('Analytics Settings'), 'Privacy discloses consent-gated GA4, region-aware defaults, 180-day decline expiration, and footer opt-out');
+  assert.ok(privacyHtml.includes('AdSense and H5 Games Ads placements and adapters remain dormant'), 'Privacy discloses that display ads remain dormant');
   assert.ok(!privacyHtml.includes('/shop/') && !privacyHtml.includes('store.nocharge.net') && privacyHtml.includes('Google Play') && privacyHtml.includes('itch.io') && privacyHtml.includes('YouTube player is created only after you press its Play button'), 'Privacy describes click-only Experience destinations without store references');
   assert.ok(!/incomplete|scaffold|approved source text is still required|review-required/iu.test(privacyHtml), 'Privacy contains no obsolete placeholder or review wording');
   assert.equal(site.getPageSEO('/privacy/').robots, 'index,follow', 'Privacy is approved for indexing');

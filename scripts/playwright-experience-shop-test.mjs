@@ -381,6 +381,7 @@ try {
         try {
           localStorage.setItem('nocharge-theme', theme);
           localStorage.setItem('nocharge-seasonal-mode', 'auto');
+          localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
         } catch { /* Explicit root assertions below report a preference mismatch. */ }
       }, mode);
       const page = await context.newPage();

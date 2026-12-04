@@ -5,6 +5,8 @@ import { SiteLayout } from './layouts/SiteLayout';
 import { usePageSEO } from './seo/usePageSEO';
 import { loadArticle } from './content/articleContent';
 import { loadSetupArticle } from './content/setupContent';
+import { useConsent } from './theme/ConsentProvider';
+import { trackPageView } from './integrations/analytics';
 
 export type PageRouteId =
   | 'home'
@@ -236,21 +238,35 @@ function RouteScrollManager() {
 
 function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
   const location = useLocation();
+  const { analyticsAccepted } = useConsent();
   const initialPath = useRef(location.pathname);
+  const hasClientNavigated = useRef(false);
   const [pageSEO, setPageSEO] = useState<PageSEO | null>(null);
+  const [resolvedSeoPath, setResolvedSeoPath] = useState<string | null>(null);
 
   // Static HTML already has its final SEO metadata. Load the larger metadata
   // module only after client navigation, not during the initial route load.
   useEffect(() => {
-    if (initialPath.current === location.pathname) return;
+    if (initialPath.current === location.pathname && !hasClientNavigated.current) return;
+    hasClientNavigated.current = true;
     initialPath.current = location.pathname;
     let cancelled = false;
     void import('./site').then(({ getPageSEO }) => {
-      if (!cancelled) setPageSEO(getPageSEO(location.pathname));
+      if (cancelled) return;
+      setPageSEO(getPageSEO(location.pathname));
+      setResolvedSeoPath(location.pathname);
     });
     return () => { cancelled = true; };
   }, [location.pathname]);
   usePageSEO(pageSEO);
+
+  useEffect(() => {
+    if (!analyticsAccepted) return;
+    if (hasClientNavigated.current && resolvedSeoPath !== location.pathname) return;
+    const pagePath = `${location.pathname}${location.search}`;
+    const pageTitle = resolvedSeoPath === location.pathname && pageSEO ? pageSEO.title : document.title;
+    trackPageView(pagePath, pageTitle);
+  }, [analyticsAccepted, location.pathname, location.search, pageSEO, resolvedSeoPath]);
 
   const page = (routeId: PageRouteId) => <RoutedPage routeId={routeId} pageComponents={pageComponents} />;
 

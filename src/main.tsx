@@ -5,6 +5,7 @@ import { App, preloadPageForPath } from './App';
 import type { PageComponents } from './App';
 import { ThemeProvider } from './theme/ThemeProvider';
 import { SeasonalThemeProvider } from './theme/SeasonalThemeProvider';
+import { ConsentProvider } from './theme/ConsentProvider';
 import './design-system/tokens.css';
 import './theme/event-palettes.css';
 import './styles.css';
@@ -25,9 +26,11 @@ function applicationTree(pageComponents?: PageComponents) {
     <React.StrictMode>
       <ThemeProvider>
         <SeasonalThemeProvider>
-          <BrowserRouter basename={import.meta.env.BASE_URL}>
-            <App pageComponents={pageComponents} />
-          </BrowserRouter>
+          <ConsentProvider>
+            <BrowserRouter basename={import.meta.env.BASE_URL}>
+              <App pageComponents={pageComponents} />
+            </BrowserRouter>
+          </ConsentProvider>
         </SeasonalThemeProvider>
       </ThemeProvider>
     </React.StrictMode>

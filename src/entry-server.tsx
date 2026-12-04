@@ -4,6 +4,7 @@ import { App, pageRouteIdForPath } from './App';
 import type { PageRouteId, ServerPageComponents } from './App';
 import { ThemeProvider } from './theme/ThemeProvider';
 import { SeasonalThemeProvider } from './theme/SeasonalThemeProvider';
+import { ConsentProvider } from './theme/ConsentProvider';
 
 async function serverPageComponentsFor(routeId: PageRouteId, pathname: string): Promise<ServerPageComponents> {
   switch (routeId) {
@@ -79,9 +80,11 @@ export async function render(url: string): Promise<string> {
   return renderToString(
     <ThemeProvider>
       <SeasonalThemeProvider>
-        <StaticRouter basename={normalizedBase} location={location}>
-          <App pageComponents={pageComponents} />
-        </StaticRouter>
+        <ConsentProvider>
+          <StaticRouter basename={normalizedBase} location={location}>
+            <App pageComponents={pageComponents} />
+          </StaticRouter>
+        </ConsentProvider>
       </SeasonalThemeProvider>
     </ThemeProvider>,
   );

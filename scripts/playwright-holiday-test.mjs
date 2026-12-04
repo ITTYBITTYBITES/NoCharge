@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { stubGa4Network } from './ga4-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -131,6 +132,7 @@ try {
           timezoneId: 'America/New_York',
           reducedMotion: 'reduce',
         });
+        await stubGa4Network(context);
         await context.addInitScript((theme) => {
           try {
             localStorage.setItem('nocharge-theme', theme);
@@ -409,6 +411,7 @@ try {
   // Exercise the independent saved seasonal preference, preview fallbacks,
   // primary-mode independence, and persistence in a real production browser.
   const preferenceContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark', timezoneId: 'America/New_York', reducedMotion: 'reduce' });
+  await stubGa4Network(preferenceContext);
   await preferenceContext.addInitScript(() => {
     try {
       if (localStorage.getItem('nocharge-theme') === null) localStorage.setItem('nocharge-theme', 'dark');

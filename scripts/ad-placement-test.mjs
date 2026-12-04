@@ -52,16 +52,19 @@ async function collectFiles(directory) {
   return nested.flat();
 }
 
-const blockedNetworkPatterns = [
+const blockedAdNetworkPatterns = [
   /adsbygoogle/i,
   /googlesyndication/i,
   /doubleclick\.net/i,
   /googleadservices/i,
+  /ca-pub-[\da-z-]+/i,
+];
+
+const blockedStaticAnalyticsPatterns = [
   /googletagmanager/i,
   /google-analytics/i,
   /analytics\.js/i,
   /gtag\/(?:js|js\?)/i,
-  /ca-pub-[\da-z-]+/i,
 ];
 
 try {
@@ -254,8 +257,11 @@ try {
       slotCount += 1;
     }
 
-    for (const pattern of blockedNetworkPatterns) {
-      assert.ok(!pattern.test(html), `${route} contains no live ad/tracking endpoint or publisher ID (${pattern})`);
+    for (const pattern of blockedAdNetworkPatterns) {
+      assert.ok(!pattern.test(html), `${route} contains no live ad endpoint or publisher ID (${pattern})`);
+    }
+    for (const pattern of blockedStaticAnalyticsPatterns) {
+      assert.ok(!pattern.test(html), `${route} contains no static unsolicited analytics tag (${pattern})`);
     }
     const scriptSources = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/giu)].map((match) => match[1]);
     for (const source of scriptSources) {
@@ -282,12 +288,15 @@ try {
 
   const bundleFiles = (await collectFiles(path.join(dist, 'assets'))).filter((file) => /\.js$/u.test(file));
   assert.ok(bundleFiles.length > 0, 'production build has JavaScript bundles to inspect for dormant vendor code');
+  let combinedBundle = '';
   for (const bundleFile of bundleFiles) {
     const bundle = await readFile(bundleFile, 'utf8');
-    for (const pattern of blockedNetworkPatterns) {
-      assert.ok(!pattern.test(bundle), `${path.relative(dist, bundleFile)} contains no live ad/analytics endpoint or publisher ID (${pattern})`);
+    combinedBundle += `\n${bundle}`;
+    for (const pattern of blockedAdNetworkPatterns) {
+      assert.ok(!pattern.test(bundle), `${path.relative(dist, bundleFile)} contains no live ad endpoint or publisher ID (${pattern})`);
     }
   }
+  assert.ok(combinedBundle.includes('G-GYQ8TEM6DS') && combinedBundle.includes('nocharge:consent'), 'production bundles carry consent-gated GA4 decoupled from disabled ad networks');
 
   const notFound = routeHtml.get('/__404__/');
   assert.ok(notFound && !notFound.includes('data-ad-slot='), 'the 404 page has no ad slot');
@@ -318,7 +327,7 @@ try {
   assert.ok(guideDetail, 'representative Guide detail route is prerendered');
   assert.ok(guideDetail.indexOf('class="guide-article-body"') < guideDetail.indexOf('data-ad-slot="guides-detail-mid-editorial"'), 'Guide slot is inside the editorial body at a section boundary');
 
-  console.log(`Ad placement static checks passed (${slotCount} approved, inactive slots across ${site.prerenderPages.length} prerender routes; zero live ad/tracking references; H5 no-op lifecycle verified).`);
+  console.log(`Ad placement static checks passed (${slotCount} approved, inactive slots across ${site.prerenderPages.length} prerender routes; zero live ad-network references; GA4 decoupled and consent-gated; H5 no-op lifecycle verified).`);
 } finally {
   await vite.close();
 }

@@ -9,7 +9,8 @@ const origin = `http://127.0.0.1:${address.port}`;
 let browser;
 try {
   browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
-  const page = await browser.newPage();
+  const context = await browser.newContext({ timezoneId: 'UTC' });
+  const page = await context.newPage();
   const external = [];
   const errors = [];
   page.on('request', (request) => { if (new URL(request.url()).origin !== origin) external.push(request.url()); });

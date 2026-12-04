@@ -5,4 +5,5 @@ interface ImportMetaEnv {
   readonly VITE_ADS_ENABLED?: string;
   readonly VITE_H5_ADS_ENABLED?: string;
   readonly VITE_BASE_PATH?: string;
+  readonly VITE_GA_ID?: string;
 }

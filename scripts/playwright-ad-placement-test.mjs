@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { stubGa4Network } from './ga4-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -30,10 +31,6 @@ const blockedNetworkPatterns = [
   /googlesyndication/i,
   /doubleclick\.net/i,
   /googleadservices/i,
-  /googletagmanager/i,
-  /google-analytics/i,
-  /analytics\.js/i,
-  /gtag\/(?:js|js\?)/i,
   /ca-pub-[\da-z-]+/i,
 ];
 
@@ -254,6 +251,7 @@ try {
         try {
           localStorage.setItem('nocharge-theme', theme);
           localStorage.setItem('nocharge-seasonal-mode', 'auto');
+          localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
         } catch { /* The checks below expose any preference/bootstrap mismatch. */ }
       }, mode);
       const page = await context.newPage();
@@ -351,10 +349,29 @@ try {
     }
   }
 
-  assert.deepEqual(blockedAdRequests, [], 'the browser makes zero requests to known ad or analytics endpoints');
-  assert.deepEqual(externalRequests, [], 'the browser makes zero third-party network requests');
+  assert.deepEqual(blockedAdRequests, [], 'the browser makes zero requests to known ad network endpoints');
+  assert.deepEqual(externalRequests, [], 'with analytics declined, the browser makes zero third-party network requests');
   assert.deepEqual(failedRequests, [], 'placement and detail visits have no failed requests');
   assert.deepEqual(pageErrors, [], 'placement and detail visits have no uncaught page errors');
+
+  // Verify GA4 is cleanly decoupled from disabled ads: a US visitor loads GA4 while ads remain strictly inactive.
+  const gaContext = await browser.newContext({
+    viewport: { width: 1440, height: 1000 },
+    timezoneId: 'America/New_York',
+    locale: 'en-US',
+  });
+  const gaDecoupledRequests = [];
+  await stubGa4Network(gaContext, (url) => gaDecoupledRequests.push(url));
+  const gaPage = await gaContext.newPage();
+  const gaAdRequests = [];
+  gaPage.on('request', (request) => {
+    if (requestIsBlockedAd(request.url())) gaAdRequests.push(request.url());
+  });
+  await gaPage.goto(urlWithEvent('/', 'halloween'), { waitUntil: 'networkidle' });
+  assert.ok(gaDecoupledRequests.some((url) => url.includes('G-GYQ8TEM6DS')), 'GA4 G-GYQ8TEM6DS loads for opted-in/US visitors');
+  assert.deepEqual(gaAdRequests, [], 'AdSense and H5 ad endpoints remain strictly blocked even when GA4 is active');
+  assert.equal(await gaPage.locator('[data-ad-slot="home-footer"]').getAttribute('data-ad-status'), 'inactive', 'ad slot stays inactive when GA4 is active');
+  await gaContext.close();
   assert.ok(arcadeSeparationMeasurements.length > 0, 'Arcade spacing was measured on every published game route');
   const minimumArcadeSeparationPx = Math.min(...arcadeSeparationMeasurements.map(({ separationPx }) => separationPx));
 
