@@ -239,22 +239,29 @@ function RouteScrollManager() {
 function AnalyticsPageTracker({
   pageSEO,
   resolvedSeoPath,
-  hasClientNavigated,
 }: {
   pageSEO: PageSEO | null;
   resolvedSeoPath: string | null;
-  hasClientNavigated: boolean;
 }) {
   const location = useLocation();
   const { analyticsAccepted } = useConsent();
+  const initialPath = useRef(location.pathname);
+  const hasNavigated = useRef(false);
+
+  if (location.pathname !== initialPath.current) {
+    hasNavigated.current = true;
+  }
 
   useEffect(() => {
     if (!analyticsAccepted) return;
-    if (hasClientNavigated && resolvedSeoPath !== location.pathname) return;
     const pagePath = `${location.pathname}${location.search}`;
-    const pageTitle = resolvedSeoPath === location.pathname && pageSEO ? pageSEO.title : document.title;
-    trackPageView(pagePath, pageTitle);
-  }, [analyticsAccepted, hasClientNavigated, location.pathname, location.search, pageSEO, resolvedSeoPath]);
+    if (!hasNavigated.current) {
+      trackPageView(pagePath, document.title);
+      return;
+    }
+    if (resolvedSeoPath !== location.pathname || !pageSEO) return;
+    trackPageView(pagePath, pageSEO.title);
+  }, [analyticsAccepted, location.pathname, location.search, pageSEO, resolvedSeoPath]);
 
   return null;
 }
@@ -289,7 +296,6 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <AnalyticsPageTracker
         pageSEO={pageSEO}
         resolvedSeoPath={resolvedSeoPath}
-        hasClientNavigated={hasClientNavigated.current}
       />
       <Routes>
       <Route path="/" element={page('home')} />
