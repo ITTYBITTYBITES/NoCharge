@@ -137,6 +137,7 @@ try {
           try {
             localStorage.setItem('nocharge-theme', theme);
             localStorage.setItem('nocharge-seasonal-mode', 'auto');
+            localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
           } catch {
             // Page assertions will expose a storage/bootstrap mismatch if blocked.
           }

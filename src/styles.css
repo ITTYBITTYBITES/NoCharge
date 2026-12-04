@@ -3581,7 +3581,9 @@ svg { display: block; }
 .footer-analytics-toggle {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
+  max-width: 100%;
   min-height: 32px;
   margin-top: 2px;
   padding: 4px 10px;
