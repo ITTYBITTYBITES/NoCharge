@@ -37,10 +37,13 @@ const baseRoutes = [
 ];
 const prerenderedRoutes = [...new Set(await collectPrerenderedRoutes(dist))].sort();
 assert.equal(prerenderedRoutes.length, 353, 'the production build contains all 353 prerendered HTML routes');
+const toolEmbedRoutes = prerenderedRoutes.filter((route) => /^\/tools\/[^/]+\/embed\/$/u.test(route));
+assert.equal(toolEmbedRoutes.length, 18, 'all tool embed documents are verified by their dedicated responsive browser test');
+const themeMatrixPrerenderedRoutes = prerenderedRoutes.filter((route) => !toolEmbedRoutes.includes(route));
 const sitemapAndBaseRoutes = new Set([...baseRoutes, ...sitemapRoutes]);
-const noindexPrerenderedRoutes = prerenderedRoutes.filter((route) => !sitemapAndBaseRoutes.has(route));
+const noindexPrerenderedRoutes = themeMatrixPrerenderedRoutes.filter((route) => !sitemapAndBaseRoutes.has(route));
 const allRoutes = [...new Set([...baseRoutes, ...sitemapRoutes, ...noindexPrerenderedRoutes])];
-assert.equal(allRoutes.length, 353, 'the holiday matrix inventory includes all 353 prerendered routes, including noindex routes');
+assert.equal(allRoutes.length, 335, 'the site-wide holiday matrix covers 335 standard routes; tool embeds have dedicated responsive coverage');
 assert.ok([...baseRoutes, ...sitemapRoutes].every((route) => prerenderedRoutes.includes(route)),
   'all required base and sitemap URLs exist in the prerendered route inventory');
 
@@ -100,7 +103,7 @@ const checks = {
   visibleTextContrastFailures: sumCheck('visibleTextContrastFailures'),
   minimumContrastRatio: 4.5,
 };
-assert.equal(checks.routeChecks, routeVisitCount, 'aggregate route visits equal 353 routes × 16 palettes × two modes × two viewports');
+assert.equal(checks.routeChecks, routeVisitCount, 'aggregate route visits equal 335 standard routes × 16 palettes × two modes × two viewports');
 if (checks.pageErrors || checks.consoleErrors || checks.requestErrors || checks.horizontalOverflowFailures || checks.visibleTextContrastFailures) {
   failures.push({ message: 'At least one aggregate browser, request, overflow, or contrast check failed.' });
 }
@@ -196,7 +199,7 @@ const markdown = [
   '',
   '## Result details',
   '',
-  `The full machine-readable result is <code>${outputStem}.json</code>. ${report.result === 'PASS' ? 'All requested Playwright matrix checks passed across all 353 routes and 16 seasonal palettes.' : 'See its failures array and the per-batch reports for diagnostics.'}`,
+  `The full machine-readable result is <code>${outputStem}.json</code>. ${report.result === 'PASS' ? 'All requested Playwright matrix checks passed across all 335 standard routes and 16 seasonal palettes.' : 'See its failures array and the per-batch reports for diagnostics.'}`,
 ].join('\n');
 await writeFile(path.join(reportDirectory, `${outputStem}.md`), markdown);
 

@@ -38,7 +38,7 @@ try {
     const adNetworkRequests = [];
     const pageErrors = [];
     page.on('request', (request) => {
-      if (/(?:bauval\\.org|adsterra\\.com|highperformanceformat\\.com)/iu.test(request.url())) adNetworkRequests.push(request.url());
+      if (/(?:bauval\.org|adsterra\.com|highperformanceformat\.com)/iu.test(request.url())) adNetworkRequests.push(request.url());
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
     await page.route('**/*', async (route) => {
