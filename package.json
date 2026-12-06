@@ -21,7 +21,7 @@
     "test:analytics-browser": "node scripts/playwright-analytics-test.mjs",
     "test:experience-shop": "node scripts/experience-shop-test.mjs",
     "test:experience-shop-browser": "node scripts/playwright-experience-shop-test.mjs",
-    "test:content-browser": "node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:ads-placement-browser && npm run test:analytics-browser && npm run test:experience-shop-browser",
+    "test:content-browser": "node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:ads-placement-browser && npm run test:analytics-browser && npm run test:experience-shop-browser && npm run test:embed-support-browser",
     "test:playwright": "node scripts/playwright-holiday-test.mjs",
     "test:theme-state-browser": "node scripts/playwright-theme-state-test.mjs",
     "test:ambient-mixer": "node scripts/ambient-mixer-test.mjs",
