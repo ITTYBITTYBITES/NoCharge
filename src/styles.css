@@ -3656,3 +3656,21 @@ svg { display: block; }
 @media (max-width: 360px) {
   .tool-embed-page .interactive-module { padding-inline: 8px; }
 }
+
+/* Tool discovery: category anchors remain visible on both narrow and wide screens. */
+.tool-category-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; }
+.tool-category-nav a { border: 1px solid currentColor; border-radius: 999px; padding: .45rem .85rem; }
+.tool-category-group { margin-block: 2.5rem; scroll-margin-top: 6rem; }
+.tool-category-group > p { margin-bottom: 1rem; }
+.tool-use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-block: 1.5rem; }
+.tool-use-grid > div { border: 1px solid var(--border, currentColor); border-radius: 1rem; padding: 1.25rem; }
+.tool-discovery li { margin-block: .65rem; }
+.new-tool { display: grid; gap: 1rem; min-width: 0; }
+.new-tool label { display: grid; gap: .35rem; max-width: 36rem; }
+.new-tool input:not([type=checkbox]), .new-tool select, .new-tool textarea { width: 100%; max-width: 100%; }
+.new-tool__result { font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.screen-preview { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+.screen-preview div { display: grid; place-items: center; width: min(100%, 13rem); max-height: 13rem; padding: .5rem; border: 2px solid currentColor; overflow: hidden; }
+.bracket-match { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .6rem; border: 1px solid currentColor; margin-block: .5rem; }
+.bracket-match button { padding: .5rem; }
+.bracket-match button[aria-pressed=true] { outline: 3px solid currentColor; }

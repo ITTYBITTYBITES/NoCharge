@@ -12,6 +12,7 @@ import { guideArticles, toolEntries } from './entries';
 import { CONTENT_SECTIONS } from './sections';
 import { arcadeBatchEntries } from './arcade-batch';
 import { phase4cArcadeEntries } from './arcade-phase4c';
+import { newToolEntries } from './new-tools';
 import { phase3bToolEntries } from './phase3b-tools';
 import { applicationIdentityAssets } from '../assets/applicationIdentityRegistry';
 
@@ -581,6 +582,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
   },
   ...toolEntries,
   ...phase3bToolEntries,
+  ...newToolEntries,
   ...guideArticles,
 ];
 
