@@ -3633,3 +3633,26 @@ svg { display: block; }
     padding: 6px 12px;
   }
 }
+
+/* Isolated, responsive tool surfaces served at /tools/:slug/embed/. */
+.site-shell--embed { min-height: 100vh; min-height: 100svh; }
+.site-shell--embed .site-main { display: flex; min-height: 100vh; min-height: 100svh; }
+.tool-embed-page { position: relative; width: 100%; min-width: 0; min-height: 100vh; min-height: 100svh; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.tool-embed-page .interactive-viewport { width: 100%; min-width: 0; margin: 0; }
+.tool-embed-page .interactive-module { min-width: 0; min-height: 100vh; min-height: 100svh; padding: 16px 16px 68px; border: 0; border-radius: 0; }
+.tool-embed-page :is(input, select, textarea, button) { max-width: 100%; }
+.tool-embed-watermark { position: fixed; z-index: 30; right: 10px; bottom: 10px; display: inline-flex; align-items: center; min-height: 30px; padding: 5px 10px; border: 1px solid var(--border-medium); border-radius: 999px; background: color-mix(in srgb, var(--paper-strong) 94%, transparent); color: var(--text-secondary); box-shadow: 0 3px 14px rgba(0, 0, 0, .12); font-size: 10px; font-weight: 750; line-height: 1.2; opacity: .86; pointer-events: auto; }
+.tool-embed-watermark:hover, .tool-embed-watermark:focus-visible { color: var(--ink); opacity: 1; }
+.tool-embed-instructions { display: grid; max-width: 780px; gap: 12px; margin: 30px auto 0; padding: 22px; border: 1px solid var(--border-soft); border-radius: 16px; background: var(--surface-muted); }
+.tool-embed-instructions h2 { margin: 0; font-size: clamp(22px, 3vw, 29px); line-height: 1.15; letter-spacing: -.045em; }
+.tool-embed-instructions > div > p:last-child { margin: 7px 0 0; color: var(--text-secondary); font-size: 13px; line-height: 1.65; }
+.tool-embed-instructions__code { max-width: 100%; margin: 0; padding: 13px; overflow-wrap: anywhere; white-space: pre-wrap; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface-inset); color: var(--text-secondary); font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tool-embed-instructions .button { justify-self: start; cursor: pointer; }
+.tool-embed-instructions__hint { min-height: 18px; margin: -5px 0 0; color: var(--text-muted); font-size: 11px; }
+@media (max-width: 680px) {
+  .tool-embed-page .interactive-module { padding: 12px 12px 68px; }
+  .tool-embed-instructions { margin-top: 22px; padding: 16px; }
+}
+@media (max-width: 360px) {
+  .tool-embed-page .interactive-module { padding-inline: 8px; }
+}

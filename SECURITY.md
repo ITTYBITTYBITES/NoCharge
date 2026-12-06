@@ -14,7 +14,7 @@ The V2 source and generated output were audited for external scripts, frames, ne
 - **YouTube click-to-load embeds:** `https://www.youtube-nocookie.com/embed/...` is loaded only after an explicit Play click; the app does not directly reference `www.youtube.com` or `i.ytimg.com` thumbnails.
 - **AdSense / H5 Games Ads / CMP / affiliate runtime:** AdSense and H5 Games Ads placements and adapters remain inactive in V2 (`VITE_ADS_ENABLED=false`, `VITE_H5_ADS_ENABLED=false`) and are hard-locked in `src/integrations/advertising.ts`. Retired affiliate scripts remain absent, apart from the optional Amazon Associates links described on `/advertising/`.
 
-The app has inline executable boot scripts and inline style attributes, and the site-wide `<meta http-equiv="Content-Security-Policy">` in `index.html` records the static baseline. A strict edge CSP must allow the current inline scripts (prefer build-specific hashes) and inline styles, allow the GA4 and Adsterra hosts above when those features are active, and allow only the direct YouTube frame host.
+The app has inline executable boot scripts and inline style attributes. `index.html` does **not** contain a CSP meta tag: the enforced policy is owned by the Cloudflare response headers. A strict edge CSP must allow the current inline scripts (prefer build-specific hashes) and inline styles, allow the GA4 and Adsterra hosts above when those features are active, and allow only the direct YouTube frame host on ordinary site pages.
 
 ## Response headers and hosting boundary
 
@@ -30,5 +30,18 @@ frame-src: 'self' https://www.youtube-nocookie.com https://bauval.org https://*.
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
 ```
+
+### Third-party tool embeds (owner action at the edge)
+
+Published tools expose a dedicated, prerendered embed document at the exact route pattern **`/tools/<slug>/embed/`** (for example, `/tools/word-counter/embed/`). The regular canonical page remains `/tools/<slug>/`; `?embed=1` is not the supported embed mode. Embed documents render the interactive tool only, omit site chrome, documentation, consent UI, and every `<AdSlot>`, and show a bottom-right “Powered by NoCharge” link to the canonical tool page. The embed routes are `noindex` and canonicalize to their regular tool page.
+
+The current Cloudflare `nocharge-headers` Worker sends `X-Frame-Options: DENY` site-wide. To enable third-party embeds, create a **more-specific response-header exception matching `/tools/*/embed/` only** (including nested path matches in your Cloudflare rule syntax):
+
+- Remove/unset `X-Frame-Options` on matching embed responses only. Do not remove it from the ordinary `/tools/<slug>/` pages or any other path; those continue to send `X-Frame-Options: DENY`.
+- In the effective `Content-Security-Policy` on matching embed responses, set `frame-ancestors https:` to allow HTTPS parent sites. If HTTP parents are intentionally required, use `frame-ancestors *` instead. Ensure no other simultaneously enforced CSP header carries a more restrictive `frame-ancestors` directive: multiple CSP policies are intersected, not overridden.
+- Keep the existing script, style, connect, image, and frame directives needed by the app. `frame-ancestors` is a response-header directive and cannot be supplied by a CSP meta element.
+- Keep the ordinary-page CSP and `X-Frame-Options: DENY` unchanged for all non-embed paths. Do not use a broad `/tools/*` exception.
+
+Verify response headers from both an ordinary tool URL and an embed URL after deployment. Confirm the ordinary page still denies framing, the embed response has no X-Frame-Options header and has the intended `frame-ancestors`, and actual embeds from an approved external HTTPS test page load without any ad iframe or Adsterra request. This repository cannot change or deploy the separately managed Worker; the exception must be applied by the Cloudflare owner before third-party sites can frame these routes.
 
 No Worker edit or deployment is included in this repository release. Verify the active edge policy and response headers independently before treating them as updated.

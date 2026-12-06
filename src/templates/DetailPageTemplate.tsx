@@ -1,4 +1,4 @@
-import { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
 import { AdaptiveIcon } from '../components/AdaptiveIcon';
@@ -27,7 +27,36 @@ function wordCount(entry: Extract<PublishedCatalogEntry, { kind: 'guide' }>): nu
     .length;
 }
 
-export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) {
+function EmbedInstructions({ slug, title }: { slug: string; title: string }) {
+  const [copied, setCopied] = useState(false);
+  const embedUrl = `https://nocharge.net/tools/${slug}/embed/`;
+  const snippet = `<iframe src="${embedUrl}" title="${title}" width="100%" height="640" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="border:0;max-width:100%;"></iframe>`;
+
+  async function copySnippet() {
+    try {
+      await navigator.clipboard.writeText(snippet);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <section className="tool-embed-instructions" aria-labelledby="tool-embed-title" data-tool-embed-instructions>
+      <div>
+        <p className="eyebrow">Share the utility</p>
+        <h2 id="tool-embed-title">Embed this tool</h2>
+        <p>Paste this snippet into your page. The tool resizes to the iframe width; start with 640px high and increase it if your visitors need more room. The embedded view has no site navigation, documentation, or ads.</p>
+      </div>
+      <pre className="tool-embed-instructions__code"><code>{snippet}</code></pre>
+      <button className="button button--primary" type="button" onClick={() => void copySnippet()}>{copied ? 'Copied iframe code' : 'Copy iframe code'}</button>
+      <p className="tool-embed-instructions__hint" aria-live="polite">{copied ? 'Embed snippet copied to clipboard.' : 'Responsive width: 100%. Suggested height: 640px (adjust for your page). Minimum width: 320px.'}</p>
+    </section>
+  );
+}
+
+export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedCatalogEntry; embed?: boolean }) {
   const section = getSectionDefinition(entry.section);
   const related = getRelatedEntries(entry, 3);
   const published = new Date(`${entry.publishedAt}T12:00:00Z`);
@@ -44,6 +73,15 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
       h5AdsEligible: true,
     });
   }, [entry.id, entry.status, isArcadeGame]);
+
+  if (embed && entry.kind === 'tool') {
+    return (
+      <article className="tool-embed-page" data-tool-embed-view data-tool-slug={entry.slug} aria-label={entry.title}>
+        <InteractiveModuleSlot moduleId={entry.moduleId} moduleLoader={entry.moduleLoader} title={entry.title} />
+        <a className="tool-embed-watermark" href={`https://nocharge.net/tools/${entry.slug}/`} target="_blank" rel="noopener">Powered by NoCharge</a>
+      </article>
+    );
+  }
 
   return (
     <article
@@ -188,6 +226,7 @@ export function DetailPageTemplate({ entry }: { entry: PublishedCatalogEntry }) 
               ) : (
                 <InteractiveModuleSlot moduleId={entry.moduleId} moduleLoader={entry.moduleLoader} title={entry.title} />
               )}
+              {entry.kind === 'tool' && <EmbedInstructions slug={entry.slug} title={entry.title} />}
               {entry.kind === 'experience' && (
                 <div className="experience-documentation" aria-label={`${entry.title} experience documentation`}>
                   <section className="experience-documentation__section" aria-labelledby="experience-overview-title">

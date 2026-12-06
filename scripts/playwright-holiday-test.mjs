@@ -66,11 +66,11 @@ const publishedSitemapRoutes = [...sitemapHtml.matchAll(/<loc>([^<]+)<\/loc>/gu)
   .map(([, url]) => new URL(url).pathname);
 assert.equal(publishedSitemapRoutes.length, 331, 'the canonical sitemap contains exactly 331 published URLs');
 const prerenderedRoutes = [...new Set(await collectPrerenderedRoutes(dist))].sort();
-assert.equal(prerenderedRoutes.length, 335, 'the production build contains all 335 prerendered HTML routes');
+assert.equal(prerenderedRoutes.length, 353, 'the production build contains all 353 prerendered HTML routes');
 const sitemapAndBaseRoutes = new Set([...baseRoutes, ...publishedSitemapRoutes]);
 const noindexPrerenderedRoutes = prerenderedRoutes.filter((route) => !sitemapAndBaseRoutes.has(route));
 const allRoutes = [...new Set([...baseRoutes, ...publishedSitemapRoutes, ...noindexPrerenderedRoutes])];
-assert.equal(allRoutes.length, 335, 'the holiday matrix covers all 335 prerendered routes, including noindex routes');
+assert.equal(allRoutes.length, 353, 'the holiday matrix covers all 353 prerendered routes, including noindex routes');
 assert.ok([...baseRoutes, ...publishedSitemapRoutes].every((route) => prerenderedRoutes.includes(route)),
   'all required base and sitemap routes exist in the prerendered route inventory');
 let routes = allRoutes;

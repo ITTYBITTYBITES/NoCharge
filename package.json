@@ -15,6 +15,8 @@
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",
     "test:ads-placement": "node scripts/ad-placement-test.mjs",
     "test:ads-placement-browser": "node scripts/playwright-ad-placement-test.mjs",
+    "test:embed-support": "node scripts/ad-placement-test.mjs",
+    "test:embed-support-browser": "node scripts/playwright-embed-support-test.mjs",
     "test:analytics": "node scripts/analytics-consent-test.mjs",
     "test:analytics-browser": "node scripts/playwright-analytics-test.mjs",
     "test:experience-shop": "node scripts/experience-shop-test.mjs",

@@ -10,13 +10,23 @@ Repository code cannot apply Cloudflare dashboard settings. Every item below is 
 
 ## Baseline response headers
 
-- [ ] Add `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, the documented `Permissions-Policy`, `X-Frame-Options: DENY`, and `Cross-Origin-Opener-Policy: same-origin` through a response-header rule.
+- [ ] Add `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, the documented `Permissions-Policy`, `X-Frame-Options: DENY`, and `Cross-Origin-Opener-Policy: same-origin` through a response-header rule. The embed-only exception below must take precedence over the baseline X-Frame-Options rule.
 - [ ] Copy the current edge CSP from [`SECURITY.md`](../SECURITY.md). It must cover both integrations: GA4 (`https://www.googletagmanager.com`, `https://*.google-analytics.com`, `https://*.analytics.google.com`) and Adsterra (`https://bauval.org`, `https://*.bauval.org`, plus `https://*.adsterra.com` / `https://*.highperformanceformat.com` for creative subframes and assets). AdSense/DoubleClick hosts stay omitted while AdSense is disabled.
 - [ ] Keep Adsterra hosts scoped to `script-src`, `connect-src`, `img-src`, and `frame-src` only. Do not add any directive or response header that would allow an ad frame to navigate the top-level document; the in-page sandbox omits `allow-top-navigation` on purpose and the edge policy must not reintroduce it.
 - [ ] Apply that policy as **Content-Security-Policy-Report-Only** first. Collect and review reports; do not weaken directives broadly to silence one request.
 - [ ] Test games, each Adsterra banner without clicking it, the YouTube click-to-load trailer, and analytics both denied and allowed. Confirm gameplay, fonts, artwork, audio, and full screen still work, and confirm a sandboxed banner cannot change or replace the top-level page.
 - [ ] Enforce `Content-Security-Policy` only after the report-only review has no unexplained required-resource blocks.
 - [ ] Do **not** enable Cross-Origin-Embedder-Policy (COEP): third-party advertising and consent frames are not designed for that isolation requirement.
+
+## Third-party tool iframe exception (required owner action)
+
+- [ ] Add a narrowly scoped, higher-priority response-header rule matching **`/tools/*/embed/`** (one published tool slug segment followed by `/embed/`; for example `/tools/word-counter/embed/`). The supported public path is `/tools/<slug>/embed/`; `?embed=1` is not used.
+- [ ] On this embed path only, remove/unset `X-Frame-Options`. Keep `X-Frame-Options: DENY` on `/tools/<slug>/` and every other non-embed response.
+- [ ] On this embed path only, ensure the effective enforced `Content-Security-Policy` includes **`frame-ancestors https:`** to permit HTTPS parent sites. Choose **`frame-ancestors *`** only if HTTP parent sites are intentionally to be allowed too. Preserve the rest of the working app CSP directives.
+- [ ] Check every simultaneously applied/enforced CSP header or rule: CSP policies combine restrictively, so a second policy with `frame-ancestors 'self'` or `'none'` still prevents external framing. `frame-ancestors` must be delivered as a response header; a meta CSP cannot implement this exception.
+- [ ] Do not widen the exception to `/tools/*`, site-wide paths, or ordinary detail pages. Use Cloudflare rule precedence that reliably applies the embed exception after/before the global rule as appropriate.
+- [ ] Verify response headers on an ordinary `/tools/<slug>/` page and its `/tools/<slug>/embed/` counterpart after deployment. The ordinary page must retain DENY; the embed route must omit X-Frame-Options and report the chosen effective `frame-ancestors` directive.
+- [ ] Load an embed from an external HTTPS test page on desktop and mobile. Confirm the tool works, “Powered by NoCharge” links to its canonical page, site chrome/documentation/consent UI are absent, and no Adsterra request or ad iframe occurs. Repository-level checks cannot verify Cloudflare changes; record the live response evidence here.
 
 ## HSTS safety
 

@@ -54,7 +54,7 @@ assert.equal(engines.filter(({ section }) => section === 'arcade').length, 28, '
 assert.equal(engines.filter(({ section }) => section === 'experiences').length, 1, 'Barn Road Chronicles is the one published Experience with a local engine');
 assert.equal(engines.length, 29, 'the audit covers 28 published Arcade engines and one local Experience engine');
 assert.equal(staticExperienceRoutes.length, 4, 'the two Android showcases and two editorial product overviews remain static');
-assert.equal(prerenderPaths.length, 335, 'the engine audit covers the complete 335-route prerender set');
+assert.equal(prerenderPaths.length, 353, 'the engine audit covers the complete 353-route prerender set');
 assert.equal(new Set(prerenderPaths).size, prerenderPaths.length, 'the prerender set has no duplicate route paths');
 
 const assetNames = await readdir(assetsDirectory);
