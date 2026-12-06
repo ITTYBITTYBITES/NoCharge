@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubGa4Network } from './ga4-route-stub.mjs';
-import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
@@ -357,7 +357,13 @@ try {
       page.on('console', (message) => {
         if (message.type() === 'error') consoleErrors.push({ mode, viewport: viewport.name, route: currentRoute, message: message.text() });
       });
-      page.on('requestfailed', (request) => failedRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: request.url(), reason: request.failure()?.errorText ?? 'unknown' }));
+      page.on('requestfailed', (request) => {
+        const reason = request.failure()?.errorText ?? 'unknown';
+        // Navigating away can cancel an already-stubbed ad-frame script. This is
+        // not a failed site request; keep reporting every other failure.
+        if (reason === 'net::ERR_ABORTED' && isAdsterraDeliveryUrl(request.url())) return;
+        failedRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: request.url(), reason });
+      });
 
       for (const route of routes) {
         currentRoute = route.path;
