@@ -27,7 +27,7 @@
     "test:ambient-mixer": "node scripts/ambient-mixer-test.mjs",
     "test:ambient-mixer-browser": "node scripts/playwright-ambient-mixer-test.mjs",
     "test:vertical-slice": "node scripts/vertical-slice-test.mjs",
-    "test": "npm run build && npm run test:calendar && npm run test:ambient-mixer && npm run test:vertical-slice && npm run test:analytics && npm run test:ambient-mixer-browser && node scripts/smoke-test.mjs && npm run test:content && npm run test:edge-headers && npm run test:assets && npm run test:assets-browser && npm run test:content-browser && npm run test:playwright",
+    "test": "node scripts/run-verification.mjs",
     "test:edge-headers": "node scripts/check-edge-headers.mjs",
     "test:edge-headers-unit": "node scripts/edge-header-test.mjs"
   },
