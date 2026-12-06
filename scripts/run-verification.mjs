@@ -5,8 +5,8 @@ import { spawn } from 'node:child_process';
 const commands = [
   ['npm', 'run', 'build'], ['npm', 'run', 'test:calendar'], ['npm', 'run', 'test:ambient-mixer'],
   ['npm', 'run', 'test:vertical-slice'], ['npm', 'run', 'test:analytics'], ['npm', 'run', 'test:ambient-mixer-browser'],
-  ['node', 'scripts/smoke-test.mjs'], ['npm', 'run', 'test:content'], ['npm', 'run', 'test:edge-headers'],
-  ['npm', 'run', 'test:assets'], ['npm', 'run', 'test:assets-browser'], ['npm', 'run', 'test:content-browser'],
+  ['node', 'scripts/smoke-test.mjs'], ['npm', 'run', 'test:content'],
+  ['npm', 'run', 'test:assets'], ['npm', 'run', 'test:assets-browser'], ['npm', 'run', 'test:content-browser'], ['npm', 'run', 'test:edge-headers'],
   ['npm', 'run', 'test:playwright'],
 ];
 for (const [command, ...args] of commands) {
