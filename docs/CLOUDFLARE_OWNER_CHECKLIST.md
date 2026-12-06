@@ -28,7 +28,7 @@ Repository code cannot apply Cloudflare dashboard settings. Every item below is 
 - [ ] Verify response headers on an ordinary `/tools/<slug>/` page and its `/tools/<slug>/embed/` counterpart after deployment. The ordinary page must retain DENY; the embed route must omit X-Frame-Options and report the chosen effective `frame-ancestors` directive.
 - [ ] Load an embed from an external HTTPS test page on desktop and mobile. Confirm the tool works, “Powered by NoCharge” links to its canonical page, site chrome/documentation/consent UI are absent, and no Adsterra request or ad iframe occurs. The CI live-response check covers representative paths, but cannot deploy the Worker or replace this external embedding test; record the live response evidence here.
 
-- [ ] Remove `usb=()` from the separately managed Worker and confirm the deployed `Permissions-Policy` contains no `usb` directive. The CI check on 2026-12-06 observed `camera=(), microphone=(), geolocation=(), payment=(), usb=()` on the live embed. Run `npm run test:edge-headers` against the live edge; the full policy remains managed outside this repository.
+- [ ] Confirm the deployed `Permissions-Policy` contains no `usb` directive. A CI check on 2026-12-06 observed `camera=(), microphone=(), geolocation=(), payment=(), usb=()`; the owner subsequently reported removing `usb=()` from the Worker. Run `npm run test:edge-headers` against the live edge; the full policy remains managed outside this repository.
 
 ## HSTS safety
 
