@@ -273,7 +273,7 @@ export const phase3bToolEntries: readonly ToolItem[] = [
       title: 'Singing Bowl Engine — arrange browser-generated tones | NoCharge Tools',
       description: 'Tune and strike up to sixteen synthesized bowl tones, load three reference presets, and share frequencies in the URL without saving them to storage.',
     },
-    relatedSlugs: ['ambient-mixer', 'a-local-first-workflow-for-browser-tools'],
+    relatedSlugs: ['ambient-mixer', 'a-local-first-workflow-for-browser-tools', 'creator-aspect-ratio-ppi-tempo'],
     assetIconId: 'singing-bowl-tool',
     moduleId: 'singing-bowl-engine',
     moduleLoader: () => import('../modules/tools/SingingBowlEngine'),

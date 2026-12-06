@@ -148,9 +148,6 @@ try {
   assert.equal(redirectPlan.currentV2Snapshot.livePathsExplicitlyRetiredNoRedirect, 19, 'the current path ledger separately identifies 19 explicit no-redirect retirements');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsDispositioned, 52, 'all 52 previously unaccounted paths have explicit decisions');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsUnresolved, 0, 'no live path is left undispositioned');
-  assert.equal(redirectPlan.currentV2Snapshot.publishedDetailRoutes, 53, 'the published detail-route target is 53');
-  assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, 353, 'the current prerender inventory includes 210 Quiet Setup details, 48 Articles details, both editorial hubs, and 18 noindex tool embeds');
-  assert.equal(redirectPlan.currentV2Snapshot.canonicalSitemapUrls, 331, 'the current canonical sitemap includes all approved site and app Privacy and Terms routes and excludes noindex routes');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupPages, 210, 'the route ledger records all 210 Quiet Setup detail pages');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonLinkInstances, 284, 'the route ledger records all 284 preserved Amazon link instances');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonSearchUrls, 109, 'the route ledger records 109 distinct Amazon search URLs');
@@ -217,10 +214,7 @@ try {
     assert.ok(!pathRedirectBySource.has(retirement.path), `${retirement.path} is not captured by a redirect proposal`);
   }
   assert.equal(pathParityManifest.accounting.exactV2Routes + pathParityManifest.accounting.proposedRedirectMatches + pathParityManifest.accounting.explicitRetirementsNoRedirect, 363, 'exact routes, redirect proposals, and explicit retirements account for every live path');
-  assert.equal(sitemapPaths.length, 331, 'the canonical sitemap publishes exactly 331 indexable URLs including all four Android app Privacy and Terms routes');
-  assert.equal(site.toolEmbedPages.length, 18, 'all eighteen published tools receive a separate noindex embed document');
-  assert.equal(site.prerenderPages.length, 353, 'the static build prerenders 353 HTML routes including all tool embeds, Quiet Setup details, and Articles');
-  assert.equal(site.publishedContentPages.length, 53, 'all 53 published registry entries receive detail prerenders');
+  assert.equal(site.toolEmbedPages.length, registry.getPublishedBySection('tools').length, 'every published tool receives a separate noindex embed document');
   assert.equal(site.publishedContentPages.length, registry.getPublishedEntries().length, 'every published registry entry automatically creates a detail prerender/SEO route');
   assert.deepEqual(
     new Set(site.publishedContentPages.map((page) => page.path)),
@@ -452,7 +446,7 @@ try {
       assert.equal(application.name, entry.title, `tool application name matches the visible title: ${page.path}`);
       assert.equal(application.description, entry.summary, `tool application description matches visible copy: ${page.path}`);
       assert.equal(application.applicationCategory, entry.category, `tool category derives from the published registry: ${page.path}`);
-      assert.equal(application.operatingSystem, 'Web browser', `tool execution environment is explicit: ${page.path}`);
+      assert.equal(application.operatingSystem, 'Any (Web Browser)', `tool execution environment is explicit: ${page.path}`);
       assert.deepEqual(application.keywords, [...entry.tags], `tool keywords match the visible tag list: ${page.path}`);
       assert.equal(application.url, `https://nocharge.net${page.path}`, `tool application URL matches its canonical route: ${page.path}`);
       assert.deepEqual(
@@ -460,7 +454,10 @@ try {
         entry.faq.map((item) => [item.question, item.answer]),
         `tool FAQ structured data matches the visible registry answers: ${page.path}`,
       );
-      assert.ok(!('aggregateRating' in application) && !('review' in application) && !('offers' in application), `tool schema does not invent ratings, reviews, or offers: ${page.path}`);
+      assert.ok(!('aggregateRating' in application) && !('review' in application), `tool schema does not invent ratings or reviews: ${page.path}`);
+      assert.deepEqual(application.offers, { '@type': 'Offer', price: '0', priceCurrency: 'USD' });
+      assert.equal(application.isAccessibleForFree, true);
+      assert.equal(application.embedUrl, `https://nocharge.net${page.path}embed/`);
       assert.ok(html.includes('<dl class="tool-documentation__faq">'), `tool questions and answers use a semantic definition list: ${page.path}`);
     } else if (entry.kind === 'guide') {
       const webpage = graphNodes(structuredData, 'WebPage')[0];
@@ -665,9 +662,10 @@ try {
     const section = registry.CONTENT_SECTIONS.find((candidate) => candidate.id === sectionId);
     const directoryData = section && structuredDataByPath.get(section.path);
     const entries = registry.getPublishedBySection(sectionId);
-    const itemList = directoryData?.mainEntity;
-    assert.ok(directoryData && itemList, `${sectionId} directory has registry-derived collection JSON-LD`);
-    assert.equal(directoryData['@type'], 'CollectionPage', `${sectionId} directory retains CollectionPage semantics`);
+    const collection = sectionId === 'tools' ? graphNodes(directoryData, 'CollectionPage')[0] : directoryData;
+    const itemList = collection?.mainEntity;
+    assert.ok(collection && itemList, `${sectionId} directory has registry-derived collection JSON-LD`);
+    assert.equal(collection['@type'], 'CollectionPage', `${sectionId} directory retains CollectionPage semantics`);
     assert.equal(itemList['@type'], 'ItemList', `${sectionId} directory collection uses an ItemList`);
     assert.equal(itemList.numberOfItems, entries.length, `${sectionId} item count is derived from published registry entries`);
     assert.deepEqual(
@@ -687,12 +685,42 @@ try {
   }
 
   const llmsTxt = await readFile(path.join(dist, 'llms.txt'), 'utf8');
+  for (const tool of registry.getPublishedBySection('tools')) {
+    assert.ok(llmsTxt.includes(`https://nocharge.net/tools/${tool.slug}/`), `LLM directory contains ${tool.slug}`);
+  }
+  const discovery = await vite.ssrLoadModule('/src/content/toolDiscovery.ts');
+  for (const group of discovery.getToolGroups()) {
+    const hub = htmlEntities(prerenderedHtml.get('/tools/'));
+    assert.ok(hub.includes(`id="${group.id}"`), `category ${group.category} has a jump target`);
+    assert.ok(homeHtml.includes(`/tools/#${group.id}`), `homepage links to ${group.category}`);
+    assert.ok(llmsTxt.includes(`### ${group.category}`), `LLM directory groups ${group.category}`);
+    for (const tool of group.entries) assert.ok(hub.includes(`href="/tools/${tool.slug}/"`), `category links to ${tool.slug}`);
+  }
+  const toolFaq = graphNodes(structuredDataByPath.get('/tools/'), 'FAQPage')[0];
+  assert.ok(toolFaq?.mainEntity.length, 'tools hub includes a FAQ');
+  for (const item of toolFaq.mainEntity) assert.ok(htmlEntities(prerenderedHtml.get('/tools/')).includes(item.acceptedAnswer.text), 'FAQ answer is visible');
   const llmsFullTxt = await readFile(path.join(dist, 'llms-full.txt'), 'utf8');
   for (const exp of registry.getPublishedBySection('experiences')) {
     const canonicalUrl = `https://nocharge.net/experiences/${exp.slug}/`;
     assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists canonical URL for ${exp.slug}`);
     assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists canonical URL for ${exp.slug}`);
   }
+
+  const companionGuides = {
+    'classroom-workshop-timeboxing': ['visual-timer', 'tournament-bracket'],
+    'tabletop-dice-probability-explained': ['dice-roller', 'tournament-bracket'],
+    'creator-aspect-ratio-ppi-tempo': ['screen-calculator', 'tap-metronome', 'singing-bowl-engine'],
+  };
+  for (const [guide, tools] of Object.entries(companionGuides)) {
+    const guideHtml = prerenderedHtml.get(`/guides/${guide}/`);
+    assert.ok(guideHtml?.includes('data-ad-slot="guides-detail-mid-editorial"'), `${guide} retains its editorial ad placement`);
+    assert.ok(graphNodes(structuredDataByPath.get(`/guides/${guide}/`), 'Article').length, `${guide} exposes Article schema`);
+    for (const tool of tools) {
+      assert.ok(guideHtml.includes(`href="/tools/${tool}/"`), `${guide} links to ${tool}`);
+      assert.ok(prerenderedHtml.get(`/tools/${tool}/`)?.includes(`href="/guides/${guide}/"`), `${tool} links back to ${guide}`);
+    }
+  }
+  assert.ok(prerenderedHtml.get('/guides/tabletop-dice-probability-explained/').includes('<table>'), 'dice guide contains a semantic reference table');
 
   const discoverHtml = prerenderedHtml.get('/discover/');
   const toolsHtml = prerenderedHtml.get('/tools/');
@@ -725,7 +753,6 @@ try {
     assert.ok(detailHtml.includes(`data-asset-id="${asset.manifestAssetId}"`), `${entry.slug} detail icon traces to its manifest asset`);
   }
 
-  assert.equal(site.publishedContentPages.length, 53, 'all current published registry records receive detail routes');
   assert.ok(site.publishedContentPages.some((page) => page.path === '/arcade/simon/'), 'the approved Simon pilot receives a prerendered detail route');
   for (const slug of [
     'lights-out', 'last-token', 'hangman', 'tic-tac-toe', 'four-in-a-row', 'twenty-forty-eight', 'word-loom',

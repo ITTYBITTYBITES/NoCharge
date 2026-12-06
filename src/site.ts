@@ -11,6 +11,7 @@ import { getPublishedStorefronts, getStorefrontBySlug } from './integrations/sto
 import articlesCatalog from './content/articlesCatalog.json';
 import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
+import { toolHubFaq } from './content/toolDiscovery';
 import { theaterFaq, theaterSeries } from './content/coosJointTheater';
 import { setupArticleCatalog } from './content/setupContent';
 export { footerNavigation, primaryNavigation } from './siteNavigation';
@@ -80,7 +81,7 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
 
   const entries = getPublishedBySection(section.id);
   const itemAnchor = section.id === 'guides' ? 'article' : 'application';
-  return {
+  const directory = {
     ...base,
     '@id': `${canonical}#directory`,
     isPartOf: { '@id': SITE_WEBSITE_ID },
@@ -97,7 +98,7 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
           : section.id === 'tools' ? 'WebApplication' : 'Article';
         return {
           '@type': 'ListItem',
-          ...(section.id === 'experiences' ? { position: index + 1 } : {}),
+          position: index + 1,
           item: {
             '@type': itemType,
             '@id': `${itemUrl}#${itemAnchor}`,
@@ -110,6 +111,12 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
       }),
     },
   };
+  if (section.id !== 'tools') return directory;
+  const { '@context': _context, ...collection } = directory;
+  return { '@context': 'https://schema.org', '@graph': [collection, {
+    '@type': 'FAQPage', '@id': `${canonical}#faq`, url: canonical,
+    mainEntity: toolHubFaq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+  }] };
 }
 
 const sectionPages = CONTENT_SECTIONS.map((section) => {
@@ -415,7 +422,10 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
           name: entry.title,
           description: entry.summary,
           applicationCategory: entry.category,
-          operatingSystem: 'Web browser',
+          operatingSystem: 'Any (Web Browser)',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          embedUrl: `${canonical}embed/`,
           url: canonical,
           datePublished: entry.publishedAt,
           dateModified: entry.updatedAt,

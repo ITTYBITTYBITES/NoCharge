@@ -22,11 +22,13 @@ Repository code cannot apply Cloudflare dashboard settings. Every item below is 
 
 - [ ] Add a narrowly scoped, higher-priority response-header rule matching **`/tools/*/embed/`** (one published tool slug segment followed by `/embed/`; for example `/tools/word-counter/embed/`). The supported public path is `/tools/<slug>/embed/`; `?embed=1` is not used.
 - [ ] On this embed path only, remove/unset `X-Frame-Options`. Keep `X-Frame-Options: DENY` on `/tools/<slug>/` and every other non-embed response.
-- [ ] On this embed path only, ensure the effective enforced `Content-Security-Policy` includes **`frame-ancestors https:`** to permit HTTPS parent sites. Choose **`frame-ancestors *`** only if HTTP parent sites are intentionally to be allowed too. Preserve the rest of the working app CSP directives.
+- [ ] On this embed path only, ensure the effective enforced `Content-Security-Policy` includes **`frame-ancestors https:`** to permit HTTPS parent sites. Preserve the rest of the working app CSP directives.
 - [ ] Check every simultaneously applied/enforced CSP header or rule: CSP policies combine restrictively, so a second policy with `frame-ancestors 'self'` or `'none'` still prevents external framing. `frame-ancestors` must be delivered as a response header; a meta CSP cannot implement this exception.
 - [ ] Do not widen the exception to `/tools/*`, site-wide paths, or ordinary detail pages. Use Cloudflare rule precedence that reliably applies the embed exception after/before the global rule as appropriate.
 - [ ] Verify response headers on an ordinary `/tools/<slug>/` page and its `/tools/<slug>/embed/` counterpart after deployment. The ordinary page must retain DENY; the embed route must omit X-Frame-Options and report the chosen effective `frame-ancestors` directive.
-- [ ] Load an embed from an external HTTPS test page on desktop and mobile. Confirm the tool works, “Powered by NoCharge” links to its canonical page, site chrome/documentation/consent UI are absent, and no Adsterra request or ad iframe occurs. Repository-level checks cannot verify Cloudflare changes; record the live response evidence here.
+- [ ] Load an embed from an external HTTPS test page on desktop and mobile. Confirm the tool works, “Powered by NoCharge” links to its canonical page, site chrome/documentation/consent UI are absent, and no Adsterra request or ad iframe occurs. The CI live-response check covers representative paths, but cannot deploy the Worker or replace this external embedding test; record the live response evidence here.
+
+- [ ] Confirm the deployed `Permissions-Policy` contains no `usb` directive. A CI check on 2026-12-06 observed `camera=(), microphone=(), geolocation=(), payment=(), usb=()`; the owner subsequently reported removing `usb=()` from the Worker. Run `npm run test:edge-headers` against the live edge; the full policy remains managed outside this repository.
 
 ## HSTS safety
 

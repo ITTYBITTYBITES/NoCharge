@@ -419,7 +419,7 @@ try {
     assert.ok(simonDetail.includes(heading), `Simon ${heading} section is prerendered`);
   }
   const toolPages = site.publishedContentPages.filter((page) => /^\/tools\/[^/]+\/$/u.test(page.path));
-  assert.equal(toolPages.length, 18, 'all eighteen published tools have canonical detail pages');
+  assert.equal(toolPages.length, site.toolEmbedPages.length, 'every published tool has a canonical page and embed');
   for (const toolPage of toolPages) {
     const slug = toolPage.path.split('/')[2];
     const embedPath = `${toolPage.path}embed/`;

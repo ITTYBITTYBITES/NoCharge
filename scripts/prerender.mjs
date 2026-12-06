@@ -85,6 +85,14 @@ try {
     .replace('<!--app-html-->', await render('/__nocharge_not_found__/'));
   await writeFile(path.join(dist, '404.html'), notFoundHtml, 'utf8');
 
+  // Generate the public LLM directory from the same published registry as the pages.
+  const { getToolGroups } = await vite.ssrLoadModule('/src/content/toolDiscovery.ts');
+  const llmsBase = await readFile(path.join(root, 'public/llms.txt'), 'utf8');
+  const toolDirectory = getToolGroups().map((group) =>
+    `### ${group.category}\n\n${group.description}\n\n${group.entries.map((tool) => `- [${tool.title}](https://nocharge.net/tools/${tool.slug}/): ${tool.summary}`).join('\n')}`
+  ).join('\n\n');
+  await writeFile(path.join(dist, 'llms.txt'), `${llmsBase.trimEnd()}\n\n## Browser Tools by Category\n\n${toolDirectory}\n`, 'utf8');
+
   const urls = site.indexablePaths
     .map((route) => `  <url><loc>${escapeHtml(new URL(route, site.SITE_URL).toString())}</loc></url>`)
     .join('\n');

@@ -38,6 +38,7 @@ export type InteractiveModuleId =
   | 'coos-joint-coffee-idle'
   | 'two-second-witness'
   | 'barn-road-chronicles'
+  | 'visual-timer' | 'tournament-bracket' | 'dice-roller' | 'tap-metronome' | 'screen-calculator'
   | 'word-counter'
   | 'json-workbench'
   | 'contrast-checker'
@@ -269,6 +270,7 @@ export interface ToolWorkedExample {
 
 export interface ToolItem extends CatalogEntryBase<'tools', 'tool'> {
   moduleId:
+    | 'visual-timer' | 'tournament-bracket' | 'dice-roller' | 'tap-metronome' | 'screen-calculator'
     | 'word-counter' | 'json-workbench' | 'contrast-checker'
     | 'discovery-wheel' | 'game-finder' | 'session-planner' | 'random-activity'
     | 'ambient-mixer' | 'singing-bowl-engine' | 'reduced-motion-tester' | 'touch-target-checker'
@@ -286,6 +288,7 @@ export interface ToolItem extends CatalogEntryBase<'tools', 'tool'> {
 
 export interface GuideSection {
   heading: string;
+  table?: { caption: string; headers: readonly string[]; rows: readonly (readonly string[])[] };
   paragraphs: readonly string[];
   steps?: readonly string[];
 }

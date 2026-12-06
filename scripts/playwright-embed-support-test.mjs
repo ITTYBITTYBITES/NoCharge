@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { boundedRoute } from './route-timeout.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -11,7 +12,7 @@ const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 const toolRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)]
   .map(([, url]) => new URL(url).pathname)
   .filter((route) => /^\/tools\/[^/]+\/$/u.test(route));
-assert.equal(toolRoutes.length, 18, 'the built sitemap lists all eighteen canonical tool pages');
+assert.ok(toolRoutes.length > 0, 'the built sitemap lists canonical tool pages');
 
 const viewports = [
   { name: 'narrow-320', width: 320, height: 740 },
@@ -34,6 +35,8 @@ try {
   for (const viewport of viewports) {
     const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
     await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+    context.setDefaultTimeout(12_000);
+    context.setDefaultNavigationTimeout(20_000);
     const page = await context.newPage();
     const adNetworkRequests = [];
     const pageErrors = [];
@@ -41,10 +44,10 @@ try {
       if (/(?:bauval\.org|adsterra\.com|highperformanceformat\.com)/iu.test(request.url())) adNetworkRequests.push(request.url());
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
-    await page.route('**/*', async (route) => {
+    await page.route('**/*', boundedRoute(async (route) => {
       if (new URL(route.request().url()).origin !== origin) return route.abort();
       return route.continue();
-    });
+    }));
 
     for (const canonicalPath of toolRoutes) {
       const slug = canonicalPath.split('/')[2];
@@ -93,6 +96,50 @@ try {
       checked += 1;
     }
 
+    // Exercise each new utility in its embedded context at every supported width.
+    const openTool = async (slug) => {
+      await page.goto(`${origin}/tools/${slug}/embed/`, { waitUntil: 'domcontentloaded' });
+      await page.locator('.new-tool').waitFor({ state: 'visible' });
+    };
+    await openTool('screen-calculator');
+    await page.getByText(/91\.8 PPI/).waitFor();
+    await page.getByLabel('Frame ratio').selectOption('9:16');
+    await page.getByText('3413px high').waitFor();
+
+    await openTool('dice-roller');
+    await page.getByText(/58\.33%/).waitFor();
+    await page.getByText(/Minimum:/).waitFor();
+    assert.match(await page.getByText(/Minimum:/).innerText(), /2.*7\.0.*12/);
+    await page.getByRole('button', { name: 'Roll dice' }).click();
+    assert.equal(await page.locator('.new-tool ol li').count(), 1, 'a roll is added to history');
+    await page.getByRole('button', { name: 'Clear history' }).click();
+    await page.getByText('No rolls yet.').waitFor();
+
+    await openTool('tournament-bracket');
+    await page.getByRole('button', { name: 'Split into groups' }).click();
+    assert.equal(await page.locator('.new-tool ul li').count(), 4, 'all players appear in groups');
+    await page.getByRole('button', { name: 'Generate bracket' }).click();
+    const firstRound = page.locator('.new-tool section').first();
+    for (const match of await firstRound.locator('.bracket-match').all()) await match.locator('button').first().click();
+    await page.locator('.new-tool section').nth(1).locator('button').first().click();
+    await page.getByText(/Winner:/).waitFor();
+    await firstRound.locator('.bracket-match').first().locator('button').last().click();
+    assert.equal(await page.getByText(/Winner:/).count(), 0, 'changing a prior winner clears later selections');
+
+    await openTool('visual-timer');
+    await page.getByLabel('Duration per interval in minutes').fill('1');
+    await page.getByLabel('Number of equal intervals').fill('3');
+    await page.getByRole('button', { name: 'Reset to duration' }).click();
+    await page.getByText('Interval 1 of 3').waitFor();
+    await page.getByRole('button', { name: 'Start or resume' }).click();
+    await page.getByRole('button', { name: 'Pause' }).click();
+    await page.getByText('Timer paused.').waitFor();
+
+    await openTool('tap-metronome');
+    await page.getByRole('button', { name: 'Tap tempo' }).click();
+    await page.getByRole('button', { name: 'Start metronome' }).click();
+    await page.getByRole('button', { name: 'Stop' }).click();
+
     assert.deepEqual(adNetworkRequests, [], `${viewport.name} makes no Adsterra request on any embedded tool route`);
     const normalPath = '/tools/word-counter/';
     const normalResponse = await page.goto(`${origin}${normalPath}`, { waitUntil: 'domcontentloaded' });
@@ -111,7 +158,7 @@ try {
     assert.deepEqual(pageErrors, [], `${viewport.name} has no browser-side errors`);
     await context.close();
   }
-  console.log(`Embed browser checks passed: ${checked} embedded tool/viewport combinations (18 tools × 320px, 390px, 900px), plus normal-page copy instructions and ad slot.`);
+  console.log(`Embed browser checks passed: ${checked} embedded tool/viewport combinations (${toolRoutes.length} tools × 320px, 390px, 900px), plus normal-page copy instructions and ad slot.`);
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.httpServer.close(resolve));

@@ -44,6 +44,8 @@ try {
     await stubGa4Network(context, (url) => gaRequests.push(url));
     // Banners are unrelated to the analytics consent under test; stub them.
     await stubAdsterraNetwork(context);
+    context.setDefaultTimeout(12_000);
+    context.setDefaultNavigationTimeout(20_000);
     const page = await context.newPage();
     page.on('pageerror', (error) => pageErrors.push(error.message));
     page.on('console', (message) => {
@@ -138,6 +140,8 @@ try {
     await stubGa4Network(context, (url) => gaRequests.push(url));
     // Banners are unrelated to the analytics consent under test; stub them.
     await stubAdsterraNetwork(context);
+    context.setDefaultTimeout(12_000);
+    context.setDefaultNavigationTimeout(20_000);
     const page = await context.newPage();
     page.on('pageerror', (error) => pageErrors.push(error.message));
     page.on('console', (message) => {
@@ -209,6 +213,8 @@ try {
     await stubGa4Network(context, (url) => gaRequests.push(url));
     // Banners are unrelated to the analytics consent under test; stub them.
     await stubAdsterraNetwork(context);
+    context.setDefaultTimeout(12_000);
+    context.setDefaultNavigationTimeout(20_000);
     const page = await context.newPage();
     page.on('pageerror', (error) => pageErrors.push(error.message));
     page.on('console', (message) => {

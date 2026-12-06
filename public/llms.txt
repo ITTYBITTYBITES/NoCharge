@@ -17,7 +17,7 @@
 - [Arcade](https://nocharge.net/arcade/): Browser puzzle, word, board, and memory games playable locally.
 - [Tools](https://nocharge.net/tools/): Local-first browser utilities.
 - [Guides](https://nocharge.net/guides/): Original guides on local-first browser workflows and accessible interface contrast.
-- [Discover](https://nocharge.net/discover/): Filterable index of all 53 published catalog entries.
+- [Discover](https://nocharge.net/discover/): Filterable index of published catalog entries.
 - [Articles](https://nocharge.net/articles/): Editorial articles directory.
 - [Quiet Setup](https://nocharge.net/setup/): Quiet workspace and puzzle setup reading library.
 - [Advertising Disclosure](https://nocharge.net/advertising/): Current monetization status (display ads and H5 Games Ads remain dormant; Quiet Setup may include Amazon Associates links).

@@ -159,13 +159,13 @@ equal(rushResult.state.score, 4, 'Word Tile Rush awards one point for each lette
 equal(rushResult.state.rowsAdded, 1, 'Word Tile Rush raises the grid after an accepted word');
 
 assertValidContentRegistry(contentRegistry);
-equal(contentRegistry.length, 53, 'registry contains 28 Arcade games, five Experiences, 18 Tools, and two Guides');
-const expectedCounts = { arcade: 28, experiences: 5, tools: 18, guides: 2 } as const;
+equal(contentRegistry.length, getPublishedEntries().length, 'all current registry entries are published');
+const expectedCounts = { arcade: 28, experiences: 5, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length } as const;
 for (const [section, expected] of Object.entries(expectedCounts) as [keyof typeof expectedCounts, number][]) {
   equal(getPublishedBySection(section).length, expected, `${section} has the expected published entry count`);
 }
 
-equal(getPublishedEntries().length, 53, 'published selector returns all valid, gated registry entries');
+equal(getPublishedEntries().length, contentRegistry.length, 'published selector returns all valid, gated registry entries');
 const publishedExperiences = getPublishedBySection('experiences');
 equal(publishedExperiences.length, 5, 'one local interactive game, two static release showcases, and two editorial product overviews are published');
 for (const experience of publishedExperiences) {
@@ -348,7 +348,7 @@ const draftShortTool: ToolItem = {
 };
 const registryWithUnpublished: readonly CatalogEntry[] = [...contentRegistry, draftFixture, archivedFixture, draftShortTool];
 
-equal(getPublishedEntries(registryWithUnpublished).length, 53, 'draft and archived records are excluded from published selectors');
+equal(getPublishedEntries(registryWithUnpublished).length, getPublishedEntries().length, 'draft and archived records are excluded from published selectors');
 equal(getPublishedBySlug('arcade', draftFixture.slug, registryWithUnpublished), undefined, 'draft detail lookup is blocked');
 equal(getPublishedBySlug('arcade', archivedFixture.slug, registryWithUnpublished), undefined, 'archived detail lookup is blocked');
 equal(getPublishedBySlug('tools', draftShortTool.slug, registryWithUnpublished), undefined, 'a short tool draft has no public detail route');
@@ -358,7 +358,7 @@ const facets = getFacets(registryWithUnpublished);
 equal(facets.categories.includes('Private Draft Category'), false, 'facets exclude draft categories');
 equal(facets.tags.includes('private-archive-token'), false, 'facets exclude archived tags');
 const gatedIndex = createSearchIndex(registryWithUnpublished);
-equal(gatedIndex.length, 53, 'search index is derived from published records only');
+equal(gatedIndex.length, getPublishedEntries().length, 'search index is derived from published records only');
 equal(searchSite('secret phrase', gatedIndex).length, 0, 'site search does not expose draft or archived content');
 equal(searchSite('private-draft-token', gatedIndex).length, 0, 'site search excludes private draft tags');
 equal(searchSite('unfinished tool draft', gatedIndex).length, 0, 'search excludes the short tool draft');

@@ -6,7 +6,7 @@ import { H5_GAMES_ADS_ENABLED, h5GamesAdsAdapter } from '../integrations/adverti
 import { Breadcrumbs } from '../components/Primitives';
 import { ContentCard } from '../components/ContentCard';
 import { getSectionDefinition } from '../content/sections';
-import { getRelatedEntries } from '../content/registry';
+import { getPublishedBySection, getRelatedEntries } from '../content/registry';
 import type { PublishedCatalogEntry } from '../content/schemas';
 import { InteractiveModuleSlot } from '../modules/InteractiveModuleSlot';
 import { getExperienceTheme } from '../content/experienceThemes';
@@ -47,7 +47,7 @@ function EmbedInstructions({ slug, title }: { slug: string; title: string }) {
       <div>
         <p className="eyebrow">Share the utility</p>
         <h2 id="tool-embed-title">Embed this tool</h2>
-        <p>Paste this snippet into your page. The tool resizes to the iframe width; start with 640px high and increase it if your visitors need more room. The embedded view has no site navigation, documentation, or ads.</p>
+        <p>Paste this snippet into your page. The tool resizes to the iframe width; start with 640px high and increase it if your visitors need more room. The embedded view is completely ad-free, with no site navigation or documentation. It fits an article body or lesson page; a resource sidebar may need more space. Preview on mobile and increase the height if controls are clipped.</p>
       </div>
       <pre className="tool-embed-instructions__code"><code>{snippet}</code></pre>
       <button className="button button--primary" type="button" onClick={() => void copySnippet()}>{copied ? 'Copied iframe code' : 'Copy iframe code'}</button>
@@ -123,6 +123,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
           <h1>{entry.title}</h1>
         </div>
         <p className="detail-header__summary">{entry.summary}</p>
+        {entry.kind === 'tool' && <p>For people working with {entry.category.toLowerCase()}, including educators, creators, and site owners. This free tool runs client-side in your browser: no signup or file upload is required.</p>}
         <div className="detail-header__metadata">
           {entry.kind === 'guide' && <span>By NoCharge</span>}
           <span>Published <time dateTime={entry.publishedAt}>{published.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</time></span>
@@ -146,6 +147,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                 <section id={anchorFor(sectionItem.heading)}>
                   <h2>{sectionItem.heading}</h2>
                   {sectionItem.paragraphs.map((paragraph, paragraphIndex) => <p key={`${sectionItem.heading}-${paragraphIndex}`}>{paragraph}</p>)}
+                  {sectionItem.table && <div className="guide-table-wrap"><table><caption>{sectionItem.table.caption}</caption><thead><tr>{sectionItem.table.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{sectionItem.table.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}>{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}
                   {sectionItem.steps && <ol>{sectionItem.steps.map((step, stepIndex) => <li key={`${sectionItem.heading}-step-${stepIndex}`}>{step}</li>)}</ol>}
                 </section>
                 {index === Math.floor(entry.sections.length / 2) - 1 && <AdSlot slotId="guides-detail-mid-editorial" />}
@@ -316,6 +318,10 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
         </>
       )}
 
+      {entry.kind === 'tool' && (() => {
+        const siblings = getPublishedBySection('tools').filter((candidate) => candidate.category === entry.category && candidate.id !== entry.id);
+        return siblings.length > 0 ? <section className="related-content" aria-labelledby="related-category-title"><h2 id="related-category-title">More {entry.category} tools</h2><div className="catalog-grid catalog-grid--related">{siblings.map((sibling) => <ContentCard key={sibling.id} entry={sibling} compact />)}</div></section> : null;
+      })()}
       {related.length > 0 && (
         <section
           className="related-content"
