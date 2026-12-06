@@ -13,7 +13,9 @@ try {
   const context = await browser.newContext({ timezoneId: 'UTC' });
   // Only the sandboxed Adsterra delivery frame is allowed off-origin; it is stubbed.
   await stubAdsterraNetwork(context);
-  const page = await context.newPage();
+  context.setDefaultTimeout(12_000);
+    context.setDefaultNavigationTimeout(20_000);
+    const page = await context.newPage();
   const external = [];
   const errors = [];
   page.on('request', (request) => {

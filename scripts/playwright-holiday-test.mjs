@@ -458,7 +458,10 @@ try {
         return false;
       }
     });
-    await preferencePage.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    await preferencePage.evaluate(() => new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error('Animation frames did not settle within 5 seconds')), 5000);
+      requestAnimationFrame(() => requestAnimationFrame(() => { clearTimeout(timeout); resolve(); }));
+    }));
   };
   const captureLayoutGeometry = () => preferencePage.evaluate(() => ['.site-header', '.site-header__inner', '.seasonal-control', '.site-main'].map((selector) => {
     const rectangle = document.querySelector(selector)?.getBoundingClientRect();

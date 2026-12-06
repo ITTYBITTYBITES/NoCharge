@@ -17,7 +17,9 @@ try {
     ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
   const context = await browser.newContext({ colorScheme: 'light', timezoneId: 'UTC' });
   await stubAdsterraNetwork(context);
-  const page = await context.newPage();
+  context.setDefaultTimeout(12_000);
+    context.setDefaultNavigationTimeout(20_000);
+    const page = await context.newPage();
   await page.clock.install({ time: new Date('2026-11-26T23:59:50Z') });
   await page.goto(origin, { waitUntil: 'networkidle' });
   const seasonal = page.getByLabel('Seasonal theme preference');

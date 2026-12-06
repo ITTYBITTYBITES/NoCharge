@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test:calendar": "node scripts/holiday-calendar-test.mjs",
-    "test:content": "node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit",
+    "test:content": "node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs",
     "test:assets": "node scripts/asset-registry-test.mjs",
     "test:assets-browser": "node scripts/playwright-asset-test.mjs",
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { boundedRoute } from './route-timeout.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -34,6 +35,8 @@ try {
   for (const viewport of viewports) {
     const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
     await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
+    context.setDefaultTimeout(12_000);
+    context.setDefaultNavigationTimeout(20_000);
     const page = await context.newPage();
     const adNetworkRequests = [];
     const pageErrors = [];
@@ -41,10 +44,10 @@ try {
       if (/(?:bauval\.org|adsterra\.com|highperformanceformat\.com)/iu.test(request.url())) adNetworkRequests.push(request.url());
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
-    await page.route('**/*', async (route) => {
+    await page.route('**/*', boundedRoute(async (route) => {
       if (new URL(route.request().url()).origin !== origin) return route.abort();
       return route.continue();
-    });
+    }));
 
     for (const canonicalPath of toolRoutes) {
       const slug = canonicalPath.split('/')[2];

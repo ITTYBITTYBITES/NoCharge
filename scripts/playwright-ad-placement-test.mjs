@@ -556,6 +556,8 @@ try {
       locale: 'en-US',
     });
     await stubAdsterraNetwork(hostileContext);
+    hostileContext.setDefaultTimeout(12_000);
+    hostileContext.setDefaultNavigationTimeout(20_000);
     const hostilePage = await hostileContext.newPage();
     await hostilePage.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
     await waitForAdFrame(hostilePage, 'home-footer', { load: true });
@@ -594,7 +596,9 @@ try {
   const gaDecoupledRequests = [];
   await stubGa4Network(gaContext, (url) => gaDecoupledRequests.push(url));
   await stubAdsterraNetwork(gaContext);
-  const gaPage = await gaContext.newPage();
+  gaContext.setDefaultTimeout(12_000);
+    gaContext.setDefaultNavigationTimeout(20_000);
+    const gaPage = await gaContext.newPage();
   const gaAdRequests = [];
   gaPage.on('request', (request) => {
     if (requestIsBlockedAd(request.url())) gaAdRequests.push(request.url());
@@ -613,7 +617,9 @@ try {
     locale: 'de-DE',
   });
   await stubAdsterraNetwork(declinedContext);
-  const declinedPage = await declinedContext.newPage();
+  declinedContext.setDefaultTimeout(12_000);
+    declinedContext.setDefaultNavigationTimeout(20_000);
+    const declinedPage = await declinedContext.newPage();
   await declinedPage.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
   await waitForAdFrame(declinedPage, 'home-footer');
   assert.equal(await declinedPage.locator('script[src*="googletagmanager"]').count(), 0, 'a declined EEA visitor loads no GA4 script');

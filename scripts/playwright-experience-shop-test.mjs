@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { boundedRoute } from './route-timeout.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -537,9 +538,9 @@ try {
             const externalCountBeforePlay = externalRequests.length;
             assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, `${slug} has no remote video iframe before Play`);
             assert.equal(externalRequests.length, externalCountBeforePlay, `${slug} makes no external request before explicit Play`);
-            await page.route('https://www.youtube-nocookie.com/**', async (route) => {
+            await page.route('https://www.youtube-nocookie.com/**', boundedRoute(async (route) => {
               await route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>Trailer request intercepted by test</title>' });
-            });
+            }));
             const trailerRequestPromise = page.waitForRequest((request) => request.url().startsWith(`https://www.youtube-nocookie.com/embed/${videoId}`));
             await playButton.click();
             const trailerRequest = await trailerRequestPromise;
