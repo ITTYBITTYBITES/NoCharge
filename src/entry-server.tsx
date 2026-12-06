@@ -30,6 +30,10 @@ async function serverPageComponentsFor(routeId: PageRouteId, pathname: string): 
       const { ContentPageRoute } = await import('./pages/ContentPageRoute');
       return { toolsDetail: () => <ContentPageRoute section="tools" /> };
     }
+    case 'toolEmbed': {
+      const { ContentPageRoute } = await import('./pages/ContentPageRoute');
+      return { toolEmbed: () => <ContentPageRoute section="tools" embed /> };
+    }
     case 'guideDetail': {
       const { ContentPageRoute } = await import('./pages/ContentPageRoute');
       return { guideDetail: () => <ContentPageRoute section="guides" /> };

@@ -418,6 +418,25 @@ try {
   for (const heading of ['How to Play', 'Controls', 'Rules &amp; Scoring', 'Tips', 'Related Guides &amp; Tools']) {
     assert.ok(simonDetail.includes(heading), `Simon ${heading} section is prerendered`);
   }
+  const toolPages = site.publishedContentPages.filter((page) => /^\/tools\/[^/]+\/$/u.test(page.path));
+  assert.equal(toolPages.length, 18, 'all eighteen published tools have canonical detail pages');
+  for (const toolPage of toolPages) {
+    const slug = toolPage.path.split('/')[2];
+    const embedPath = `${toolPage.path}embed/`;
+    const embedHtml = routeHtml.get(embedPath);
+    const normalHtml = routeHtml.get(toolPage.path);
+    assert.ok(embedHtml && normalHtml, `${toolPage.path} and its dedicated embed document are prerendered`);
+    assert.ok(normalHtml.includes('data-tool-embed-instructions') && normalHtml.includes('Copy iframe code'), `${toolPage.path} exposes copyable iframe instructions`);
+    assert.ok(normalHtml.includes(`https://nocharge.net/tools/${slug}/embed/`), `${toolPage.path} snippet points to its dedicated embed path`);
+    assert.ok(normalHtml.includes('data-ad-slot="tools-detail-post-documentation"'), `${toolPage.path} keeps its normal-page documentation ad slot`);
+    assert.ok(embedHtml.includes('data-tool-embed-view') && embedHtml.includes(`data-tool-slug="${slug}"`), `${embedPath} identifies the requested embedded tool`);
+    assert.ok(embedHtml.includes(`href="https://nocharge.net/tools/${slug}/"`) && embedHtml.includes('Powered by NoCharge'), `${embedPath} has the canonical attribution link`);
+    assert.equal(matchesIn(embedHtml, /data-ad-slot=/giu), 0, `${embedPath} renders no AdSlot`);
+    assert.equal(matchesIn(embedHtml, /bauval\.org|adsterra/giu), 0, `${embedPath} renders no Adsterra markup`);
+    assert.equal(matchesIn(embedHtml, /<iframe\b/giu), 0, `${embedPath} has no iframe or nested advertisement`);
+    assert.ok(!embedHtml.includes('site-header') && !embedHtml.includes('site-footer') && !embedHtml.includes('tool-documentation'), `${embedPath} omits site chrome and documentation`);
+  }
+
   const toolDetail = routeHtml.get('/tools/word-counter/');
   assert.ok(toolDetail, 'representative Tool detail route is prerendered');
   assert.ok(toolDetail.indexOf('class="tool-documentation"') < toolDetail.indexOf('data-ad-slot="tools-detail-post-documentation"'), 'Tool slot follows documentation and FAQs');

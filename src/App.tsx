@@ -22,6 +22,7 @@ export type PageRouteId =
   | 'arcadeDetail'
   | 'experienceDetail'
   | 'toolsDetail'
+  | 'toolEmbed'
   | 'guideDetail'
   | 'notFound'
   | 'search'
@@ -56,6 +57,7 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
   arcadeDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="arcade" /> })),
   experienceDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="experiences" /> })),
   toolsDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="tools" /> })),
+  toolEmbed: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="tools" embed /> })),
   guideDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="guides" /> })),
   notFound: () => import('./pages/NotFoundPage').then(({ NotFoundPage }) => ({ default: NotFoundPage })),
   search: () => import('./pages/SearchPage').then(({ SearchPage }) => ({ default: SearchPage })),
@@ -85,6 +87,7 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   arcadeDetail: lazy(pageLoaders.arcadeDetail),
   experienceDetail: lazy(pageLoaders.experienceDetail),
   toolsDetail: lazy(pageLoaders.toolsDetail),
+  toolEmbed: lazy(pageLoaders.toolEmbed),
   guideDetail: lazy(pageLoaders.guideDetail),
   notFound: lazy(pageLoaders.notFound),
   search: lazy(pageLoaders.search),
@@ -120,6 +123,7 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (/^\/arcade\/categories\/[^/]+\/$/u.test(route)) return 'arcadeCategory';
   if (/^\/arcade\/[^/]+\/$/u.test(route)) return 'arcadeDetail';
   if (/^\/experiences\/[^/]+\/$/u.test(route)) return 'experienceDetail';
+  if (/^\/tools\/[^/]+\/embed\/$/u.test(route)) return 'toolEmbed';
   if (/^\/tools\/[^/]+\/$/u.test(route)) return 'toolsDetail';
   if (/^\/guides\/[^/]+\/$/u.test(route)) return 'guideDetail';
   if (route === '/search/') return 'search';
@@ -310,6 +314,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/arcade/:slug/" element={page('arcadeDetail')} />
       <Route path="/experiences/coosjoint/theater/" element={page('coosTheater')} />
       <Route path="/experiences/:slug/" element={page('experienceDetail')} />
+      <Route path="/tools/:slug/embed/" element={page('toolEmbed')} />
       <Route path="/tools/:slug/" element={page('toolsDetail')} />
       <Route path="/guides/:slug/" element={page('guideDetail')} />
       <Route path="/discover/collections/:slug/" element={page('notFound')} />

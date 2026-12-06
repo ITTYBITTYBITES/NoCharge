@@ -545,6 +545,21 @@ export const publishedContentPages: PrerenderPage[] = getPublishedEntries(conten
   };
 });
 
+export const toolEmbedPages: PrerenderPage[] = getPublishedBySection('tools').map((entry) => {
+  const canonicalPath = getContentPath(entry);
+  const path = `${canonicalPath}embed/`;
+  return {
+    path,
+    title: `${entry.title} embed | NoCharge`,
+    seo: {
+      title: `${entry.title} | NoCharge Tools`,
+      description: `Interactive embedded view of ${entry.title}.`,
+      robots: 'noindex,follow',
+      canonical: new URL(canonicalPath, SITE_URL).toString(),
+    },
+  };
+});
+
 export const quietSetupPages: PrerenderPage[] = setupArticleCatalog.map((article) => ({
   path: article.path,
   title: article.title,
@@ -575,6 +590,9 @@ export function getPageSEO(pathname: string): PageSEO {
   const contentPage = publishedContentPages.find((page) => page.path === normalized);
   if (contentPage) return contentPage.seo;
 
+  const toolEmbedPage = toolEmbedPages.find((page) => page.path === normalized);
+  if (toolEmbedPage) return toolEmbedPage.seo;
+
   const setupPage = quietSetupPages.find((page) => page.path === normalized);
   if (setupPage) return setupPage.seo;
 
@@ -601,6 +619,7 @@ export const prerenderPages: PrerenderPage[] = [
   ...articlePrerenderPages,
   ...appLegalPages,
   ...publishedContentPages,
+  ...toolEmbedPages,
   ...quietSetupPages,
   ...publishedStorefrontPages,
 ];
