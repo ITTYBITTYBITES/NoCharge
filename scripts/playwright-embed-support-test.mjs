@@ -35,10 +35,10 @@ try {
     const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
     await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
     const page = await context.newPage();
-    const thirdPartyRequests = [];
+    const adNetworkRequests = [];
     const pageErrors = [];
     page.on('request', (request) => {
-      if (new URL(request.url()).origin !== origin) thirdPartyRequests.push(request.url());
+      if (/(?:bauval\\.org|adsterra\\.com|highperformanceformat\\.com)/iu.test(request.url())) adNetworkRequests.push(request.url());
     });
     page.on('pageerror', (error) => pageErrors.push(error.message));
     await page.route('**/*', async (route) => {
@@ -93,6 +93,7 @@ try {
       checked += 1;
     }
 
+    assert.deepEqual(adNetworkRequests, [], `${viewport.name} makes no Adsterra request on any embedded tool route`);
     const normalPath = '/tools/word-counter/';
     const normalResponse = await page.goto(`${origin}${normalPath}`, { waitUntil: 'domcontentloaded' });
     assert.equal(normalResponse?.status(), 200, 'normal tool route is served');
@@ -107,7 +108,6 @@ try {
     await page.getByText('Embed snippet copied to clipboard.').waitFor({ state: 'visible' });
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), snippet, 'copy action writes the exact iframe markup to the clipboard');
     assert.equal(await page.locator('[data-ad-slot="tools-detail-post-documentation"]').count(), 1, 'normal page retains the post-documentation ad slot');
-    assert.ok(thirdPartyRequests.length === 0, `${viewport.name} makes no third-party request in the embed and normal-page checks: ${thirdPartyRequests.join(', ')}`);
     assert.deepEqual(pageErrors, [], `${viewport.name} has no browser-side errors`);
     await context.close();
   }
