@@ -35,13 +35,15 @@ Referrer-Policy: strict-origin-when-cross-origin
 
 Published tools expose a dedicated, prerendered embed document at the exact route pattern **`/tools/<slug>/embed/`** (for example, `/tools/word-counter/embed/`). The regular canonical page remains `/tools/<slug>/`; `?embed=1` is not the supported embed mode. Embed documents render the interactive tool only, omit site chrome, documentation, consent UI, and every `<AdSlot>`, and show a bottom-right “Powered by NoCharge” link to the canonical tool page. The embed routes are `noindex` and canonicalize to their regular tool page.
 
-The current Cloudflare `nocharge-headers` Worker sends `X-Frame-Options: DENY` site-wide. To enable third-party embeds, create a **more-specific response-header exception matching `/tools/*/embed/` only** (including nested path matches in your Cloudflare rule syntax):
+The owner reports that the separately managed Cloudflare `nocharge-headers` Worker uses a more-specific exception for `/tools/<slug>/embed/`. The intended live configuration is:
 
 - Remove/unset `X-Frame-Options` on matching embed responses only. Do not remove it from the ordinary `/tools/<slug>/` pages or any other path; those continue to send `X-Frame-Options: DENY`.
-- In the effective `Content-Security-Policy` on matching embed responses, set `frame-ancestors https:` to allow HTTPS parent sites. If HTTP parents are intentionally required, use `frame-ancestors *` instead. Ensure no other simultaneously enforced CSP header carries a more restrictive `frame-ancestors` directive: multiple CSP policies are intersected, not overridden.
+- In the effective `Content-Security-Policy` on matching embed responses, set `frame-ancestors https:` to allow HTTPS parent sites. Ensure no other simultaneously enforced CSP header carries a more restrictive `frame-ancestors` directive: multiple CSP policies are intersected, not overridden.
 - Keep the existing script, style, connect, image, and frame directives needed by the app. `frame-ancestors` is a response-header directive and cannot be supplied by a CSP meta element.
 - Keep the ordinary-page CSP and `X-Frame-Options: DENY` unchanged for all non-embed paths. Do not use a broad `/tools/*` exception.
 
-Verify response headers from both an ordinary tool URL and an embed URL after deployment. Confirm the ordinary page still denies framing, the embed response has no X-Frame-Options header and has the intended `frame-ancestors`, and actual embeds from an approved external HTTPS test page load without any ad iframe or Adsterra request. This repository cannot change or deploy the separately managed Worker; the exception must be applied by the Cloudflare owner before third-party sites can frame these routes.
+Verify response headers from both an ordinary tool URL and an embed URL after deployment. Confirm the ordinary page still denies framing, the embed response has no X-Frame-Options header and has the intended `frame-ancestors`, and actual embeds from an approved external HTTPS test page load without any ad iframe or Adsterra request. This repository cannot change or deploy the separately managed Worker; changes to the exception must be applied by the Cloudflare owner. The live edge-header CI check verifies representative routes, but cannot prove all Cloudflare rules or replace an external embedding test.
+
+The Permissions-Policy should not contain a `usb` directive. The full live policy is separately managed and must be verified at the edge rather than inferred from repository code. Run `npm run test:edge-headers` to check representative production responses.
 
 No Worker edit or deployment is included in this repository release. Verify the active edge policy and response headers independently before treating them as updated.

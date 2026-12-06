@@ -10,6 +10,7 @@ import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
 const toolCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/tools\/[^/]+\/<\/loc>/gu)].length;
+const catalogCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/(?:arcade|experiences|tools|guides)\/[^/]+\/<\/loc>/gu)].length;
 const reportDirectory = path.join(root, '.nocharge-review', 'content-phase4c');
 const viewports = [
   { name: 'desktop-1440', width: 1440, height: 1000 },
@@ -573,7 +574,7 @@ try {
         currentRoute = '/discover/ (cross-section filters)';
         await page.goto(pathWithEvent('/discover/'), { waitUntil: 'domcontentloaded' });
         await page.locator('.catalog-card').first().waitFor({ state: 'visible' });
-        assert.equal(await page.locator('.catalog-card').count(), 35 + toolCount, 'Discover includes all published registry records');
+        assert.equal(await page.locator('.catalog-card').count(), catalogCount, 'Discover includes all published registry records');
         await page.locator('select[aria-label="Filter by section"]').selectOption('tools');
         assert.equal(await page.locator('.catalog-card').count(), toolCount, 'Discover section filter returns all published tools');
         await page.locator('select[aria-label="Discover category"]').selectOption({ label: 'Writing' });

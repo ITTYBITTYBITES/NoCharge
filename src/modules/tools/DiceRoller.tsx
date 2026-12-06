@@ -21,6 +21,7 @@ export default function DiceRoller() {
     <label>Die <select value={sides} onChange={e => setSides(Number(e.target.value))}>{[4, 6, 8, 10, 12, 20, 100].map(n => <option key={n} value={n}>d{n}</option>)}</select></label>
     <label>Modifier <input type="number" min="-1000" max="1000" value={modifier} onChange={e => setModifier(Math.max(-1000, Math.min(1000, Math.floor(Number(e.target.value)) || 0)))} /></label>
     <label>Target total <input type="number" min="-1000" max="2000" value={target} onChange={e => setTarget(Math.max(-1000, Math.min(2000, Math.floor(Number(e.target.value)) || 0)))} /></label>
+    <p>Minimum: <strong>{count + modifier}</strong> · Average: <strong>{(count * (sides + 1) / 2 + modifier).toFixed(1)}</strong> · Maximum: <strong>{count * sides + modifier}</strong>.</p>
     <p>Chance of meeting or exceeding target: <strong>{(probability * 100).toFixed(2)}%</strong> (independent fair dice).</p>
     <button type="button" className="button button--primary" onClick={roll}>Roll dice</button> <button type="button" className="button button--secondary" onClick={() => setHistory([])}>Clear history</button>
     <div aria-live="polite"><h3>Recent rolls</h3>{history.length ? <ol>{history.map((entry, i) => <li key={i}>{entry}</li>)}</ol> : <p>No rolls yet.</p>}</div>

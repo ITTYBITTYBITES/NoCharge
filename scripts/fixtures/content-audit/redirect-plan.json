@@ -11,12 +11,12 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 58,
+    "publishedDetailRoutes": 61,
     "publishedCounts": {
       "arcade": 28,
       "experiences": 5,
       "tools": 23,
-      "guides": 2
+      "guides": 5
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -75,7 +75,10 @@
     ],
     "publishedGuideSlugs": [
       "a-practical-guide-to-interface-contrast",
-      "a-local-first-workflow-for-browser-tools"
+      "a-local-first-workflow-for-browser-tools",
+      "classroom-workshop-timeboxing",
+      "tabletop-dice-probability-explained",
+      "creator-aspect-ratio-ppi-tempo"
     ],
     "publishedExperienceSlugs": [
       "coosjoint",
@@ -84,8 +87,8 @@
       "profivue",
       "rideside"
     ],
-    "prerenderedPages": 363,
-    "canonicalSitemapUrls": 336,
+    "prerenderedPages": 366,
+    "canonicalSitemapUrls": 339,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

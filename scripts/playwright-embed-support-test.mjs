@@ -105,6 +105,8 @@ try {
 
     await openTool('dice-roller');
     await page.getByText(/58\.33%/).waitFor();
+    await page.getByText(/Minimum:/).waitFor();
+    assert.match(await page.getByText(/Minimum:/).innerText(), /2.*7\.0.*12/);
     await page.getByRole('button', { name: 'Roll dice' }).click();
     assert.equal(await page.locator('.new-tool ol li').count(), 1, 'a roll is added to history');
     await page.getByRole('button', { name: 'Clear history' }).click();
@@ -122,8 +124,10 @@ try {
     assert.equal(await page.getByText(/Winner:/).count(), 0, 'changing a prior winner clears later selections');
 
     await openTool('visual-timer');
-    await page.getByLabel('Duration in minutes').fill('1');
+    await page.getByLabel('Duration per interval in minutes').fill('1');
+    await page.getByLabel('Number of equal intervals').fill('3');
     await page.getByRole('button', { name: 'Reset to duration' }).click();
+    await page.getByText('Interval 1 of 3').waitFor();
     await page.getByRole('button', { name: 'Start or resume' }).click();
     await page.getByRole('button', { name: 'Pause' }).click();
     await page.getByText('Timer paused.').waitFor();

@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test:calendar": "node scripts/holiday-calendar-test.mjs",
-    "test:content": "node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && npm run test:ads-placement && npm run test:experience-shop",
+    "test:content": "node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit",
     "test:assets": "node scripts/asset-registry-test.mjs",
     "test:assets-browser": "node scripts/playwright-asset-test.mjs",
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",
@@ -27,7 +27,9 @@
     "test:ambient-mixer": "node scripts/ambient-mixer-test.mjs",
     "test:ambient-mixer-browser": "node scripts/playwright-ambient-mixer-test.mjs",
     "test:vertical-slice": "node scripts/vertical-slice-test.mjs",
-    "test": "npm run build && npm run test:calendar && npm run test:ambient-mixer && npm run test:vertical-slice && npm run test:analytics && npm run test:ambient-mixer-browser && node scripts/smoke-test.mjs && npm run test:content && npm run test:assets && npm run test:assets-browser && npm run test:content-browser && npm run test:playwright"
+    "test": "npm run build && npm run test:calendar && npm run test:ambient-mixer && npm run test:vertical-slice && npm run test:analytics && npm run test:ambient-mixer-browser && node scripts/smoke-test.mjs && npm run test:content && npm run test:edge-headers && npm run test:assets && npm run test:assets-browser && npm run test:content-browser && npm run test:playwright",
+    "test:edge-headers": "node scripts/check-edge-headers.mjs",
+    "test:edge-headers-unit": "node scripts/edge-header-test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

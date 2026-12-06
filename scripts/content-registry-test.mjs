@@ -706,6 +706,22 @@ try {
     assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists canonical URL for ${exp.slug}`);
   }
 
+  const companionGuides = {
+    'classroom-workshop-timeboxing': ['visual-timer', 'tournament-bracket'],
+    'tabletop-dice-probability-explained': ['dice-roller', 'tournament-bracket'],
+    'creator-aspect-ratio-ppi-tempo': ['screen-calculator', 'tap-metronome', 'singing-bowl-engine'],
+  };
+  for (const [guide, tools] of Object.entries(companionGuides)) {
+    const guideHtml = prerenderedHtml.get(`/guides/${guide}/`);
+    assert.ok(guideHtml?.includes('data-ad-slot="guides-detail-mid-editorial"'), `${guide} retains its editorial ad placement`);
+    assert.ok(graphNodes(structuredDataByPath.get(`/guides/${guide}/`), 'Article').length, `${guide} exposes Article schema`);
+    for (const tool of tools) {
+      assert.ok(guideHtml.includes(`href="/tools/${tool}/"`), `${guide} links to ${tool}`);
+      assert.ok(prerenderedHtml.get(`/tools/${tool}/`)?.includes(`href="/guides/${guide}/"`), `${tool} links back to ${guide}`);
+    }
+  }
+  assert.ok(prerenderedHtml.get('/guides/tabletop-dice-probability-explained/').includes('<table>'), 'dice guide contains a semantic reference table');
+
   const discoverHtml = prerenderedHtml.get('/discover/');
   const toolsHtml = prerenderedHtml.get('/tools/');
   const guidesHtml = prerenderedHtml.get('/guides/');

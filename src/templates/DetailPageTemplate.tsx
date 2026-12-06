@@ -147,6 +147,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                 <section id={anchorFor(sectionItem.heading)}>
                   <h2>{sectionItem.heading}</h2>
                   {sectionItem.paragraphs.map((paragraph, paragraphIndex) => <p key={`${sectionItem.heading}-${paragraphIndex}`}>{paragraph}</p>)}
+                  {sectionItem.table && <div className="guide-table-wrap"><table><caption>{sectionItem.table.caption}</caption><thead><tr>{sectionItem.table.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{sectionItem.table.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}>{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}
                   {sectionItem.steps && <ol>{sectionItem.steps.map((step, stepIndex) => <li key={`${sectionItem.heading}-step-${stepIndex}`}>{step}</li>)}</ol>}
                 </section>
                 {index === Math.floor(entry.sections.length / 2) - 1 && <AdSlot slotId="guides-detail-mid-editorial" />}

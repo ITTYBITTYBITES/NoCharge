@@ -26,7 +26,7 @@ export default function Metronome() {
     <label>Tempo (BPM) <input type="number" min="30" max="240" value={bpm} onChange={e => setBpm(Math.max(30, Math.min(240, Math.floor(Number(e.target.value)) || 30)))} /></label>
     <label>Beats per bar <select value={beats} onChange={e => setBeats(Number(e.target.value))}>{[2,3,4,5,6,7].map(n => <option key={n}>{n}</option>)}</select></label>
     <label>Clicks per beat <select value={subdivision} onChange={e => setSubdivision(Number(e.target.value))}><option value="1">Quarter pulse</option><option value="2">Two subdivisions</option><option value="3">Three subdivisions</option><option value="4">Four subdivisions</option></select></label>
-    <p className="new-tool__result">Beat {beat || '—'} of {beats}</p>
+    <p className="new-tool__result metronome-beat" key={beat} aria-live="off">Beat {beat || '—'} of {beats}</p>
     <div className="module-actions"><button className="button button--primary" type="button" onClick={running ? () => { setRunning(false); setBeat(0); } : () => void start()}>{running ? 'Stop' : 'Start metronome'}</button><button className="button button--secondary" type="button" onClick={tap}>Tap tempo</button></div>
     <p>Tap several times to estimate BPM. Audio begins only after Start. Browser throttling, device latency, and background tabs can affect playback and visual timing.</p>
   </div>;
