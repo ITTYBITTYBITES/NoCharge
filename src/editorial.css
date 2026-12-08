@@ -490,7 +490,7 @@
 .printable-cipher-map__cell strong { color: var(--printable-ink); font-size: 8px; }
 .printable-cipher-map__cell span { border-top: 1px solid #c1c8c2; }
 .printable-cipher-solution { color: var(--printable-ink) !important; font-size: 19px !important; font-weight: 850; letter-spacing: .04em; }
-.printable-sheet__footer { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 13px; border-top: 1px solid #d1d6d2; color: #707973; font-size: 8px; letter-spacing: .03em; }
+.printable-sheet__footer { display: flex; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 13px; border-top: 1px solid #d1d6d2; color: var(--printable-muted); font-size: 8px; letter-spacing: .03em; }
 .printable-sheet__footer a { color: #56615b; font-size: inherit; font-weight: 750; text-decoration: none; }
 
 @media (max-width: 680px) {
