@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
-import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { stubGa4Network } from './ga4-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -181,8 +181,12 @@ try {
           if (
             errorText === 'net::ERR_ABORTED'
             && !request.isNavigationRequest()
-            && request.resourceType() === 'image'
-            && request.url().startsWith(origin)
+            && (
+              (request.resourceType() === 'image' && request.url().startsWith(origin))
+              // Ad delivery is intercepted with an inert stub; page navigation
+              // can cancel the stubbed script request before fulfillment.
+              || isAdsterraDeliveryUrl(request.url())
+            )
           ) {
             return;
           }
