@@ -2,7 +2,7 @@
 
 ## Purpose and architecture
 
-Quiet Setup is NoCharge's first-party practical editorial section at `/setup/`. It is visually related to the Quiet Arcade but structurally separate from gameplay. A dedicated Astro `setup` content collection avoids a false game association. The index is chronological and holds topic groupings until enough independently useful content exists for category routes. There are no category, tag, search, product, or generated ASIN routes.
+Quiet Setup is NoCharge's first-party practical editorial section at `/setup/`. It is visually related to the Quiet Arcade but structurally separate from gameplay. A dedicated `src/content/setup/` JSON content set avoids a false game association. The index is chronological and holds topic groupings until enough independently useful content exists for category routes. There are no category, tag, search, product, or generated ASIN routes.
 
 The section covers keyboards, pointing devices, screens and stands, low-noise desk and comfort choices, and offline puzzles. It does not function as a store, deal feed, product database, medical resource, or professional ergonomic service. An article must remain useful if every affiliate link is removed. Commercial incentives never determine game content, scores, progression, or access.
 
@@ -28,17 +28,17 @@ The public Associate tag is centralized as `nocharge-20`. Links must be manually
 
 Review evergreen copy and evidence scope at least every six months. Manually check paid destinations monthly and after reports; automation may inspect local markup but must not request Amazon or click links. A broken link is removed or replaced with another direct, accurately scoped link after manual review. If a recommendation becomes stale, preserve the useful article, remove the paid link, update `hasAffiliateLinks`, disclosure metadata, and reviewed date after actual review. Never conceal retirement with a deceptive NoCharge redirect.
 
-Record material reviews in `CONTENT_ACCURACY_MATRIX.md`. Recheck the current Amazon Operating Agreement and disclosure requirements through the owner checklist. Merchant changes do not silently change NoCharge's evidence level.
+Record material reviews in the article's content metadata (updated date and changelog notes) following [`EDITORIAL_STANDARDS.md`](./EDITORIAL_STANDARDS.md). Recheck the current Amazon Operating Agreement and disclosure requirements through the owner checklist. Merchant changes do not silently change NoCharge's evidence level.
 
 ## Artwork and separation
 
-Quiet Setup uses original editorial illustrations, never Amazon imagery or fake gameplay screenshots. Paid links never enter game boards, controls, results, cards, instructions, Recently Played, pause UI, or ad containers. Setup routes set `showAds={false}`; this means no display-ad unit, not that compensated links are absent.
+Quiet Setup uses original editorial illustrations, never Amazon imagery or fake gameplay screenshots. Paid links never enter game boards, controls, results, cards, instructions, record readouts, pause UI, or ad containers. Setup routes set `showAds={false}`; this means no display-ad unit, not that compensated links are absent.
 
-Each published article carries its own illustration concept. Reusing one concept across two articles is permitted, but two cards showing the same illustration must never appear adjacent in the feed grid — the feed is date-ordered, so this has to be resolved by the concept assignment itself rather than by re-sorting. A defective source concept is regenerated at the source; recolouring, repainting a background, or compositing during derivative production does not count as a repair, and `scripts/build-setup-art.mjs` deliberately performs none of those. Generation runs in batches of at most five images, every result is inspected before another batch is requested, and rejected variants and temporary sources are never committed. See `docs/ART_ASSETS.md`.
+Each published article carries its own illustration concept. Reusing one concept across two articles is permitted, but two cards showing the same illustration must never appear adjacent in the feed grid — the feed is date-ordered, so this has to be resolved by the concept assignment itself rather than by re-sorting. A defective source concept is regenerated at the source; recolouring, repainting a background, or compositing during derivative production does not count as a repair. Generation runs in batches of at most five images, every result is inspected before another batch is requested, and rejected variants and temporary sources are never committed. Committed illustrations follow [`ART_DIRECTION.md`](./ART_DIRECTION.md); the current asset register is `assets/manifest.csv` (see `assets/README.md`), and the historical V1 art-pipeline notes are in [`ARCHIVE_V1_NOTES.md`](./ARCHIVE_V1_NOTES.md).
 
 ## Presentation rules
 
-These are product rules, not cosmetic preferences, and each is covered by an assertion in `tests/e2e/quiet-setup-geometry.spec.ts`.
+These are product rules, not cosmetic preferences, and each is covered by assertions in the Playwright content suites (`npm run test:content-browser`).
 
 - **Counting.** Topic counts on the index count each published article exactly once, under its single primary `topic`, and are labelled plainly ("2 guides", "1 guide"). Secondary `topics` tags are metadata for structured data and keywords; they are never summed into a reader-facing count, because doing so implied nineteen guides for a section of eight.
 - **Honest click targets.** A card exposes exactly one link, on its title. No full-card overlay may cover the evidence label, the paid-link label, or the published/reviewed dates: disclosure metadata must never look or behave clickable.

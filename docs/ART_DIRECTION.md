@@ -47,7 +47,14 @@ Radii are `6px` for small controls, `12px` for cards and panels, `18px` for artw
 
 ## Image ratios and naming
 
-Each game package lives at `public/game-art/<game-slug>/` and uses lowercase kebab-case names:
+Editorial and product artwork uses lowercase kebab-case names. Current artwork lives in the
+`assets/` library (source, optimized derivatives, and `manifest.csv` registration; see
+`assets/README.md`), with published editorial art under `public/setup-art/` and
+`public/editorial-art/` and experience imagery under `public/images/` and
+`public/experiences/`. The V1 per-game package layout (`public/game-art/<game-slug>/`) is
+retired; its conventions are preserved in [`ARCHIVE_V1_NOTES.md`](./ARCHIVE_V1_NOTES.md).
+
+Standard ratios and target source sizes:
 
 - `icon.svg` — `1:1`
 - `cover-square.webp` — `1:1`, source size 800×800
@@ -55,8 +62,8 @@ Each game package lives at `public/game-art/<game-slug>/` and uses lowercase keb
 - `social-card.webp` — `1200×630`
 - `guide-header.webp` — `2:1`, source size 1280×640
 - Matching `.jpg` files provide the safe fallback for artwork rendered through `<picture>`.
-- `screenshot-mobile.webp` — portrait capture, 720×1280 target
-- `screenshot-desktop.webp` — landscape capture, 1440×900 target
+- `screenshot-mobile.webp` — portrait capture, 720×1280 target (mounted-DOM capture only)
+- `screenshot-desktop.webp` — landscape capture, 1440×900 target (mounted-DOM capture only)
 - `controls-diagram.svg` and `scoring-diagram.svg` — responsive vector diagrams
 
 AVIF may be added when it is at least 15% smaller than the equivalent WebP at comparable visual quality. Components must still provide a normal `img` fallback.

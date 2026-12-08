@@ -1,56 +1,55 @@
 # Manual mobile game QA
 
-Check Android Chrome and iOS Safari, portrait and landscape.
+Check Android Chrome and iOS Safari, portrait and landscape. The content registry
+records for each game are authoritative for rules and controls; this checklist
+covers shared chrome and the physical-device checks automation cannot complete.
 
-## Categories
+## Families
 
-- Tableau / cards: Klondike, FreeCell
-- Fixed grid: Twenty Forty-Eight, Tile Garden, Mini Sudoku, Word Search, Nonogram
-- Canvas / stage: Color Flip, Beacon Lattice, Memory Match, Word Tile Rush
-- Pass-and-play: Tic-Tac-Toe, Dots and Boxes, Four in a Row, Reversi, Last Token, Pass the Picture
+- Card/tableau (Phase4C engine): Klondike, FreeCell
+- Fixed grid (Phase4C engine): Mini Sudoku, Sudoku 9×9, Nonogram, Minesweeper, Word Search, Memory Match, Pattern Pairs, Beacon Lattice, Color Flip, Tile Garden
+- Score/run (standalone modules): Twenty Forty-Eight, Word Tile Rush, Word Loom, Sum Sprint, Simon, Lights Out, Hangman
+- Pass &amp; Play: Tic-Tac-Toe, Last Token, Four in a Row, Checkers, Dots &amp; Boxes, Gomoku, Nine Men's Morris, Reversi, Pass the Picture (see [`PASS_AND_PLAY.md`](./PASS_AND_PLAY.md))
 
 ## Touch and layout
 
 - Direct-tap buttons and cells are at least 44×44 CSS px when space allows.
-- Board edges stay tappable. Selected-card lift is not cropped.
-- Wide solitaire boards scroll horizontally inside the game board, not the page.
-- The document does not scroll sideways.
+- Board edges stay tappable; selected-card or selected-cell state is never cropped.
+- Wide card boards scroll horizontally inside the game board, not the page.
+- The document does not scroll sideways at 320–390 px.
 
-## Klondike and FreeCell
+## Card games (Klondike, FreeCell)
 
 - Scrolling the page with a finger that starts on a card never selects or moves it (card input is native `click`, not `pointerdown`).
-- Tapping a foundation after selecting a card sends the card up; a tap with nothing selected is a no-op.
-- Foundations show their top card face up and stay keyboard-operable (Tab + Enter/Space).
-- The Klondike waste fans its last cards to the right inside the slot; under-cards stay face up and never stack down over the tableau.
-- In FreeCell, tapping a free cell while a mid-run card is selected does nothing — it never carries the column's top card away.
-- The column expand (⤢/▼) control stays compact: enlarging it to 44px either overflows the fixed board or covers tappable cards/foundations, and the 44px rule applies "when space allows".
+- Selection then a destination button completes a move; tapping an invalid destination announces why and never strands the selection.
+- Foundations and free cells stay keyboard-operable (Tab + Enter/Space) and keep visible labels.
+- The shared stage chrome (Pause/Resume, full-screen toggle) never covers the tableau.
 
-## Shared chrome
+## Shared chrome (ArcadeGameStage + Phase4CGame)
 
-- Compact bar: Pause/Resume, one Mute control, Game settings.
-- Settings: sound on/off, volume, ambient, New game, Focus / full screen.
-- No duplicate Mute + Sound-on controls in the same visible bar.
-- Restart lives in settings (plus win overlays), not as a second always-visible New game.
+- Stage wrapper carries Pause/Resume, the full-screen toggle, a State readout (Ready / Playing / Paused / Complete), and a polite live status line.
+- Pause preserves the current board; resume continues without a jump. Hidden-tab and blur pauses follow the same path.
+- Restart / Play again returns focus to its trigger and never double-fires.
+- The gameplay ad banner stays below the stage, outside the full-screen subtree (verified by `npm run test:ads-placement`; see [`ADVERTISING_STATE.md`](./ADVERTISING_STATE.md)).
 
-## Focus and fullscreen
+## Focus and full screen
 
-- Native fullscreen when the browser allows it (`navigationUI: hide` when supported).
-- Otherwise **Focus mode** expands the board, hides the large settings form, and shows Exit / Pause / Settings.
-- Escape, orientation change, browser back / pagehide restore scroll and focus.
+- Native full screen when the browser allows it; otherwise the CSS viewport-fill fallback (`data-game-fullscreen="fallback"`).
+- Escape, orientation change, and browser back / pagehide restore scroll and focus.
+- The ad banner is not visible in full screen (it sits outside the painted stage).
 
 ## Audio
 
-- First gesture unlocks sound. Volume 0 and mute stay silent.
-- Rapid input does not queue a backlog of move beeps ahead of a win cue.
-- Ambient never autoplays.
+- Sound is opt-in and unlocked by a first gesture (`useLocalArcadeAudio` toggles in game; the Ambient Mixer tool has its own play control). Volume and mute states stay silent when set silent.
+- Rapid input does not queue a backlog of move tones ahead of a result cue.
+- Nothing autoplays (see [`SOUND_DESIGN.md`](./SOUND_DESIGN.md)).
 
-## Word Search
+## Word Search and Tile Garden (V2 clean-room scope)
 
-- 8×8 is eight columns; 10×10 is ten columns.
-- Taps, arrow keys, Enter, and Hint map to the visible cells.
-- Science / long words never appear on a board they cannot fit.
+- Word Search ships one seeded 8×8 board with four words; verify each word's start/end selection path, the found-word highlight, and keyboard row/column entry against that fixed board.
+- Tile Garden ships one seeded garden board; verify the 2×2 merge (a block merges into its top-left cell) and the center-flower completion callout.
 
-## Tile Garden
+## Records
 
-- A 2×2 merge lands on the **top-left** cell of that block.
-- Garden wins only with a flower on a center cell. Meadow does not win. Sketch does not auto-merge.
+- Twenty Forty-Eight shows a factual best-tile readout; Nonogram marks completed puzzles via `nocharge:arcade-slice-v1`. Verify both at narrow widths and in forced-colors mode.
+- With site data blocked, games still play and never throw.

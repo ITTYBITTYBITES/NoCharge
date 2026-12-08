@@ -399,9 +399,9 @@ All five pages emit a `@graph` with `[WebPage, AppEntity, FAQPage]`. Below is th
     * `https://nocharge.net/experiences/profivue/`
     * `https://nocharge.net/experiences/rideside/`
   * All 8 `/privacy/{slug}/` and `/terms/{slug}/` pages for the 4 Android apps are also included in `sitemap.xml`.
-  * Outputs `<loc>` only (no `<lastmod>`). Note that `src/content/articles/registry-facts.json` still cites a stale count (`328` URLs excluding `coosjoint` draft legal pages), whereas `coosjoint` legal routes are now `source-provided` (330 URLs asserted in `scripts/playwright-holiday-test.mjs`).
+  * Outputs `<loc>` only (no `<lastmod>`). The counts were reconciled on 2026-12-08: `src/content/articles/registry-facts.json` now records the current inventory (392 prerendered routes, 363 canonical sitemap paths), matching the `363` live-path accounting asserted in `scripts/content-registry-test.mjs`.
 * **`llms.txt` / `llms-full.txt`:**
-  * **Not present.** Although `docs/specs/expansion-summary.md` references `llms.txt + llms-full.txt build-time endpoints`, neither `public/` nor `scripts/prerender.mjs` creates `llms.txt` or `llms-full.txt`.
+  * **Present** (shipped with the Printables expansion, PR #73): `public/llms.txt` and `public/llms-full.txt` are copied into the build root. They describe the site for AI/consumer crawlers, including ITTYBITTYBITES app entity names, spelling variants (`Cooze Joint`, `cooze joint`, `coozejoint`), and the official Facebook URL for Coo's Joint. Google has stated it does not use `llms.txt` for Search rankings (see `docs/tool-discovery-research.md`); the files are for other consumers.
 
 ### B. Homepage (`nocharge.net`), Navigation & Site-Wide Internal Linking
 * **Primary Header & Footer Navigation (`src/siteNavigation.ts`):**
