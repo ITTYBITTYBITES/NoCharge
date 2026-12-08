@@ -13,6 +13,7 @@ import articlesCatalog from './content/articlesCatalog.json';
 import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
 import { toolHubFaq } from './content/toolDiscovery';
+import { getPrintableCategories } from './content/printableDiscovery';
 import { theaterFaq, theaterSeries } from './content/coosJointTheater';
 import { setupArticleCatalog } from './content/setupContent';
 export { footerNavigation, primaryNavigation } from './siteNavigation';
@@ -22,7 +23,7 @@ export const SITE_URL = 'https://nocharge.net';
 const SITE_HOME_URL = `${SITE_URL}/`;
 const SITE_ORGANIZATION_ID = `${SITE_HOME_URL}#organization`;
 const SITE_WEBSITE_ID = `${SITE_HOME_URL}#website`;
-const SITE_DESCRIPTION = 'NoCharge brings together browser games, product and game showcases, practical local-first tools, and useful guides.';
+const SITE_DESCRIPTION = 'NoCharge brings together browser games, product and game showcases, practical local-first tools, original guides, and browser-made printable pages.';
 
 function organizationReference() {
   return {
@@ -80,10 +81,10 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
     description: section.description,
   };
 
-  if (section.id !== 'tools' && section.id !== 'guides' && section.id !== 'experiences') return base;
+  if (section.id !== 'tools' && section.id !== 'guides' && section.id !== 'experiences' && section.id !== 'printables') return base;
 
   const entries = getPublishedBySection(section.id);
-  const itemAnchor = section.id === 'guides' ? 'article' : 'application';
+  const itemAnchor = section.id === 'guides' ? 'article' : section.id === 'printables' ? 'creativework' : 'application';
   const directory = {
     ...base,
     '@id': `${canonical}#directory`,
@@ -98,7 +99,7 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
         const itemUrl = new URL(getContentPath(entry), SITE_URL).toString();
         const itemType = entry.kind === 'experience'
           ? experienceSchemaTypes(entry)
-          : section.id === 'tools' ? 'WebApplication' : 'Article';
+          : section.id === 'tools' ? 'WebApplication' : section.id === 'printables' ? 'CreativeWork' : 'Article';
         return {
           '@type': 'ListItem',
           position: index + 1,
@@ -161,7 +162,7 @@ export const sitePages = [
     seo: pageSEO(
       '/',
       'NoCharge — Play, explore, get things done',
-      'Play browser games including the local Barn Road Chronicles HTML5 build, explore Android releases, use practical tools, and read original guides on NoCharge.',
+      'Play browser games including the local Barn Road Chronicles HTML5 build, explore Android releases, use practical tools, print browser-made activity sheets, and read original guides on NoCharge.',
       true,
       {
         '@context': 'https://schema.org',
@@ -175,7 +176,7 @@ export const sitePages = [
             '@id': SITE_WEBSITE_ID,
             name: SITE_NAME,
             url: SITE_HOME_URL,
-            description: 'A home for browser games, Android release showcases, local-first tools, and useful guides.',
+            description: 'A home for browser games, Android release showcases, local-first tools, useful guides, and browser-made printables.',
             inLanguage: 'en',
             publisher: { '@id': SITE_ORGANIZATION_ID },
           },
@@ -529,6 +530,45 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
     };
   }
 
+  if (entry.kind === 'printable') {
+    const webpageId = `${canonical}#webpage`;
+    const creativeWorkId = `${canonical}#creativework`;
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': webpageId,
+          url: canonical,
+          name: entry.title,
+          description: entry.summary,
+          datePublished: entry.publishedAt,
+          dateModified: entry.updatedAt,
+          inLanguage: 'en',
+          isPartOf: { '@id': SITE_WEBSITE_ID },
+          mainEntity: { '@id': creativeWorkId },
+        },
+        {
+          '@type': 'CreativeWork',
+          '@id': creativeWorkId,
+          name: entry.title,
+          description: entry.summary,
+          url: canonical,
+          genre: entry.category,
+          keywords: [...entry.tags],
+          datePublished: entry.publishedAt,
+          dateModified: entry.updatedAt,
+          inLanguage: 'en',
+          encodingFormat: 'text/html',
+          isAccessibleForFree: true,
+          creator: organizationReference(),
+          mainEntityOfPage: { '@id': webpageId },
+          isPartOf: { '@id': SITE_WEBSITE_ID },
+        },
+      ],
+    };
+  }
+
   // Preserve the existing Arcade structured-data contract.
   return {
     '@context': 'https://schema.org',
@@ -555,6 +595,50 @@ export const publishedContentPages: PrerenderPage[] = getPublishedEntries(conten
       canonical,
       structuredData: contentStructuredData(entry, canonical),
     },
+  };
+});
+
+export const printableCategoryPages: PrerenderPage[] = getPrintableCategories().map((category) => {
+  const path = category.path;
+  const canonical = new URL(path, SITE_URL).toString();
+  const title = `${category.name} printables | NoCharge`;
+  const description = `Browse ${category.entries.length} browser-ready printable ${category.entries.length === 1 ? 'sheet' : 'sheets'} in ${category.name.toLocaleLowerCase()}. Choose US Letter or A4, then print or save a clean PDF from your browser.`;
+  return {
+    path,
+    title,
+    seo: pageSEO(path, title, description, true, {
+      '@context': 'https://schema.org',
+      '@graph': [{
+        '@type': 'CollectionPage',
+        '@id': `${canonical}#collection`,
+        name: `${category.name} printables`,
+        url: canonical,
+        description,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${SITE_URL}/printables/#directory` },
+        mainEntity: {
+          '@type': 'ItemList',
+          '@id': `${canonical}#published-sheets`,
+          name: `${category.name} printable sheets`,
+          numberOfItems: category.entries.length,
+          itemListOrder: 'https://schema.org/ItemListUnordered',
+          itemListElement: category.entries.map((entry, index) => {
+            const itemUrl = new URL(getContentPath(entry), SITE_URL).toString();
+            return {
+              '@type': 'ListItem',
+              position: index + 1,
+              item: {
+                '@type': 'CreativeWork',
+                '@id': `${itemUrl}#creativework`,
+                name: entry.title,
+                description: entry.summary,
+                url: itemUrl,
+              },
+            };
+          }),
+        },
+      }],
+    }),
   };
 });
 
@@ -626,6 +710,9 @@ export function getPageSEO(pathname: string): PageSEO {
   const contentPage = publishedContentPages.find((page) => page.path === normalized);
   if (contentPage) return contentPage.seo;
 
+  const printableCategoryPage = printableCategoryPages.find((page) => page.path === normalized);
+  if (printableCategoryPage) return printableCategoryPage.seo;
+
   const aliasPage = contentAliasPages.find((page) => page.path === normalized);
   if (aliasPage) return aliasPage.seo;
 
@@ -658,6 +745,7 @@ export const prerenderPages: PrerenderPage[] = [
   ...articlePrerenderPages,
   ...appLegalPages,
   ...publishedContentPages,
+  ...printableCategoryPages,
   ...toolEmbedPages,
   ...quietSetupPages,
   ...publishedStorefrontPages,

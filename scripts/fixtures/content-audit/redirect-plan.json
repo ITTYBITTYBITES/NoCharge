@@ -11,12 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 61,
+    "publishedDetailRoutes": 78,
     "publishedCounts": {
       "arcade": 28,
       "experiences": 5,
       "tools": 23,
-      "guides": 5
+      "guides": 7,
+      "printables": 15
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -78,7 +79,26 @@
       "a-local-first-workflow-for-browser-tools",
       "classroom-workshop-timeboxing",
       "tabletop-dice-probability-explained",
-      "creator-aspect-ratio-ppi-tempo"
+      "creator-aspect-ratio-ppi-tempo",
+      "printing-browser-sheets-on-letter-and-a4",
+      "paper-puzzles-without-a-screen"
+    ],
+    "publishedPrintableSlugs": [
+      "moonlit-6x6-sudoku",
+      "flower-garden-nonogram",
+      "space-word-search",
+      "multiplication-mosaic",
+      "weekly-reading-log",
+      "mini-4x4-sudoku",
+      "garden-path-maze",
+      "caesar-cipher-cryptogram",
+      "pixel-sail-color-by-number",
+      "game-level-design-grid",
+      "dots-and-boxes-pass-and-play",
+      "fleet-grid-battleship",
+      "ultimate-tic-tac-toe-board",
+      "two-player-hangman",
+      "game-night-scorecard"
     ],
     "publishedExperienceSlugs": [
       "coosjoint",
@@ -87,8 +107,8 @@
       "profivue",
       "rideside"
     ],
-    "prerenderedPages": 366,
-    "canonicalSitemapUrls": 339,
+    "prerenderedPages": 390,
+    "canonicalSitemapUrls": 363,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,
@@ -1109,7 +1129,7 @@
       "reason": "A clean-room V2 Arcade game is published at /arcade/word-tile-rush/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination."
     }
   ],
-  "deploymentNote": "Approval ledger only; all 59 exact one-hop permanent-redirect proposals and 19 path-specific no-redirect retirements are user-approved for the later Cloudflare-agent pass, not applied. The 26 original /guides/{slug}/ game-guide routes and 26 /games/{slug}/ routes map directly to matching published /arcade/{slug}/ pages; six /learn/ topic routes map to named current Articles, and /daily/ maps to the current Word Loom daily page. No catch-all is approved. Current V2 source remains 334 prerendered HTML routes and 328 canonical sitemap URLs. Across 363 live paths, route accounting is 285 exact V2 paths + 59 approved-but-inactive redirect decisions + 19 approved no-redirect retirements = 363; zero paths are unclassified. No Cloudflare rule, redirect, DNS change, deployment, publisher ID, ad, analytics, or monetization change occurred.",
+  "deploymentNote": "Approval ledger only; all 59 exact one-hop permanent-redirect proposals and 19 path-specific no-redirect retirements are user-approved for the later Cloudflare-agent pass, not applied. The 26 original /guides/{slug}/ game-guide routes and 26 /games/{slug}/ routes map directly to matching published /arcade/{slug}/ pages; six /learn/ topic routes map to named current Articles, and /daily/ maps to the current Word Loom daily page. No catch-all is approved. Current V2 source has 390 prerendered HTML routes and 363 canonical sitemap URLs, including the browser-only printable sheets and their category pages. Across 363 live paths, route accounting remains 285 exact V2 paths + 59 approved-but-inactive redirect decisions + 19 approved no-redirect retirements = 363; zero paths are unclassified. No Cloudflare rule, redirect, DNS change, or deployment is applied by this ledger. Printable routes add responsive placements using only existing verified Adsterra keys, including the approved 468×60 replacement key; no new publisher ID, analytics activation, or provider activation is introduced.",
   "phase4cVerification": {
     "status": "passed",
     "verifiedAt": "2026-11-16",

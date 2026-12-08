@@ -26,11 +26,14 @@ function expectedSlotIds(route) {
   if (route === '/experiences/') return ['experiences-hub-footer'];
   if (route === '/tools/') return ['tools-hub-footer'];
   if (route === '/guides/') return ['guides-hub-footer'];
+  if (route === '/printables/') return ['printables-hub-footer'];
+  if (route.startsWith('/printables/categories/')) return ['printables-category-footer'];
   if (route === '/discover/') return ['discover-footer'];
   const parts = route.split('/').filter(Boolean);
   // Order matters: the gameplay banner sits directly below the stage, the
   // companion banner below that.
   if (parts.length === 2 && parts[0] === 'arcade') return ['arcade-gameplay-leaderboard', 'arcade-detail-companion'];
+  if (parts.length === 2 && parts[0] === 'printables') return ['printables-detail-header', 'printables-detail-below-sheet'];
   if (parts.length === 2 && parts[0] === 'experiences') {
     return ['profivue', 'rideside', 'barn-road-chronicles', 'coosjoint', 'twosecondwitness'].includes(parts[1])
       ? []
@@ -131,7 +134,7 @@ try {
     'leaderboard-728x90': { size: '728x90', width: 728, height: 90, key: 'a199226578c2c0b962341e6036074857' },
     'rectangle-300x250': { size: '300x250', width: 300, height: 250, key: 'bbf27229842bc99d26b859e45478df34' },
     'mobile-leaderboard-320x50': { size: '320x50', width: 320, height: 50, key: '40e152263863504f784358cd6dba0c2b' },
-    'banner-468x60': { size: '468x60', width: 468, height: 60, key: 'c4a7f1e93b6d42a18e05c7d2f9b64a31' },
+    'banner-468x60': { size: '468x60', width: 468, height: 60, key: '05341facdbdd1fd01334371a4430eb5b' },
   };
   assert.deepEqual(Object.keys(advertising.ADSTERRA_UNITS), Object.keys(expectedUnits), 'exactly the four approved Adsterra units are registered');
   for (const [unitId, expected] of Object.entries(expectedUnits)) {
@@ -173,6 +176,18 @@ try {
   assert.equal(advertising.resolveAdsterraUnit(homeLayout, 340), 'mobile-leaderboard-320x50', 'a phone-width container selects the 320×50 leaderboard');
   assert.equal(advertising.resolveAdsterraUnit(editorialLayout, 700), 'rectangle-300x250', 'an editorial column just under 728px selects the 300×250 rectangle');
   assert.equal(advertising.resolveAdsterraUnit(editorialLayout, 290), null, 'a container narrower than every approved unit stays empty instead of cropping a creative');
+  const printableBannerLayout = advertising.AD_SLOT_LAYOUTS['printables-detail-header'];
+  assert.deepEqual(
+    [1000, 600, 340, 290].map((width) => advertising.resolveAdsterraUnit(printableBannerLayout, width)),
+    ['leaderboard-728x90', 'banner-468x60', 'mobile-leaderboard-320x50', null],
+    'printable header slots resolve all three existing banner tiers and stay empty below 320px rather than cropping',
+  );
+  const printableLowerLayout = advertising.AD_SLOT_LAYOUTS['printables-detail-below-sheet'];
+  assert.deepEqual(
+    [1000, 600, 290].map((width) => advertising.resolveAdsterraUnit(printableLowerLayout, width)),
+    ['leaderboard-728x90', 'rectangle-300x250', null],
+    'the below-sheet placement resolves to the approved 300×250 rectangle when the leaderboard no longer fits',
+  );
 
   // The gameplay slot is the only three-tier layout: 728 → 468 → 320 → empty.
   const gameplay = advertising.AD_SLOT_LAYOUTS['arcade-gameplay-leaderboard'];
@@ -388,7 +403,7 @@ try {
   const grantedSandboxValues = [...combinedBundle.matchAll(/allow-top-navigation(?:-by-user-activation)?/gu)]
     .filter((match) => combinedBundle.slice(Math.max(0, match.index - 80), match.index).includes('allow-scripts'));
   assert.deepEqual(grantedSandboxValues, [], 'no ad sandbox value in any bundle grants top-level navigation');
-  for (const key of ['a199226578c2c0b962341e6036074857', 'bbf27229842bc99d26b859e45478df34', '40e152263863504f784358cd6dba0c2b', 'c4a7f1e93b6d42a18e05c7d2f9b64a31']) {
+  for (const key of ['a199226578c2c0b962341e6036074857', 'bbf27229842bc99d26b859e45478df34', '40e152263863504f784358cd6dba0c2b', '05341facdbdd1fd01334371a4430eb5b']) {
     assert.ok(combinedBundle.includes(key), `production bundles carry the approved Adsterra unit key ${key}`);
   }
   assert.ok(combinedBundle.includes('https://bauval.org') && combinedBundle.includes('/22/'), 'production bundles derive delivery URLs only from the approved Adsterra host');
@@ -434,6 +449,11 @@ try {
   assert.ok(hostCss.includes('@media print'), 'the host stylesheet ships a print block');
   assert.ok(/@media print\{[^}]*\.ad-slot/iu.test(hostCss.replaceAll('\n', '')) || /@media print[\s\S]{0,200}\.ad-slot/iu.test(hostCss),
     'print styles hide ad slots');
+  assert.ok(hostCss.includes('min-height:0!important;height:0!important;margin:0!important;padding:0!important;border:0!important'),
+    'compiled print styles collapse ad minimum height, margins, padding, and borders to prevent blank page gaps');
+  const editorialCss = await readFile(path.join(root, 'src', 'editorial.css'), 'utf8');
+  assert.ok(editorialCss.includes('.ad-slot, [data-ad-slot] { min-height: 0 !important; height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }'),
+    'editorial printable/guide print rules zero out every ad reservation');
   assert.ok(hostCss.includes('.ad-slot--arcade-gameplay-leaderboard'), 'the gameplay slot has dedicated buffer styling');
   assert.ok(/margin-block:\s*24px/u.test(hostCss.replaceAll('\n', '')), 'the gameplay banner keeps at least a 24px non-ad tap buffer');
   assert.ok(!/position:\s*(?:fixed|sticky)/u.test(hostCss.slice(hostCss.indexOf('.ad-slot--arcade-gameplay-leaderboard'), hostCss.indexOf('.ad-slot--arcade-gameplay-leaderboard') + 200)),
@@ -510,6 +530,35 @@ try {
   const guideDetail = routeHtml.get('/guides/a-local-first-workflow-for-browser-tools/');
   assert.ok(guideDetail, 'representative Guide detail route is prerendered');
   assert.ok(guideDetail.indexOf('class="guide-article-body"') < guideDetail.indexOf('data-ad-slot="guides-detail-mid-editorial"'), 'Guide slot is inside the editorial body at a section boundary');
+  const guideRoutes = site.publishedContentPages.filter((page) => /^\/guides\/[^/]+\/$/u.test(page.path));
+  for (const guide of guideRoutes) {
+    const html = routeHtml.get(guide.path);
+    assert.ok(html?.includes('data-ad-slot="guides-detail-mid-editorial"'), `${guide.path} keeps the standard mid-editorial placement`);
+    const bodyStart = html.indexOf('class="guide-article-body"');
+    const slotAt = html.indexOf('data-ad-slot="guides-detail-mid-editorial"');
+    assert.ok(bodyStart >= 0 && slotAt > bodyStart, `${guide.path} places its ad inside the editorial body`);
+  }
+  const printableHub = routeHtml.get('/printables/');
+  assert.ok(printableHub?.includes('data-ad-slot="printables-hub-footer"'), 'Printables hub has a responsive directory-footer slot');
+  const printableCategories = site.printableCategoryPages;
+  assert.ok(printableCategories.length > 0, 'printable category routes are derived from the published registry');
+  for (const category of printableCategories) {
+    assert.ok(routeHtml.get(category.path)?.includes('data-ad-slot="printables-category-footer"'), `${category.path} has a responsive category-footer slot`);
+  }
+  const printableDetails = site.publishedContentPages.filter((page) => /^\/printables\/[^/]+\/$/u.test(page.path));
+  assert.ok(printableDetails.length > 10, 'the expanded printable set is present in the published route list');
+  for (const printable of printableDetails) {
+    const html = routeHtml.get(printable.path);
+    const headerAt = html.indexOf('data-ad-slot="printables-detail-header"');
+    const sheetAt = html.indexOf('data-printable-sheet=');
+    const sheetFooterAt = html.indexOf('class="printable-sheet__footer"');
+    const sheetEndAt = html.indexOf('</section>', sheetFooterAt);
+    const lowerAt = html.indexOf('data-ad-slot="printables-detail-below-sheet"');
+    const relatedAt = html.indexOf('class="printable-page__after"');
+    assert.ok(headerAt > html.indexOf('class="printable-page__intro"') && headerAt < html.indexOf('class="printable-page-tools"'), `${printable.path} has a header placement outside the sheet`);
+    assert.ok(sheetAt < sheetFooterAt && sheetFooterAt < sheetEndAt && sheetEndAt < lowerAt && lowerAt < relatedAt,
+      `${printable.path} places its second ad below the sheet and above related content`);
+  }
 
   console.log(`Ad placement static checks passed (${slotCount} active Adsterra slots across ${site.prerenderPages.length} prerender routes; ${Object.keys(advertising.ADSTERRA_UNITS).length} approved units; sandboxed frames without top-level navigation; zero AdSense/DoubleClick references; GA4 decoupled and consent-gated; H5 no-op lifecycle verified).`);
 } finally {

@@ -464,6 +464,8 @@ svg { display: block; }
 .experience-showcase__section ul { display: grid; gap: 9px; margin: 0; padding-left: 22px; }
 .experience-showcase__section li::marker { color: var(--text-accent); font-weight: 800; }
 .experience-showcase__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 17px; }
+.experience-showcase__facebook-link { flex-wrap: wrap; min-width: 0; }
+.experience-showcase__facebook-url { flex: 1 0 100%; max-width: 100%; color: var(--text-secondary); font-size: 10px; font-weight: 600; line-height: 1.45; overflow-wrap: anywhere; text-align: center; }
 .experience-showcase__faq { display: grid; gap: 12px; margin: 0; }
 .experience-showcase__faq > div { padding: 15px 17px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--surface-muted); }
 .experience-showcase__faq dt h3 { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.45; }
@@ -1232,10 +1234,13 @@ svg { display: block; }
 .ad-slot[data-ad-status="preview"] { visibility: visible; }
 .ad-slot--home-footer { margin-top: 64px; }
 .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer, .ad-slot--tools-hub-footer,
-.ad-slot--guides-hub-footer, .ad-slot--discover-footer { margin-top: 40px; }
+.ad-slot--guides-hub-footer, .ad-slot--discover-footer,
+.ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 40px; }
 .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
 .ad-slot--guides-detail-mid-editorial { margin-block: 24px; }
 .ad-slot--experience-detail-after-interaction { margin-top: 48px; }
+.ad-slot--printables-detail-header { margin: 0 0 12px; }
+.ad-slot--printables-detail-below-sheet { margin-top: 32px; }
 .arcade-game-ad-layout { display: grid; min-width: 0; gap: 160px; }
 .arcade-game-ad-layout > .ad-slot { margin: 0; }
 
@@ -1340,16 +1345,21 @@ html[data-game-fullscreen="fallback"] { overflow: hidden; }
   .tool-embed-instructions,
   .arcade-game-stage__chrome,
   .interactive-module { display: none !important; }
+  .ad-slot,
+  [data-ad-slot] { min-height: 0 !important; height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }
 }
 
 @media (max-width: 680px) {
   .ad-slot { min-height: var(--ad-slot-height-mobile); padding: 6px 12px; }
   .ad-slot--home-footer { margin-top: 48px; }
   .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer, .ad-slot--tools-hub-footer,
-  .ad-slot--guides-hub-footer, .ad-slot--discover-footer { margin-top: 32px; }
+  .ad-slot--guides-hub-footer, .ad-slot--discover-footer,
+  .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 32px; }
   .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
   .ad-slot--guides-detail-mid-editorial { margin-block: 20px; }
   .ad-slot--experience-detail-after-interaction { margin-top: 40px; }
+  .ad-slot--printables-detail-header { margin-bottom: 10px; }
+  .ad-slot--printables-detail-below-sheet { margin-top: 26px; }
   .arcade-game-ad-layout { gap: 160px; }
 }
 

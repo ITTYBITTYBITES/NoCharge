@@ -1,7 +1,7 @@
 /**
  * Central monetization policy for NOCHARGE V2.
  *
- * Adsterra standard display banners (`728×90`, `300×250`, `320×50`) are the only
+ * Adsterra standard display banners (`728×90`, `468×60`, `300×250`, `320×50`) are the only
  * active display network. Each banner is rendered inside an isolated, strictly
  * sandboxed `<iframe>` so a creative can never navigate, replace, or hijack the
  * top-level document (notably on iOS Safari). This module never writes an
@@ -77,7 +77,7 @@ function createAdsterraUnit(
   });
 }
 
-/** The three approved Adsterra display units. Nothing else may be rendered. */
+/** The four approved Adsterra display units. Nothing else may be rendered. */
 export const ADSTERRA_UNITS = Object.freeze({
   'leaderboard-728x90': createAdsterraUnit('728x90', 728, 90, 'a199226578c2c0b962341e6036074857', '728×90 leaderboard'),
   'rectangle-300x250': createAdsterraUnit('300x250', 300, 250, 'bbf27229842bc99d26b859e45478df34', '300×250 medium rectangle'),
@@ -85,7 +85,7 @@ export const ADSTERRA_UNITS = Object.freeze({
   // 468×60 fills the 599–747px container band (large-phone landscape, small
   // tablet portrait) where a 728px leaderboard does not fit and a 320px
   // creative would sit undersized in the middle of the stage footer.
-  'banner-468x60': createAdsterraUnit('468x60', 468, 60, 'c4a7f1e93b6d42a18e05c7d2f9b64a31', '468×60 banner'),
+  'banner-468x60': createAdsterraUnit('468x60', 468, 60, '05341facdbdd1fd01334371a4430eb5b', '468×60 banner'),
 }) satisfies Record<AdsterraUnitId, AdsterraUnit>;
 
 export function getAdsterraUnit(unitId: AdsterraUnitId): AdsterraUnit {
@@ -195,6 +195,9 @@ export type AdPageType =
   | 'experiences-hub'
   | 'tools-hub'
   | 'guides-hub'
+  | 'printables-hub'
+  | 'printables-category'
+  | 'printables-detail'
   | 'discover'
   | 'arcade-detail'
   | 'experience-detail'
@@ -208,7 +211,9 @@ export type AdSlotZone =
   | 'gameplay-stage-footer'
   | 'experience-after-interaction'
   | 'post-documentation-footer'
-  | 'mid-editorial';
+  | 'mid-editorial'
+  | 'printable-header'
+  | 'below-printable-sheet';
 
 export interface AdSlotLayout {
   pageType: AdPageType;
@@ -283,6 +288,10 @@ export const AD_SLOT_LAYOUTS = {
   'experience-detail-after-interaction': adSlotLayout('experience-detail', 'experience-after-interaction', 'game-companion', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'tools-detail-post-documentation': adSlotLayout('tools-detail', 'post-documentation-footer', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
   'guides-detail-mid-editorial': adSlotLayout('guides-detail', 'mid-editorial', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
+  'printables-hub-footer': adSlotLayout('printables-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'printables-category-footer': adSlotLayout('printables-category', 'directory-footer', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'printables-detail-header': adSlotLayout('printables-detail', 'printable-header', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'printables-detail-below-sheet': adSlotLayout('printables-detail', 'below-printable-sheet', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
 } as const satisfies Record<string, AdSlotLayout>;
 
 export type AdSlotId = keyof typeof AD_SLOT_LAYOUTS;

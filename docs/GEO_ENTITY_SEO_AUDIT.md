@@ -169,7 +169,7 @@ All five pages emit a `@graph` with `[WebPage, AppEntity, FAQPage]`. Below is th
       "sameAs": [
         "https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe",
         "https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate",
-        "https://www.facebook.com/profile.php?id=61596369614569"
+        "https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/"
       ],
       "datePublished": "2026-11-16",
       "dateModified": "2026-11-16",

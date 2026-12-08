@@ -160,6 +160,10 @@ try {
   assert.equal(app.pageRouteIdForPath('/articles/registry-facts/'), 'articleDetail', 'an Article detail path resolves to its dedicated route');
   assert.equal(app.pageRouteIdForPath('/setup/'), 'setupHub', 'the Quiet Setup hub resolves to its dedicated route');
   assert.equal(app.pageRouteIdForPath('/setup/60-keyboards-and-arrow-key-access/'), 'setupDetail', 'a migrated Quiet Setup path resolves to its dedicated route');
+  assert.equal(app.pageRouteIdForPath('/printables/'), 'printablesHub', 'the Printables hub resolves to its dedicated route');
+  assert.equal(app.pageRouteIdForPath('/printables/categories/puzzles-logic/'), 'printablesCategory', 'a printable category path resolves to its dedicated route');
+  assert.equal(app.pageRouteIdForPath('/printables/moonlit-6x6-sudoku/'), 'printableDetail', 'a printable sheet path resolves to its dedicated route');
+  assert.equal(site.printableCategoryPages.length, 6, 'each published printable category receives an indexable prerender record');
   assert.deepEqual(
     [...redirectPlan.currentV2Snapshot.publishedToolSlugs].sort(),
     registry.getPublishedBySection('tools').map((entry) => entry.slug).sort(),
@@ -174,6 +178,16 @@ try {
     [...redirectPlan.currentV2Snapshot.publishedExperienceSlugs].sort(),
     registry.getPublishedBySection('experiences').map((entry) => entry.slug).sort(),
     'redirect ledger records each static app/release showcase and editorial overview',
+  );
+  assert.deepEqual(
+    [...redirectPlan.currentV2Snapshot.publishedGuideSlugs].sort(),
+    registry.getPublishedBySection('guides').map((entry) => entry.slug).sort(),
+    'redirect ledger records every currently published Guide, including the printable support articles',
+  );
+  assert.deepEqual(
+    [...redirectPlan.currentV2Snapshot.publishedPrintableSlugs].sort(),
+    registry.getPublishedBySection('printables').map((entry) => entry.slug).sort(),
+    'redirect ledger records every published printable sheet slug',
   );
   for (const section of registry.CONTENT_SECTIONS) {
     assert.equal(redirectPlan.currentV2Snapshot.publishedCounts[section.id], registry.getPublishedBySection(section.id).length, `redirect ledger has the current ${section.id} count`);
@@ -411,9 +425,11 @@ try {
   for (const page of site.publishedContentPages) {
     const html = prerenderedHtml.get(page.path);
     assert.ok(html, `published detail HTML exists for ${page.path}`);
-    const pageTitles = matches(html, /<title>([\s\S]*?)<\/title>/giu);
-    const pageDescriptions = matches(html, /<meta\s+name="description"\s+content="([^"]*)"\s*\/?\s*>/giu);
-    const pageCanonicals = matches(html, /<link\s+rel="canonical"\s+href="([^"]*)"\s*\/?\s*>/giu);
+    const head = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/iu)?.[1] ?? '';
+    assert.ok(head, `published detail has a document head: ${page.path}`);
+    const pageTitles = matches(head, /<title>([\s\S]*?)<\/title>/giu);
+    const pageDescriptions = matches(head, /<meta\s+name="description"\s+content="([^"]*)"\s*\/?\s*>/giu);
+    const pageCanonicals = matches(head, /<link\s+rel="canonical"\s+href="([^"]*)"\s*\/?\s*>/giu);
     assert.equal(pageTitles.length, 1, `published route has exactly one title: ${page.path}`);
     assert.equal(pageDescriptions.length, 1, `published route has exactly one description: ${page.path}`);
     assert.equal(pageCanonicals.length, 1, `published route has exactly one canonical: ${page.path}`);
@@ -539,10 +555,16 @@ try {
         assert.ok(videoGame && videoGame['@id'] === application['@id'], `${entry.slug} VideoGame JSON-LD uses the same app entity`);
         assert.ok(htmlEntities(html).includes(`What is ${entry.title}?`), `showcase leads with a clear entity definition: ${page.path}`);
         if (entry.facebookUrl) {
-          const facebookLink = html.match(/<a\b(?=[^>]*\bdata-facebook-link="coosjoint")[^>]*>/u)?.[0];
-          assert.ok(facebookLink, 'Coo’s Joint Facebook destination is a prerendered static anchor');
+          const facebookLink = html.match(/<a\b(?=[^>]*\bdata-facebook-link="coosjoint")[^>]*>[\s\S]*?<\/a>/u)?.[0];
+          assert.ok(facebookLink, 'Coo’s Joint Facebook destination is a prerendered, labeled static anchor');
           assert.ok(facebookLink.includes(`href="${entry.facebookUrl}"`) && facebookLink.includes('target="_blank"')
             && facebookLink.includes('rel="noopener noreferrer"'), 'Coo’s Joint Facebook anchor has the exact URL and safe outbound-link attributes');
+          assert.ok(htmlEntities(facebookLink).includes(entry.facebookUrl), 'the exact Facebook URL is also visible as crawlable anchor text');
+          const requiredAlternateNames = ["Coo's Joint", "Coo's Joint: Coffee Idle", "Coo's Joint: Idle Coffee Syndicate", 'Cooze Joint', 'Coozejoint'];
+          assert.ok(requiredAlternateNames.every((name) => application.alternateName.includes(name)), 'Coo’s Joint JSON-LD contains every requested alternateName');
+          const spellingFaq = graphNodes(structuredData, 'FAQPage')[0]?.mainEntity.find((item) => item.name.includes('cooze joint') && item.name.includes('coozejoint'));
+          assert.ok(spellingFaq && spellingFaq.acceptedAnswer.text.includes('cooze joint') && spellingFaq.acceptedAnswer.text.includes('coozejoint'), 'Coo’s Joint JSON-LD FAQ explains both spelling variants');
+          assert.ok(htmlEntities(html).includes('cooze joint') && htmlEntities(html).includes('coozejoint'), 'the spelling FAQ is rendered in crawlable plain text');
         } else {
           assert.ok(!html.includes('data-facebook-link='), `no other showcase receives the Coo’s Joint Facebook link: ${page.path}`);
         }
@@ -653,12 +675,12 @@ try {
   assert.equal(organization.name, 'NoCharge', 'organization name matches the visible site brand');
   assert.equal(organization.url, 'https://nocharge.net/', 'organization identity resolves to the canonical homepage');
   assert.equal(website.publisher['@id'], organization['@id'], 'WebSite publisher is linked to the NoCharge organization entity');
-  assert.ok(homeHtml.includes('NoCharge brings together small browser games, product and game showcases, practical local-first tools, and useful guides.'), 'homepage visibly explains the NoCharge entity and its scope');
+  assert.ok(homeHtml.includes('NoCharge brings together small browser games, product and game showcases, practical local-first tools, useful guides, and print-ready pages.'), 'homepage visibly explains the NoCharge entity and its scope');
   for (const exp of registry.getPublishedBySection('experiences')) {
     assert.ok(homeHtml.includes(`href="/experiences/${exp.slug}/"`), `homepage links directly to experience ${exp.slug}`);
   }
 
-  for (const sectionId of ['experiences', 'tools', 'guides']) {
+  for (const sectionId of ['experiences', 'tools', 'guides', 'printables']) {
     const section = registry.CONTENT_SECTIONS.find((candidate) => candidate.id === sectionId);
     const directoryData = section && structuredDataByPath.get(section.path);
     const entries = registry.getPublishedBySection(sectionId);
@@ -684,7 +706,102 @@ try {
     }
   }
 
+  const printableDiscovery = await vite.ssrLoadModule('/src/content/printableDiscovery.ts');
+  const printableCategories = printableDiscovery.getPrintableCategories();
+  const printableEntries = registry.getPublishedBySection('printables');
+  const printablesHubHtml = htmlEntities(prerenderedHtml.get('/printables/'));
+  assert.equal(printableCategories.length, 6, 'six published category routes are derived from the printable registry');
+  assert.ok(printablesHubHtml.includes('Choose, adjust, print.'), 'the printables hub explains the browser-only print workflow');
+  assert.ok(printablesHubHtml.includes('US Letter or A4'), 'the printables hub visibly documents both paper sizes');
+  assert.ok(printablesHubHtml.includes('data-ad-slot="printables-hub-footer"'), 'the printables hub has its approved footer placement');
+  for (const category of printableCategories) {
+    const categoryHtml = htmlEntities(prerenderedHtml.get(category.path));
+    assert.ok(categoryHtml, `printable category is prerendered: ${category.path}`);
+    assert.ok(printablesHubHtml.includes(`href="${category.path}"`), `printables hub links to ${category.name}`);
+    assert.ok(site.indexablePaths.includes(category.path) && sitemapPaths.includes(category.path), `${category.path} is canonical and appears in the sitemap`);
+    assert.ok(categoryHtml.includes(`data-printable-category="${category.slug}"`), `${category.name} category renders its published slug`);
+    assert.equal(site.getPageSEO(category.path).robots, 'index,follow', `${category.path} is indexable`);
+    const categoryStructuredData = graphNodes(structuredDataByPath.get(category.path), 'CollectionPage')[0];
+    assert.ok(categoryStructuredData, `${category.path} has CollectionPage structured data`);
+    assert.equal(categoryStructuredData.mainEntity.numberOfItems, category.entries.length, `${category.path} ItemList count matches the category`);
+    for (const entry of category.entries) assert.ok(categoryHtml.includes(`href="/printables/${entry.slug}/"`), `${category.name} links to ${entry.slug}`);
+    assert.equal([...categoryHtml.matchAll(/data-ad-slot="([^"]+)"/gu)].length, 1, `${category.path} has one responsive ad slot`);
+    assert.ok(categoryHtml.includes('data-ad-slot="printables-category-footer"'), `${category.path} uses the approved category footer placement`);
+  }
+  for (const entry of printableEntries) {
+    const route = `/printables/${entry.slug}/`;
+    const printableHtml = htmlEntities(prerenderedHtml.get(route));
+    assert.ok(printableHtml, `printable sheet is prerendered: ${route}`);
+    assert.ok(printableHtml.includes(`data-printable-page="${entry.slug}"`), `${route} renders its local sheet component`);
+    assert.ok(printableHtml.includes(`data-printable-sheet="${entry.slug}"`), `${route} has a clearly marked paper surface`);
+    assert.ok(printableHtml.includes('data-paper-size="letter"'), `${route} starts with US Letter sizing`);
+    assert.ok(printableHtml.includes('value="a4"'), `${route} offers A4 sizing`);
+    assert.ok(printableHtml.includes('Print or save as PDF'), `${route} provides a client-side print action`);
+    assert.ok(printableHtml.includes(entry.instructions), `${route} renders the full authored directions on the sheet`);
+    assert.ok(printableHtml.includes('https://nocharge.net/printables/'), `${route} carries the subtle NoCharge attribution`);
+    const slotIds = [...printableHtml.matchAll(/data-ad-slot="([^"]+)"/gu)].map(([, slotId]) => slotId);
+    assert.deepEqual(slotIds, ['printables-detail-header', 'printables-detail-below-sheet'], `${route} has exactly two approved responsive ad placements`);
+    const introIndex = printableHtml.indexOf('class="printable-page__intro"');
+    const headerAdIndex = printableHtml.indexOf('data-ad-slot="printables-detail-header"');
+    const controlsIndex = printableHtml.indexOf('class="printable-page-tools"');
+    const sheetIndex = printableHtml.indexOf('data-printable-sheet=');
+    const sheetFooterIndex = printableHtml.indexOf('class="printable-sheet__footer"');
+    const sheetEndIndex = printableHtml.indexOf('</section>', sheetFooterIndex);
+    const belowSheetAdIndex = printableHtml.indexOf('data-ad-slot="printables-detail-below-sheet"');
+    const relatedIndex = printableHtml.indexOf('class="printable-page__after"');
+    assert.ok(introIndex < headerAdIndex && headerAdIndex < controlsIndex, `${route} header ad is between the page intro and controls`);
+    assert.ok(sheetIndex < sheetFooterIndex && sheetFooterIndex < sheetEndIndex && sheetEndIndex < belowSheetAdIndex && belowSheetAdIndex < relatedIndex,
+      `${route} lower ad is outside the sheet and before related content`);
+    assert.ok(site.indexablePaths.includes(route) && sitemapPaths.includes(route), `${route} is canonical and appears in the sitemap`);
+    const creativeWork = graphNodes(structuredDataByPath.get(route), 'CreativeWork')[0];
+    assert.ok(creativeWork, `${route} has CreativeWork structured data`);
+    assert.equal(creativeWork.isAccessibleForFree, true, `${route} is marked as a free printable resource`);
+    assert.equal(creativeWork.url, `https://nocharge.net${route}`, `${route} structured data uses its canonical URL`);
+    if (entry.answerKeyAvailable) {
+      assert.ok(printableHtml.includes('aria-controls="printable-answer-key"'), `${route} has an optional answer-key control`);
+      assert.ok(/<section(?=[^>]*\bclass="printable-answer-key")(?=[^>]*\shidden(?:=""|\s|>))[^>]*>/u.test(printableHtml), `${route} keeps its answer key hidden until requested`);
+    }
+  }
+
+  const spaceWordSearch = htmlEntities(prerenderedHtml.get('/printables/space-word-search/'));
+  const wordGridMarkup = spaceWordSearch.match(/<table class="printable-grid printable-word-grid"[^>]*>([\s\S]*?)<\/table>/u)?.[1];
+  assert.ok(wordGridMarkup, 'Space Word Search prerenders its actual local letter grid');
+  const wordGrid = [...wordGridMarkup.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gu)].map(([, rowMarkup]) =>
+    [...rowMarkup.matchAll(/<td[^>]*>([A-Z])<\/td>/gu)].map(([, letter]) => letter),
+  );
+  assert.equal(wordGrid.length, 8, 'Space Word Search has eight rows');
+  assert.ok(wordGrid.every((row) => row.length === 8), 'Space Word Search has eight letters in each row');
+  const readWord = (row, column, rowStep, columnStep, length) => Array.from({ length }, (_, index) =>
+    wordGrid[row + rowStep * index]?.[column + columnStep * index] ?? '',
+  ).join('');
+  const wordAnswers = [
+    { word: 'STAR', row: 0, column: 0, rowStep: 0, columnStep: 1, coordinates: 'row 1, columns 1–4, left to right' },
+    { word: 'MOON', row: 1, column: 0, rowStep: 1, columnStep: 0, coordinates: 'column 1, rows 2–5, top to bottom' },
+    { word: 'ORBIT', row: 7, column: 0, rowStep: -1, columnStep: 1, coordinates: 'row 8, column 1 to row 4, column 5, diagonally up and right' },
+    { word: 'COMET', row: 2, column: 3, rowStep: 0, columnStep: 1, coordinates: 'row 3, columns 4–8, left to right' },
+  ];
+  for (const answer of wordAnswers) {
+    assert.equal(readWord(answer.row, answer.column, answer.rowStep, answer.columnStep, answer.word.length), answer.word,
+      `${answer.word} is present at its answer-key coordinates`);
+    assert.ok(spaceWordSearch.includes(`<strong>${answer.word}:</strong> ${answer.coordinates}`),
+      `${answer.word} answer-key direction and coordinates match the grid`);
+  }
+  assert.ok(spaceWordSearch.includes('horizontal, vertical, or diagonal') && spaceWordSearch.includes('either direction'),
+    'Space Word Search directions explain horizontal, vertical, diagonal, and reverse reading');
+
+  const printableStyles = await readFile(path.join(root, 'src/editorial.css'), 'utf8');
+  const printRules = printableStyles.slice(printableStyles.indexOf('@media print {'));
+  assert.ok(printableStyles.includes('@page printable-letter { size: Letter portrait;'), 'print CSS defines a portrait US Letter page');
+  assert.ok(printableStyles.includes('@page printable-a4 { size: A4 portrait;'), 'print CSS defines a portrait A4 page');
+  assert.ok(printRules.includes('.printable-page > :not(.printable-sheet)') && printRules.includes('[data-print-controls]'),
+    'print CSS removes surrounding content and all page controls');
+  assert.ok(printableStyles.includes('.printable-answer-key[hidden] { display: none !important; }'), 'a hidden answer key stays hidden in both screen and print styles');
+  assert.ok(printRules.includes('.ad-slot, [data-ad-slot] { min-height: 0 !important; height: 0 !important; margin: 0 !important; padding: 0 !important; border: 0 !important; }'),
+    'printable print CSS removes ad height, spacing, padding, and borders completely');
+  assert.ok(printRules.includes('break-before: page; page-break-before: always;'), 'requested answer keys start on a separate printed page');
+
   const llmsTxt = await readFile(path.join(dist, 'llms.txt'), 'utf8');
+  const llmsFullTxt = await readFile(path.join(dist, 'llms-full.txt'), 'utf8');
   for (const tool of registry.getPublishedBySection('tools')) {
     assert.ok(llmsTxt.includes(`https://nocharge.net/tools/${tool.slug}/`), `LLM directory contains ${tool.slug}`);
   }
@@ -696,10 +813,27 @@ try {
     assert.ok(llmsTxt.includes(`### ${group.category}`), `LLM directory groups ${group.category}`);
     for (const tool of group.entries) assert.ok(hub.includes(`href="/tools/${tool.slug}/"`), `category links to ${tool.slug}`);
   }
+  for (const category of printableCategories) {
+    assert.ok(llmsTxt.includes(`https://nocharge.net${category.path}`), `LLM directory links to printable category ${category.name}`);
+    assert.ok(llmsTxt.includes(`### [${category.name}]`), `LLM directory groups printable category ${category.name}`);
+  }
+  for (const entry of printableEntries) {
+    const canonicalUrl = `https://nocharge.net/printables/${entry.slug}/`;
+    assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists printable ${entry.slug}`);
+    assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists printable ${entry.slug}`);
+  }
+  for (const guide of registry.getPublishedBySection('guides').filter((entry) => entry.kind === 'guide' && entry.category === 'Printable guides')) {
+    const canonicalUrl = `https://nocharge.net/guides/${guide.slug}/`;
+    assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists supporting guide ${guide.slug}`);
+    assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists supporting guide ${guide.slug}`);
+  }
+  const coosJointFacebookUrl = 'https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/';
+  assert.ok(llmsTxt.includes(`Facebook URL: ${coosJointFacebookUrl}`), 'llms.txt contains the exact crawlable Coo’s Joint Facebook page URL');
+  assert.ok(llmsTxt.includes('cooze joint') && llmsTxt.includes('coozejoint'), 'llms.txt records the Cooze Joint spelling variants');
+  assert.ok(llmsFullTxt.includes(coosJointFacebookUrl) && llmsFullTxt.includes('cooze joint') && llmsFullTxt.includes('coozejoint'), 'llms-full.txt mirrors the current Facebook URL and spelling variants');
   const toolFaq = graphNodes(structuredDataByPath.get('/tools/'), 'FAQPage')[0];
   assert.ok(toolFaq?.mainEntity.length, 'tools hub includes a FAQ');
   for (const item of toolFaq.mainEntity) assert.ok(htmlEntities(prerenderedHtml.get('/tools/')).includes(item.acceptedAnswer.text), 'FAQ answer is visible');
-  const llmsFullTxt = await readFile(path.join(dist, 'llms-full.txt'), 'utf8');
   for (const exp of registry.getPublishedBySection('experiences')) {
     const canonicalUrl = `https://nocharge.net/experiences/${exp.slug}/`;
     assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists canonical URL for ${exp.slug}`);

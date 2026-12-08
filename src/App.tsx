@@ -16,6 +16,9 @@ export type PageRouteId =
   | 'coosTheater'
   | 'toolsHub'
   | 'guidesHub'
+  | 'printablesHub'
+  | 'printablesCategory'
+  | 'printableDetail'
   | 'discover'
   | 'shop'
   | 'storefrontBrand'
@@ -52,6 +55,9 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
   experiencesHub: () => import('./pages/ExperiencesPage').then(({ ExperiencesPage }) => ({ default: ExperiencesPage })),
   toolsHub: () => import('./pages/ToolsPage').then(({ ToolsPage }) => ({ default: ToolsPage })),
   guidesHub: () => import('./pages/GuidesPage').then(({ GuidesPage }) => ({ default: GuidesPage })),
+  printablesHub: () => import('./pages/PrintablesHubPage').then(({ PrintablesHubPage }) => ({ default: PrintablesHubPage })),
+  printablesCategory: () => import('./pages/PrintableCategoryRoute').then(({ PrintableCategoryRoute }) => ({ default: PrintableCategoryRoute })),
+  printableDetail: () => import('./pages/PrintablePageRoute').then(({ PrintablePageRoute }) => ({ default: PrintablePageRoute })),
   discover: () => import('./pages/DiscoverPage').then(({ DiscoverPage }) => ({ default: DiscoverPage })),
   shop: () => import('./pages/ShopPage').then(({ ShopPage }) => ({ default: ShopPage })),
   storefrontBrand: () => import('./pages/StorefrontBrandPage').then(({ StorefrontBrandRoute }) => ({ default: StorefrontBrandRoute })),
@@ -83,6 +89,9 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   coosTheater: lazy(pageLoaders.coosTheater),
   toolsHub: lazy(pageLoaders.toolsHub),
   guidesHub: lazy(pageLoaders.guidesHub),
+  printablesHub: lazy(pageLoaders.printablesHub),
+  printablesCategory: lazy(pageLoaders.printablesCategory),
+  printableDetail: lazy(pageLoaders.printableDetail),
   discover: lazy(pageLoaders.discover),
   shop: lazy(pageLoaders.shop),
   storefrontBrand: lazy(pageLoaders.storefrontBrand),
@@ -121,6 +130,9 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (route === '/experiences/') return 'experiencesHub';
   if (route === '/tools/') return 'toolsHub';
   if (route === '/guides/') return 'guidesHub';
+  if (route === '/printables/') return 'printablesHub';
+  if (/^\/printables\/categories\/[^/]+\/$/u.test(route)) return 'printablesCategory';
+  if (/^\/printables\/[^/]+\/$/u.test(route)) return 'printableDetail';
   if (route === '/discover/') return 'discover';
   if (route === '/shop/') return 'shop';
   if (/^\/shop\/[^/]+\/$/u.test(route)) return 'storefrontBrand';
@@ -312,6 +324,9 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/experiences/" element={page('experiencesHub')} />
       <Route path="/tools/" element={page('toolsHub')} />
       <Route path="/guides/" element={page('guidesHub')} />
+      <Route path="/printables/" element={page('printablesHub')} />
+      <Route path="/printables/categories/:slug/" element={page('printablesCategory')} />
+      <Route path="/printables/:slug/" element={page('printableDetail')} />
       <Route path="/discover/" element={page('discover')} />
       <Route path="/shop/" element={page('shop')} />
       <Route path="/shop/:brandSlug/" element={page('storefrontBrand')} />

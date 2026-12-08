@@ -8,7 +8,7 @@ import { getToolGroups } from '../content/toolDiscovery';
 import { CONTENT_SECTIONS } from '../content/sections';
 import { getFeaturedEntries, getFacets, getPublishedBySection, getPublishedEntries } from '../content/registry';
 
-const tints = ['lime', 'peach', 'blue', 'lilac'] as const;
+const tints = ['lime', 'peach', 'blue', 'lilac', 'mint'] as const;
 const sectionDestinations = CONTENT_SECTIONS.map((section, index) => {
   const count = getFacets().sections.find((facet) => facet.id === section.id)?.count ?? 0;
   return {
@@ -24,8 +24,8 @@ const sectionDestinations = CONTENT_SECTIONS.map((section, index) => {
 const destinations = [
   ...sectionDestinations,
   {
-    number: '05', kind: 'discover' as const, title: 'Discover', href: '/discover/', tint: 'yellow' as const,
-    description: 'Filter the complete published library across games, experiences, tools, and guides.',
+    number: '06', kind: 'discover' as const, title: 'Discover', href: '/discover/', tint: 'yellow' as const,
+    description: 'Filter the complete published library across games, experiences, tools, guides, and printables.',
     badge: <StatusBadge>{getPublishedEntries().length} entries</StatusBadge>,
   },
  ];
@@ -62,7 +62,7 @@ export function HomePage() {
         <div className="home-hero__copy">
           <p className="eyebrow"><span className="eyebrow-star" aria-hidden="true">✳</span> A new place for the curious</p>
           <h1 id="home-title">Play, explore,<br /><span>get things done.</span></h1>
-          <p className="home-hero__lead">NoCharge brings together small browser games, product and game showcases, practical local-first tools, and useful guides. Pick a quick activity or search the published library.</p>
+          <p className="home-hero__lead">NoCharge brings together small browser games, product and game showcases, practical local-first tools, useful guides, and print-ready pages. Pick a quick activity or search the published library.</p>
           <form className="home-search-form" action="/search/" method="get" role="search">
             <label htmlFor="home-site-search">Search {libraryCount} published entries</label>
             <div className="home-search-form__field">
@@ -75,7 +75,7 @@ export function HomePage() {
             <a className="button button--primary" href="#destinations">Explore the site <ArrowIcon /></a>
             <TextLink to="/about/">What is NoCharge?</TextLink>
           </div>
-          <div className="home-hero__note"><span className="note-line" />No account, download, or backend is needed for the starter tools and games.</div>
+          <div className="home-hero__note"><span className="note-line" />No account, download, or backend is needed for the starter tools, games, and printables.</div>
         </div>
         <HeroArtwork />
       </section>
@@ -91,7 +91,7 @@ export function HomePage() {
 
       <section className="home-featured section-spacing" aria-labelledby="home-featured-title">
         <SectionHeading id="home-featured-title" eyebrow="One from every section" title="A good place to begin." aside={<TextLink to="/discover/">Browse all {libraryCount} entries</TextLink>}>
-          Four published highlights, selected from the same registry that powers each directory and search.
+          Five published highlights, selected from the same registry that powers each directory and search.
         </SectionHeading>
         <div className="catalog-grid home-featured__grid">
           {featured.map((entry) => <ContentCard key={entry.id} entry={entry} />)}

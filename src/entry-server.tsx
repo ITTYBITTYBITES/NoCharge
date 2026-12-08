@@ -14,6 +14,9 @@ async function serverPageComponentsFor(routeId: PageRouteId, pathname: string): 
     case 'experiencesHub': return { experiencesHub: (await import('./pages/ExperiencesPage')).ExperiencesPage };
     case 'toolsHub': return { toolsHub: (await import('./pages/ToolsPage')).ToolsPage };
     case 'guidesHub': return { guidesHub: (await import('./pages/GuidesPage')).GuidesPage };
+    case 'printablesHub': return { printablesHub: (await import('./pages/PrintablesHubPage')).PrintablesHubPage };
+    case 'printablesCategory': return { printablesCategory: (await import('./pages/PrintableCategoryRoute')).PrintableCategoryRoute };
+    case 'printableDetail': return { printableDetail: (await import('./pages/PrintablePageRoute')).PrintablePageRoute };
     case 'discover': return { discover: (await import('./pages/DiscoverPage')).DiscoverPage };
     case 'shop': return { shop: (await import('./pages/ShopPage')).ShopPage };
     case 'storefrontBrand': return { storefrontBrand: (await import('./pages/StorefrontBrandPage')).StorefrontBrandRoute };
