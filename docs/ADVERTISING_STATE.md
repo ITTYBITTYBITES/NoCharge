@@ -8,7 +8,7 @@ the top-level page.
 
 | Network | State | Where |
 | --- | --- | --- |
-| Adsterra display (`728×90`, `300×250`, `320×50`) | **active** | `src/integrations/advertising.ts`, `src/components/AdSlot.tsx` |
+| Adsterra display (`728×90`, `468×60`, `300×250`, `320×50`) | **active** | `src/integrations/advertising.ts`, `src/components/AdSlot.tsx` |
 | Google AdSense | off (hard-locked) | `src/integrations/advertising.ts` (`adsense.enabled: false`) |
 | Google H5 Games Ads | off (hard-locked seam) | `src/integrations/advertising.ts` (`h5GamesAdsAdapter`) |
 
@@ -19,12 +19,27 @@ the top-level page.
 | 728×90 leaderboard | `a199226578c2c0b962341e6036074857` | `https://bauval.org/22/a199226578c2c0b962341e6036074857` |
 | 300×250 medium rectangle | `bbf27229842bc99d26b859e45478df34` | `https://bauval.org/22/bbf27229842bc99d26b859e45478df34` |
 | 320×50 mobile leaderboard | `40e152263863504f784358cd6dba0c2b` | `https://bauval.org/22/40e152263863504f784358cd6dba0c2b` |
+| 468×60 banner | `c4a7f1e93b6d42a18e05c7d2f9b64a31` | `https://bauval.org/22/c4a7f1e93b6d42a18e05c7d2f9b64a31` |
 
 Each slot measures its own container after hydration and mounts the largest
 approved unit that fits: the 728×90 leaderboard when the container is at least
 728px wide, otherwise the 300×250 rectangle in editorial columns or the 320×50
 mobile leaderboard in full-width mobile zones. A container narrower than every
 approved unit stays empty instead of cropping a creative.
+
+One slot is three-tier. `arcade-gameplay-leaderboard` declares `wideUnit`,
+`mediumUnit` **and** an optional `narrowUnit`; `resolveAdsterraUnit()` walks all
+three by measured width:
+
+| Container width (after the slot's 32px padding) | Unit selected |
+| --- | --- |
+| ≥ 728 px | `728×90` leaderboard |
+| ≥ 468 px | `468×60` banner |
+| ≥ 320 px | `320×50` mobile leaderboard |
+| < 320 px (e.g. a 320px phone) | none — the slot keeps its reserved height and shows no creative |
+
+`mobileMinHeight` reserves the *tallest* unit the narrow tiers can select, so a
+728→468→320 swap never collapses the space underneath.
 
 ## Sandbox contract
 
@@ -58,6 +73,51 @@ push, or auto-interstitial unit is approved anywhere on the site.
   refuses a hostile top-navigation attempt, and keeps game/tool geometry clear.
 - Free play is unchanged: H5 rewarded video stays inactive, and no ad frame is
   mounted inside a playable game surface.
+
+## Gameplay banner and full-screen
+
+### Placement
+
+`arcade-gameplay-leaderboard` renders on `/arcade/<slug>/` **only**, directly
+below the playable stage and above the game guide, and keeps
+`arcade-detail-companion` below it.
+
+- It is never `position: fixed` or `sticky`, so it can never track the viewport
+  over a board or under a thumb.
+- It carries a dedicated class, `.ad-slot--arcade-gameplay-leaderboard`, with a
+  24px non-ad tap buffer (`margin-block: 24px 0`) outside the slot border, so
+  the frame is visually and physically separated from the last game control.
+- The ad iframe is `tabIndex={-1}`: it can be clicked but never receives
+  keyboard focus, so a player's arrow or letter keys can't be routed into a
+  creative.
+
+### Exclusions (all enforced by `npm run test:ads-placement`)
+
+| Surface | Gameplay banner |
+| --- | --- |
+| `/arcade/<slug>/` (28 routes) | present |
+| `/arcade/`, `/arcade/categories/<slug>/` | absent |
+| `/experiences/*` incl. Barn Road Chronicles | absent |
+| `/tools/<slug>/` | absent |
+| `/tools/<slug>/embed/` | absent (the embed template returns before any `<AdSlot>`) |
+| `@media print` | absent — the host stylesheet hides `.ad-slot`, `[data-ad-slot]` and the arcade stage chrome |
+
+### Full-screen
+
+Standard arcade games use the shared `ArcadeGameStage` wrapper
+(`src/modules/arcade/ArcadeGameStage.tsx`) plus `useGameFullscreen`
+(`src/modules/arcade/GameFullscreen.tsx`). The wrapper — never the page and
+never the ad column — is the fullscreen target.
+
+| Situation | Behaviour |
+| --- | --- |
+| Native Fullscreen available | `requestFullscreen()` on the stage element. The banner is a **sibling** of that element and is therefore not painted. |
+| Native Fullscreen refused (iOS Safari, restricted webviews) | CSS viewport-fill fallback (`data-game-fullscreen="fallback"`, `100dvh` + safe-area insets) with the page scroll locked. The banner is again outside the fixed stage. |
+| Exit | Toggle button, `Escape`, or the browser's own fullscreen control. `fullscreenchange` keeps the button's `aria-pressed` in step, and the scroll position and layout are restored without a jump. |
+
+While full-screen is active the banner is intentionally **not visible**: it is
+outside the painted element. It is never rendered *inside* the stage, so it can
+neither clip a board nor sit under a thumb.
 
 ## Do not ship these
 

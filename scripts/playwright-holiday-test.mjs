@@ -33,6 +33,9 @@ const contrastFailures = [];
 const overflowFailures = [];
 const paletteSamples = new Map();
 let routeChecks = 0;
+// Names the route/event/viewport a failure came from: a bare assertion stack is
+// not enough to tell which of ~350 routes x 16 events x 2 viewports broke.
+let lastProgress = { route: null, event: null, mode: null, viewport: null };
 let modeViewportEventChecks = 0;
 let datePreviewChecks = 0;
 let eventPaletteChecks = 0;
@@ -67,12 +70,29 @@ const publishedSitemapRoutes = [...sitemapHtml.matchAll(/<loc>([^<]+)<\/loc>/gu)
 const prerenderedRoutes = [...new Set(await collectPrerenderedRoutes(dist))].sort();
 const toolEmbedRoutes = prerenderedRoutes.filter((route) => /^\/tools\/[^/]+\/embed\/$/u.test(route));
 assert.ok(toolEmbedRoutes.length > 0, 'tool embeds are covered separately');
-const themeMatrixPrerenderedRoutes = prerenderedRoutes.filter((route) => !toolEmbedRoutes.includes(route));
+// Published-record aliases are `<head>` redirect stubs, not app routes: they
+// forward before the bundle runs, so no per-route theme/contrast/overflow
+// assertion can apply to them, and every navigation to one aborts in flight.
+// The stub contract itself is asserted by scripts/content-registry-test.mjs;
+// here we only require that each stub forwards to a route this matrix covers.
+const aliasStubRoutes = [];
+for (const route of prerenderedRoutes) {
+  const html = await readFile(path.join(dist, ...route.split('/').filter(Boolean), 'index.html'), 'utf8');
+  const redirectTarget = html.match(/var t="([^"]+)";/u);
+  if (redirectTarget) aliasStubRoutes.push({ route, target: redirectTarget[1] });
+}
+const aliasStubRouteSet = new Set(aliasStubRoutes.map((entry) => entry.route));
+const themeMatrixPrerenderedRoutes = prerenderedRoutes
+  .filter((route) => !toolEmbedRoutes.includes(route) && !aliasStubRouteSet.has(route));
 const sitemapAndBaseRoutes = new Set([...baseRoutes, ...publishedSitemapRoutes]);
 const noindexPrerenderedRoutes = themeMatrixPrerenderedRoutes.filter((route) => !sitemapAndBaseRoutes.has(route));
 const allRoutes = [...new Set([...baseRoutes, ...publishedSitemapRoutes, ...noindexPrerenderedRoutes])];
 assert.ok([...baseRoutes, ...publishedSitemapRoutes].every((route) => prerenderedRoutes.includes(route)),
   'all required base and sitemap routes exist in the prerendered route inventory');
+for (const { route, target } of aliasStubRoutes) {
+  assert.ok(themeMatrixPrerenderedRoutes.includes(target),
+    `${route} is a redirect stub and forwards to ${target}, which the theme matrix covers directly`);
+}
 let routes = allRoutes;
 let batch;
 const batchSpec = process.env.HOLIDAY_ROUTE_BATCH;
@@ -183,6 +203,7 @@ try {
             let eventTokenValues;
             for (const route of routes) {
           currentRoute = route;
+          lastProgress = { route, event: event.id, mode, viewport: viewport.name };
           const url = new URL(route, origin);
           url.searchParams.set('previewEvent', event.id);
           const response = await page.goto(url.href, { waitUntil: 'domcontentloaded' });
@@ -546,7 +567,11 @@ try {
   preferenceChecks += 1;
   await preferenceContext.close();
 } catch (error) {
-  failures.push({ message: error instanceof Error ? error.stack ?? error.message : String(error) });
+  const detail = error instanceof Error ? error.stack ?? error.message : String(error);
+  failures.push({
+    message: `${detail}\n  while checking ${lastProgress.route ?? '(inventory)'} · ${lastProgress.event ?? '-'} · ${lastProgress.mode ?? '-'} · ${lastProgress.viewport ?? '-'}`,
+    context: lastProgress,
+  });
 } finally {
   if (browser) await browser.close();
   await server.close();

@@ -368,6 +368,15 @@ export function initBarnRoadGame(rootEl) {
         return { rw: rw4, rh: vh, ox: (vw - rw4) / 2, oy: 0 };
       }
 
+      /* The plate is fitted *exactly* to the stage box and the stage box itself
+         is sized from the plate ratio (see the PLAYABILITY OVERRIDES block in
+         barnRoadChroniclesGame.css). That removes the portrait letterbox band
+         and the landscape side crop: scene space and stage space are now the
+         same rectangle, so a projected hotspot lands under the art it names.
+         `contain` is kept as a safety net for the one frame before the plate has
+         intrinsic dimensions or when a host constrains the root's height. */
+      var PLATE_RATIO = 1376 / 768;
+
       function activeFit(view) {
         var img = view.querySelector('.background-layer img');
         var layer = view.querySelector('.hotspot-layer') || view;
@@ -375,20 +384,43 @@ export function initBarnRoadGame(rootEl) {
         var vh = layer.clientHeight;
         var iw = (img && img.naturalWidth) || 1376;
         var ih = (img && img.naturalHeight) || 768;
-        var portrait = window.matchMedia('(max-aspect-ratio: 1/1)').matches;
-        return fitRect(portrait ? 'contain' : 'cover', iw, ih, vw, vh);
+        if (!vw || !vh) return { rw: iw, rh: ih, ox: 0, oy: 0 };
+        // Match the CSS exactly: no crop, centred, whatever the stage ratio is.
+        return fitRect('contain', iw, ih, vw, vh);
       }
 
-      function layoutScene() {
-        var view = document.querySelector('.scene-view.active');
+      /* Keep the projected rect and the CSS fit variables in sync so the
+         background layer, scene grade and overlays share one geometry. */
+      function publishFit(fit, view) {
+        var root = view.closest('.brc-native-root');
+        if (!root) return;
+        root.style.setProperty('--brc-fit-w', fit.rw + 'px');
+        root.style.setProperty('--brc-fit-h', fit.rh + 'px');
+        root.style.setProperty('--brc-fit-x', fit.ox + 'px');
+        root.style.setProperty('--brc-fit-y', fit.oy + 'px');
+      }
+
+      function layoutScene(view) {
+        view = view || document.querySelector('.scene-view.active');
         if (!view) return;
         var fit = activeFit(view);
+        publishFit(fit, view);
 
+        var touch = 44; // --touch
+        var half = touch / 2;
         view.querySelectorAll('.hotspot').forEach(function (hs) {
           var x = parseFloat(hs.getAttribute('data-x'));
           var y = parseFloat(hs.getAttribute('data-y'));
-          hs.style.left = (fit.ox + x * fit.rw) + 'px';
-          hs.style.top  = (fit.oy + y * fit.rh) + 'px';
+          if (isNaN(x) || isNaN(y)) return;
+          // R5: clamp the centre so the 44px target (and its label) stay inside
+          // the stage instead of being half-cropped at the right edge.
+          var left = fit.ox + x * fit.rw;
+          var top  = fit.oy + y * fit.rh;
+          left = Math.max(half + 2, Math.min(fit.ox + fit.rw - half - 2, left));
+          top  = Math.max(half + 2 + 28, Math.min(fit.oy + fit.rh - half - 2, top));
+          hs.style.left = left + 'px';
+          hs.style.top  = top + 'px';
+          hs.classList.toggle('label-flip', left > fit.ox + fit.rw - 110);
         });
 
         view.querySelectorAll('.overlay-asset').forEach(function (el) {
@@ -429,7 +461,9 @@ export function initBarnRoadGame(rootEl) {
         });
 
         saveState();
-        layoutScene();
+        // Project the *newly activated* scene (audit T3: this used to always
+        // re-layout whatever was already `.active`).
+        layoutScene(document.getElementById(viewId));
         syncWorld();
         if (viewId !== 'view-chamber') hideLetter();
         if (viewId === 'view-restoration') ensureRestoreCanvas();
@@ -1238,7 +1272,7 @@ export function initBarnRoadGame(rootEl) {
         },
         resize: function () {
           if (!this.canvas) return;
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var dpr = Math.min(window.devicePixelRatio || 1, 3);
           this.w = this.canvas.clientWidth || window.innerWidth;
           this.h = this.canvas.clientHeight || window.innerHeight;
           this.canvas.width = this.w * dpr;
@@ -2195,13 +2229,21 @@ export function initBarnRoadGame(rootEl) {
             z.classList.toggle('drop-hot', hit && z.getAttribute('data-drop') === dragState.id);
           });
         }, { signal: lifecycleSignal });
-        window.addEventListener('pointerup', function (e) {
+        function endDrag(e, cancelled) {
           if (!dragState.id) return;
-          if (dragState.active) dropItem(dragState.id, e.clientX, e.clientY);
+          if (dragState.active && !cancelled) dropItem(dragState.id, e.clientX, e.clientY);
           dragState.id = null;
           dragState.active = false;
           ghostOff();
-        }, { signal: lifecycleSignal });
+          document.querySelectorAll('[data-drop].drop-hot').forEach(function (z) {
+            z.classList.remove('drop-hot');
+          });
+        }
+        window.addEventListener('pointerup', function (e) { endDrag(e, false); }, { signal: lifecycleSignal });
+        // A touch scroll takeover sends pointercancel, not pointerup. Without
+        // this the drag ghost survived on screen and the next pointermove
+        // anywhere resumed a phantom drag (audit T4e).
+        window.addEventListener('pointercancel', function (e) { endDrag(e, true); }, { signal: lifecycleSignal });
 
         var stage = document.getElementById('postcard-stage');
         function onMagDown(e, src) {
@@ -2272,14 +2314,31 @@ export function initBarnRoadGame(rootEl) {
           hs.classList.toggle('is-open');
         });
 
-        window.addEventListener('resize', layoutScene, { signal: lifecycleSignal });
+        // Re-project on any geometry change. `window.resize` alone misses a
+        // mobile URL-bar collapse, and the scene box can change without the
+        // window changing (art loads, console copy reflows, container queries).
+        window.addEventListener('resize', function () { layoutScene(); }, { signal: lifecycleSignal });
         window.addEventListener('orientationchange', function () {
-          setTimeout(layoutScene, 120);
+          setTimeout(function () { layoutScene(); }, 120);
         }, { signal: lifecycleSignal });
+        if (window.visualViewport) {
+          window.visualViewport.addEventListener('resize', function () { layoutScene(); }, { signal: lifecycleSignal });
+        }
+        if (typeof ResizeObserver === 'function') {
+          var sceneBox = document.getElementById('game-viewport');
+          if (sceneBox) {
+            var sceneObserver = new ResizeObserver(function () { layoutScene(); });
+            sceneObserver.observe(sceneBox);
+            lifecycleSignal.addEventListener('abort', function () { sceneObserver.disconnect(); });
+          }
+        }
 
+        // Layout each scene from its real plate dimensions as soon as they exist
+        // (T3: the first scene used to be projected from a guessed 1376×768).
         document.querySelectorAll('.background-layer img, .overlay-asset').forEach(function (img) {
           if (img.complete) return;
-          img.addEventListener('load', layoutScene);
+          img.addEventListener('load', function () { layoutScene(); });
+          if (typeof img.decode === 'function') img.decode().then(function () { layoutScene(); }, function () {});
         });
         var photo = document.getElementById('postcard-photo');
         if (photo) photo.addEventListener('load', sizeLensClone);
@@ -2551,7 +2610,7 @@ export function initBarnRoadGame(rootEl) {
         function frame(now) {
           var ov = document.getElementById('arrival-overlay');
           if (!ov || !ov.classList.contains('open')) return;
-          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          var dpr = Math.min(window.devicePixelRatio || 1, 3);
           var w = canvas.clientWidth || window.innerWidth;
           var h = canvas.clientHeight || window.innerHeight;
           if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
@@ -2637,6 +2696,11 @@ export function initBarnRoadGame(rootEl) {
           if (runtimePaused === next) return;
           runtimePaused = next;
           rootEl.classList.toggle('runtime-paused', next);
+          // The veil is presentational only: mirror it onto an attribute so CSS
+          // and tests can distinguish "paused by a live controller" from a
+          // stale class left on a controller that has already been destroyed.
+          if (next) rootEl.setAttribute('data-runtime-paused', 'true');
+          else rootEl.removeAttribute('data-runtime-paused');
           if (next) {
             pauseRuntimeTimers();
             if (FX.raf) cancelAnimationFrame(FX.raf);
@@ -2656,7 +2720,12 @@ export function initBarnRoadGame(rootEl) {
           }
         },
         destroy: function () {
-          brcController.setRuntimePaused(true);
+          // A destroyed controller is not "paused" — it is gone. Painting the
+          // veil here is what left the z-index 99999 ::after swallowing every
+          // pointer event after the StrictMode dispose race in dev.
+          brcController.setRuntimePaused(false);
+          rootEl.removeAttribute('data-runtime-paused');
+          rootEl.classList.remove('runtime-paused');
           lifecycleAbort.abort();
           Narration.silence();
           if (SoundEngine.ctx && SoundEngine.ctx.state !== 'closed') {

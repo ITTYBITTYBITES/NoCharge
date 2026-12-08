@@ -80,7 +80,11 @@
       color: #fff8eb;
     }
 
-    .brc-native-root.runtime-paused::after {
+    /* The veil is gated on `data-runtime-paused`, which only a live controller
+       writes. A stale `runtime-paused` class (React StrictMode replay, a
+       destroyed controller, a reload mid-break) can therefore never leave an
+       invisible full-bleed layer swallowing pointer events. */
+    .brc-native-root.runtime-paused[data-runtime-paused="true"]::after {
       position: absolute;
       inset: 0;
       z-index: 99999;
@@ -1653,6 +1657,7 @@
       pointer-events: auto;
       touch-action: none;
       z-index: 2;
+      aspect-ratio: 1100 / 539;
     }
     .brc-native-root #restoration-bay img#atom-clean {
       position: relative;
@@ -1957,4 +1962,185 @@
   --amber: #ffb700;
   --teal: #00d2ff;
   --line: rgba(0, 210, 255, 0.28);
+}
+
+/* =====================================================================
+   PLAYABILITY OVERRIDES — right-edge clipping + portrait/landscape stage
+   Appended last so these beat the base rules above without !important.
+   Measured root causes: R1 (HUD grid), R2 (fixed dvh stage band),
+   R5 (hotspot clipping), R7 (host .brand leak), T2 (inert scene hit-testing).
+   ===================================================================== */
+
+/* R7 — host `.brand` is a global site rule (src/styles.css). Neutralise it
+   inside the game so it can never become the HUD column's min-content size. */
+.brc-native-root #hud-header .brand {
+  display: block;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+}
+
+/* R1/D1 — the HUD columns must be allowed to shrink. `1fr` is
+   `minmax(auto,1fr)`, so the max-content brand locked column 1 at 153px and
+   pushed Audio + Reset Game off the right edge from 320px to ~836px. */
+.brc-native-root #hud-header {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 8px;
+}
+.brc-native-root #hud-header .header-right {
+  min-width: 0;
+  gap: 0;
+}
+.brc-native-root #hud-header #btn-mute,
+.brc-native-root #hud-header #btn-reset {
+  padding: 0 6px;
+  letter-spacing: 0.1em;
+}
+.brc-native-root #hud-header #location-chip {
+  min-width: 0;
+  max-width: min(58vw, 320px);
+}
+.brc-native-root #hud-header #location-name { min-width: 0; }
+
+/* Very narrow stages: give the controls priority over the wordmark. */
+@media (max-width: 400px) {
+  .brc-native-root #hud-header .brand {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .brc-native-root #hud-header #location-chip { max-width: 40vw; }
+  .brc-native-root #hud-header #btn-mute,
+  .brc-native-root #hud-header #btn-reset { padding: 0 4px; }
+}
+
+/* R2/D2 — stage height follows the 1376×768 plate instead of a fixed dvh band.
+   Portrait used to spend 100% of a tall root on HUD chrome around a 29%-tall
+   letterboxed plate; landscape used to be 1.44× the viewport height. The plate
+   is fitted by `--brc-fit` (width, height, left, top) in scene space. */
+/* The frame shell is the measuring container, so the stage height is derived
+   from the *stage* width (`cqw`) instead of `100vw` (which includes the page
+   gutters and over-estimated the box by ~40px on a 390px phone). */
+.barn-road-game__frame-shell { container-type: inline-size; }
+
+.brc-native-root {
+  --brc-plate-ratio: 1.7917;
+  --brc-hud-space: calc(var(--header-h) + 92px);
+  --brc-fit-w: 100%;
+  --brc-fit-h: 100%;
+  --brc-fit-x: 0px;
+  --brc-fit-y: 0px;
+  /* plate height at full stage width + the chrome band the HUD actually needs */
+  height: clamp(280px, min(78dvh, calc(100cqw / var(--brc-plate-ratio) + var(--brc-hud-space))), 900px);
+  min-height: 0;
+  touch-action: none;
+}
+
+/* Engines without container queries fall back to the viewport width. */
+@supports not (container-type: inline-size) {
+  .brc-native-root {
+    height: clamp(280px, min(78dvh, calc(100vw / var(--brc-plate-ratio) + var(--brc-hud-space))), 900px);
+  }
+}
+
+/* Landscape phones: the root must fit inside the viewport, never 1.44x it
+   (audit R2). Gated on orientation as well as height — a portrait phone parks
+   its *layout* viewport at ~312px while the URL bar is expanded, so a bare
+   `max-height` query would shrink a legitimate portrait stage. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .brc-native-root {
+    height: min(100dvh - 12px, 100svh - 12px, 900px);
+    min-height: 240px;
+  }
+}
+
+/* Landscape phones: the root must fit inside the viewport, never 1.44× it. */
+@media (max-height: 520px) and (min-aspect-ratio: 1/1) {
+  .brc-native-root {
+    height: min(100dvh - 12px, 100svh - 12px);
+    min-height: 260px;
+  }
+}
+@media (max-width: 760px) {
+  .brc-native-root {
+    height: clamp(280px, min(76dvh, calc(100cqw / var(--brc-plate-ratio) + var(--brc-hud-space))), 820px);
+    min-height: 0;
+  }
+}
+@media (max-width: 520px) {
+  .brc-native-root {
+    --brc-hud-space: calc(var(--header-h) + 78px);
+    height: clamp(270px, min(72dvh, calc(100cqw / var(--brc-plate-ratio) + var(--brc-hud-space))), 760px);
+    min-height: 0;
+  }
+  .brc-native-root .barn-road-game__frame-shell,
+  .brc-native-root { border-radius: 12px; }
+}
+
+/* Fit the art to the stage box: no letterbox band, no horizontal crop. Scenes,
+   overlays and hotspot projection all read the same --brc-fit-* rect. */
+.brc-native-root .scene-view { overflow: hidden; }
+.brc-native-root .background-layer { inset: auto; }
+.brc-native-root .background-layer {
+  left: var(--brc-fit-x);
+  top: var(--brc-fit-y);
+  width: var(--brc-fit-w);
+  height: var(--brc-fit-h);
+}
+.brc-native-root .background-layer img {
+  object-fit: contain; /* the layer is already the plate ratio — never crops */
+  object-position: center center;
+  width: 100%;
+  height: 100%;
+}
+@media (max-aspect-ratio: 1/1) {
+  .brc-native-root .background-layer img { object-fit: contain; }
+}
+
+/* Scene grade must cover the whole stage, not only the fitted plate, so the
+   letterbox area reads as part of the art instead of dead black. */
+.brc-native-root .scene-grade {
+  inset: calc(-1 * var(--brc-fit-y)) calc(-1 * var(--brc-fit-x));
+  background:
+    radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(180deg, rgba(6, 8, 12, 0.42) 0%, transparent 16%, transparent 74%, rgba(6, 8, 12, 0.58) 100%);
+}
+
+/* D5 — hotspots are projected in scene space and clamped by layoutScene(); the
+   label must never hang past the stage edge either. */
+.brc-native-root .hotspot-label {
+  max-width: min(180px, 46vw);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.brc-native-root .hotspot.label-flip .hotspot-label {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+/* T2 — only the active scene may receive pointer input, even when an overlay
+   asset in that scene overrides `pointer-events` for the paint canvas. */
+.brc-native-root .scene-view:not(.active) .overlay-asset,
+.brc-native-root .scene-view:not(.active) .overlay-asset * {
+  pointer-events: none;
+}
+.brc-native-root #restoration-bay { pointer-events: none; }
+.brc-native-root .scene-view.active #restoration-bay { pointer-events: auto; }
+
+/* R6 — drag surfaces must own the gesture; only scrollable panels keep pan-y. */
+.brc-native-root #flywheel,
+.brc-native-root #postcard-stage,
+.brc-native-root #tarp-stage,
+.brc-native-root .dial-window,
+.brc-native-root #restoration-bay,
+.brc-native-root #restoration-bay canvas { touch-action: none; }
+.brc-native-root .glass-panel,
+.brc-native-root .letter-card { touch-action: pan-y; }
+
+/* R9 — notch safety inside the rounded game shell. */
+.brc-native-root #hud-inventory {
+  padding-left: max(var(--safe), env(safe-area-inset-left));
+  padding-right: max(var(--safe), env(safe-area-inset-right));
 }

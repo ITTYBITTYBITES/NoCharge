@@ -38,7 +38,17 @@ export class ArcadeRuntimeCoordinator {
   constructor(private readonly options: ArcadeRuntimeCoordinatorOptions) {}
 
   register(runtime: ArcadeGameRuntime): () => void {
-    if (this.disposed) throw new Error('Cannot register a game with a disposed Arcade runtime.');
+    // Registration is idempotent and revives a disposed coordinator. React
+    // StrictMode replays mount effects in development, and a cleanup that has
+    // already run disposal must not be able to poison the live instance: a
+    // throwing register() left the BRC game destroyed with its pause veil
+    // painted on top of the stage forever.
+    if (this.disposed) {
+      this.disposed = false;
+      this.generation = 0;
+      this.pauseReasons.clear();
+      this.rewardPending = false;
+    }
     if (this.runtime && this.runtime !== runtime) this.unregister(this.runtime);
 
     this.runtime = runtime;

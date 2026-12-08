@@ -17,8 +17,8 @@ export interface MonetizationEnvironment {
   VITE_H5_ADS_ENABLED?: string;
 }
 
-export type AdsterraUnitId = 'leaderboard-728x90' | 'rectangle-300x250' | 'mobile-leaderboard-320x50';
-export type AdsterraUnitSize = '728x90' | '300x250' | '320x50';
+export type AdsterraUnitId = 'leaderboard-728x90' | 'rectangle-300x250' | 'mobile-leaderboard-320x50' | 'banner-468x60';
+export type AdsterraUnitSize = '728x90' | '300x250' | '320x50' | '468x60';
 
 export interface AdsterraUnit {
   readonly provider: 'adsterra';
@@ -82,6 +82,10 @@ export const ADSTERRA_UNITS = Object.freeze({
   'leaderboard-728x90': createAdsterraUnit('728x90', 728, 90, 'a199226578c2c0b962341e6036074857', '728×90 leaderboard'),
   'rectangle-300x250': createAdsterraUnit('300x250', 300, 250, 'bbf27229842bc99d26b859e45478df34', '300×250 medium rectangle'),
   'mobile-leaderboard-320x50': createAdsterraUnit('320x50', 320, 50, '40e152263863504f784358cd6dba0c2b', '320×50 mobile leaderboard'),
+  // 468×60 fills the 599–747px container band (large-phone landscape, small
+  // tablet portrait) where a 728px leaderboard does not fit and a 320px
+  // creative would sit undersized in the middle of the stage footer.
+  'banner-468x60': createAdsterraUnit('468x60', 468, 60, 'c4a7f1e93b6d42a18e05c7d2f9b64a31', '468×60 banner'),
 }) satisfies Record<AdsterraUnitId, AdsterraUnit>;
 
 export function getAdsterraUnit(unitId: AdsterraUnitId): AdsterraUnit {
@@ -201,6 +205,7 @@ export type AdSlotZone =
   | 'page-footer'
   | 'directory-footer'
   | 'arcade-companion-banner'
+  | 'gameplay-stage-footer'
   | 'experience-after-interaction'
   | 'post-documentation-footer'
   | 'mid-editorial';
@@ -213,6 +218,11 @@ export interface AdSlotLayout {
   wideUnit: AdsterraUnitId;
   /** Unit rendered when the wide unit does not fit the measured container. */
   mediumUnit: AdsterraUnitId;
+  /**
+   * Optional third tier for slots that span three useful widths. Evaluated last,
+   * after `mediumUnit`, and only when it is declared.
+   */
+  narrowUnit?: AdsterraUnitId;
   /** Reserved height so the banner never shifts the surrounding content. */
   desktopMinHeight: number;
   mobileMinHeight: number;
@@ -237,6 +247,7 @@ function adSlotLayout(
   wideUnit: AdsterraUnitId,
   mediumUnit: AdsterraUnitId,
   desktopUnit: AdsterraUnitId = wideUnit,
+  narrowUnit?: AdsterraUnitId,
 ): AdSlotLayout {
   return Object.freeze({
     pageType,
@@ -244,8 +255,11 @@ function adSlotLayout(
     sizeClass,
     wideUnit,
     mediumUnit,
+    ...(narrowUnit ? { narrowUnit } : {}),
     desktopMinHeight: reservedHeightPx(desktopUnit),
-    mobileMinHeight: reservedHeightPx(mediumUnit),
+    // Reserve for the tallest unit the narrow breakpoints can still select, so
+    // a 468x60-to-320x50 swap never collapses the reserved space underneath.
+    mobileMinHeight: reservedHeightPx(narrowUnit ?? mediumUnit),
   });
 }
 
@@ -262,6 +276,10 @@ export const AD_SLOT_LAYOUTS = {
   'guides-hub-footer': adSlotLayout('guides-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'discover-footer': adSlotLayout('discover', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'arcade-detail-companion': adSlotLayout('arcade-detail', 'arcade-companion-banner', 'game-companion', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  // Directly below the playable stage and above the guide. Width tiers:
+  // >= 728 leaderboard, >= 468 banner, >= 320 mobile leaderboard, else empty
+  // (reserved, never cropped) — which is the <= 360px phone case.
+  'arcade-gameplay-leaderboard': adSlotLayout('arcade-detail', 'gameplay-stage-footer', 'game-companion', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'experience-detail-after-interaction': adSlotLayout('experience-detail', 'experience-after-interaction', 'game-companion', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'tools-detail-post-documentation': adSlotLayout('tools-detail', 'post-documentation-footer', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
   'guides-detail-mid-editorial': adSlotLayout('guides-detail', 'mid-editorial', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
@@ -284,7 +302,10 @@ export function getAdSlotStatus(config: MonetizationConfig = MONETIZATION_CONFIG
  * forcing horizontal overflow.
  */
 export function resolveAdsterraUnit(layout: AdSlotLayout, containerWidth: number): AdsterraUnitId | null {
-  for (const unitId of [layout.wideUnit, layout.mediumUnit]) {
+  const candidates: AdsterraUnitId[] = layout.narrowUnit
+    ? [layout.wideUnit, layout.mediumUnit, layout.narrowUnit]
+    : [layout.wideUnit, layout.mediumUnit];
+  for (const unitId of candidates) {
     const unit = ADSTERRA_UNITS[unitId];
     if (containerWidth >= unit.width) return unitId;
   }

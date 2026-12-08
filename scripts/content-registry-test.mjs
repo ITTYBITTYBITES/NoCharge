@@ -828,6 +828,102 @@ try {
   for (const route of site.publishedContentPages.map((page) => page.path)) {
     assert.ok(route === '/' || route.endsWith('/'), `canonical route ends directly with a slash: ${route}`);
   }
+  // ---- Published-record aliases -------------------------------------------
+  // A shared, non-canonical address must never be a dead end on static hosting,
+  // while staying out of the indexable inventory. The contract below is what the
+  // bracket tool fix (and any future alias) has to satisfy.
+  const aliasModule = await vite.ssrLoadModule('/src/content/aliases.ts');
+  assert.ok(aliasModule.contentAliases.length > 0, 'at least one published-record alias is declared');
+  assert.ok(
+    site.contentAliasPages.every((page) => !site.prerenderPaths.includes(page.path)),
+    'alias documents are excluded from the canonical prerender inventory',
+  );
+  assert.ok(
+    site.contentAliasPages.every((page) => !site.indexablePaths.includes(page.path)),
+    'alias documents are never indexable',
+  );
+  assert.ok(
+    site.contentAliasPages.every((page) => !sitemapPaths.includes(page.path)),
+    'alias documents are never advertised in the sitemap',
+  );
+
+  const canonicalPathSet = new Set(site.publishedContentPages.map((page) => page.path));
+  const seenAliasPaths = new Set();
+  for (const alias of aliasModule.contentAliases) {
+    const target = aliasModule.canonicalDetailPath(alias);
+    assert.ok(canonicalPathSet.has(target), `${alias.aliasPath} aliases a published canonical route (${target})`);
+    assert.equal(
+      aliasModule.getContentAlias(alias.aliasPath)?.aliasPath,
+      alias.aliasPath,
+      `${alias.aliasPath} resolves back to itself through the alias lookup`,
+    );
+    assert.equal(
+      aliasModule.getContentAlias(alias.aliasPath.replace(/\/$/u, '')),
+      aliasModule.getContentAlias(alias.aliasPath),
+      `${alias.aliasPath} also resolves without the trailing slash`,
+    );
+    assert.ok(!canonicalPathSet.has(alias.aliasPath), `${alias.aliasPath} does not shadow a canonical route`);
+    assert.ok(!seenAliasPaths.has(alias.aliasPath), `${alias.aliasPath} is declared once`);
+    seenAliasPaths.add(alias.aliasPath);
+    assert.ok(!target.includes(alias.aliasPath), `${alias.aliasPath} redirects in one hop, never to itself`);
+    assert.equal(
+      app.pageRouteIdForPath(alias.aliasPath),
+      'contentAlias',
+      `${alias.aliasPath} resolves to the alias route component`,
+    );
+
+    // The emitted document must be a real HTML file with a canonical pointer and
+    // an inline redirect, so static hosts without an SPA fallback still serve it.
+    const aliasHtmlPath = path.join(dist, ...alias.aliasPath.split('/').filter(Boolean), 'index.html');
+    const aliasHtml = await readFile(aliasHtmlPath, 'utf8');
+    assert.ok(
+      aliasHtml.includes(`<link rel="canonical" href="${new URL(target, 'https://nocharge.net').toString()}"`),
+      `${alias.aliasPath} document points rel=canonical at ${target}`,
+    );
+    assert.ok(aliasHtml.includes('<meta name="robots" content="noindex,follow"'), `${alias.aliasPath} document is noindex,follow`);
+    assert.ok(aliasHtml.includes(`var t=${JSON.stringify(target)}`), `${alias.aliasPath} document inlines its redirect target`);
+    assert.ok(
+      aliasHtml.includes('window.location.replace(t+window.location.search+window.location.hash)'),
+      `${alias.aliasPath} document preserves query and hash across the redirect`,
+    );
+    assert.ok(!/<aside\b[^>]*\bdata-ad-slot=/iu.test(aliasHtml), `${alias.aliasPath} document carries no ad slots`);
+    const aliasHead = aliasHtml.slice(0, aliasHtml.indexOf('</head>'));
+    assert.ok(
+      aliasHead.indexOf('window.location.replace(') > 0 && aliasHead.indexOf('src="/src/main.tsx"') === -1,
+      `${alias.aliasPath} redirects from the document head before the app bundle runs`,
+    );
+  }
+  // The originally reported dead ends must stay resolved.
+  for (const legacyPath of ['/tools/tournament-bracket-generator/', '/tools/team-tournament-bracket-generator/']) {
+    const alias = aliasModule.getContentAlias(legacyPath);
+    assert.ok(alias, `${legacyPath} is a registered alias`);
+    assert.equal(aliasModule.canonicalDetailPath(alias), '/tools/tournament-bracket/', `${legacyPath} redirects to the bracket tool`);
+    assert.equal(
+      app.pageRouteIdForPath(legacyPath),
+      'contentAlias',
+      `${legacyPath} no longer falls through to the not-found route`,
+    );
+  }
+  assert.ok(
+    site.publishedContentPages.some((page) => page.path === '/tools/tournament-bracket/'),
+    'the canonical bracket tool route remains published',
+  );
+  assert.ok(
+    site.toolEmbedPages.some((page) => page.path === '/tools/tournament-bracket/embed/'),
+    'the canonical bracket tool keeps its ad-free embed document',
+  );
+  // A no-slash visitor is normalized to the canonical trailing-slash URL by the
+  // 404 document, so the base shell must stay free of alias-specific routing.
+  const notFoundHtml = await readFile(path.join(dist, '404.html'), 'utf8');
+  assert.ok(
+    notFoundHtml.includes('window.location.replace(k+"/"+window.location.search+window.location.hash)'),
+    'the 404 document canons the missing trailing slash instead of reporting a dead end',
+  );
+  assert.ok(
+    notFoundHtml.includes('"/tools/tournament-bracket"'),
+    'the no-slash canonicalizer knows the bracket tool route',
+  );
+
 
   console.log(`Content registry/prerender checks passed (${site.publishedContentPages.length} published detail routes, ${sitemapPaths.length} canonical sitemap URLs, unique SEO, semantic HTML, published-only indexing, and zero internal 404s).`);
 } finally {

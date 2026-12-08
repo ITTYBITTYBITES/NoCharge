@@ -38,6 +38,7 @@ async function serverPageComponentsFor(routeId: PageRouteId, pathname: string): 
       const { ContentPageRoute } = await import('./pages/ContentPageRoute');
       return { guideDetail: () => <ContentPageRoute section="guides" /> };
     }
+    case 'contentAlias': return { contentAlias: (await import('./pages/AliasRedirectPage')).AliasRedirectPage };
     case 'notFound': return { notFound: (await import('./pages/NotFoundPage')).NotFoundPage };
     case 'search': return { search: (await import('./pages/SearchPage')).SearchPage };
     case 'about': return { about: (await import('./pages/AboutPage')).AboutPage };

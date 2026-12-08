@@ -55,6 +55,8 @@ export function ArcadeRuntimeProvider({
   const contextValue = useMemo(() => ({ register, start, requestBreak, requestRewardedBreak }), [register, start, requestBreak, requestRewardedBreak]);
 
   useEffect(() => {
+    // React StrictMode replays mount effects: setup → cleanup → setup. The
+    // cleanup must therefore never destroy the live coordinator outright.
     const generation = ++effectGeneration.current;
     const syncVisibility = () => coordinator.setPauseReason('hidden', document.visibilityState !== 'visible');
     const onBlur = () => {
@@ -72,6 +74,11 @@ export function ArcadeRuntimeProvider({
     };
     const onFocus = () => coordinator.setPauseReason('blur', false);
 
+    // A replay starts with the pause ledger empty: nothing may leak from the
+    // discarded first pass (a stale `hidden`/`blur` reason keeps the game
+    // paused forever, which is the state that painted the veil over the stage).
+    coordinator.setPauseReason('hidden', false);
+    coordinator.setPauseReason('blur', false);
     syncVisibility();
     document.addEventListener('visibilitychange', syncVisibility);
     window.addEventListener('blur', onBlur);
@@ -80,8 +87,9 @@ export function ArcadeRuntimeProvider({
       document.removeEventListener('visibilitychange', syncVisibility);
       window.removeEventListener('blur', onBlur);
       window.removeEventListener('focus', onFocus);
-      // React StrictMode replays effects on mount in development. Defer disposal
-      // one microtask so the replay setup can supersede this cleanup.
+      // Defer disposal one microtask so a StrictMode replay can supersede this
+      // cleanup: the replay bumps `effectGeneration`, and only the newest pass
+      // is allowed to dispose the coordinator.
       queueMicrotask(() => {
         if (effectGeneration.current === generation) coordinator.dispose();
       });

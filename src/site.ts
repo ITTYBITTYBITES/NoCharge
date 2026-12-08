@@ -8,6 +8,7 @@ import {
 import type { PublishedCatalogEntry } from './content/schemas';
 import { APP_LEGAL_SLUGS, getAppLegalRecord, type AppLegalKind } from './content/appLegalPolicies';
 import { getPublishedStorefronts, getStorefrontBySlug } from './integrations/storefronts';
+import { canonicalDetailPath, contentAliases } from './content/aliases';
 import articlesCatalog from './content/articlesCatalog.json';
 import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
@@ -38,6 +39,8 @@ export interface PageSEO {
   robots: 'index,follow' | 'noindex,follow' | 'noindex,nofollow';
   canonical?: string;
   structuredData?: Record<string, unknown>;
+  /** Set only for permanent one-hop alias documents; the prerenderer inlines it. */
+  redirectTo?: string;
 }
 
 function pageSEO(
@@ -586,6 +589,29 @@ function arcadeCategorySEO(path: string): PageSEO | undefined {
   return pageSEO(path, `${category} games | NoCharge Arcade`, `Published browser games in the ${category} category.`, false);
 }
 
+
+/**
+ * Alias documents. A shared, non-canonical address still renders a real HTML
+ * document on static hosting: it is `noindex,follow`, points `rel="canonical"`
+ * at the published record, and carries an inline redirect that runs before the
+ * app mounts. It is never added to the sitemap and never becomes a detail route.
+ */
+export const contentAliasPages: PrerenderPage[] = contentAliases.map((alias) => {
+  const target = canonicalDetailPath(alias);
+  const targetUrl = new URL(target, SITE_URL).toString();
+  return {
+    path: alias.aliasPath,
+    title: `Moved to ${target}`,
+    seo: {
+      title: 'Moved | NoCharge',
+      description: `This address has moved permanently to ${targetUrl}.`,
+      robots: 'noindex,follow',
+      canonical: targetUrl,
+      redirectTo: target,
+    },
+  };
+});
+
 export function getPageSEO(pathname: string): PageSEO {
   const normalized = normalizePath(pathname);
   const staticPage = sitePages.find((page) => page.path === normalized);
@@ -599,6 +625,9 @@ export function getPageSEO(pathname: string): PageSEO {
 
   const contentPage = publishedContentPages.find((page) => page.path === normalized);
   if (contentPage) return contentPage.seo;
+
+  const aliasPage = contentAliasPages.find((page) => page.path === normalized);
+  if (aliasPage) return aliasPage.seo;
 
   const toolEmbedPage = toolEmbedPages.find((page) => page.path === normalized);
   if (toolEmbedPage) return toolEmbedPage.seo;

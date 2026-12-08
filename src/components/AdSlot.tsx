@@ -85,6 +85,10 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
           data-ad-frame={unit.size}
           data-ad-frame-host={MONETIZATION_CONFIG.adsterra.deliveryHost}
           data-ad-frame-top-navigation="denied"
+          /* Never reachable by keyboard: focusing a creative would steal the
+             player's arrow/letter keys mid-game (the Hangman window listener
+             bug). Mouse users can still click through the frame normally. */
+          tabIndex={-1}
         />
       )}
     </aside>

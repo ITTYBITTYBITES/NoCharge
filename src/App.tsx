@@ -4,6 +4,7 @@ import type { PageSEO } from './site';
 import { SiteLayout } from './layouts/SiteLayout';
 import { usePageSEO } from './seo/usePageSEO';
 import { loadArticle } from './content/articleContent';
+import { CONTENT_ALIAS_ROUTE_ID, contentAliases, getContentAlias } from './content/aliases';
 import { loadSetupArticle } from './content/setupContent';
 import { useConsent } from './theme/ConsentProvider';
 import { trackPageView } from './integrations/analytics';
@@ -24,6 +25,7 @@ export type PageRouteId =
   | 'toolsDetail'
   | 'toolEmbed'
   | 'guideDetail'
+  | 'contentAlias'
   | 'notFound'
   | 'search'
   | 'about'
@@ -59,6 +61,7 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
   toolsDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="tools" /> })),
   toolEmbed: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="tools" embed /> })),
   guideDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="guides" /> })),
+  contentAlias: () => import('./pages/AliasRedirectPage').then(({ AliasRedirectPage }) => ({ default: AliasRedirectPage })),
   notFound: () => import('./pages/NotFoundPage').then(({ NotFoundPage }) => ({ default: NotFoundPage })),
   search: () => import('./pages/SearchPage').then(({ SearchPage }) => ({ default: SearchPage })),
   about: () => import('./pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })),
@@ -89,6 +92,7 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   toolsDetail: lazy(pageLoaders.toolsDetail),
   toolEmbed: lazy(pageLoaders.toolEmbed),
   guideDetail: lazy(pageLoaders.guideDetail),
+  contentAlias: lazy(pageLoaders.contentAlias),
   notFound: lazy(pageLoaders.notFound),
   search: lazy(pageLoaders.search),
   about: lazy(pageLoaders.about),
@@ -120,6 +124,7 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (route === '/discover/') return 'discover';
   if (route === '/shop/') return 'shop';
   if (/^\/shop\/[^/]+\/$/u.test(route)) return 'storefrontBrand';
+  if (getContentAlias(route)) return CONTENT_ALIAS_ROUTE_ID;
   if (/^\/arcade\/categories\/[^/]+\/$/u.test(route)) return 'arcadeCategory';
   if (/^\/arcade\/[^/]+\/$/u.test(route)) return 'arcadeDetail';
   if (/^\/experiences\/[^/]+\/$/u.test(route)) return 'experienceDetail';
@@ -314,6 +319,10 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/arcade/:slug/" element={page('arcadeDetail')} />
       <Route path="/experiences/coosjoint/theater/" element={page('coosTheater')} />
       <Route path="/experiences/:slug/" element={page('experienceDetail')} />
+      {/* Static one-hop aliases outrank the "/<section>/:slug/" patterns below. */}
+      {contentAliases.map((alias) => (
+        <Route key={alias.aliasPath} path={alias.aliasPath} element={page(CONTENT_ALIAS_ROUTE_ID)} />
+      ))}
       <Route path="/tools/:slug/embed/" element={page('toolEmbed')} />
       <Route path="/tools/:slug/" element={page('toolsDetail')} />
       <Route path="/guides/:slug/" element={page('guideDetail')} />
