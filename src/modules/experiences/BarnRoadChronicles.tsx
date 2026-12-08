@@ -28,8 +28,13 @@ export default function BarnRoadChronicles() {
       controllerRef.current?.setRuntimePaused(false);
     },
     destroy() {
-      runtimePaused.current = true;
-      controllerRef.current?.setRuntimePaused(true);
+      // Teardown is not a pause. Setting the flag here used to latch the pause
+      // veil on for the rest of the session: the StrictMode replay re-inits the
+      // controller and immediately re-painted `runtime-paused` from this ref,
+      // painting a z-index 99999 overlay over the stage that swallowed every
+      // pointer event in `npm run dev` (audit T1). A destroyed game is simply
+      // gone; the next init decides its own pause state.
+      controllerRef.current?.setRuntimePaused(false);
     },
   }), []);
   const runtime = useArcadeGameRuntime(runtimeActions);

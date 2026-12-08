@@ -20,7 +20,10 @@ svg { display: block; }
 .skip-link:focus { transform: translateY(0); }
 .site-header { position: relative; z-index: 20; border-bottom: 1px solid var(--border-soft); background: var(--surface-header); }
 .site-header__inner { width: min(calc(100% - 64px), 1320px); min-height: 84px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; }
-.brand { display: inline-flex; align-items: center; gap: 10px; width: max-content; min-height: 48px; }
+/* Scoped to the site chrome on purpose: `.brand` is also the class name the
+   embedded Barn Road Chronicles HUD uses for its wordmark, and a global
+   `width: max-content` there locks the HUD grid's first column forever. */
+.site-header .brand, .site-footer .brand { display: inline-flex; align-items: center; gap: 10px; width: max-content; min-height: 48px; }
 .brand-mark { width: 42px; height: 42px; color: var(--lime); flex: 0 0 auto; }
 .brand-mark--small { width: 32px; height: 32px; }
 .brand-wordmark { font-size: 23px; letter-spacing: -.065em; line-height: 1; font-weight: 500; }
@@ -627,7 +630,7 @@ svg { display: block; }
   body { font-size: 15px; }
   .page-container { width: min(calc(100% - 36px), var(--content-width)); }
   .site-header__inner { width: calc(100% - 36px); min-height: 68px; gap: 10px; }
-  .brand { gap: 8px; }
+  .site-header .brand, .site-footer .brand { gap: 8px; }
   .brand-mark { width: 36px; height: 36px; }
   .brand-wordmark { font-size: 19px; }
   .search-trigger { width: 44px; height: 44px; min-height: 44px; padding: 0; }
@@ -815,7 +818,7 @@ svg { display: block; }
 @media (max-width: 360px) {
   .site-header__inner { width: calc(100% - 24px); gap: 10px; }
   .site-header__actions { gap: 4px; }
-  .brand { gap: 6px; }
+  .site-header .brand, .site-footer .brand { gap: 6px; }
   .brand-mark { width: 34px; height: 34px; }
   .brand-wordmark { font-size: 18px; }
   .search-trigger, .theme-control, .seasonal-control, .mobile-menu-toggle { width: 40px; min-width: 40px; }
@@ -946,19 +949,23 @@ svg { display: block; }
 .barn-road-game__reward-copy { margin: 4px 0 0; color: var(--text-secondary); font-size: 10px; line-height: 1.5; }
 .barn-road-game__reward .button { min-height: 42px; white-space: nowrap; }
 .barn-road-game__reward-status { grid-column: 1 / -1; min-height: 16px; margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.5; }
-.barn-road-game__frame-shell { min-width: 0; overflow: hidden; border: 1px solid var(--border-medium); border-radius: 16px; background: #06080c; box-shadow: 0 14px 36px rgba(20, 22, 25, .16); }
-.brc-native-root { position: relative; display: block; width: 100%; height: min(78dvh, 900px); min-height: 560px; overflow: hidden; }
+.barn-road-game__frame-shell { min-width: 0; overflow: hidden; border: 1px solid var(--border-medium); border-radius: 16px; background: #06080c; box-shadow: 0 14px 36px rgba(20, 22, 25, .16); padding-inline: max(0px, env(safe-area-inset-left)) max(0px, env(safe-area-inset-right)); }
+/* Stage sizing lives in barnRoadChroniclesGame.css (the game owns its own
+   geometry). These rules used to set a fixed dvh band here, and because the
+   host stylesheet is emitted after the lazy game chunk it silently won the
+   cascade — hence the 1.44x-viewport landscape stage and the portrait
+   letterbox that the game's own override block could never fix (audit R2/R8).
+   Only the fallback for engines without container queries remains. */
+.brc-native-root { position: relative; display: block; width: 100%; overflow: hidden; }
 .barn-road-game__runtime-note { margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.6; }
 @media (max-width: 760px) {
   .barn-road-game__console { grid-template-columns: minmax(0, 1fr); gap: 14px; }
-  .brc-native-root { height: min(76dvh, 820px); min-height: 540px; }
 }
 @media (max-width: 520px) {
   .barn-road-game { gap: 12px; padding: 12px; border-radius: 14px; }
   .barn-road-game__reward { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .barn-road-game__reward .button { width: 100%; }
   .barn-road-game__frame-shell { margin-inline: -1px; border-radius: 12px; }
-  .brc-native-root { height: min(72dvh, 760px); min-height: 520px; }
 }
 .module-loading, .module-error { padding: 28px; border: 1px dashed var(--border-strong); border-radius: 16px; background: var(--surface-muted); color: var(--text-secondary); font-size: 13px; }
 .module-error strong { display: block; color: var(--ink); }
@@ -1231,6 +1238,109 @@ svg { display: block; }
 .ad-slot--experience-detail-after-interaction { margin-top: 48px; }
 .arcade-game-ad-layout { display: grid; min-width: 0; gap: 160px; }
 .arcade-game-ad-layout > .ad-slot { margin: 0; }
+
+/* --- Arcade stage: fullscreen host chrome --------------------------------- */
+.arcade-game-stage { min-width: 0; display: grid; gap: 10px; }
+.arcade-game-stage__surface { min-width: 0; }
+.arcade-game-stage__chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+.arcade-game-stage__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arcade-game-stage__dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--lime); }
+.game-fullscreen-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  flex: 0 0 auto;
+  padding: 0 12px;
+  border: 1px solid var(--border-medium);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease), background var(--ease);
+}
+.game-fullscreen-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.game-fullscreen-toggle:hover,
+.game-fullscreen-toggle:focus-visible { color: var(--ink); border-color: var(--focus-color); background: var(--surface-inset); }
+.game-fullscreen-toggle[aria-pressed="true"] { color: var(--ink); border-color: var(--focus-color); }
+
+/* Native fullscreen: the stage is the only painted element. */
+.arcade-game-stage:fullscreen,
+.arcade-game-stage:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+           max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  overflow: auto;
+  background: var(--surface-page, #fffdf9);
+  align-content: start;
+}
+.arcade-game-stage:fullscreen .arcade-game-stage__surface,
+.arcade-game-stage:-webkit-full-screen .arcade-game-stage__surface { width: 100%; }
+
+/* CSS fallback for engines that refuse native fullscreen on a div. */
+.arcade-game-stage[data-game-fullscreen="fallback"] {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+           max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface-page, #fffdf9);
+  align-content: start;
+}
+html[data-game-fullscreen="fallback"] { overflow: hidden; }
+.arcade-game-stage[data-game-fullscreen="fallback"] .arcade-game-stage__surface { width: 100%; }
+
+/* Respect a reduced-motion preference: no expand/collapse transition. */
+@media (prefers-reduced-motion: reduce) { .game-fullscreen-toggle { transition: none; } }
+
+/* --- Gameplay banner: >=24px non-ad tap buffer ---------------------------- */
+/* The buffer lives outside the <aside> border so the frame is visually and
+   physically separated from the last game control above it. Never fixed or
+   sticky: a banner that tracks the viewport is exactly the mis-tap case. */
+.ad-slot--arcade-gameplay-leaderboard {
+  position: static;
+  margin-block: 24px 0;
+  scroll-margin-block: 24px;
+}
+
+/* Print: no advertising and no playable chrome in a printed page. */
+@media print {
+  .ad-slot,
+  [data-ad-slot],
+  .tool-embed-instructions,
+  .arcade-game-stage__chrome,
+  .interactive-module { display: none !important; }
+}
 
 @media (max-width: 680px) {
   .ad-slot { min-height: var(--ad-slot-height-mobile); padding: 6px 12px; }

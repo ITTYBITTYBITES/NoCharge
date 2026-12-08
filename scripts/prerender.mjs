@@ -67,8 +67,34 @@ try {
     } else {
       html = html.replace('<link rel="canonical" href="__SEO_CANONICAL__" />', '');
     }
+    if (seo.redirectTo) {
+      // Permanent one-hop alias: keep the query/hash a visitor arrived with and
+      // replace the history entry so the back button skips the alias document.
+      const script = [
+        '<script>',
+        '(function(){var t=', JSON.stringify(seo.redirectTo).replaceAll('<', String.fromCharCode(92) + 'u003c'), ';',
+        'window.location.replace(t+window.location.search+window.location.hash);})();',
+        '</script>',
+      ].join('');
+      html = html.replace('</head>', `${script}</head>`);
+    }
     return html;
   };
+
+  // Permanent alias documents. They are written for static hosting compatibility
+  // only: `noindex,follow`, canonical to the published record, inline redirect,
+  // and deliberately excluded from site.prerenderPages so sitemap/ad inventory
+  // keeps describing canonical pages alone.
+  for (const aliasPage of site.contentAliasPages) {
+    const html = withSEO(templateForRoute(aliasPage.path), aliasPage.seo).replace(
+      '<!--app-html-->',
+      await render(aliasPage.path),
+    );
+    const target = path.join(dist, ...aliasPage.path.split('/').filter(Boolean), 'index.html');
+    await mkdir(path.dirname(target), { recursive: true });
+    await writeFile(target, html, 'utf8');
+    console.log(`  aliased ${aliasPage.path} -> ${aliasPage.seo.canonical}`);
+  }
 
   for (const route of site.prerenderPages) {
     const html = withSEO(templateForRoute(route.path), route.seo).replace('<!--app-html-->', await render(route.path));
@@ -81,8 +107,25 @@ try {
     console.log(`  prerendered ${route.path}`);
   }
 
+  // Static hosting serves this document for any unknown path. Canonical URLs
+  // end with "/", so a shared address such as "/tools/tournament-bracket" can be
+  // normalized before the app boots instead of being reported as not found.
+  const canonicalRouteSet = new Set(site.prerenderPaths.map((route) => route.replace(/\/+$/u, '') || '/'));
+  const canonicalizeScript = [
+    '<script>',
+    '(function(){',
+    'var p=window.location.pathname;',
+    'if(p.length>1&&p.charAt(p.length-1)==="/")return;',
+    `var known=${JSON.stringify([...canonicalRouteSet].sort())};`,
+    'var k="";',
+    'for(var i=0;i<known.length;i++){if(known[i]===p){k=p;break;}}',
+    'if(k){window.location.replace(k+"/"+window.location.search+window.location.hash);}',
+    '})();',
+    '</script>',
+  ].join('');
   const notFoundHtml = withSEO(templateForRoute('/__nocharge_not_found__/'), site.NOT_FOUND_SEO)
-    .replace('<!--app-html-->', await render('/__nocharge_not_found__/'));
+    .replace('<!--app-html-->', await render('/__nocharge_not_found__/'))
+    .replace('</head>', `${canonicalizeScript}</head>`);
   await writeFile(path.join(dist, '404.html'), notFoundHtml, 'utf8');
 
   // Generate the public LLM directory from the same published registry as the pages.

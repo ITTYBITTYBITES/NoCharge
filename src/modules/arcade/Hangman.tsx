@@ -17,6 +17,7 @@ export default function Hangman() {
   const [pendingBreak, setPendingBreak] = useState<BreakEvent | null>(null);
   const pausedRef = useRef(false);
   const reported = useRef(false);
+  const gameRootRef = useRef<HTMLDivElement>(null);
   const audio = useLocalArcadeAudio();
   const missed = guessed.filter((letter) => !word.includes(letter)).length;
   const won = word.split('').every((letter) => guessed.includes(letter));
@@ -64,17 +65,25 @@ export default function Hangman() {
   }, [audio.play, finished, guessed, started, word]);
 
   useEffect(() => {
+    // Scoped to the game, never the whole window: a window-level listener
+    // preventDefaults every A-Z keystroke, so once focus moved into an adjacent
+    // ad iframe (or any other page control) the player's keys were swallowed
+    // with no visible effect. Only act while focus is inside this module.
+    const gameRef = gameRootRef.current;
+    if (!gameRef) return;
     const handlePhysicalKey = (event: KeyboardEvent) => {
       if (!started || paused || finished) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
+      const target = event.target instanceof Node ? event.target : null;
+      if (!target || !gameRef.contains(target)) return;
       const letter = event.key.toUpperCase();
       if (!/^[A-Z]$/u.test(letter)) return;
       event.preventDefault();
       guess(letter);
     };
-    window.addEventListener('keydown', handlePhysicalKey);
-    return () => window.removeEventListener('keydown', handlePhysicalKey);
+    gameRef.addEventListener('keydown', handlePhysicalKey);
+    return () => gameRef.removeEventListener('keydown', handlePhysicalKey);
   }, [guess]);
 
   const newWord = () => {
@@ -90,7 +99,7 @@ export default function Hangman() {
   const chooseLetter = (letter: string) => guess(letter);
 
   return (
-    <div className="interactive-module game-module arcade-hangman" data-game-state={paused ? 'paused' : finished ? 'game-over' : started ? 'playing' : 'idle'}>
+    <div ref={gameRootRef} className="interactive-module game-module arcade-hangman" tabIndex={-1} data-game-state={paused ? 'paused' : finished ? 'game-over' : started ? 'playing' : 'idle'}>
       <div className="module-scoreboard" aria-label="Hangman state">
         <div><span>Mistakes</span><output aria-label="Incorrect guesses">{missed} / {MAX_MISSES}</output></div>
         <div><span>Letters</span><output aria-label="Letters guessed">{guessed.length}</output></div>

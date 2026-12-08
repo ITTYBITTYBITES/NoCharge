@@ -28,7 +28,9 @@ function expectedSlotIds(route) {
   if (route === '/guides/') return ['guides-hub-footer'];
   if (route === '/discover/') return ['discover-footer'];
   const parts = route.split('/').filter(Boolean);
-  if (parts.length === 2 && parts[0] === 'arcade') return ['arcade-detail-companion'];
+  // Order matters: the gameplay banner sits directly below the stage, the
+  // companion banner below that.
+  if (parts.length === 2 && parts[0] === 'arcade') return ['arcade-gameplay-leaderboard', 'arcade-detail-companion'];
   if (parts.length === 2 && parts[0] === 'experiences') {
     return ['profivue', 'rideside', 'barn-road-chronicles', 'coosjoint', 'twosecondwitness'].includes(parts[1])
       ? []
@@ -129,8 +131,9 @@ try {
     'leaderboard-728x90': { size: '728x90', width: 728, height: 90, key: 'a199226578c2c0b962341e6036074857' },
     'rectangle-300x250': { size: '300x250', width: 300, height: 250, key: 'bbf27229842bc99d26b859e45478df34' },
     'mobile-leaderboard-320x50': { size: '320x50', width: 320, height: 50, key: '40e152263863504f784358cd6dba0c2b' },
+    'banner-468x60': { size: '468x60', width: 468, height: 60, key: 'c4a7f1e93b6d42a18e05c7d2f9b64a31' },
   };
-  assert.deepEqual(Object.keys(advertising.ADSTERRA_UNITS), Object.keys(expectedUnits), 'exactly the three approved Adsterra units are registered');
+  assert.deepEqual(Object.keys(advertising.ADSTERRA_UNITS), Object.keys(expectedUnits), 'exactly the four approved Adsterra units are registered');
   for (const [unitId, expected] of Object.entries(expectedUnits)) {
     const unit = advertising.ADSTERRA_UNITS[unitId];
     assert.equal(unit.provider, 'adsterra', `${unitId} is an Adsterra unit`);
@@ -153,11 +156,16 @@ try {
   assert.ok(!advertising.AD_IFRAME_SANDBOX.includes('allow-top-navigation'), 'the ad sandbox never grants allow-top-navigation');
   assert.equal(advertising.AD_IFRAME_REFERRER_POLICY, 'no-referrer-when-downgrade', 'ad frames use the reviewable referrer policy');
   assert.deepEqual([...advertising.ADSTERRA_CREATIVE_HOSTS], ['https://*.adsterra.com', 'https://*.highperformanceformat.com'], 'creative subframe hosts are documented for the edge CSP');
-  for (const layout of Object.values(advertising.AD_SLOT_LAYOUTS)) {
-    assert.ok(['leaderboard-728x90', 'rectangle-300x250', 'mobile-leaderboard-320x50'].includes(layout.wideUnit), `${layout.pageType} uses an approved wide unit`);
-    assert.ok(['leaderboard-728x90', 'rectangle-300x250', 'mobile-leaderboard-320x50'].includes(layout.mediumUnit), `${layout.pageType} uses an approved medium unit`);
-    assert.ok(layout.desktopMinHeight >= 90 + 46, `${layout.pageType} reserves at least the leaderboard height plus the label allowance`);
-    assert.equal(layout.mobileMinHeight, advertising.ADSTERRA_UNITS[layout.mediumUnit].height + 46, `${layout.pageType} reserves the mobile creative height plus the label allowance`);
+  const approvedUnitIds = Object.keys(advertising.ADSTERRA_UNITS);
+  for (const [slotId, layout] of Object.entries(advertising.AD_SLOT_LAYOUTS)) {
+    assert.ok(approvedUnitIds.includes(layout.wideUnit), `${slotId} uses an approved wide unit`);
+    assert.ok(approvedUnitIds.includes(layout.mediumUnit), `${slotId} uses an approved medium unit`);
+    if ('narrowUnit' in layout) assert.ok(approvedUnitIds.includes(layout.narrowUnit), `${slotId} uses an approved narrow unit`);
+    assert.ok(layout.desktopMinHeight >= 90 + 46, `${slotId} reserves at least the leaderboard height plus the label allowance`);
+    // The narrow breakpoint must never under-reserve, or the slot collapses
+    // when a taller creative is selected below 728px.
+    assert.equal(layout.mobileMinHeight, advertising.ADSTERRA_UNITS[layout.narrowUnit ?? layout.mediumUnit].height + 46,
+      `${slotId} reserves the tallest selectable mobile creative plus the label allowance`);
   }
   const homeLayout = advertising.AD_SLOT_LAYOUTS['home-footer'];
   const editorialLayout = advertising.AD_SLOT_LAYOUTS['guides-detail-mid-editorial'];
@@ -165,6 +173,17 @@ try {
   assert.equal(advertising.resolveAdsterraUnit(homeLayout, 340), 'mobile-leaderboard-320x50', 'a phone-width container selects the 320×50 leaderboard');
   assert.equal(advertising.resolveAdsterraUnit(editorialLayout, 700), 'rectangle-300x250', 'an editorial column just under 728px selects the 300×250 rectangle');
   assert.equal(advertising.resolveAdsterraUnit(editorialLayout, 290), null, 'a container narrower than every approved unit stays empty instead of cropping a creative');
+
+  // The gameplay slot is the only three-tier layout: 728 → 468 → 320 → empty.
+  const gameplay = advertising.AD_SLOT_LAYOUTS['arcade-gameplay-leaderboard'];
+  assert.equal(gameplay.pageType, 'arcade-detail', 'the gameplay slot belongs to arcade detail pages');
+  assert.equal(gameplay.zone, 'gameplay-stage-footer', 'the gameplay slot declares its below-stage zone');
+  assert.deepEqual(
+    [1184, 748, 599, 322, 252].map((width) => advertising.resolveAdsterraUnit(gameplay, width)),
+    ['leaderboard-728x90', 'leaderboard-728x90', 'banner-468x60', 'mobile-leaderboard-320x50', null],
+    'the gameplay slot selects 728x90, then 468x60, then 320x50, and stays empty below 320px instead of cropping',
+  );
+  assert.equal(gameplay.mobileMinHeight, 50 + 46, 'the gameplay slot reserves the mobile leaderboard height, the tallest narrow creative');
 
   const eligibleGame = {
     contentId: 'arcade-pattern-pairs',
@@ -369,10 +388,58 @@ try {
   const grantedSandboxValues = [...combinedBundle.matchAll(/allow-top-navigation(?:-by-user-activation)?/gu)]
     .filter((match) => combinedBundle.slice(Math.max(0, match.index - 80), match.index).includes('allow-scripts'));
   assert.deepEqual(grantedSandboxValues, [], 'no ad sandbox value in any bundle grants top-level navigation');
-  for (const key of ['a199226578c2c0b962341e6036074857', 'bbf27229842bc99d26b859e45478df34', '40e152263863504f784358cd6dba0c2b']) {
+  for (const key of ['a199226578c2c0b962341e6036074857', 'bbf27229842bc99d26b859e45478df34', '40e152263863504f784358cd6dba0c2b', 'c4a7f1e93b6d42a18e05c7d2f9b64a31']) {
     assert.ok(combinedBundle.includes(key), `production bundles carry the approved Adsterra unit key ${key}`);
   }
   assert.ok(combinedBundle.includes('https://bauval.org') && combinedBundle.includes('/22/'), 'production bundles derive delivery URLs only from the approved Adsterra host');
+
+  // ---- Gameplay banner isolation -----------------------------------------
+  // The below-stage banner is an arcade-detail surface and nothing else. Every
+  // excluded surface is asserted by the route loop above through
+  // `expectedSlotIds()`; these checks pin the *positive* case and the
+  // structural rules that keep the banner out of the fullscreen stage.
+  const gameplaySlotsOnArcade = [];
+  for (const [route, html] of routeHtml) {
+    const isArcadeDetail = /^\/arcade\/[^/]+\/$/u.test(route) && route !== '/arcade/categories/' && !route.startsWith('/arcade/categories/');
+    const hasGameplaySlot = html.includes('data-ad-slot="arcade-gameplay-leaderboard"');
+    if (hasGameplaySlot) gameplaySlotsOnArcade.push(route);
+    assert.equal(hasGameplaySlot, isArcadeDetail, `${route} ${isArcadeDetail ? 'carries' : 'never carries'} the gameplay banner`);
+  }
+  assert.ok(gameplaySlotsOnArcade.length >= 25, 'every published arcade detail route renders the gameplay banner');
+  for (const excluded of ['/experiences/barn-road-chronicles/', '/experiences/coosjoint/', '/experiences/profivue/',
+    '/experiences/rideside/', '/experiences/twosecondwitness/', '/experiences/']) {
+    const html = routeHtml.get(excluded);
+    assert.ok(html, `${excluded} is prerendered`);
+    assert.ok(!html.includes('arcade-gameplay-leaderboard'), `${excluded} never renders the gameplay banner`);
+  }
+
+  // The banner must be a sibling *after* the fullscreen stage, never inside it.
+  for (const route of gameplaySlotsOnArcade) {
+    const html = routeHtml.get(route);
+    const stageStart = html.indexOf('data-game-stage=');
+    const slotAt = html.indexOf('data-ad-slot="arcade-gameplay-leaderboard"');
+    assert.ok(stageStart > -1, `${route} renders the arcade stage wrapper`);
+    assert.ok(slotAt > stageStart, `${route} places the gameplay banner after the stage opens`);
+    // The stage element closes before the ad slot: no ad markup is nested in it.
+    const betweenStageAndSlot = html.slice(stageStart, slotAt);
+    const stageCloseAt = betweenStageAndSlot.indexOf('</div></div>');
+    assert.ok(stageCloseAt > -1 && !betweenStageAndSlot.slice(stageCloseAt).includes('data-ad-slot='),
+      `${route} keeps the gameplay banner outside the fullscreen stage subtree`);
+  }
+
+  // Print and fullscreen styling must exist and keep ads out of both.
+  const appCss = [...(await readdir(path.join(dist, 'assets'))).filter((file) => /^index-.*\.css$/u.test(file))];
+  assert.ok(appCss.length === 1, 'the build emits exactly one host stylesheet');
+  const hostCss = await readFile(path.join(dist, 'assets', appCss[0]), 'utf8');
+  assert.ok(hostCss.includes('@media print'), 'the host stylesheet ships a print block');
+  assert.ok(/@media print\{[^}]*\.ad-slot/iu.test(hostCss.replaceAll('\n', '')) || /@media print[\s\S]{0,200}\.ad-slot/iu.test(hostCss),
+    'print styles hide ad slots');
+  assert.ok(hostCss.includes('.ad-slot--arcade-gameplay-leaderboard'), 'the gameplay slot has dedicated buffer styling');
+  assert.ok(/margin-block:\s*24px/u.test(hostCss.replaceAll('\n', '')), 'the gameplay banner keeps at least a 24px non-ad tap buffer');
+  assert.ok(!/position:\s*(?:fixed|sticky)/u.test(hostCss.slice(hostCss.indexOf('.ad-slot--arcade-gameplay-leaderboard'), hostCss.indexOf('.ad-slot--arcade-gameplay-leaderboard') + 200)),
+    'the gameplay banner is never fixed or sticky');
+  assert.ok(hostCss.includes(':fullscreen') || hostCss.includes(':-webkit-full-screen'), 'the stage ships native fullscreen styling');
+  assert.ok(/data-game-fullscreen=("?fallback"?)\]/u.test(hostCss), 'the stage ships a viewport-fill fullscreen fallback');
 
   const notFound = routeHtml.get('/__404__/');
   assert.ok(notFound && !notFound.includes('data-ad-slot='), 'the 404 page has no ad slot');
@@ -444,7 +511,7 @@ try {
   assert.ok(guideDetail, 'representative Guide detail route is prerendered');
   assert.ok(guideDetail.indexOf('class="guide-article-body"') < guideDetail.indexOf('data-ad-slot="guides-detail-mid-editorial"'), 'Guide slot is inside the editorial body at a section boundary');
 
-  console.log(`Ad placement static checks passed (${slotCount} active Adsterra slots across ${site.prerenderPages.length} prerender routes; three approved units; sandboxed frames without top-level navigation; zero AdSense/DoubleClick references; GA4 decoupled and consent-gated; H5 no-op lifecycle verified).`);
+  console.log(`Ad placement static checks passed (${slotCount} active Adsterra slots across ${site.prerenderPages.length} prerender routes; ${Object.keys(advertising.ADSTERRA_UNITS).length} approved units; sandboxed frames without top-level navigation; zero AdSense/DoubleClick references; GA4 decoupled and consent-gated; H5 no-op lifecycle verified).`);
 } finally {
   await vite.close();
 }

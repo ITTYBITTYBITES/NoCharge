@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
+import { ArcadeGameStage } from '../modules/arcade/ArcadeGameStage';
 import { AdaptiveIcon } from '../components/AdaptiveIcon';
 import { H5_GAMES_ADS_ENABLED, h5GamesAdsAdapter } from '../integrations/advertising';
 import { Breadcrumbs } from '../components/Primitives';
@@ -185,12 +186,16 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                 data-h5-runtime-contract={entry.runtimeContract}
                 data-h5-breakpoint-hooks={entry.h5Breakpoints.join(' ')}
               >
-                <InteractiveModuleSlot
-                  moduleId={entry.moduleId}
-                  moduleLoader={entry.moduleLoader}
-                  title={entry.title}
-                  arcadeRuntime={{ contentId: entry.id, allowedBreakpoints: entry.h5Breakpoints }}
-                />
+                <ArcadeGameStage gameId={entry.id} title={entry.title}>
+                  <InteractiveModuleSlot
+                    moduleId={entry.moduleId}
+                    moduleLoader={entry.moduleLoader}
+                    title={entry.title}
+                    arcadeRuntime={{ contentId: entry.id, allowedBreakpoints: entry.h5Breakpoints }}
+                  />
+                </ArcadeGameStage>
+                {/* Below the stage, outside the fullscreen target, above the guide. */}
+                <AdSlot slotId="arcade-gameplay-leaderboard" />
                 <AdSlot slotId="arcade-detail-companion" />
               </div>
               <div className="arcade-documentation" aria-label={`${entry.title} complete game guide`}>
