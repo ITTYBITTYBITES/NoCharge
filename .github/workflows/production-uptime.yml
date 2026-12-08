@@ -19,7 +19,7 @@ jobs:
           SITE_URL: https://nocharge.net
         run: |
           set -euo pipefail
-          for path in / /arcade/ /experiences/ /tools/ /guides/ /discover/ /setup/ /sitemap.xml /robots.txt /setup/feed.xml; do
+          for path in / /arcade/ /experiences/ /tools/ /guides/ /printables/ /discover/ /setup/ /sitemap.xml /robots.txt /setup/feed.xml; do
             echo "Checking ${SITE_URL}${path}"
             curl --fail --location --silent --show-error --max-time 25 "${SITE_URL}${path}" >/dev/null
           done
