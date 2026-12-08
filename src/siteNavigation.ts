@@ -4,6 +4,7 @@ export const primaryNavigation = [
   { label: 'App Experiences', to: '/experiences/' },
   { label: 'Tools', to: '/tools/' },
   { label: 'Guides', to: '/guides/' },
+  { label: 'Printables', to: '/printables/' },
   { label: 'Discover', to: '/discover/' },
 ] as const;
 

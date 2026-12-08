@@ -2,9 +2,10 @@
 
 **Status: Adsterra display banners are live; AdSense and H5 Games Ads stay off.**
 
-Three Adsterra standard display units are wired into the existing reserved ad
-slots. Every banner renders inside an isolated `<iframe>` that cannot navigate
-the top-level page.
+Four already-approved Adsterra standard display units are wired into reserved
+slots; the printable placements reuse those units and add no unverified key.
+Every banner renders inside an isolated `<iframe>` that cannot navigate the
+top-level page.
 
 | Network | State | Where |
 | --- | --- | --- |
@@ -19,7 +20,7 @@ the top-level page.
 | 728×90 leaderboard | `a199226578c2c0b962341e6036074857` | `https://bauval.org/22/a199226578c2c0b962341e6036074857` |
 | 300×250 medium rectangle | `bbf27229842bc99d26b859e45478df34` | `https://bauval.org/22/bbf27229842bc99d26b859e45478df34` |
 | 320×50 mobile leaderboard | `40e152263863504f784358cd6dba0c2b` | `https://bauval.org/22/40e152263863504f784358cd6dba0c2b` |
-| 468×60 banner | `c4a7f1e93b6d42a18e05c7d2f9b64a31` | `https://bauval.org/22/c4a7f1e93b6d42a18e05c7d2f9b64a31` |
+| 468×60 banner | `05341facdbdd1fd01334371a4430eb5b` | `https://bauval.org/22/05341facdbdd1fd01334371a4430eb5b` |
 
 Each slot measures its own container after hydration and mounts the largest
 approved unit that fits: the 728×90 leaderboard when the container is at least
@@ -73,6 +74,15 @@ push, or auto-interstitial unit is approved anywhere on the site.
   refuses a hostile top-navigation attempt, and keeps game/tool geometry clear.
 - Free play is unchanged: H5 rewarded video stays inactive, and no ad frame is
   mounted inside a playable game surface.
+
+## Printable directories, sheets, and guides
+
+- `/printables/` uses `printables-hub-footer` and every `/printables/categories/<slug>/` route uses `printables-category-footer`, each placed after its directory content.
+- Printable detail routes use `printables-detail-header` between the page intro and print controls. It selects the existing 728×90 leaderboard, 468×60 banner, or 320×50 mobile leaderboard according to container width.
+- `printables-detail-below-sheet` is outside the sheet, after the paper surface and before related content. It uses the existing 728×90 leaderboard at wide sizes and the approved 300×250 rectangle when the leaderboard no longer fits; narrow containers remain uncropped and empty.
+- The two printable-support guides keep the same `guides-detail-mid-editorial` section-boundary placement used by every other Guide detail. No ad is placed inside a printable sheet.
+- On every printable and Guide route, print CSS sets ad slots to `display:none` and resets their minimum height, height, margins, padding, and border. Letter and A4 output therefore has no ad creative and no reserved blank gap, including when an answer key is requested. Browser/PDF regression coverage lives in `scripts/playwright-printables-test.mjs` and the static route matrix in `scripts/ad-placement-test.mjs`.
+- These placements reuse only the four existing verified keys in `ADSTERRA_UNITS`; the 468×60 record remains `05341facdbdd1fd01334371a4430eb5b`.
 
 ## Gameplay banner and full-screen
 

@@ -250,15 +250,26 @@ async function inspectStaticShowcase(page, slug, mode, viewport, event) {
     ? 'https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate'
     : 'https://ittybittybites.itch.io/2-second-witness';
   const expectedExternalLinks = [playUrl, itchUrl,
-    ...(slug === 'coosjoint' ? ['https://www.facebook.com/profile.php?id=61596369614569'] : [])];
+    ...(slug === 'coosjoint' ? ['https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/'] : [])];
   assert.deepEqual(externalLinks, expectedExternalLinks, `${slug} has only its approved product, release, and social destinations`);
   if (slug === 'coosjoint') {
     const facebookLink = article.locator('[data-facebook-link="coosjoint"]');
     assert.equal(await facebookLink.count(), 1, 'Coo’s Joint publishes one static Facebook profile link');
-    assert.equal(await facebookLink.getAttribute('href'), 'https://www.facebook.com/profile.php?id=61596369614569', 'Facebook anchor points to the exact requested profile');
+    assert.equal(await facebookLink.getAttribute('href'), 'https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/', 'Facebook anchor points to the exact requested profile');
     assert.equal(await facebookLink.getAttribute('target'), '_blank', 'Facebook destination opens separately');
     assert.equal(await facebookLink.getAttribute('rel'), 'noopener noreferrer', 'Facebook destination uses safe isolation');
-    assert.match((await facebookLink.innerText()).trim(), /Coo.s Joint on Facebook/u, 'Facebook destination is visibly labeled');
+    const facebookLabel = (await facebookLink.innerText()).trim();
+    assert.match(facebookLabel, /Coo.s Joint on Facebook/u, 'Facebook destination is visibly labeled');
+    assert.ok(facebookLabel.includes('https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/'), 'exact Facebook URL appears in visible, crawlable link text');
+    const spellingFaqText = await article.locator('.experience-showcase__faq-section').innerText();
+    assert.ok(spellingFaqText.includes('cooze joint') && spellingFaqText.includes('coozejoint'), 'plain-text FAQ includes both spelling variants');
+    const schemaText = await page.locator('#structured-data').textContent();
+    const schema = JSON.parse(schemaText ?? '{}');
+    const schemaNodes = Array.isArray(schema['@graph']) ? schema['@graph'] : [schema];
+    const coosApp = schemaNodes.find((node) => node['@type']?.includes?.('SoftwareApplication') || node['@type'] === 'SoftwareApplication');
+    assert.ok(["Coo's Joint", "Coo's Joint: Coffee Idle", "Coo's Joint: Idle Coffee Syndicate", 'Cooze Joint', 'Coozejoint']
+      .every((name) => coosApp?.alternateName?.includes(name)), 'Coo’s Joint JSON-LD includes the requested alternateName values');
+    assert.ok(coosApp?.sameAs?.includes('https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/'), 'Coo’s Joint JSON-LD sameAs includes the exact Facebook page URL');
   } else {
     assert.equal(await article.locator('[data-facebook-link]').count(), 0, `${slug} has no unrelated Facebook destination`);
   }

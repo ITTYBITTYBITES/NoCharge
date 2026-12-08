@@ -10,7 +10,8 @@ import {
   getRelatedEntries,
   validateContentRegistry,
 } from './registry';
-import type { CatalogEntry, GuideArticle, ToolItem } from './schemas';
+import type { CatalogEntry, GuideArticle, PrintableSheetType, ToolItem } from './schemas';
+import { getPrintableCategories, getPrintableCategoryBySlug } from './printableDiscovery';
 import { createSearchIndex, normalizeSearchText, searchSite } from '../search';
 import { scoreWordGuess } from '../modules/arcade/WordLoom';
 import { addTile, hasLegalMove, moveBoard, startingBoard } from '../modules/arcade/TwentyFortyEight';
@@ -160,10 +161,52 @@ equal(rushResult.state.rowsAdded, 1, 'Word Tile Rush raises the grid after an ac
 
 assertValidContentRegistry(contentRegistry);
 equal(contentRegistry.length, getPublishedEntries().length, 'all current registry entries are published');
-const expectedCounts = { arcade: 28, experiences: 5, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length } as const;
+const expectedCounts = { arcade: 28, experiences: 5, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length, printables: 15 } as const;
 for (const [section, expected] of Object.entries(expectedCounts) as [keyof typeof expectedCounts, number][]) {
   equal(getPublishedBySection(section).length, expected, `${section} has the expected published entry count`);
 }
+const publishedPrintables = getPublishedBySection('printables');
+const printableCategories = getPrintableCategories();
+equal(printableCategories.length, 6, 'published printables are grouped into six browseable categories');
+equal(getPrintableCategoryBySlug('puzzles-logic')?.path, '/printables/categories/puzzles-logic/', 'printable category lookup uses the canonical category path');
+truthy(printableCategories.every((category) => category.entries.length > 0 && category.path.startsWith('/printables/categories/')),
+  'every published printable category has entries and a canonical directory path');
+for (const entry of publishedPrintables) {
+  if (entry.kind !== 'printable') throw new Error(`${entry.slug} is not a printable registry record`);
+  truthy(entry.paperSizes.includes('letter') && entry.paperSizes.includes('a4') && entry.orientation === 'portrait',
+    `${entry.slug} supports both required portrait paper sizes`);
+  truthy(entry.instructions.length >= 80 && entry.relatedSlugs.length > 0, `${entry.slug} has substantive directions and related resources`);
+  const relatedEntries = entry.relatedSlugs.map((slug) => getPublishedEntries().find((candidate) => candidate.slug === slug));
+  truthy(relatedEntries.every((target) => target?.kind === 'arcade' || target?.kind === 'tool' || target?.kind === 'guide'),
+    `${entry.slug} resolves its related Arcade, tool, or guide links`);
+}
+const printableRelatedKinds = new Set(publishedPrintables.flatMap((entry) => entry.kind === 'printable'
+  ? entry.relatedSlugs.flatMap((slug) => {
+    const target = getPublishedEntries().find((candidate) => candidate.slug === slug);
+    return target ? [target.kind] : [];
+  })
+  : []));
+for (const relatedKind of ['arcade', 'tool', 'guide'] as const) {
+  truthy(printableRelatedKinds.has(relatedKind), `printables cross-link to published browser games, tools, and guides (${relatedKind})`);
+}
+const printableSheetTypes = new Set(publishedPrintables.flatMap((entry) => entry.kind === 'printable' ? [entry.sheetType] : []));
+const requiredPrintableTypes: PrintableSheetType[] = ['color-by-number', 'maze', 'level-design', 'dots-and-boxes', 'battleship', 'ultimate-tic-tac-toe', 'hangman', 'scorecard', 'mini-sudoku', 'cryptogram'];
+for (const requiredType of requiredPrintableTypes) {
+  truthy(printableSheetTypes.has(requiredType), `printables include a published ${requiredType} sheet`);
+}
+const printableGameNightTypes = ['dots-and-boxes', 'battleship', 'ultimate-tic-tac-toe', 'hangman'];
+for (const sheetType of printableGameNightTypes) {
+  const sheet = publishedPrintables.find((entry) => entry.kind === 'printable' && entry.sheetType === sheetType);
+  truthy(sheet?.kind === 'printable' && sheet.relatedSlugs.some((slug) => getPublishedEntries().some((target) => target.slug === slug && target.kind === 'arcade')),
+    `${sheetType} links to a relevant browser game`);
+}
+const weeklyReadingLog = publishedPrintables.find((entry) => entry.slug === 'weekly-reading-log');
+equal(weeklyReadingLog?.kind === 'printable' ? weeklyReadingLog.answerKeyAvailable : undefined, false, 'the Weekly Reading Log correctly has no answer key');
+const printableWithoutA4 = contentRegistry.map((entry) => entry.kind === 'printable' && entry.slug === 'moonlit-6x6-sudoku'
+  ? { ...entry, paperSizes: ['letter'] as const }
+  : entry);
+truthy(validateContentRegistry(printableWithoutA4).some((issue) => issue.slug === 'moonlit-6x6-sudoku' && issue.message.includes('both US Letter and A4')),
+  'published printables cannot omit either required paper size');
 
 equal(getPublishedEntries().length, contentRegistry.length, 'published selector returns all valid, gated registry entries');
 const publishedExperiences = getPublishedBySection('experiences');
@@ -204,8 +247,16 @@ const coosJointExperience = getPublishedBySlug('experiences', 'coosjoint');
 truthy(coosJointExperience?.kind === 'experience'
   && coosJointExperience.googlePlayUrl === 'https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe'
   && coosJointExperience.itchIoUrl === 'https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate'
-  && coosJointExperience.facebookUrl === 'https://www.facebook.com/profile.php?id=61596369614569',
-'Coo’s Joint retains its verified Google Play, creator-owned itch.io, and direct Facebook profile URLs');
+  && coosJointExperience.facebookUrl === 'https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/',
+'Coo’s Joint retains its verified Google Play, creator-owned itch.io, and exact direct Facebook page URL');
+const requiredCooJointAlternateNames = ["Coo's Joint", "Coo's Joint: Coffee Idle", "Coo's Joint: Idle Coffee Syndicate", 'Cooze Joint', 'Coozejoint'];
+truthy(coosJointExperience?.kind === 'experience'
+  && requiredCooJointAlternateNames.every((name) => coosJointExperience.alternateNames?.includes(name)),
+'Coo’s Joint publishes the requested punctuation, product-name, and spelling variants as alternate names');
+truthy(coosJointExperience?.kind === 'experience'
+  && coosJointExperience.documentation.faq.some(({ question, answer }) => question.includes('cooze joint') && question.includes('coozejoint')
+    && answer.includes('cooze joint') && answer.includes('coozejoint')),
+'Coo’s Joint explains both spelling variants in visible FAQ copy');
 const coosJointWithoutFacebook = contentRegistry.map((entry) => entry.slug === 'coosjoint' && entry.kind === 'experience'
   ? { ...entry, facebookUrl: undefined }
   : entry);
@@ -217,7 +268,13 @@ const coosJointWithWrongFacebook = contentRegistry.map((entry) => entry.slug ===
   : entry);
 truthy(validateContentRegistry(coosJointWithWrongFacebook).some((issue) => issue.code === 'invalid-content'
   && issue.slug === 'coosjoint' && issue.message.includes('Facebook')),
-'Coo’s Joint publication rejects a Facebook URL other than the specifically approved profile');
+'Coo’s Joint publication rejects a Facebook URL other than the specifically approved page');
+const coosJointWithRetiredFacebookUrl = contentRegistry.map((entry) => entry.slug === 'coosjoint' && entry.kind === 'experience'
+  ? { ...entry, facebookUrl: 'https://www.facebook.com/profile.php?id=61596369614569' }
+  : entry);
+truthy(validateContentRegistry(coosJointWithRetiredFacebookUrl).some((issue) => issue.code === 'invalid-content'
+  && issue.slug === 'coosjoint' && issue.message.includes('Facebook')),
+'Coo’s Joint publication rejects the retired profile.php Facebook URL');
 const twoSecondWitnessExperience = getPublishedBySlug('experiences', 'twosecondwitness');
 truthy(twoSecondWitnessExperience?.kind === 'experience'
   && twoSecondWitnessExperience.googlePlayUrl === 'https://play.google.com/store/apps/details?id=com.ittybittybites.the2secondwitness'

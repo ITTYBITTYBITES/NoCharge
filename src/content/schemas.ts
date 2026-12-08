@@ -3,7 +3,7 @@ import type { AssetIconId } from '../assets/iconIds';
 
 export type ContentStatus = 'draft' | 'published' | 'archived';
 
-export type ContentSection = 'arcade' | 'experiences' | 'tools' | 'guides';
+export type ContentSection = 'arcade' | 'experiences' | 'tools' | 'guides' | 'printables';
 
 export type InteractiveModuleId =
   | 'pattern-pairs'
@@ -298,8 +298,37 @@ export interface GuideArticle extends CatalogEntryBase<'guides', 'guide'> {
   relatedSlugs: readonly string[];
 }
 
-export type CatalogEntry = ArcadeItem | ExperienceItem | ToolItem | GuideArticle;
+export type PrintableSheetType =
+  | 'sudoku'
+  | 'nonogram'
+  | 'word-search'
+  | 'math-practice'
+  | 'reading-log'
+  | 'mini-sudoku'
+  | 'maze'
+  | 'color-by-number'
+  | 'level-design'
+  | 'dots-and-boxes'
+  | 'battleship'
+  | 'ultimate-tic-tac-toe'
+  | 'hangman'
+  | 'scorecard'
+  | 'cryptogram';
+export type PrintablePaperSize = 'letter' | 'a4';
+
+/** A published, local HTML/SVG sheet with no server-side generation or storage. */
+export interface PrintableItem extends CatalogEntryBase<'printables', 'printable'> {
+  sheetType: PrintableSheetType;
+  paperSizes: readonly PrintablePaperSize[];
+  orientation: 'portrait';
+  answerKeyAvailable: boolean;
+  instructions: string;
+  relatedSlugs: readonly string[];
+}
+
+export type CatalogEntry = ArcadeItem | ExperienceItem | ToolItem | GuideArticle | PrintableItem;
 export type PublishedCatalogEntry = CatalogEntry & Readonly<{ status: 'published' }>;
+export type PublishedPrintableItem = Extract<PublishedCatalogEntry, { kind: 'printable' }>;
 
 export interface SectionDefinition {
   id: ContentSection;
@@ -307,7 +336,7 @@ export interface SectionDefinition {
   eyebrow: string;
   description: string;
   path: string;
-  icon: 'arcade' | 'apps' | 'tools' | 'guides';
+  icon: 'arcade' | 'apps' | 'tools' | 'guides' | 'printables';
   /** Approved Batch 01 asset used only in the matching section heading; null renders a structural fallback. */
   assetIconId?: AssetIconId | null;
 }

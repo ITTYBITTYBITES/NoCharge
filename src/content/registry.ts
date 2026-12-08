@@ -5,6 +5,7 @@ import type {
   ContentStatus,
   ExperienceItem,
   GuideArticle,
+  PrintableItem,
   PublishedCatalogEntry,
   ToolItem,
 } from './schemas';
@@ -13,6 +14,8 @@ import { CONTENT_SECTIONS } from './sections';
 import { arcadeBatchEntries } from './arcade-batch';
 import { phase4cArcadeEntries } from './arcade-phase4c';
 import { pillarGuides } from './pillar-guides';
+import { printableGuides } from './printable-guides';
+import { printableEntries } from './printables';
 import { newToolEntries } from './new-tools';
 import { phase3bToolEntries } from './phase3b-tools';
 import { applicationIdentityAssets } from '../assets/applicationIdentityRegistry';
@@ -32,6 +35,7 @@ export type {
   ExperienceItem,
   GuideArticle,
   GuideSection,
+  PrintableItem,
   InteractiveModuleId,
   InteractiveModuleLoader,
   PublishedCatalogEntry,
@@ -41,7 +45,7 @@ export type {
 } from './schemas';
 
 const PUBLISHED_ON = '2026-11-16';
-const COO_JOINT_FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61596369614569';
+const COO_JOINT_FACEBOOK_URL = 'https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/';
 
 export { CONTENT_SECTIONS } from './sections';
 import { getContentPath } from './sections';
@@ -205,7 +209,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
     slug: 'coosjoint',
     status: 'published',
     title: "Coo's Joint: Coffee Idle",
-    alternateNames: ['Coos Joint', 'Coos Joint: Coffee Idle', "Coo's Joint: Idle Coffee", "Coo's Joint: Idle Coffee Syndicate"],
+    alternateNames: ['Coos Joint', 'Coos Joint: Coffee Idle', "Coo's Joint", "Coo's Joint: Coffee Idle", "Coo's Joint: Idle Coffee", "Coo's Joint: Idle Coffee Syndicate", 'Cooze Joint', 'Coozejoint'],
     summary: "Coo's Joint: Coffee Idle (also searched as Coos Joint or Coo's Joint: Idle Coffee) is a cozy-noir Android idle clicker and café progression game by ITTYBITTYBITES for adults 18+. Explore gameplay details, official Android and itch.io links, and the trailer.",
     section: 'experiences',
     kind: 'experience',
@@ -246,6 +250,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
       faq: [
         { question: "What kind of game is Coo's Joint: Coffee Idle?", answer: "Coo's Joint: Coffee Idle (also searched as Coos Joint or Coo's Joint: Idle Coffee) is a portrait-format, single-player cozy-noir idle clicker and café progression game from ITTYBITTYBITES where you grow a late-night espresso joint alongside story progression." },
         { question: "What platforms is Coo's Joint available on?", answer: "Coo's Joint: Coffee Idle is published for Android on Google Play (com.ittybittybites.cooscafe). ITTYBITTYBITES also hosts a separate HTML5 prototype titled Coo's Joint: Idle Coffee Syndicate on itch.io." },
+        { question: 'Is “cooze joint” or “coozejoint” a different game?', answer: "No. The spellings cooze joint and coozejoint are search variants for Coo's Joint: Coffee Idle, also known as Coo's Joint: Idle Coffee Syndicate; this page describes the same ITTYBITTYBITES Android release." },
         { question: "Who is Coo's Joint intended for?", answer: 'The publisher supplies an 18+ audience note for this release. Check the current Google Play listing and the game’s own notices for up-to-date age and content information.' },
         { question: 'How do pricing, monetization, and device compatibility work?', answer: 'Pricing, any optional store disclosures, and supported Android versions are managed on the live Google Play listing. Check Google Play for current Android details and itch.io for the separate HTML5 prototype status.' },
         { question: 'Can I watch the trailer or play a demo on this NoCharge page?', answer: 'You can watch the official click-to-load trailer directly on this page after selecting Play. NoCharge links out to the Android release and separate itch.io prototype rather than hosting a local build here.' },
@@ -586,6 +591,8 @@ export const contentRegistry: readonly CatalogEntry[] = [
   ...newToolEntries,
   ...guideArticles,
   ...pillarGuides,
+  ...printableGuides,
+  ...printableEntries,
 ];
 
 export interface RegistryIssue {
@@ -619,6 +626,7 @@ const SECTION_KIND: Readonly<Record<ContentSection, CatalogEntry['kind']>> = {
   experiences: 'experience',
   tools: 'tool',
   guides: 'guide',
+  printables: 'printable',
 };
 
 function isRealDate(value: string): boolean {
@@ -765,6 +773,8 @@ function collectProse(entry: CatalogEntry): string[] {
       if (Array.isArray(section.paragraphs)) prose.push(...section.paragraphs.filter((item: unknown): item is string => typeof item === 'string'));
       if (Array.isArray(section.steps)) prose.push(...section.steps.filter((item: unknown): item is string => typeof item === 'string'));
     }
+  } else if (entry.kind === 'printable') {
+    prose.push(entry.instructions, entry.category, entry.sheetType, ...entry.paperSizes);
   }
   return prose;
 }
@@ -851,6 +861,8 @@ function collectPublicText(entry: CatalogEntry): string[] {
       if (Array.isArray(section.paragraphs)) text.push(...section.paragraphs);
       if (Array.isArray(section.steps)) text.push(...section.steps);
     }
+  } else if (entry.kind === 'printable') {
+    text.push(entry.instructions, entry.sheetType, entry.orientation, ...entry.paperSizes);
   }
   return text.filter((value): value is string => typeof value === 'string');
 }
@@ -1129,6 +1141,26 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
       const words = countUniqueProseWords(collectProse(guide));
       if (words < GUIDE_MIN_WORDS) issue('guide-word-count', `published guide has ${words} unique explanatory words; at least ${GUIDE_MIN_WORDS} are required.`);
     }
+  } else if (candidate.kind === 'printable') {
+    const printable = candidate as PrintableItem;
+    if (candidate.status === 'published') {
+      if (!['sudoku', 'nonogram', 'word-search', 'math-practice', 'reading-log', 'mini-sudoku', 'maze', 'color-by-number', 'level-design', 'dots-and-boxes', 'battleship', 'ultimate-tic-tac-toe', 'hangman', 'scorecard', 'cryptogram'].includes(printable.sheetType)) {
+        issue('invalid-content', 'published printables require a registered sheet type.');
+      }
+      if (!Array.isArray(printable.paperSizes) || !printable.paperSizes.includes('letter') || !printable.paperSizes.includes('a4')
+        || printable.paperSizes.some((size) => size !== 'letter' && size !== 'a4')
+        || new Set(printable.paperSizes).size !== printable.paperSizes.length) {
+        issue('invalid-content', 'published printables must support both US Letter and A4 paper sizes.');
+      }
+      if (printable.orientation !== 'portrait') issue('invalid-content', 'published printables require a supported portrait layout.');
+      if (typeof printable.answerKeyAvailable !== 'boolean') issue('invalid-content', 'published printables must explicitly declare answer-key availability.');
+      if (!nonEmptyString(printable.instructions) || printable.instructions.trim().length < 80) {
+        issue('invalid-content', 'published printables require substantive on-page instructions.');
+      }
+      if (!Array.isArray(printable.relatedSlugs) || printable.relatedSlugs.length === 0) {
+        issue('invalid-related-link', 'published printables require at least one related Arcade game, guide, or tool.');
+      }
+    }
   } else {
     issue('invalid-kind', `unknown content kind ${String((candidate as { kind?: unknown }).kind)}.`);
   }
@@ -1185,9 +1217,15 @@ export function validateContentRegistry(entries: readonly CatalogEntry[]): Regis
       if (entry.status === 'published' && target.status !== 'published') {
         issues.push({ code: 'invalid-related-link', message: `published entry “${entry.slug}” cannot link to unpublished content “${relatedSlug}”.`, entryId: entry.id, slug: entry.slug });
       }
-      if (entry.status === 'published' && (entry.kind === 'tool' || entry.kind === 'guide' || entry.kind === 'arcade')
-        && target.kind !== 'tool' && target.kind !== 'guide') {
-        issues.push({ code: 'invalid-related-link', message: `published ${entry.kind} “${entry.slug}” may relate only to published tools or guides.`, entryId: entry.id, slug: entry.slug });
+      if (entry.status === 'published' && (entry.kind === 'tool' || entry.kind === 'guide' || entry.kind === 'arcade' || entry.kind === 'printable')) {
+        const supportedRelatedKind = target.kind === 'tool'
+          || target.kind === 'guide'
+          || entry.kind === 'guide' && target.kind === 'printable'
+          || entry.kind === 'printable' && target.kind === 'arcade';
+        if (!supportedRelatedKind) {
+          const allowed = entry.kind === 'printable' ? 'published Arcade games, tools, or guides' : 'published tools or guides';
+          issues.push({ code: 'invalid-related-link', message: `published ${entry.kind} “${entry.slug}” may relate only to ${allowed}.`, entryId: entry.id, slug: entry.slug });
+        }
       }
       if (nonEmptyString(entry.slug) && entry.slug.toLocaleLowerCase() === relatedSlug.trim().toLocaleLowerCase()) {
         issues.push({ code: 'invalid-related-link', message: `entry “${entry.slug}” cannot link to itself.`, entryId: entry.id, slug: entry.slug });
@@ -1241,7 +1279,7 @@ export function getRelatedEntries(
   entries: readonly CatalogEntry[] = contentRegistry,
 ): PublishedCatalogEntry[] {
   if (limit <= 0) return [];
-  if (entry.kind === 'tool' || entry.kind === 'guide' || entry.kind === 'experience' && entry.relatedSlugs.length > 0) {
+  if (entry.kind === 'tool' || entry.kind === 'guide' || entry.kind === 'printable' || entry.kind === 'experience' && entry.relatedSlugs.length > 0) {
     const publishedBySlug = new Map(getPublishedEntries(entries).map((candidate) => [candidate.slug, candidate]));
     return entry.relatedSlugs
       .map((slug) => publishedBySlug.get(slug))
@@ -1295,4 +1333,5 @@ export const contentRouteCounts = {
   experiences: getPublishedBySection('experiences').length,
   tools: getPublishedBySection('tools').length,
   guides: getPublishedBySection('guides').length,
+  printables: getPublishedBySection('printables').length,
 } as const;

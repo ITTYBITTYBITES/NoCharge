@@ -1,10 +1,10 @@
 # NoCharge
 
-> NoCharge (`https://nocharge.net/`) is the official web home for browser Arcade games, local-first utility tools, original guides, Quiet Setup reading, and ITTYBITTYBITES apps and games under `/experiences/`. Legacy experience subdomains (`coosjoint.nocharge.net`, `coos.nocharge.net`, `twosecondwitness.nocharge.net`, `witness.nocharge.net`, `profivue.nocharge.net`, `rideside.nocharge.net`) consolidate to `https://nocharge.net/experiences/{slug}/`.
+> NoCharge (`https://nocharge.net/`) is the official web home for browser Arcade games, local-first utility tools, original guides, printable HTML/SVG sheets, Quiet Setup reading, and ITTYBITTYBITES apps and games under `/experiences/`. Legacy experience subdomains (`coosjoint.nocharge.net`, `coos.nocharge.net`, `twosecondwitness.nocharge.net`, `witness.nocharge.net`, `profivue.nocharge.net`, `rideside.nocharge.net`) consolidate to `https://nocharge.net/experiences/{slug}/`.
 
 ## ITTYBITTYBITES Apps & Games
 
-- [Coo's Joint: Coffee Idle](https://nocharge.net/experiences/coosjoint/): Cozy-noir idle clicker and café progression game for Android by ITTYBITTYBITES, intended for adults 18+. Alternate names / search variants: `Coos Joint`, `Coos Joint: Coffee Idle`, `Coo's Joint: Idle Coffee`, `Coo's Joint: Idle Coffee Syndicate`. Links to [Google Play](https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe), [itch.io prototype](https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate), [Facebook](https://www.facebook.com/profile.php?id=61596369614569), [Privacy Policy](https://nocharge.net/privacy/coosjoint/), and [Terms of Service](https://nocharge.net/terms/coosjoint/).
+- [Coo's Joint: Coffee Idle](https://nocharge.net/experiences/coosjoint/): Cozy-noir idle clicker and café progression game for Android by ITTYBITTYBITES, intended for adults 18+. Alternate names / search variants: `Coo's Joint`, `Coo's Joint: Coffee Idle`, `Coo's Joint: Idle Coffee Syndicate`, `Coos Joint`, `Coos Joint: Coffee Idle`, `Coo's Joint: Idle Coffee`, `Cooze Joint`, `Coozejoint`. The spelling variants `cooze joint` and `coozejoint` refer to this same release, not separate products. Links to [Google Play](https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe), [itch.io prototype](https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate), and [Facebook page](https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/) (Facebook URL: https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/), plus the [Privacy Policy](https://nocharge.net/privacy/coosjoint/) and [Terms of Service](https://nocharge.net/terms/coosjoint/).
 - [The 2-Second Witness](https://nocharge.net/experiences/twosecondwitness/): Fast-paced observation, visual memory, and reflex challenge game for Android by ITTYBITTYBITES (reverse-sequence, odd-one-out, pattern-matching, and reflex modes). Alternate names / search variants: `Two Second Witness`, `2 Second Witness`, `2-Second Witness`. Links to [Google Play](https://play.google.com/store/apps/details?id=com.ittybittybites.the2secondwitness), [itch.io project](https://ittybittybites.itch.io/2-second-witness), [Privacy Policy](https://nocharge.net/privacy/twosecondwitness/), and [Terms of Service](https://nocharge.net/terms/twosecondwitness/).
 - [Barn Road Chronicles: Act 1](https://nocharge.net/experiences/barn-road-chronicles/): Locally hosted HTML5 point-and-click mystery game by ITTYBITTYBITES playable directly in the browser across five illustrated scenes with local narration and browser saves. Alternate names / search variants: `Barn Road Chronicles`, `Barn Road Chronicles Act 1`, `Barn Road Chronicles: Act I`. Optional [itch.io listing](https://ittybittybites.itch.io/barn-road-chronicles-act-1/).
 - [ProfiVue](https://nocharge.net/experiences/profivue/): Reseller profit and marketplace fee calculator for Android by ITTYBITTYBITES (estimated net profit, ROI, margin, break-even price, and optional tax reserve). Alternate names / search variants: `Profi Vue`, `ProfiVue Reseller Calculator`. Legal pages: [Privacy Policy](https://nocharge.net/privacy/profivue/) and [Terms of Service](https://nocharge.net/terms/profivue/).
@@ -12,15 +12,18 @@
 
 ## Main Directories & Policies
 
-- [Home](https://nocharge.net/): Site hub linking Arcade, Experiences, Tools, Guides, Discover, and all five ITTYBITTYBITES experiences.
+- [Home](https://nocharge.net/): Site hub linking Arcade, Experiences, Tools, Guides, Printables, Discover, and all five ITTYBITTYBITES experiences.
 - [Experiences Directory](https://nocharge.net/experiences/): Complete directory for ITTYBITTYBITES games and practical Android utilities.
 - [Arcade](https://nocharge.net/arcade/): Browser puzzle, word, board, and memory games playable locally.
 - [Tools](https://nocharge.net/tools/): Local-first browser utilities.
-- [Guides](https://nocharge.net/guides/): Original guides on local-first browser workflows and accessible interface contrast.
+- [Guides](https://nocharge.net/guides/): Original guides on local-first browser workflows, accessible interface contrast, and printing or solving paper activities.
+- [Printables](https://nocharge.net/printables/): Fifteen browser-composed US Letter/A4 sheets across six categories: number and logic puzzles, word ciphers, pixel coloring, maze and level design, two-player board games, multiplayer scorecards, practice, and reading logs. Hidden answer keys stay out of print unless requested and then begin on a separate page; the sheets link to related Arcade games, Tools, and Guides.
+- [Print browser worksheets on US Letter or A4](https://nocharge.net/guides/printing-browser-sheets-on-letter-and-a4/): Page-size selection, print-preview checks, and readable margins.
+- [A calm way to solve paper puzzles without a screen](https://nocharge.net/guides/paper-puzzles-without-a-screen/): Flexible pencil strategies for logic puzzles, word searches, practice sheets, and logs.
 - [Discover](https://nocharge.net/discover/): Filterable index of published catalog entries.
 - [Articles](https://nocharge.net/articles/): Editorial articles directory.
 - [Quiet Setup](https://nocharge.net/setup/): Quiet workspace and puzzle setup reading library.
-- [Advertising Disclosure](https://nocharge.net/advertising/): Current monetization status (display ads and H5 Games Ads remain dormant; Quiet Setup may include Amazon Associates links).
+- [Advertising Disclosure](https://nocharge.net/advertising/): Current monetization status (Adsterra display banners are active in reserved slots; Google AdSense and H5 Games Ads remain off; Quiet Setup may include Amazon Associates links).
 - [Privacy Policy](https://nocharge.net/privacy/) and [Terms of Use](https://nocharge.net/terms/): General NoCharge site legal pages.
 
 ## Optional Full Context

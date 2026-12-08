@@ -13,7 +13,7 @@ const FLAGSHIP_GAME_SLUGS = ['sudoku-9x9', 'nonogram', 'minesweeper', 'word-sear
 
 type SortOrder = 'featured' | 'newest' | 'title';
 
-const directoryAdSlots: Record<ContentSection, AdSlotId> = {
+const directoryAdSlots: Partial<Record<ContentSection, AdSlotId>> = {
   arcade: 'arcade-hub-footer',
   experiences: 'experiences-hub-footer',
   tools: 'tools-hub-footer',
@@ -33,6 +33,7 @@ const studioFilterOptions: readonly {
 export function SectionLandingTemplate({ section, initialCategory }: { section: ContentSection; initialCategory?: string }) {
   const definition = getSectionDefinition(section);
   const entries = getPublishedBySection(section);
+  const directoryAdSlot = directoryAdSlots[section];
   const categories = [...new Set(entries.map((entry) => entry.category))].sort((a, b) => a.localeCompare(b));
   const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort((a, b) => a.localeCompare(b));
   const [category, setCategory] = useState(initialCategory ?? 'all');
@@ -233,7 +234,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
           </div>
         )}
       </section>
-      {initialCategory === undefined && <AdSlot slotId={directoryAdSlots[section]} />}
+      {initialCategory === undefined && directoryAdSlot && <AdSlot slotId={directoryAdSlot} />}
     </div>
   );
 }

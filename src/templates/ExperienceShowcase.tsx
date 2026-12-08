@@ -140,8 +140,10 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
             </a>
           )}
           {entry.facebookUrl && (
-            <a className="button button--secondary" href={entry.facebookUrl} target="_blank" rel="noopener noreferrer" data-facebook-link={entry.slug}>
-              Follow Coo&apos;s Joint on Facebook <span aria-hidden="true">↗</span>
+            <a className="button button--secondary experience-showcase__facebook-link" href={entry.facebookUrl} target="_blank" rel="noopener noreferrer" data-facebook-link={entry.slug}>
+              <span>Follow Coo&apos;s Joint on Facebook</span>
+              <span className="experience-showcase__facebook-url">{entry.facebookUrl}</span>
+              <span aria-hidden="true">↗</span>
             </a>
           )}
         </div>

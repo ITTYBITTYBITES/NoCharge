@@ -10,7 +10,7 @@ import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stu
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
 const toolCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/tools\/[^/]+\/<\/loc>/gu)].length;
-const catalogCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/(?:arcade|experiences|tools|guides)\/[^/]+\/<\/loc>/gu)].length;
+const catalogCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/(?:arcade|experiences|tools|guides|printables)\/[^/]+\/<\/loc>/gu)].length;
 const reportDirectory = path.join(root, '.nocharge-review', 'content-phase4c');
 const viewports = [
   { name: 'desktop-1440', width: 1440, height: 1000 },

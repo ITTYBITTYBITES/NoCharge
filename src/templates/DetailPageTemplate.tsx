@@ -13,6 +13,7 @@ import { InteractiveModuleSlot } from '../modules/InteractiveModuleSlot';
 import { getExperienceTheme } from '../content/experienceThemes';
 import { ExperienceMiniSite } from './ExperienceMiniSite';
 import { ExperienceShowcase } from './ExperienceShowcase';
+import { PrintableSheetPage } from './PrintableSheetPage';
 import { ExperienceMicroSiteFooter } from '../components/ExperienceMicroSiteFooter';
 
 function anchorFor(heading: string): string {
@@ -74,6 +75,8 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
       h5AdsEligible: true,
     });
   }, [entry.id, entry.status, isArcadeGame]);
+
+  if (entry.kind === 'printable') return <PrintableSheetPage entry={entry} />;
 
   if (embed && entry.kind === 'tool') {
     return (

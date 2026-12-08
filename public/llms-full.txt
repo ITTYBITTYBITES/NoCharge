@@ -5,7 +5,7 @@
 ## 1. Coo's Joint: Coffee Idle (`https://nocharge.net/experiences/coosjoint/`)
 
 - **Canonical URL**: `https://nocharge.net/experiences/coosjoint/`
-- **Alternate / Search Variants**: `Coos Joint`, `Coos Joint: Coffee Idle`, `Coo's Joint: Idle Coffee`, `Coo's Joint: Idle Coffee Syndicate`
+- **Alternate / Search Variants**: `Coo's Joint`, `Coo's Joint: Coffee Idle`, `Coo's Joint: Idle Coffee Syndicate`, `Coos Joint`, `Coos Joint: Coffee Idle`, `Coo's Joint: Idle Coffee`, `Cooze Joint`, `Coozejoint`. The spellings `cooze joint` and `coozejoint` refer to the same release, not separate products.
 - **Category**: Game (`SoftwareApplication`, `VideoGame`, `GameApplication`)
 - **Publisher**: ITTYBITTYBITES
 - **Platform**: Android (Google Play) + separate creator-hosted HTML5 prototype (`itch.io`)
@@ -14,7 +14,7 @@
 - **Verified External Links**:
   - Google Play: `https://play.google.com/store/apps/details?id=com.ittybittybites.cooscafe`
   - itch.io Prototype: `https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate`
-  - Facebook: `https://www.facebook.com/profile.php?id=61596369614569`
+  - Facebook page: `https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/`
   - Official Trailer: `https://youtu.be/bNMkbd4iv-g` (poster-first click-to-load on NoCharge)
 - **App Legal Pages**: `https://nocharge.net/privacy/coosjoint/` | `https://nocharge.net/terms/coosjoint/`
 - **Retired Subdomains**: `coosjoint.nocharge.net`, `coos.nocharge.net`
@@ -71,3 +71,30 @@
 ## Coo's Joint Theater
 - **Canonical URL**: `https://nocharge.net/experiences/coosjoint/theater/`
 - Animated Coo's Joint / Coos Joint shorts connected to Coo's Joint: Coffee Idle by ITTYBITTYBITES. Series include 5:00 AM — Pre-Open, Parkside, Closing Time and Seasonal Specials. Episode videos load only after a visitor selects play. Game trailers are not included.
+
+## Printables (`https://nocharge.net/printables/`)
+
+- **Canonical directory**: `https://nocharge.net/printables/`
+- **Implementation**: Static HTML and inline vector SVG; no printable uploads, account, backend generation, or server-side storage. Each sheet offers US Letter and A4 portrait sizing and a browser print / Save as PDF action. Print output is designed to be ink-friendly and hides site navigation, controls, and all ad placements. A small `nocharge.net` attribution remains on each page.
+- **Categories**: `Puzzles & Logic` (`/printables/categories/puzzles-logic/`), `Words & Language` (`/printables/categories/words-language/`), `Learning & Practice` (`/printables/categories/learning-practice/`), `Planning & Logs` (`/printables/categories/planning-logs/`), `Art & Design` (`/printables/categories/art-design/`), and `Tabletop & Game Night` (`/printables/categories/tabletop-game-night/`).
+- **Moonlit 6×6 Sudoku** (`https://nocharge.net/printables/moonlit-6x6-sudoku/`): number puzzle with two-by-three regions and a hidden answer key; cross-links to browser Mini Sudoku, Sudoku Helper, and the paper-puzzle guide.
+- **Flower Garden 5×5 Nonogram** (`https://nocharge.net/printables/flower-garden-nonogram/`): monochrome vector clue grid with a hidden completed picture; cross-links to the Nonogram game and clue calculator.
+- **Pocket 4×4 Mini Sudoku** (`https://nocharge.net/printables/mini-4x4-sudoku/`): beginner number grid with two-by-two boxes and a separately printed optional solution; cross-links to browser Mini Sudoku and Sudoku Helper.
+- **Garden Path Mini Maze** (`https://nocharge.net/printables/garden-path-maze/`): pencil maze with a hidden separate solution; cross-links to Beacon Lattice and screen-free puzzle guidance.
+- **Space Word Search** (`https://nocharge.net/printables/space-word-search/`): large-print letter grid with four horizontal, vertical, or diagonal words, local checkboxes, and an optional coordinate key; cross-links to browser Word Search and Word Scoring.
+- **Small Clues Caesar Cipher** (`https://nocharge.net/printables/caesar-cipher-cryptogram/`): beginner three-letter shift cryptogram with a pencil mapping strip and a hidden answer page; cross-links to Word Loom and Word Counter.
+- **Pixel Sail Color by Number** (`https://nocharge.net/printables/pixel-sail-color-by-number/`): low-ink 8×8 numbered art grid with a four-color legend and optional completed color key; cross-links to Tile Garden and Zoom Visualizer.
+- **Grid Game Level Designer** (`https://nocharge.net/printables/game-level-design-grid/`): blank 10×10 map-planning grid with start, goal, obstacle, and collectible symbols; cross-links to Beacon Lattice and Zoom Visualizer.
+- **Dots & Boxes Pass-and-Play** (`https://nocharge.net/printables/dots-and-boxes-pass-and-play/`): two-player 5×5 box board with score lines; cross-links to browser Dots & Boxes and Tournament Bracket.
+- **Fleet Grid Battleship** (`https://nocharge.net/printables/fleet-grid-battleship/`): two-player 8×8 Battleship-style sheet with separate fleet and shot grids; print one copy per player and keep fleets secret.
+- **Ultimate Tic-Tac-Toe Board** (`https://nocharge.net/printables/ultimate-tic-tac-toe-board/`): nine linked mini-boards and a macro status tracker; cross-links to browser Tic-Tac-Toe and Tournament Bracket.
+- **Two-Player Hangman Word Sheet** (`https://nocharge.net/printables/two-player-hangman/`): pass-and-play word page with twelve letter spaces, an alphabet log, and six miss markers; cross-links to browser Hangman and Word Counter.
+- **Game Night Multiplayer Scorecard** (`https://nocharge.net/printables/game-night-scorecard/`): six-player, eight-round score table with totals; cross-links to Tournament Bracket, Dice Roller, and tabletop probability guidance.
+- **Multiplication Mosaic** (`https://nocharge.net/printables/multiplication-mosaic/`): twelve mixed multiplication facts, writing space, and a hidden separate answer key; cross-links to Sum Sprint and a classroom timeboxing guide.
+- **Weekly Reading Log** (`https://nocharge.net/printables/weekly-reading-log/`): five-session reading tracker and reflection area; no data is saved or transmitted; cross-links to Visual Timer and classroom timeboxing guidance.
+- **Answer keys** are hidden until the visitor opens the control. Requested keys print on a separate page; unrequested keys remain absent. All printables, categories, and their ads are ad-free in print with ad slots collapsed to zero height and no reserved gaps.
+
+## Supporting Printable Guides
+
+- [Print browser worksheets on US Letter or A4](https://nocharge.net/guides/printing-browser-sheets-on-letter-and-a4/): choosing paper size, checking print preview, and preserving readable margins.
+- [A calm way to solve paper puzzles without a screen](https://nocharge.net/guides/paper-puzzles-without-a-screen/): pencil strategies for Sudoku, nonograms, word searches, practice pages, and a flexible reading log.

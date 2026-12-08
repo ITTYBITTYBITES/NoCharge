@@ -45,6 +45,7 @@ equal(JSON.stringify(sectionSlots), JSON.stringify({
   experiences: null,
   tools: 'tools-section',
   guides: 'guides-section',
+  printables: null,
 }), 'only the actual Guides and Tools hubs use their mapped Batch 01 heading icons');
 sameMembers(
   CONTENT_SECTIONS.map((section) => section.assetIconId).filter((id): id is AssetIconId => typeof id === 'string'),

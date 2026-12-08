@@ -196,14 +196,15 @@ try {
         product.slug === 'coosjoint'
           ? 'https://ittybittybites.itch.io/coos-joint-idle-coffee-syndicate'
           : 'https://ittybittybites.itch.io/2-second-witness',
-        ...(product.slug === 'coosjoint' ? ['https://www.facebook.com/profile.php?id=61596369614569'] : []),
+        ...(product.slug === 'coosjoint' ? ['https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/'] : []),
       ];
       assert.deepEqual(externalHrefs.sort(), expectedExternalHrefs.sort(), `${product.name} exposes only its approved product, release, and social destinations`);
       if (product.slug === 'coosjoint') {
-        const facebookLink = detailHtml.match(/<a\b(?=[^>]*\bdata-facebook-link="coosjoint")[^>]*>/u)?.[0];
-        assert.ok(facebookLink && facebookLink.includes('href="https://www.facebook.com/profile.php?id=61596369614569"')
-          && facebookLink.includes('target="_blank"') && facebookLink.includes('rel="noopener noreferrer"'),
-        'Coo’s Joint Facebook is a static outbound anchor with safe isolation');
+        const facebookLink = detailHtml.match(/<a\b(?=[^>]*\bdata-facebook-link="coosjoint")[^>]*>[\s\S]*?<\/a>/u)?.[0];
+        const facebookUrl = 'https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/';
+        assert.ok(facebookLink && facebookLink.includes(`href="${facebookUrl}"`)
+          && facebookLink.includes(facebookUrl) && facebookLink.includes('target="_blank"') && facebookLink.includes('rel="noopener noreferrer"'),
+        'Coo’s Joint Facebook anchor displays the exact URL as crawlable text and uses safe isolation');
       } else {
         assert.ok(!detailHtml.includes('data-facebook-link='), `${product.name} has no unrelated Facebook destination`);
       }
@@ -224,6 +225,14 @@ try {
         ...(entry.youtubeTrailers ?? []).map((trailer) => `https://youtu.be/${trailer.videoId}`),
       ].filter(Boolean);
       assert.deepEqual(app.sameAs, expectedSameAs, `${product.name} structured data links the distinct approved product, release, trailer, and social destinations`);
+      if (product.slug === 'coosjoint') {
+        const requiredAlternateNames = ["Coo's Joint", "Coo's Joint: Coffee Idle", "Coo's Joint: Idle Coffee Syndicate", 'Cooze Joint', 'Coozejoint'];
+        assert.ok(requiredAlternateNames.every((name) => app.alternateName.includes(name)), 'Coo’s Joint JSON-LD includes all requested alternateName values');
+        assert.ok(app.sameAs.includes('https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/'), 'Coo’s Joint JSON-LD sameAs includes the exact Facebook page URL');
+        assert.ok(faq.mainEntity.some((item) => item.name.includes('cooze joint') && item.name.includes('coozejoint')
+          && item.acceptedAnswer.text.includes('cooze joint') && item.acceptedAnswer.text.includes('coozejoint')), 'the spelling FAQ is present in JSON-LD');
+        assert.ok(htmlEntities(detailHtml).includes('cooze joint') && htmlEntities(detailHtml).includes('coozejoint'), 'both spelling variants appear in the visible page copy');
+      }
       const videoGame = graphNodes(schema, 'VideoGame')[0];
       assert.ok(videoGame && videoGame['@id'] === app['@id'], `${product.name} includes a VideoGame type on its app entity`);
       assert.ok(htmlEntities(detailHtml).includes(`What is ${entry.title}?`), `${product.name} leads with a direct entity definition`);

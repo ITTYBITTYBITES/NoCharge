@@ -95,7 +95,7 @@ export function EmptyState({
   title: string;
   children: ReactNode;
   compact?: boolean;
-  kind?: 'spark' | 'arcade' | 'apps' | 'tools' | 'guides' | 'discover' | 'shop';
+  kind?: 'spark' | 'arcade' | 'apps' | 'tools' | 'guides' | 'printables' | 'discover' | 'shop';
 }) {
   return (
     <div className={`empty-state${compact ? ' empty-state--compact' : ''}`}>
@@ -153,7 +153,7 @@ export function DestinationRow({
   badge,
 }: {
   number: string;
-  kind: 'arcade' | 'apps' | 'tools' | 'guides' | 'discover' | 'shop';
+  kind: 'arcade' | 'apps' | 'tools' | 'guides' | 'printables' | 'discover' | 'shop';
   title: string;
   description: string;
   href: string;

@@ -37,6 +37,15 @@ export const CONTENT_SECTIONS: readonly SectionDefinition[] = [
     icon: 'guides',
     assetIconId: 'guides-section',
   },
+  {
+    id: 'printables',
+    title: 'Printables',
+    eyebrow: '05 / Make it tangible',
+    description: 'Screen-free logic and word puzzles, pixel art, maze and level-design grids, two-player games, scorecards, practice pages, and logs made locally for US Letter or A4 paper.',
+    path: '/printables/',
+    icon: 'printables',
+    assetIconId: null,
+  },
 ];
 
 export function getSectionDefinition(section: ContentSection): SectionDefinition {

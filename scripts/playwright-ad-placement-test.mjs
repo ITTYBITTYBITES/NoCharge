@@ -26,6 +26,10 @@ const placements = [
   { route: '/arcade/simon/', slotId: 'arcade-detail-companion' },
   { route: '/tools/word-counter/', slotId: 'tools-detail-post-documentation' },
   { route: '/guides/a-local-first-workflow-for-browser-tools/', slotId: 'guides-detail-mid-editorial' },
+  { route: '/printables/', slotId: 'printables-hub-footer' },
+  { route: '/printables/categories/puzzles-logic/', slotId: 'printables-category-footer' },
+  { route: '/printables/moonlit-6x6-sudoku/', slotId: 'printables-detail-header' },
+  { route: '/printables/moonlit-6x6-sudoku/', slotId: 'printables-detail-below-sheet' },
 ];
 const blockedNetworkPatterns = [
   /adsbygoogle/i,
@@ -48,6 +52,10 @@ const approvedLayoutUnits = {
   'experience-detail-after-interaction': ['728x90', '320x50'],
   'tools-detail-post-documentation': ['728x90', '300x250'],
   'guides-detail-mid-editorial': ['728x90', '300x250'],
+  'printables-hub-footer': ['728x90', '468x60', '320x50'],
+  'printables-category-footer': ['728x90', '468x60', '320x50'],
+  'printables-detail-header': ['728x90', '468x60', '320x50'],
+  'printables-detail-below-sheet': ['728x90', '300x250'],
 };
 
 function expectedUnitFor(slotId, slotClientWidth) {
@@ -60,6 +68,7 @@ function expectedUnitFor(slotId, slotClientWidth) {
 }
 const approvedAdsterraKeys = {
   '728x90': 'a199226578c2c0b962341e6036074857',
+  '468x60': '05341facdbdd1fd01334371a4430eb5b',
   '300x250': 'bbf27229842bc99d26b859e45478df34',
   '320x50': '40e152263863504f784358cd6dba0c2b',
 };
@@ -91,6 +100,7 @@ const adsterraRequests = [];
 const unexpectedAdsterraRequests = [];
 const unapprovedHostRequests = [];
 const failedRequests = [];
+const supersededNavigationAborts = [];
 const pageErrors = [];
 let adFrameChecks = 0;
 let sandboxEnforcementChecks = 0;
@@ -425,8 +435,18 @@ try {
       page.setDefaultTimeout(8_000);
       page.setDefaultNavigationTimeout(15_000);
       let currentRoute = '';
+      let navigationGeneration = 0;
+      const requestGenerations = new WeakMap();
+      const requestRoutes = new WeakMap();
+      const navigateToRoute = (route, event) => {
+        currentRoute = route;
+        navigationGeneration += 1;
+        return page.goto(urlWithEvent(route, event), { waitUntil: 'domcontentloaded' });
+      };
       page.on('pageerror', (error) => pageErrors.push({ mode, viewport: viewport.name, route: currentRoute, message: error.message }));
       page.on('request', (request) => {
+        requestGenerations.set(request, navigationGeneration);
+        requestRoutes.set(request, currentRoute);
         const requestUrl = request.url();
         if (requestIsBlockedAd(requestUrl)) blockedAdRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
         if (new URL(requestUrl).origin === origin) return;
@@ -445,14 +465,32 @@ try {
         unapprovedHostRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
         externalRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: requestUrl });
       });
-      page.on('requestfailed', (request) => failedRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: request.url(), reason: request.failure()?.errorText ?? 'unknown' }));
+      page.on('requestfailed', (request) => {
+        const requestGeneration = requestGenerations.get(request);
+        const reason = request.failure()?.errorText ?? 'unknown';
+        if (reason === 'net::ERR_ABORTED' && requestGeneration !== undefined && requestGeneration < navigationGeneration) {
+          // A later page.goto replaced this document while one of its lazy
+          // chunks was still loading. Keep these distinct from failures in the
+          // currently visited route, which remain hard test failures.
+          supersededNavigationAborts.push({
+            mode,
+            viewport: viewport.name,
+            route: requestRoutes.get(request) ?? currentRoute,
+            supersededBy: currentRoute,
+            requestGeneration,
+            navigationGeneration,
+            url: request.url(),
+          });
+          return;
+        }
+        failedRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: request.url(), reason });
+      });
 
       // Every approved zone is visited with a stubbed Adsterra network so CI
       // never makes a live external ad call. Each frame is verified for its
       // sandbox, delivery host, unit size, and top-navigation denial.
       for (const placement of placements) {
-        currentRoute = placement.route;
-        const response = await page.goto(urlWithEvent(placement.route, 'halloween'), { waitUntil: 'domcontentloaded' });
+        const response = await navigateToRoute(placement.route, 'halloween');
         assert.equal(response?.status(), 200, `${placement.route} returns HTTP 200`);
         await waitForTheme(page, mode, 'halloween');
         const slot = page.locator(`[data-ad-slot="${placement.slotId}"]`);
@@ -479,8 +517,7 @@ try {
       // Every published Tool and Arcade detail page gets a safety-spacing check.
       for (const [type, routes] of [['arcade', arcadeDetails], ['tool', toolDetails]]) {
         for (const route of routes) {
-          currentRoute = route;
-          const response = await page.goto(urlWithEvent(route, 'halloween'), { waitUntil: 'domcontentloaded' });
+          const response = await navigateToRoute(route, 'halloween');
           assert.equal(response?.status(), 200, `${route} returns HTTP 200`);
           await waitForTheme(page, mode, 'halloween');
           await page.locator('.interactive-module').waitFor({ state: 'visible' });
@@ -512,8 +549,7 @@ try {
       // All 16 event palettes are tested on a visible, test-only slot preview at
       // both breakpoints and in both Light and Dark modes.
       for (const event of events) {
-        currentRoute = `/${event.id}`;
-        const response = await page.goto(urlWithEvent('/', event.id), { waitUntil: 'domcontentloaded' });
+        const response = await navigateToRoute('/', event.id);
         assert.equal(response?.status(), 200, `home returns HTTP 200 for ${event.id}`);
         await waitForTheme(page, mode, event.id);
         await waitForAdFrame(page, 'home-footer');
@@ -522,8 +558,7 @@ try {
         paletteChecks += 1;
       }
       for (const excluded of ['/shop/', '/search/?q=memory', '/about/', '/arcade/categories/puzzle/', '/not-a-real-route/']) {
-        currentRoute = excluded;
-        const response = await page.goto(urlWithEvent(excluded, 'halloween'), { waitUntil: 'domcontentloaded' });
+        const response = await navigateToRoute(excluded, 'halloween');
         assert.equal(response?.status(), 200, `${excluded} resolves through the app shell`);
         assert.equal(await page.locator('[data-ad-slot]').count(), 0, `${excluded} is excluded from ad placement`);
         await checkNoHorizontalOverflow(page, `${mode}/${viewport.name}/${excluded}`, viewport.width);
@@ -657,6 +692,8 @@ try {
       blockedAdRequests: blockedAdRequests.length,
       externalRequests: externalRequests.length,
       unapprovedHostRequests: unapprovedHostRequests.length,
+      supersededNavigationAborts: supersededNavigationAborts.length,
+      supersededNavigationAbortDetails: supersededNavigationAborts.slice(0, 20),
       failedRequests: failedRequests.length,
       pageErrors: pageErrors.length,
     },
@@ -685,6 +722,7 @@ try {
     `- Sandboxed ad frame checks: ${adFrameChecks}; hostile top-navigation attempts blocked: ${sandboxEnforcementChecks}.`,
     `- Adsterra delivery requests (stubbed): ${adsterraRequests.length} to https://bauval.org; unapproved hosts: ${unapprovedHostRequests.length}.`,
     `- Denied ad endpoints: ${blockedAdRequests.length}; other third-party requests: ${externalRequests.length}; failed requests: ${failedRequests.length}; page errors: ${pageErrors.length}.`,
+    `- Navigation-canceled requests from superseded routes: ${supersededNavigationAborts.length}; these are excluded only when the request began before a later page.goto.`,
     '',
     '## Active safeguards', '',
     '- Every banner renders in an iframe with `sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"`; no frame carries `allow-top-navigation`.',
@@ -696,7 +734,7 @@ try {
     '',
   ].join('\n');
   await writeFile(path.join(reportDirectory, 'browser-results.md'), markdown);
-  console.log(`Ad placement browser checks passed: ${placementChecks} Adsterra zone visits, ${adFrameChecks} sandboxed-frame checks, ${sandboxEnforcementChecks} hostile top-navigation attempts blocked, ${adsterraRequests.length} stubbed bauval.org requests, ${arcadeSafetyChecks} Arcade spacing checks (minimum ${minimumArcadeSeparationPx}px; required 160px), ${toolSeparationChecks} Tool separation checks, ${paletteChecks} event contrast/overflow checks, and ${responsiveChecks} responsive overflow checks.`);
+  console.log(`Ad placement browser checks passed: ${placementChecks} Adsterra zone visits, ${adFrameChecks} sandboxed-frame checks, ${sandboxEnforcementChecks} hostile top-navigation attempts blocked, ${adsterraRequests.length} stubbed bauval.org requests, ${arcadeSafetyChecks} Arcade spacing checks (minimum ${minimumArcadeSeparationPx}px; required 160px), ${toolSeparationChecks} Tool separation checks, ${paletteChecks} event contrast/overflow checks, ${responsiveChecks} responsive overflow checks, and ${supersededNavigationAborts.length} requests canceled by a later page navigation.`);
   console.log(`Report: ${path.join(reportDirectory, 'browser-results.md')}`);
 } finally {
   await browser?.close();
