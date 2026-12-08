@@ -591,8 +591,17 @@ try {
         currentRoute = '/search/?q=pattern-pairs';
         await page.goto(pathWithEvent('/search/?q=pattern%20pairs'), { waitUntil: 'domcontentloaded' });
         await page.locator('.search-page__heading h2').waitFor({ state: 'visible' });
-        await page.getByRole('link', { name: 'Pattern Pairs' }).waitFor({ state: 'visible' });
+        // The prerendered /search/ shell ships the featured grid, which already links
+        // Pattern Pairs. Wait for hydration to swap in the query results instead of
+        // letting a featured-card link satisfy the check.
+        await page.waitForFunction(
+          () => (document.querySelector('.search-page__heading h2')?.textContent ?? '').includes('match for'),
+          undefined,
+          { timeout: 15000 },
+        );
         assert.ok((await page.locator('.search-page__heading h2').innerText()).includes('1 match'), 'URL-backed client search resolves a published result');
+        assert.equal(await page.locator('.catalog-grid .catalog-card').count(), 1, 'URL-backed search renders exactly the single published match');
+        await page.locator('.catalog-grid').getByRole('link', { name: 'Pattern Pairs' }).waitFor({ state: 'visible' });
         interactionChecks += 1;
 
         currentRoute = '/ (search dialog)';
