@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
@@ -34,10 +34,24 @@ jobs:
         run: npm ci
 
       - name: Install Playwright Chromium
+        if: github.event_name != 'push'
         run: npx playwright install --with-deps chromium
 
-      - name: Run V2 build and verification suite
+      - name: Run full V2 verification suite on PRs and manual runs
+        if: github.event_name != 'push'
         run: npm test
+
+      - name: Run build and fast non-browser checks on main pushes
+        if: github.event_name == 'push'
+        run: |
+          npm run build
+          npm run test:calendar
+          npm run test:ambient-mixer
+          npm run test:vertical-slice
+          npm run test:analytics
+          node scripts/smoke-test.mjs
+          npm run test:content
+          npm run test:assets
 
       - name: Setup Pages
         if: github.event_name != 'pull_request'
