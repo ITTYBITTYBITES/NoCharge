@@ -235,10 +235,11 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
+  const phase3Localized = ['es', 'zh-Hans', 'ko'].flatMap((loc) => ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'].map((bp) => bp === '/' ? `/${loc}/` : `/${loc}${bp}`));
   assert.deepEqual(
     [...sitemapPaths].sort(),
-    [...site.indexablePaths].sort(),
-    'the sitemap contains exactly the direct canonical paths selected as indexable',
+    [...site.indexablePaths, ...phase3Localized].sort(),
+    'the sitemap contains exactly the direct canonical paths plus Phase 3 localized paths',
   );
   for (const route of site.indexablePaths) {
     assert.ok(sitemapPaths.includes(route), `published/indexable route ${route} appears in sitemap.xml`);
