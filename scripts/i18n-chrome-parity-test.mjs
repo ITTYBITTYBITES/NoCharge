@@ -132,7 +132,7 @@ for (const sourcePath of CHROME_SOURCES) {
 // hook. Drift here is invisible until a visitor with a saved choice loads a page.
 const indexHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(indexHtml.includes("localStorage.getItem('nocharge-locale')"), 'the inline head bootstrap reads the same storage key');
-assert.ok(indexHtml.includes("const locales = { en: 'en', es: 'es', 'zh-hans': 'zh-Hans', zh: 'zh-Hans', ko: 'ko' };"), 'the inline head bootstrap knows the supported locales');
+assert.ok(indexHtml.includes("const locales = { en: 'en', es: 'es', 'zh-hans': 'zh-Hans', zh: 'zh-Hans', ko: 'ko', 'pt-br': 'pt-BR', pt: 'pt-BR', hi: 'hi' };"), 'the inline head bootstrap knows the supported locales');
 assert.ok(!/navigator\.languages?\b/iu.test(indexHtml), 'the head bootstrap never sniffs navigator.language(s)');
 // The only `Accept-Language` occurrence allowed in the template is the comment
 // that documents the no-sniffing rule; any call site would need real code.
@@ -156,15 +156,25 @@ try {
   assert.equal(config.DEFAULT_LOCALE, 'en', 'the default locale stays en');
   assert.equal(config.FALLBACK_LOCALE, 'en', 'the fallback locale stays en');
   assert.equal(config.LOCALE_STORAGE_KEY, 'nocharge-locale', 'the new storage key is exactly nocharge-locale');
-  assert.deepEqual([...config.SUPPORTED_LOCALES], ['en', 'es', 'zh-Hans', 'ko'], 'phase 2 supports en, es, zh-Hans, and ko');
+  assert.deepEqual([...config.SUPPORTED_LOCALES], ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi'], 'phase 2 supports en, es, zh-Hans, and ko');
   assert.deepEqual(config.localeChain('es-MX'), ['es-mx', 'es', 'en'], 'exact → base → en chain');
   assert.deepEqual(config.localeChain('tr_TR.UTF-8'), ['tr-tr', 'tr', 'en'], 'POSIX build locales normalize to a tag chain');
   assert.deepEqual(config.localeChain(''), ['en'], 'unusable input resolves straight to en');
   assert.equal(config.resolveSupportedLocale('es-MX'), 'es', 'a regional Spanish tag resolves to the es dictionary');
+  assert.equal(config.resolveSupportedLocale('pt'), 'pt-BR', 'base Portuguese uses Brazilian Portuguese');
+  assert.equal(config.resolveSupportedLocale('pt-PT'), 'pt-BR', 'Portuguese regions fall back to the supported base');
+  assert.equal(config.resolveSupportedLocale('hi-IN'), 'hi', 'Hindi regions resolve to Hindi');
+  assert.equal(config.localizePath('/tools/', 'pt-BR'), '/pt-BR/tools/');
+  assert.deepEqual(config.stripLocalePrefix('/hi/tools/'), { locale: 'hi', basePath: '/tools/' });
   assert.equal(config.resolveSupportedLocale('de-DE'), null, 'an unsupported language has no dictionary');
 
   assert.equal(t('es', 'nav.home'), 'Inicio', 'es resolves through its own dictionary');
   assert.equal(t('es-MX', 'nav.home'), 'Inicio', 'es-MX falls back to base es first');
+  assert.equal(t('pt-BR', 'nav.home'), 'Início', 'mixed-case locale ids use their registered dictionary');
+  assert.equal(t('pt', 'nav.home'), 'Início', 'Portuguese base alias reaches the Brazilian dictionary');
+  assert.equal(t('hi-IN', 'nav.home'), 'होम', 'Hindi regions use the Hindi dictionary');
+  assert.equal(t('pt-BR', 'hud.state.ready', undefined, { namespace: 'tools' }), 'Pronto');
+  assert.equal(t('hi', 'hud.state.ready', undefined, { namespace: 'tools' }), 'तैयार');
   assert.equal(t('de-DE', 'nav.home'), 'Home', 'an unsupported locale resolves to en');
   assert.equal(t('es', 'does.not.exist'), 'does.not.exist', 'a missing key resolves to the key, never a blank string');
   assert.equal(t('es', 'header.search.empty', { query: 'x' }).includes('x'), true, 'interpolation fills a single placeholder');

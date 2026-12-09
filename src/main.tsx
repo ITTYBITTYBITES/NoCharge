@@ -1,3 +1,5 @@
+import { InitialLocaleContext } from './i18n/useT';
+import { stripLocalePrefix } from './i18n/config';
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
@@ -24,15 +26,17 @@ function normalizePath(pathname: string): string {
 function applicationTree(pageComponents?: PageComponents) {
   return (
     <React.StrictMode>
-      <ThemeProvider>
-        <SeasonalThemeProvider>
-          <ConsentProvider>
-            <BrowserRouter basename={import.meta.env.BASE_URL}>
-              <App pageComponents={pageComponents} />
-            </BrowserRouter>
-          </ConsentProvider>
-        </SeasonalThemeProvider>
-      </ThemeProvider>
+      <InitialLocaleContext.Provider value={stripLocalePrefix(window.location.pathname).locale}>
+        <ThemeProvider>
+          <SeasonalThemeProvider>
+            <ConsentProvider>
+              <BrowserRouter basename={import.meta.env.BASE_URL}>
+                <App pageComponents={pageComponents} />
+              </BrowserRouter>
+            </ConsentProvider>
+          </SeasonalThemeProvider>
+        </ThemeProvider>
+      </InitialLocaleContext.Provider>
     </React.StrictMode>
   );
 }

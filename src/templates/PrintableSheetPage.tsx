@@ -627,6 +627,19 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   foundWords: ReadonlySet<string>;
   onWordFoundChange: (word: string, checked: boolean) => void;
 }) {
+  if (entry.sheetData) {
+    const { prompts, grid, answers } = entry.sheetData;
+    return <>
+      <section className="printable-activity" aria-label={entry.title}>
+        {grid && <div className={entry.sheetType === 'mini-sudoku' ? 'printable-authored-sudoku' : undefined}>{answerGrid(grid, `${entry.title} working grid`)}</div>}
+        <ol className="printable-authored-prompts">{prompts.map((prompt) => <li key={prompt}><p>{prompt}</p><div className="printable-response-line" aria-hidden="true" /></li>)}</ol>
+      </section>
+      {answers && <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-label="Answer key">
+        <h3>Answer key</h3>
+        <ol>{answers.map((answer, index) => <li key={index}>{answer}</li>)}</ol>
+      </section>}
+    </>;
+  }
   switch (entry.sheetType) {
     case 'sudoku': return <SudokuSheet showAnswerKey={showAnswerKey} />;
     case 'nonogram': return <NonogramSheet showAnswerKey={showAnswerKey} />;

@@ -1,3 +1,7 @@
+import ptBRChrome from './dictionaries/pt-BR.chrome.json';
+import hiChrome from './dictionaries/hi.chrome.json';
+import ptBRTools from './dictionaries/pt-BR.tools.json';
+import hiTools from './dictionaries/hi.tools.json';
 /**
  * Dictionary lookup with the Phase 1 fallback chain
  * (docs/MULTI_LANGUAGE_PLAN.md §3):
@@ -67,12 +71,16 @@ const DICTIONARIES: Readonly<Record<DictionaryNamespace, Readonly<Record<string,
     es: esChrome as Dictionary,
     'zh-Hans': zhHansChrome as Dictionary,
     ko: koChrome as Dictionary,
+    'pt-BR': ptBRChrome as Dictionary,
+    hi: hiChrome as Dictionary,
   },
   tools: {
     en: enTools as Dictionary,
     es: esTools as Dictionary,
     'zh-Hans': zhHansTools as Dictionary,
     ko: koTools as Dictionary,
+    'pt-BR': ptBRTools as Dictionary,
+    hi: hiTools as Dictionary,
   },
 };
 
@@ -107,7 +115,7 @@ export function lookupTemplate(
   for (const ns of namespaces) {
     const dictionaries = DICTIONARIES[ns];
     for (const tag of candidateTags(locale)) {
-      const dictionary = dictionaries[tag];
+      const dictionary = dictionaries[resolveSupportedLocale(tag) ?? tag];
       const value = dictionary?.[key];
       if (typeof value === 'string' && value.trim() !== '') return value;
     }

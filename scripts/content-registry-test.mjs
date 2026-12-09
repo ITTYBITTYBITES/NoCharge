@@ -235,7 +235,32 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  const phase3Localized = ['es', 'zh-Hans', 'ko'].flatMap((loc) => ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'].map((bp) => bp === '/' ? `/${loc}/` : `/${loc}${bp}`));
+  assert.equal(sitemapPaths.length, 447, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
+  const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
+  const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
+  for (const base of localizedPaths) {
+    for (const locale of localeIds) {
+      const route = locale === 'en' ? base : base === '/' ? `/${locale}/` : `/${locale}${base}`;
+      const html = await readFile(htmlPathForRoute(route), 'utf8');
+      assert.ok(html.includes(`<html lang="${locale}"`), `${route} has the correct document language`);
+      assert.ok(html.includes(`rel="canonical" href="https://nocharge.net${route}"`), `${route} is self canonical`);
+      if (locale === 'pt-BR') assert.ok(html.includes('Início'), `${route} prerenders Portuguese chrome`);
+      if (locale === 'hi') assert.ok(html.includes('होम'), `${route} prerenders Hindi chrome`);
+      assert.ok(html.includes('<h1') && !html.includes('<!--app-html-->'), `${route} has crawlable page content`);
+      const sitemapEntry = sitemap.split('<url>').find((entry) => entry.includes(`<loc>https://nocharge.net${route}</loc>`));
+      assert.ok(sitemapEntry, `${route} is present in sitemap`);
+      for (const alternate of [...localeIds, 'x-default']) {
+        const target = alternate === 'en' || alternate === 'x-default' ? base : base === '/' ? `/${alternate}/` : `/${alternate}${base}`;
+        assert.ok(sitemapEntry.includes(`hreflang="${alternate}" href="https://nocharge.net${target}"`), `${route} sitemap links to ${alternate}`);
+        assert.ok(html.includes(`hreflang="${alternate}" href="https://nocharge.net${target}"`), `${route} links to ${alternate}`);
+      }
+    }
+  }
+  for (const locale of ['pt-BR', 'hi']) {
+    const llms = await readFile(path.join(dist, locale, 'llms.txt'), 'utf8');
+    for (const base of localizedPaths) assert.ok(llms.includes(`https://nocharge.net/${locale}${base}`));
+  }
+  const phase3Localized = ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi'].flatMap((loc) => ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'].map((bp) => bp === '/' ? `/${loc}/` : `/${loc}${bp}`));
   assert.deepEqual(
     [...sitemapPaths].sort(),
     [...site.indexablePaths, ...phase3Localized].sort(),
@@ -694,6 +719,9 @@ try {
   const printableDiscovery = await vite.ssrLoadModule('/src/content/printableDiscovery.ts');
   const printableCategories = printableDiscovery.getPrintableCategories();
   const printableEntries = registry.getPublishedBySection('printables');
+  assert.equal(printableEntries.length, 63, '48 new sheets join the original 15');
+  const expectedPrintableCounts = { 'Art & Design': 10, 'Learning & Practice': 9, 'Planning & Logs': 10, 'Puzzles & Logic': 12, 'Tabletop & Game Night': 12, 'Words & Language': 10 };
+  for (const category of printableCategories) assert.equal(category.entries.length, expectedPrintableCounts[category.name], `${category.name} has eight new sheets`);
   const printablesHubHtml = htmlEntities(prerenderedHtml.get('/printables/'));
   assert.equal(printableCategories.length, 6, 'six published category routes are derived from the printable registry');
   assert.ok(printablesHubHtml.includes('Choose, adjust, print.'), 'the printables hub explains the browser-only print workflow');

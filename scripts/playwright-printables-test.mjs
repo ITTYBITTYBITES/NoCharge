@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { preview } from 'vite';
+import { createServer, preview } from 'vite';
 import { ADSTERRA_CREATIVE_PATTERN, isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -13,10 +13,20 @@ const guideRoutes = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/gu)]
   .map(([, canonical]) => new URL(canonical).pathname)
   .filter((route) => /^\/guides\/[^/]+\/$/u.test(route));
 const viewports = [
-  { name: 'desktop', width: 1440, height: 1000 },
+  { name: 'desktop', width: 1440, height: 900 },
   { name: 'mobile', width: 390, height: 844 },
+  { name: 'narrow', width: 320, height: 700 },
 ];
+const contentLoader = await createServer({ server: { middlewareMode: true }, optimizeDeps: { noDiscovery: true }, logLevel: 'error' });
+let expandedSheets;
+try {
+  const { expandedPrintables } = await contentLoader.ssrLoadModule('/src/content/printable-expansion.ts');
+  expandedSheets = expandedPrintables.map((entry) => ({ path: `/printables/${entry.slug}/`, title: entry.title, answerKey: entry.answerKeyAvailable }));
+} finally {
+  await contentLoader.close();
+}
 const sheets = [
+  ...expandedSheets,
   { path: '/printables/moonlit-6x6-sudoku/', title: 'Moonlit 6×6 Sudoku', answerKey: true },
   { path: '/printables/flower-garden-nonogram/', title: 'Flower Garden 5×5 Nonogram', answerKey: true },
   { path: '/printables/mini-4x4-sudoku/', title: 'Pocket 4×4 Mini Sudoku', answerKey: true },
@@ -81,7 +91,7 @@ async function expectNoHorizontalOverflow(page, viewportName) {
     body: document.body.scrollWidth,
     width: window.innerWidth,
   }));
-  const expectedWidth = viewportName === 'mobile' ? 390 : 1440;
+  const expectedWidth = viewportName === 'mobile' ? 390 : viewportName === 'narrow' ? 320 : 1440;
   assert.equal(state.width, expectedWidth, `${viewportName} viewport is correct`);
   assert.ok(state.html <= state.client + 1 && state.body <= state.client + 1,
     `${viewportName} has no horizontal overflow (${JSON.stringify(state)})`);
@@ -135,7 +145,8 @@ function assertPdfPaper(pdf, size, route) {
 }
 
 try {
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({
+    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}), headless: true });
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
   await context.route('**/*', async (route) => {
     const requestUrl = route.request().url();
@@ -367,7 +378,7 @@ try {
   assert.deepEqual(failedRequests, [], 'all local, route-stubbed ad, and printable asset requests succeed');
   assert.deepEqual(pageErrors, [], 'printable and guide pages have no uncaught browser errors');
   assert.deepEqual(consoleErrors, [], 'printable and guide pages have no browser console errors');
-  console.log(`Printables and guide browser/PDF checks passed: ${routeVisits} route visits across desktop/mobile, ${overflowChecks} overflow checks, ${interactionChecks} answer-key/local-progress/print-button interactions, ${printChecks} print-media/PDF assertions, ${adsterraRequests.length} Adsterra requests intercepted by test stubs (${adsterraAbortedRequests.length} benign aborts during route changes), and zero unapproved external requests or uploads.`);
+  console.log(`Printables and guide browser/PDF checks passed: ${routeVisits} route visits across desktop/mobile/narrow, ${overflowChecks} overflow checks, ${interactionChecks} answer-key/local-progress/print-button interactions, ${printChecks} print-media/PDF assertions, ${adsterraRequests.length} Adsterra requests intercepted by test stubs (${adsterraAbortedRequests.length} benign aborts during route changes), and zero unapproved external requests or uploads.`);
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.httpServer.close(resolve));

@@ -1,3 +1,4 @@
+import { stripLocalePrefix, isPhase3LocalizedPath } from './i18n/config';
 import {
   CONTENT_SECTIONS,
   contentRegistry,
@@ -204,7 +205,7 @@ export const sitePages = [
   {
     path: '/about/',
     title: 'About NoCharge',
-    seo: pageSEO('/about/', 'About NoCharge', 'Learn what NoCharge offers: browser games including a local HTML5 mystery, Android release showcases, local-first tools, and original guides.'),
+    seo: pageSEO('/about/', 'About NoCharge', 'Learn what NoCharge offers: browser games including a local HTML5 mystery, Android release showcases, local-first tools, and original guides.', true),
   },
   {
     path: '/contact/',
@@ -698,6 +699,10 @@ export const contentAliasPages: PrerenderPage[] = contentAliases.map((alias) => 
 });
 
 export function getPageSEO(pathname: string): PageSEO {
+  const { locale, basePath } = stripLocalePrefix(pathname);
+  if (locale !== 'en' && isPhase3LocalizedPath(basePath)) {
+    return { ...getPageSEO(basePath), canonical: new URL(`/${locale}${basePath === '/' ? '/' : basePath}`, SITE_URL).toString() };
+  }
   const normalized = normalizePath(pathname);
   const staticPage = sitePages.find((page) => page.path === normalized);
   if (staticPage) return staticPage.seo;
