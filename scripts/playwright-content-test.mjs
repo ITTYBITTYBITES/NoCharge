@@ -401,18 +401,8 @@ try {
         }
         if (route.path.startsWith('/setup/')) {
           const article = page.locator('.setup-article');
-          const firstAmazonLink = article.locator('a[href^="https://www.amazon.com/"]').first();
-          await firstAmazonLink.waitFor({ state: 'visible' });
-          assert.equal(await article.locator('[data-disclosure-networks="amazon"]').count(), 1, 'Quiet Setup renders an Amazon-only article disclosure');
-          assert.equal(await article.locator('a[href^="https://www.amazon.com/"]').count(), 2, 'the representative Quiet Setup page preserves its two Amazon links');
-          assert.equal(await firstAmazonLink.getAttribute('target'), '_blank', 'Quiet Setup Amazon link opens a new tab');
-          assert.equal(await firstAmazonLink.getAttribute('rel'), 'sponsored nofollow noopener noreferrer', 'Quiet Setup Amazon link preserves its exact rel value');
-          assert.ok((await firstAmazonLink.textContent())?.includes('(paid link)'), 'Quiet Setup paid link keeps its visible paid label');
-          assert.equal(await article.evaluate((element) => {
-            const statement = [...element.querySelectorAll('strong')].find((node) => node.textContent?.trim() === 'As an Amazon Associate I earn from qualifying purchases.');
-            const link = element.querySelector('a[href^="https://www.amazon.com/"]');
-            return Boolean(statement && link && (statement.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING));
-          }), true, 'the exact Associates statement precedes the first Amazon link in the browser DOM');
+          assert.equal(await article.locator('[data-disclosure-networks="amazon"]').count(), 0, 'Quiet Setup renders no Amazon disclosure');
+          assert.equal(await article.locator('a[href^="https://www.amazon.com/"]').count(), 0, 'Quiet Setup renders no Amazon links');
         }
         if (route.path === '/contact/') {
           assert.equal(await page.locator('a[href="mailto:hello@nocharge.net"]').count(), 1, 'Contact preserves the limited accessibility-barrier reporting address');
