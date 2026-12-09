@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import { useT } from '../i18n/useT';
 
 export function BrandMark({ small = false }: { small?: boolean }) {
   return (
@@ -16,8 +17,9 @@ export function BrandMark({ small = false }: { small?: boolean }) {
 }
 
 export function Brand({ footer = false }: { footer?: boolean }) {
+  const { t } = useT();
   return (
-    <Link to="/" className={`brand${footer ? ' brand--footer' : ''}`} aria-label="NoCharge home">
+    <Link to="/" className={`brand${footer ? ' brand--footer' : ''}`} aria-label={t('brand.home')}>
       <BrandMark />
       <span className="brand-wordmark"><strong>No</strong>Charge</span>
     </Link>

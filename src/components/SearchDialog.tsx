@@ -4,8 +4,10 @@ import { getContentPath } from '../content/sections';
 import { getFeaturedEntries } from '../content/registry';
 import { searchSite } from '../search';
 import { CloseIcon, SearchIcon } from './Icons';
+import { useT } from '../i18n/useT';
 
 export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t, tn } = useT();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
@@ -37,20 +39,20 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
       <div className="search-dialog__inner">
         <div className="search-dialog__top">
           <div>
-            <p className="eyebrow">Published NoCharge content</p>
-            <h2 id="search-title">Search NoCharge</h2>
+            <p className="eyebrow">{t('header.search.eyebrow')}</p>
+            <h2 id="search-title">{t('header.search.title')}</h2>
           </div>
-          <button type="button" className="icon-button" onClick={onClose} aria-label="Close search"><CloseIcon /></button>
+          <button type="button" className="icon-button" onClick={onClose} aria-label={t('header.search.close')}><CloseIcon /></button>
         </div>
         <label className="search-field">
           <SearchIcon />
-          <span className="sr-only">Search games, app experiences, tools, and guides</span>
+          <span className="sr-only">{t('header.search.fieldLabel')}</span>
           <input
             ref={inputRef}
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search games, tools, guides…"
+            placeholder={t('header.search.placeholder')}
             autoComplete="off"
             aria-controls="search-dialog-results"
           />
@@ -59,7 +61,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
         <div id="search-dialog-results" className="search-dialog__results" aria-live="polite">
           {query.trim() ? (
             <>
-              <p className="search-dialog__results-label">{results.length} {results.length === 1 ? 'result' : 'results'}</p>
+              <p className="search-dialog__results-label">{tn('header.search.results', results.length)}</p>
               {results.length > 0 ? (
                 <ul className="search-results">
                   {results.map((result) => (
@@ -68,11 +70,11 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
                     </li>
                   ))}
                 </ul>
-              ) : <p className="search-empty" role="status">No published content matches “{query.trim()}”. Try a title, category, or tag.</p>}
+              ) : <p className="search-empty" role="status">{t('header.search.empty', { query: query.trim() })}</p>}
             </>
           ) : (
             <>
-              <p className="search-dialog__results-label">Featured to get you started</p>
+              <p className="search-dialog__results-label">{t('header.search.featured')}</p>
               <ul className="search-results">
                 {suggestions.map((entry) => (
                   <li key={entry.id}><Link to={getContentPath(entry)} onClick={onClose}>{entry.title}<span>{entry.section} · {entry.category}</span></Link></li>

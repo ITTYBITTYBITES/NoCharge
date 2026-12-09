@@ -330,7 +330,7 @@ async function expectRelatedGuideNavigationScroll(page, setCurrentRoute) {
 }
 
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}), args: ['--no-sandbox'] });
 
   for (const mode of modes) {
     for (const viewport of viewports) {
@@ -340,6 +340,9 @@ try {
         colorScheme: mode,
         timezoneId: 'America/New_York',
         reducedMotion: 'reduce',
+        // Phase 1 i18n: pin the browser locale and the stored interface language
+        // so every verbatim English chrome/HUD assertion below is deterministic.
+        locale: 'en-US',
       });
       await stubGa4Network(context);
       await stubAdsterraNetwork(context);
@@ -347,6 +350,8 @@ try {
         try {
           localStorage.setItem('nocharge-theme', theme);
           localStorage.setItem('nocharge-seasonal-mode', 'auto');
+          // Explicit English chrome; nothing here reads Accept-Language.
+          localStorage.setItem('nocharge-locale', 'en');
         } catch { /* Assertions below verify the effective preference. */ }
       }, mode);
       const page = await context.newPage();
@@ -379,6 +384,9 @@ try {
         assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, `${route.path} has no active Shop or store link`);
         assert.equal(await page.locator('footer a[href="/advertising/"]').count(), 1, `${route.path} has the legal/footer Advertising Disclosure link`);
         assert.equal(await page.locator('footer [data-analytics-toggle="true"]').count(), 1, `${route.path} has the footer Analytics Settings toggle`);
+        // Phase 1 i18n: the footer language selector is shared chrome on every
+        // route, persists under `nocharge-locale`, and ships English by default.
+        assert.equal(await page.locator('footer [data-language-selector="true"] select').count(), 1, `${route.path} has the footer language selector`);
         if (route.path === '/advertising/') {
           assert.equal(await page.locator('[data-advertising-status="current-v2-adsterra-display"]').count(), 1, 'the advertising page identifies the current Adsterra display configuration');
           await page.getByRole('heading', { name: 'Amazon Associates in Quiet Setup', exact: true }).waitFor({ state: 'visible' });

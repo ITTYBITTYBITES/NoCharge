@@ -327,6 +327,8 @@ try {
   assert.ok(privacyHtml.includes('through your email provider'), 'Privacy explains that sending a report email happens outside in-page game and tool processing');
   assert.ok(!privacyHtml.includes('data-privacy-content-status='), 'Privacy has no obsolete review-required marker');
   assert.ok(privacyHtml.includes('nocharge-theme') && privacyHtml.includes('nocharge-seasonal-mode'), 'Privacy names both browser-local theme preference keys');
+  assert.ok(privacyHtml.includes('nocharge-locale') && privacyHtml.includes('footer language selector'), 'Privacy discloses the interface-language key and its footer selector');
+  assert.ok(privacyHtml.includes('Accept-Language') && privacyHtml.includes('stay in English for now'), 'Privacy documents the no-sniffing behavior and the Phase 1 English copy boundary');
   assert.ok(privacyHtml.includes('brc_act1_state') && privacyHtml.includes('brc_act1_mute'), 'Privacy names Barn Road Chronicles local save and audio keys');
   assert.ok(privacyHtml.includes('optional call sign') && privacyHtml.includes('does not send those values to a NoCharge game service'), 'Privacy describes local-only BRC game data');
   assert.ok(privacyHtml.includes('Twenty Forty-Eight stores its best score and highest tile'), 'Privacy discloses local game records');
@@ -414,7 +416,14 @@ try {
 
   const advertisingFooterAnchor = new RegExp('<a[^>]*href="/advertising/"[^>]*>Advertising Disclosure</a>', 'u');
   const disclosureNavigation = site.footerNavigation.find(({ to }) => to === '/advertising/');
-  assert.deepEqual(disclosureNavigation, { label: 'Advertising Disclosure', to: '/advertising/' }, 'footer navigation exposes a clean advertising-disclosure link');
+  // The footer label now renders through the chrome dictionary, but the English
+  // source label and key parity stay pinned so a renamed key cannot silently
+  // change the legal link the disclosure tests below rely on.
+  assert.deepEqual(
+    disclosureNavigation && { label: disclosureNavigation.label, to: disclosureNavigation.to, labelKey: disclosureNavigation.labelKey },
+    { label: 'Advertising Disclosure', to: '/advertising/', labelKey: 'nav.advertising' },
+    'footer navigation exposes a clean advertising-disclosure link',
+  );
   assert.ok(advertisingFooterAnchor.test(advertisingHtml), 'server-rendered legal/footer navigation links to the advertising route');
   assert.ok(advertisingFooterAnchor.test(privacyHtml), 'privacy route retains the same legal/footer navigation link');
   assert.ok(advertisingFooterAnchor.test(termsHtml), 'terms route retains the same legal/footer navigation link');

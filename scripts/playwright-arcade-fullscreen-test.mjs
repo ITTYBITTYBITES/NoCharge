@@ -9,7 +9,8 @@ let browser;
 try {
   browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
   for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-    const context = await browser.newContext({ viewport });
+    // Phase 1 i18n: the full-screen control is asserted by its English text.
+    const context = await browser.newContext({ viewport, locale: 'en-US' });
     await stubAdsterraNetwork(context);
     const page = await context.newPage();
     await page.goto(`${origin}/arcade/simon/`);

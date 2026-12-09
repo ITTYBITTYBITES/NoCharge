@@ -23,6 +23,31 @@
         if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#121212' : '#f7f6ef');
       })();
     </script>
+    <script>
+      // Phase 1 interface-language bootstrap (docs/MULTI_LANGUAGE_PLAN.md).
+      // Prerendered HTML ships lang="en"; a returning visitor who chose a
+      // language gets the stored tag on <html> before first paint. No
+      // Accept-Language sniffing and no redirect: only an explicit,
+      // previously saved nocharge-locale choice is applied here.
+      (() => {
+        const root = document.documentElement;
+        const supported = ['en', 'es'];
+        const normalize = (value) => {
+          if (typeof value !== 'string') return '';
+          const base = value.trim().replace(/[._]/gu, '-').split('.')[0].split('-')[0].toLowerCase();
+          return supported.includes(base) ? base : '';
+        };
+        let locale = '';
+        try {
+          locale = normalize(window.localStorage.getItem('nocharge-locale'));
+        } catch {
+          // Storage can be disabled; the prerendered English chrome stays as shipped.
+        }
+        if (!locale) return;
+        root.lang = locale;
+        root.dataset.locale = locale;
+      })();
+    </script>
     <script id="nocharge-holiday-calendar" type="application/json">__NOCHARGE_HOLIDAY_CALENDAR_JSON__</script>
     <script>
       (() => {

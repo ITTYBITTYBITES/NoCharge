@@ -45,7 +45,7 @@ For every sequence, confirm one H1, logical headings, visible focus, readable st
   - Load a game with nothing saved and confirm no zero-filled record table or completion percentage is shown.
   - Play until a record exists (Twenty Forty-Eight best tile or a completed Nonogram puzzle), return, and confirm the record is stated as a plain factual metric with a text label, not an icon or colour alone.
   - Block site data in browser settings and confirm the game still plays and every link remains usable when `nocharge:arcade-slice-v1` cannot be written.
-  - Confirm the Privacy page's documented keys (`nocharge-theme`, `nocharge-seasonal-mode`, `nocharge:consent`, `nocharge:arcade-slice-v1`, `brc_act1_state`, `brc_act1_mute`) match what the site actually writes (the Storage Inspector tool lists key names read-only).
+  - Confirm the Privacy page's documented keys (`nocharge-theme`, `nocharge-seasonal-mode`, `nocharge-locale`, `nocharge:consent`, `nocharge:arcade-slice-v1`, `brc_act1_state`, `brc_act1_mute`) match what the site actually writes (the Storage Inspector tool lists key names read-only).
   - Result/findings/issues: ______
 
 ### 200% browser zoom

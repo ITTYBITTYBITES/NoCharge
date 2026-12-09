@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import type { AssetIconId } from '../assets/iconIds';
 import { AdaptiveIcon } from './AdaptiveIcon';
 import { ArrowIcon, DestinationGlyph, SparkIcon } from './Icons';
+import { useT } from '../i18n/useT';
 
 export interface BreadcrumbItem {
   label: string;
@@ -10,10 +11,11 @@ export interface BreadcrumbItem {
 }
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+  const { t } = useT();
   return (
-    <nav className="breadcrumbs" aria-label="Breadcrumb">
+    <nav className="breadcrumbs" aria-label={t('breadcrumb.label')}>
       <ol>
-        <li><Link to="/">Home</Link></li>
+        <li><Link to="/">{t('breadcrumb.home')}</Link></li>
         {items.map((item, index) => (
           <li key={`${item.label}-${index}`}>
             {item.href ? <Link to={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}

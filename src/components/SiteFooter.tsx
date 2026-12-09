@@ -1,37 +1,32 @@
 import { Link } from 'react-router';
-import { footerNavigation } from '../siteNavigation';
+import { footerExploreNavigation, footerNavigation } from '../siteNavigation';
 import { useConsent } from '../theme/ConsentProvider';
+import { useT } from '../i18n/useT';
 import { Brand } from './Brand';
 import { ArrowIcon } from './Icons';
-
-const exploreLinks = [
-  { label: 'Arcade', to: '/arcade/' },
-  { label: 'App Experiences', to: '/experiences/' },
-  { label: 'Tools', to: '/tools/' },
-  { label: 'Guides', to: '/guides/' },
-  { label: 'Printables', to: '/printables/' },
-  { label: 'Discover', to: '/discover/' },
-];
+import { LanguageSelector } from './LanguageSelector';
 
 export function SiteFooter() {
   const { mounted, analyticsAccepted, toggleAnalytics } = useConsent();
+  const { t } = useT();
 
   return (
     <footer className="site-footer">
       <div className="site-footer__top">
         <div className="site-footer__brand-block">
           <Brand footer />
-          <p>A fresh home for play, practical tools and things worth exploring.</p>
-          <Link className="footer-note-link" to="/about/">What we’re building <ArrowIcon /></Link>
+          <p>{t('footer.description')}</p>
+          <Link className="footer-note-link" to="/about/">{t('footer.aboutLink')} <ArrowIcon /></Link>
+          <LanguageSelector />
         </div>
         <div className="site-footer__link-group">
-          <h2>Explore</h2>
-          <ul>{exploreLinks.map((link) => <li key={link.to}><Link to={link.to}>{link.label}</Link></li>)}</ul>
+          <h2>{t('footer.exploreHeading')}</h2>
+          <ul>{footerExploreNavigation.map((link) => <li key={link.to}><Link to={link.to}>{t(link.labelKey)}</Link></li>)}</ul>
         </div>
         <div className="site-footer__link-group">
           <h2>NoCharge</h2>
           <ul>
-            {footerNavigation.map((link) => <li key={link.to}><Link to={link.to}>{link.label}</Link></li>)}
+            {footerNavigation.map((link) => <li key={link.to}><Link to={link.to}>{t(link.labelKey)}</Link></li>)}
             <li>
               <button
                 type="button"
@@ -42,9 +37,9 @@ export function SiteFooter() {
                 data-analytics-state={mounted ? (analyticsAccepted ? 'accepted' : 'declined') : 'pending'}
                 onClick={toggleAnalytics}
               >
-                <span>Analytics Settings</span>
+                <span>{t('footer.analyticsSettings')}</span>
                 <span className="footer-analytics-toggle__status" aria-hidden="true">
-                  {analyticsAccepted ? 'On' : 'Off'}
+                  {analyticsAccepted ? t('footer.analyticsOn') : t('footer.analyticsOff')}
                 </span>
               </button>
             </li>
@@ -52,13 +47,13 @@ export function SiteFooter() {
         </div>
         <div className="site-footer__closing">
           <span className="footer-sticker" aria-hidden="true">CURIOUS<br />BY NATURE</span>
-          <p>The foundation is here.<br />The good stuff comes next.</p>
+          <p>{t('footer.closingLine1')}<br />{t('footer.closingLine2')}</p>
         </div>
       </div>
       <div className="site-footer__bottom">
-        <span>© NoCharge</span>
-        <span>Built for the next good click.</span>
-        <a href="#top" className="back-to-top">Back to top <span aria-hidden="true">↑</span></a>
+        <span>{t('footer.copyright')}</span>
+        <span>{t('footer.tagline')}</span>
+        <a href="#top" className="back-to-top">{t('footer.backToTop')} <span aria-hidden="true">↑</span></a>
       </div>
     </footer>
   );

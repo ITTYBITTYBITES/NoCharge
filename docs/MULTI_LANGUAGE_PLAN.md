@@ -1,9 +1,11 @@
 # V2 multi-language plan (lightweight)
 
-**Status:** proposal; phase 0 (locale hygiene) shipped 2026-12-09. Nothing
-else in V2 is localized today; this plan describes a low-overhead way to add
-languages without destabilizing the static build, the advertising contract, or
-the test suite.
+**Status:** proposal; phase 0 (locale hygiene) shipped 2026-12-09, and phase 1
+part 1 (`src/i18n/` + English/Spanish UI chrome + footer language selector)
+shipped 2026-12-09. Content, game HUDs, tool internals, localized routes, and
+`hreflang` are **not** localized yet; this plan describes a low-overhead way to
+add languages without destabilizing the static build, the advertising contract,
+or the test suite.
 
 ## 1. Audit: what exists today (2026-12-08)
 
@@ -71,30 +73,48 @@ byte-identical to the pre-change build.
 5. **Ad inventory is untouched.** Localized UI keeps the same slot ids, units,
    reserved heights, and sandbox contract (`docs/ADVERTISING_STATE.md`).
 
-## 3. Proposed structure
+## 3. Structure (phase 1 part 1 shipped)
 
 ```
 src/i18n/
-  config.ts          # supported locales, default 'en', fallback chain
+  config.ts                 # supported locales, default 'en', fallback chain,
+                            # nocharge-locale read/write, <html lang> apply
+  t.ts                      # t/tn + {placeholder} interpolation + fallback
+  useT.ts                   # React hook: reads <html data-locale>, subscribes
   dictionaries/
-    en.chrome.json   # header, footer, stage chrome, buttons, filters, consent UI
-    en.games.json    # HUD, status lines, per-game instructions overlays
-    en.tools.json    # tool controls + result labels
-    <locale>.*.json  # same keys, translated values
-  t.ts               # t(locale, key, vars?) with fallback + dev warnings
-  useT.ts            # React hook: reads <html lang> + subscribes to changes
+    en.chrome.json          # NOW: header, footer, stage bar, consent, filters,
+                            #      search, shared tool chrome (source of truth)
+    es.chrome.json          # NOW: same keys, Spanish pilot
+    en.games.json           # phase 2: HUD, status lines, per-game overlays
+    en.tools.json           # phase 2: tool controls + result labels
+    <locale>.*.json         # same keys as the `en` file of that namespace
 ```
+
+**What phase 1 part 1 actually covers**
+
+| Piece | Status |
+| --- | --- |
+| `config.ts` | Supported locales `['en', 'es']`, default/fallback `en`, `localeChain()` (exact → base → `en`), `resolveSupportedLocale()`, `LOCALE_STORAGE_KEY = 'nocharge-locale'`, `applyDocumentLocale()` writing `<html lang>` + `<html data-locale>`. No `Accept-Language` read anywhere. |
+| `t.ts` / `tn()` | Flat dictionaries, single-pass `{token}` interpolation, `key_one`/`key_other` plurals, never returns a blank string (last resort is the key), development-only console warning for misses. |
+| `useT.ts` | Hydration-safe: first render is English (matching prerender), a stored choice is applied in a layout effect before paint. Subscribes to the `nocharge:localechange` event and `storage` events. |
+| Translated chrome | Header (nav, search, theme, seasonal, menu), footer (columns, analytics toggle, language selector, bottom row), breadcrumbs, brand link, consent banner, arcade stage bar + full-screen control, catalog filters/results counts/sort, search page/dialog, Storage Inspector status copy. |
+| Untranslated on purpose | Article/guide/setup/printable body copy, page intros and SEO metadata, game HUDs and board text (phase 2), ad labels/slots (advertising contract), tool internals. |
+| Prerender | Still `lang="en"` with English chrome. `index.html` carries a tiny pre-paint bootstrap that applies a **stored** `nocharge-locale` to `<html>` for returning visitors; nothing sniffs a header or redirects. |
+| Tests | `scripts/i18n-chrome-parity-test.mjs` (inside `test:content`) checks key parity + `{placeholder}` parity + the runtime fallback contract; `scripts/smoke-test.mjs` still pins `<html lang="en"`; the Playwright suites pin `locale: 'en-US'` and seed `nocharge-locale: 'en'` wherever verbatim English chrome is asserted. |
 
 - **Resolution order:** exact locale (`es-MX`) → base language (`es`) → `en` →
   the key itself (development warning). Dictionary files are flat
   `{"key": "value"}` maps; pluralization via a `key_one` / `key_other` suffix at
   first need.
-- **Activation (phase 1–2):** a compact **language selector** in the site
-  footer (and on legal pages). Choice persists in `localStorage` under
-  `nocharge-locale` (disclosed with the other keys on the Privacy page's
-  Storage Inspector) and sets `document.documentElement.lang`. **No
-  `Accept-Language` auto-redirect** — surprise rewrites split crawls and annoy
-  shared-device users.
+- **Activation (phase 1 shipped):** a compact **language selector** in the site
+  footer's brand block (the shared footer renders on legal pages too). Choice
+  persists in `localStorage` under `nocharge-locale` (named in the Privacy
+  page's storage paragraph with the other keys, and visible to the Storage
+  Inspector's `nocharge:` prefix scan only as an unrelated key) and sets
+  `document.documentElement.lang` + `data-locale`. **No `Accept-Language`
+  auto-redirect** — surprise rewrites split crawls and annoy shared-device
+  users. A stored value the site cannot resolve (`de-DE`) is left untouched and
+  the interface stays English; the site never rewrites a value it did not set.
 - **Prerendered HTML stays `lang="en"` at build time** in phases 1–2 (it is
   English content). The selector swaps *UI chrome* strings client-side after
   hydration. Update the smoke-test contract deliberately in the same PR that
@@ -123,19 +143,25 @@ src/i18n/
 | Game HUDs (`phase4c-game-controls`, scoreline, handoff, number-pad) | Turn prompts and status lines wrap; fixed-width buttons | Keep the existing 44px min targets and flex-wrap; never truncate status text (screen-reader users lose it too) |
 | Inline banner strip (`--arcade-expanded-strip-h`) | Reserved height assumes the one-line `Advertisement` label; some locales are longer | Label is uppercase 10px single-line by design — cap with `text-overflow` per locale and re-measure the strip allowance; safe-area math is direction-agnostic |
 | Filters, search, catalog cards | Longer words overflow chips and card titles | Existing `text-overflow: ellipsis` + wrapping; add overflow checks (the browser suites already measure 344 responsive overflow assertions) |
+| Footer language selector | A two-line label + hint in a narrow brand column | Compact row with `flex-wrap`, a 34px select (40px under 680px), `max-width: 100%`, and a 290px hint; verified at 320/390/1440px in `en` and `es` (see the phase 1 verification note) |
+| Arcade stage bar | `Full screen` pill on the right of a one-line stage label | Label ellipsizes; the actions box keeps its intrinsic width so longer translations (`Pantalla completa`) truncate the label instead of covering it |
 | RTL (Arabic, Hebrew) | Flex rows mirror; boards must NOT auto-flip | Use CSS logical properties (`inset-inline`, `padding-inline`, `border-block-start`) in new rules; set `dir` on `<html>`; review each game individually — spatial boards (word search, grids) keep LTR geometry unless a game explicitly opts in |
 | Dates/numbers | Prose dates in content are English strings | Use `Intl.DateTimeFormat`/`Intl.NumberFormat` for any *computed* display; leave editorial prose to the translation pipeline |
 | Build-time string ops | `toLocaleLowerCase()`/`localeCompare` follow the build machine locale | Pin to `'en'` (or use `toLowerCase()` for ASCII keys) in `registry.ts`, `printableDiscovery.ts`, feed/asset scripts — do this **before** any locale ships |
 
-## 6. Test contracts to update when localization lands
+## 6. Test contracts (updated in phase 1)
 
-- `scripts/smoke-test.mjs` — asserts `<html lang="en"` on every route.
-- `scripts/playwright-content-test.mjs` — asserts verbatim HUD strings
-  (e.g. `"Player 2's Turn. Place your O."`).
-- `scripts/playwright-holiday-test.mjs` / `playwright-asset-test.mjs` — assert
-  the `"Seasonal theme preference"` select label and related chrome.
-- All Playwright suites should pin `locale: 'en-US'` (or the locale under test)
-  in their browser contexts, so dictionary state is deterministic.
+| Test | Contract after phase 1 |
+| --- | --- |
+| `scripts/smoke-test.mjs` | Unchanged: every prerendered route still ships `<html lang="en" data-event="none" …`; the language swap is client-side only. |
+| `scripts/i18n-chrome-parity-test.mjs` (new, runs inside `test:content`) | Every non-`en` chrome dictionary has exactly the `en` keys and exactly the same `{placeholder}` tokens; also asserts the runtime chain (`es-MX` → `es` → `en` → key), single-pass interpolation, `_one`/`_other` plurals, and that `nocharge-locale` is the storage key. |
+| `scripts/playwright-content-test.mjs` | Verbose English chrome/HUD assertions unchanged; the context now pins `locale: 'en-US'` and seeds `nocharge-locale: 'en'`. Every route also asserts the footer language selector exists once. |
+| `scripts/playwright-holiday-test.mjs` / `playwright-asset-test.mjs` / `playwright-experience-shop-test.mjs` / `playwright-ad-placement-test.mjs` / `playwright-engine-loading-test.mjs` / `playwright-arcade-fullscreen-test.mjs` / `playwright-printables-test.mjs` / `playwright-theme-state-test.mjs` | Pin `locale: 'en-US'` (or seed `nocharge-locale: 'en'`) so `"Seasonal theme preference"`, `"Full screen"`, and the other English chrome names stay deterministic. |
+| `scripts/content-registry-test.mjs` | Footer navigation still equals `{ label: 'Advertising Disclosure', to: '/advertising/', labelKey: 'nav.advertising' }`; Privacy must name `nocharge-locale`, the footer language selector, the missing `Accept-Language` sniffing, and the English-copy boundary. |
+
+Adding a new chrome string means: add the key to `en.chrome.json`, add the same
+key + placeholders to every other `*.chrome.json`, and use `t()` at the render
+site (or `tn()` with `key_one`/`key_other` when the sentence names a count).
 
 ## 7. Phased rollout
 
@@ -143,14 +169,16 @@ src/i18n/
    string ops to `'en'` (see the phase 0 audit above). No behavior change under
    `en-US`; a non-`en` host locale can no longer reorder or re-key published
    content. Guarded by `scripts/locale-pinning-test.mjs` inside `test:content`.
-1. **UI chrome (1–2 days per locale):** `src/i18n/` + `useT` + dictionaries for
-   header/footer/arcade bar/consent UI + footer language selector +
-   `nocharge-locale` storage key + Privacy disclosure + test updates above.
-   Add a key-parity check to `test:content` that compares every locale with
-   English and fails on missing or extra dictionary keys and mismatched
-   interpolation placeholders.
-   Spanish (`es`) is the natural pilot (large audience, Latin script, familiar
-   diacritics).
+1. **UI chrome — part 1 shipped 2026-12-09 (English + Spanish):** `src/i18n/`
+   (`config.ts`, `t.ts`, `useT.ts`, `dictionaries/en.chrome.json`,
+   `dictionaries/es.chrome.json`), the footer language selector, the
+   `nocharge-locale` storage key + Privacy disclosure, the `<html lang>` swap,
+   and the `test:content` key/placeholder parity check
+   (`scripts/i18n-chrome-parity-test.mjs`). Prerender stays `lang="en"`.
+   Remaining phase 1 work: page intros, empty states, and 404 copy; the
+   secondary-route chrome (alias redirect page); and translation review of the
+   Spanish pilot by a fluent editor (the current strings are a working draft).
+
 2. **Game/tool strings:** HUDs, tool controls, result labels. Per-game review
    of layout; no URL changes.
 3. **Content + SEO:** translated content records, `/xx/` route prefixes,
@@ -160,3 +188,30 @@ src/i18n/
 
 Each phase ships independently and can stop at any point without leaving dead
 code — phase 0 is worth doing even if no other phase ever ships.
+
+### Phase 1 part 1 verification (2026-12-09)
+
+- `npm run build` prerenders all 363 routes with `lang="en"` and English chrome;
+  `npm run test:content` now includes the chrome key/placeholder parity check.
+- `scripts/playwright-i18n-test.mjs` (`npm run test:i18n-browser`) drives a
+  production preview at 1440×900, 390×844, and 320×700 in both languages:
+  selector persistence under `nocharge-locale`, `<html lang>`/`data-locale`
+  swaps, English restoration, an unsupported stored value falling back to
+  English without being rewritten, and translated header/footer/consent/arcade
+  stage-bar chrome with no page-level horizontal overflow and a contained
+  footer, stage row, full-screen button, and consent banner.
+- Translating the stage bar exposed a narrow-viewport layout bug that English
+  hid: Spanish "Pantalla completa" (183px) is 51px wider than "Full screen"
+  (132px), so the flex-shrinking actions box let the control spill left and
+  cover the stage label by 26.4px at 320px. The actions row no longer shrinks
+  (`flex: 0 0 auto`), so the label ellipsizes as it already did in English.
+  The browser suite compares the label and control rectangles directly, because
+  a viewport-edge overflow check cannot see one element covering another; the
+  check fails on the old CSS and passes now.
+- Existing browser suites keep their English assertions deterministic by
+  pinning `locale: 'en-US'` and seeding `nocharge-locale: 'en'` where needed.
+- Prerendered English HTML was diffed against a pre-change build with the new
+  head bootstrap removed: the visible text of `/`, `/arcade/`, `/tools/`,
+  `/search/`, `/privacy/`, `/terms/`, and a catalog page is unchanged. Only
+  React interpolation comments, the bootstrap script, the footer selector, and
+  the Privacy disclosure differ.

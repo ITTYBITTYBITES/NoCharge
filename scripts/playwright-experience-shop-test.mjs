@@ -382,7 +382,7 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
 }
 
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}), args: ['--no-sandbox'] });
   for (const viewport of viewports) {
     for (const mode of modes) {
       const context = await browser.newContext({
@@ -390,12 +390,15 @@ try {
         colorScheme: mode,
         reducedMotion: 'reduce',
         timezoneId: 'America/New_York',
+        // Phase 1 i18n: assert the English chrome and seasonal control.
+        locale: 'en-US',
       });
       // Stub Adsterra so the sandboxed site-wide banners never make a live call.
       await stubAdsterraNetwork(context);
       await context.addInitScript((theme) => {
         try {
           localStorage.setItem('nocharge-theme', theme);
+          localStorage.setItem('nocharge-locale', 'en');
           localStorage.setItem('nocharge-seasonal-mode', 'auto');
           localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
         } catch { /* Explicit root assertions below report a preference mismatch. */ }

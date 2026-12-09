@@ -1,4 +1,5 @@
 import { useRef, type PropsWithChildren, type ReactNode } from 'react';
+import { useT } from '../../i18n/useT';
 import { GameFullscreenButton, useGameFullscreen } from './GameFullscreen';
 
 /**
@@ -14,6 +15,7 @@ export function ArcadeGameStage({
 }: PropsWithChildren<{ gameId: string; title: string }>): ReactNode {
   const stageRef = useRef<HTMLDivElement>(null);
   const fullscreen = useGameFullscreen(stageRef);
+  const { t } = useT();
 
   return (
     <div
@@ -21,7 +23,7 @@ export function ArcadeGameStage({
       className="arcade-game-stage"
       data-game-stage={gameId}
       data-game-fullscreen={fullscreen.mode === 'idle' ? 'off' : fullscreen.mode}
-      aria-label={`${title} stage`}
+      aria-label={t('arcade.stageLabel', { title })}
     >
       <div className="arcade-game-stage__chrome">
         <p className="arcade-game-stage__label">

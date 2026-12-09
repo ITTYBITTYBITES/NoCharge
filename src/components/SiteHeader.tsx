@@ -4,12 +4,14 @@ import { primaryNavigation } from '../siteNavigation';
 import { useTheme } from '../theme/ThemeProvider';
 import { useSeasonalTheme } from '../theme/SeasonalThemeProvider';
 import type { SeasonalPreference } from '../theme/holidayCalendar';
+import { useT } from '../i18n/useT';
 import { Brand } from './Brand';
 import { CloseIcon, DarkThemeIcon, LightThemeIcon, MenuIcon, SearchIcon, SystemThemeIcon } from './Icons';
 
 const SearchDialog = lazy(() => import('./SearchDialog').then(({ SearchDialog: Dialog }) => ({ default: Dialog })));
 
 function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useT();
   return <>
     {primaryNavigation.map((item) => (
       <NavLink
@@ -19,7 +21,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
         className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
         onClick={onNavigate}
       >
-        {item.label}
+        {t(item.labelKey)}
       </NavLink>
     ))}
   </>;
@@ -27,54 +29,54 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 function ThemeControl() {
   const { preference, setPreference } = useTheme();
-  const label = preference === 'system' ? 'System' : preference === 'light' ? 'Light' : 'Dark';
+  const { t } = useT();
+  const label = t(`theme.option.${preference}`);
   const Icon = preference === 'system' ? SystemThemeIcon : preference === 'light' ? LightThemeIcon : DarkThemeIcon;
 
   return (
-    <div className="theme-control" title={`Color theme: ${label}`}>
+    <div className="theme-control" title={t('theme.title', { label })}>
       <Icon className="theme-control__icon" />
       <span className="theme-control__value" aria-hidden="true">{label}</span>
       <select
-        aria-label="Color theme preference"
+        aria-label={t('theme.label')}
         aria-describedby="theme-control-help"
         value={preference}
         onChange={(event) => setPreference(event.target.value as 'system' | 'light' | 'dark')}
       >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
+        <option value="system">{t('theme.option.system')}</option>
+        <option value="light">{t('theme.option.light')}</option>
+        <option value="dark">{t('theme.option.dark')}</option>
       </select>
-      <span className="sr-only" id="theme-control-help">Choose the system appearance, light theme, or dark theme.</span>
+      <span className="sr-only" id="theme-control-help">{t('theme.help')}</span>
     </div>
   );
 }
 
 function SeasonalControl() {
   const { preference, activeEvent, isPreview, setPreference } = useSeasonalTheme();
-  const label = activeEvent?.label ?? (preference === 'auto' ? 'Auto' : 'Standard');
+  const { t } = useT();
+  const label = activeEvent?.label ?? t(preference === 'auto' ? 'seasonal.value.auto' : 'seasonal.value.standard');
   const title = activeEvent
-    ? `Seasonal theme: ${activeEvent.name}${isPreview ? ' (preview)' : ''}`
-    : preference === 'auto' ? 'Seasonal themes: automatic' : 'Seasonal themes: standard';
+    ? t(isPreview ? 'seasonal.title.activePreview' : 'seasonal.title.active', { name: activeEvent.name })
+    : t(preference === 'auto' ? 'seasonal.title.auto' : 'seasonal.title.standard');
   const description = activeEvent
-    ? `${activeEvent.name} is active. Choose Standard to disable seasonal themes, or Seasonal Auto to resume date-based themes.`
-    : preference === 'auto'
-      ? 'Seasonal Auto applies a subtle theme during registered event windows. Choose Standard to turn seasonal themes off.'
-      : 'Standard keeps the normal appearance. Choose Seasonal Auto to apply registered event themes by local date.';
+    ? t('seasonal.description.active', { name: activeEvent.name })
+    : t(preference === 'auto' ? 'seasonal.description.auto' : 'seasonal.description.standard');
 
   return (
     <div className="seasonal-control" title={title} data-active={activeEvent ? 'true' : 'false'}>
       <span className="seasonal-control__mark" aria-hidden="true" />
       <span className="seasonal-control__value" aria-hidden="true">{label}</span>
       <select
-        aria-label="Seasonal theme preference"
+        aria-label={t('seasonal.label')}
         aria-describedby="seasonal-control-help seasonal-control-status"
         value={preference}
         onChange={(event) => setPreference(event.target.value as SeasonalPreference)}
       >
-        <option value="auto">Seasonal Auto</option>
-        <option value="standard">Standard</option>
+        <option value="auto">{t('seasonal.option.auto')}</option>
+        <option value="standard">{t('seasonal.option.standard')}</option>
       </select>
-      <span className="sr-only" id="seasonal-control-help">Choose Seasonal Auto or Standard. Seasonal settings are independent of the Light and Dark color mode.</span>
+      <span className="sr-only" id="seasonal-control-help">{t('seasonal.help')}</span>
       <span className="sr-only" id="seasonal-control-status" aria-live="polite">{description}</span>
     </div>
   );
@@ -84,6 +86,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const { t } = useT();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -104,16 +107,16 @@ export function SiteHeader() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
+      <a className="skip-link" href="#main-content">{t('header.skipToContent')}</a>
       <header className="site-header">
         <div className="site-header__inner">
           <Brand />
-          <nav className="primary-nav" aria-label="Primary navigation">
+          <nav className="primary-nav" aria-label={t('header.primaryNav')}>
             <NavigationLinks />
           </nav>
           <div className="site-header__actions">
-            <button type="button" className="search-trigger" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-label="Open site search">
-              <SearchIcon /> <span>Search</span>
+            <button type="button" className="search-trigger" onClick={() => setSearchOpen(true)} aria-haspopup="dialog" aria-label={t('header.search.open')}>
+              <SearchIcon /> <span>{t('header.search.label')}</span>
             </button>
             <SeasonalControl />
             <ThemeControl />
@@ -121,7 +124,7 @@ export function SiteHeader() {
               ref={menuButtonRef}
               type="button"
               className="mobile-menu-toggle"
-              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-label={menuOpen ? t('header.menu.close') : t('header.menu.open')}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               onClick={() => setMenuOpen((open) => !open)}
@@ -130,10 +133,10 @@ export function SiteHeader() {
             </button>
           </div>
         </div>
-        <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation" hidden={!menuOpen}>
+        <nav id="mobile-navigation" className="mobile-nav" aria-label={t('header.mobileNav')} hidden={!menuOpen}>
           <div className="mobile-nav__inner">
             <NavigationLinks onNavigate={closeMenu} />
-            <p className="mobile-nav__note">A new home for play, useful ideas and discovery.</p>
+            <p className="mobile-nav__note">{t('header.mobileNavNote')}</p>
           </div>
         </nav>
       </header>

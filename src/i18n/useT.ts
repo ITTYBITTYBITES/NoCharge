@@ -1,0 +1,133 @@
+/**
+ * React binding for the Phase 1 dictionaries.
+ *
+ * The active locale lives on `<html data-locale>` / `<html lang>` so that it is
+ * a single observable contract (tests, the inline head bootstrap, and the
+ * selector all read the same thing) rather than React-only state. The hook
+ * subscribes to a custom `nocharge:localechange` event plus `storage` events
+ * so every mounted subtree re-renders when a visitor changes language.
+ *
+ * Server rendering always uses the default locale: prerendered HTML ships
+ * English chrome and `lang="en"`, and the browser swaps strings after
+ * hydration when a stored `nocharge-locale` choice exists.
+ */
+
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  LOCALE_STORAGE_KEY,
+  applyDocumentLocale,
+  getLocaleDefinition,
+  isSupportedLocale,
+  readStoredLocale,
+  resolveSupportedLocale,
+  writeStoredLocale,
+  type LocaleDefinition,
+  type LocaleId,
+} from './config';
+import { t, tn, toLocaleId, type TranslationVars } from './t';
+
+/** Fired on `window` after the active locale changes in this document. */
+export const LOCALE_CHANGE_EVENT = 'nocharge:localechange';
+
+export interface Translator {
+  /** Active locale id. */
+  locale: LocaleId;
+  /** BCP-47 tag written to `<html lang>` (e.g. `es`). */
+  tag: string;
+  /** Translate a chrome key for the active locale. */
+  t: (key: string, vars?: TranslationVars) => string;
+  /** Plural-aware translation: `key_one` / `key_other` with `{count}`. */
+  tn: (key: string, count: number, vars?: TranslationVars) => string;
+  /** Persist a new locale, apply it to the document, and notify the tree. */
+  setLocale: (locale: LocaleId) => void;
+}
+
+let warningSuppressed = false;
+
+/** Development-only warning; a preview build must not spam the console. */
+function warnMissingKey(details: { locale: string; key: string; attempted: readonly string[] }): void {
+  if (warningSuppressed || typeof import.meta === 'undefined' || !import.meta.env?.DEV) return;
+  warningSuppressed = true;
+  console.warn(
+    `[i18n] Missing chrome key "${details.key}" for locale "${details.locale}" (tried ${details.attempted.join(' → ')}).`,
+  );
+}
+
+function currentDocumentLocale(): LocaleId | null {
+  if (typeof document === 'undefined') return null;
+  const root = document.documentElement;
+  const fromData = root.dataset.locale;
+  if (isSupportedLocale(fromData)) return fromData;
+  return resolveSupportedLocale(root.lang);
+}
+
+/**
+ * Announce a locale change. The sidebar selector and the header both read the
+ * document, so a storage event or a second selector stays in sync.
+ */
+function announce(locale: LocaleId): void {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(new CustomEvent<{ locale: LocaleId }>(LOCALE_CHANGE_EVENT, { detail: { locale } }));
+}
+
+// `useLayoutEffect` on the client applies a stored locale before the first
+// paint; server rendering (where the hook must produce the English prerender)
+// gets a no-op `useEffect` instead.
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+export function useT(): Translator {
+  // The first client render must match the prerendered markup byte for byte, so
+  // hydration always starts from the English source locale. A stored
+  // `nocharge-locale` choice is adopted in a layout effect, before paint.
+  const [locale, setLocaleState] = useState<LocaleId>(DEFAULT_LOCALE);
+
+  useIsomorphicLayoutEffect(() => {
+    const stored = readStoredLocale();
+    const active = stored ?? currentDocumentLocale() ?? DEFAULT_LOCALE;
+    applyDocumentLocale(active);
+    setLocaleState((previous) => (previous === active ? previous : active));
+
+    const onLocaleChange = () => {
+      const next = currentDocumentLocale() ?? DEFAULT_LOCALE;
+      setLocaleState((previous) => (previous === next ? previous : next));
+    };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== LOCALE_STORAGE_KEY && event.key !== null) return;
+      const next = event.key === LOCALE_STORAGE_KEY
+        ? resolveSupportedLocale(event.newValue) ?? DEFAULT_LOCALE
+        : readStoredLocale() ?? DEFAULT_LOCALE;
+      applyDocumentLocale(next);
+      setLocaleState((previous) => (previous === next ? previous : next));
+    };
+
+    window.addEventListener(LOCALE_CHANGE_EVENT, onLocaleChange);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(LOCALE_CHANGE_EVENT, onLocaleChange);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
+  const setLocale = useCallback((next: LocaleId) => {
+    const supported = toLocaleId(next);
+    writeStoredLocale(supported);
+    applyDocumentLocale(supported);
+    setLocaleState(supported);
+    announce(supported);
+  }, []);
+
+  return useMemo<Translator>(() => ({
+    locale,
+    tag: getLocaleDefinition(locale).tag,
+    t: (key, vars) => t(locale, key, vars, { onMissingKey: warnMissingKey }),
+    tn: (key, count, vars) => tn(locale, key, count, vars, { onMissingKey: warnMissingKey }),
+    setLocale,
+  }), [locale, setLocale]);
+}
+
+/** Selector options (endonyms) and the resolved supported-locale list. */
+export function localeOptions(): readonly LocaleDefinition[] {
+  return LOCALES;
+}

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useT } from '../../i18n/useT';
 
 /** Arcade-only viewport mode. Keep the existing fallback dataset contract so
  * the sibling inline banner can reserve its own strip outside the play area. */
@@ -48,6 +49,7 @@ export function useGameFullscreen(elementRef: { current: HTMLElement | null }): 
 /** The control stays with the stage, outside the banner and game input area. */
 export function GameFullscreenButton({ handle }: { handle: GameFullscreenHandle }) {
   const { active, mode, toggle } = handle;
+  const { t } = useT();
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => event.stopPropagation();
   return (
     <button
@@ -56,8 +58,8 @@ export function GameFullscreenButton({ handle }: { handle: GameFullscreenHandle 
       data-game-fullscreen-toggle
       data-game-fullscreen-mode={mode}
       aria-pressed={active}
-      aria-label={active ? 'Exit full screen' : 'Enter full screen'}
-      title={active ? 'Exit full screen (Esc)' : 'Enter full screen'}
+      aria-label={t(active ? 'arcade.fullscreen.exit' : 'arcade.fullscreen.enter')}
+      title={t(active ? 'arcade.fullscreen.exitTitle' : 'arcade.fullscreen.enterTitle')}
       onPointerDown={onPointerDown}
       onClick={(event) => {
         event.preventDefault();
@@ -72,7 +74,7 @@ export function GameFullscreenButton({ handle }: { handle: GameFullscreenHandle 
           <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
         )}
       </svg>
-      <span>{active ? 'Exit full screen' : 'Full screen'}</span>
+      <span>{t(active ? 'arcade.fullscreen.exit' : 'arcade.fullscreen.short')}</span>
     </button>
   );
 }

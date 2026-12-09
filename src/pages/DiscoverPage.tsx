@@ -7,6 +7,7 @@ import { EmptyState, PageIntro, SectionHeading } from '../components/Primitives'
 import { CONTENT_SECTIONS } from '../content/sections';
 import { getFacets, getPublishedEntries } from '../content/registry';
 import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
+import { useT } from '../i18n/useT';
 
 export function DiscoverPage() {
   const entries = getPublishedEntries();
@@ -15,6 +16,7 @@ export function DiscoverPage() {
   const [category, setCategory] = useState('all');
   const [tag, setTag] = useState('all');
   const [featuredOnly, setFeaturedOnly] = useState(false);
+  const { t, tn } = useT();
 
   const visibleEntries = useMemo(() => entries
     .filter((entry) => section === 'all' || entry.section === section)
@@ -43,37 +45,37 @@ export function DiscoverPage() {
         status={false}
       />
       <section className="discover-directory" aria-labelledby="discover-library-title">
-        <SectionHeading id="discover-library-title" eyebrow="The published library" title="Find a useful next click." aside={<span className="catalog-count">{entries.length} published entries</span>}>
+        <SectionHeading id="discover-library-title" eyebrow="The published library" title="Find a useful next click." aside={<span className="catalog-count">{tn('catalog.count.entries', entries.length)}</span>}>
           Every card links to its public detail page. Draft and archived records are not included in these results or filters.
         </SectionHeading>
-        <div className="catalog-filters catalog-filters--discover" aria-label="Discover filters">
+        <div className="catalog-filters catalog-filters--discover" aria-label={t('filters.discoverGroup')}>
           <label>
-            <span>Section</span>
-            <select aria-label="Filter by section" value={section} onChange={(event) => setSection(event.target.value)}>
-              <option value="all">All sections</option>
+            <span>{t('filters.section')}</span>
+            <select aria-label={t('filters.bySection')} value={section} onChange={(event) => setSection(event.target.value)}>
+              <option value="all">{t('filters.allSections')}</option>
               {facets.sections.map((item) => <option key={item.id} value={item.id}>{item.label} ({item.count})</option>)}
             </select>
           </label>
           <label>
-            <span>Category</span>
-            <select aria-label="Discover category" value={category} onChange={(event) => setCategory(event.target.value)}>
-              <option value="all">All categories</option>
+            <span>{t('filters.category')}</span>
+            <select aria-label={t('filters.discoverCategory')} value={category} onChange={(event) => setCategory(event.target.value)}>
+              <option value="all">{t('filters.allCategories')}</option>
               {facets.categories.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </label>
           <label>
-            <span>Tag</span>
-            <select aria-label="Discover tag" value={tag} onChange={(event) => setTag(event.target.value)}>
-              <option value="all">All tags</option>
+            <span>{t('filters.tag')}</span>
+            <select aria-label={t('filters.discoverTag')} value={tag} onChange={(event) => setTag(event.target.value)}>
+              <option value="all">{t('filters.allTags')}</option>
               {facets.tags.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </label>
           <label className="catalog-checkbox">
             <input type="checkbox" checked={featuredOnly} onChange={(event) => setFeaturedOnly(event.target.checked)} />
-            <span>Featured only</span>
+            <span>{t('filters.featuredOnly')}</span>
           </label>
         </div>
-        <p className="catalog-results-count" aria-live="polite">Showing {visibleEntries.length} of {entries.length} published entries.</p>
+        <p className="catalog-results-count" aria-live="polite">{tn('catalog.results.showingPublished', entries.length, { visible: visibleEntries.length, total: entries.length })}</p>
         {visibleEntries.length > 0 ? (
           <div className="catalog-grid">
             {visibleEntries.map((entry) => <ContentCard key={entry.id} entry={entry} />)}
@@ -83,7 +85,7 @@ export function DiscoverPage() {
             <EmptyState kind="discover" eyebrow="No matching entries" title="Nothing published matches those filters.">
               Clear the filters to browse the complete public library.
             </EmptyState>
-            <button className="button button--secondary" type="button" onClick={clearFilters}>Clear filters</button>
+            <button className="button button--secondary" type="button" onClick={clearFilters}>{t('filters.clear')}</button>
           </div>
         )}
       </section>

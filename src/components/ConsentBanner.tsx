@@ -1,8 +1,10 @@
 import { Link } from 'react-router';
 import { useConsent } from '../theme/ConsentProvider';
+import { useT } from '../i18n/useT';
 
 export function ConsentBanner() {
   const { mounted, bannerVisible, acceptAnalytics, declineAnalytics } = useConsent();
+  const { t } = useT();
 
   if (!mounted || !bannerVisible) return null;
 
@@ -14,10 +16,10 @@ export function ConsentBanner() {
       data-consent-banner="true"
     >
       <div className="consent-banner__copy">
-        <p className="consent-banner__title" id="consent-banner-title">Analytics preference</p>
+        <p className="consent-banner__title" id="consent-banner-title">{t('consent.title')}</p>
         <p className="consent-banner__text">
-          Anonymous analytics helps improve the games and tools on NoCharge. Banners are served separately by Adsterra in sandboxed frames, and you can change your analytics choice anytime in Analytics Settings.{' '}
-          <Link className="consent-banner__link" to="/privacy/">Privacy Policy</Link>
+          {t('consent.text', { settings: t('footer.analyticsSettings') })}{' '}
+          <Link className="consent-banner__link" to="/privacy/">{t('consent.privacyLink')}</Link>
         </p>
       </div>
       <div className="consent-banner__actions">
@@ -27,7 +29,7 @@ export function ConsentBanner() {
           data-consent-action="decline"
           onClick={declineAnalytics}
         >
-          Decline
+          {t('consent.decline')}
         </button>
         <button
           type="button"
@@ -35,7 +37,7 @@ export function ConsentBanner() {
           data-consent-action="accept"
           onClick={acceptAnalytics}
         >
-          Accept
+          {t('consent.accept')}
         </button>
       </div>
     </aside>
