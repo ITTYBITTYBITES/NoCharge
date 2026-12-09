@@ -145,7 +145,7 @@ try {
     assert.equal(hudText, 'Elige un tablero y empieza una partida por turnos de cinco rondas.', 'game HUD copy is localized in Spanish');
     const boardLabels = await page.locator('.tic-tac-toe-grid button').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
     assert.equal(boardLabels.length, 9, 'the board renders all nine cells');
-    assert.ok(boardLabels.every((label) => /^Row \d, column \d, (?:empty|X|O)$/u.test(label ?? '')), 'board controls keep their English spatial accessible labels until phase 2');
+    assert.ok(boardLabels.every((label) => /^Fila \d, columna \d, (?:vacía|X|O)$/u.test(label ?? '')), 'board controls use Spanish spatial accessible labels in Phase 2');
     await page.locator('.site-footer__language-select').selectOption('en');
     await page.waitForFunction(() => document.documentElement.lang === 'en');
     checks += 1;
