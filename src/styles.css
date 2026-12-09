@@ -586,6 +586,31 @@ svg { display: block; }
 .back-to-top { display: inline-flex; align-items: center; gap: 7px; color: var(--text-secondary); font-size: 11px; font-weight: 750; }
 .back-to-top span { display: grid; width: 23px; height: 23px; place-items: center; border: 1px solid rgba(32,37,43,.25); border-radius: 50%; }
 
+/* Footer language selector (Phase 1: en + es UI chrome, docs/MULTI_LANGUAGE_PLAN.md). */
+.site-footer__language { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 14px; min-width: 0; }
+.site-footer__language-label { display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); font-size: 11px; font-weight: 750; letter-spacing: .02em; }
+.site-footer__language-label svg { width: 14px; height: 14px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.site-footer__language-select {
+  max-width: 100%;
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 99px;
+  background: var(--paper-strong);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  transition: border-color var(--ease), background var(--ease);
+}
+.site-footer__language-select:hover { border-color: var(--border-hover); background: var(--surface-hover); }
+.site-footer__language-hint { flex: 1 1 100%; max-width: 290px; color: var(--text-muted); font-size: 10px; line-height: 1.45; }
+@media (max-width: 680px) {
+  .site-footer__language-select { min-height: 40px; }
+}
+
 @media (max-width: 1120px) {
   .site-header__inner { gap: 17px; }
   .primary-nav { gap: 11px; }
@@ -1243,6 +1268,7 @@ svg { display: block; }
 .ad-slot--printables-detail-below-sheet { margin-top: 32px; }
 .arcade-game-ad-layout { display: grid; min-width: 0; gap: 160px; }
 .arcade-game-ad-layout .ad-slot { margin: 0; }
+.arcade-game-ad-layout > .arcade-game-stage:not(.arcade-game-stage--fullscreen) + .arcade-inline-banner-strip { margin-top: -120px; }
 
 /* --- Arcade stage: fullscreen host chrome --------------------------------- */
 .arcade-game-stage { min-width: 0; display: grid; gap: 10px; }
@@ -1274,7 +1300,10 @@ svg { display: block; }
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  flex: 0 1 auto;
+  /* The actions keep their intrinsic width so the control can never spill out
+     of its box and cover the stage label. Longer interface languages (Spanish
+     "Pantalla completa") truncate the label instead of overlapping it. */
+  flex: 0 0 auto;
   flex-wrap: wrap;
   gap: 6px;
   min-width: 0;

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
 import { useLocalArcadeAudio } from './useLocalArcadeAudio';
+import { useT } from '../../i18n/useT';
 
 const WORDS = ['ORCHARD', 'PUZZLE', 'RAINBOW', 'COMPASS', 'JOURNEY', 'LANTERN', 'WHISPER', 'PLANETS'];
 const MAX_MISSES = 6;
@@ -13,7 +14,9 @@ export default function Hangman() {
   const [guessed, setGuessed] = useState<string[]>([]);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [message, setMessage] = useState('Start a round and guess one letter at a time.');
+  const { t } = useT();
+  const [status, setStatus] = useState<{ key: string; vars?: Record<string, string | number> }>({ key: 'hangman.ready' });
+  const message = t(status.key, status.vars);
   const [pendingBreak, setPendingBreak] = useState<BreakEvent | null>(null);
   const pausedRef = useRef(false);
   const reported = useRef(false);
@@ -28,7 +31,7 @@ export default function Hangman() {
     setWord(WORDS[(round - 1) % WORDS.length]!);
     setGuessed([]);
     setStarted(false);
-    setMessage('Start a round and guess one letter at a time.');
+    setStatus({ key: 'hangman.ready' });
     setPendingBreak(null);
     reported.current = false;
     pausedRef.current = false;
@@ -37,7 +40,7 @@ export default function Hangman() {
   const start = useCallback(() => {
     reset();
     setStarted(true);
-    setMessage('Round started. Choose a letter.');
+    setStatus({ key: 'hangman.started' });
   }, [reset]);
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); audio.pause(); }, [audio.pause]);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); audio.resume(); }, [audio.resume]);
@@ -47,7 +50,7 @@ export default function Hangman() {
     if (!started || !finished || reported.current) return;
     reported.current = true;
     const outcome = won ? 'win' : 'loss';
-    setMessage(won ? `Correct. The word was ${word}.` : `Round over. The word was ${word}.`);
+    setStatus({ key: won ? 'hangman.won' : 'hangman.lost', vars: { word } });
     setPendingBreak({ outcome, round });
   }, [finished, round, started, won, word]);
   useEffect(() => {
@@ -61,7 +64,7 @@ export default function Hangman() {
     if (!started || pausedRef.current || finished || guessed.includes(letter)) return;
     setGuessed((current) => [...current, letter]);
     audio.play(300 + (letter.charCodeAt(0) - 65) * 12);
-    setMessage(word.includes(letter) ? `${letter} is in the word.` : `${letter} is not in the word.`);
+    setStatus({ key: word.includes(letter) ? 'hangman.hit' : 'hangman.miss', vars: { letter } });
   }, [audio.play, finished, guessed, started, word]);
 
   useEffect(() => {
@@ -92,7 +95,7 @@ export default function Hangman() {
     setWord(WORDS[(nextRound - 1) % WORDS.length]!);
     setGuessed([]);
     setStarted(false);
-    setMessage('New word ready. Start when you are ready.');
+    setStatus({ key: 'hangman.newWordReady' });
     setPendingBreak(null);
     reported.current = false;
   };
@@ -100,26 +103,26 @@ export default function Hangman() {
 
   return (
     <div ref={gameRootRef} className="interactive-module game-module arcade-hangman" tabIndex={-1} data-game-state={paused ? 'paused' : finished ? 'game-over' : started ? 'playing' : 'idle'}>
-      <div className="module-scoreboard" aria-label="Hangman state">
-        <div><span>Mistakes</span><output aria-label="Incorrect guesses">{missed} / {MAX_MISSES}</output></div>
-        <div><span>Letters</span><output aria-label="Letters guessed">{guessed.length}</output></div>
-        <div><span>Length</span><output>{word.length}</output></div>
+      <div className="module-scoreboard" aria-label={t('hangman.hudLabel')}>
+        <div><span>{t('hangman.mistakes')}</span><output aria-label={t('hangman.incorrectGuesses')}>{missed} / {MAX_MISSES}</output></div>
+        <div><span>{t('hangman.letters')}</span><output aria-label={t('hangman.lettersGuessed')}>{guessed.length}</output></div>
+        <div><span>{t('hangman.length')}</span><output>{word.length}</output></div>
       </div>
-      <p className="module-live-status" role="status" aria-live="polite">{paused ? 'Paused. Your guesses are saved.' : message}</p>
-      <p className="hangman-word" aria-label={`Word: ${word.split('').map((letter) => guessed.includes(letter) || finished ? letter : 'blank').join(' ')}`}>
+      <p className="module-live-status" role="status" aria-live="polite">{paused ? t('hangman.paused') : message}</p>
+      <p className="hangman-word" aria-label={t('hangman.wordLabel', { pattern: word.split('').map((letter) => guessed.includes(letter) || finished ? letter : t('hangman.blank')).join(' ') })}>
         {word.split('').map((letter, index) => <span key={`${letter}-${index}`} aria-hidden="true">{guessed.includes(letter) || finished ? letter : '_'}</span>)}
       </p>
-      <p className="hangman-missed">Missed: {guessed.filter((letter) => !word.includes(letter)).join(', ') || 'none'}</p>
-      <div className="hangman-keyboard" role="group" aria-label="Choose a letter">
+      <p className="hangman-missed">{t('hangman.missed', { letters: guessed.filter((letter) => !word.includes(letter)).join(', ') || t('hangman.none') })}</p>
+      <div className="hangman-keyboard" role="group" aria-label={t('hangman.chooseLetter')}>
         {ALPHABET.map((letter) => (
-          <button type="button" key={letter} disabled={!started || paused || finished || guessed.includes(letter)} aria-label={`Guess ${letter}${guessed.includes(letter) ? ', already guessed' : ''}`} onClick={() => chooseLetter(letter)}>{letter}</button>
+          <button type="button" key={letter} disabled={!started || paused || finished || guessed.includes(letter)} aria-label={guessed.includes(letter) ? t('hangman.guessUsed', { letter }) : t('hangman.guess', { letter })} onClick={() => chooseLetter(letter)}>{letter}</button>
         ))}
       </div>
       <div className="module-actions">
-        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused || (started && !finished)}>{finished ? 'Replay word' : started ? 'Round in progress' : 'Start round'}</button>
-        <button className="button button--secondary" type="button" onClick={newWord} disabled={paused}>New word</button>
-        <button className="button button--secondary" type="button" aria-pressed={audio.enabled} onClick={audio.toggle} disabled={paused}>Sound {audio.enabled ? 'on' : 'off'}</button>
-        <p>Use the page keyboard or the letter buttons. Repeated guesses do not count as extra mistakes.</p>
+        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused || (started && !finished)}>{finished ? t('hangman.replayWord') : started ? t('hangman.roundInProgress') : t('hangman.startRound')}</button>
+        <button className="button button--secondary" type="button" onClick={newWord} disabled={paused}>{t('hangman.newWord')}</button>
+        <button className="button button--secondary" type="button" aria-pressed={audio.enabled} onClick={audio.toggle} disabled={paused}>{t('hud.sound', { state: t(audio.enabled ? 'hud.sound.on' : 'hud.sound.off') })}</button>
+        <p>{t('hangman.note')}</p>
       </div>
     </div>
   );

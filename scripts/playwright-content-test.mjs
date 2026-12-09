@@ -330,7 +330,7 @@ async function expectRelatedGuideNavigationScroll(page, setCurrentRoute) {
 }
 
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}), args: ['--no-sandbox'] });
 
   for (const mode of modes) {
     for (const viewport of viewports) {
@@ -340,6 +340,9 @@ try {
         colorScheme: mode,
         timezoneId: 'America/New_York',
         reducedMotion: 'reduce',
+        // Phase 1 i18n: pin the browser locale and the stored interface language
+        // so every verbatim English chrome/HUD assertion below is deterministic.
+        locale: 'en-US',
       });
       await stubGa4Network(context);
       await stubAdsterraNetwork(context);
@@ -347,6 +350,8 @@ try {
         try {
           localStorage.setItem('nocharge-theme', theme);
           localStorage.setItem('nocharge-seasonal-mode', 'auto');
+          // Explicit English chrome; nothing here reads Accept-Language.
+          localStorage.setItem('nocharge-locale', 'en');
         } catch { /* Assertions below verify the effective preference. */ }
       }, mode);
       const page = await context.newPage();
@@ -379,13 +384,15 @@ try {
         assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, `${route.path} has no active Shop or store link`);
         assert.equal(await page.locator('footer a[href="/advertising/"]').count(), 1, `${route.path} has the legal/footer Advertising Disclosure link`);
         assert.equal(await page.locator('footer [data-analytics-toggle="true"]').count(), 1, `${route.path} has the footer Analytics Settings toggle`);
+        // Phase 1 i18n: the footer language selector is shared chrome on every
+        // route, persists under `nocharge-locale`, and ships English by default.
+        assert.equal(await page.locator('footer [data-language-selector="true"] select').count(), 1, `${route.path} has the footer language selector`);
         if (route.path === '/advertising/') {
           assert.equal(await page.locator('[data-advertising-status="current-v2-adsterra-display"]').count(), 1, 'the advertising page identifies the current Adsterra display configuration');
-          await page.getByRole('heading', { name: 'Amazon Associates in Quiet Setup', exact: true }).waitFor({ state: 'visible' });
+          await page.getByRole('heading', { name: 'Affiliate activity', exact: true }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-retired-title"]')
-            .getByText('The former non-Amazon affiliate program and its links are no longer used.', { exact: false })
+            .getByText('NoCharge has no active affiliate links, Amazon Associates participation, replacement tracking, or merchant-referral activity.', { exact: false })
             .waitFor({ state: 'visible' });
-          await page.getByText('As an Amazon Associate I earn from qualifying purchases.', { exact: false }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-display-title"]')
             .getByText('NoCharge serves standard display banners through Adsterra', { exact: false })
             .waitFor({ state: 'visible' });
@@ -394,18 +401,8 @@ try {
         }
         if (route.path.startsWith('/setup/')) {
           const article = page.locator('.setup-article');
-          const firstAmazonLink = article.locator('a[href^="https://www.amazon.com/"]').first();
-          await firstAmazonLink.waitFor({ state: 'visible' });
-          assert.equal(await article.locator('[data-disclosure-networks="amazon"]').count(), 1, 'Quiet Setup renders an Amazon-only article disclosure');
-          assert.equal(await article.locator('a[href^="https://www.amazon.com/"]').count(), 2, 'the representative Quiet Setup page preserves its two Amazon links');
-          assert.equal(await firstAmazonLink.getAttribute('target'), '_blank', 'Quiet Setup Amazon link opens a new tab');
-          assert.equal(await firstAmazonLink.getAttribute('rel'), 'sponsored nofollow noopener noreferrer', 'Quiet Setup Amazon link preserves its exact rel value');
-          assert.ok((await firstAmazonLink.textContent())?.includes('(paid link)'), 'Quiet Setup paid link keeps its visible paid label');
-          assert.equal(await article.evaluate((element) => {
-            const statement = [...element.querySelectorAll('strong')].find((node) => node.textContent?.trim() === 'As an Amazon Associate I earn from qualifying purchases.');
-            const link = element.querySelector('a[href^="https://www.amazon.com/"]');
-            return Boolean(statement && link && (statement.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING));
-          }), true, 'the exact Associates statement precedes the first Amazon link in the browser DOM');
+          assert.equal(await article.locator('[data-disclosure-networks="amazon"]').count(), 0, 'Quiet Setup renders no Amazon disclosure');
+          assert.equal(await article.locator('a[href^="https://www.amazon.com/"]').count(), 0, 'Quiet Setup renders no Amazon links');
         }
         if (route.path === '/contact/') {
           assert.equal(await page.locator('a[href="mailto:hello@nocharge.net"]').count(), 1, 'Contact preserves the limited accessibility-barrier reporting address');

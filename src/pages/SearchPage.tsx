@@ -4,12 +4,14 @@ import { ContentCard } from '../components/ContentCard';
 import { PageIntro } from '../components/Primitives';
 import { getFeaturedEntries } from '../content/registry';
 import { searchSite } from '../search';
+import { useT } from '../i18n/useT';
 
 export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const featured = getFeaturedEntries();
   const results = searchSite(query);
+  const { t, tn } = useT();
 
   useEffect(() => {
     setQuery(searchParams.get('q') ?? '');
@@ -32,36 +34,36 @@ export function SearchPage() {
       />
       <section className="search-page__body" aria-labelledby="search-page-title">
         <form className="search-page__form" role="search" onSubmit={submit}>
-          <label htmlFor="site-search-input">Search games, experiences, tools, and guides</label>
+          <label htmlFor="site-search-input">{t('search.formLabel')}</label>
           <div className="search-field search-page__field">
             <input
               id="site-search-input"
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Try “memory”, “writing”, or a tag…"
+              placeholder={t('search.placeholder')}
               autoComplete="off"
             />
-            <button className="button button--primary" type="submit">Search</button>
+            <button className="button button--primary" type="submit">{t('search.submit')}</button>
           </div>
         </form>
         {query.trim() ? (
           <>
             <div className="search-page__heading">
-              <p className="eyebrow">Search results</p>
-              <h2 id="search-page-title">{results.length} {results.length === 1 ? 'match' : 'matches'} for “{query.trim()}”</h2>
+              <p className="eyebrow">{t('search.results.eyebrow')}</p>
+              <h2 id="search-page-title">{tn('search.results.heading', results.length, { query: query.trim() })}</h2>
             </div>
             {results.length > 0 ? (
               <div className="catalog-grid">
                 {results.map((result) => <SearchResultCard key={result.id} title={result.title} excerpt={result.excerpt} href={result.href} section={result.section} category={result.category} />)}
               </div>
-            ) : <p className="search-page__empty" role="status">No published entries match that query. Try a shorter word, section, category, or tag.</p>}
+            ) : <p className="search-page__empty" role="status">{t('search.empty')}</p>}
           </>
         ) : (
           <>
             <div className="search-page__heading">
-              <p className="eyebrow">Start with a featured entry</p>
-              <h2 id="search-page-title">A few worthwhile places to begin.</h2>
+              <p className="eyebrow">{t('search.featured.eyebrow')}</p>
+              <h2 id="search-page-title">{t('search.featured.title')}</h2>
             </div>
             <div className="catalog-grid">
               {featured.map((entry) => <ContentCard key={entry.id} entry={entry} />)}

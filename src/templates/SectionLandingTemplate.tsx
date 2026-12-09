@@ -9,6 +9,7 @@ import { getPublishedBySection } from '../content/registry';
 import type { ContentSection } from '../content/schemas';
 import { getToolGroups, toolHubFaq } from '../content/toolDiscovery';
 import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
+import { useT } from '../i18n/useT';
 
 const FLAGSHIP_GAME_SLUGS = ['sudoku-9x9', 'nonogram', 'minesweeper', 'word-search', 'freecell'] as const;
 
@@ -33,6 +34,7 @@ const studioFilterOptions: readonly {
 
 export function SectionLandingTemplate({ section, initialCategory }: { section: ContentSection; initialCategory?: string }) {
   const definition = getSectionDefinition(section);
+  const { t, tn } = useT();
   const entries = getPublishedBySection(section);
   const directoryAdSlot = directoryAdSlots[section];
   const categories = [...new Set(entries.map((entry) => entry.category))].sort(compareForDisplay);
@@ -191,37 +193,37 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
           id="directory-title"
           eyebrow={isExperiences ? 'Apps, releases, and local play' : 'Published library'}
           title={isExperiences ? 'Explore the Experience library.' : `Browse ${foldAsciiCase(definition.title)}.`}
-          aside={<span className="catalog-count">{entries.length} published {entries.length === 1 ? 'entry' : 'entries'}</span>}
+          aside={<span className="catalog-count">{tn('catalog.count.entries', entries.length)}</span>}
         >
           {isExperiences
             ? 'Browse the local Barn Road Chronicles game, two Android game showcases, and practical RideSide and ProfiVue overviews. Filter by Games & Interactive Releases or Practical Utilities, then sort by title or update date.'
             : 'Filter by category or tag, then choose how you want the directory ordered. Only published entries appear here.'}
         </SectionHeading>
-        <div className="catalog-filters" aria-label={`${definition.title} filters`}>
+        <div className="catalog-filters" aria-label={t('filters.groupLabel', { label: definition.title })}>
           <label>
-            <span>Category</span>
-            <select aria-label="Filter by category" value={category} onChange={(event) => setCategory(event.target.value)}>
-              <option value="all">All categories</option>
+            <span>{t('filters.category')}</span>
+            <select aria-label={t('filters.byCategory')} value={category} onChange={(event) => setCategory(event.target.value)}>
+              <option value="all">{t('filters.allCategories')}</option>
               {categories.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </label>
           <label>
-            <span>Tag</span>
-            <select aria-label="Filter by tag" value={tag} onChange={(event) => setTag(event.target.value)}>
-              <option value="all">All tags</option>
+            <span>{t('filters.tag')}</span>
+            <select aria-label={t('filters.byTag')} value={tag} onChange={(event) => setTag(event.target.value)}>
+              <option value="all">{t('filters.allTags')}</option>
               {tags.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </label>
           <label>
-            <span>Sort</span>
-            <select aria-label="Sort entries" value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}>
-              <option value="featured">Featured first</option>
-              <option value="newest">Recently updated</option>
-              <option value="title">Title A–Z</option>
+            <span>{t('filters.sort')}</span>
+            <select aria-label={t('filters.sortEntries')} value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}>
+              <option value="featured">{t('filters.sort.featured')}</option>
+              <option value="newest">{t('filters.sort.newest')}</option>
+              <option value="title">{t('filters.sort.title')}</option>
             </select>
           </label>
         </div>
-        <p className="catalog-results-count" aria-live="polite">Showing {visibleEntries.length} of {entries.length} {entries.length === 1 ? 'entry' : 'entries'}.</p>
+        <p className="catalog-results-count" aria-live="polite">{tn('catalog.results.showingEntries', entries.length, { visible: visibleEntries.length, total: entries.length })}</p>
         {visibleEntries.length > 0 ? (
           <div className="catalog-grid">
             {visibleEntries.map((entry) => <ContentCard key={entry.id} entry={entry} />)}
@@ -231,7 +233,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
             <EmptyState kind={isExperiences ? 'apps' : section} eyebrow="No matching entries" title="No published item matches those filters.">
               Clear one or both filters to see the complete published directory.
             </EmptyState>
-            <button className="button button--secondary" type="button" onClick={resetFilters}>Clear filters</button>
+            <button className="button button--secondary" type="button" onClick={resetFilters}>{t('filters.clear')}</button>
           </div>
         )}
       </section>

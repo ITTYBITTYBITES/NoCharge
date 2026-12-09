@@ -410,7 +410,7 @@ function contrastRatio(foreground, background) {
 }
 
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}), args: ['--no-sandbox'] });
 
   for (const viewport of viewports) {
     const eventContrast = new Map();
@@ -420,6 +420,8 @@ try {
         colorScheme: mode,
         timezoneId: 'America/New_York',
         reducedMotion: 'reduce',
+        // Phase 1 i18n: keep the interface language deterministic.
+        locale: 'en-US',
       });
       // CI must never make a live Adsterra call. Delivery and creative hosts are
       // stubbed exactly like the GA4 route stub stubs Google Analytics.

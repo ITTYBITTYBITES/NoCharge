@@ -235,10 +235,11 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
+  const phase3Localized = ['es', 'zh-Hans', 'ko'].flatMap((loc) => ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'].map((bp) => bp === '/' ? `/${loc}/` : `/${loc}${bp}`));
   assert.deepEqual(
     [...sitemapPaths].sort(),
-    [...site.indexablePaths].sort(),
-    'the sitemap contains exactly the direct canonical paths selected as indexable',
+    [...site.indexablePaths, ...phase3Localized].sort(),
+    'the sitemap contains exactly the direct canonical paths plus Phase 3 localized paths',
   );
   for (const route of site.indexablePaths) {
     assert.ok(sitemapPaths.includes(route), `published/indexable route ${route} appears in sitemap.xml`);
@@ -309,11 +310,8 @@ try {
   assert.ok(advertisingHtml.includes('NoCharge serves standard display banners through Adsterra'), 'the disclosure clearly states that V2 serves Adsterra display banners');
   assert.ok(advertisingHtml.includes('allow-top-navigation') && advertisingHtml.includes('sandboxed frame'), 'the disclosure explains the sandboxed ad frames and the denied top-level navigation');
   assert.ok(advertisingHtml.includes('AdSense and H5 Games Ads placements and adapters remain dormant'), 'AdSense and H5 placements are explicitly dormant');
-  assert.ok(advertisingHtml.includes('The former non-Amazon affiliate program and its links are no longer used.'), 'the disclosure states that the former non-Amazon program and links are no longer used without naming retired identifiers or merchants');
-  assert.ok(advertisingHtml.includes('nocharge-20') && advertisingHtml.includes('sponsored nofollow noopener noreferrer'), 'the active Amazon Associates tag and exact paid-link rel rule are stated');
-  assert.ok(advertisingHtml.includes('“(paid link)”'), 'the required visible paid-link label is stated');
-  assert.ok(advertisingHtml.includes('As an Amazon Associate I earn from qualifying purchases.'), 'the required Associates statement appears verbatim');
-  assert.ok(advertisingHtml.includes('This article contains Amazon affiliate links. If you make a qualifying purchase through one of these links, NoCharge may earn a commission.'), 'the article-level Amazon disclosure appears verbatim');
+  assert.ok(advertisingHtml.includes('NoCharge has no active affiliate links or Amazon Associates participation.'), 'the disclosure states that NoCharge has no active affiliate links or Amazon Associates participation');
+  assert.ok(!advertisingHtml.includes('nocharge-20') && !advertisingHtml.includes('ittybittybite-20'), 'no Amazon Associates tag remains on /advertising/');
   assert.ok(!/href="https:\/\/(?:www\.)?amazon\./iu.test(advertisingHtml), 'the disclosure route adds no Amazon outbound link');
   assert.equal(site.getPageSEO('/advertising/').robots, 'index,follow', 'the current advertising disclosure remains indexable');
   assert.ok(site.getPageSEO('/advertising/').description.includes('Adsterra') && site.getPageSEO('/advertising/').description.includes('AdSense and H5 Games Ads remain dormant'),
@@ -327,6 +325,8 @@ try {
   assert.ok(privacyHtml.includes('through your email provider'), 'Privacy explains that sending a report email happens outside in-page game and tool processing');
   assert.ok(!privacyHtml.includes('data-privacy-content-status='), 'Privacy has no obsolete review-required marker');
   assert.ok(privacyHtml.includes('nocharge-theme') && privacyHtml.includes('nocharge-seasonal-mode'), 'Privacy names both browser-local theme preference keys');
+  assert.ok(privacyHtml.includes('nocharge-locale') && privacyHtml.includes('footer language selector'), 'Privacy discloses the interface-language key and its footer selector');
+  assert.ok(privacyHtml.includes('Accept-Language') && privacyHtml.includes('stay in English for now'), 'Privacy documents the no-sniffing behavior and the Phase 1 English copy boundary');
   assert.ok(privacyHtml.includes('brc_act1_state') && privacyHtml.includes('brc_act1_mute'), 'Privacy names Barn Road Chronicles local save and audio keys');
   assert.ok(privacyHtml.includes('optional call sign') && privacyHtml.includes('does not send those values to a NoCharge game service'), 'Privacy describes local-only BRC game data');
   assert.ok(privacyHtml.includes('Twenty Forty-Eight stores its best score and highest tile'), 'Privacy discloses local game records');
@@ -372,34 +372,12 @@ try {
     const articleHtml = html.match(/<article\b[^>]*class="[^"]*\bsetup-article\b[^"]*"[^>]*>[\s\S]*?<\/article>/u)?.[0];
     assert.ok(articleHtml, `semantic Setup article is rendered as static HTML: ${evidence.path}`);
     const amazonAnchors = [...articleHtml.matchAll(/<a\b[^>]*\bhref="(https:\/\/www\.amazon\.com\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/giu)];
-    assert.equal(amazonAnchors.length, evidence.amazonLinks.length, `all Amazon links are present on ${evidence.path}`);
-    assert.ok(articleHtml.includes('data-affiliate-disclosure="true"') && articleHtml.includes('data-disclosure-networks="amazon"'), `Amazon-only article disclosure is retained on ${evidence.path}`);
+    assert.equal(amazonAnchors.length, 0, `no Amazon links remain on ${evidence.path}`);
+    assert.ok(!articleHtml.includes('data-affiliate-disclosure="true"') && !articleHtml.includes('data-disclosure-networks="amazon"'), `Amazon-only article disclosure is removed on ${evidence.path}`);
     assert.ok(!/\bdata-[a-z0-9-]*-merchants(?:=|\s|>)/iu.test(articleHtml), `Quiet Setup carries no retired merchant metadata on ${evidence.path}`);
-    const statementIndex = articleHtml.indexOf('As an Amazon Associate I earn from qualifying purchases.');
-    const firstAmazonLinkIndex = articleHtml.indexOf('href="https://www.amazon.com/');
-    assert.ok(statementIndex >= 0 && firstAmazonLinkIndex > statementIndex, `the Associates statement precedes the first Amazon link on ${evidence.path}`);
     assert.ok(!/<(?:script|iframe)\b/iu.test(articleHtml), `the article has no embedded third-party runtime on ${evidence.path}`);
     assert.ok(!/<source\b/iu.test(articleHtml), `the article has no unmirrored responsive-image source on ${evidence.path}`);
-    const externalAnchors = [...articleHtml.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"/giu)];
-    assert.equal(externalAnchors.length, amazonAnchors.length, `Amazon links are the only external anchors in ${evidence.path}`);
-    for (let index = 0; index < amazonAnchors.length; index += 1) {
-      const [anchor, rawHref, rawText] = amazonAnchors[index];
-      const expected = evidence.amazonLinks[index];
-      const href = htmlEntities(rawHref);
-      const text = htmlEntities(rawText.replace(/<[^>]*>/gu, ' ').replace(/\s+/gu, ' ').trim());
-      const readAttribute = (name) => anchor.match(new RegExp(`\\b${name}="([^"]*)"`, 'u'))?.[1] ?? null;
-      assert.equal(href, expected.href, `exact Amazon URL/tag is preserved on ${evidence.path}`);
-      assert.equal(text, expected.text, `paid-link label is preserved on ${evidence.path}`);
-      assert.equal(readAttribute('target'), '_blank', `Amazon link opens in a new tab on ${evidence.path}`);
-      assert.equal(readAttribute('rel'), 'sponsored nofollow noopener noreferrer', `Amazon link rel is exact on ${evidence.path}`);
-      assert.ok(/\bdata-amazon-paid-link(?:=|\s|>)/u.test(anchor), `Amazon paid-link marker is retained on ${evidence.path}`);
-      assert.ok(href.includes('tag=nocharge-20'), `the Associates tag is retained on ${evidence.path}`);
-      setupAmazonHrefs.add(href);
-      setupAmazonAnchorCount += 1;
-    }
   }
-  assert.equal(setupAmazonAnchorCount, 284, 'the migration preserves exactly 284 Amazon link instances');
-  assert.equal(setupAmazonHrefs.size, 109, 'the migration preserves exactly 109 distinct Amazon search URLs');
   for (const setupEntry of setupContent.setupArticleCatalog) {
     const sourceArticle = await setupContent.loadSetupArticle(setupEntry.slug);
     const renderedArticle = prerenderedHtml.get(setupEntry.path);
@@ -414,7 +392,14 @@ try {
 
   const advertisingFooterAnchor = new RegExp('<a[^>]*href="/advertising/"[^>]*>Advertising Disclosure</a>', 'u');
   const disclosureNavigation = site.footerNavigation.find(({ to }) => to === '/advertising/');
-  assert.deepEqual(disclosureNavigation, { label: 'Advertising Disclosure', to: '/advertising/' }, 'footer navigation exposes a clean advertising-disclosure link');
+  // The footer label now renders through the chrome dictionary, but the English
+  // source label and key parity stay pinned so a renamed key cannot silently
+  // change the legal link the disclosure tests below rely on.
+  assert.deepEqual(
+    disclosureNavigation && { label: disclosureNavigation.label, to: disclosureNavigation.to, labelKey: disclosureNavigation.labelKey },
+    { label: 'Advertising Disclosure', to: '/advertising/', labelKey: 'nav.advertising' },
+    'footer navigation exposes a clean advertising-disclosure link',
+  );
   assert.ok(advertisingFooterAnchor.test(advertisingHtml), 'server-rendered legal/footer navigation links to the advertising route');
   assert.ok(advertisingFooterAnchor.test(privacyHtml), 'privacy route retains the same legal/footer navigation link');
   assert.ok(advertisingFooterAnchor.test(termsHtml), 'terms route retains the same legal/footer navigation link');

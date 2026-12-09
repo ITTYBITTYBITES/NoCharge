@@ -141,7 +141,7 @@ const origin = `http://127.0.0.1:${address.port}`;
 
 let browser;
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}), args: ['--no-sandbox'] });
   for (const mode of modes) {
     for (const viewport of viewports) {
       const eventQueue = [...events];
@@ -152,6 +152,9 @@ try {
           colorScheme: mode,
           timezoneId: 'America/New_York',
           reducedMotion: 'reduce',
+          // Phase 1 i18n: the header/seasonal selectors asserted below are found
+          // by their English accessible names, so the chrome language is pinned.
+          locale: 'en-US',
         });
         await stubGa4Network(context);
         await stubAdsterraNetwork(context);
@@ -160,6 +163,7 @@ try {
             localStorage.setItem('nocharge-theme', theme);
             localStorage.setItem('nocharge-seasonal-mode', 'auto');
             localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
+            localStorage.setItem('nocharge-locale', 'en');
           } catch {
             // Page assertions will expose a storage/bootstrap mismatch if blocked.
           }
@@ -450,13 +454,14 @@ try {
 
   // Exercise the independent saved seasonal preference, preview fallbacks,
   // primary-mode independence, and persistence in a real production browser.
-  const preferenceContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark', timezoneId: 'America/New_York', reducedMotion: 'reduce' });
+  const preferenceContext = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: 'dark', timezoneId: 'America/New_York', reducedMotion: 'reduce', locale: 'en-US' });
   await stubGa4Network(preferenceContext);
   await stubAdsterraNetwork(preferenceContext);
   await preferenceContext.addInitScript(() => {
     try {
       if (localStorage.getItem('nocharge-theme') === null) localStorage.setItem('nocharge-theme', 'dark');
       if (localStorage.getItem('nocharge-seasonal-mode') === null) localStorage.setItem('nocharge-seasonal-mode', 'auto');
+      if (localStorage.getItem('nocharge-locale') === null) localStorage.setItem('nocharge-locale', 'en');
     } catch { /* The explicit page assertions below still report the effective state. */ }
   });
   const preferencePage = await preferenceContext.newPage();

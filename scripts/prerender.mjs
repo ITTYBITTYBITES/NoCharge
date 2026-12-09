@@ -3,6 +3,33 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
 
+
+const PHASE3_PATHS = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
+const PHASE3_LOCALES = ['en', 'es', 'zh-Hans', 'ko'];
+const ORIGIN = 'https://nocharge.net';
+
+function stripLocale(routePath) {
+  for (const loc of ['es', 'zh-Hans', 'ko']) {
+    if (routePath === `/${loc}/`) return { locale: loc, basePath: '/' };
+    if (routePath.startsWith(`/${loc}/`)) return { locale: loc, basePath: routePath.slice(loc.length + 1) };
+  }
+  return { locale: 'en', basePath: routePath };
+}
+
+function localizedUrl(basePath, loc) {
+  if (loc === 'en') return `${ORIGIN}${basePath}`;
+  return basePath === '/' ? `${ORIGIN}/${loc}/` : `${ORIGIN}/${loc}${basePath}`;
+}
+
+function buildHreflangTags(basePath) {
+  if (!PHASE3_PATHS.includes(basePath)) return '';
+  const tags = PHASE3_LOCALES.map(
+    (loc) => `<link rel="alternate" hreflang="${loc}" href="${escapeHtml(localizedUrl(basePath, loc))}" />`
+  );
+  tags.push(`<link rel="alternate" hreflang="x-default" href="${escapeHtml(localizedUrl(basePath, 'en'))}" />`);
+  return tags.join('\n    ');
+}
+
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const vite = await createServer({
@@ -43,7 +70,7 @@ try {
     return template;
   };
 
-  const withSEO = (template, seo) => {
+  const withSEO = (template, seo, routePath = seo.canonical?.replace('https://nocharge.net', '') || '/') => {
     const jsonLd = seo.structuredData
       ? JSON.stringify(seo.structuredData).split('<').join(String.fromCharCode(92) + 'u003c')
       : '';
@@ -58,6 +85,14 @@ try {
 
     if (!seo.structuredData) {
       html = html.replace('<script id="structured-data" type="application/ld+json"></script>', '');
+    }
+    const { locale: routeLocale, basePath: routeBasePath } = stripLocale(routePath);
+    if (routeLocale !== 'en') {
+      html = html.replace('<html lang="en">', `<html lang="${routeLocale}" data-locale="${routeLocale}">`);
+    }
+    const hreflangTags = buildHreflangTags(routeBasePath);
+    if (hreflangTags) {
+      html = html.replace('</head>', `    ${hreflangTags}\n  </head>`);
     }
     if (seo.canonical) {
       html = html.replace(
@@ -85,6 +120,20 @@ try {
   // only: `noindex,follow`, canonical to the published record, inline redirect,
   // and deliberately excluded from site.prerenderPages so sitemap/ad inventory
   // keeps describing canonical pages alone.
+  for (const loc of ['es', 'zh-Hans', 'ko']) {
+    for (const basePath of PHASE3_PATHS) {
+      const locPath = basePath === '/' ? `/${loc}/` : `/${loc}${basePath}`;
+      const basePage = site.prerenderPages.find((p) => p.path === basePath);
+      if (!basePage) continue;
+      const locSeo = { ...basePage.seo, canonical: localizedUrl(basePath, loc) };
+      const html = withSEO(templateForRoute(locPath), locSeo, locPath);
+      const outputDir = path.join(dist, locPath.slice(1));
+      await mkdir(outputDir, { recursive: true });
+      await writeFile(path.join(outputDir, 'index.html'), html, 'utf8');
+      console.log(`  prerendered ${locPath}`);
+    }
+  }
+
   for (const aliasPage of site.contentAliasPages) {
     const html = withSEO(templateForRoute(aliasPage.path), aliasPage.seo).replace(
       '<!--app-html-->',
@@ -146,12 +195,36 @@ try {
     'utf8',
   );
 
-  const urls = site.indexablePaths
-    .map((route) => `  <url><loc>${escapeHtml(new URL(route, site.SITE_URL).toString())}</loc></url>`)
+  const allSitemapPaths = [...site.indexablePaths];
+  for (const loc of ['es', 'zh-Hans', 'ko']) {
+    for (const basePath of PHASE3_PATHS) {
+      allSitemapPaths.push(basePath === '/' ? `/${loc}/` : `/${loc}${basePath}`);
+    }
+  }
+  const urls = allSitemapPaths
+    .map((route) => {
+      const url = new URL(route, site.SITE_URL).toString();
+      const { basePath } = stripLocale(route);
+      if (!PHASE3_PATHS.includes(basePath)) {
+        return `  <url><loc>${escapeHtml(url)}</loc></url>`;
+      }
+      const xhtmlLinks = PHASE3_LOCALES.map(
+        (loc) => `    <xhtml:link rel="alternate" hreflang="${loc}" href="${escapeHtml(localizedUrl(basePath, loc))}" />`
+      ).concat([
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(localizedUrl(basePath, 'en'))}" />`
+      ]).join('\n');
+      return `  <url>\n    <loc>${escapeHtml(url)}</loc>\n${xhtmlLinks}\n  </url>`;
+    })
     .join('\n');
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
   await writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
-  console.log(`  generated sitemap.xml (${site.indexablePaths.length} indexable URL${site.indexablePaths.length === 1 ? '' : 's'})`);
+  console.log(`  generated sitemap.xml (${allSitemapPaths.length} indexable URL${allSitemapPaths.length === 1 ? '' : 's'})`);
+  for (const loc of ['es', 'zh-Hans', 'ko']) {
+    const locDir = path.join(dist, loc);
+    await mkdir(locDir, { recursive: true });
+    const header = `# NoCharge (${loc})\n# Localized routes: ${PHASE3_PATHS.map((p) => localizedUrl(p, loc)).join(', ')}\n`;
+    await writeFile(path.join(locDir, 'llms.txt'), header, 'utf8');
+  }
 } finally {
   await vite.close();
 }

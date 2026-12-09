@@ -194,7 +194,7 @@ async function inspectStructuralFallback(page, route, title) {
 }
 
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}), args: ['--no-sandbox'] });
 
   for (const theme of ['light', 'dark']) {
     for (const viewport of viewports) {
@@ -203,6 +203,8 @@ try {
         colorScheme: theme,
         timezoneId: 'America/New_York',
         reducedMotion: 'reduce',
+        // Phase 1 i18n: the seasonal control is found by its English label.
+        locale: 'en-US',
       });
       await stubGa4Network(context);
       await stubAdsterraNetwork(context);
@@ -210,6 +212,7 @@ try {
         try {
           localStorage.setItem('nocharge-theme', selectedTheme);
           localStorage.setItem('nocharge-seasonal-mode', 'auto');
+          localStorage.setItem('nocharge-locale', 'en');
         } catch { /* Assertions below verify the effective preferences. */ }
       }, theme);
       const page = await context.newPage();

@@ -14,7 +14,8 @@ function PrivacyPolicy() {
       <section className="section-spacing" aria-labelledby="privacy-storage-title">
         <SectionHeading id="privacy-storage-title" eyebrow="Your browser" title="Local storage and preferences" />
         <div className="prose">
-          <p>The site uses this browser’s <code>localStorage</code> for interface preferences, analytics consent, and game records: <code>nocharge-theme</code> stores the selected base theme, <code>nocharge-seasonal-mode</code> stores the seasonal-theme preference, and <code>nocharge:consent</code> stores your analytics preference as <code>{'{ status, updatedAt }'}</code>. The key <code>nocharge:arcade-slice-v1</code> stores Twenty Forty-Eight records and Nonogram completion identifiers. Barn Road Chronicles stores Act I progress and the optional call sign in <code>brc_act1_state</code>, and its mute choice in <code>brc_act1_mute</code>. These values are local to the browser profile and are not account records. If browser settings block or clear local storage, a preference or game save may not persist.</p>
+          <p>The site uses this browser’s <code>localStorage</code> for interface preferences, analytics consent, and game records: <code>nocharge-theme</code> stores the selected base theme, <code>nocharge-seasonal-mode</code> stores the seasonal-theme preference, <code>nocharge-locale</code> stores the interface language you choose in the footer language selector, and <code>nocharge:consent</code> stores your analytics preference as <code>{'{ status, updatedAt }'}</code>. The key <code>nocharge:arcade-slice-v1</code> stores Twenty Forty-Eight records and Nonogram completion identifiers. Barn Road Chronicles stores Act I progress and the optional call sign in <code>brc_act1_state</code>, and its mute choice in <code>brc_act1_mute</code>. These values are local to the browser profile and are not account records. If browser settings block or clear local storage, a preference or game save may not persist.</p>
+          <p>The footer language selector changes only the language of the site interface (navigation, buttons, and shared chrome) and saves that choice in <code>nocharge-locale</code>. The site does not read <code>Accept-Language</code> or redirect you to a translated address, articles, guides, and page copy stay in English for now, and clearing the stored key returns the interface to English. Analytics consent defaults are determined separately by region, never by this language choice.</p>
           <p>The Storage Inspector is a user-initiated, read-only tool. After you press its scan button, it lists a narrow set of local-storage key names (excluding <code>nocharge:consent</code>); it does not read stored values or change browser data. Use the footer’s Analytics Settings control or your browser’s site-data controls to manage local preferences. NoCharge does not provide an account-based export or deletion feature because this site has no user accounts or server-side game database.</p>
         </div>
       </section>
@@ -38,9 +39,9 @@ function PrivacyPolicy() {
       </section>
 
       <section className="section-spacing" aria-labelledby="privacy-outbound-title">
-        <SectionHeading id="privacy-outbound-title" eyebrow="Optional links" title="Amazon, Experiences, and other services" />
+        <SectionHeading id="privacy-outbound-title" eyebrow="Optional links" title="Experiences and other services" />
         <div className="prose">
-          <p>Some Quiet Setup articles contain optional Amazon Associates links. They are visibly labeled “(paid link)”; NoCharge may earn a commission from a qualifying purchase. Each link-bearing article includes an Amazon disclosure and the statement “As an Amazon Associate I earn from qualifying purchases.” Selecting a link takes you to Amazon, where Amazon handles the visit, any cookies, checkout, and its own privacy practices. You do not need to buy anything to read Quiet Setup or use the Arcade.</p>
+          <p>Quiet Setup articles are editorial research and do not contain Amazon Associates or affiliate links. You do not need to buy anything to read Quiet Setup or use the Arcade.</p>
           <p><a href="/experiences/">Experiences</a> includes the locally hosted Barn Road Chronicles HTML5 game, plus static Android release showcases and editorial product overviews. The local game loads its scene art and narration from NoCharge and stores its progress in this browser. Its optional itch.io listing, the Android release links, and other publisher destinations are contacted only if you select them. YouTube trailers show a local poster first; the YouTube player is created only after you press its Play button. Once opened, those external services apply their own privacy practices.</p>
         </div>
       </section>
@@ -49,7 +50,7 @@ function PrivacyPolicy() {
         <SectionHeading id="privacy-choices-title" eyebrow="Your choices" title="Clearing data and getting in touch" />
         <div className="prose">
           <p>You can toggle anonymous analytics anytime with the one-click Analytics Settings control in the site footer, clear local theme and consent preferences through your browser’s site-data settings, or block local storage in your browser. The current site has no NoCharge account, cloud game history, or server-side game data to export or delete. Some page-session activity will also disappear when you close or reload the page.</p>
-          <p>The <a href="/contact/">Contact</a> page does not provide a general contact form, support inbox, or privacy-request channel. It lists <a href="mailto:hello@nocharge.net">hello@nocharge.net</a> for accessibility-barrier reports only; no response time is promised. If you choose to email, you decide what information to include and send it through your email provider. For Amazon, the external store, Google Play, itch.io, or YouTube, use the privacy controls and contact information offered by that service.</p>
+          <p>The <a href="/contact/">Contact</a> page does not provide a general contact form, support inbox, or privacy-request channel. It lists <a href="mailto:hello@nocharge.net">hello@nocharge.net</a> for accessibility-barrier reports only; no response time is promised. If you choose to email, you decide what information to include and send it through your email provider. For the external store, Google Play, itch.io, or YouTube, use the privacy controls and contact information offered by that service.</p>
         </div>
       </section>
     </>
@@ -71,7 +72,7 @@ function TermsOfUse() {
         <SectionHeading id="terms-content-title" eyebrow="Editorial content" title="Games, tools, and Quiet Setup" />
         <div className="prose">
           <p>NoCharge games and client-side utilities are provided for general use as described on their pages. They are not a substitute for professional advice or a guarantee of a particular result. Quiet Setup is editorial information; measurements, compatibility, prices, availability, and product details can change. Check the current manufacturer or seller information before making a purchase.</p>
-          <p>Quiet Setup may include optional Amazon Associates links, marked “(paid link).” NoCharge may earn a commission from a qualifying purchase, and no purchase is required to use the site. The advertising disclosure and the relevant article provide the link disclosures.</p>
+          <p>NoCharge does not participate in Amazon Associates or any affiliate link program, and no purchase is required to use the site.</p>
         </div>
       </section>
 

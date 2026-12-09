@@ -86,7 +86,7 @@ const failedResponses = [];
 const externalRequests = [];
 
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}), args: ['--no-sandbox'] });
 
   // Every route gets an isolated browser cache so a previously visited game
   // cannot hide an accidental eager engine request on a different route.
@@ -96,6 +96,8 @@ try {
       viewport: { width: 1440, height: 900 },
       timezoneId: 'UTC',
       serviceWorkers: 'block',
+      // Phase 1 i18n: keep the interface language deterministic.
+      locale: 'en-US',
     });
     // Sandboxed Adsterra banners are stubbed; they are still accounted for and
     // can never be mistaken for an engine chunk or a third-party failure.
