@@ -318,6 +318,12 @@ export type PrintablePaperSize = 'letter' | 'a4';
 
 /** A published, local HTML/SVG sheet with no server-side generation or storage. */
 export interface PrintableItem extends CatalogEntryBase<'printables', 'printable'> {
+  /** Optional authored activity data; legacy sheets retain their original renderer. */
+  sheetData?: {
+    prompts: readonly string[];
+    grid?: readonly (readonly string[])[];
+    answers?: readonly string[];
+  };
   sheetType: PrintableSheetType;
   paperSizes: readonly PrintablePaperSize[];
   orientation: 'portrait';

@@ -7,12 +7,12 @@
  * subscribes to a custom `nocharge:localechange` event plus `storage` events
  * so every mounted subtree re-renders when a visitor changes language.
  *
- * Server rendering always uses the default locale: prerendered HTML ships
- * English chrome and `lang="en"`, and the browser swaps strings after
- * hydration when a stored `nocharge-locale` choice exists.
+ * Server rendering uses the route locale, shared with the first hydration
+ * render through InitialLocaleContext. A stored preference is adopted in a
+ * layout effect after that matching render.
  */
 
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import {
   DEFAULT_LOCALE,
   LOCALES,
@@ -44,6 +44,9 @@ export interface Translator {
   setLocale: (locale: LocaleId) => void;
 }
 
+/** Route locale shared by SSR and the first hydration render. */
+export const InitialLocaleContext = createContext<LocaleId>(DEFAULT_LOCALE);
+
 let warningSuppressed = false;
 
 /** Development-only warning; a preview build must not spam the console. */
@@ -73,15 +76,14 @@ function announce(locale: LocaleId): void {
 }
 
 // `useLayoutEffect` on the client applies a stored locale before the first
-// paint; server rendering (where the hook must produce the English prerender)
-// gets a no-op `useEffect` instead.
+// paint; server rendering gets a no-op `useEffect` instead.
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export function useT(): Translator {
   // The first client render must match the prerendered markup byte for byte, so
-  // hydration always starts from the English source locale. A stored
+  // hydration starts from the same route locale as SSR. A stored
   // `nocharge-locale` choice is adopted in a layout effect, before paint.
-  const [locale, setLocaleState] = useState<LocaleId>(DEFAULT_LOCALE);
+  const [locale, setLocaleState] = useState<LocaleId>(useContext(InitialLocaleContext));
 
   useIsomorphicLayoutEffect(() => {
     const stored = readStoredLocale();

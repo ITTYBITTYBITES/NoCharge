@@ -861,7 +861,7 @@ function collectPublicText(entry: CatalogEntry): string[] {
       if (Array.isArray(section.steps)) text.push(...section.steps);
     }
   } else if (entry.kind === 'printable') {
-    text.push(entry.instructions, entry.sheetType, entry.orientation, ...entry.paperSizes);
+    text.push(entry.instructions, entry.sheetType, entry.orientation, ...entry.paperSizes, ...(entry.sheetData?.prompts ?? []), ...(entry.sheetData?.answers ?? []));
   }
   return text.filter((value): value is string => typeof value === 'string');
 }
@@ -1152,6 +1152,18 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
         issue('invalid-content', 'published printables must support both US Letter and A4 paper sizes.');
       }
       if (printable.orientation !== 'portrait') issue('invalid-content', 'published printables require a supported portrait layout.');
+      if (printable.sheetData) {
+        const { prompts, grid, answers } = printable.sheetData;
+        if (!Array.isArray(prompts) || prompts.length < 2 || prompts.some((prompt) => !nonEmptyString(prompt))) {
+          issue('invalid-content', 'authored printable sheets require at least two non-empty prompts.');
+        }
+        if (grid && (!Array.isArray(grid) || !grid.length || grid.some((row) => !Array.isArray(row) || row.length !== grid[0].length || row.some((cell) => typeof cell !== 'string')))) {
+          issue('invalid-content', 'authored printable grids must be non-empty rectangular string arrays.');
+        }
+        if (printable.answerKeyAvailable !== Boolean(answers?.length) || answers?.some((answer) => !nonEmptyString(answer))) {
+          issue('invalid-content', 'authored printable answer availability must match its non-empty answers.');
+        }
+      }
       if (typeof printable.answerKeyAvailable !== 'boolean') issue('invalid-content', 'published printables must explicitly declare answer-key availability.');
       if (!nonEmptyString(printable.instructions) || printable.instructions.trim().length < 80) {
         issue('invalid-content', 'published printables require substantive on-page instructions.');

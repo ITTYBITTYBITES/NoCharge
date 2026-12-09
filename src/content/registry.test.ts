@@ -161,7 +161,7 @@ equal(rushResult.state.rowsAdded, 1, 'Word Tile Rush raises the grid after an ac
 
 assertValidContentRegistry(contentRegistry);
 equal(contentRegistry.length, getPublishedEntries().length, 'all current registry entries are published');
-const expectedCounts = { arcade: 28, experiences: 5, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length, printables: 15 } as const;
+const expectedCounts = { arcade: 28, experiences: 5, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length, printables: 63 } as const;
 for (const [section, expected] of Object.entries(expectedCounts) as [keyof typeof expectedCounts, number][]) {
   equal(getPublishedBySection(section).length, expected, `${section} has the expected published entry count`);
 }
@@ -564,3 +564,45 @@ truthy(invalidPublishedExposureRejected, 'published selectors fail closed rather
 truthy(validateContentRegistry([null as unknown as CatalogEntry]).some((issue) => issue.code === 'invalid-field'), 'non-object registry records are reported without throwing');
 
 console.log('Content registry tests passed (publication gates, unique word counts, metadata, links, search, and prerender selectors).');
+
+// Every added sheet has distinct content, validated answers, and the shared print contract.
+const authoredSheets = publishedPrintables.filter((entry) => entry.kind === 'printable' && entry.sheetData);
+equal(authoredSheets.length, 48, 'eight authored activities were added to each of six categories');
+equal(new Set(getPublishedEntries().map((entry) => entry.title.toLowerCase())).size, getPublishedEntries().length,
+  'published titles are unique across categories');
+for (const entry of authoredSheets) {
+  if (entry.kind !== 'printable' || !entry.sheetData) continue;
+  const { prompts, grid, answers } = entry.sheetData;
+  truthy(prompts.every((prompt) => prompt.trim().length > 0), `${entry.slug} has non-empty authored prompts`);
+  equal(entry.answerKeyAvailable, Boolean(answers?.length), `${entry.slug} answer-key declaration matches its data`);
+  if (entry.sheetType === 'mini-sudoku' && grid) {
+    const cells = grid.flat().map((value) => Number(value) || 0);
+    let solutions = 0;
+    function solve() {
+      const index = cells.indexOf(0);
+      if (index === -1) { solutions++; return; }
+      const row = Math.floor(index / 4);
+      const col = index % 4;
+      for (let digit = 1; digit <= 4; digit++) {
+        const conflict = cells.some((value, position) => value === digit && (
+          Math.floor(position / 4) === row || position % 4 === col ||
+          Math.floor(Math.floor(position / 4) / 2) === Math.floor(row / 2) && Math.floor(position % 4 / 2) === Math.floor(col / 2)
+        ));
+        if (!conflict) { cells[index] = digit; solve(); cells[index] = 0; }
+      }
+    }
+    solve();
+    equal(solutions, 1, `${entry.slug} has exactly one solution`);
+    const answer = answers![0].replaceAll(' / ', ' ').split(' ');
+    truthy(grid.flat().every((value, index) => !value || value === answer[index]), `${entry.slug} answer preserves every given`);
+    for (let row = 0; row < 4; row++) {
+      equal(new Set(answer.slice(row * 4, row * 4 + 4)).size, 4, `${entry.slug} answer row is valid`);
+      equal(new Set(answer.filter((_, index) => index % 4 === row)).size, 4, `${entry.slug} answer column is valid`);
+    }
+  }
+  if (entry.sheetType === 'cryptogram') {
+    const decoded = [...prompts[0]].map((letter) => /[A-Z]/u.test(letter)
+      ? String.fromCharCode((letter.charCodeAt(0) - 65 + 23) % 26 + 65) : letter).join('');
+    equal(decoded, answers![0], `${entry.slug} decodes to its authored answer`);
+  }
+}

@@ -15,7 +15,7 @@ const routes = [
   ['/discover/', 'Discover the NoCharge library', true],
   ['/search/', 'Search NoCharge', false],
   ['/shop/', 'Shop | NoCharge', false],
-  ['/about/', 'About NoCharge', false],
+  ['/about/', 'About NoCharge', true],
   ['/contact/', 'Contact NoCharge', false],
   ['/advertising/', 'Advertising Disclosure | NoCharge', true],
   ['/privacy/', 'Privacy | NoCharge', true],

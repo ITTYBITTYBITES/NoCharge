@@ -188,6 +188,26 @@ try {
     await page.waitForFunction(() => document.querySelector('.game-fullscreen-toggle')?.textContent === 'Pantalla completa');
     checks += 1;
 
+    // New LTR locales: selector, persistence, prefixed routes and arcade geometry.
+    for (const locale of ['pt-BR', 'hi']) {
+      await page.locator('.site-footer__language-select').selectOption(locale);
+      assert.equal(await page.evaluate(() => localStorage.getItem('nocharge-locale')), locale);
+      for (const route of [`/${locale}/`, `/${locale}/tools/`, `/${locale}/privacy/`, '/arcade/twenty-forty-eight/']) {
+        await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
+        await page.waitForFunction((value) => document.documentElement.lang === value, locale);
+        assert.equal(await page.locator('.primary-nav .nav-link').first().innerText(), locale === 'pt-BR' ? 'Início' : 'होम', `${locale} actually translates navigation`);
+        assert.deepEqual(await collectOverflow(page), [], `${locale} ${route} fits ${viewport.width}px`);
+        assert.deepEqual(await chromeOverflow(page, '.site-footer__language'), [], `${locale} selector fits`);
+        const clipped = await page.locator('.site-footer__language-label, .game-fullscreen-toggle').evaluateAll((nodes) => nodes.filter((node) => node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1).map((node) => node.textContent));
+        assert.deepEqual(clipped, [], `${locale} labels are not clipped`);
+        if (route.startsWith('/arcade/')) {
+          const overlap = await page.evaluate(() => document.querySelector('.arcade-game-stage__label').getBoundingClientRect().right - document.querySelector('.game-fullscreen-toggle').getBoundingClientRect().left);
+          assert.ok(overlap <= 0.5, `${locale} stage controls never overlap`);
+        }
+        checks++;
+      }
+    }
+
     // Consent banner chrome in Spanish (EEA context forces the banner).
     const consentContext = await browser.newContext({
       viewport: { width: viewport.width, height: viewport.height },

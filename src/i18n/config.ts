@@ -6,12 +6,12 @@
  * them, and the one new browser storage key (`nocharge-locale`). It imports
  * nothing, so build scripts and unit-level checks can use it without React.
  *
- * Deliberate Phase 1 limits:
+ * Current scope:
  * - English (`en`) is the source language and the fallback for every missing
- *   key. Prerendered HTML stays `lang="en"` at build time; the browser updates
- *   `document.documentElement.lang` after the visitor picks a language.
+ *   key. Prerendered HTML uses the route locale; the browser applies an explicit
+ *   stored preference after matching hydration.
  * - There is no `Accept-Language` sniffing and no redirect. A visitor lands on
- *   English until they choose otherwise, and a stored choice is honored on the
+ *   their chosen route locale, and a stored choice is honored on the
  *   next visit. Surprise rewrites split crawls and confuse shared devices.
  * - Only UI chrome and game/tool shell strings are translated. Article, guide,
  *   setup, printable, and page body copy stays English until the phase 3
@@ -30,7 +30,7 @@ export const LOCALE_STORAGE_KEY = 'nocharge-locale';
 /** Smallest BCP-47 language tag we accept after normalization. */
 const LOCALE_TAG_PATTERN = /^[a-z]{2,3}(?:-[a-z0-9]{1,8})*$/u;
 
-export type LocaleId = 'en' | 'es' | 'zh-Hans' | 'ko';
+export type LocaleId = 'en' | 'es' | 'zh-Hans' | 'ko' | 'pt-BR' | 'hi';
 
 export interface LocaleDefinition {
   /** Stable id used in dictionaries, storage, and the selector's option value. */
@@ -48,7 +48,7 @@ export interface LocaleDefinition {
    * Simplified. Matching is on the normalized (lowercase) tag.
    */
   readonly aliases?: readonly string[];
-  /** Writing direction. Every phase 1/2 locale is left-to-right. */
+  /** Writing direction. Every supported locale is left-to-right. */
   readonly dir?: 'ltr' | 'rtl';
 }
 
@@ -64,6 +64,8 @@ export const LOCALES: readonly LocaleDefinition[] = Object.freeze([
     dir: 'ltr',
   },
   { id: 'ko', tag: 'ko', label: '한국어', dir: 'ltr' },
+  { id: 'pt-BR', tag: 'pt-BR', label: 'Português (Brasil)', aliases: ['pt'], dir: 'ltr' },
+  { id: 'hi', tag: 'hi', label: 'हिन्दी', dir: 'ltr' },
 ]);
 
 export const SUPPORTED_LOCALES: readonly LocaleId[] = Object.freeze(
@@ -191,7 +193,7 @@ export function applyDocumentLocale(locale: LocaleId): void {
   if (root.dir !== dir) root.dir = dir;
 }
 
-/** Phase 3 allowlist of paths that have dedicated /es/, /zh-Hans/, and /ko/ routes. */
+/** Phase 3 paths with dedicated canonical routes for every prefix locale. */
 export const PHASE3_LOCALIZED_PATHS: readonly string[] = [
   '/',
   '/arcade/',
@@ -202,7 +204,7 @@ export const PHASE3_LOCALIZED_PATHS: readonly string[] = [
   '/terms/',
 ];
 
-export const PHASE3_PREFIX_LOCALES: readonly LocaleId[] = ['es', 'zh-Hans', 'ko'];
+export const PHASE3_PREFIX_LOCALES: readonly LocaleId[] = ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
 
 export function isPhase3LocalizedPath(pathname: string): boolean {
   const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;

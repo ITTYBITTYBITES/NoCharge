@@ -3882,3 +3882,18 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:n
 .guide-table-wrap th, .guide-table-wrap td { text-align: left; padding: .5rem; border: 1px solid currentColor; }
 
 @media (prefers-reduced-motion: no-preference) { .metronome-beat { animation: beat-pulse .2s ease-out; } @keyframes beat-pulse { from { transform: scale(1.08); } to { transform: scale(1); } } }
+
+/* Local OFL font: Hindi shaping must not depend on the device's installed fonts. */
+@font-face {
+  font-family: 'NoCharge Devanagari';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/noto-sans-devanagari.woff2') format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B0A;
+}
+html[lang='hi'] {
+  font-family: 'NoCharge Devanagari', Inter, ui-sans-serif, system-ui, sans-serif;
+}
+html[lang='hi'] :is(button, select, input, textarea) { font-family: inherit; }
+html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-label) { line-height: 1.6; }

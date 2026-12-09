@@ -1,11 +1,54 @@
 # V2 multi-language plan (lightweight)
 
-**Status:** proposal; phase 0 (locale hygiene) shipped 2026-12-09, and phase 1
-part 1 (`src/i18n/` + English/Spanish UI chrome + footer language selector)
-shipped 2026-12-09. Content, game HUDs, tool internals, localized routes, and
-`hreflang` are **not** localized yet; this plan describes a low-overhead way to
-add languages without destabilizing the static build, the advertising contract,
-or the test suite.
+**Status (2026-12-09):** Six LTR interface locales are supported: `en`, `es`,
+`zh-Hans`, `ko`, `pt-BR` (**Português (Brasil)**), and `hi` (**हिन्दी**).
+Chrome and game/tool shell dictionaries have full key and placeholder parity
+(125 chrome keys and 153 tools keys per locale). Article, guide, printable,
+and other editorial body copy remains English; this is not a claim of full
+editorial translation.
+
+### Current localized route contract
+
+- Seven canonical paths are available in every locale: `/`, `/arcade/`,
+  `/tools/`, `/about/`, `/advertising/`, `/privacy/`, and `/terms/`.
+  English is unprefixed; other locales use their exact BCP-47 prefix,
+  including case-sensitive `/pt-BR/` and `/hi/`.
+- `src/i18n/config.ts` defines the locale and path allowlists. `pt` and regional
+  Portuguese tags resolve to `pt-BR`; `hi-IN` resolves to `hi`. Neither locale
+  changes text direction. No Accept-Language sniffing or automatic redirect.
+- The footer selector persists the explicit choice under the unchanged
+  `nocharge-locale` key. SSR and initial hydration share the route locale;
+  a stored preference is adopted before paint. Unprefixed routes remain English
+  at build time. Head bootstrapping also recognizes both new locales.
+- About is indexable in English and every prefixed locale so its sitemap
+  alternates do not point at a noindex source page.
+- Prerendered localized pages contain real content and translated chrome,
+  correct HTML language, a self canonical, six bidirectional language alternates,
+  and English `x-default`. The sitemap repeats these alternates for every
+  localized canonical URL. Each prefixed locale has its own `llms.txt`.
+- The 48 added printable sheets use existing canonical `/printables/:slug/`
+  routes, not untranslated locale-prefixed duplicates. The six category
+  directories and both LLM directories derive their entries from the registry.
+- Hindi uses a self-hosted Noto Sans Devanagari variable font (SIL OFL,
+  `public/fonts/OFL-NotoSansDevanagari.txt`), with generous chrome line height
+  for vowel marks and ascenders; no external font requests are needed.
+- `dist/` stays ignored: build generates the 447-URL sitemap and localized LLM
+  files. The nonlocalized registry has 126 published detail routes and 63
+  printables: Art & Design 10, Learning & Practice 9, Planning & Logs 10,
+  Puzzles & Logic 12, Tabletop & Game Night 12, Words & Language 10.
+
+### Verification
+
+`test:content` enforces six-language dictionary/placeholder parity, canonical
+and hreflang tags, registry/category counts, printable metadata and links.
+`test:i18n-browser` exercises both new locales at 1440×900, 390×844, and
+320×700, including persistence, unclipped controls, and arcade-label overlap.
+`test:printables-browser` covers all 63 sheets at those widths, answer toggles,
+Letter/A4 page sizing, PDF pagination, print-only ad removal, and overflow.
+Existing ad dimensions, 40px arcade banner spacing, storage keys, and game
+rules are unchanged.
+
+The sections below retain the original phased audit and planning context.
 
 ## 1. Audit: what exists today (2026-12-08)
 

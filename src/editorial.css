@@ -561,3 +561,12 @@
   .printable-reading-table thead th { background: #f1f3f0 !important; }
   a { color: inherit !important; text-decoration: none !important; }
 }
+
+/* Authored printable activities use the same paper surface as legacy sheets. */
+.printable-authored-prompts { padding-inline-start: 1.5rem; }
+.printable-authored-prompts li { break-inside: avoid; margin-block: 0.7rem; }
+.printable-response-line { min-height: 1.8rem; border-bottom: 1px solid #777; }
+.printable-authored-prompts p { overflow-wrap: anywhere; }
+
+.printable-authored-sudoku td:nth-child(2) { border-right: 3px solid #222; }
+.printable-authored-sudoku tr:nth-child(2) td { border-bottom: 3px solid #222; }

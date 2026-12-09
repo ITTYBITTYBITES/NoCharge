@@ -1,5 +1,5 @@
-import { PHASE3_PREFIX_LOCALES } from './i18n/config';
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ElementType } from 'react';
+import { stripLocalePrefix, PHASE3_PREFIX_LOCALES } from './i18n/config';
+import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ElementType } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router';
 import type { PageSEO } from './site';
 import { SiteLayout } from './layouts/SiteLayout';
@@ -124,7 +124,7 @@ function normalizePath(pathname: string): string {
 }
 
 export function pageRouteIdForPath(pathname: string): PageRouteId {
-  const route = normalizePath(pathname);
+  const route = normalizePath(stripLocalePrefix(pathname).basePath);
   if (route === '/') return 'home';
   if (route === '/arcade/') return 'arcadeHub';
   if (route === '/experiences/coosjoint/theater/') return 'coosTheater';
@@ -322,7 +322,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Routes>
       <Route path="/" element={page('home')} />
       {PHASE3_PREFIX_LOCALES.map((loc) => (
-        <>
+        <Fragment key={loc}>
           <Route key={`${loc}-home`} path={`/${loc}/`} element={page('home')} />
           <Route key={`${loc}-arcade`} path={`/${loc}/arcade/`} element={page('arcadeHub')} />
           <Route key={`${loc}-tools`} path={`/${loc}/tools/`} element={page('toolsHub')} />
@@ -330,7 +330,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
           <Route key={`${loc}-advertising`} path={`/${loc}/advertising/`} element={page('advertising')} />
           <Route key={`${loc}-privacy`} path={`/${loc}/privacy/`} element={page('privacy')} />
           <Route key={`${loc}-terms`} path={`/${loc}/terms/`} element={page('terms')} />
-        </>
+        </Fragment>
       ))}
       <Route path="/arcade/" element={page('arcadeHub')} />
       <Route path="/experiences/" element={page('experiencesHub')} />

@@ -1,3 +1,5 @@
+import { InitialLocaleContext } from './i18n/useT';
+import { stripLocalePrefix } from './i18n/config';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import { App, pageRouteIdForPath } from './App';
@@ -86,14 +88,16 @@ export async function render(url: string): Promise<string> {
   const pageComponents = await serverPageComponentsFor(pageRouteIdForPath(url), url);
 
   return renderToString(
-    <ThemeProvider>
-      <SeasonalThemeProvider>
-        <ConsentProvider>
-          <StaticRouter basename={normalizedBase} location={location}>
-            <App pageComponents={pageComponents} />
-          </StaticRouter>
-        </ConsentProvider>
-      </SeasonalThemeProvider>
-    </ThemeProvider>,
+    <InitialLocaleContext.Provider value={stripLocalePrefix(url).locale}>
+      <ThemeProvider>
+        <SeasonalThemeProvider>
+          <ConsentProvider>
+            <StaticRouter basename={normalizedBase} location={location}>
+              <App pageComponents={pageComponents} />
+            </StaticRouter>
+          </ConsentProvider>
+        </SeasonalThemeProvider>
+      </ThemeProvider>
+    </InitialLocaleContext.Provider>,
   );
 }
