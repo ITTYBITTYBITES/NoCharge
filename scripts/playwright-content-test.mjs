@@ -391,9 +391,8 @@ try {
           assert.equal(await page.locator('[data-advertising-status="current-v2-adsterra-display"]').count(), 1, 'the advertising page identifies the current Adsterra display configuration');
           await page.getByRole('heading', { name: 'Affiliate activity', exact: true }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-retired-title"]')
-            .getByText('The former non-Amazon affiliate program and its links are no longer used.', { exact: false })
+            .getByText('NoCharge has no active affiliate links, Amazon Associates participation, replacement tracking, or merchant-referral activity.', { exact: false })
             .waitFor({ state: 'visible' });
-          await page.getByText('As an Amazon Associate I earn from qualifying purchases.', { exact: false }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-display-title"]')
             .getByText('NoCharge serves standard display banners through Adsterra', { exact: false })
             .waitFor({ state: 'visible' });
