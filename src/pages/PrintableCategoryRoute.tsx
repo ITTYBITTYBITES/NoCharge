@@ -3,6 +3,7 @@ import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
 import { PageIntro, SectionHeading } from '../components/Primitives';
 import { getPrintableCategoryBySlug } from '../content/printableDiscovery';
+import { foldAsciiCase } from '../lib/localePinning';
 import { NotFoundPage } from './NotFoundPage';
 
 export function PrintableCategoryRoute() {
@@ -15,7 +16,7 @@ export function PrintableCategoryRoute() {
       <PageIntro
         eyebrow={`Printables / ${category.name}`}
         title={category.name}
-        lead={`Browse ${category.entries.length} browser-ready ${category.entries.length === 1 ? 'sheet' : 'sheets'} in ${category.name.toLocaleLowerCase()}. Choose Letter or A4 on a sheet, then print or save a clean PDF from your browser.`}
+        lead={`Browse ${category.entries.length} browser-ready ${category.entries.length === 1 ? 'sheet' : 'sheets'} in ${foldAsciiCase(category.name)}. Choose Letter or A4 on a sheet, then print or save a clean PDF from your browser.`}
         breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: category.name }]}
         status={false}
       />
@@ -23,7 +24,7 @@ export function PrintableCategoryRoute() {
         <SectionHeading
           id="printable-category-directory-title"
           eyebrow="The published sheets"
-          title={`Choose a ${category.name.toLocaleLowerCase()} page.`}
+          title={`Choose a ${foldAsciiCase(category.name)} page.`}
           aside={<span className="catalog-count">{category.entries.length} {category.entries.length === 1 ? 'sheet' : 'sheets'}</span>}
         >
           Each printable is static HTML and vector artwork. The sheet controls run locally; nothing needs an account or a server-side generator.

@@ -26,7 +26,8 @@ assert.equal(catalog.length, 210, 'Quiet Setup feed source has exactly 210 detai
 assert.equal(new Set(catalog.map(({ path: route }) => route)).size, catalog.length, 'Quiet Setup feed paths are unique');
 
 const items = [...catalog]
-  .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.path.localeCompare(right.path))
+  // Pinned to 'en': the feed order must not depend on the build machine locale.
+  .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt, 'en') || left.path.localeCompare(right.path, 'en'))
   .map((article) => {
     const canonicalUrl = new URL(article.path, siteUrl).toString();
     const description = article.description || 'A NoCharge Quiet Setup guide with practical no-purchase checks and stated limitations.';

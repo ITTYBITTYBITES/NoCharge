@@ -273,7 +273,7 @@ try {
     && !barnRoadHtml.includes('/privacy/barn-road-chronicles/')
     && !barnRoadHtml.includes('/terms/barn-road-chronicles/'), 'BRC has no invented product website, Android listing, or app-policy route');
   for (const detail of ['HTML5', 'itch.io', 'five scenes', 'browser save', 'audio preference', 'narration files are served locally', 'same-origin frame', 'future H5 Games Ads candidate']) {
-    assert.ok(htmlEntities(barnRoadHtml).toLocaleLowerCase().includes(detail.toLocaleLowerCase()), `Barn Road Chronicles has source-scoped editorial about ${detail}`);
+    assert.ok(htmlEntities(barnRoadHtml).toLocaleLowerCase('en').includes(detail.toLocaleLowerCase('en')), `Barn Road Chronicles has source-scoped editorial about ${detail}`);
   }
   for (const heading of ['Overview', 'Key Features', 'How Act I Works', 'Platform &amp; Availability', 'FAQ']) {
     assert.ok(barnRoadHtml.includes(heading), `Barn Road Chronicles has prerendered interactive documentation for ${heading}`);

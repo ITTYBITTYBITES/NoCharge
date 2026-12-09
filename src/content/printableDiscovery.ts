@@ -1,5 +1,6 @@
 import { getPublishedBySection } from './registry';
 import type { PublishedPrintableItem } from './schemas';
+import { compareForDisplay, foldAsciiCase } from '../lib/localePinning';
 
 export interface PrintableCategory {
   name: string;
@@ -9,7 +10,7 @@ export interface PrintableCategory {
 }
 
 export function printableCategorySlug(value: string): string {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '');
+  return foldAsciiCase(value.normalize('NFD').replace(/\p{Diacritic}/gu, '')).replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '');
 }
 
 export function getPrintableCategoryPath(category: string): string {
@@ -25,12 +26,12 @@ export function getPrintableCategories(): PrintableCategory[] {
     groups.set(publishedEntry.category, entries);
   }
   return [...groups.entries()]
-    .sort(([left], [right]) => left.localeCompare(right))
+    .sort(([left], [right]) => compareForDisplay(left, right))
     .map(([name, entries]) => ({
       name,
       slug: printableCategorySlug(name),
       path: getPrintableCategoryPath(name),
-      entries: entries.sort((left, right) => left.title.localeCompare(right.title)),
+      entries: entries.sort((left, right) => compareForDisplay(left.title, right.title)),
     }));
 }
 

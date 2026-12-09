@@ -1,8 +1,9 @@
 # V2 multi-language plan (lightweight)
 
-**Status:** proposal. Nothing in V2 is localized today; this plan describes a
-low-overhead way to add languages without destabilizing the static build, the
-advertising contract, or the test suite.
+**Status:** proposal; phase 0 (locale hygiene) shipped 2026-12-09. Nothing
+else in V2 is localized today; this plan describes a low-overhead way to add
+languages without destabilizing the static build, the advertising contract, or
+the test suite.
 
 ## 1. Audit: what exists today (2026-12-08)
 
@@ -16,10 +17,43 @@ language-adjacent pieces that do exist:
 | `<html lang="en">` | `index.html`, every prerendered page | Hard-coded. **Asserted by tests** (`scripts/smoke-test.mjs` checks `lang="en"` on every route). |
 | Ad iframe `<html lang="en">` | `src/integrations/advertising.ts` (`srcDoc`) | Inside the sandboxed creative document only; the ad network owns that content. |
 | Locale sniffing | `src/integrations/consent.ts` | `Intl.Locale(...).region` + `navigator.languages` → EEA/UK/CH consent region. Consent policy, **not** UI language. Test-covered (`de-DE`, `en-US` contexts). |
-| Locale-sensitive string ops | 29 `toLocaleLowerCase()` (no explicit locale) + `localeCompare` in `src/content/registry.ts`, `src/content/printableDiscovery.ts`, `scripts/generate-setup-feed.mjs`, etc. | Build-time normalization/sorting follows the **build machine's** default locale. Works today (CI is `en-US`) but is a latent hazard (Turkish dotless-ı etc.) once builds or contributors run under other locales. |
+| Locale-sensitive string ops | **Phase 0 done (2026-12-09):** every content/build case-fold and collation is pinned through `src/lib/localePinning.ts` (`foldAsciiCase`, `compareForDisplay`, `compareUpdatedAt`), and `scripts/locale-pinning-test.mjs` fails `test:content` if an unpinned `toLocaleLowerCase()` / `toLocaleUpperCase()` / `localeCompare()` reappears. See the audit note below the table. |
 | Diacritic folding | `src/content/printableDiscovery.ts` (NFD + strip diacritics for slugs) | Already the right shape for Spanish/French content slugs. |
 | English-only SEO surface | `sitemap.xml`, `llms.txt`, `llms-full.txt`, OG/meta, JSON-LD | No `hreflang` or locale alternates anywhere. |
 | Verbatim English UI strings | shared arcade bar (`ArcadeGameStage` chrome: **Full screen**), game HUDs (`Phase4CGame` scoreline/handoff/number-pad), filters/search, legal pages | Inline in components; some are **asserted verbatim by tests** (e.g. `"Player 2's Turn. Place your O."` in `scripts/playwright-content-test.mjs`, `"Seasonal theme preference"` in the holiday/asset suites). |
+
+### Phase 0 audit (2026-12-09)
+
+On the base commit there were 34 bare `toLocaleLowerCase()`, 0
+`toLocaleUpperCase()`, and 21 bare `localeCompare()` calls across `src/` and
+`scripts/`. Grouped by role:
+
+| Role | Sites | Pinned as |
+| --- | --- | --- |
+| Slug / id / tag / lookup normalization (build + runtime) | `src/content/registry.ts` (13), `src/content/printableDiscovery.ts` (1), `src/content/toolDiscovery.ts` (2), `src/search/index.ts` (1), `src/site.ts` (2), `src/templates/DetailPageTemplate.tsx` (1), `src/templates/PrintableSheetPage.tsx` (1), `src/templates/SectionLandingTemplate.tsx` (2), `src/pages/ArcadeCategoryRoute.tsx` (1), `src/pages/DiscoverPage.tsx` (1), `src/pages/PrintableCategoryRoute.tsx` (2) | `foldAsciiCase()` → plain `toLowerCase()` (locale-independent by definition; identical output for ASCII keys) |
+| Display / directory sorting | `src/content/registry.ts` (5), `src/content/printableDiscovery.ts` (2), `src/content/toolDiscovery.ts` (2), `src/search/index.ts` (2), `src/templates/SectionLandingTemplate.tsx` (3), `src/pages/DiscoverPage.tsx` (2), `src/theme/holidayCalendar.ts` (1), `index.html` early-bootstrap script (1) | `compareForDisplay()` / `compareUpdatedAt()` → `localeCompare(x, 'en', CONTENT_COLLATION)`, or `localeCompare(x, 'en')` in the dependency-free inline scripts |
+| Wording derived from content labels (user-visible text, not identity) | `src/templates/DetailPageTemplate.tsx` (1), `src/templates/PrintableSheetPage.tsx` (1), `src/templates/SectionLandingTemplate.tsx` (1), `src/pages/PrintableCategoryRoute.tsx` (2), `src/site.ts` (1) | `foldAsciiCase()` — copy stays identical on `en-*` hosts and no longer shifts on `tr`/`lt` hosts |
+| Registry/CI scripts | `scripts/generate-setup-feed.mjs` (2), `scripts/asset-registry-test.mjs` (2), `scripts/experience-shop-test.mjs` (2) | explicit `'en'` argument so feed order and assertions are host-independent |
+| Ad / analytics / environment flags | `src/integrations/advertising.ts` (1), `src/integrations/analytics.ts` (1) | explicit `'en'` argument (ASCII `true` flag and `G-[A-Z0-9]+` id) |
+| Interactive modules (client-only) | `src/modules/arcade/TicTacToe.tsx` (1), `src/modules/tools/GameFinder.tsx` (3), `src/modules/tools/SessionPlanner.tsx` (1), `src/modules/tools/StorageInspector.tsx` (1) | `foldAsciiCase()` / `compareForDisplay()` |
+
+Intentionally **not** touched:
+
+- `src/integrations/consent.ts` — `region.toUpperCase()` (and the regex-captured
+  fallback) operate on a whitespace-trimmed ASCII region subtag. The default
+  locale cannot change the result, and the file is pure ASCII, so pinning would
+  add noise to consent policy that tests cover end to end.
+- `src/modules/arcade/phase4c-engines.ts` — nine `toLowerCase()`/
+  `toUpperCase()` calls on the ASCII piece markers `r`/`b`/`R`/`B`. Plain
+  `toLowerCase()` is already locale-independent; these modules are lazy,
+  client-only chunks and never participate in prerendering or normalization.
+- `localeCompare` in the Playwright suites' luminance/route-set sorts: numbers
+  only, or default string comparison that is not locale-sensitive.
+
+Verification: `en-US` and `tr_TR.UTF-8` builds produce identical prerendered
+HTML (only inline-script locale argument and content-hashed chunk names differ),
+and `sitemap.xml`, `llms.txt`, `llms-full.txt`, `public/setup/feed.xml` are
+byte-identical to the pre-change build.
 
 ## 2. Principles
 
@@ -105,8 +139,10 @@ src/i18n/
 
 ## 7. Phased rollout
 
-0. **Hygiene (half a day):** pin the build-time string ops to `'en'`; no
-   behavior change. Unblocks everything else.
+0. **Hygiene — shipped 2026-12-09:** pinned the build-time and content-facing
+   string ops to `'en'` (see the phase 0 audit above). No behavior change under
+   `en-US`; a non-`en` host locale can no longer reorder or re-key published
+   content. Guarded by `scripts/locale-pinning-test.mjs` inside `test:content`.
 1. **UI chrome (1–2 days per locale):** `src/i18n/` + `useT` + dictionaries for
    header/footer/arcade bar/consent UI + footer language selector +
    `nocharge-locale` storage key + Privacy disclosure + test updates above.

@@ -20,7 +20,8 @@ export const DEFAULT_GA_MEASUREMENT_ID = 'G-GYQ8TEM6DS';
 
 export function resolveGaMeasurementId(rawId?: string): string {
   const trimmed = rawId?.trim() ?? '';
-  return /^G-[A-Z0-9]+$/iu.test(trimmed) ? trimmed.toUpperCase() : DEFAULT_GA_MEASUREMENT_ID;
+  // Measurement ids are ASCII (`G-` + A-Z0-9); fold them locale-independently.
+  return /^G-[A-Z0-9]+$/iu.test(trimmed) ? trimmed.toLocaleUpperCase('en') : DEFAULT_GA_MEASUREMENT_ID;
 }
 
 export const GA_MEASUREMENT_ID = resolveGaMeasurementId(import.meta.env?.VITE_GA_ID);

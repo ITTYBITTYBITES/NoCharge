@@ -9,7 +9,7 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test:calendar": "node scripts/holiday-calendar-test.mjs",
-    "test:content": "node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs",
+    "test:content": "node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs && node scripts/locale-pinning-test.mjs",
     "test:assets": "node scripts/asset-registry-test.mjs",
     "test:assets-browser": "node scripts/playwright-asset-test.mjs",
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",
@@ -31,7 +31,8 @@
     "test:vertical-slice": "node scripts/vertical-slice-test.mjs",
     "test": "node scripts/run-verification.mjs",
     "test:edge-headers": "node scripts/check-edge-headers.mjs",
-    "test:edge-headers-unit": "node scripts/edge-header-test.mjs"
+    "test:edge-headers-unit": "node scripts/edge-header-test.mjs",
+    "test:locale-pinning": "node scripts/locale-pinning-test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

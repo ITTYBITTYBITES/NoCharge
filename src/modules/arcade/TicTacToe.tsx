@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { foldAsciiCase } from '../../lib/localePinning';
 
 const MAX_ROUNDS = 5;
 const WINS_TO_MATCH = 3;
@@ -211,7 +212,7 @@ export default function TicTacToe() {
       <div className={`tic-tac-toe-grid tic-tac-toe-grid--${size}`} role="group" aria-label={`${size} by ${size} Tic-Tac-Toe board`}>
         {board.map((cell, index) => (
           <button
-            className={`tic-tac-toe-cell${cell ? ` is-${cell.toLocaleLowerCase()}` : ''}`}
+            className={`tic-tac-toe-cell${cell ? ` is-${foldAsciiCase(cell)}` : ''}`}
             key={index}
             ref={(element) => { cellRefs.current[index] = element; }}
             type="button"

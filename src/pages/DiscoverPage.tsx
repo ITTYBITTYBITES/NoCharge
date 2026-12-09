@@ -6,6 +6,7 @@ import { DestinationGlyph } from '../components/Icons';
 import { EmptyState, PageIntro, SectionHeading } from '../components/Primitives';
 import { CONTENT_SECTIONS } from '../content/sections';
 import { getFacets, getPublishedEntries } from '../content/registry';
+import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
 
 export function DiscoverPage() {
   const entries = getPublishedEntries();
@@ -18,11 +19,11 @@ export function DiscoverPage() {
   const visibleEntries = useMemo(() => entries
     .filter((entry) => section === 'all' || entry.section === section)
     .filter((entry) => category === 'all' || entry.category === category)
-    .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => entryTag.toLocaleLowerCase() === tag.toLocaleLowerCase()))
+    .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => foldAsciiCase(entryTag) === foldAsciiCase(tag)))
     .filter((entry) => !featuredOnly || entry.featured)
     .sort((left, right) => Number(right.featured) - Number(left.featured)
-      || right.updatedAt.localeCompare(left.updatedAt)
-      || left.title.localeCompare(right.title)),
+      || compareUpdatedAt(right.updatedAt, left.updatedAt)
+      || compareForDisplay(left.title, right.title)),
   [entries, section, category, tag, featuredOnly]);
 
   const clearFilters = () => {

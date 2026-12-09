@@ -171,8 +171,8 @@ try {
   const assignedToolIcons = contentRegistry
     .filter((entry) => entry.kind === 'tool' && typeof entry.assetIconId === 'string')
     .map((entry) => [entry.slug, entry.assetIconId])
-    .sort(([a], [b]) => a.localeCompare(b));
-  assert.deepEqual(assignedToolIcons, [...expectedToolIcons].sort(([a], [b]) => a.localeCompare(b)), 'only the ten mapped Phase 3B tools receive Batch 02 icons in their manifest-backed card/detail slots');
+    .sort(([a], [b]) => a.localeCompare(b, 'en'));
+  assert.deepEqual(assignedToolIcons, [...expectedToolIcons].sort(([a], [b]) => a.localeCompare(b, 'en')), 'only the ten mapped Phase 3B tools receive Batch 02 icons in their manifest-backed card/detail slots');
   assert.ok(contentRegistry.filter((entry) => entry.kind === 'arcade').every((entry) => !entry.assetIconId), 'no Arcade game receives a Batch 02 entry icon');
   for (const [slug, iconId] of expectedToolIcons) {
     const asset = approvedAssetIcons[iconId];

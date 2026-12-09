@@ -119,7 +119,7 @@
             || b.event.priority - a.event.priority
             || (dayNumber(a.window.end) - dayNumber(a.window.start)) - (dayNumber(b.window.end) - dayNumber(b.window.start))
             || Math.abs(target - dayNumber(a.window.anchor)) - Math.abs(target - dayNumber(b.window.anchor))
-            || a.event.id.localeCompare(b.event.id));
+            || a.event.id.localeCompare(b.event.id, 'en'));
           return matches[0]?.event ?? null;
         };
 

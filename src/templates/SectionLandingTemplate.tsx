@@ -8,6 +8,7 @@ import { getSectionDefinition } from '../content/sections';
 import { getPublishedBySection } from '../content/registry';
 import type { ContentSection } from '../content/schemas';
 import { getToolGroups, toolHubFaq } from '../content/toolDiscovery';
+import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
 
 const FLAGSHIP_GAME_SLUGS = ['sudoku-9x9', 'nonogram', 'minesweeper', 'word-search', 'freecell'] as const;
 
@@ -34,8 +35,8 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   const definition = getSectionDefinition(section);
   const entries = getPublishedBySection(section);
   const directoryAdSlot = directoryAdSlots[section];
-  const categories = [...new Set(entries.map((entry) => entry.category))].sort((a, b) => a.localeCompare(b));
-  const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort((a, b) => a.localeCompare(b));
+  const categories = [...new Set(entries.map((entry) => entry.category))].sort(compareForDisplay);
+  const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay);
   const [category, setCategory] = useState(initialCategory ?? 'all');
   const [tag, setTag] = useState('all');
   const [sort, setSort] = useState<SortOrder>('featured');
@@ -57,11 +58,11 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
 
   const visibleEntries = useMemo(() => entries
     .filter((entry) => category === 'all' || entry.category === category)
-    .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => entryTag.toLocaleLowerCase() === tag.toLocaleLowerCase()))
+    .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => foldAsciiCase(entryTag) === foldAsciiCase(tag)))
     .sort((left, right) => {
       if (sort === 'featured' && left.featured !== right.featured) return left.featured ? -1 : 1;
-      if (sort === 'newest' && left.updatedAt !== right.updatedAt) return right.updatedAt.localeCompare(left.updatedAt);
-      return left.title.localeCompare(right.title);
+      if (sort === 'newest' && left.updatedAt !== right.updatedAt) return compareUpdatedAt(right.updatedAt, left.updatedAt);
+      return compareForDisplay(left.title, right.title);
     }), [entries, category, tag, sort]);
 
   const resetFilters = () => {
@@ -189,7 +190,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
         <SectionHeading
           id="directory-title"
           eyebrow={isExperiences ? 'Apps, releases, and local play' : 'Published library'}
-          title={isExperiences ? 'Explore the Experience library.' : `Browse ${definition.title.toLocaleLowerCase()}.`}
+          title={isExperiences ? 'Explore the Experience library.' : `Browse ${foldAsciiCase(definition.title)}.`}
           aside={<span className="catalog-count">{entries.length} published {entries.length === 1 ? 'entry' : 'entries'}</span>}
         >
           {isExperiences

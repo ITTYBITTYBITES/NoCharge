@@ -2,9 +2,10 @@ import { useParams } from 'react-router';
 import { getPublishedBySection } from '../content/registry';
 import { SectionLandingTemplate } from '../templates/SectionLandingTemplate';
 import { NotFoundPage } from './NotFoundPage';
+import { foldAsciiCase } from '../lib/localePinning';
 
 function categorySlug(value: string): string {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '');
+  return foldAsciiCase(value.normalize('NFD').replace(/\p{Diacritic}/gu, '')).replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '');
 }
 
 export function ArcadeCategoryRoute() {

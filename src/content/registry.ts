@@ -19,6 +19,7 @@ import { printableEntries } from './printables';
 import { newToolEntries } from './new-tools';
 import { phase3bToolEntries } from './phase3b-tools';
 import { applicationIdentityAssets } from '../assets/applicationIdentityRegistry';
+import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
 
 export type {
   ArcadeBreakEvent,
@@ -787,9 +788,7 @@ export function countUniqueProseWords(prose: readonly string[]): number {
     if (!nonEmptyString(block)) continue;
     const sentences = block.match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/gu) ?? [block];
     for (const sentence of sentences) {
-      const normalized = sentence
-        .normalize('NFKC')
-        .toLocaleLowerCase()
+      const normalized = foldAsciiCase(sentence.normalize('NFKC'))
         .replace(/[’‘]/gu, "'")
         .replace(/[^\p{Letter}\p{Number}']+/gu, ' ')
         .trim();
@@ -892,7 +891,7 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
   if (!Array.isArray(candidate.tags) || candidate.tags.length === 0 || candidate.tags.some((tag) => !nonEmptyString(tag))) {
     issue('invalid-field', 'tags must contain at least one non-empty string.');
   } else {
-    const normalizedTags = candidate.tags.map((tag) => tag.trim().toLocaleLowerCase());
+    const normalizedTags = candidate.tags.map((tag) => foldAsciiCase(tag.trim()));
     if (new Set(normalizedTags).size !== normalizedTags.length) issue('invalid-field', 'tags must not contain duplicates.');
   }
   if (typeof candidate.featured !== 'boolean') issue('invalid-field', 'featured must be an explicit boolean.');
@@ -908,7 +907,7 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
   if (candidate.relatedSlugs !== undefined) {
     if (!Array.isArray(candidate.relatedSlugs) || candidate.relatedSlugs.some((slug: unknown) => !nonEmptyString(slug) || !SLUG_PATTERN.test(slug))) {
       issue('invalid-related-link', 'relatedSlugs must be an array of valid lowercase content slugs.');
-    } else if (new Set(candidate.relatedSlugs.map((slug) => slug.toLocaleLowerCase())).size !== candidate.relatedSlugs.length) {
+    } else if (new Set(candidate.relatedSlugs.map((slug) => foldAsciiCase(slug))).size !== candidate.relatedSlugs.length) {
       issue('invalid-related-link', 'relatedSlugs must not contain duplicates.');
     }
   }
@@ -1120,7 +1119,7 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
         }
         const section = sectionValue as { heading?: unknown; paragraphs?: unknown; steps?: unknown };
         const heading = nonEmptyString(section.heading) ? section.heading : 'Untitled';
-        const normalizedHeading = heading.trim().toLocaleLowerCase();
+        const normalizedHeading = foldAsciiCase(heading.trim());
         if (candidate.status === 'published') {
           if (!nonEmptyString(section.heading) || !Array.isArray(section.paragraphs) || section.paragraphs.length === 0
             || section.paragraphs.some((paragraph: unknown) => !nonEmptyString(paragraph) || paragraph.trim().length < 80)) {
@@ -1181,8 +1180,8 @@ export function validateContentRegistry(entries: readonly CatalogEntry[]): Regis
   const publishedSeoDescriptions = new Map<string, CatalogEntry>();
   for (const entry of entries) {
     if (!entry || typeof entry !== 'object') continue;
-    const normalizedId = nonEmptyString(entry.id) ? entry.id.trim().toLocaleLowerCase() : '';
-    const normalizedSlug = nonEmptyString(entry.slug) ? entry.slug.trim().toLocaleLowerCase() : '';
+    const normalizedId = nonEmptyString(entry.id) ? foldAsciiCase(entry.id.trim()) : '';
+    const normalizedSlug = nonEmptyString(entry.slug) ? foldAsciiCase(entry.slug.trim()) : '';
     if (normalizedId && ids.has(normalizedId)) {
       issues.push({ code: 'duplicate-id', message: `duplicate content id “${entry.id}”.`, entryId: entry.id, slug: entry.slug });
     } else if (normalizedId) ids.set(normalizedId, entry);
@@ -1192,10 +1191,10 @@ export function validateContentRegistry(entries: readonly CatalogEntry[]): Regis
 
     if (entry.status !== 'published' || !entry.seo) continue;
     const normalizedTitle = nonEmptyString(entry.seo.title)
-      ? entry.seo.title.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLocaleLowerCase()
+      ? foldAsciiCase(entry.seo.title.normalize('NFKC').replace(/\s+/gu, ' ').trim())
       : '';
     const normalizedDescription = nonEmptyString(entry.seo.description)
-      ? entry.seo.description.normalize('NFKC').replace(/\s+/gu, ' ').trim().toLocaleLowerCase()
+      ? foldAsciiCase(entry.seo.description.normalize('NFKC').replace(/\s+/gu, ' ').trim())
       : '';
     if (normalizedTitle && publishedSeoTitles.has(normalizedTitle)) {
       issues.push({ code: 'duplicate-seo-title', message: `duplicate published SEO title “${entry.seo.title}”.`, entryId: entry.id, slug: entry.slug });
@@ -1209,7 +1208,7 @@ export function validateContentRegistry(entries: readonly CatalogEntry[]): Regis
     if (!entry || typeof entry !== 'object' || !Array.isArray(entry.relatedSlugs)) continue;
     for (const relatedSlug of entry.relatedSlugs) {
       if (!nonEmptyString(relatedSlug)) continue;
-      const target = slugs.get(relatedSlug.trim().toLocaleLowerCase());
+      const target = slugs.get(foldAsciiCase(relatedSlug.trim()));
       if (!target) {
         issues.push({ code: 'invalid-related-link', message: `related slug “${relatedSlug}” does not resolve to a registry entry.`, entryId: entry.id, slug: entry.slug });
         continue;
@@ -1227,7 +1226,7 @@ export function validateContentRegistry(entries: readonly CatalogEntry[]): Regis
           issues.push({ code: 'invalid-related-link', message: `published ${entry.kind} “${entry.slug}” may relate only to ${allowed}.`, entryId: entry.id, slug: entry.slug });
         }
       }
-      if (nonEmptyString(entry.slug) && entry.slug.toLocaleLowerCase() === relatedSlug.trim().toLocaleLowerCase()) {
+      if (nonEmptyString(entry.slug) && foldAsciiCase(entry.slug) === foldAsciiCase(relatedSlug.trim())) {
         issues.push({ code: 'invalid-related-link', message: `entry “${entry.slug}” cannot link to itself.`, entryId: entry.id, slug: entry.slug });
       }
     }
@@ -1260,7 +1259,7 @@ export function getPublishedBySlug(
   slug: string,
   entries: readonly CatalogEntry[] = contentRegistry,
 ): PublishedCatalogEntry | undefined {
-  const normalizedSlug = slug.trim().toLocaleLowerCase();
+  const normalizedSlug = foldAsciiCase(slug.trim());
   return getPublishedBySection(section, entries).find((entry) => entry.slug === normalizedSlug);
 }
 
@@ -1270,7 +1269,7 @@ export function getFeaturedEntries(
 ): PublishedCatalogEntry[] {
   return getPublishedEntries(entries)
     .filter((entry) => entry.featured && (!section || entry.section === section))
-    .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt) || left.title.localeCompare(right.title));
+    .sort((left, right) => compareUpdatedAt(right.updatedAt, left.updatedAt) || compareForDisplay(left.title, right.title));
 }
 
 export function getRelatedEntries(
@@ -1286,18 +1285,18 @@ export function getRelatedEntries(
       .filter((candidate): candidate is PublishedCatalogEntry => candidate !== undefined && candidate.id !== entry.id)
       .slice(0, limit);
   }
-  const targetTags = new Set(entry.tags.map((tag) => tag.toLocaleLowerCase()));
+  const targetTags = new Set(entry.tags.map((tag) => foldAsciiCase(tag)));
   return getPublishedEntries(entries)
     .filter((candidate) => candidate.id !== entry.id && candidate.slug !== entry.slug)
     .map((candidate) => {
-      const sharedTags = candidate.tags.filter((tag) => targetTags.has(tag.toLocaleLowerCase())).length;
+      const sharedTags = candidate.tags.filter((tag) => targetTags.has(foldAsciiCase(tag))).length;
       const score = sharedTags * 4 + (candidate.category === entry.category ? 2 : 0) + (candidate.section === entry.section ? 1 : 0) + (candidate.featured ? 0.5 : 0);
       return { candidate, score };
     })
     .filter(({ score }) => score > 0)
     .sort((left, right) => right.score - left.score
-      || right.candidate.updatedAt.localeCompare(left.candidate.updatedAt)
-      || left.candidate.title.localeCompare(right.candidate.title))
+      || compareUpdatedAt(right.candidate.updatedAt, left.candidate.updatedAt)
+      || compareForDisplay(left.candidate.title, right.candidate.title))
     .slice(0, limit)
     .map(({ candidate }) => candidate);
 }
@@ -1316,8 +1315,8 @@ export function getFacets(entries: readonly CatalogEntry[] = contentRegistry): C
       label: section.title,
       count: published.filter((entry) => entry.section === section.id).length,
     })).filter((section) => section.count > 0),
-    categories: [...new Set(published.map((entry) => entry.category))].sort((a, b) => a.localeCompare(b)),
-    tags: [...new Set(published.flatMap((entry) => [...entry.tags]))].sort((a, b) => a.localeCompare(b)),
+    categories: [...new Set(published.map((entry) => entry.category))].sort(compareForDisplay),
+    tags: [...new Set(published.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay),
   };
 }
 
