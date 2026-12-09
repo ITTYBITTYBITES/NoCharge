@@ -1,6 +1,6 @@
 # NoCharge V2
 
-The React + Vite + TypeScript static site for nocharge.net. Production builds pre-render the public routes and generate a sitemap and GitHub Pages 404 page. Analytics is consent-gated, and display banners are served by Adsterra inside strict sandboxed frames.
+The React + Vite + TypeScript static site for nocharge.net. Production builds pre-render the public routes and generate a sitemap and GitHub Pages 404 page. Analytics is consent-gated (GA4), display banners are served by Adsterra inside strict sandboxed frames, and the site includes printable activity sheets designed for ad-free printing.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-The development server binds to `0.0.0.0` for the workspace live preview. `npm run build` type-checks, bundles the client, and statically renders the public routes. `npm test` runs the project verification suites.
+The development server binds to `0.0.0.0` for the workspace live preview. `npm run build` type-checks, generates the Quiet Setup feed, bundles the client, and statically renders the public routes. `npm test` runs the full project verification suites (static checks plus the Playwright browser suites).
 
 ### Windows one-click setup
 
@@ -18,74 +18,115 @@ Install Node.js 24 LTS once, extract the workspace, and double-click [`Start-NoC
 ## Routes
 
 - `/` — Home
-- `/arcade/` — Arcade
-- `/experiences/` — App Experiences, with ITTYBITTYBITES product websites and in-browser experiences
-- `/tools/` — Tools
-- `/guides/` — Guides
-- `/discover/` — Discover
+- `/arcade/` — Arcade hub; `/arcade/:slug/` and `/arcade/categories/:slug/` — gated game and game-category templates
+- `/experiences/` — App Experiences (ITTYBITTYBITES products and in-browser experiences); `/experiences/:slug/` — gated experience template; `/experiences/coosjoint/theater/` — Coo's Joint animated theater
+- `/tools/` — Tools; `/tools/:slug/` — gated tool template; `/tools/:slug/embed/` — ad-free embeddable variant (permitted to be framed by external sites)
+- `/guides/` — Guides; `/guides/:slug/` — gated guide template
+- `/printables/` — Printables hub; `/printables/categories/:slug/` — six category directories; `/printables/:slug/` — 15 printable sheet pages (Letter/A4 print CSS, ad-free in print)
+- `/articles/` — editorial articles hub; `/articles/:slug/` — article detail
+- `/setup/` — Quiet Setup hub; `/setup/:slug/` — Quiet Setup detail (`/setup/feed.xml` is the generated RSS feed)
+- `/discover/` — Discover directory with filters
+- `/search/` — Search page
 - `/shop/` — hidden, `noindex` Shop route; no store destination is active
 - `/shop/:brandSlug/` — gated individual brand/store landing page; only complete, published records are built
-- `/arcade/:slug/` and `/arcade/categories/:slug/` — gated game and game-category templates
-- `/experiences/:slug/` — gated app-experience template
-- `/tools/:slug/` — gated tool template
-- `/guides/:slug/` — gated article template
-- `/discover/collections/:slug/` — gated collection template
-- `/about/` — About
-- `/contact/` — limited accessibility-barrier reporting details
-- `/privacy/` — current NoCharge website privacy policy
-- `/terms/` — current NoCharge website terms
+- `/about/` — About; `/contact/` — limited accessibility-barrier reporting details; `/advertising/` — advertising and affiliate disclosure
+- `/privacy/`, `/terms/` — current website privacy policy and terms; `/privacy/:appSlug/`, `/terms/:appSlug/` — app-specific legal pages
+- Legacy alias paths redirect to their canonical V2 routes (noindex stubs)
 - `404.html` — GitHub Pages not-found page
 
-All public pages have page-specific titles and descriptions, canonical/OG metadata, and robots directives. The homepage is indexable; empty destination/support pages and the 404 page are `noindex`. The generated sitemap lists only indexable pages. The homepage has minimal WebSite JSON-LD; no content schema is emitted for empty pages.
+All public pages have page-specific titles and descriptions, canonical/OG metadata, and robots directives. The homepage is indexable; empty destination/support pages and the 404 page are `noindex`. The generated sitemap lists only indexable pages (363 URLs). The homepage has minimal WebSite JSON-LD; no content schema is emitted for empty pages. `public/llms.txt` and `public/llms-full.txt` describe the site for AI/consumer crawlers.
 
 ## Static output and GitHub Pages
 
 The production build writes `dist/index.html`, route-specific `dist/<route>/index.html` documents, `dist/404.html`, `dist/robots.txt`, a generated `dist/sitemap.xml`, and GitHub Pages’ `.nojekyll` marker. The route HTML contains server-rendered page content before client hydration; JavaScript is not required to see page copy or navigation.
 
-`SITE_URL` in `src/site.ts` is set to `https://nocharge.net` for canonical URLs and the sitemap. Vite uses `/` by default, which is correct for a custom/root domain. For a GitHub Pages project path, set `VITE_BASE_PATH=/repository-name/` at build time; client routing and pre-rendered links use that base. GitHub Pages builds and deploys `dist/` from `main`; the custom domain is retained in `public/CNAME`.
+`SITE_URL` in `src/site.ts` is set to `https://nocharge.net` for canonical URLs and the sitemap. Vite uses `/` by default, which is correct for a custom/root domain. For a GitHub Pages project path, set `VITE_BASE_PATH=/repository-name/` at build time; client routing and pre-rendered links use that base. GitHub Pages builds and deploys `dist/` from `main` (`.github/workflows/deploy.yml`); the custom domain is retained in `public/CNAME`. A scheduled workflow (`.github/workflows/production-uptime.yml`) probes the public endpoints every 15 minutes.
 
 ## Content templates and publishing gate
 
-`src/templates/ContentTemplates.tsx` contains reusable templates for game details, game categories, app experiences, individual tools, guides/articles, collections, and brand storefronts. Published Arcade, Experience, Tool, and Guide records are typed and publication-gated in `src/content/registry.ts`; only published, validated records produce public detail routes and sitemap entries. ITTYBITTYBITES external app websites use their separate product directory and do not alter those content records.
+`src/templates/` contains the reusable templates: catalog detail pages (`DetailPageTemplate.tsx`, `ContentTemplates.tsx`), printable sheets (`PrintableSheetPage.tsx`), section landings, and experience showcases/mini-sites. Published Arcade, Experience, Tool, Guide, and Printable records are typed (`src/content/schemas.ts`) and publication-gated in `src/content/registry.ts`; only published, validated records produce public detail routes and sitemap entries. Editorial articles and Quiet Setup guides live in `src/content/articles/` and `src/content/setup/` and are rendered as trusted content HTML. ITTYBITTYBITES external app websites use their separate product directory (`src/content/experienceProducts.ts`) and do not alter those content records.
+
+## Printables
+
+`/printables/` publishes 15 printable sheets across six categories (`art-design`, `learning-practice`, `planning-logs`, `puzzles-logic`, `tabletop-game-night`, `words-language`) plus two printable-support guides. The pipeline is zero-backend: pages print directly from the browser with Letter/A4 `@page` CSS and an optional answer-key page break. Print CSS hides every ad slot on printed output. Ad slots on printable routes reuse only the four approved Adsterra units (see `docs/ADVERTISING_STATE.md`).
 
 ## Shop and independent storefronts
 
-`/shop/` is a central directory scaffold. `src/integrations/storefronts.ts` is the per-brand configuration point: each future entry has its own internal slug, Square Online destination URL, optional NoCharge subdomain alias (for example `witness.nocharge.net` or `coos.nocharge.net`), publication status, and SEO metadata. The registry is empty. Published brand landing pages are pre-rendered only when required metadata and real introductory copy are present. The `nochargeSubdomain` field is an architectural placeholder only; no domain or DNS is configured.
+`/shop/` is a central directory scaffold. `src/integrations/storefronts.ts` is the per-brand configuration point: each future entry has its own internal slug, Square Online destination URL, optional NoCharge subdomain alias, publication status, and SEO metadata. The registry is empty. Published brand landing pages are pre-rendered only when required metadata and real introductory copy are present. The `nochargeSubdomain` field is an architectural placeholder only; no domain or DNS is configured. Legacy app subdomains (`coosjoint.nocharge.net`, `witness.nocharge.net`, and the rest) consolidate to canonical `/experiences/{slug}/` URLs.
 
-Square Online is expected to own products, inventory, cart, checkout, payments, and orders. NoCharge only prepares the outbound-link seam. Outbound clicks are typed in `src/integrations/analytics.ts`; analytics currently has no adapter and sends nothing. Privacy and Terms scaffolds explicitly require finalized language about independently operated external storefronts before launch.
+Square Online is expected to own products, inventory, cart, checkout, payments, and orders. NoCharge only prepares the outbound-link seam. Outbound clicks are typed in `src/integrations/analytics.ts`. Privacy and Terms scaffolds explicitly require finalized language about independently operated external storefronts before launch.
 
 ## ITTYBITTYBITES application directory
 
-`/experiences/` includes the locally hosted Barn Road Chronicles: Act 1 HTML5 game, two static Android release showcases, and two editorial product overviews. Its separate ITTYBITTYBITES product directory lives in `src/content/experienceProducts.ts` and groups four Android destinations under Games & Interactive Releases and Practical Utilities: `coosjoint.nocharge.net`, `twosecondwitness.nocharge.net`, `profivue.nocharge.net`, and `rideside.nocharge.net`. Those publisher sites are optional HTTPS destinations—not Square Online storefronts—and are never added to `src/integrations/storefronts.ts`. The Shop route, storefront registry, and external-commerce boundary remain separate. BRC’s supplied Act I game assets live under `public/experiences/barn-road-chronicles/game/`; its itch.io listing is an optional outbound link, and no ad frame is placed inside the game's play area.
+`/experiences/` includes the locally hosted Barn Road Chronicles: Act 1 HTML5 game, the Coo's Joint animated theater, two static Android release showcases, and two editorial product overviews. Its separate ITTYBITTYBITES product directory lives in `src/content/experienceProducts.ts` and groups four Android destinations under Games & Interactive Releases and Practical Utilities. Those publisher sites are optional HTTPS destinations—not Square Online storefronts—and are never added to `src/integrations/storefronts.ts`. The Shop route, storefront registry, and external-commerce boundary remain separate. BRC’s supplied Act I game assets live under `public/experiences/barn-road-chronicles/game/`; its itch.io listing is an optional outbound link, and no ad frame is placed inside the game's play area. The Coo's Joint experience documents the official Facebook page and `cooze joint` / `coozejoint` spelling variants for entity consistency (see `docs/GEO_ENTITY_SEO_AUDIT.md`).
 
-## Future integrations
+## Integrations
 
-- `src/integrations/analytics.ts` — typed no-op events for games, tools, app experiences, guides, app-store outbound clicks, and brand-specific Square Online outbound clicks.
-- `src/integrations/advertising.ts` — the three approved Adsterra display units (`728×90`, `300×250`, `320×50`), the sandboxed-frame document builder, and the still-dormant H5 Games Ads seam.
-- `src/search/index.ts` — empty search index and filter function; no fabricated searchable records.
+- `src/integrations/analytics.ts` — consent-gated GA4 (`G-GYQ8TEM6DS`), region-aware defaults, typed events for games, tools, app experiences, guides, app-store outbound clicks, and brand-specific outbound clicks.
+- `src/integrations/advertising.ts` — the four approved Adsterra display units (`728×90`, `468×60`, `300×250`, `320×50`), the sandboxed-frame document builder, and the still-dormant, hard-locked H5 Games Ads seam. AdSense is hard-locked off.
+- `src/integrations/consent.ts` — the consent gate behind analytics.
+- `src/search/index.ts` — search index and filter helper for `/search/`.
 
-No Square connection, account system, backend, or database is active. AdSense and H5 Games Ads remain disabled; Adsterra display banners are the only active ad provider.
+No Square connection, account system, backend, or database is active.
 
 ## Structure
 
 ```text
 src/
-  components/       shared navigation, search, brand, page primitives
-  content/          publication-gated content registry and ITTYBITTYBITES product directory
+  components/       shared navigation, brand, primitives, ad slot
+  content/          publication-gated content registry, articles, setup guides, printables
   design-system/    brand tokens and visual identity primitives
-  integrations/     analytics, H5 ads, independent storefront config
+  integrations/     analytics, advertising, consent, independent storefront config
   layouts/          shared site shell
+  modules/          arcade game modules, tools, experience modules
   pages/            home, destination, supporting, legal, and 404 pages
-  search/           empty search index and query helper
+  search/           search index and query helper
   seo/              client metadata synchronization
-  templates/        reusable future content-page templates and types
+  templates/        reusable content-page templates and types
   styles.css        global resets, component patterns, and responsive layouts
+assets/             asset library: source/optimized artwork and manifest.csv registry
 scripts/
-  dev.mjs           timed Vite development-server startup
-  prerender.mjs     static route HTML, sitemap, and 404 generation
-  smoke-test.mjs    dependency-free build/output checks
+  dev.mjs                 timed Vite development-server startup
+  prerender.mjs           static route HTML, sitemap, and 404 generation
+  generate-setup-feed.mjs Quiet Setup RSS feed
+  generate-favicons.mjs   favicon raster family from public/favicon.svg
+  smoke-test.mjs          dependency-free build/output checks
+  run-verification.mjs    ordered full verification suite (npm test)
 ```
+
+## Documentation
+
+Operational and policy docs live in [`docs/`](./docs/):
+
+- [ARCHIVE_V1_NOTES.md](./docs/ARCHIVE_V1_NOTES.md) — concise historical archive of retired V1 docs and superseded audits
+- [ADVERTISING_STATE.md](./docs/ADVERTISING_STATE.md) — Adsterra state, approved unit keys, sandbox contract, print-safe slots
+- [IN_GAMEPLAY_ADSTERRA_AUDIT.md](./docs/IN_GAMEPLAY_ADSTERRA_AUDIT.md) — in-gameplay banner architecture and ad-size audit
+- [GEO_ENTITY_SEO_AUDIT.md](./docs/GEO_ENTITY_SEO_AUDIT.md) — GEO and entity SEO audit for experiences and site signals
+- [EDITORIAL_STANDARDS.md](./docs/EDITORIAL_STANDARDS.md) — voice, terminology, metadata, and publishing rules
+- [QUIET_SETUP_EDITORIAL_POLICY.md](./docs/QUIET_SETUP_EDITORIAL_POLICY.md) — Quiet Setup editorial and affiliate policy
+- [PASS_AND_PLAY.md](./docs/PASS_AND_PLAY.md) — Pass & Play design contract and roster
+- [ART_DIRECTION.md](./docs/ART_DIRECTION.md) — palette, ratios, budgets, artwork accessibility
+- [BRAND_GUIDE.md](./docs/BRAND_GUIDE.md) — identity, canonical files, approved descriptions, voice
+- [SOUND_DESIGN.md](./docs/SOUND_DESIGN.md) — audio policy and the current audio surfaces
+- [MOBILE_GAME_QA.md](./docs/MOBILE_GAME_QA.md) — manual mobile game QA
+- [MANUAL_ACCESSIBILITY_CHECKLIST.md](./docs/MANUAL_ACCESSIBILITY_CHECKLIST.md) — manual accessibility owner checklist
+- [LEGAL_REVIEW.md](./docs/LEGAL_REVIEW.md) — legal review checklist
+- [AMAZON_ASSOCIATES_OWNER_CHECKLIST.md](./docs/AMAZON_ASSOCIATES_OWNER_CHECKLIST.md) — Amazon Associates owner checklist
+- [CLOUDFLARE_OWNER_CHECKLIST.md](./docs/CLOUDFLARE_OWNER_CHECKLIST.md) — edge/CSP owner checklist
+- [SOCIAL_MEDIA_OWNER_CHECKLIST.md](./docs/SOCIAL_MEDIA_OWNER_CHECKLIST.md) — social media owner checklist
+- [MONITORING.md](./docs/MONITORING.md) — privacy-aware error reporting and monitoring
+- [CI_UPTIME.md](./docs/CI_UPTIME.md) — production uptime workflow
+- [tool-discovery-research.md](./docs/tool-discovery-research.md) — research notes behind tools/guides and llms.txt
+
+Repository-wide policy: [SECURITY.md](./SECURITY.md). Windows setup: [WINDOWS-SETUP.md](./WINDOWS-SETUP.md).
 
 ## Performance and checks
 
-The project uses React, React Router, Vite, and TypeScript without a component library or CSS framework. Run `npm test` for the project verification suites before deployment.
+The project uses React, React Router, Vite, and TypeScript without a component library or CSS framework.
+
+- `npm run build` — type-check, feed generation, bundle, prerender
+- `npm run test:content` — content registry, theater, ad placement, experience shop, edge headers, route timeouts
+- `npm run test:assets` — asset registry and manifest checks
+- `npm test` — the full ordered verification suite, including the Playwright browser suites (Chromium is the required gate)
+
+Run `npm test` before deployment; CI runs the same suite on pull requests and the fast static subset on `main` pushes.

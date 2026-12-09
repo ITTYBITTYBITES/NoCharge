@@ -2,11 +2,14 @@
 
 This guide is the durable record of the NoCharge identity: how the symbol was
 designed, which files are canonical, when each variant is used, and how the
-public messaging is phrased. It is the reference for the media page
-(`/media/`), the downloadable brand package (`/public/brand/`), the media kit
-(`/public/media/nocharge-media-kit.zip`), and the favicon/PWA icon package.
+public messaging is phrased. It is the reference for the favicon/PWA icon
+family (`public/favicon.svg`, `favicon.ico`, `favicon-16x16.png`,
+`favicon-32x32.png`, `apple-touch-icon.png`, `icon-512.png`, `site.webmanifest`),
+the default social image (`public/og-nocharge.png`), and the inline header
+symbol (`src/components/Brand.tsx`). The V1 media page, downloadable brand
+package, and media kit are retired (see [`ARCHIVE_V1_NOTES.md`](./ARCHIVE_V1_NOTES.md)).
 
-Last reviewed: 2026-08-21.
+Identity rules last reviewed: 2026-08-21; path references refreshed 2026-12-08.
 
 ---
 
@@ -29,7 +32,7 @@ Before designing, the repository and production identity were audited:
 | `og:image:width/height` | Hard-coded `1200×630` on every page | Setup artwork is `1200×675`; corrected via per-page dimensions |
 | `twitter:site` | None anywhere | Correct: no handle invented |
 | Brand name/description conflicts | "Quick browser games, clear player guides, and no account required" vs "a quieter place to play" and "Quick games. Clear guides. No clutter." | Consistent enough; the audit introduced one canonical one-line description (below) and aligned the media page and manifest with it |
-| Game screenshots | `screenshot-desktop.webp`/`screenshot-mobile.webp` for the original four solo games only; none for the seven later solo games or the six Pass & Play games | Only Beacon Lattice's are genuine mounted-DOM captures (see `docs/BEACON_LATTICE_CAPTURE.md`); Memory Match, Word Tile Rush, and Color Flip screenshots are generated previews and are **not** published as gameplay. Generated decorative art is never presented as a live-game screenshot for any game. Pass & Play gameplay evidence lives in the short-lived `pr-visual-captures` artifact as mounted-DOM captures only (see `docs/PASS_AND_PLAY_VISUAL_REVIEW.md`) |
+| Game screenshots | `screenshot-desktop.webp`/`screenshot-mobile.webp` for the original four solo games only; none for the seven later solo games or the six Pass & Play games | Only Beacon Lattice's are genuine mounted-DOM captures (capture procedure archived in `docs/ARCHIVE_V1_NOTES.md`); Memory Match, Word Tile Rush, and Color Flip screenshots are generated previews and are **not** published as gameplay. Generated decorative art is never presented as a live-game screenshot for any game. Pass & Play gameplay evidence lives in short-lived CI capture artifacts as mounted-DOM captures only |
 | Feeds | `/setup/feed.xml` only | General feed missing; built `/feed.xml` from the changelog collection |
 | Sitemap | Covered all public routes except `/media/` | `/media/` added |
 
@@ -78,15 +81,15 @@ no barrier, no account, no payment.
 
 Why it fits:
 
-- **Four small tiles** map to the four current games and scale naturally as
-  the library grows.
+- **Four small tiles** map to the four games the arcade had at design time and
+  scale naturally as the library grows.
 - **An open path/doorway** expresses immediate access without a barrier.
 - **Negative space** carries the meaning; nothing about the mark depicts money.
 - It stays **distinct** from Beacon Lattice's icon (a grid with a central
   cross), Google/Amazon/GitHub/Cloudflare marks, generic game-controller
   icons, and payment/no-fee icons.
 - It survives **16×16**: chunky tiles, 1 px gutters, one 2 px doorway gap
-  (verified by `scripts/inspect-favicons.mjs`).
+  (verified pixel-by-pixel at design review time).
 
 ### Concept process
 
@@ -170,7 +173,7 @@ Do not recolor the mark outside these variants.
 
 ## 6. Approved descriptions
 
-**One line (media page / elevator):**
+**One line (press / elevator):**
 > NoCharge is a small browser arcade with original games, practical guides,
 > and no account requirement.
 
@@ -178,26 +181,25 @@ Do not recolor the mark outside these variants.
 > NoCharge publishes small browser games with clear guides — no account
 > required, scores saved only in this browser.
 
-**Medium description (site, About, media page):**
-> NoCharge is a Quiet Arcade: four original browser games with clear rules,
-> complete guides, and supporting articles, plus a small shelf of practical
-> setup reading. Every game opens and plays directly in the browser — no
-> account, download, or installation. Best results and Recently Played are
-> kept in the local storage of the device you use, and My Arcade shows a quiet
-> summary of what this browser has already saved.
+**Medium description (site, About, press):**
+> NoCharge is a Quiet Arcade: original browser games with clear rules,
+> complete guides, and supporting articles, plus printable activity sheets and
+> a small shelf of practical setup reading. Every game opens and plays directly
+> in the browser — no account, download, or installation. Best results are kept
+> in the local storage of the device you use.
 
-**Press boilerplate (media page):**
+**Press boilerplate (press use):**
 > NoCharge is a small browser arcade that publishes original games, clear
 > player guides, and practical articles about playing well in the browser.
-> The current library has four original games — Memory Match, Word Tile Rush,
-> Color Flip, and Beacon Lattice — each playable immediately without an
+> The library covers puzzles, card games, word games, and local two-player
+> titles under the Pass &amp; Play name, each playable immediately without an
 > account, download, or installation. The site pairs the arcade with a
 > reference shelf: a definitive guide for every game, focused articles on
-> specific mechanics and platform topics, and Quiet Setup, a collection of
-> practical desk-and-device guides. Scores and progress are saved in the local
-> browser storage of the device you play on; there is no account system, no
-> cloud save, and no synchronization between browsers or devices. NoCharge is
-> a general-audience site and is not directed to children.
+> specific mechanics and platform topics, printable activity sheets, and Quiet
+> Setup, a collection of practical desk-and-device guides. Scores and progress
+> are saved in the local browser storage of the device you play on; there is no
+> account system, no cloud save, and no synchronization between browsers or
+> devices. NoCharge is a general-audience site and is not directed to children.
 
 ---
 
@@ -208,7 +210,7 @@ does and never promise outcomes, rankings, or scale.
 
 ### Avoid claims
 
-- Ad-free (NoCharge shows one labeled AdSense banner on eligible pages)
+- Ad-free (NoCharge shows labeled Adsterra display banners on eligible pages)
 - Tracking-free (optional analytics exists behind consent)
 - Works everywhere / fully accessible / certified accessible (accessibility
   is a reviewed target, not a certification)
@@ -227,50 +229,42 @@ does and never promise outcomes, rankings, or scale.
 - **Browser games** — games that open and play in the browser without install.
 - **No account required** — there is no account system at all.
 - **Saved in this browser** — local browser storage on the current device.
-- **Recently Played** — the local recent-play list.
-- **My Arcade** — the browser-local dashboard; never call it a secure private
-  account, cloud profile, or synchronized profile.
 - **Quiet Setup** — the practical desk-and-device guide section.
 - **Affiliate disclosure / Paid link** — Quiet Setup labels its Amazon links;
-  no affiliate links appear on the Media page or in feeds.
+  no affiliate links appear on game pages or in feeds.
+- Retired terms (do not use in new copy): "Recently Played", "My Arcade",
+  "the media page", "media kit". See [`ARCHIVE_V1_NOTES.md`](./ARCHIVE_V1_NOTES.md).
 
 ---
 
 ## 9. Favicon export method and icon package
 
-- `npm run art:brand` (`scripts/generate-brand-assets.mjs`) reads the
-  canonical symbol SVG and regenerates every raster:
-  - `/favicon.svg`, `/favicon.ico` (16/32/48 PNG entries), `/favicon-16x16.png`,
-    `/favicon-32x32.png`, `/favicon-48x48.png`
-  - `/apple-touch-icon.png` (180×180, full-bleed square)
-  - `/icons/icon-{192,512}.png` (rounded tile, `any`)
-  - `/icons/icon-maskable-{192,512}.png` (full-bleed, mark inside the central
-    80 % safe zone)
-  - `/public/brand/*.png` press exports, `/public/social/*` card and avatar
-- The script fails clearly when Sharp or the text font is unavailable, never
-  writes game or editorial artwork, and never generates gameplay screenshots.
-- `npm run inspect:favicons` renders deterministic small-size and mask
-  previews into `artifacts/brand-previews/` for review (see
-  `docs/BRAND_VISUAL_REVIEW.md`).
-- `scripts/validate-brand.mjs` enforces dimensions, ICO entries, maskable safe
-  zone, manifest accuracy, and the absence of invented handles.
+- The canonical symbol source is the vector `public/favicon.svg` (the same
+  geometry also renders inline from `src/components/Brand.tsx`).
+- `node scripts/generate-favicons.mjs` regenerates the raster family from that
+  vector: `favicon-16x16.png`, `favicon-32x32.png`, `apple-touch-icon.png`
+  (180×180, full-bleed square), `icon-512.png`, and `favicon.ico` (multi-size).
+  `site.webmanifest` names the PWA entries.
+- The script writes icons only — never game or editorial artwork, and never
+  gameplay screenshots.
+- V1's `npm run art:brand`, `npm run inspect:favicons`, and
+  `scripts/validate-brand.mjs` are retired; their review method (render the
+  mark at every relevant size and through simulated platform masks, then
+  measure ink, doorway gap, and stroke) is preserved in
+  [`ARCHIVE_V1_NOTES.md`](./ARCHIVE_V1_NOTES.md) and
+  [`ART_DIRECTION.md`](./ART_DIRECTION.md).
 
-## 10. Social-card and media-kit generation
+## 10. Social image
 
-- The default social card (`public/social/nocharge-default.{jpg,webp}`,
-  1200×630) and avatar (512×512) are composed deterministically from the
-  canonical geometry and SVG text — no image generation, no fake gameplay, no
-  browser chrome, no statistics. Text sits inside platform safe zones.
-- `npm run kit:media` builds `public/media/nocharge-media-kit.zip`
-  deterministically (fixed timestamps, stable ordering, deflate). Contents:
-  brand SVGs + 512 PNG, dark/light lockup PNGs are *not* duplicated into the
-  kit (they are separate downloads); the kit ships the symbol set, social
-  card, avatar, four covers, the one genuine screenshot, README.txt and
-  FACTS.txt. `scripts/validate-media-kit.mjs` checks the archive contents
-  against the committed sources.
-- Game screenshots in the kit are genuine mounted-DOM captures only. Memory
-  Match, Word Tile Rush, and Color Flip do not yet have genuine captures, so
-  they are omitted and the gap is documented on `/media/`.
+- The default social image is `public/og-nocharge.png`; route-level social
+  images use real editorial or experience artwork. Social cards are composed
+  deterministically from the canonical geometry — no image generation, no fake
+  gameplay, no browser chrome, no statistics. Text sits inside platform safe
+  zones.
+- Gameplay images used publicly are genuine mounted-DOM captures only.
+  Generated previews are cover or illustration artwork, never screenshots.
+- V1's `npm run kit:media` media-kit archive and `public/social/` package are
+  retired (see [`ARCHIVE_V1_NOTES.md`](./ARCHIVE_V1_NOTES.md)).
 
 ## 11. Correct and incorrect uses
 
@@ -284,24 +278,29 @@ does and never promise outcomes, rankings, or scale.
 
 ## 12. Asset inventory
 
-See `docs/ART_ASSETS.md` for the full inventory, sizes, and regeneration
-commands. Brand-specific files are listed in §9 above and in the
-`public/brand/`, `public/social/`, and `public/icons/` directories.
+Canonical brand files: `public/favicon.svg`, `public/favicon.ico`,
+`public/favicon-16x16.png`, `public/favicon-32x32.png`,
+`public/apple-touch-icon.png`, `public/icon-512.png`, `public/site.webmanifest`,
+`public/og-nocharge.png`, and the inline symbol in `src/components/Brand.tsx`
+with tokens in `src/design-system/tokens.css`. Asset-library governance is
+`assets/README.md` + `assets/manifest.csv` (enforced by `npm run test:assets`);
+editorial artwork lives in `public/setup-art/` and `public/editorial-art/`.
+Ratios and budgets are in [`ART_DIRECTION.md`](./ART_DIRECTION.md).
 
 ## 13. Alt-text decisions
 
 - The header symbol is decorative next to the real `NoCharge` text: hidden
   with `aria-hidden`, and the link carries the accessible name
   `NoCharge home`.
-- Media page asset previews get descriptive alt text (e.g., cover alt reuses
-  each game's artwork alt). Download links are labeled with the file type and
-  format, so the page remains usable with images disabled.
+- Brand and asset previews get descriptive alt text (cover alt reuses each
+  game's artwork alt). Download links, where any exist, are labeled with the
+  file type and format, so the page remains usable with images disabled.
 
 ## 14. Review cadence and owner responsibilities
 
-- Review the brand package when the library, palette, or header changes.
-- `npm run validate:brand`, `npm run validate:media-kit`, and the post-build
-  `npm run validate:brand-media` run in the release checklist.
+- Review the canonical brand files when the library, palette, or header changes,
+  and re-run `node scripts/generate-favicons.mjs` if `public/favicon.svg` changes.
+- `npm run test:assets` and `npm test` run in the release checklist.
 - Social profile registration, handle verification, and platform terms remain
-  owner actions (see `docs/SOCIAL_MEDIA_OWNER_CHECKLIST.md`); the repository
-  must not declare unverified handles.
+  owner actions (see [`SOCIAL_MEDIA_OWNER_CHECKLIST.md`](./SOCIAL_MEDIA_OWNER_CHECKLIST.md));
+  the repository must not declare unverified handles.

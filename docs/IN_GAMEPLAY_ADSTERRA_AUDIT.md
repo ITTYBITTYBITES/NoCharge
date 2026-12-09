@@ -4,6 +4,8 @@
 **Branch:** `arena/fd5ae0f6-nocharge` (from `main` @ `b15e652`).
 **Method:** source reading + live measurement of the production build (`npm run build` → `dist/`, served by a static host emulator that mirrors GitHub Pages' exact-file → directory-index → `404.html` behaviour) in headless Chromium 158 via Playwright, at 320×568, 390×844, 844×390, 1280×800, 1440×900, DPR 1–2. Numbers below are measured, not estimated.
 
+> **Follow-up (2026-12-08):** the audit's recommendations shipped (gameplay banner below the stage, full-screen stage wrapper). Living slot rules, unit keys, and the sandbox contract are maintained in [`ADVERTISING_STATE.md`](./ADVERTISING_STATE.md); counts in this audit are as-of dated snapshots and have since grown (four approved units with the 468×60 banner, 15 slot layouts with the printables placements).
+
 ---
 
 ## 0. Executive summary
@@ -95,15 +97,16 @@ Measured module/stage geometry (production build):
 
 ### 2.1 Units and slots
 
-`src/integrations/advertising.ts:81-85` — exactly three approved units, each with its own key and `https://bauval.org/22/<key>` script URL:
+`src/integrations/advertising.ts` — approved units, each with its own key and `https://bauval.org/22/<key>` script URL (three at the original audit; the `468×60` banner was approved and added with the Printables expansion, PR #73):
 
 | Unit id | Size | Key |
 | --- | --- | --- |
 | `leaderboard-728x90` | 728×90 | `a199226578c2c0b962341e6036074857` |
+| `banner-468x60` | 468×60 | `05341facdbdd1fd01334371a4430eb5b` |
 | `rectangle-300x250` | 300×250 | `bbf27229842bc99d26b859e45478df34` |
 | `mobile-leaderboard-320x50` | 320×50 | `40e152263863504f784358cd6dba0c2b` |
 
-`AD_SLOT_LAYOUTS` (`:257-268`) declares 10 slot ids. The build reports **62 active Adsterra slots across 366 prerender routes** (a slot can appear on many routes), not the “54” in the brief — the number is route×slot, and it changes whenever a route is added.
+`AD_SLOT_LAYOUTS` declares 15 slot ids (10 at audit time, plus the gameplay banner and the four printables placements). The build currently reports **129 active Adsterra slots across 390 prerender routes** (a slot can appear on many routes; the figure changes whenever a route is added).
 
 Each layout carries `pageType`, `zone`, `sizeClass`, `wideUnit`, `mediumUnit`, and a **reserved height** computed from the unit height plus a label allowance (`:209-248`):
 
@@ -297,8 +300,8 @@ Never put the ad **inside** the fullscreened element: a full-bleed 728×90 over 
 | Claim | File:line |
 | --- | --- |
 | No `requestFullscreen` anywhere | repo-wide grep → only `src/components/ClickToLoadYouTubeTrailer.tsx:31` (`allowFullScreen`) |
-| Three approved units | `src/integrations/advertising.ts:81-85` |
-| Ten slot layouts | `src/integrations/advertising.ts:257-268` |
+| Four approved units (PR #73 added `banner-468x60`) | `src/integrations/advertising.ts` (`ADSTERRA_UNITS`) |
+| Fifteen slot layouts (audit-era ten + gameplay banner + four printables slots) | `src/integrations/advertising.ts` (`AD_SLOT_LAYOUTS`) |
 | Measurement-based unit selection | `src/integrations/advertising.ts:286-292`, `src/components/AdSlot.tsx:36-47` |
 | Reserved heights | `src/integrations/advertising.ts:209-248` |
 | Sandboxed iframe + `srcDoc` | `src/components/AdSlot.tsx:79-93`, `src/integrations/advertising.ts:105-124` |
@@ -312,4 +315,4 @@ Never put the ad **inside** the fullscreened element: a full-bleed 728×90 over 
 | Hangman window-level `keydown` | `src/modules/arcade/Hangman.tsx:68-77` |
 | 2048 board-scoped `keydown` (correct pattern) | `src/modules/arcade/TwentyFortyEight.tsx:344-349` |
 | Standard game root element | `src/modules/arcade/Phase4CGame.tsx:596-607` |
-| 62 slots / 366 routes | `npm run test:ads-placement` output |
+| 129 slots / 390 routes (2026-12-08; 62/366 at audit time) | `npm run test:ads-placement` output |

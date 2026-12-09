@@ -9,7 +9,7 @@ The module:
 - does nothing before Analytics consent and does nothing when `gtag` is unavailable;
 - never loads Google Analytics itself; the existing consented analytics path owns that integration;
 - sends a controlled error category rather than raw error text, so user-entered text is not sent;
-- strips query strings and fragments during sanitization and sends a route template such as `/games/[slug]/`, never a full current URL;
+- strips query strings and fragments during sanitization and sends a route template such as `/arcade/[slug]/`, never a full current URL;
 - keeps any temporary rate-limit fingerprint in memory only, never in local storage or IndexedDB;
 - does not read local storage, IndexedDB, game selections, Word Tile Rush words, card selections, game paths, DOM content, form values, or keystrokes;
 - limits stack output to short same-origin file lines when a browser provides them;

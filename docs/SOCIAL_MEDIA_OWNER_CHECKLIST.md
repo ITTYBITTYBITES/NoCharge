@@ -41,8 +41,8 @@ undermines the "small and quiet" positioning.
 - **Bio:** use the short biography from `docs/BRAND_GUIDE.md`:
   "NoCharge publishes small browser games with clear guides — no account
   required, scores saved only in this browser."
-- **Website URL:** `https://nocharge.net/` (or the media page if the platform
-  needs a contact page: `https://nocharge.net/media/`).
+- **Website URL:** `https://nocharge.net/` (or the contact page if the platform
+  needs one: `https://nocharge.net/contact/`).
 - **Avatar:** `/public/social/nocharge-avatar-512.png`.
 - **Header/social image where applicable:** `/public/social/nocharge-default.jpg`
   (1200×630) or a locked-down brand lockup from `/public/brand/`.

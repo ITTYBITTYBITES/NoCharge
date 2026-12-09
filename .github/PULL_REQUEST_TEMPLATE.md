@@ -1,9 +1,11 @@
 ## Checklist
 
-- [ ] `npm run check` passes (unit tests + `astro check`)
-- [ ] `npm run build` passes
-- [ ] Browser tests pass (`npx playwright test --project=chromium`)
-- [ ] **If game-art generators or rasters changed:** regenerated with the matching `art:*` script, and a reviewer **opened the regenerated rasters in a browser**. Vector source diffs alone are not sufficient — a generator bug can produce valid SVG that renders wrong (clipped, mis-centred, or placeholder text).
-- [ ] **If `scripts/art-sources/` changed:** re-ran the generator(s) so the committed canonical SVGs match; the CI art-drift check passes.
-- [ ] **If storage keys changed** (`src/games/**`, `src/lib/local-game-data.ts`): updated `docs/MY_ARCADE_DATA_MODEL.md`, the My Arcade clear-all key list and its tests, and the "How NoCharge saves scores without an account" article.
-- [ ] Game-count copy checked against the game registry (About, Media, Accessibility, changelog, and any article that names the catalog).
+- [ ] `npm run build` passes (type-check, setup-feed generation, bundle, and prerender).
+- [ ] `npm run test:content` passes (content registry, theater, ad placement, experience shop, edge-header unit, and route-timeout checks).
+- [ ] `npm run test:assets` passes (asset registry, manifest targets, and provenance checks).
+- [ ] Full `npm test` verification suite passes, including the Playwright browser suites (use `LD_LIBRARY_PATH=/tmp/al2023/lib` locally if headless Chromium needs it).
+- [ ] **If content changed** (`src/content/**`): publication gates, unique SEO metadata, and prerendered routes still pass `npm run test:content`, and new or changed copy follows `docs/EDITORIAL_STANDARDS.md`.
+- [ ] **If modules changed** (`src/modules/**`): game/tool behavior matches its content-registry record, browser storage stays on the documented V2 keys (`nocharge:arcade-slice-v1`, `nocharge:consent`, `nocharge-theme`, `nocharge-seasonal-mode`, `brc_act1_state`, `brc_act1_mute`), and `docs/PASS_AND_PLAY.md` or other affected docs are updated alongside the code.
+- [ ] **If assets changed** (`src/assets/**`, `assets/`, `public/`): `npm run test:assets` passes, new artwork is registered in `assets/manifest.csv`, and no unapproved artwork is imported into `src/` or copied into `public/`.
+- [ ] **If ad slots or `src/integrations/advertising.ts` changed:** placements match `docs/ADVERTISING_STATE.md`, only approved Adsterra unit keys are used, ad frames keep the sandbox without `allow-top-navigation`, and `npm run test:ads-placement` passes.
+- [ ] Catalog-count copy checked against the content registry (About, legal pages, and any article that names the game/tool/printables catalog).

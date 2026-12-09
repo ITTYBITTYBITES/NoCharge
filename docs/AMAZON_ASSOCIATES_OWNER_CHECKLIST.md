@@ -16,9 +16,9 @@ Complete this review manually before launch and periodically afterward. Do not r
 - [ ] Confirm product and search links are periodically checked manually without automated Amazon requests.
 - [ ] Confirm the owner reviews the current Amazon Operating Agreement and applicable policies.
 
-## New-tab fix (2026-08-22)
+## New-tab policy (2026-08-22, carried into V2)
 
-**Change:** All affiliate links (existing 8 PR #20 articles + 10 new PR #26 articles) now open in a new tab with `target="_blank"` and `rel="sponsored nofollow noopener noreferrer"`. A visible "(opens in a new tab)" text cue follows every affiliate link.
+**Change:** All affiliate links open in a new tab with `target="_blank"` and `rel="sponsored nofollow noopener noreferrer"`. A visible "(opens in a new tab)" text cue follows every affiliate link.
 
 **Rationale:** Opening an affiliate link in the same tab takes people away from a NoCharge game with no clear back path. The new-tab behavior preserves the player's game state and position. The `rel` attributes serve:
 - `sponsored`: Amazon Associates compliance
@@ -26,7 +26,7 @@ Complete this review manually before launch and periodically afterward. Do not r
 - `noopener`: security (prevents `window.opener` exploitation)
 - `noreferrer`: strips Referer header (privacy benefit)
 
-**Implementation:** Updated `PaidAmazonLink.astro` component (applies to all 18 articles). Added "Affiliate links open in a new tab so you don't lose your place on NoCharge." to the disclosure panel.
+**Implementation (V2):** Paid links are hand-authored HTTPS anchors in the content HTML of `src/content/setup/*.json` and `src/content/articles/*.json` (class `paid-link`, attribute `data-amazon-paid-link`, anchor text ending in "(paid link)", followed by the new-tab cue). The disclosure panel states "Affiliate links open in a new tab so you don't lose your place on NoCharge." `npm run test:content` checks the published markup shape.
 
 ## Search-page vs product-page link policy (2026-08-22)
 
