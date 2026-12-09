@@ -1,6 +1,7 @@
 import { getSectionDefinition } from '../content/sections';
 import { getPublishedEntries } from '../content/registry';
 import type { CatalogEntry, PublishedCatalogEntry } from '../content/schemas';
+import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
 
 export interface SearchDocument {
   id: string;
@@ -17,7 +18,7 @@ export interface SearchDocument {
 }
 
 export function normalizeSearchText(value: string): string {
-  return value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim();
+  return foldAsciiCase(value.normalize('NFD').replace(/\p{Diacritic}/gu, '')).replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim();
 }
 
 export function createSearchIndex(entries: readonly CatalogEntry[] = getPublishedEntries()): SearchDocument[] {
@@ -68,7 +69,7 @@ export function searchSite(query: string, documents: readonly SearchDocument[] =
     .filter(({ score }) => score > 0)
     .sort((left, right) => right.score - left.score
       || Number(right.document.featured) - Number(left.document.featured)
-      || right.document.updatedAt.localeCompare(left.document.updatedAt)
-      || left.document.title.localeCompare(right.document.title))
+      || compareUpdatedAt(right.document.updatedAt, left.document.updatedAt)
+      || compareForDisplay(left.document.title, right.document.title))
     .map(({ document }) => document);
 }

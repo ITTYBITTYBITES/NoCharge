@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import './Phase3BTools.css';
+import { compareForDisplay } from '../../lib/localePinning';
 
 export default function StorageInspector() {
   const [keys, setKeys] = useState<string[] | null>(null);
@@ -12,7 +13,7 @@ export default function StorageInspector() {
         const key = storage.key(index);
         if (key?.startsWith('nocharge:') && key !== 'nocharge:consent') found.push(key);
       }
-      found.sort((a, b) => a.localeCompare(b));
+      found.sort(compareForDisplay);
       setKeys(found);
       setStatus(`Scan complete: ${found.length} NoCharge key name${found.length === 1 ? '' : 's'} found. Stored values were not read.`);
     } catch {

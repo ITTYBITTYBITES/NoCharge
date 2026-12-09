@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { getToolGameFacts } from './toolCatalogFacts';
+import { compareForDisplay } from '../../lib/localePinning';
 import './Phase3BTools.css';
 
 const games = getToolGameFacts();
@@ -14,7 +15,7 @@ export default function SessionPlanner() {
     if (players !== 'any' && game.players !== players) return false;
     if (input !== 'any' && !game.inputs.includes(input as 'keyboard' | 'pointer' | 'touch')) return false;
     return true;
-  }).sort((a, b) => a.sessionMax - b.sessionMax || a.title.localeCompare(b.title)), [players, input]);
+  }).sort((a, b) => a.sessionMax - b.sessionMax || compareForDisplay(a.title, b.title)), [players, input]);
 
   return (
     <div className="interactive-module phase3b-tool">

@@ -1,4 +1,5 @@
 import { getPublishedBySection } from './registry';
+import { compareForDisplay, foldAsciiCase } from '../lib/localePinning';
 
 const descriptions: Record<string, string> = {
   Writing: 'Count and review text for articles, assignments, and drafts.',
@@ -15,14 +16,14 @@ const descriptions: Record<string, string> = {
 };
 
 export function toolCategoryId(category: string): string {
-  return `tools-category-${category.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+  return `tools-category-${foldAsciiCase(category).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 }
 
 export function getToolGroups() {
   const tools = getPublishedBySection('tools');
-  return [...new Set(tools.map((tool) => tool.category))].sort((a, b) => a.localeCompare(b)).map((category) => {
-    const entries = tools.filter((tool) => tool.category === category).sort((a, b) => a.title.localeCompare(b.title));
-    return { category, id: toolCategoryId(category), description: descriptions[category] ?? `Explore ${category.toLowerCase()} with interactive browser tools.`, entries };
+  return [...new Set(tools.map((tool) => tool.category))].sort(compareForDisplay).map((category) => {
+    const entries = tools.filter((tool) => tool.category === category).sort((a, b) => compareForDisplay(a.title, b.title));
+    return { category, id: toolCategoryId(category), description: descriptions[category] ?? `Explore ${foldAsciiCase(category)} with interactive browser tools.`, entries };
   });
 }
 

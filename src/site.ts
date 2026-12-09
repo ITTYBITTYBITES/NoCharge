@@ -14,6 +14,7 @@ import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
 import { toolHubFaq } from './content/toolDiscovery';
 import { getPrintableCategories } from './content/printableDiscovery';
+import { foldAsciiCase } from './lib/localePinning';
 import { theaterFaq, theaterSeries } from './content/coosJointTheater';
 import { setupArticleCatalog } from './content/setupContent';
 export { footerNavigation, primaryNavigation } from './siteNavigation';
@@ -602,7 +603,7 @@ export const printableCategoryPages: PrerenderPage[] = getPrintableCategories().
   const path = category.path;
   const canonical = new URL(path, SITE_URL).toString();
   const title = `${category.name} printables | NoCharge`;
-  const description = `Browse ${category.entries.length} browser-ready printable ${category.entries.length === 1 ? 'sheet' : 'sheets'} in ${category.name.toLocaleLowerCase()}. Choose US Letter or A4, then print or save a clean PDF from your browser.`;
+  const description = `Browse ${category.entries.length} browser-ready printable ${category.entries.length === 1 ? 'sheet' : 'sheets'} in ${foldAsciiCase(category.name)}. Choose US Letter or A4, then print or save a clean PDF from your browser.`;
   return {
     path,
     title,
@@ -668,7 +669,7 @@ function arcadeCategorySEO(path: string): PageSEO | undefined {
   if (!match) return undefined;
   const slug = match[1];
   const category = [...new Set(getPublishedBySection('arcade').map((entry) => entry.category))]
-    .find((value) => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '') === slug);
+    .find((value) => foldAsciiCase(value.normalize('NFD').replace(/\p{Diacritic}/gu, '')).replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '') === slug);
   if (!category) return undefined;
   return pageSEO(path, `${category} games | NoCharge Arcade`, `Published browser games in the ${category} category.`, false);
 }

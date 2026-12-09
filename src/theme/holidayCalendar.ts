@@ -340,7 +340,7 @@ export function getMatchingHolidayEvents(
     const leftDistance = Math.abs(target - localDayNumber(left.window.anchor));
     const rightDistance = Math.abs(target - localDayNumber(right.window.anchor));
     if (leftDistance !== rightDistance) return leftDistance - rightDistance;
-    return left.event.id.localeCompare(right.event.id);
+    return left.event.id.localeCompare(right.event.id, 'en');
   });
 }
 

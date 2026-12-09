@@ -152,7 +152,9 @@ export interface MonetizationConfig {
 }
 
 function envFlag(value: string | undefined): boolean {
-  return value?.trim().toLocaleLowerCase() === 'true';
+  // Build/deploy environment flags are ASCII tokens; pin the fold so a
+  // Turkish-dotless-i host locale cannot misread VITE_ADS_ENABLED.
+  return value?.trim().toLocaleLowerCase('en') === 'true';
 }
 
 /**

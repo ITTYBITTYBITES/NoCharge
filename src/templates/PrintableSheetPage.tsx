@@ -5,6 +5,7 @@ import { ContentCard } from '../components/ContentCard';
 import { PageIntro, SectionHeading } from '../components/Primitives';
 import { getRelatedEntries } from '../content/registry';
 import { getPrintableCategoryPath } from '../content/printableDiscovery';
+import { foldAsciiCase } from '../lib/localePinning';
 import type { PrintableItem, PrintablePaperSize, PublishedPrintableItem } from '../content/schemas';
 
 const sudoku6 = [
@@ -726,7 +727,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
             {related.map((relatedEntry) => <ContentCard key={relatedEntry.id} entry={relatedEntry} compact />)}
           </div>
         </section>
-        <p className="printable-page__back"><Link to={getPrintableCategoryPath(entry.category)}>← More {entry.category.toLocaleLowerCase()} sheets</Link><span aria-hidden="true"> · </span><Link to="/printables/">All printables</Link></p>
+        <p className="printable-page__back"><Link to={getPrintableCategoryPath(entry.category)}>← More {foldAsciiCase(entry.category)} sheets</Link><span aria-hidden="true"> · </span><Link to="/printables/">All printables</Link></p>
       </div>
     </article>
   );

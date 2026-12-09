@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { getToolGameFacts } from './toolCatalogFacts';
+import { compareForDisplay, foldAsciiCase } from '../../lib/localePinning';
 import './Phase3BTools.css';
 
 const games = getToolGameFacts();
@@ -19,9 +20,9 @@ export default function GameFinder() {
     if (answers.input === 'keyboard' && !game.keyboardComplete) return false;
     if (answers.input === 'pointer' && !game.inputs.some((input) => input === 'pointer' || input === 'touch')) return false;
     const terms = kindTerms[answers.kind];
-    if (terms && !terms.some((term) => game.genres.some((genre) => genre.toLocaleLowerCase() === term.toLocaleLowerCase()))) return false;
+    if (terms && !terms.some((term) => game.genres.some((genre) => foldAsciiCase(genre) === foldAsciiCase(term)))) return false;
     return true;
-  }).sort((a, b) => a.title.localeCompare(b.title)), [answers]);
+  }).sort((a, b) => compareForDisplay(a.title, b.title)), [answers]);
   const set = (key: keyof Answers, value: string) => setAnswers((previous) => ({ ...previous, [key]: value }));
   const groups: { key: keyof Answers; legend: string; options: [string, string][] }[] = [
     { key: 'time', legend: 'How much time?', options: [['any', 'No limit'], ['5', 'Up to 5 minutes'], ['10', 'Up to 10 minutes'], ['20', 'Up to 20 minutes']] },

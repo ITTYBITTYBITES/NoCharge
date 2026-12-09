@@ -11,13 +11,14 @@ import { getPublishedBySection, getRelatedEntries } from '../content/registry';
 import type { PublishedCatalogEntry } from '../content/schemas';
 import { InteractiveModuleSlot } from '../modules/InteractiveModuleSlot';
 import { getExperienceTheme } from '../content/experienceThemes';
+import { foldAsciiCase } from '../lib/localePinning';
 import { ExperienceMiniSite } from './ExperienceMiniSite';
 import { ExperienceShowcase } from './ExperienceShowcase';
 import { PrintableSheetPage } from './PrintableSheetPage';
 import { ExperienceMicroSiteFooter } from '../components/ExperienceMicroSiteFooter';
 
 function anchorFor(heading: string): string {
-  return heading.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase().replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '');
+  return foldAsciiCase(heading.normalize('NFD').replace(/\p{Diacritic}/gu, '')).replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '');
 }
 
 function wordCount(entry: Extract<PublishedCatalogEntry, { kind: 'guide' }>): number {
@@ -127,7 +128,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
           <h1>{entry.title}</h1>
         </div>
         <p className="detail-header__summary">{entry.summary}</p>
-        {entry.kind === 'tool' && <p>For people working with {entry.category.toLowerCase()}, including educators, creators, and site owners. This free tool runs client-side in your browser: no signup or file upload is required.</p>}
+        {entry.kind === 'tool' && <p>For people working with {foldAsciiCase(entry.category)}, including educators, creators, and site owners. This free tool runs client-side in your browser: no signup or file upload is required.</p>}
         <div className="detail-header__metadata">
           {entry.kind === 'guide' && <span>By NoCharge</span>}
           <span>Published <time dateTime={entry.publishedAt}>{published.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</time></span>
