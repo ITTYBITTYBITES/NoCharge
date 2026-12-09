@@ -16,7 +16,7 @@ export default function LastToken() {
   const [winner, setWinner] = useState<1 | 2 | null>(null);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
-  const { t } = useT();
+  const { t, tn } = useT();
   const [status, setStatus] = useState<{ key: string; vars?: Record<string, string | number> }>({ key: 'lt.ready' });
   const message = t(status.key, status.vars);
   const [pendingBreak, setPendingBreak] = useState<BreakEvent | null>(null);
@@ -119,7 +119,7 @@ export default function LastToken() {
             key={amount}
             ref={(element) => { takeRefs.current[index] = element; }}
             type="button"
-            aria-label={t('lt.takeOptionLabel', { count: amount })}
+            aria-label={tn('lt.takeOptionLabel', amount)}
             disabled={!started || paused || Boolean(winner) || amount > pile}
             onKeyDown={(event) => moveTakeFocus(event, index)}
             onClick={() => take(amount)}
