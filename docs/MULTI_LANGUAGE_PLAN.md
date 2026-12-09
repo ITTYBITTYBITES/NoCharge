@@ -19,7 +19,7 @@ language-adjacent pieces that do exist:
 | Locale-sensitive string ops | 29 `toLocaleLowerCase()` (no explicit locale) + `localeCompare` in `src/content/registry.ts`, `src/content/printableDiscovery.ts`, `scripts/generate-setup-feed.mjs`, etc. | Build-time normalization/sorting follows the **build machine's** default locale. Works today (CI is `en-US`) but is a latent hazard (Turkish dotless-ı etc.) once builds or contributors run under other locales. |
 | Diacritic folding | `src/content/printableDiscovery.ts` (NFD + strip diacritics for slugs) | Already the right shape for Spanish/French content slugs. |
 | English-only SEO surface | `sitemap.xml`, `llms.txt`, `llms-full.txt`, OG/meta, JSON-LD | No `hreflang` or locale alternates anywhere. |
-| Verbatim English UI strings | shared arcade bar (`ArcadeGameStage` chrome: **Expand**, **Full screen**), game HUDs (`Phase4CGame` scoreline/handoff/number-pad), filters/search, legal pages | Inline in components; some are **asserted verbatim by tests** (e.g. `"Player 2's Turn. Place your O."` in `scripts/playwright-content-test.mjs`, `"Seasonal theme preference"` in the holiday/asset suites). |
+| Verbatim English UI strings | shared arcade bar (`ArcadeGameStage` chrome: **Full screen**), game HUDs (`Phase4CGame` scoreline/handoff/number-pad), filters/search, legal pages | Inline in components; some are **asserted verbatim by tests** (e.g. `"Player 2's Turn. Place your O."` in `scripts/playwright-content-test.mjs`, `"Seasonal theme preference"` in the holiday/asset suites). |
 
 ## 2. Principles
 
@@ -85,7 +85,7 @@ src/i18n/
 
 | Area | Risk | Guard |
 | --- | --- | --- |
-| Shared arcade bar (`.arcade-game-stage__chrome`) — label + **Expand** / **Full screen** compact buttons | German/Finnish labels run 1.5–2× longer than English; the bar is one row on 320px | `flex-wrap` + `min-width: 0` on the actions cluster (already in place); visual pass at 320/390px per locale; keep labels to one word where possible |
+| Shared arcade bar (`.arcade-game-stage__chrome`) — label + **Full screen** compact button | German/Finnish labels run 1.5–2× longer than English; the bar is one row on 320px | `flex-wrap` + `min-width: 0` on the actions cluster (already in place); visual pass at 320/390px per locale; keep labels to one word where possible |
 | Game HUDs (`phase4c-game-controls`, scoreline, handoff, number-pad) | Turn prompts and status lines wrap; fixed-width buttons | Keep the existing 44px min targets and flex-wrap; never truncate status text (screen-reader users lose it too) |
 | Inline banner strip (`--arcade-expanded-strip-h`) | Reserved height assumes the one-line `Advertisement` label; some locales are longer | Label is uppercase 10px single-line by design — cap with `text-overflow` per locale and re-measure the strip allowance; safe-area math is direction-agnostic |
 | Filters, search, catalog cards | Longer words overflow chips and card titles | Existing `text-overflow: ellipsis` + wrapping; add overflow checks (the browser suites already measure 344 responsive overflow assertions) |
@@ -110,6 +110,9 @@ src/i18n/
 1. **UI chrome (1–2 days per locale):** `src/i18n/` + `useT` + dictionaries for
    header/footer/arcade bar/consent UI + footer language selector +
    `nocharge-locale` storage key + Privacy disclosure + test updates above.
+   Add a key-parity check to `test:content` that compares every locale with
+   English and fails on missing or extra dictionary keys and mismatched
+   interpolation placeholders.
    Spanish (`es`) is the natural pilot (large audience, Latin script, familiar
    diacritics).
 2. **Game/tool strings:** HUDs, tool controls, result labels. Per-game review
