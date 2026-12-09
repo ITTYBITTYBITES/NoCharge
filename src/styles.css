@@ -1316,11 +1316,8 @@ svg { display: block; }
 .arcade-game-stage:fullscreen .arcade-game-stage__surface,
 .arcade-game-stage:-webkit-full-screen .arcade-game-stage__surface { width: 100%; }
 
-/* CSS fallback / expanded (theater) stage: the stage fills the viewport minus
-   the reserved inline-banner strip below it, so the on-page banner stays
-   visible and entirely outside the play surface while the game takes the rest
-   of the screen. Also the destination when the engine refuses native fullscreen
-   on a div. */
+/* Arcade full screen: viewport-expanded stage, reserving the bottom banner strip.
+   The existing fallback dataset is retained for layout compatibility. */
 .arcade-game-stage[data-game-fullscreen="fallback"] {
   position: fixed;
   top: 0;

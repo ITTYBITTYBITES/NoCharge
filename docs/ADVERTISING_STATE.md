@@ -114,21 +114,20 @@ below the playable stage and above the game guide, and keeps
 | `/tools/<slug>/embed/` | absent (the embed template returns before any `<AdSlot>`) |
 | `@media print` | absent — the host stylesheet hides `.ad-slot`, `[data-ad-slot]` and the arcade stage chrome |
 
-### Full-screen and the expanded stage
+### Arcade full screen
 
-Standard arcade games use the shared `ArcadeGameStage` wrapper
-(`src/modules/arcade/ArcadeGameStage.tsx`) plus `useGameFullscreen`
-(`src/modules/arcade/GameFullscreen.tsx`). The wrapper — never the page and
-never the ad column — is the fullscreen target. The stage chrome carries two
-compact controls: **Expand** (the expanded/theater stage) and **Full screen**
-(native Fullscreen).
+Standard arcade games use `ArcadeGameStage` and `useGameFullscreen`. The
+shared bar has one **Full screen** toggle. It expands the stage with CSS, not
+native browser Fullscreen, so the sibling inline banner is never hidden by the
+browser's fullscreen subtree.
 
 | Situation | Behaviour |
 | --- | --- |
-| Expanded stage (**Expand**) | CSS viewport-fill stage (`data-game-fullscreen="fallback"`) minus a reserved bottom strip (`.arcade-inline-banner-strip`, `--arcade-expanded-strip-h`) that pins the on-page inline banner below the play surface. The banner `<aside>` stays `position: static` inside the strip. The strip collapses (and the stage takes the full viewport) when the slot is inactive or no unit fits. Page scroll is locked; the stage ends exactly at the strip's top edge — zero overlap with play or input targets. |
-| Native Fullscreen (**Full screen**) | `requestFullscreen()` on the stage element. The banner is a **sibling** of that element and is therefore not painted — while native fullscreen is active the banner is intentionally not visible. It is never rendered *inside* the stage, so it can neither clip a board nor sit under a thumb. |
-| Native Fullscreen refused (iOS Safari, restricted webviews) | Falls back to the expanded stage above, so the inline banner stays visible even where native fullscreen does not exist. |
-| Exit | The matching toggle button, `Escape`, or the browser's own fullscreen control. `fullscreenchange` keeps the buttons' `aria-pressed` in step, and the scroll position and layout are restored without a jump. |
+| Full screen | The viewport-fill stage (`data-game-fullscreen="fallback"`) reserves the bottom `.arcade-inline-banner-strip` outside the play surface. The banner `<aside>` remains static inside the strip. Page scroll is locked. |
+| Inactive slot or no fitting unit | The strip collapses and the stage takes the full viewport; no empty ad space is forced. |
+| Exit | **Exit full screen** or `Escape` restores the page layout and scrolling. Unmounting the stage also releases the scroll lock. |
+
+This applies only to arcade routes, not experiences or standalone HTML games.
 
 ## Do not ship these
 
