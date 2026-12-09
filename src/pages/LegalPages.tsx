@@ -39,9 +39,9 @@ function PrivacyPolicy() {
       </section>
 
       <section className="section-spacing" aria-labelledby="privacy-outbound-title">
-        <SectionHeading id="privacy-outbound-title" eyebrow="Optional links" title="Amazon, Experiences, and other services" />
+        <SectionHeading id="privacy-outbound-title" eyebrow="Optional links" title="Experiences and other services" />
         <div className="prose">
-          <p>Some Quiet Setup articles contain optional Amazon Associates links. They are visibly labeled “(paid link)”; NoCharge may earn a commission from a qualifying purchase. Each link-bearing article includes an Amazon disclosure and the statement “As an Amazon Associate I earn from qualifying purchases.” Selecting a link takes you to Amazon, where Amazon handles the visit, any cookies, checkout, and its own privacy practices. You do not need to buy anything to read Quiet Setup or use the Arcade.</p>
+          <p>Quiet Setup articles are editorial research and do not contain Amazon Associates or affiliate links. You do not need to buy anything to read Quiet Setup or use the Arcade.</p>
           <p><a href="/experiences/">Experiences</a> includes the locally hosted Barn Road Chronicles HTML5 game, plus static Android release showcases and editorial product overviews. The local game loads its scene art and narration from NoCharge and stores its progress in this browser. Its optional itch.io listing, the Android release links, and other publisher destinations are contacted only if you select them. YouTube trailers show a local poster first; the YouTube player is created only after you press its Play button. Once opened, those external services apply their own privacy practices.</p>
         </div>
       </section>
@@ -50,7 +50,7 @@ function PrivacyPolicy() {
         <SectionHeading id="privacy-choices-title" eyebrow="Your choices" title="Clearing data and getting in touch" />
         <div className="prose">
           <p>You can toggle anonymous analytics anytime with the one-click Analytics Settings control in the site footer, clear local theme and consent preferences through your browser’s site-data settings, or block local storage in your browser. The current site has no NoCharge account, cloud game history, or server-side game data to export or delete. Some page-session activity will also disappear when you close or reload the page.</p>
-          <p>The <a href="/contact/">Contact</a> page does not provide a general contact form, support inbox, or privacy-request channel. It lists <a href="mailto:hello@nocharge.net">hello@nocharge.net</a> for accessibility-barrier reports only; no response time is promised. If you choose to email, you decide what information to include and send it through your email provider. For Amazon, the external store, Google Play, itch.io, or YouTube, use the privacy controls and contact information offered by that service.</p>
+          <p>The <a href="/contact/">Contact</a> page does not provide a general contact form, support inbox, or privacy-request channel. It lists <a href="mailto:hello@nocharge.net">hello@nocharge.net</a> for accessibility-barrier reports only; no response time is promised. If you choose to email, you decide what information to include and send it through your email provider. For the external store, Google Play, itch.io, or YouTube, use the privacy controls and contact information offered by that service.</p>
         </div>
       </section>
     </>
@@ -72,7 +72,7 @@ function TermsOfUse() {
         <SectionHeading id="terms-content-title" eyebrow="Editorial content" title="Games, tools, and Quiet Setup" />
         <div className="prose">
           <p>NoCharge games and client-side utilities are provided for general use as described on their pages. They are not a substitute for professional advice or a guarantee of a particular result. Quiet Setup is editorial information; measurements, compatibility, prices, availability, and product details can change. Check the current manufacturer or seller information before making a purchase.</p>
-          <p>Quiet Setup may include optional Amazon Associates links, marked “(paid link).” NoCharge may earn a commission from a qualifying purchase, and no purchase is required to use the site. The advertising disclosure and the relevant article provide the link disclosures.</p>
+          <p>NoCharge does not participate in Amazon Associates or any affiliate link program, and no purchase is required to use the site.</p>
         </div>
       </section>
 

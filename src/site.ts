@@ -217,7 +217,7 @@ export const sitePages = [
     seo: pageSEO(
       '/advertising/',
       'Advertising Disclosure | NoCharge',
-      'Standard display banners are served by Adsterra inside sandboxed frames, with no top-level navigation; AdSense and H5 Games Ads remain dormant. Optional Amazon Associates paid links appear in Quiet Setup; the former non-Amazon program and its links are no longer used.',
+      'Standard display banners are served by Adsterra inside sandboxed frames, with no top-level navigation; AdSense and H5 Games Ads remain dormant. NoCharge has no active affiliate links or Amazon Associates participation.',
       true,
     ),
   },
