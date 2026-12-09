@@ -1,21 +1,32 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 
 /**
- * Shared full-screen capability for standard arcade games.
+ * Shared expanded-stage capability for standard arcade games.
  *
- * Native Fullscreen targets the element that wraps the game only, so any
- * sibling ad slot is *not* part of the fullscreened subtree and therefore
- * cannot cover a board or sit under a thumb. When the browser refuses native
- * fullscreen on a non-video element (iOS Safari, some embedded webviews) the
- * component falls back to a CSS viewport-fill state, which is why both paths
- * share one `active` flag and one toggle control.
+ * Two expansion modes share one state machine:
+ *
+ * - `native`: the browser's Fullscreen API targets the element that wraps the
+ *   game only, so any sibling ad slot is *not* part of the fullscreened subtree
+ *   and therefore cannot cover a board or sit under a thumb. The browser hides
+ *   the rest of the page while it is active.
+ * - `fallback` (the expanded stage / theater option): a CSS viewport-fill state
+ *   that reserves a bottom strip for the on-page inline banner, so the banner
+ *   stays visible and well outside the play surface while the game takes the
+ *   rest of the viewport. This is also what `enter()` falls back to when the
+ *   browser refuses native fullscreen on a non-video element (iOS Safari, some
+ *   embedded webviews).
+ *
+ * Both paths share one `active` flag and dataset contract
+ * (`data-game-fullscreen="off|native|fallback"` on the stage and `<html>`).
  */
 
 export type FullscreenMode = 'idle' | 'native' | 'fallback';
 
 export interface GameFullscreenHandle {
-  /** Enter fullscreen (native when permitted, otherwise the CSS fallback). */
+  /** Enter fullscreen (native when permitted, otherwise the expanded fallback). */
   enter(): Promise<void>;
+  /** Enter the expanded stage explicitly: full viewport minus the banner strip. */
+  enterExpanded(): Promise<void>;
   /** Leave whichever fullscreen state is active. */
   exit(): Promise<void>;
   toggle(): Promise<void>;
@@ -99,24 +110,36 @@ export function useGameFullscreen(elementRef: { current: HTMLElement | null }): 
     setMode(next);
   }, [elementRef]);
 
-  const enter = useCallback(async () => {
-    const host = elementRef.current;
-    if (!host) return;
-    hostRef.current = host;
-    if (modeRef.current !== 'idle') return;
-    if (nativeFullscreenSupported(host) && (await requestNativeFullscreen(host))) {
-      applyMode('native');
-      return;
-    }
-    applyMode('fallback');
-  }, [applyMode, elementRef]);
-
   const exit = useCallback(async () => {
     const current = modeRef.current;
     if (current === 'idle') return;
     if (current === 'native' || nativeFullscreenElement()) await exitNativeFullscreen();
     applyMode('idle');
   }, [applyMode]);
+
+  const enter = useCallback(async () => {
+    const host = elementRef.current;
+    if (!host) return;
+    hostRef.current = host;
+    if (modeRef.current === 'native') return;
+    // Switching out of the expanded stage must release it first.
+    if (modeRef.current !== 'idle') await exit();
+    if (nativeFullscreenSupported(host) && (await requestNativeFullscreen(host))) {
+      applyMode('native');
+      return;
+    }
+    applyMode('fallback');
+  }, [applyMode, exit, elementRef]);
+
+  const enterExpanded = useCallback(async () => {
+    const host = elementRef.current;
+    if (!host) return;
+    hostRef.current = host;
+    if (modeRef.current === 'fallback') return;
+    // Switching out of native fullscreen must release it first.
+    if (modeRef.current !== 'idle') await exit();
+    applyMode('fallback');
+  }, [applyMode, exit, elementRef]);
 
   const toggle = useCallback(async () => {
     if (modeRef.current === 'idle') await enter();
@@ -157,16 +180,55 @@ export function useGameFullscreen(elementRef: { current: HTMLElement | null }): 
     }
   }, []);
 
-  return { enter, exit, toggle, active: mode !== 'idle', mode };
+  return { enter, enterExpanded, exit, toggle, active: mode !== 'idle', mode };
 }
 
 /**
- * The visible control. Rendered inside the game stage so it moves with the
- * game and stays outside the ad slot. It is a real `<button>` with an
- * `aria-pressed` state and a keyboard-accessible label.
+ * The visible controls. Rendered inside the game stage so they move with the
+ * game and stay outside the ad slot. Each is a real `<button>` with an
+ * `aria-pressed` state and a keyboard-accessible label. "Expand" targets the
+ * banner-preserving expanded stage; "Full screen" targets native Fullscreen and
+ * falls back to the expanded stage when the engine refuses it. Both are
+ * pointer-triggered affordances: the click must not also reach a board or pad
+ * underneath the chrome.
  */
+export function GameExpandButton({ handle }: { handle: GameFullscreenHandle }) {
+  const { active, mode, enterExpanded, exit } = handle;
+  const expanded = active && mode === 'fallback';
+  const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+  };
+  return (
+    <button
+      type="button"
+      className="game-fullscreen-toggle"
+      data-game-expand-toggle
+      data-game-fullscreen-mode={mode}
+      aria-pressed={expanded}
+      aria-label={expanded ? 'Exit expanded stage' : 'Expand stage'}
+      title={expanded ? 'Return to the normal stage (Esc)' : 'Expand the stage and keep the page banner visible (Esc)'}
+      onPointerDown={onPointerDown}
+      onClick={(event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        void (expanded ? exit() : enterExpanded());
+      }}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        {expanded ? (
+          <path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7" />
+        ) : (
+          <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+        )}
+      </svg>
+      <span>{expanded ? 'Collapse' : 'Expand'}</span>
+    </button>
+  );
+}
+
 export function GameFullscreenButton({ handle }: { handle: GameFullscreenHandle }) {
-  const { active, mode, toggle } = handle;
+  const { active, mode, enter, exit } = handle;
+  const native = active && mode === 'native';
   // Fullscreen is a pointer-triggered affordance; stop the click from also
   // reaching a board or pad underneath the chrome.
   const onPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
@@ -178,24 +240,24 @@ export function GameFullscreenButton({ handle }: { handle: GameFullscreenHandle 
       className="game-fullscreen-toggle"
       data-game-fullscreen-toggle
       data-game-fullscreen-mode={mode}
-      aria-pressed={active}
-      aria-label={active ? 'Exit full screen' : 'Enter full screen'}
-      title={active ? 'Exit full screen (Esc)' : 'Enter full screen'}
+      aria-pressed={native}
+      aria-label={native ? 'Exit full screen' : 'Enter full screen'}
+      title={native ? 'Exit full screen (Esc)' : 'Enter full screen'}
       onPointerDown={onPointerDown}
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
-        void toggle();
+        void (native ? exit() : enter());
       }}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        {active ? (
+        {native ? (
           <path d="M9 3v6H3M15 3v6h6M9 21v-6H3M15 21v-6h6" />
         ) : (
           <path d="M3 9V3h6M21 9V3h-6M3 15v6h6M21 15v6h-6" />
         )}
       </svg>
-      <span>{active ? 'Exit full screen' : 'Full screen'}</span>
+      <span>{native ? 'Exit full screen' : 'Full screen'}</span>
     </button>
   );
 }

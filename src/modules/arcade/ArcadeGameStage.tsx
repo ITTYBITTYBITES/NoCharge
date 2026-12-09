@@ -1,12 +1,14 @@
 import { useRef, type PropsWithChildren, type ReactNode } from 'react';
-import { GameFullscreenButton, useGameFullscreen } from './GameFullscreen';
+import { GameExpandButton, GameFullscreenButton, useGameFullscreen } from './GameFullscreen';
 
 /**
  * Wraps one playable arcade stage.
  *
  * The wrapper — not the page or the ad column — is the fullscreen target, so
- * entering fullscreen paints the game and its chrome and deliberately leaves
- * the sibling gameplay banner outside the fullscreened subtree.
+ * entering native fullscreen paints the game and its chrome and deliberately
+ * leaves the sibling gameplay banner outside the fullscreened subtree. The
+ * expanded (theater) mode keeps the stage in-page and reserves a bottom strip
+ * so the inline banner stays visible outside the play surface.
  */
 export function ArcadeGameStage({
   gameId,
@@ -29,7 +31,10 @@ export function ArcadeGameStage({
           <span className="arcade-game-stage__dot" aria-hidden="true" />
           {title}
         </p>
-        <GameFullscreenButton handle={fullscreen} />
+        <div className="arcade-game-stage__chrome-actions">
+          <GameExpandButton handle={fullscreen} />
+          <GameFullscreenButton handle={fullscreen} />
+        </div>
       </div>
       <div className="arcade-game-stage__surface" data-game-surface>
         {children}

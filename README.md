@@ -115,6 +115,7 @@ Operational and policy docs live in [`docs/`](./docs/):
 - [CLOUDFLARE_OWNER_CHECKLIST.md](./docs/CLOUDFLARE_OWNER_CHECKLIST.md) — edge/CSP owner checklist
 - [SOCIAL_MEDIA_OWNER_CHECKLIST.md](./docs/SOCIAL_MEDIA_OWNER_CHECKLIST.md) — social media owner checklist
 - [MONITORING.md](./docs/MONITORING.md) — privacy-aware error reporting and monitoring
+- [MULTI_LANGUAGE_PLAN.md](./docs/MULTI_LANGUAGE_PLAN.md) — localization audit and lightweight V2 multi-language plan
 - [CI_UPTIME.md](./docs/CI_UPTIME.md) — production uptime workflow
 - [tool-discovery-research.md](./docs/tool-discovery-research.md) — research notes behind tools/guides and llms.txt
 
