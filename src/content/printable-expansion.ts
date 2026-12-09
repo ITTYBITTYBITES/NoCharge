@@ -28,10 +28,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     sheetData: {
       prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
       grid: [
-        ['1', '2', '', ''],
-        ['3', '4', '', ''],
-        ['', '', '4', '3'],
-        ['', '', '2', ''],
+        ['', '', '', ''],
+        ['', '4', '1', ''],
+        ['2', '1', '', '3'],
+        ['4', '', '2', ''],
       ],
       answers: ['1 2 3 4 / 3 4 1 2 / 2 1 4 3 / 4 3 2 1'],
     },
@@ -62,10 +62,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     sheetData: {
       prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
       grid: [
-        ['1', '2', '', ''],
-        ['4', '3', '', ''],
-        ['', '', '3', '4'],
-        ['', '', '2', ''],
+        ['1', '', '', ''],
+        ['', '3', '', ''],
+        ['2', '1', '3', ''],
+        ['', '4', '2', ''],
       ],
       answers: ['1 2 4 3 / 4 3 1 2 / 2 1 3 4 / 3 4 2 1'],
     },
@@ -96,9 +96,9 @@ export const expandedPrintables: readonly PrintableItem[] = [
     sheetData: {
       prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
       grid: [
-        ['1', '3', '', ''],
-        ['2', '4', '', ''],
-        ['', '', '4', '2'],
+        ['1', '', '2', ''],
+        ['2', '', '1', '3'],
+        ['', '', '', '2'],
         ['', '', '3', ''],
       ],
       answers: ['1 3 2 4 / 2 4 1 3 / 3 1 4 2 / 4 2 3 1'],
@@ -130,10 +130,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     sheetData: {
       prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
       grid: [
-        ['1', '3', '', ''],
-        ['4', '2', '', ''],
-        ['', '', '2', '4'],
-        ['', '', '3', ''],
+        ['1', '3', '', '2'],
+        ['4', '', '1', ''],
+        ['', '', '', ''],
+        ['', '', '3', '1'],
       ],
       answers: ['1 3 4 2 / 4 2 1 3 / 3 1 2 4 / 2 4 3 1'],
     },
@@ -164,10 +164,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     sheetData: {
       prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
       grid: [
-        ['1', '4', '', ''],
-        ['2', '3', '', ''],
-        ['', '', '3', '2'],
-        ['', '', '4', ''],
+        ['1', '4', '2', ''],
+        ['', '', '', ''],
+        ['4', '1', '', ''],
+        ['3', '', '', '1'],
       ],
       answers: ['1 4 2 3 / 2 3 1 4 / 4 1 3 2 / 3 2 4 1'],
     },
@@ -198,10 +198,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     sheetData: {
       prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
       grid: [
-        ['1', '4', '', ''],
-        ['3', '2', '', ''],
-        ['', '', '2', '3'],
-        ['', '', '4', ''],
+        ['', '', '', '2'],
+        ['', '2', '1', ''],
+        ['4', '1', '', ''],
+        ['', '3', '4', ''],
       ],
       answers: ['1 4 3 2 / 3 2 1 4 / 4 1 2 3 / 2 3 4 1'],
     },
@@ -232,10 +232,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     sheetData: {
       prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
       grid: [
-        ['2', '1', '', ''],
-        ['3', '4', '', ''],
+        ['', '1', '', '4'],
+        ['3', '', '', ''],
         ['', '', '4', '3'],
-        ['', '', '1', ''],
+        ['4', '', '', '2'],
       ],
       answers: ['2 1 3 4 / 3 4 2 1 / 1 2 4 3 / 4 3 1 2'],
     },
@@ -266,10 +266,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     sheetData: {
       prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
       grid: [
-        ['2', '1', '', ''],
-        ['4', '3', '', ''],
-        ['', '', '3', '4'],
-        ['', '', '1', ''],
+        ['', '', '4', ''],
+        ['4', '3', '', '1'],
+        ['1', '2', '', '4'],
+        ['', '', '', ''],
       ],
       answers: ['2 1 4 3 / 4 3 2 1 / 1 2 3 4 / 3 4 1 2'],
     },
