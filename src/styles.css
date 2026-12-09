@@ -1242,7 +1242,7 @@ svg { display: block; }
 .ad-slot--printables-detail-header { margin: 0 0 12px; }
 .ad-slot--printables-detail-below-sheet { margin-top: 32px; }
 .arcade-game-ad-layout { display: grid; min-width: 0; gap: 160px; }
-.arcade-game-ad-layout > .ad-slot { margin: 0; }
+.arcade-game-ad-layout .ad-slot { margin: 0; }
 
 /* --- Arcade stage: fullscreen host chrome --------------------------------- */
 .arcade-game-stage { min-width: 0; display: grid; gap: 10px; }
@@ -1270,6 +1270,15 @@ svg { display: block; }
   white-space: nowrap;
 }
 .arcade-game-stage__dot { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--lime); }
+.arcade-game-stage__chrome-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 1 auto;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
 .game-fullscreen-toggle {
   display: inline-flex;
   align-items: center;
@@ -1307,14 +1316,20 @@ svg { display: block; }
 .arcade-game-stage:fullscreen .arcade-game-stage__surface,
 .arcade-game-stage:-webkit-full-screen .arcade-game-stage__surface { width: 100%; }
 
-/* CSS fallback for engines that refuse native fullscreen on a div. */
+/* CSS fallback / expanded (theater) stage: the stage fills the viewport minus
+   the reserved inline-banner strip below it, so the on-page banner stays
+   visible and entirely outside the play surface while the game takes the rest
+   of the screen. Also the destination when the engine refuses native fullscreen
+   on a div. */
 .arcade-game-stage[data-game-fullscreen="fallback"] {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: var(--arcade-expanded-strip-h, 0px);
   z-index: 9000;
   width: 100%;
-  height: 100dvh;
-  max-height: 100dvh;
+  height: auto;
   padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
            max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   overflow: auto;
@@ -1322,16 +1337,54 @@ svg { display: block; }
   background: var(--surface-page, #fffdf9);
   align-content: start;
 }
-html[data-game-fullscreen="fallback"] { overflow: hidden; }
+html[data-game-fullscreen="fallback"] {
+  overflow: hidden;
+  /* Reserved height of the below-stage banner slot (unit height + 46px label
+     allowance) plus the strip's padding and top border. Mirrors the 680px
+     breakpoint where the slot switches to its mobile reservation. */
+  --arcade-expanded-strip-h: calc(136px + 18px + env(safe-area-inset-bottom, 0px));
+}
 .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-game-stage__surface { width: 100%; }
+
+/* The on-page inline banner strip. In normal browsing it is an ordinary block
+   below the stage and the <aside> stays position: static — a banner that
+   tracks the viewport during page reading is the mis-tap case. While the
+   expanded stage is active the wrapper becomes the fixed bottom strip: the
+   banner remains visible, pinned below the play surface, never over it. */
+.arcade-inline-banner-strip { min-width: 0; }
+html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip {
+  position: fixed;
+  z-index: 9001;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--arcade-expanded-strip-h, auto);
+  display: grid;
+  align-content: center;
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--event-border);
+  background: var(--surface-page, #fffdf9);
+}
+/* No live creative (inactive slot or a too-narrow container): collapse the
+   strip and hand the full viewport back to the stage. */
+html[data-game-fullscreen="fallback"]:has(.arcade-inline-banner-strip .ad-slot[data-ad-status="inactive"]),
+html[data-game-fullscreen="fallback"]:has(.arcade-inline-banner-strip .ad-slot:not([data-ad-unit])) {
+  --arcade-expanded-strip-h: 0px;
+}
+html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot[data-ad-status="inactive"]),
+html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:not([data-ad-unit])) {
+  display: none;
+}
 
 /* Respect a reduced-motion preference: no expand/collapse transition. */
 @media (prefers-reduced-motion: reduce) { .game-fullscreen-toggle { transition: none; } }
 
 /* --- Gameplay banner: >=24px non-ad tap buffer ---------------------------- */
 /* The buffer lives outside the <aside> border so the frame is visually and
-   physically separated from the last game control above it. Never fixed or
-   sticky: a banner that tracks the viewport is exactly the mis-tap case. */
+   physically separated from the last game control above it. The <aside> is
+   never fixed or sticky during page reading: a banner that tracks the viewport
+   while scrolling a guide is exactly the mis-tap case. The only pinned state is
+   the expanded-stage strip above, which is a dedicated non-play region. */
 .ad-slot--arcade-gameplay-leaderboard {
   position: static;
   margin-block: 24px 0;
@@ -1351,6 +1404,7 @@ html[data-game-fullscreen="fallback"] { overflow: hidden; }
 
 @media (max-width: 680px) {
   .ad-slot { min-height: var(--ad-slot-height-mobile); padding: 6px 12px; }
+  html[data-game-fullscreen="fallback"] { --arcade-expanded-strip-h: calc(96px + 18px + env(safe-area-inset-bottom, 0px)); }
   .ad-slot--home-footer { margin-top: 48px; }
   .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer, .ad-slot--tools-hub-footer,
   .ad-slot--guides-hub-footer, .ad-slot--discover-footer,

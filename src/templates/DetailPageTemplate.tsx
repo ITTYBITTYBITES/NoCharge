@@ -197,8 +197,13 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                     arcadeRuntime={{ contentId: entry.id, allowedBreakpoints: entry.h5Breakpoints }}
                   />
                 </ArcadeGameStage>
-                {/* Below the stage, outside the fullscreen target, above the guide. */}
-                <AdSlot slotId="arcade-gameplay-leaderboard" />
+                {/* Below the stage, outside the fullscreen target, above the
+                    guide. The wrapper is pinned to the bottom strip only while
+                    the expanded (theater) stage is active, keeping the on-page
+                    inline banner visible and outside the play surface. */}
+                <div className="arcade-inline-banner-strip" data-arcade-inline-banner-strip>
+                  <AdSlot slotId="arcade-gameplay-leaderboard" />
+                </div>
                 <AdSlot slotId="arcade-detail-companion" />
               </div>
               <div className="arcade-documentation" aria-label={`${entry.title} complete game guide`}>
