@@ -389,7 +389,7 @@ try {
         assert.equal(await page.locator('footer [data-language-selector="true"] select').count(), 1, `${route.path} has the footer language selector`);
         if (route.path === '/advertising/') {
           assert.equal(await page.locator('[data-advertising-status="current-v2-adsterra-display"]').count(), 1, 'the advertising page identifies the current Adsterra display configuration');
-          await page.getByRole('heading', { name: 'Amazon Associates in Quiet Setup', exact: true }).waitFor({ state: 'visible' });
+          await page.getByRole('heading', { name: 'Affiliate activity', exact: true }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-retired-title"]')
             .getByText('The former non-Amazon affiliate program and its links are no longer used.', { exact: false })
             .waitFor({ state: 'visible' });
