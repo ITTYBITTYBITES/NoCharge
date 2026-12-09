@@ -24,7 +24,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dictionaryDirectory = path.join(root, 'src/i18n/dictionaries');
 const SOURCE_LOCALE = 'en';
 // Two BCP-47 letters (or three, for ISO 639-3), then whole-file namespace.
-const DICTIONARY_FILE = /^([a-z]{2,3}(?:-[a-z0-9]+)*)\.([a-z0-9-]+)\.json$/u;
+const DICTIONARY_FILE = /^([a-z]{2,3}(?:-[a-zA-Z0-9]+)*)\.([a-z0-9-]+)\.json$/u;
 const PLACEHOLDER = /\{([a-zA-Z0-9_.-]+)\}/gu;
 
 function placeholders(value) {
@@ -132,7 +132,7 @@ for (const sourcePath of CHROME_SOURCES) {
 // hook. Drift here is invisible until a visitor with a saved choice loads a page.
 const indexHtml = await readFile(path.join(root, 'index.html'), 'utf8');
 assert.ok(indexHtml.includes("localStorage.getItem('nocharge-locale')"), 'the inline head bootstrap reads the same storage key');
-assert.ok(indexHtml.includes("const supported = ['en', 'es'];"), 'the inline head bootstrap knows the supported locales');
+assert.ok(indexHtml.includes("const locales = { en: 'en', es: 'es', 'zh-hans': 'zh-Hans', zh: 'zh-Hans', ko: 'ko' };"), 'the inline head bootstrap knows the supported locales');
 assert.ok(!/navigator\.languages?\b/iu.test(indexHtml), 'the head bootstrap never sniffs navigator.language(s)');
 // The only `Accept-Language` occurrence allowed in the template is the comment
 // that documents the no-sniffing rule; any call site would need real code.
@@ -156,7 +156,7 @@ try {
   assert.equal(config.DEFAULT_LOCALE, 'en', 'the default locale stays en');
   assert.equal(config.FALLBACK_LOCALE, 'en', 'the fallback locale stays en');
   assert.equal(config.LOCALE_STORAGE_KEY, 'nocharge-locale', 'the new storage key is exactly nocharge-locale');
-  assert.deepEqual([...config.SUPPORTED_LOCALES], ['en', 'es'], 'phase 1 supports en and es');
+  assert.deepEqual([...config.SUPPORTED_LOCALES], ['en', 'es', 'zh-Hans', 'ko'], 'phase 2 supports en, es, zh-Hans, and ko');
   assert.deepEqual(config.localeChain('es-MX'), ['es-mx', 'es', 'en'], 'exact → base → en chain');
   assert.deepEqual(config.localeChain('tr_TR.UTF-8'), ['tr-tr', 'tr', 'en'], 'POSIX build locales normalize to a tag chain');
   assert.deepEqual(config.localeChain(''), ['en'], 'unusable input resolves straight to en');

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
 import { useLocalArcadeAudio } from './useLocalArcadeAudio';
+import { useT } from '../../i18n/useT';
 
 const SIZE = 5;
 type BreakEvent = { outcome: 'win'; round: number };
@@ -35,6 +36,7 @@ export default function LightsOut() {
   const [moves, setMoves] = useState(0);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
+  const { t } = useT();
   const [message, setMessage] = useState('Begin the puzzle, then switch every light off.');
   const [pendingBreak, setPendingBreak] = useState<BreakEvent | null>(null);
   const pausedRef = useRef(false);
@@ -113,32 +115,32 @@ export default function LightsOut() {
 
   return (
     <div className="interactive-module game-module arcade-lights-out" data-game-state={paused ? 'paused' : solved ? 'game-over' : started ? 'playing' : 'idle'}>
-      <div className="module-scoreboard" aria-label="Lights Out score">
-        <div><span>Moves</span><output aria-label="Moves">{moves}</output></div>
-        <div><span>Board</span><output aria-label="Board size">5 × 5</output></div>
-        <div><span>Goal</span><output>All off</output></div>
+      <div className="module-scoreboard" aria-label={t('lo.hudLabel')}>
+        <div><span>{t('lo.moves')}</span><output aria-label={t('lo.moves')}>{moves}</output></div>
+        <div><span>{t('lo.board')}</span><output aria-label={t('lo.boardSize')}>{t('lo.dimensions', { size: SIZE })}</output></div>
+        <div><span>{t('lo.goal')}</span><output>{t('lo.allOff')}</output></div>
       </div>
-      <p className="module-live-status" role="status" aria-live="polite">{paused ? 'Paused. The board is unchanged.' : message}</p>
-      <div className="lights-out-grid" role="group" aria-label="Lights Out 5 by 5 board">
+      <p className="module-live-status" role="status" aria-live="polite">{paused ? t('lo.paused') : message}</p>
+      <div className="lights-out-grid" role="group" aria-label={t('lo.boardLabel', { size: SIZE })}>
         {board.map((light, index) => (
           <button
             className={`lights-out-cell${light ? ' is-on' : ''}`}
             key={index}
             ref={(element) => { cellRefs.current[index] = element; }}
             type="button"
-            aria-label={`Row ${Math.floor(index / SIZE) + 1}, column ${index % SIZE + 1}, ${light ? 'on' : 'off'}`}
+            aria-label={t('lo.cell', { row: Math.floor(index / SIZE) + 1, column: index % SIZE + 1, state: light ? t('hud.on') : t('hud.off') })}
             aria-pressed={light}
             disabled={paused || solved}
             onKeyDown={(event) => moveFocus(event, index)}
             onClick={() => pressCell(index)}
-          ><span aria-hidden="true">{light ? 'On' : 'Off'}</span></button>
+          ><span aria-hidden="true">{light ? t('hud.on') : t('hud.off')}</span></button>
         ))}
       </div>
       <div className="module-actions">
-        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused || started || solved}>Begin puzzle</button>
-        <button className="button button--secondary" type="button" onClick={newPuzzle} disabled={paused}>New puzzle</button>
-        <button className="button button--secondary" type="button" aria-pressed={audio.enabled} onClick={audio.toggle} disabled={paused}>Sound {audio.enabled ? 'on' : 'off'}</button>
-        <p>The board is built from reversible cross-shaped moves, so every generated layout has a solution.</p>
+        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused || started || solved}>{t('lo.begin')}</button>
+        <button className="button button--secondary" type="button" onClick={newPuzzle} disabled={paused}>{t('lo.newPuzzle')}</button>
+        <button className="button button--secondary" type="button" aria-pressed={audio.enabled} onClick={audio.toggle} disabled={paused}>{t('hud.sound', { state: t(audio.enabled ? 'hud.sound.on' : 'hud.sound.off') })}</button>
+        <p>{t('lo.note')}</p>
       </div>
     </div>
   );

@@ -15,7 +15,11 @@
  *   fall through the chain, and the last resort is the key itself rather than
  *   an empty node, so screen readers always get something to announce.
  * - `en` must be exhaustive. Non-English dictionaries may omit keys and still
- *   render English for them.
+ *   render English for them, though `test:content` requires exact key parity so
+ *   a shipped locale never silently reads English mid-sentence.
+ * - Two namespaces share this one engine: `chrome` (site-wide shells, header,
+ *   footer, filters, storage inspector) and `tools` (game and tool shell copy:
+ *   buttons, scoreboards, status lines, board aria labels).
  *
  * This module has no React and no DOM dependency: the prerender, the React
  * hook, and Node tests all share it.
@@ -23,6 +27,12 @@
 
 import enChrome from './dictionaries/en.chrome.json';
 import esChrome from './dictionaries/es.chrome.json';
+import zhHansChrome from './dictionaries/zh-Hans.chrome.json';
+import koChrome from './dictionaries/ko.chrome.json';
+import enTools from './dictionaries/en.tools.json';
+import esTools from './dictionaries/es.tools.json';
+import zhHansTools from './dictionaries/zh-Hans.tools.json';
+import koTools from './dictionaries/ko.tools.json';
 import {
   DEFAULT_LOCALE,
   FALLBACK_LOCALE,
@@ -35,7 +45,7 @@ import {
 export type Dictionary = Readonly<Record<string, string>>;
 
 /** Namespace suffix of the dictionary file (`en.chrome.json` → `chrome`). */
-export type DictionaryNamespace = 'chrome';
+export type DictionaryNamespace = 'chrome' | 'tools';
 
 /** Interpolation values. Numbers are formatted as plain decimal text. */
 export type TranslationVars = Readonly<Record<string, string | number>>;
@@ -55,6 +65,14 @@ const DICTIONARIES: Readonly<Record<DictionaryNamespace, Readonly<Record<string,
   chrome: {
     en: enChrome as Dictionary,
     es: esChrome as Dictionary,
+    'zh-Hans': zhHansChrome as Dictionary,
+    ko: koChrome as Dictionary,
+  },
+  tools: {
+    en: enTools as Dictionary,
+    es: esTools as Dictionary,
+    'zh-Hans': zhHansTools as Dictionary,
+    ko: koTools as Dictionary,
   },
 };
 
@@ -85,11 +103,14 @@ export function lookupTemplate(
   key: string,
   namespace: DictionaryNamespace = 'chrome',
 ): string | undefined {
-  const dictionaries = DICTIONARIES[namespace];
-  for (const tag of candidateTags(locale)) {
-    const dictionary = dictionaries[tag];
-    const value = dictionary?.[key];
-    if (typeof value === 'string' && value.trim() !== '') return value;
+  const namespaces: DictionaryNamespace[] = namespace === 'chrome' ? ['chrome', 'tools'] : [namespace];
+  for (const ns of namespaces) {
+    const dictionaries = DICTIONARIES[ns];
+    for (const tag of candidateTags(locale)) {
+      const dictionary = dictionaries[tag];
+      const value = dictionary?.[key];
+      if (typeof value === 'string' && value.trim() !== '') return value;
+    }
   }
   return undefined;
 }

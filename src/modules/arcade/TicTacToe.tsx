@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useT } from '../../i18n/useT';
 import { foldAsciiCase } from '../../lib/localePinning';
 
 const MAX_ROUNDS = 5;
+// Status copy is stored as a dictionary key so a language switch re-renders the
+// live status line without restarting the match.
+const READY_KEY = 'ttt.ready';
 const WINS_TO_MATCH = 3;
 type Mark = 'X' | 'O';
 type Cell = Mark | null;
@@ -49,7 +53,9 @@ export default function TicTacToe() {
   const [finished, setFinished] = useState(false);
   const [matchOver, setMatchOver] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [message, setMessage] = useState('Choose a board, then start a five-round pass-and-play match.');
+  const { t } = useT();
+  const [status, setStatus] = useState<{ key: string; vars?: Record<string, string | number> }>({ key: READY_KEY });
+  const message = t(status.key, status.vars);
   const [pendingBreak, setPendingBreak] = useState<BreakEvent | null>(null);
   const pausedRef = useRef(false);
   const reported = useRef(new Set<string>());
@@ -65,7 +71,7 @@ export default function TicTacToe() {
     setStarted(false);
     setFinished(false);
     setMatchOver(false);
-    setMessage('Choose a board, then start a five-round pass-and-play match.');
+    setStatus({ key: READY_KEY });
     setPendingBreak(null);
     reported.current.clear();
     pausedRef.current = false;
@@ -74,7 +80,7 @@ export default function TicTacToe() {
   const start = useCallback(() => {
     resetMatch();
     setStarted(true);
-    setMessage("Player 1's Turn. Place your X.");
+    setStatus({ key: 'ttt.turn', vars: { player: 1, mark: 'X' } });
   }, [resetMatch, size]);
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); }, []);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); }, []);
@@ -108,7 +114,7 @@ export default function TicTacToe() {
     setMatchOver(false);
     setPendingBreak(null);
     reported.current.clear();
-    setMessage(`A ${nextSize} by ${nextSize} board is selected. Start when both players are ready.`);
+    setStatus({ key: 'ttt.sizeSelected', vars: { size: nextSize } });
   };
 
   const moveFocus = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -161,22 +167,33 @@ export default function TicTacToe() {
       if (terminal) {
         setMatchOver(true);
         const outcome = winnerIndex === null ? 'draw' : 'win';
-        const finalText = winnerIndex === null
-          ? `Match drawn after ${completedRound} boards. Both players finished level.`
-          : `Match complete. Player ${winnerIndex} wins ${nextWins[winnerIndex - 1]} to ${nextWins[winnerIndex === 1 ? 1 : 0]}, with ${nextDraws} ${nextDraws === 1 ? 'draw' : 'draws'}.`;
-        setMessage(`${boardWinner ? `Player ${boardWinner === 'X' ? 1 : 2} wins this board. ` : 'This board is a draw. '}${finalText}`);
+        // Two keys rather than a concatenated sentence: the board result and the
+        // match result are separate translated strings, so word order stays
+        // natural in every locale.
+        setStatus(winnerIndex === null
+          ? { key: boardWinner ? 'ttt.boardWinMatchDraw' : 'ttt.boardDrawMatchDraw', vars: { rounds: completedRound } }
+          : {
+            key: boardWinner ? 'ttt.boardWinMatchWin' : 'ttt.boardDrawMatchWin',
+            vars: {
+              player: boardWinner === 'X' ? 1 : 2,
+              winner: winnerIndex,
+              first: nextWins[winnerIndex - 1],
+              second: nextWins[winnerIndex === 1 ? 1 : 0],
+              draws: nextDraws,
+            },
+          });
         setPendingBreak({ point: 'game-over', outcome, round: completedRound });
       } else {
-        setMessage(boardWinner
-          ? `Player ${boardWinner === 'X' ? 1 : 2} wins board ${completedRound}. The score is ${nextWins[0]} to ${nextWins[1]}.`
-          : `Board ${completedRound} is a draw. The match continues.`);
+        setStatus(boardWinner
+          ? { key: 'ttt.boardWin', vars: { player: boardWinner === 'X' ? 1 : 2, round: completedRound, first: nextWins[0], second: nextWins[1] } }
+          : { key: 'ttt.boardDraw', vars: { round: completedRound } });
         setPendingBreak({ point: 'round-end', outcome: boardWinner ? 'win' : 'draw', round: completedRound });
       }
       return;
     }
     const nextPlayer: 1 | 2 = player === 1 ? 2 : 1;
     setPlayer(nextPlayer);
-    setMessage(`Player ${nextPlayer}'s Turn. Place your ${nextPlayer === 1 ? 'X' : 'O'}.`);
+    setStatus({ key: 'ttt.turn', vars: { player: nextPlayer, mark: nextPlayer === 1 ? 'X' : 'O' } });
   };
 
   const nextBoard = () => {
@@ -188,35 +205,37 @@ export default function TicTacToe() {
     setPlayer(nextStarter);
     setBoard(emptyBoard(size));
     setFinished(false);
-    setMessage(`Player ${nextStarter}'s Turn. Place your ${nextStarter === 1 ? 'X' : 'O'}.`);
+    setStatus({ key: 'ttt.turn', vars: { player: nextStarter, mark: nextStarter === 1 ? 'X' : 'O' } });
   };
 
 
   return (
     <div className="interactive-module game-module arcade-pass-and-play arcade-tic-tac-toe" data-game-state={paused ? 'paused' : matchOver ? 'game-over' : finished ? 'round-end' : started ? 'playing' : 'idle'}>
-      <div className="module-scoreboard" aria-label="Tic-Tac-Toe match score">
-        <div><span>Player 1 · X</span><output aria-label="Player 1 wins">{wins[0]}</output></div>
-        <div><span>Board</span><output aria-label="Current board">{started ? `${round} / ${MAX_ROUNDS}` : `${size} × ${size}`}</output></div>
-        <div><span>Player 2 · O</span><output aria-label="Player 2 wins">{wins[1]}</output></div>
+      <div className="module-scoreboard" aria-label={t('ttt.hudLabel')}>
+        <div><span>{t('ttt.player1')}</span><output aria-label={t('ttt.playerWins', { player: 1 })}>{wins[0]}</output></div>
+        <div><span>{t('ttt.board')}</span><output aria-label={t('ttt.currentBoard')}>{started ? t('ttt.boardCount', { round, total: MAX_ROUNDS }) : t('ttt.dimensions', { size })}</output></div>
+        <div><span>{t('ttt.player2')}</span><output aria-label={t('ttt.playerWins', { player: 2 })}>{wins[1]}</output></div>
       </div>
-      <p className="module-live-status" role="status" aria-live="polite">{paused ? 'Paused. The board and current turn are saved.' : message}</p>
-      <div className="tic-tac-toe-options" role="group" aria-label="Board size">
-        <span>Board size:</span>
+      <p className="module-live-status" role="status" aria-live="polite">{paused ? t('ttt.paused') : message}</p>
+      <div className="tic-tac-toe-options" role="group" aria-label={t('ttt.sizeLabel')}>
+        <span>{t('ttt.sizePrefix')}</span>
         {[3, 4].map((boardSize) => (
           <button className="button button--secondary" key={boardSize} type="button" aria-pressed={size === boardSize} disabled={(started && !matchOver) || paused} onClick={() => selectSize(boardSize as BoardSize)}>
-            {boardSize} × {boardSize} · connect {boardSize}
+            {t('ttt.sizeOption', { size: boardSize })}
           </button>
         ))}
-        <span className="tic-tac-toe-draws">Draws: <output aria-label="Draws">{draws}</output></span>
+        <span className="tic-tac-toe-draws">{t('ttt.draws', { count: draws })}</span>
       </div>
-      <div className={`tic-tac-toe-grid tic-tac-toe-grid--${size}`} role="group" aria-label={`${size} by ${size} Tic-Tac-Toe board`}>
+      <div className={`tic-tac-toe-grid tic-tac-toe-grid--${size}`} role="group" aria-label={t('ttt.boardLabel', { size })}>
         {board.map((cell, index) => (
           <button
             className={`tic-tac-toe-cell${cell ? ` is-${foldAsciiCase(cell)}` : ''}`}
             key={index}
             ref={(element) => { cellRefs.current[index] = element; }}
             type="button"
-            aria-label={`Row ${Math.floor(index / size) + 1}, column ${index % size + 1}, ${cell ? `${cell}, Player ${cell === 'X' ? 1 : 2}` : 'empty'}`}
+            aria-label={cell
+              ? t('ttt.cell.taken', { row: Math.floor(index / size) + 1, column: index % size + 1, mark: cell, player: cell === 'X' ? 1 : 2 })
+              : t('ttt.cell.empty', { row: Math.floor(index / size) + 1, column: index % size + 1 })}
             disabled={!started || paused || finished || cell !== null}
             onKeyDown={(event) => moveFocus(event, index)}
             onClick={() => playCell(index)}
@@ -224,14 +243,14 @@ export default function TicTacToe() {
         ))}
       </div>
       {finished && !matchOver && !paused && (
-        <div className="tic-tac-toe-handoff" role="group" aria-label="Completed board controls">
-          <strong>Board {round} is complete. Match score: {wins[0]}–{wins[1]}, draws {draws}.</strong>
-          <button className="button button--primary" type="button" onClick={nextBoard}>Start board {round + 1}</button>
+        <div className="tic-tac-toe-handoff" role="group" aria-label={t('ttt.handoffLabel')}>
+          <strong>{t('ttt.handoff', { round, first: wins[0], second: wins[1], draws })}</strong>
+          <button className="button button--primary" type="button" onClick={nextBoard}>{t('ttt.startBoard', { round: round + 1 })}</button>
         </div>
       )}
       <div className="module-actions">
-        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused}>{matchOver ? 'New match' : started ? 'Restart match' : 'Start match'}</button>
-        <p>First player to three board wins takes the match; otherwise it ends after five boards. Draws count toward that limit.</p>
+        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused}>{matchOver ? t('ttt.newMatch') : started ? t('ttt.restartMatch') : t('ttt.startMatch')}</button>
+        <p>{t('ttt.note')}</p>
       </div>
     </div>
   );

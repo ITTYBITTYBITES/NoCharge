@@ -215,3 +215,10 @@ code — phase 0 is worth doing even if no other phase ever ships.
   `/search/`, `/privacy/`, `/terms/`, and a catalog page is unchanged. Only
   React interpolation comments, the bootstrap script, the footer selector, and
   the Privacy disclosure differ.
+
+## Phase 2 Status (Completed)
+
+- Added `src/i18n/dictionaries/zh-Hans.chrome.json` and `src/i18n/dictionaries/ko.chrome.json` with full key and placeholder parity against `en.chrome.json` (125 keys each).
+- Registered `zh-Hans` and `ko` in `src/i18n/config.ts`, `src/i18n/t.ts`, and `index.html` head bootstrap (`nocharge-locale`).
+- Added `src/i18n/dictionaries/{en,es,zh-Hans,ko}.tools.json` (153 keys each) and wired `InteractiveModuleSlot`, `TicTacToe`, `LastToken`, `Hangman`, `LightsOut`, `TwentyFortyEight`, `Phase4CGame`, and `DetailPageTemplate` (`EmbedInstructions`) to `useT()` with `'en'` fallback.
+- Tightened non-full-screen arcade banner spacing (`.arcade-game-ad-layout > .arcade-game-stage:not(.arcade-game-stage--fullscreen) + .arcade-inline-banner-strip { margin-top: -120px; }`, reducing stage-to-banner gap from 160px to 40px while preserving fullscreen `.arcade-inline-banner-strip` and companion ad separation).

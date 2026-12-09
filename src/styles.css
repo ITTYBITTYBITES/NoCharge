@@ -1268,6 +1268,7 @@ svg { display: block; }
 .ad-slot--printables-detail-below-sheet { margin-top: 32px; }
 .arcade-game-ad-layout { display: grid; min-width: 0; gap: 160px; }
 .arcade-game-ad-layout .ad-slot { margin: 0; }
+.arcade-game-ad-layout > .arcade-game-stage:not(.arcade-game-stage--fullscreen) + .arcade-inline-banner-strip { margin-top: -120px; }
 
 /* --- Arcade stage: fullscreen host chrome --------------------------------- */
 .arcade-game-stage { min-width: 0; display: grid; gap: 10px; }

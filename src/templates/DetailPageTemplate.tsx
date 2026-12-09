@@ -12,6 +12,7 @@ import type { PublishedCatalogEntry } from '../content/schemas';
 import { InteractiveModuleSlot } from '../modules/InteractiveModuleSlot';
 import { getExperienceTheme } from '../content/experienceThemes';
 import { foldAsciiCase } from '../lib/localePinning';
+import { useT } from '../i18n/useT';
 import { ExperienceMiniSite } from './ExperienceMiniSite';
 import { ExperienceShowcase } from './ExperienceShowcase';
 import { PrintableSheetPage } from './PrintableSheetPage';
@@ -32,6 +33,7 @@ function wordCount(entry: Extract<PublishedCatalogEntry, { kind: 'guide' }>): nu
 
 function EmbedInstructions({ slug, title }: { slug: string; title: string }) {
   const [copied, setCopied] = useState(false);
+  const { t } = useT();
   const embedUrl = `https://nocharge.net/tools/${slug}/embed/`;
   const snippet = `<iframe src="${embedUrl}" title="${title}" width="100%" height="640" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="border:0;max-width:100%;"></iframe>`;
 
@@ -48,13 +50,13 @@ function EmbedInstructions({ slug, title }: { slug: string; title: string }) {
   return (
     <section className="tool-embed-instructions" aria-labelledby="tool-embed-title" data-tool-embed-instructions>
       <div>
-        <p className="eyebrow">Share the utility</p>
-        <h2 id="tool-embed-title">Embed this tool</h2>
-        <p>Paste this snippet into your page. The tool resizes to the iframe width; start with 640px high and increase it if your visitors need more room. The embedded view is completely ad-free, with no site navigation or documentation. It fits an article body or lesson page; a resource sidebar may need more space. Preview on mobile and increase the height if controls are clipped.</p>
+        <p className="eyebrow">{t('tool.embed.eyebrow')}</p>
+        <h2 id="tool-embed-title">{t('tool.embed.title')}</h2>
+        <p>{t('tool.embed.body')}</p>
       </div>
       <pre className="tool-embed-instructions__code"><code>{snippet}</code></pre>
-      <button className="button button--primary" type="button" onClick={() => void copySnippet()}>{copied ? 'Copied iframe code' : 'Copy iframe code'}</button>
-      <p className="tool-embed-instructions__hint" aria-live="polite">{copied ? 'Embed snippet copied to clipboard.' : 'Responsive width: 100%. Suggested height: 640px (adjust for your page). Minimum width: 320px.'}</p>
+      <button className="button button--primary" type="button" onClick={() => void copySnippet()}>{copied ? t('tool.embed.copied') : t('tool.embed.copy')}</button>
+      <p className="tool-embed-instructions__hint" aria-live="polite">{copied ? t('tool.embed.copiedHint') : t('tool.embed.hint')}</p>
     </section>
   );
 }

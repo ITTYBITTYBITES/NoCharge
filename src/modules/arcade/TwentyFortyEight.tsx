@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
 import { useLocalArcadeAudio } from './useLocalArcadeAudio';
+import { useT } from '../../i18n/useT';
 import { readSliceRecords, updateSliceRecords } from './game-storage';
 
 const SIDE = 4;
@@ -134,6 +135,7 @@ export default function TwentyFortyEight() {
   const [paused, setPaused] = useState(false);
   const [gameOver, setGameOver] = useState(false);
   const [milestoneReached, setMilestoneReached] = useState(false);
+  const { t } = useT();
   const [message, setMessage] = useState('Begin a run, then slide tiles with the arrow keys or controls.');
   const [pendingBreak, setPendingBreak] = useState<BreakEvent | null>(null);
   const randomState = useRef(INITIAL_SEED);
@@ -323,22 +325,22 @@ export default function TwentyFortyEight() {
 
   return (
     <div className="interactive-module game-module arcade-twenty-forty-eight" data-game-state={paused ? 'paused' : gameOver ? 'game-over' : started ? 'playing' : 'idle'}>
-      <div className="module-scoreboard" aria-label="Twenty Forty-Eight score">
+      <div className="module-scoreboard" aria-label={t('tfe.hudLabel')}>
         <div className="twenty-forty-eight-score-cell">
-          <span>Score</span>
-          <output aria-label="Score">{score}</output>
+          <span>{t('tfe.score')}</span>
+          <output aria-label={t('tfe.score')}>{score}</output>
           {gained > 0 && (
             <span className="game-merge-feedback" aria-hidden="true" key={`${moves}-${gained}`}>
               +{gained}{combo > 1 ? ` · ×${combo}` : ''}
             </span>
           )}
         </div>
-        <div><span>Best score</span><output aria-label="Best score">{best}{newBestAchieved && !assisted ? ' ★' : ''}</output></div>
-        <div><span>Highest tile</span><output aria-label="Highest tile">{Math.max(highest, ...board)}</output></div>
-        <div><span>Moves</span><output aria-label="Moves">{moves}</output></div>
-        <div><span>Milestone</span><output>{assisted ? 'Assisted' : milestoneReached ? '2048 reached' : '2048'}</output></div>
+        <div><span>{t('tfe.bestScore')}</span><output aria-label={t('tfe.bestScore')}>{best}{newBestAchieved && !assisted ? ' ★' : ''}</output></div>
+        <div><span>{t('tfe.highestTile')}</span><output aria-label={t('tfe.highestTile')}>{Math.max(highest, ...board)}</output></div>
+        <div><span>{t('tfe.moves')}</span><output aria-label={t('tfe.moves')}>{moves}</output></div>
+        <div><span>{t('tfe.milestone')}</span><output>{assisted ? t('tfe.assisted') : milestoneReached ? t('tfe.reached') : '2048'}</output></div>
       </div>
-      <p className="module-live-status" role="status" aria-live="polite">{paused ? 'Paused. The board and score are unchanged.' : message}</p>
+      <p className="module-live-status" role="status" aria-live="polite">{paused ? t('tfe.paused') : message}</p>
       <div className="twenty-forty-eight-layout">
         <div
           className="twenty-forty-eight-board"
@@ -377,23 +379,23 @@ export default function TwentyFortyEight() {
             );
           })}
         </div>
-        <div className="twenty-forty-eight-pad" role="group" aria-label="Slide the board">
+        <div className="twenty-forty-eight-pad" role="group" aria-label={t('tfe.slideBoard')}>
           {movementButtons.map((item) => (
-            <button className={`twenty-forty-eight-direction is-${item.direction}`} type="button" key={item.direction} aria-label={item.label} disabled={!started || paused || gameOver} onClick={() => slide(item.direction)}>
+            <button className={`twenty-forty-eight-direction is-${item.direction}`} type="button" key={item.direction} aria-label={t(`tfe.slide.${item.direction}`)} disabled={!started || paused || gameOver} onClick={() => slide(item.direction)}>
               <span aria-hidden="true">{item.glyph}</span>
             </button>
           ))}
         </div>
       </div>
       <div className="module-actions">
-        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused}>{gameOver ? 'New run' : started ? 'Restart run' : 'Begin run'}</button>
-        <button className="button button--secondary" type="button" aria-pressed={audio.enabled} onClick={audio.toggle} disabled={paused}>Sound {audio.enabled ? 'on' : 'off'}</button>
+        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused}>{gameOver ? t('tfe.newRun') : started ? t('tfe.restartRun') : t('tfe.beginRun')}</button>
+        <button className="button button--secondary" type="button" aria-pressed={audio.enabled} onClick={audio.toggle} disabled={paused}>{t('hud.sound', { state: t(audio.enabled ? 'hud.sound.on' : 'hud.sound.off') })}</button>
         {import.meta.env.DEV && (
           <button className="button button--secondary" type="button" onClick={requestUndo} disabled={paused || !snapshot.current || undoUsed}>
             {gameOver ? 'Watch Ad for Second Chance' : 'Watch Ad to Undo Move'}
           </button>
         )}
-        <p>Matching tiles merge once per slide. Reaching 2048 does not stop the run; no legal moves do.</p>
+        <p>{t('tfe.note')}</p>
       </div>
     </div>
   );

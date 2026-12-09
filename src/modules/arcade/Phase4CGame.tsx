@@ -18,14 +18,15 @@ import {
   reversiLegalMoves,
 } from './phase4c-engines';
 import type { Phase4cAction, Phase4cGameId, Phase4cState } from './phase4c-engines';
+import { useT } from '../../i18n/useT';
 
 type PendingBreak = { outcome: 'win' | 'loss' | 'draw'; round: number; breakpoint: 'round-end' | 'game-over' };
 const PASS_AND_PLAY_GAMES = new Set<Phase4cGameId>(['checkers', 'dots-and-boxes', 'gomoku', 'nine-mens-morris', 'pass-the-picture', 'reversi']);
 
-function startingTurnMessage(game: Phase4cGameId): string {
-  if (game === 'pass-the-picture') return "Artist 1's Turn.";
-  if (game === 'checkers') return "Player 1's Turn. Red moves.";
-  return "Player 1's Turn.";
+function startingTurnKey(game: Phase4cGameId): string {
+  if (game === 'pass-the-picture') return 'p4c.turnArtist';
+  if (game === 'checkers') return 'p4c.turnCheckers';
+  return 'p4c.turn';
 }
 
 const TITLES: Record<Phase4cGameId, string> = {
@@ -71,7 +72,9 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   const [wordSearchTarget, setWordSearchTarget] = useState(0);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
-  const [message, setMessage] = useState(`${TITLES[game]} is ready. Start when you are ready to play.`);
+  const { t } = useT();
+  const [status, setStatus] = useState<{ key: string; vars?: Record<string, string | number> }>({ key: 'p4c.ready', vars: { game: TITLES[game] } });
+  const message = t(status.key, status.vars);
   const [pendingBreak, setPendingBreak] = useState<PendingBreak | null>(null);
   const [mismatchToken, setMismatchToken] = useState(0);
   const [draftPoints, setDraftPoints] = useState<Array<{ x: number; y: number }> | null>(null);
@@ -104,12 +107,14 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     setPendingBreak(null);
     setDraftPoints(null);
     drawingPointsRef.current = null;
-    setMessage(`${TITLES[game]} is ready. Start when you are ready to play.`);
+    setStatus({ key: 'p4c.ready', vars: { game: TITLES[game] } });
   }, [game]);
   const init = useCallback(() => reset(), [reset]);
   const start = useCallback(() => {
     setStarted(true);
-    setMessage(PASS_AND_PLAY_GAMES.has(game) ? startingTurnMessage(game) : `${TITLES[game]} started. Use the labeled board and controls to play.`);
+    setStatus(PASS_AND_PLAY_GAMES.has(game)
+      ? { key: startingTurnKey(game) }
+      : { key: 'p4c.started', vars: { game: TITLES[game] } });
   }, [game]);
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); audio.pause(); }, [audio.pause]);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); audio.resume(); }, [audio.resume]);
@@ -144,7 +149,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
         }
       }
     }
-    if (result.message) setMessage(result.message);
+    if (result.message) setStatus({ key: 'p4c.engineMessage', vars: { message: result.message } });
     if (action.type === 'flip' && result.state.mismatch) setMismatchToken((token) => token + 1);
     if (result.breakpoint && result.outcome) {
       setPendingBreak({ outcome: result.outcome, round: Number(model.round ?? 1), breakpoint: result.breakpoint });
@@ -166,7 +171,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     if (game !== 'memory-match' || !model.mismatch || paused || model.complete) return undefined;
     const timer = window.setTimeout(() => {
       setModel((current) => current.mismatch ? { ...current, revealed: [], mismatch: false } : current);
-      setMessage('Mismatched cards are face down again. Choose a new pair.');
+      setStatus({ key: 'p4c.mismatch' });
     }, 850);
     return () => window.clearTimeout(timer);
   }, [game, mismatchToken, model.mismatch, model.complete, paused]);
@@ -176,7 +181,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     const timer = window.setInterval(() => {
       const result = phase4cTransition(game, model, { type: 'tick' });
       setModel(result.state);
-      if (result.message) setMessage(result.message);
+      if (result.message) setStatus({ key: 'p4c.engineMessage', vars: { message: result.message } });
       if (result.breakpoint && result.outcome) setPendingBreak({ outcome: result.outcome, round: 1, breakpoint: result.breakpoint });
     }, 1_000);
     timerRef.current = timer;
@@ -201,7 +206,8 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     revisionRef.current += 1; chosenPuzzle.current = id;
     const next = makeNonogramState(puzzle.size, id);
     nonogramModelRef.current = next; setModel(next); setStarted(false);
-    reportedRef.current = false; setPendingBreak(null); setMessage(`${puzzle.title} selected. Start to play.`);
+    reportedRef.current = false; setPendingBreak(null);
+    setStatus({ key: 'p4c.puzzleSelected', vars: { puzzle: puzzle.title } });
   };
   const paintNonogram = (index: number) => {
     const stroke = strokeRef.current;
@@ -220,7 +226,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
       nonogramModelRef.current = result.state;
       setModel(result.state);
       if (result.breakpoint && result.outcome) setPendingBreak({ outcome: result.outcome, round: 1, breakpoint: result.breakpoint });
-      setMessage('A cell was revealed. This puzzle is assisted.');
+      setStatus({ key: 'p4c.hintAssisted' });
     });
   };
 
@@ -451,7 +457,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
           <div className="phase4c-piece-row" role="group" aria-label="Nonogram marking tool">
             <button type="button" className="button button--secondary" aria-pressed={nonogramTool === 1} onClick={() => setNonogramTool(1)}>Fill</button>
             <button type="button" className="button button--secondary" aria-pressed={nonogramTool === 2} onClick={() => setNonogramTool(2)}>Mark empty X</button>
-            <button type="button" className="button button--secondary" aria-pressed={audio.enabled} disabled={paused} onClick={audio.toggle}>Sound {audio.enabled ? 'on' : 'off'}</button>
+            <button type="button" className="button button--secondary" aria-pressed={audio.enabled} disabled={paused} onClick={audio.toggle}>{t('hud.sound', { state: t(audio.enabled ? 'hud.sound.on' : 'hud.sound.off') })}</button>
             {import.meta.env.DEV && <button type="button" className="button button--secondary" disabled={disabled} onClick={requestNonogramHint}>Watch Ad for Cell Hint</button>}
           </div>
           {model.assisted && <p className="phase4c-hint">Assisted puzzle — unassisted completion records remain unchanged.</p>}
@@ -594,20 +600,20 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
 
   return (
     <div className={`interactive-module game-module phase4c-game phase4c-${game}${PASS_AND_PLAY_GAMES.has(game) ? ' arcade-pass-and-play' : ''}`} data-game-id={game} data-game-state={gameState}>
-      <div className="module-scoreboard" aria-label={`${TITLES[game]} status`}>
-        <div><span>Game</span><output>{TITLES[game]}</output></div>
-        <div><span>State</span><output>{paused ? 'Paused' : model.complete ? 'Complete' : started ? 'Playing' : 'Ready'}</output></div>
-        <div><span>Progress</span><output>{model.moves ?? model.score ?? model.passes ?? 0}</output></div>
+      <div className="module-scoreboard" aria-label={t('p4c.hudLabel', { game: TITLES[game] })}>
+        <div><span>{t('hud.game')}</span><output>{TITLES[game]}</output></div>
+        <div><span>{t('hud.state')}</span><output>{paused ? t('hud.state.paused') : model.complete ? t('hud.state.complete') : started ? t('hud.state.playing') : t('hud.state.ready')}</output></div>
+        <div><span>{t('hud.progress')}</span><output>{model.moves ?? model.score ?? model.passes ?? 0}</output></div>
       </div>
-      <p className="module-live-status" role="status" aria-live="polite">{paused ? 'Paused. Your current board is preserved.' : message}</p>
+      <p className="module-live-status" role="status" aria-live="polite">{paused ? t('hud.paused') : message}</p>
       <div className="phase4c-game-controls">
-        <button className="button button--primary" type="button" onClick={beginOrRestart} disabled={paused || started && !model.complete}>{started && !model.complete ? 'Game started' : model.complete ? 'Play again' : 'Start game'}</button>
-        <button className="button button--secondary" type="button" onClick={reset} disabled={paused}>Reset to seeded start</button>
+        <button className="button button--primary" type="button" onClick={beginOrRestart} disabled={paused || started && !model.complete}>{started && !model.complete ? t('p4c.gameStarted') : model.complete ? t('p4c.playAgain') : t('p4c.startGame')}</button>
+        <button className="button button--secondary" type="button" onClick={reset} disabled={paused}>{t('p4c.reset')}</button>
       </div>
-      <div className="phase4c-game-surface" aria-label={`${TITLES[game]} game controls`}>
+      <div className="phase4c-game-surface" aria-label={t('p4c.surfaceLabel', { game: TITLES[game] })}>
         {renderBoard()}
       </div>
-      <p className="phase4c-runtime-note">This game runs locally in your browser. A completed puzzle or terminal result is the only natural H5 boundary; the adapter remains inactive.</p>
+      <p className="phase4c-runtime-note">{t('game.runtimeNote')}</p>
     </div>
   );
 }

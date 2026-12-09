@@ -1,6 +1,8 @@
 import { Component, lazy, startTransition, Suspense, useEffect, useState } from 'react';
 import type { PropsWithChildren, ReactNode } from 'react';
 import type { ArcadeBreakPoint, InteractiveModuleId, InteractiveModuleLoader } from '../content/schemas';
+import { t as translate } from '../i18n/t';
+import { useT } from '../i18n/useT';
 import { ArcadeRuntimeProvider } from './arcade/ArcadeRuntimeProvider';
 
 const lazyModules = new Map<InteractiveModuleId, ReturnType<typeof lazy>>();
@@ -36,10 +38,14 @@ class InteractiveErrorBoundary extends Component<BoundaryProps, BoundaryState> {
 
   render(): ReactNode {
     if (this.state.hasError) {
+      // An error boundary must be a class component, so it cannot call the
+      // hook. `translate` still reads the same `<html data-locale>` contract the
+      // hook maintains, and the message only renders after a client-side crash.
+      const locale = typeof document === 'undefined' ? undefined : document.documentElement.dataset.locale;
       return (
         <div className="module-error" role="alert">
-          <strong>{this.props.moduleTitle} could not start.</strong>
-          <p>Reload the page to try again. The instructions and article content are still available above.</p>
+          <strong>{translate(locale, 'shell.errorTitle', { title: this.props.moduleTitle })}</strong>
+          <p>{translate(locale, 'shell.errorBody')}</p>
         </div>
       );
     }
@@ -60,6 +66,7 @@ export function InteractiveModuleSlot({
 }) {
   const ModuleComponent = getLazyModule(moduleId, moduleLoader);
   const [hydrated, setHydrated] = useState(false);
+  const { t } = useT();
 
   // renderToString cannot stream a lazy Suspense boundary. Keep the server and
   // first client render identical, then start the module after hydration.
@@ -69,11 +76,12 @@ export function InteractiveModuleSlot({
     startTransition(() => setHydrated(true));
   }, []);
 
+  const loading = t('shell.loading', { title });
   const moduleContent = !hydrated ? (
-    <div className="module-loading" role="status" aria-live="polite">Loading {title}…</div>
+    <div className="module-loading" role="status" aria-live="polite">{loading}</div>
   ) : (
     <InteractiveErrorBoundary key={moduleId} moduleTitle={title}>
-      <Suspense fallback={<div className="module-loading" role="status" aria-live="polite">Loading {title}…</div>}>
+      <Suspense fallback={<div className="module-loading" role="status" aria-live="polite">{loading}</div>}>
         <ModuleComponent />
       </Suspense>
     </InteractiveErrorBoundary>
@@ -82,7 +90,7 @@ export function InteractiveModuleSlot({
   return (
     <section
       className="interactive-viewport"
-      aria-label={`${title} interactive area`}
+      aria-label={t('shell.viewportLabel', { title })}
       data-arcade-runtime-contract={arcadeRuntime ? 'nocharge-arcade-v1' : undefined}
     >
       {arcadeRuntime ? (

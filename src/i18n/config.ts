@@ -13,8 +13,9 @@
  * - There is no `Accept-Language` sniffing and no redirect. A visitor lands on
  *   English until they choose otherwise, and a stored choice is honored on the
  *   next visit. Surprise rewrites split crawls and confuse shared devices.
- * - Only UI chrome is translated. Article, guide, setup, printable, and page
- *   body copy stays English until the phase 3 content pipeline lands.
+ * - Only UI chrome and game/tool shell strings are translated. Article, guide,
+ *   setup, printable, and page body copy stays English until the phase 3
+ *   content pipeline lands.
  */
 
 /** Source language and fallback for every dictionary lookup. */
@@ -29,7 +30,7 @@ export const LOCALE_STORAGE_KEY = 'nocharge-locale';
 /** Smallest BCP-47 language tag we accept after normalization. */
 const LOCALE_TAG_PATTERN = /^[a-z]{2,3}(?:-[a-z0-9]{1,8})*$/u;
 
-export type LocaleId = 'en' | 'es';
+export type LocaleId = 'en' | 'es' | 'zh-Hans' | 'ko';
 
 export interface LocaleDefinition {
   /** Stable id used in dictionaries, storage, and the selector's option value. */
@@ -38,12 +39,31 @@ export interface LocaleDefinition {
   readonly tag: string;
   /** Endonym shown in the language selector; language names are not translated. */
   readonly label: string;
+  /**
+   * Regional or script tags that resolve to this locale even though they are
+   * not the canonical id. Simplified Chinese is the only locale that needs
+   * them: browsers and `Intl` report `zh-CN`, `zh-SG`, `zh-Hans-CN`, … for the
+   * same written language, and the base-language step (`zh`) deliberately stays
+   * unmatched so a Traditional Chinese visitor is not silently served
+   * Simplified. Matching is on the normalized (lowercase) tag.
+   */
+  readonly aliases?: readonly string[];
+  /** Writing direction. Every phase 1/2 locale is left-to-right. */
+  readonly dir?: 'ltr' | 'rtl';
 }
 
 /** Supported interface locales, in selector order. English is first/default. */
 export const LOCALES: readonly LocaleDefinition[] = Object.freeze([
-  { id: 'en', tag: 'en', label: 'English' },
-  { id: 'es', tag: 'es', label: 'Español' },
+  { id: 'en', tag: 'en', label: 'English', dir: 'ltr' },
+  { id: 'es', tag: 'es', label: 'Español', dir: 'ltr' },
+  {
+    id: 'zh-Hans',
+    tag: 'zh-Hans',
+    label: '简体中文',
+    aliases: Object.freeze(['zh-cn', 'zh-sg', 'zh-my', 'zh-hans-cn', 'zh-hans-sg', 'zh-hans-my']),
+    dir: 'ltr',
+  },
+  { id: 'ko', tag: 'ko', label: '한국어', dir: 'ltr' },
 ]);
 
 export const SUPPORTED_LOCALES: readonly LocaleId[] = Object.freeze(
@@ -120,7 +140,9 @@ export function localeChain(value: unknown): string[] {
  */
 export function resolveSupportedLocale(value: unknown): LocaleId | null {
   for (const tag of visitorLocaleTags(value)) {
-    const match = LOCALES.find((locale) => locale.id === tag || locale.tag === tag);
+    const match = LOCALES.find((locale) => locale.id === tag
+      || locale.tag.toLowerCase() === tag
+      || locale.aliases?.includes(tag));
     if (match) return match.id;
   }
   return null;
@@ -155,8 +177,9 @@ export function writeStoredLocale(locale: LocaleId): boolean {
  * `lang="en"`; this runs in the browser (and in the inline head bootstrap for
  * a returning visitor) so assistive technology announces the real language.
  *
- * `dir` is deliberately not touched: Phase 1 ships LTR locales only, and the
- * RTL pilot (phase 4) owns direction plus logical-property review.
+ * `dir` stays `ltr` for every shipped locale (English, Spanish, Simplified
+ * Chinese, Korean). The attribute is written from the locale definition so the
+ * RTL pilot (phase 4) only has to declare `dir: 'rtl'` here.
  */
 export function applyDocumentLocale(locale: LocaleId): void {
   if (typeof document === 'undefined') return;
@@ -164,4 +187,6 @@ export function applyDocumentLocale(locale: LocaleId): void {
   const root = document.documentElement;
   if (root.lang !== definition.tag) root.lang = definition.tag;
   if (root.dataset.locale !== definition.id) root.dataset.locale = definition.id;
+  const dir = definition.dir ?? 'ltr';
+  if (root.dir !== dir) root.dir = dir;
 }
