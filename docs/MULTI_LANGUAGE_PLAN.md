@@ -222,3 +222,9 @@ code — phase 0 is worth doing even if no other phase ever ships.
 - Registered `zh-Hans` and `ko` in `src/i18n/config.ts`, `src/i18n/t.ts`, and `index.html` head bootstrap (`nocharge-locale`).
 - Added `src/i18n/dictionaries/{en,es,zh-Hans,ko}.tools.json` (153 keys each) and wired `InteractiveModuleSlot`, `TicTacToe`, `LastToken`, `Hangman`, `LightsOut`, `TwentyFortyEight`, `Phase4CGame`, and `DetailPageTemplate` (`EmbedInstructions`) to `useT()` with `'en'` fallback.
 - Tightened non-full-screen arcade banner spacing (`.arcade-game-ad-layout > .arcade-game-stage:not(.arcade-game-stage--fullscreen) + .arcade-inline-banner-strip { margin-top: -120px; }`, reducing stage-to-banner gap from 160px to 40px while preserving fullscreen `.arcade-inline-banner-strip` and companion ad separation).
+
+## Phase 3 Status (Completed)
+
+- Added the Phase 3 localized route allowlist (`PHASE3_LOCALIZED_PATHS`, `PHASE3_PREFIX_LOCALES`, `stripLocalePrefix`, `localizePath`) in `src/i18n/config.ts` and wired `/es/`, `/zh-Hans/`, and `/ko/` routes in `src/App.tsx`.
+- Updated `scripts/prerender.mjs` to prerender all 21 allowlisted localized routes with `<html lang="...">`, `data-locale="..."`, self-referencing `<link rel="canonical">`, bidirectional `<link rel="alternate" hreflang="en|es|zh-Hans|ko">` and `hreflang="x-default"` tags, `xmlns:xhtml="http://www.w3.org/1999/xhtml"` `<xhtml:link>` alternates in `sitemap.xml` (384 indexable URLs), and per-locale `llms.txt` files.
+- Updated `scripts/content-registry-test.mjs` to verify the 384-URL sitemap and `hreflang` / `x-default` alternates.

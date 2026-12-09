@@ -190,3 +190,42 @@ export function applyDocumentLocale(locale: LocaleId): void {
   const dir = definition.dir ?? 'ltr';
   if (root.dir !== dir) root.dir = dir;
 }
+
+/** Phase 3 allowlist of paths that have dedicated /es/, /zh-Hans/, and /ko/ routes. */
+export const PHASE3_LOCALIZED_PATHS: readonly string[] = [
+  '/',
+  '/arcade/',
+  '/tools/',
+  '/about/',
+  '/advertising/',
+  '/privacy/',
+  '/terms/',
+];
+
+export const PHASE3_PREFIX_LOCALES: readonly LocaleId[] = ['es', 'zh-Hans', 'ko'];
+
+export function isPhase3LocalizedPath(pathname: string): boolean {
+  const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;
+  return PHASE3_LOCALIZED_PATHS.includes(normalized);
+}
+
+export function stripLocalePrefix(pathname: string): { locale: LocaleId; basePath: string } {
+  const clean = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  for (const loc of PHASE3_PREFIX_LOCALES) {
+    const prefix = `/${loc}`;
+    if (clean === prefix || clean === `${prefix}/`) {
+      return { locale: loc, basePath: '/' };
+    }
+    if (clean.startsWith(`${prefix}/`)) {
+      const rest = clean.slice(prefix.length);
+      return { locale: loc, basePath: rest.endsWith('/') ? rest : `${rest}/` };
+    }
+  }
+  return { locale: 'en', basePath: clean.endsWith('/') ? clean : `${clean}/` };
+}
+
+export function localizePath(pathname: string, locale: LocaleId): string {
+  const { basePath } = stripLocalePrefix(pathname);
+  if (locale === 'en' || !isPhase3LocalizedPath(basePath)) return basePath;
+  return basePath === '/' ? `/${locale}/` : `/${locale}${basePath}`;
+}
