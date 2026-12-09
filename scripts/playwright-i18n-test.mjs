@@ -142,7 +142,7 @@ try {
     await page.waitForFunction(() => document.documentElement.lang === 'es');
     assert.equal(await page.locator('.primary-nav .nav-link').first().innerText(), 'Inicio', 'es chrome still renders after a client navigation');
     const hudText = await page.locator('.arcade-tic-tac-toe .module-live-status').innerText();
-    assert.equal(hudText, 'Choose a board, then start a five-round pass-and-play match.', 'game HUD copy stays English until phase 2');
+    assert.equal(hudText, 'Elige un tablero y empieza una partida por turnos de cinco rondas.', 'game HUD copy is localized in Spanish');
     const boardLabels = await page.locator('.tic-tac-toe-grid button').evaluateAll((buttons) => buttons.map((button) => button.getAttribute('aria-label')));
     assert.equal(boardLabels.length, 9, 'the board renders all nine cells');
     assert.ok(boardLabels.every((label) => /^Row \d, column \d, (?:empty|X|O)$/u.test(label ?? '')), 'board controls keep their English spatial accessible labels until phase 2');
