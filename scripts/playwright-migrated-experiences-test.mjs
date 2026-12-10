@@ -11,7 +11,7 @@ try{
  await mkdir('.nocharge-review/experience-ports',{recursive:true});
  for(const width of [320,390,1440])for(const theme of ['light','dark']){
   const c=await browser.newContext({hasTouch:width<1440,deviceScaleFactor:width<1440?2:1,viewport:{width,height:width===1440?900:844}});await stubAdsterraNetwork(c);
-  await c.addInitScript(({theme})=>{localStorage.setItem('nocharge-theme',theme);localStorage.setItem('nocharge-analytics-consent','declined');},{theme});
+  await c.addInitScript(({theme})=>{localStorage.setItem('nocharge-theme',theme);localStorage.setItem('nocharge:consent',JSON.stringify({status:'declined',updatedAt:Date.now()}));},{theme});
   const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   for(const slug of ['shattered-foil','yearglass-sanctuary']){
    await p.goto(`${origin}/experiences/${slug}/?theme=${theme}`);
@@ -65,6 +65,10 @@ try{
     await host.locator('.yg-modal-close').click();
     await p.reload();await p.getByRole('button',{name:'Enter your sanctuary',exact:true}).click();
     await host.getByRole('button',{name:/Settings/}).click();await host.getByRole('button',{name:'Unmute',exact:true}).waitFor();await host.locator('.yg-modal-close').click();
+    await host.getByRole('button',{name:/Journal/}).click();
+    await host.locator('#yg-journal-list').getByText('<img src=x onerror=alert(1)>',{exact:true}).waitFor();
+    assert.equal(await host.locator('#yg-journal-list img').count(),0);
+    await host.locator('.yg-modal-close').click();
    }
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${slug} ${width}: page overflow`);
    await p.locator('.interactive-module').screenshot({path:`.nocharge-review/experience-ports/${slug}-${width}-${theme}.png`});
