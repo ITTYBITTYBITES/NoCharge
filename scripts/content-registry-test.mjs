@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 447, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
+  assert.equal(sitemapPaths.length, 648, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {
@@ -719,8 +719,8 @@ try {
   const printableDiscovery = await vite.ssrLoadModule('/src/content/printableDiscovery.ts');
   const printableCategories = printableDiscovery.getPrintableCategories();
   const printableEntries = registry.getPublishedBySection('printables');
-  assert.equal(printableEntries.length, 63, '48 new sheets join the original 15');
-  const expectedPrintableCounts = { 'Art & Design': 10, 'Learning & Practice': 9, 'Planning & Logs': 10, 'Puzzles & Logic': 12, 'Tabletop & Game Night': 12, 'Words & Language': 10 };
+  assert.equal(printableEntries.length, 254, '191 new sheets complete ten 20-activity teacher categories');
+  const expectedPrintableCounts = { 'Art & Design': 10, 'Learning & Practice': 200, 'Planning & Logs': 10, 'Puzzles & Logic': 12, 'Tabletop & Game Night': 12, 'Words & Language': 10 };
   for (const category of printableCategories) assert.equal(category.entries.length, expectedPrintableCounts[category.name], `${category.name} has eight new sheets`);
   const printablesHubHtml = htmlEntities(prerenderedHtml.get('/printables/'));
   assert.equal(printableCategories.length, 6, 'six published category routes are derived from the printable registry');
@@ -913,7 +913,7 @@ try {
   assert.ok(!sitemap.includes('test-archived-private-record'), 'test archived fixture never enters sitemap');
   assert.ok(!sitemap.includes('test-short-tool-draft'), 'a short unpublished tool never enters sitemap');
   assert.ok(!site.publishedContentPages.some((page) => page.path.includes('test-draft') || page.path.includes('test-archived')), 'unpublished test fixtures never enter static route generation');
-  assert.ok(!search.searchIndex.some((document) => document.id.includes('test-') || document.title.includes('Secret')), 'unpublished fixtures do not enter the public search index');
+  assert.ok(!search.searchIndex.some((document) => document.id.startsWith('test-') || document.title.includes('Secret')), 'unpublished fixtures do not enter the public search index');
 
   const searchHtml = prerenderedHtml.get('/search/');
   assert.ok(searchHtml, 'search page is prerendered');

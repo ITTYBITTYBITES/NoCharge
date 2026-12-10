@@ -1,0 +1,226 @@
+[
+  {
+    "slug": "addition-within-ten",
+    "index": 0,
+    "a": 2,
+    "b": 3,
+    "operation": "+",
+    "expected": 5
+  },
+  {
+    "slug": "addition-within-ten",
+    "index": 1,
+    "a": 4,
+    "b": 5,
+    "operation": "+",
+    "expected": 9
+  },
+  {
+    "slug": "addition-within-ten",
+    "index": 2,
+    "a": 1,
+    "b": 7,
+    "operation": "+",
+    "expected": 8
+  },
+  {
+    "slug": "addition-within-ten",
+    "index": 3,
+    "a": 6,
+    "b": 4,
+    "operation": "+",
+    "expected": 10
+  },
+  {
+    "slug": "two-digit-addition-without-regrouping",
+    "index": 0,
+    "a": 23,
+    "b": 14,
+    "operation": "+",
+    "expected": 37
+  },
+  {
+    "slug": "two-digit-addition-without-regrouping",
+    "index": 1,
+    "a": 42,
+    "b": 35,
+    "operation": "+",
+    "expected": 77
+  },
+  {
+    "slug": "two-digit-addition-without-regrouping",
+    "index": 2,
+    "a": 61,
+    "b": 28,
+    "operation": "+",
+    "expected": 89
+  },
+  {
+    "slug": "two-digit-addition-without-regrouping",
+    "index": 3,
+    "a": 54,
+    "b": 22,
+    "operation": "+",
+    "expected": 76
+  },
+  {
+    "slug": "two-digit-addition-with-regrouping",
+    "index": 0,
+    "a": 38,
+    "b": 27,
+    "operation": "+",
+    "expected": 65
+  },
+  {
+    "slug": "two-digit-addition-with-regrouping",
+    "index": 1,
+    "a": 46,
+    "b": 39,
+    "operation": "+",
+    "expected": 85
+  },
+  {
+    "slug": "two-digit-addition-with-regrouping",
+    "index": 2,
+    "a": 57,
+    "b": 28,
+    "operation": "+",
+    "expected": 85
+  },
+  {
+    "slug": "two-digit-addition-with-regrouping",
+    "index": 3,
+    "a": 68,
+    "b": 17,
+    "operation": "+",
+    "expected": 85
+  },
+  {
+    "slug": "subtraction-within-twenty",
+    "index": 0,
+    "a": 18,
+    "b": 6,
+    "operation": "\u2212",
+    "expected": 12
+  },
+  {
+    "slug": "subtraction-within-twenty",
+    "index": 1,
+    "a": 15,
+    "b": 4,
+    "operation": "\u2212",
+    "expected": 11
+  },
+  {
+    "slug": "subtraction-within-twenty",
+    "index": 2,
+    "a": 19,
+    "b": 7,
+    "operation": "\u2212",
+    "expected": 12
+  },
+  {
+    "slug": "subtraction-within-twenty",
+    "index": 3,
+    "a": 17,
+    "b": 5,
+    "operation": "\u2212",
+    "expected": 12
+  },
+  {
+    "slug": "two-digit-subtraction-with-regrouping",
+    "index": 0,
+    "a": 52,
+    "b": 28,
+    "operation": "\u2212",
+    "expected": 24
+  },
+  {
+    "slug": "two-digit-subtraction-with-regrouping",
+    "index": 1,
+    "a": 73,
+    "b": 46,
+    "operation": "\u2212",
+    "expected": 27
+  },
+  {
+    "slug": "two-digit-subtraction-with-regrouping",
+    "index": 2,
+    "a": 81,
+    "b": 37,
+    "operation": "\u2212",
+    "expected": 44
+  },
+  {
+    "slug": "two-digit-subtraction-with-regrouping",
+    "index": 3,
+    "a": 64,
+    "b": 29,
+    "operation": "\u2212",
+    "expected": 35
+  },
+  {
+    "slug": "multiply-two-digits-by-one-digit",
+    "index": 0,
+    "a": 23,
+    "b": 4,
+    "operation": "\u00d7",
+    "expected": 92
+  },
+  {
+    "slug": "multiply-two-digits-by-one-digit",
+    "index": 1,
+    "a": 36,
+    "b": 3,
+    "operation": "\u00d7",
+    "expected": 108
+  },
+  {
+    "slug": "multiply-two-digits-by-one-digit",
+    "index": 2,
+    "a": 47,
+    "b": 2,
+    "operation": "\u00d7",
+    "expected": 94
+  },
+  {
+    "slug": "multiply-two-digits-by-one-digit",
+    "index": 3,
+    "a": 58,
+    "b": 6,
+    "operation": "\u00d7",
+    "expected": 348
+  },
+  {
+    "slug": "multiply-two-digit-factors",
+    "index": 0,
+    "a": 12,
+    "b": 14,
+    "operation": "\u00d7",
+    "expected": 168
+  },
+  {
+    "slug": "multiply-two-digit-factors",
+    "index": 1,
+    "a": 23,
+    "b": 15,
+    "operation": "\u00d7",
+    "expected": 345
+  },
+  {
+    "slug": "multiply-two-digit-factors",
+    "index": 2,
+    "a": 34,
+    "b": 12,
+    "operation": "\u00d7",
+    "expected": 408
+  },
+  {
+    "slug": "multiply-two-digit-factors",
+    "index": 3,
+    "a": 21,
+    "b": 32,
+    "operation": "\u00d7",
+    "expected": 672
+  }
+]

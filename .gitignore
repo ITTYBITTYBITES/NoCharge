@@ -33,3 +33,6 @@ artifacts/
 .vercel
 .netlify
 .lighthouseci/
+
+# Local review tooling; never ship installed PDF utilities
+.cache/

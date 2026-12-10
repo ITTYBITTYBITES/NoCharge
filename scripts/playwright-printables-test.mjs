@@ -186,7 +186,7 @@ try {
         `${directory.path} has exactly its approved directory ad slot`,
       );
       if (directory.path === '/printables/') {
-        assert.ok(await page.getByRole('navigation', { name: 'Printable categories' }).isVisible(), 'Printables hub exposes a labeled category navigation');
+        assert.ok(await page.getByRole('navigation', { name: 'Printable categories', exact: true }).isVisible(), 'Printables hub exposes a labeled category navigation');
         assert.ok(await page.getByRole('link', { name: /Puzzles & Logic/u }).count() > 0, 'Printables hub links to its puzzle category');
       }
       await page.emulateMedia({ media: 'print' });

@@ -1,3 +1,4 @@
+import { getPublishedPrintableTopics, getPrintableTopicPath } from './content/printableTopics';
 import { stripLocalePrefix, isPhase3LocalizedPath } from './i18n/config';
 import {
   CONTENT_SECTIONS,
@@ -600,6 +601,18 @@ export const publishedContentPages: PrerenderPage[] = getPublishedEntries(conten
   };
 });
 
+export const printableTopicPages: PrerenderPage[] = getPublishedPrintableTopics().map(topic => {
+  const path = getPrintableTopicPath(topic.slug);
+  const title = `${topic.name}: 20 printable activities | NoCharge`;
+  const description = `Browse 20 ${topic.name.toLowerCase()} printable activities with clear instructions, writing space and separate answer guides where useful. Print on Letter or A4.`;
+  return { path, title, seo: pageSEO(path, title, description, true, {
+    '@context': 'https://schema.org', '@type': 'CollectionPage', name: topic.name,
+    url: new URL(path, SITE_URL).toString(), description, inLanguage: 'en',
+    mainEntity: { '@type': 'ItemList', numberOfItems: topic.entries.length,
+      itemListElement: topic.entries.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, url: new URL(getContentPath(entry), SITE_URL).toString(), name: entry.title })) },
+  }) };
+});
+
 export const printableCategoryPages: PrerenderPage[] = getPrintableCategories().map((category) => {
   const path = category.path;
   const canonical = new URL(path, SITE_URL).toString();
@@ -716,7 +729,7 @@ export function getPageSEO(pathname: string): PageSEO {
   const contentPage = publishedContentPages.find((page) => page.path === normalized);
   if (contentPage) return contentPage.seo;
 
-  const printableCategoryPage = printableCategoryPages.find((page) => page.path === normalized);
+  const printableCategoryPage = [...printableCategoryPages, ...printableTopicPages].find((page) => page.path === normalized);
   if (printableCategoryPage) return printableCategoryPage.seo;
 
   const aliasPage = contentAliasPages.find((page) => page.path === normalized);
@@ -752,6 +765,7 @@ export const prerenderPages: PrerenderPage[] = [
   ...appLegalPages,
   ...publishedContentPages,
   ...printableCategoryPages,
+  ...printableTopicPages,
   ...toolEmbedPages,
   ...quietSetupPages,
   ...publishedStorefrontPages,

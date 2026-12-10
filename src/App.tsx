@@ -18,6 +18,7 @@ export type PageRouteId =
   | 'toolsHub'
   | 'guidesHub'
   | 'printablesHub'
+  | 'printablesTopic'
   | 'printablesCategory'
   | 'printableDetail'
   | 'discover'
@@ -57,6 +58,7 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
   toolsHub: () => import('./pages/ToolsPage').then(({ ToolsPage }) => ({ default: ToolsPage })),
   guidesHub: () => import('./pages/GuidesPage').then(({ GuidesPage }) => ({ default: GuidesPage })),
   printablesHub: () => import('./pages/PrintablesHubPage').then(({ PrintablesHubPage }) => ({ default: PrintablesHubPage })),
+  printablesTopic: () => import('./pages/PrintableTopicRoute').then(({ PrintableTopicRoute }) => ({ default: PrintableTopicRoute })),
   printablesCategory: () => import('./pages/PrintableCategoryRoute').then(({ PrintableCategoryRoute }) => ({ default: PrintableCategoryRoute })),
   printableDetail: () => import('./pages/PrintablePageRoute').then(({ PrintablePageRoute }) => ({ default: PrintablePageRoute })),
   discover: () => import('./pages/DiscoverPage').then(({ DiscoverPage }) => ({ default: DiscoverPage })),
@@ -91,6 +93,7 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   toolsHub: lazy(pageLoaders.toolsHub),
   guidesHub: lazy(pageLoaders.guidesHub),
   printablesHub: lazy(pageLoaders.printablesHub),
+  printablesTopic: lazy(pageLoaders.printablesTopic),
   printablesCategory: lazy(pageLoaders.printablesCategory),
   printableDetail: lazy(pageLoaders.printableDetail),
   discover: lazy(pageLoaders.discover),
@@ -132,6 +135,7 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (route === '/tools/') return 'toolsHub';
   if (route === '/guides/') return 'guidesHub';
   if (route === '/printables/') return 'printablesHub';
+  if (/^\/printables\/topics\/[^/]+\/$/u.test(route)) return 'printablesTopic';
   if (/^\/printables\/categories\/[^/]+\/$/u.test(route)) return 'printablesCategory';
   if (/^\/printables\/[^/]+\/$/u.test(route)) return 'printableDetail';
   if (route === '/discover/') return 'discover';
@@ -337,6 +341,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/tools/" element={page('toolsHub')} />
       <Route path="/guides/" element={page('guidesHub')} />
       <Route path="/printables/" element={page('printablesHub')} />
+      <Route path="/printables/topics/:slug/" element={page('printablesTopic')} />
       <Route path="/printables/categories/:slug/" element={page('printablesCategory')} />
       <Route path="/printables/:slug/" element={page('printableDetail')} />
       <Route path="/discover/" element={page('discover')} />

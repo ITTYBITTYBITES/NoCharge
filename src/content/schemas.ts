@@ -299,6 +299,7 @@ export interface GuideArticle extends CatalogEntryBase<'guides', 'guide'> {
 }
 
 export type PrintableSheetType =
+  | 'worksheet'
   | 'sudoku'
   | 'nonogram'
   | 'word-search'
@@ -318,9 +319,14 @@ export type PrintablePaperSize = 'letter' | 'a4';
 
 /** A published, local HTML/SVG sheet with no server-side generation or storage. */
 export interface PrintableItem extends CatalogEntryBase<'printables', 'printable'> {
+  /** Stable primary topic ID, independent of collection labels and canonical URLs. */
+  leafId?: string;
   /** Optional authored activity data; legacy sheets retain their original renderer. */
   sheetData?: {
     prompts: readonly string[];
+    passage?: string;
+    example?: string;
+    responseLines?: number;
     grid?: readonly (readonly string[])[];
     answers?: readonly string[];
   };

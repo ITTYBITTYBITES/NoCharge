@@ -1,3 +1,4 @@
+import { PrintableTopicBrowser } from '../components/PrintableTopicBrowser';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
@@ -46,6 +47,8 @@ export function PrintablesHubPage() {
           ))}
         </nav>
       </section>
+
+      <PrintableTopicBrowser />
 
       {categories.map((category) => (
         <section className="printable-category-preview section-spacing" key={category.slug} aria-labelledby={`printable-preview-${category.slug}`}>

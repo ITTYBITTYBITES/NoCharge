@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+const plan = JSON.parse(readFileSync(new URL('../docs/printables/production-plan.json', import.meta.url)));
+const unique = (values, label) => assert.equal(new Set(values).size, values.length, `${label} must be unique`);
+assert.equal(plan.categories.length, 60);
+assert.equal(plan.collections.length, 6);
+assert.equal(plan.categories.filter(c => c.teacherFocused).length, 10);
+unique(plan.categories.map(c => c.id), 'category IDs');
+unique(plan.categories.map(c => c.slug), 'category slugs');
+const activities = plan.categories.flatMap(c => c.activities);
+assert.equal(activities.length, 1200);
+unique(activities.map(a => a.id), 'activity IDs');
+unique(activities.map(a => a.canonicalPath), 'activity paths');
+const sources = new Set(plan.sources.map(s => s.id));
+for (const collection of plan.collections) assert.equal(plan.categories.filter(c => c.collection === collection.id).length, 10);
+for (const category of plan.categories) {
+  assert.equal(category.activities.length, 20);
+  assert.ok(plan.collections.some(c => c.id === category.collection));
+  assert.ok(category.evidence.every(id => sources.has(id)));
+  assert.equal(category.publicationState, category.teacherFocused ? 'implemented' : 'planned-not-routed');
+  assert.equal(category.monthlySearchVolume, null);
+  for (const activity of category.activities) {
+    for (const key of ['title', 'brief', 'format', 'answerPolicy', 'acceptance', 'status']) assert.ok(activity[key]?.length, `${activity.id}: ${key}`);
+    assert.match(activity.canonicalPath, /^\/printables\/[a-z0-9-]+\/$/);
+  }
+}
+assert.equal(plan.existingContentMap.length, 63);
+unique(plan.existingContentMap.map(e => e.canonicalPath), 'legacy paths');
+for (const entry of plan.existingContentMap) {
+  const slots = activities.filter(a => a.canonicalPath === entry.canonicalPath);
+  assert.equal(slots.length, entry.targetCategoryId ? 1 : 0);
+  if (entry.targetCategoryId) assert.ok(plan.categories.find(c => c.id === entry.targetCategoryId).activities.includes(slots[0]));
+}
+assert.equal(activities.filter(a => a.action === 'retain-and-review').length, 62);
+assert.equal(activities.filter(a => a.action === 'create-original').length, 1138);
+assert.equal(plan.existingContentMap.filter(e => !e.targetCategoryId)[0].slug, 'pixel-sail-color-by-number');
+if (process.argv.includes('--write-docs')) {
+  let md = '# Activity brief directory\n\nGenerated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.\n\n1,200 target slots: 62 existing-review slots and 1,138 new briefs. The teacher batch is implemented; the remaining non-teacher slots are still briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.\n\n## Research references\n\n';
+  for (const s of plan.sources) md += `- **${s.id}** [${s.title}](${s.url}) — ${s.observation}\n`;
+  for (const collection of plan.collections) {
+    md += `\n## ${collection.name}\n\n`;
+    for (const c of plan.categories.filter(c => c.collection === collection.id)) {
+      md += `### ${c.id} — ${c.name}${c.teacherFocused ? ' (teacher-focused)' : ''}\n\nProposed hub: \`${c.path}\` (${c.teacherFocused ? 'implemented' : 'not routed'}). Audiences: ${c.audiences.join(', ')}. Production priority: ${c.priority}; not a measured SEO rank. Evidence: ${c.evidence.join(', ')} (family observation plus editorial inference).\n\n**Leaf contract:** ${c.objective}\n\n`;
+      for (const a of c.activities) md += `#### ${a.id} — ${a.title}\n\n- **Action / status:** ${a.action}; ${a.status}.\n- **Canonical path:** \`${a.canonicalPath}\`.\n- **Audience:** ${c.audiences.join(', ')}.\n- **Task:** ${a.brief}\n- **Format/instructions contract:** ${a.format}. ${c.objective}\n- **Answer guide:** ${a.answerPolicy}.\n- **Acceptance:** ${a.acceptance} All production and print gates in IA-AND-WIREFRAMES.md also apply.\n\n`;
+    }
+  }
+  md += '## Existing URL compatibility ledger\n\n| Existing URL | Target leaf | Decision |\n|---|---|---|\n';
+  for (const e of plan.existingContentMap) md += `| ${e.canonicalPath} | ${e.targetCategoryId ?? 'Outside non-coloring rollout'} | ${e.decision} |\n`;
+  writeFileSync(new URL('../docs/printables/ACTIVITY-BRIEFS.md', import.meta.url), md);
+}
+console.log('Printables plan valid: 6 collections, 60 leaves, 10 teacher leaves, 1200 slots, 62 reused + 1138 original slots (191 implemented); 63 legacy URLs preserved.');

@@ -570,3 +570,42 @@
 
 .printable-authored-sudoku td:nth-child(2) { border-right: 3px solid #222; }
 .printable-authored-sudoku tr:nth-child(2) td { border-bottom: 3px solid #222; }
+
+/* Topic discovery is local UI state; original collection and detail URLs stay stable. */
+.printable-topic-browser__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.printable-topic-browser__controls .button {
+  white-space: normal;
+  text-align: left;
+  max-width: 100%;
+}
+.printable-topic-browser__controls [aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.printable-topic-browser__directory {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.printable-topic-browser__directory summary {
+  cursor: pointer;
+  padding-block: 0.75rem;
+  font-weight: 600;
+}
+.printable-topic-browser__directory summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.printable-passage { line-height: 1.55; white-space: pre-line; }
+.printable-worked-example { padding: 0.6rem; border: 1px solid #777; }
+@media print {
+  .printable-activity.printable-worksheet { break-inside: auto; }
+  .printable-passage { break-inside: avoid; }
+  .printable-worksheet .printable-response-line { min-height: 1.35rem; }
+}

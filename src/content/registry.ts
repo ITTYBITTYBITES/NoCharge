@@ -861,7 +861,7 @@ function collectPublicText(entry: CatalogEntry): string[] {
       if (Array.isArray(section.steps)) text.push(...section.steps);
     }
   } else if (entry.kind === 'printable') {
-    text.push(entry.instructions, entry.sheetType, entry.orientation, ...entry.paperSizes, ...(entry.sheetData?.prompts ?? []), ...(entry.sheetData?.answers ?? []));
+    text.push(entry.instructions, entry.sheetType, entry.orientation, ...entry.paperSizes, ...(entry.sheetData?.prompts ?? []), ...(entry.sheetData?.answers ?? []), entry.sheetData?.passage ?? '', entry.sheetData?.example ?? '');
   }
   return text.filter((value): value is string => typeof value === 'string');
 }
@@ -1143,7 +1143,7 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
   } else if (candidate.kind === 'printable') {
     const printable = candidate as PrintableItem;
     if (candidate.status === 'published') {
-      if (!['sudoku', 'nonogram', 'word-search', 'math-practice', 'reading-log', 'mini-sudoku', 'maze', 'color-by-number', 'level-design', 'dots-and-boxes', 'battleship', 'ultimate-tic-tac-toe', 'hangman', 'scorecard', 'cryptogram'].includes(printable.sheetType)) {
+      if (!['sudoku', 'nonogram', 'word-search', 'math-practice', 'reading-log', 'mini-sudoku', 'maze', 'color-by-number', 'level-design', 'dots-and-boxes', 'battleship', 'ultimate-tic-tac-toe', 'hangman', 'scorecard', 'cryptogram', 'worksheet'].includes(printable.sheetType)) {
         issue('invalid-content', 'published printables require a registered sheet type.');
       }
       if (!Array.isArray(printable.paperSizes) || !printable.paperSizes.includes('letter') || !printable.paperSizes.includes('a4')
@@ -1152,8 +1152,13 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
         issue('invalid-content', 'published printables must support both US Letter and A4 paper sizes.');
       }
       if (printable.orientation !== 'portrait') issue('invalid-content', 'published printables require a supported portrait layout.');
+      if (printable.sheetType === 'worksheet' && !printable.sheetData) issue('invalid-content', 'worksheets require authored data.');
+      if (printable.leafId !== undefined && !/^E(?:0[1-9]|10)$/.test(printable.leafId)) issue('invalid-content', 'unknown teacher leaf ID.');
       if (printable.sheetData) {
-        const { prompts, grid, answers } = printable.sheetData;
+        const { prompts, grid, answers, passage, example, responseLines } = printable.sheetData;
+        if (passage !== undefined && !nonEmptyString(passage)) issue('invalid-content', 'worksheet passage must be non-empty.');
+        if (example !== undefined && !nonEmptyString(example)) issue('invalid-content', 'worksheet example must be non-empty.');
+        if (responseLines !== undefined && (!Number.isInteger(responseLines) || responseLines < 1 || responseLines > 4)) issue('invalid-content', 'response lines must be between 1 and 4.');
         if (!Array.isArray(prompts) || prompts.length < 2 || prompts.some((prompt) => !nonEmptyString(prompt))) {
           issue('invalid-content', 'authored printable sheets require at least two non-empty prompts.');
         }
