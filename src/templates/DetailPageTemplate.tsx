@@ -325,7 +325,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                 </div>
               )}
               {entry.kind === 'tool' && <AdSlot slotId="tools-detail-post-documentation" />}
-              {entry.kind === 'experience' && entry.slug !== 'barn-road-chronicles' && <AdSlot slotId="experience-detail-after-interaction" />}
+              {entry.kind === 'experience' && !['barn-road-chronicles', 'shattered-foil', 'yearglass-sanctuary'].includes(entry.slug) && <AdSlot slotId="experience-detail-after-interaction" />}
               {entry.kind === 'experience' && entry.slug === 'barn-road-chronicles' && (
                 <ExperienceMicroSiteFooter slug={entry.slug} appName={entry.title} />
               )}

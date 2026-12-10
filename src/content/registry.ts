@@ -1,3 +1,4 @@
+import { migratedExperiences } from './migrated-experiences';
 import { spatialArcadeEntries } from './arcade-spatial';
 import type {
   ArcadeItem,
@@ -204,6 +205,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
     },
   },
   ...arcadeBatchEntries,
+  ...migratedExperiences,
   ...spatialArcadeEntries,
   ...phase4cArcadeEntries,
   {

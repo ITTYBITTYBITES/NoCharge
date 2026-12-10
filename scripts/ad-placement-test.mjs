@@ -35,7 +35,7 @@ function expectedSlotIds(route) {
   if (parts.length === 2 && parts[0] === 'arcade') return ['arcade-gameplay-leaderboard', 'arcade-detail-companion'];
   if (parts.length === 2 && parts[0] === 'printables') return ['printables-detail-header', 'printables-detail-below-sheet'];
   if (parts.length === 2 && parts[0] === 'experiences') {
-    return ['profivue', 'rideside', 'barn-road-chronicles', 'coosjoint', 'twosecondwitness'].includes(parts[1])
+    return ['shattered-foil', 'yearglass-sanctuary', 'profivue', 'rideside', 'barn-road-chronicles', 'coosjoint', 'twosecondwitness'].includes(parts[1])
       ? []
       : ['experience-detail-after-interaction'];
   }

@@ -161,7 +161,7 @@ equal(rushResult.state.rowsAdded, 1, 'Word Tile Rush raises the grid after an ac
 
 assertValidContentRegistry(contentRegistry);
 equal(contentRegistry.length, getPublishedEntries().length, 'all current registry entries are published');
-const expectedCounts = { arcade: 30, experiences: 5, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length, printables: 254 } as const;
+const expectedCounts = { arcade: 30, experiences: 7, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length, printables: 254 } as const;
 for (const [section, expected] of Object.entries(expectedCounts) as [keyof typeof expectedCounts, number][]) {
   equal(getPublishedBySection(section).length, expected, `${section} has the expected published entry count`);
 }
@@ -210,7 +210,7 @@ truthy(validateContentRegistry(printableWithoutA4).some((issue) => issue.slug ==
 
 equal(getPublishedEntries().length, contentRegistry.length, 'published selector returns all valid, gated registry entries');
 const publishedExperiences = getPublishedBySection('experiences');
-equal(publishedExperiences.length, 5, 'one local interactive game, two static release showcases, and two editorial product overviews are published');
+equal(publishedExperiences.length, 7, 'one local interactive game, two static release showcases, and two editorial product overviews are published');
 for (const experience of publishedExperiences) {
   const hasExpectedDocumentation = experience.kind === 'experience'
     && experience.documentation.overview.length >= 2

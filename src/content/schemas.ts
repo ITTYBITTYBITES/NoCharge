@@ -38,6 +38,7 @@ export type InteractiveModuleId =
   | 'draft-game'
   | 'coos-joint-coffee-idle'
   | 'two-second-witness'
+  | 'shattered-foil' | 'yearglass-sanctuary'
   | 'barn-road-chronicles'
   | 'visual-timer' | 'tournament-bracket' | 'dice-roller' | 'tap-metronome' | 'screen-calculator'
   | 'word-counter'
@@ -213,7 +214,8 @@ export interface InteractiveExperienceItem extends ExperienceItemBase {
   moduleId:
     | 'coos-joint-coffee-idle'
     | 'two-second-witness'
-    | 'barn-road-chronicles';
+    | 'shattered-foil' | 'yearglass-sanctuary'
+  | 'barn-road-chronicles';
   moduleLoader: InteractiveModuleLoader;
   instructions: string;
   controls: readonly string[];
