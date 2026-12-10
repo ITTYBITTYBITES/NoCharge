@@ -1,3 +1,4 @@
+import { PrintableTopicBrowser } from '../components/PrintableTopicBrowser';
 import { Link, useParams } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
@@ -20,6 +21,7 @@ export function PrintableCategoryRoute() {
         breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: category.name }]}
         status={false}
       />
+      <PrintableTopicBrowser collectionName={category.name} />
       <section className="catalog-directory" aria-labelledby="printable-category-directory-title">
         <SectionHeading
           id="printable-category-directory-title"

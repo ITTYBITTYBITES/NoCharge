@@ -1,3 +1,4 @@
+import { teacherPrintables } from './teacher-printables';
 import { expandedPrintables } from './printable-expansion';
 import type { PrintableItem } from './schemas';
 
@@ -6,6 +7,7 @@ const PUBLISHED_ON = '2026-12-08';
 /** Printable records describe local, HTML/SVG sheets; nothing is uploaded or generated on a server. */
 export const printableEntries: readonly PrintableItem[] = [
   ...expandedPrintables,
+  ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',
     slug: 'moonlit-6x6-sudoku',

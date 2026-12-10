@@ -175,15 +175,17 @@ try {
   await writeFile(path.join(dist, '404.html'), notFoundHtml, 'utf8');
 
   // Generate the public LLM directory from the same published registry as the pages.
-  const [{ getToolGroups }, { getPrintableCategories }] = await Promise.all([
+  const [{ getToolGroups }, { getPrintableCategories }, { getPublishedPrintableTopics, getPrintableTopicPath }] = await Promise.all([
     vite.ssrLoadModule('/src/content/toolDiscovery.ts'),
     vite.ssrLoadModule('/src/content/printableDiscovery.ts'),
+    vite.ssrLoadModule('/src/content/printableTopics.ts'),
   ]);
   const llmsBase = await readFile(path.join(root, 'public/llms.txt'), 'utf8');
   const toolDirectory = getToolGroups().map((group) =>
     `### ${group.category}\n\n${group.description}\n\n${group.entries.map((tool) => `- [${tool.title}](https://nocharge.net/tools/${tool.slug}/): ${tool.summary}`).join('\n')}`
   ).join('\n\n');
-  const printableDirectory = getPrintableCategories().map((category) =>
+  const teacherDirectory = getPublishedPrintableTopics().map(topic => `- [${topic.name}](https://nocharge.net${getPrintableTopicPath(topic.slug)}): ${topic.entries.length} printable activities.`).join('\n');
+  const printableDirectory = `## Teacher activity categories\n\n${teacherDirectory}\n\n` + getPrintableCategories().map((category) =>
     `### [${category.name}](https://nocharge.net${category.path})\n\n${category.entries.map((entry) => `- [${entry.title}](https://nocharge.net/printables/${entry.slug}/): ${entry.summary}`).join('\n')}`
   ).join('\n\n');
   await writeFile(

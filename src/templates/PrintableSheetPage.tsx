@@ -4,6 +4,7 @@ import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
 import { PageIntro, SectionHeading } from '../components/Primitives';
 import { getRelatedEntries } from '../content/registry';
+import { getPublishedPrintableTopics, getPrintableTopicPath } from '../content/printableTopics';
 import { getPrintableCategoryPath } from '../content/printableDiscovery';
 import { foldAsciiCase } from '../lib/localePinning';
 import type { PrintableItem, PrintablePaperSize, PublishedPrintableItem } from '../content/schemas';
@@ -628,11 +629,13 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   onWordFoundChange: (word: string, checked: boolean) => void;
 }) {
   if (entry.sheetData) {
-    const { prompts, grid, answers } = entry.sheetData;
+    const { prompts, grid, answers, passage, example, responseLines = 1 } = entry.sheetData;
     return <>
-      <section className="printable-activity" aria-label={entry.title}>
+      <section className={`printable-activity${entry.sheetType === 'worksheet' ? ' printable-worksheet' : ''}`} aria-label={entry.title}>
+        {passage && <div className="printable-passage"><h3>Read first</h3>{passage.split('\n').map((line, index) => <p key={index}>{line}</p>)}</div>}
+        {example && <p className="printable-worked-example"><strong>Example: </strong>{example}</p>}
         {grid && <div className={entry.sheetType === 'mini-sudoku' ? 'printable-authored-sudoku' : undefined}>{answerGrid(grid, `${entry.title} working grid`)}</div>}
-        <ol className="printable-authored-prompts">{prompts.map((prompt) => <li key={prompt}><p>{prompt}</p><div className="printable-response-line" aria-hidden="true" /></li>)}</ol>
+        <ol className="printable-authored-prompts">{prompts.map((prompt) => <li key={prompt}><p>{prompt}</p>{Array.from({ length: responseLines }, (_, index) => <div className="printable-response-line" aria-hidden="true" key={index} />)}</li>)}</ol>
       </section>
       {answers && <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-label="Answer key">
         <h3>Answer key</h3>
@@ -641,6 +644,7 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
     </>;
   }
   switch (entry.sheetType) {
+    case 'worksheet': return null; // Publication validation requires authored worksheet data.
     case 'sudoku': return <SudokuSheet showAnswerKey={showAnswerKey} />;
     case 'nonogram': return <NonogramSheet showAnswerKey={showAnswerKey} />;
     case 'word-search': return <WordSearchSheet found={foundWords} onFoundChange={onWordFoundChange} showAnswerKey={showAnswerKey} />;
@@ -663,6 +667,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
   const [paperSize, setPaperSize] = useState<PrintablePaperSize>('letter');
   const [showAnswerKey, setShowAnswerKey] = useState(false);
   const [foundWords, setFoundWords] = useState<ReadonlySet<string>>(() => new Set());
+  const topic = getPublishedPrintableTopics().find(candidate => candidate.entries.some(sheet => sheet.id === entry.id));
   const related = getRelatedEntries(entry, 4);
   const wordSearchProgress = `${foundWords.size} of ${wordSearchWords.length} words marked found.`;
 
@@ -682,7 +687,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
           eyebrow={`Printables / ${entry.category}`}
           title={entry.title}
           lead={entry.summary}
-          breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: entry.category, href: getPrintableCategoryPath(entry.category) }, { label: entry.title }]}
+          breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: entry.category, href: getPrintableCategoryPath(entry.category) }, ...(topic ? [{ label: topic.name, href: getPrintableTopicPath(topic.slug) }] : []), { label: entry.title }]}
           status={false}
         />
         <div className="printable-page__metadata"><span>Free browser printable</span><span aria-hidden="true">·</span><span>US Letter and A4</span><span aria-hidden="true">·</span><span>Portrait</span></div>

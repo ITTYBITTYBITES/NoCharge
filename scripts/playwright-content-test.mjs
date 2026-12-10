@@ -557,6 +557,10 @@ try {
 
         currentRoute = '/arcade/ (category filtering)';
         await page.goto(pathWithEvent('/arcade/'), { waitUntil: 'domcontentloaded' });
+        // SSR cards are visible before their React select handler is attached.
+        // ConsentProvider's existing mounted footer state is a hydration signal;
+        // wait for it rather than racing a static select on larger catalogs.
+        await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
         const arcadeDirectoryCards = page.locator('.catalog-directory .catalog-card');
         await arcadeDirectoryCards.first().waitFor({ state: 'visible' });
         assert.equal(await arcadeDirectoryCards.count(), 28, 'the Arcade directory lists ten baseline games and eighteen Phase 4C rebuilds, separate from five flagship cards');
@@ -577,6 +581,7 @@ try {
         currentRoute = '/discover/ (cross-section filters)';
         await page.goto(pathWithEvent('/discover/'), { waitUntil: 'domcontentloaded' });
         await page.locator('.catalog-card').first().waitFor({ state: 'visible' });
+        await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
         assert.equal(await page.locator('.catalog-card').count(), catalogCount, 'Discover includes all published registry records');
         await page.locator('select[aria-label="Filter by section"]').selectOption('tools');
         assert.equal(await page.locator('.catalog-card').count(), toolCount, 'Discover section filter returns all published tools');
