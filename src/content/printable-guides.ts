@@ -20,8 +20,24 @@ export const printableGuides: readonly GuideArticle[] = [
       title: 'Print browser worksheets on US Letter or A4 | NoCharge Guides',
       description: 'Choose Letter or A4, preview a browser worksheet, puzzle, pixel-art page, or game-night board, and save a clean PDF with readable margins.',
     },
-    relatedSlugs: ['moonlit-6x6-sudoku', 'space-word-search', 'weekly-reading-log', 'pixel-sail-color-by-number', 'dots-and-boxes-pass-and-play', 'game-level-design-grid', 'classroom-workshop-timeboxing'],
+    relatedSlugs: ['times-on-the-hour', 'half-hour-clock-reasoning', 'two-digit-addition-with-regrouping', 'the-missing-library-book-reading-questions', 'moonlit-6x6-sudoku', 'space-word-search', 'weekly-reading-log', 'pixel-sail-color-by-number', 'dots-and-boxes-pass-and-play', 'game-level-design-grid', 'classroom-workshop-timeboxing'],
     sections: [
+      {
+        heading: 'Prepare a math worksheet with its model and separate answer page',
+        paragraphs: [
+          'Start with the skill named in the activity description, then check its prerequisites. A suggested US grade range is an editorial starting point, not a curriculum match or a promise that every learner in that grade can complete the sheet. Ask a learner to explain a small familiar example before choosing a more complex task. Someone who can calculate a sum may still need support reading the instructions, while a confident reader may need concrete objects to understand regrouping.',
+          'On a clock sheet, compare the analog model with the digital display before covering the example. Find the short hour hand first, then count the minute intervals using the longer hand. At half past, the hour hand belongs between two numbers; it should not point exactly at the next hour. The model illustrates a different time from the questions, allowing a learner to transfer the method rather than copy a displayed answer. For arithmetic, read the worked steps aloud and ask what each exchanged ten represents.',
+          'Print the learner copy with the answer key hidden. For a checking copy, reveal the key and inspect the preview: the answer section begins on a new page. Keep that page separate when distributing worksheets. Test a model at normal scale before printing many copies, particularly if clock numbers or writing lines appear crowded. Letter and A4 have different proportions, so verify both the paper control and the printer destination. If more pages are needed to keep text readable, preserve those pages rather than shrinking vocabulary to an uncomfortable size.',
+        ],
+      },
+      {
+        heading: 'Keep reading support on the sheet without replacing the passage',
+        paragraphs: [
+          'Reading activities name the comprehension skill in their descriptions. The grade suggestions are not measured reading levels, Lexile scores or standardized assessments. Read a sentence together to judge whether independent reading, shared reading or an adult read-aloud is appropriate. If decoding is the barrier, an oral response after shared reading may reveal more about comprehension than a long written answer. Decide which skill you are observing rather than treating every difficulty as the same problem.',
+          'Introduce the short vocabulary definitions, then use the strategy example. These models deliberately describe a different mini-text, so they show how to locate evidence or explain an inference without supplying the passage answers. Ask the learner to return to the actual passage after discussing the model. A useful explanation connects a claim to specific words, events or details. Quoting a complete paragraph without explaining the connection is less helpful than naming one relevant phrase and saying why it matters.',
+          'Check the separate answer guide after an initial attempt. Some questions ask for a direct detail; others allow multiple interpretations supported by the passage. Treat the sample response as guidance rather than requiring identical wording. On the printed copy, keep the passage, vocabulary and model available for rereading. Do not remove a supporting example simply to fit an arbitrary single-page target. Use print preview to check that headings, paragraph breaks and response lines stay legible, and provide additional writing paper when a learner needs it.',
+        ],
+      },
       {
         heading: 'Choose the sheet and the paper before printing',
         paragraphs: [
@@ -94,8 +110,16 @@ export const printableGuides: readonly GuideArticle[] = [
       title: 'A calm way to solve paper puzzles without a screen | NoCharge Guides',
       description: 'Explore flexible pencil strategies for mini Sudoku, mazes, cryptograms, color-by-number art, two-player paper games, practice sheets, and scorecards.',
     },
-    relatedSlugs: ['moonlit-6x6-sudoku', 'flower-garden-nonogram', 'space-word-search', 'multiplication-mosaic', 'mini-4x4-sudoku', 'garden-path-maze', 'caesar-cipher-cryptogram', 'pixel-sail-color-by-number', 'dots-and-boxes-pass-and-play', 'fleet-grid-battleship', 'ultimate-tic-tac-toe-board', 'two-player-hangman', 'game-night-scorecard'],
+    relatedSlugs: ['addition-within-ten', 'division-with-remainders', 'a-small-original-poem-reading-questions', 'checking-a-water-claim-reading-questions', 'moonlit-6x6-sudoku', 'flower-garden-nonogram', 'space-word-search', 'multiplication-mosaic', 'mini-4x4-sudoku', 'garden-path-maze', 'caesar-cipher-cryptogram', 'pixel-sail-color-by-number', 'dots-and-boxes-pass-and-play', 'fleet-grid-battleship', 'ultimate-tic-tac-toe-board', 'two-player-hangman', 'game-night-scorecard'],
     sections: [
+      {
+        heading: 'Choose between calculation practice and reading discussion',
+        paragraphs: [
+          'Math and reading need different kinds of support. For arithmetic, use the worked example to name a strategy, then let the learner apply it to new numbers. For reading, use the model to demonstrate a way of finding evidence, then return to the passage rather than treating the model as its answer. The topic browser separates Math from Reading and Language so an adult can choose a purpose before choosing a sheet. Existing printable addresses remain unchanged.',
+          'For a division activity, arrange counters into equal groups and explain any leftovers before using the answer guide. For a reading claim, distinguish what the text reports from what a character believes. A visual is useful when it represents the relationship being learned: clock hands show time, while a purely decorative picture does not explain how the minute hand moves. Add manipulatives or sketches when needed; a printed worksheet is one tool in a discussion, not a complete lesson by itself.',
+          'End by asking the learner to describe one step or one piece of evidence. Use that response to choose the next activity or decide to revisit a prerequisite. Do not use the suggested grade band to prevent an older learner from practicing an earlier skill, and do not treat a completed sheet as proof of mastery. Keep answer pages separate until checking time, allow different valid explanations, and stop when fatigue is making the activity less informative.',
+        ],
+      },
       {
         heading: 'Choose a puzzle that fits the moment',
         paragraphs: [
