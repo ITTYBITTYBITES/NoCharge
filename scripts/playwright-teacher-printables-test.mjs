@@ -25,7 +25,8 @@ try {
   for (const topic of topics) {
     await page.goto(`http://localhost:4189/printables/topics/${topic.slug}/`);
     await page.getByRole('heading', { name: topic.name, exact: true }).waitFor();
-    assert.equal(await page.locator('.catalog-grid .content-card').count() || await page.locator('.catalog-grid > *').count(), 20);
+    await page.getByRole('status').filter({ hasText: 'Showing 1–12 of 20 sheets' }).waitFor();
+    assert.equal(await page.locator('.catalog-grid > *').count(), 12);
   }
   for (const [index, entry] of entries.entries()) {
     await page.goto(`http://localhost:4189/printables/${entry.slug}/`);

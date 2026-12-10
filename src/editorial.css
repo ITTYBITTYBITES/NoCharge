@@ -626,3 +626,11 @@
 .spatial-controls button { min-height: 44px; }
 .spatial-pipe-ends { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-size: .8rem; }
 .spatial-board:focus-visible, .pipe-cell:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.paginated-printables { scroll-margin-top: 5rem; }
+.printable-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin-block: 1.5rem; }
+.printable-pagination button { min-width: 44px; min-height: 44px; }
+.printable-pagination [aria-current="page"] { outline: 2px solid currentColor; outline-offset: 2px; font-weight: 800; }
+.printable-pagination > span:last-child { flex-basis: 100%; text-align: center; }
+.printable-results-count { font-variant-numeric: tabular-nums; }
+@media print { .printable-pagination { display: none !important; } }

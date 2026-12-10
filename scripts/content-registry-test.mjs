@@ -711,7 +711,12 @@ try {
     const html = prerenderedHtml.get(section.path);
     assert.ok(html, `section directory is prerendered: ${section.path}`);
     const visibleHtml = htmlEntities(html);
-    for (const entry of registry.getPublishedBySection(section.id)) {
+    // Printables intentionally shows three previews per collection; complete
+    // crawlable inventories live on its collection/topic pages and sitemap.
+    const expectedDirectoryEntries = section.id === 'printables'
+      ? (await vite.ssrLoadModule('/src/content/printableDiscovery.ts')).getPrintableCategories().flatMap(category => category.entries.slice(0, 3))
+      : registry.getPublishedBySection(section.id);
+    for (const entry of expectedDirectoryEntries) {
       assert.ok(visibleHtml.includes(entry.title), `section directory ${section.path} includes published ${entry.title}`);
     }
   }

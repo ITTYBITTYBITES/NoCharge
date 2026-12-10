@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router';
-import { ContentCard } from '../components/ContentCard';
+import { PaginatedPrintables } from '../components/PaginatedPrintables';
 import { PageIntro } from '../components/Primitives';
 import { getPublishedPrintableTopics } from '../content/printableTopics';
 import { getPrintableCategoryPath } from '../content/printableDiscovery';
@@ -28,7 +28,7 @@ export function PrintableTopicRoute() {
       breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: 'Learning & Practice', href: getPrintableCategoryPath('Learning & Practice') }, { label: topic.name }]} status={false} />
     <p>{topic.entries.length} printable activities · US Letter and A4 · No account required</p>
     <p>Choose by the skill and prerequisites in the instructions, not an assumed grade level. These resources do not claim curriculum alignment or replace teacher judgment. Open a sheet to print it; answer guides are available only for tasks with checkable responses.</p>
-    <div className="catalog-grid">{topic.entries.map(entry => <ContentCard key={entry.id} entry={entry} />)}</div>
+    <PaginatedPrintables key={topic.id} entries={topic.entries} catalogId={topic.slug} />
     <p><Link to="/printables/categories/learning-practice/">← Learning & Practice</Link></p>
   </div>;
 }

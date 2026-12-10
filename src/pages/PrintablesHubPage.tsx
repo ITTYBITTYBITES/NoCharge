@@ -61,7 +61,7 @@ export function PrintablesHubPage() {
             Open a sheet for clear directions, an uncluttered paper layout, and a print-size choice.
           </SectionHeading>
           <div className="catalog-grid">
-            {category.entries.map((entry) => <ContentCard key={entry.id} entry={entry} />)}
+            {category.entries.slice(0, 3).map((entry) => <ContentCard key={entry.id} entry={entry} />)}
           </div>
         </section>
       ))}

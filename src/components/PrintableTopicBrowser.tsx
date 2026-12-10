@@ -1,6 +1,6 @@
 import { Link } from 'react-router';
 import { useState } from 'react';
-import { ContentCard } from './ContentCard';
+import { PaginatedPrintables } from './PaginatedPrintables';
 import { SectionHeading } from './Primitives';
 import { getPublishedPrintableTopics, getPrintableTopicPath, getAvailablePrintableTopics } from '../content/printableTopics';
 
@@ -27,14 +27,14 @@ export function PrintableTopicBrowser({ collectionName }: { collectionName?: str
       </div>
       <p aria-live="polite">{selectedTopic ? `${selectedTopic.name}: ${selectedTopic.entries.length} published sheets.` : `${topics.length} available topics. Choose one to view its sheets.`}</p>
       {selectedTopic ? (
-        <div className="catalog-grid">{selectedTopic.entries.map(entry => <ContentCard key={entry.id} entry={entry} />)}</div>
+        <PaginatedPrintables key={selectedTopic.id} entries={selectedTopic.entries} catalogId={`filter-${selectedTopic.slug}`} />
       ) : (
         <ul className="printable-topic-browser__directory">
           {topics.map(topic => (
             <li key={topic.id}>
               <details>
                 <summary>{topic.name} · {topic.entries.length} {topic.entries.length === 1 ? 'sheet' : 'sheets'}</summary>
-                <div className="catalog-grid">{topic.entries.map(entry => <ContentCard key={entry.id} entry={entry} />)}</div>
+                <ul>{topic.entries.map(entry => <li key={entry.id}><Link to={`/printables/${entry.slug}/`}>{entry.title}</Link></li>)}</ul>
               </details>
             </li>
           ))}
