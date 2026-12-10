@@ -93,7 +93,7 @@
       padding: 24px;
       background: rgba(4, 7, 10, 0.72);
       color: #fff8eb;
-      content: "Paused while the optional reward is checked";
+      content: "Game paused. Return to this window to continue.";
       text-align: center;
       font: 700 14px/1.5 var(--font);
       letter-spacing: 0.06em;
@@ -2143,4 +2143,44 @@
 .brc-native-root #hud-inventory {
   padding-left: max(var(--safe), env(safe-area-inset-left));
   padding-right: max(var(--safe), env(safe-area-inset-right));
+}
+
+/* Expand only the scene, not the field-console/reward controls. Reuse the
+   arcade's visible exit button, Escape behavior and unmount cleanup. BRC has
+   no inline banner sibling, so its own expanded scene needs no empty strip. */
+html[data-game-fullscreen="fallback"]:has(.barn-road-game-stage [data-game-fullscreen="fallback"]) {
+  --arcade-expanded-strip-h: 0px;
+}
+.barn-road-game-stage .arcade-game-stage[data-game-fullscreen="fallback"] {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+}
+.barn-road-game-stage [data-game-fullscreen="fallback"] .arcade-game-stage__surface,
+.barn-road-game-stage [data-game-fullscreen="fallback"] .barn-road-game__frame-shell {
+  height: 100%;
+  min-height: 0;
+}
+.barn-road-game-stage [data-game-fullscreen="fallback"] .brc-native-root {
+  height: 100%;
+  min-height: 0;
+}
+
+/* Narrow embedded or expanded stages need two HUD rows. The former three-column
+   row let the location pill overlap Audio and Reset, even on a 390px phone. */
+@container (max-width: 520px) {
+  .brc-native-root { --header-h: 94px; }
+  .brc-native-root #hud-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 48px 34px;
+    align-content: start;
+    column-gap: 6px;
+  }
+  .brc-native-root #hud-header .brand { grid-column: 1; grid-row: 1; letter-spacing: .12em; }
+  .brc-native-root #hud-header .header-right { grid-column: 2; grid-row: 1; }
+  .brc-native-root #hud-header #location-chip {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    max-width: 100%;
+  }
 }

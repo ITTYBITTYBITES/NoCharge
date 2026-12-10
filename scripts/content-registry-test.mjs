@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 648, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
+  assert.equal(sitemapPaths.length, 650, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {
@@ -711,7 +711,12 @@ try {
     const html = prerenderedHtml.get(section.path);
     assert.ok(html, `section directory is prerendered: ${section.path}`);
     const visibleHtml = htmlEntities(html);
-    for (const entry of registry.getPublishedBySection(section.id)) {
+    // Printables intentionally shows three previews per collection; complete
+    // crawlable inventories live on its collection/topic pages and sitemap.
+    const expectedDirectoryEntries = section.id === 'printables'
+      ? (await vite.ssrLoadModule('/src/content/printableDiscovery.ts')).getPrintableCategories().flatMap(category => category.entries.slice(0, 3))
+      : registry.getPublishedBySection(section.id);
+    for (const entry of expectedDirectoryEntries) {
       assert.ok(visibleHtml.includes(entry.title), `section directory ${section.path} includes published ${entry.title}`);
     }
   }

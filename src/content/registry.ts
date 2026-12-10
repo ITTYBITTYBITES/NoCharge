@@ -1,3 +1,4 @@
+import { spatialArcadeEntries } from './arcade-spatial';
 import type {
   ArcadeItem,
   CatalogEntry,
@@ -203,6 +204,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
     },
   },
   ...arcadeBatchEntries,
+  ...spatialArcadeEntries,
   ...phase4cArcadeEntries,
   {
     id: 'experience-coos-joint-coffee-idle',

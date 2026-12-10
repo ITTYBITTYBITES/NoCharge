@@ -609,3 +609,35 @@
   .printable-passage { break-inside: avoid; }
   .printable-worksheet .printable-response-line { min-height: 1.35rem; }
 }
+
+/* Local spatial puzzles: shapes, labels and strokes remain readable without color. */
+.spatial-game { max-width: 44rem; margin-inline: auto; }
+.spatial-board { display: grid; width: 100%; max-width: 28rem; gap: 3px; margin: 1rem auto; }
+.warehouse-board { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.pipe-board { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.spatial-cell { display: grid; place-items: center; aspect-ratio: 1; min-width: 0; border: 1px solid currentColor; border-radius: 4px; font-size: clamp(1rem, 4vw, 1.8rem); }
+.spatial-cell.is-wall { background: #343f3a; color: #fff; }
+.spatial-cell.is-goal { outline: 2px dashed currentColor; outline-offset: -4px; }
+.pipe-cell { position: relative; padding: 0; color: #1c342b; background: #f7faf8; min-height: 44px; cursor: pointer; }
+.pipe-cell.is-connected { background: #d0ebde; border-width: 3px; }
+.pipe-cell svg { width: 85%; height: 85%; fill: currentColor; stroke: currentColor; stroke-width: 6; }
+.pipe-cell small { position: absolute; top: 1px; left: 2px; font: bold 9px sans-serif; }
+.spatial-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-block: .75rem; }
+.spatial-controls button { min-height: 44px; }
+.spatial-pipe-ends { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem; font-size: .8rem; }
+.spatial-board:focus-visible, .pipe-cell:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.paginated-printables { scroll-margin-top: 5rem; }
+.printable-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; margin-block: 1.5rem; }
+.printable-pagination button { min-width: 44px; min-height: 44px; }
+.printable-pagination [aria-current="page"] { outline: 2px solid currentColor; outline-offset: 2px; font-weight: 800; }
+.printable-pagination > span:last-child { flex-basis: 100%; text-align: center; }
+.printable-results-count { font-variant-numeric: tabular-nums; }
+@media print { .printable-pagination { display: none !important; } }
+
+.printable-search-controls { margin-block: 1rem; }
+.printable-search-controls label { display: block; font-weight: 700; margin-bottom: .5rem; }
+.printable-search-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.printable-search-row input { flex: 1 1 15rem; min-width: 0; width: 100%; min-height: 44px; padding: .75rem; color: var(--ink); background: var(--surface-muted); border: 1px solid var(--border-medium); border-radius: 8px; font: inherit; }
+.printable-search-controls > p { font-size: .85rem; }
+@media print { .printable-search-controls { display: none !important; } }

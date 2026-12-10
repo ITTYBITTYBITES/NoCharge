@@ -1,7 +1,7 @@
 import { PrintableTopicBrowser } from '../components/PrintableTopicBrowser';
 import { Link, useParams } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
-import { ContentCard } from '../components/ContentCard';
+import { PaginatedPrintables } from '../components/PaginatedPrintables';
 import { PageIntro, SectionHeading } from '../components/Primitives';
 import { getPrintableCategoryBySlug } from '../content/printableDiscovery';
 import { foldAsciiCase } from '../lib/localePinning';
@@ -21,7 +21,6 @@ export function PrintableCategoryRoute() {
         breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: category.name }]}
         status={false}
       />
-      <PrintableTopicBrowser collectionName={category.name} />
       <section className="catalog-directory" aria-labelledby="printable-category-directory-title">
         <SectionHeading
           id="printable-category-directory-title"
@@ -31,10 +30,9 @@ export function PrintableCategoryRoute() {
         >
           Each printable is static HTML and vector artwork. The sheet controls run locally; nothing needs an account or a server-side generator.
         </SectionHeading>
-        <div className="catalog-grid">
-          {category.entries.map((entry) => <ContentCard key={entry.id} entry={entry} />)}
-        </div>
+        <PaginatedPrintables key={category.slug} entries={category.entries} catalogId={category.slug} />
       </section>
+      <PrintableTopicBrowser collectionName={category.name} />
       <p className="printable-category-back"><Link to="/printables/">← All printables</Link></p>
       <AdSlot slotId="printables-category-footer" />
     </div>
