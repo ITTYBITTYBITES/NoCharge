@@ -11,9 +11,9 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 317,
+    "publishedDetailRoutes": 319,
     "publishedCounts": {
-      "arcade": 28,
+      "arcade": 30,
       "experiences": 5,
       "tools": 23,
       "guides": 7,
@@ -30,6 +30,8 @@
       "four-in-a-row",
       "twenty-forty-eight",
       "word-loom",
+      "warehouse-push",
+      "pipe-connect",
       "beacon-lattice",
       "checkers",
       "color-flip",
@@ -346,8 +348,8 @@
       "profivue",
       "rideside"
     ],
-    "prerenderedPages": 639,
-    "canonicalSitemapUrls": 613,
+    "prerenderedPages": 641,
+    "canonicalSitemapUrls": 615,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

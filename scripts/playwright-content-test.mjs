@@ -563,12 +563,12 @@ try {
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
         const arcadeDirectoryCards = page.locator('.catalog-directory .catalog-card');
         await arcadeDirectoryCards.first().waitFor({ state: 'visible' });
-        assert.equal(await arcadeDirectoryCards.count(), 28, 'the Arcade directory lists ten baseline games and eighteen Phase 4C rebuilds, separate from five flagship cards');
+        assert.equal(await arcadeDirectoryCards.count(), 30, 'the Arcade directory lists ten baseline games and eighteen Phase 4C rebuilds, separate from five flagship cards');
         await page.locator('select[aria-label="Filter by category"]').selectOption({ label: 'Puzzle' });
         assert.equal(await arcadeDirectoryCards.count(), 3, 'Puzzle filter returns Pattern Pairs, Lights Out, and Twenty Forty-Eight');
         assert.ok((await arcadeDirectoryCards.locator('h3').allInnerTexts()).some((title) => title.includes('Lights Out')), 'category filter includes a rebuilt logic game');
         await page.locator('select[aria-label="Filter by category"]').selectOption('all');
-        assert.equal(await arcadeDirectoryCards.count(), 28, 'resetting the category filter restores all published Arcade directory entries');
+        assert.equal(await arcadeDirectoryCards.count(), 30, 'resetting the category filter restores all published Arcade directory entries');
         interactionChecks += 1;
 
         currentRoute = '/arcade/categories/puzzle/';

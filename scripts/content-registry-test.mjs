@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 648, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
+  assert.equal(sitemapPaths.length, 650, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {
