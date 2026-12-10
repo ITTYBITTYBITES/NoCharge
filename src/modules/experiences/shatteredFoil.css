@@ -1699,3 +1699,14 @@
 .shattered-foil-root [role="button"]:focus-visible, .shattered-foil-root button:focus-visible { outline: 3px solid var(--copper-foil-bright); outline-offset: 2px; }
 
 .shattered-foil-root .drag-ghost { position: absolute; }
+
+/* Readable local text surfaces; decorative glass remains on the cards/room. */
+.shattered-foil-root { --text-muted: #c5cdd8; }
+.shattered-foil-root[data-theme="daylight"] { --text-muted: #514336; }
+.shattered-foil-root .title-group { background: var(--bg-workbench); border-radius: 12px; padding: 6px 12px; }
+.shattered-foil-root .brand-title { background: none; color: var(--text-parchment); -webkit-text-fill-color: currentColor; }
+.shattered-foil-root .deck-badge { background: var(--bg-workbench); color: var(--text-parchment); }
+.shattered-foil-root .btn-hero { background: linear-gradient(180deg, var(--btn-grad-start), var(--btn-grad-end)); }
+.shattered-foil-root .menu-header > div:first-child > div:first-child { background: var(--bg-workbench) !important; color: var(--text-parchment) !important; border: 1px solid var(--copper-foil); }
+.shattered-foil-root .shards-pill { background: var(--bg-workbench); color: var(--text-parchment); }
+.shattered-foil-root #menuShards, .shattered-foil-root #menuStars { color: var(--text-parchment) !important; }
