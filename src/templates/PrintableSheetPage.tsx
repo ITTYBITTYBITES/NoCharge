@@ -1,3 +1,4 @@
+import { PrintableClockModel } from '../components/PrintableClockModel';
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
@@ -629,11 +630,16 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   onWordFoundChange: (word: string, checked: boolean) => void;
 }) {
   if (entry.sheetData) {
-    const { prompts, grid, answers, passage, example, responseLines = 1 } = entry.sheetData;
+    const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, responseLines = 1 } = entry.sheetData;
     return <>
       <section className={`printable-activity${entry.sheetType === 'worksheet' ? ' printable-worksheet' : ''}`} aria-label={entry.title}>
         {passage && <div className="printable-passage"><h3>Read first</h3>{passage.split('\n').map((line, index) => <p key={index}>{line}</p>)}</div>}
         {example && <p className="printable-worked-example"><strong>Example: </strong>{example}</p>}
+        {vocabulary && <dl className="printable-vocabulary" aria-label="Key vocabulary">{vocabulary.map(({ term, definition }) => <div key={term}><dt>{term}</dt><dd>{definition}</dd></div>)}</dl>}
+        {fractionModel && <figure className="printable-fraction-model"><svg viewBox="0 0 360 65" role="img" aria-label={`${fractionModel.numerator} of ${fractionModel.denominator} equal parts shaded in one whole`}>
+          {Array.from({ length: fractionModel.denominator }, (_, i) => <rect key={i} x={5 + i * 350 / fractionModel.denominator} y="5" width={350 / fractionModel.denominator} height="50" fill={i < fractionModel.numerator ? '#555' : 'white'} stroke="black" strokeWidth="2" />)}
+        </svg><figcaption>{fractionModel.explanation}</figcaption></figure>}
+        {clockModel && <PrintableClockModel {...clockModel} />}
         {grid && <div className={entry.sheetType === 'mini-sudoku' ? 'printable-authored-sudoku' : undefined}>{answerGrid(grid, `${entry.title} working grid`)}</div>}
         <ol className="printable-authored-prompts">{prompts.map((prompt) => <li key={prompt}><p>{prompt}</p>{Array.from({ length: responseLines }, (_, index) => <div className="printable-response-line" aria-hidden="true" key={index} />)}</li>)}</ol>
       </section>

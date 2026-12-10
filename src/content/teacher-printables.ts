@@ -1009,7 +1009,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "addition-within-ten",
     "status": "published",
     "title": "Addition Within Ten",
-    "summary": "Addition Within Ten: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades K–1 (approximate). Combine small quantities to find a total. Prerequisite: count objects to ten.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1024,7 +1024,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Addition Within Ten printable | NoCharge",
-      "description": "Addition Within Ten: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades K–1 (approximate). Combine small quantities to find a total. Prerequisite: count objects to ten."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1051,6 +1051,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "9",
         "8",
         "10"
+      ],
+      "example": "For 1 + 4, start at 4 and count on one: 5. So 1 + 4 = 5.",
+      "vocabulary": [
+        {
+          "term": "Sum",
+          "definition": "The total found by adding."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1059,7 +1070,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "two-digit-addition-without-regrouping",
     "status": "published",
     "title": "Two Digit Addition Without Regrouping",
-    "summary": "Two Digit Addition Without Regrouping: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 1–2 (approximate). Add two-digit numbers by matching tens and ones. Prerequisite: identify tens and ones.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1074,7 +1085,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Two Digit Addition Without Regrouping printable | NoCharge",
-      "description": "Two Digit Addition Without Regrouping: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 1–2 (approximate). Add two-digit numbers by matching tens and ones. Prerequisite: identify tens and ones."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1101,6 +1112,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "77",
         "89",
         "76"
+      ],
+      "example": "For 32 + 16, add 3 tens + 1 ten = 4 tens, then 2 ones + 6 ones = 8 ones. The sum is 48.",
+      "vocabulary": [
+        {
+          "term": "Place value",
+          "definition": "The value a digit has because of its position."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1109,7 +1131,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "two-digit-addition-with-regrouping",
     "status": "published",
     "title": "Two Digit Addition With Regrouping",
-    "summary": "Two Digit Addition With Regrouping: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 2–3 (approximate). Add two-digit numbers and exchange ten ones for one ten. Prerequisite: add within twenty and identify place value.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1124,7 +1146,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Two Digit Addition With Regrouping printable | NoCharge",
-      "description": "Two Digit Addition With Regrouping: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 2–3 (approximate). Add two-digit numbers and exchange ten ones for one ten. Prerequisite: add within twenty and identify place value."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1151,6 +1173,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "85",
         "85",
         "85"
+      ],
+      "example": "For 47 + 16, 7 + 6 = 13 ones. Exchange 10 ones for 1 ten. Now 4 + 1 + 1 = 6 tens, with 3 ones left: 63.",
+      "vocabulary": [
+        {
+          "term": "Regroup",
+          "definition": "Exchange equal amounts between place-value units, such as ten ones for one ten."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1159,7 +1192,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "subtraction-within-twenty",
     "status": "published",
     "title": "Subtraction Within Twenty",
-    "summary": "Subtraction Within Twenty: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 1–2 (approximate). Subtract within twenty and check by addition. Prerequisite: count on and back within twenty.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1174,7 +1207,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Subtraction Within Twenty printable | NoCharge",
-      "description": "Subtraction Within Twenty: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 1–2 (approximate). Subtract within twenty and check by addition. Prerequisite: count on and back within twenty."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1201,6 +1234,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "11",
         "12",
         "12"
+      ],
+      "example": "For 15 − 4, count back four: 14, 13, 12, 11. Check: 11 + 4 = 15.",
+      "vocabulary": [
+        {
+          "term": "Difference",
+          "definition": "The amount left after subtraction, or the distance between two quantities."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1209,7 +1253,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "two-digit-subtraction-with-regrouping",
     "status": "published",
     "title": "Two Digit Subtraction With Regrouping",
-    "summary": "Two Digit Subtraction With Regrouping: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 2–3 (approximate). Subtract two-digit numbers using a ten-to-ones exchange. Prerequisite: understand tens and ones and subtract within twenty.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1224,7 +1268,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Two Digit Subtraction With Regrouping printable | NoCharge",
-      "description": "Two Digit Subtraction With Regrouping: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 2–3 (approximate). Subtract two-digit numbers using a ten-to-ones exchange. Prerequisite: understand tens and ones and subtract within twenty."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1251,6 +1295,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "27",
         "44",
         "35"
+      ],
+      "example": "For 43 − 17, exchange one ten: 43 is 3 tens and 13 ones. Subtract 7 ones to leave 6, and 1 ten to leave 2 tens: 26. Check 26 + 17 = 43.",
+      "vocabulary": [
+        {
+          "term": "Exchange",
+          "definition": "Replace one unit with an equal amount of smaller units."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1259,7 +1314,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "multiply-two-digits-by-one-digit",
     "status": "published",
     "title": "Multiply Two Digits by One Digit",
-    "summary": "Multiply Two Digits by One Digit: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Use place value and partial products to multiply. Prerequisite: multiplication facts and tens/ones.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1274,7 +1329,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Multiply Two Digits by One Digit printable | NoCharge",
-      "description": "Multiply Two Digits by One Digit: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Use place value and partial products to multiply. Prerequisite: multiplication facts and tens/ones."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1301,6 +1356,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "108",
         "94",
         "348"
+      ],
+      "example": "For 32 × 3, split 32 into 30 + 2. Find 30 × 3 = 90 and 2 × 3 = 6. Combine: 90 + 6 = 96.",
+      "vocabulary": [
+        {
+          "term": "Partial product",
+          "definition": "A product for one part of a multiplication calculation."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1309,7 +1375,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "multiply-two-digit-factors",
     "status": "published",
     "title": "Multiply Two Digit Factors",
-    "summary": "Multiply Two Digit Factors: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Multiply two two-digit factors by splitting both into tens and ones. Prerequisite: one-digit multiplication and place value.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1324,7 +1390,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Multiply Two Digit Factors printable | NoCharge",
-      "description": "Multiply Two Digit Factors: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Multiply two two-digit factors by splitting both into tens and ones. Prerequisite: one-digit multiplication and place value."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1351,6 +1417,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "345",
         "408",
         "672"
+      ],
+      "example": "For 13 × 12, use (10 + 3) × (10 + 2). Add 100 + 20 + 30 + 6 = 156. Include all four partial products.",
+      "vocabulary": [
+        {
+          "term": "Factor",
+          "definition": "A number multiplied by another number to form a product."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1359,7 +1436,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "division-with-remainders",
     "status": "published",
     "title": "Division With Remainders",
-    "summary": "Division With Remainders: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Find whole-number quotients and interpret leftovers. Prerequisite: multiplication facts and equal groups.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1374,7 +1451,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Division With Remainders printable | NoCharge",
-      "description": "Division With Remainders: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Find whole-number quotients and interpret leftovers. Prerequisite: multiplication facts and equal groups."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1401,6 +1478,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "7 remainder 3",
         "7 remainder 5",
         "4 remainder 2; 8 × 4 + 2 = 34."
+      ],
+      "example": "For 23 ÷ 5, four groups use 20. Three remain. Write 4 remainder 3. Check: 5 × 4 + 3 = 23, and 3 is less than 5.",
+      "vocabulary": [
+        {
+          "term": "Remainder",
+          "definition": "The amount left after making as many equal whole groups as possible."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1409,7 +1497,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "choose-an-operation-from-the-story",
     "status": "published",
     "title": "Choose an Operation From the Story",
-    "summary": "Choose an Operation From the Story: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Choose operations from relationships in a word problem. Prerequisite: understand equal groups and the four operations.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1424,7 +1512,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Choose an Operation From the Story printable | NoCharge",
-      "description": "Choose an Operation From the Story: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Choose operations from relationships in a word problem. Prerequisite: understand equal groups and the four operations."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1451,6 +1539,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "25",
         "9",
         "43"
+      ],
+      "example": "Five trays hold 4 cups each. There are 5 equal groups of 4, so multiply: 5 × 4 = 20 cups. Label the answer with its unit.",
+      "vocabulary": [
+        {
+          "term": "Operation",
+          "definition": "A calculation such as addition, subtraction, multiplication or division."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1459,7 +1558,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "compare-two-calculation-strategies",
     "status": "published",
     "title": "Compare Two Calculation Strategies",
-    "summary": "Compare Two Calculation Strategies: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 2–3 (approximate). Explain and compare mental addition strategies. Prerequisite: place value and making a ten.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1474,7 +1573,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Compare Two Calculation Strategies printable | NoCharge",
-      "description": "Compare Two Calculation Strategies: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 2–3 (approximate). Explain and compare mental addition strategies. Prerequisite: place value and making a ten."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1501,6 +1600,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "40 + 20 + 8 + 7 = 75",
         "60 + 24 = 84",
         "Both preserve the same addends; regrouping changes how parts are combined, not the sum."
+      ],
+      "example": "For 39 + 16, move 1 from 16 to 39: 40 + 15 = 55. Or add 39 + 10 + 6 = 55. Both preserve the same total.",
+      "vocabulary": [
+        {
+          "term": "Strategy",
+          "definition": "A planned method for solving a problem."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1509,7 +1619,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "find-and-explain-arithmetic-errors",
     "status": "published",
     "title": "Find and Explain Arithmetic Errors",
-    "summary": "Find and Explain Arithmetic Errors: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Locate calculation errors and justify a correction. Prerequisite: place-value addition, subtraction and multiplication.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1524,7 +1634,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Find and Explain Arithmetic Errors printable | NoCharge",
-      "description": "Find and Explain Arithmetic Errors: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Locate calculation errors and justify a correction. Prerequisite: place-value addition, subtraction and multiplication."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1551,6 +1661,17 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "33. Regroup 52 as 4 tens and 12 ones, then subtract.",
         "56; double 28.",
         "6 remainder 1. The remainder must be less than 5."
+      ],
+      "example": "A learner says 27 + 16 = 33. Check the ones: 7 + 6 = 13, not 3. Regroup the extra ten to get 43. Name the missed step, not just the answer.",
+      "vocabulary": [
+        {
+          "term": "Reasonableness",
+          "definition": "Whether a result makes sense when checked against an estimate or another method."
+        },
+        {
+          "term": "Check",
+          "definition": "Use a second method or the inverse operation to test your answer."
+        }
       ]
     }
   },
@@ -1559,7 +1680,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "equal-parts-or-unequal-parts",
     "status": "published",
     "title": "Equal Parts or Unequal Parts",
-    "summary": "Equal Parts or Unequal Parts: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 2–3 (approximate). Recognize equal shares of a stated whole. Prerequisite: compare areas informally.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1574,7 +1695,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Equal Parts or Unequal Parts printable | NoCharge",
-      "description": "Equal Parts or Unequal Parts: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 2–3 (approximate). Recognize equal shares of a stated whole. Prerequisite: compare areas informally."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1601,7 +1722,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "No. Thirds must have equal size.",
         "Each equal part is 1/2.",
         "One whole."
-      ]
+      ],
+      "example": "If a rectangle has 3 equal parts, each part is one third. Three unequal pieces cannot each be called a third.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 1,
+        "denominator": 3,
+        "explanation": "Model: 1/3. The outlined strip is one whole; 1 of its 3 equal parts are shaded."
+      }
     }
   },
   {
@@ -1609,7 +1750,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "name-unit-fractions",
     "status": "published",
     "title": "Name Unit Fractions",
-    "summary": "Name Unit Fractions: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 2–3 (approximate). Name one equal share using a unit fraction. Prerequisite: count equal parts.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1624,7 +1765,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Name Unit Fractions printable | NoCharge",
-      "description": "Name Unit Fractions: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 2–3 (approximate). Name one equal share using a unit fraction. Prerequisite: count equal parts."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1651,7 +1792,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "1/8",
         "1/2",
         "The whole is divided into 6 equal parts."
-      ]
+      ],
+      "example": "One of 5 equal shares is 1/5. The 1 counts the selected share; the 5 counts all equal shares.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 1,
+        "denominator": 5,
+        "explanation": "Model: 1/5. The outlined strip is one whole; 1 of its 5 equal parts are shaded."
+      }
     }
   },
   {
@@ -1659,7 +1820,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "rectangle-fraction-models",
     "status": "published",
     "title": "Rectangle Fraction Models",
-    "summary": "Rectangle Fraction Models: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Represent a fraction as equal areas of one rectangle. Prerequisite: identify the whole and equal shares.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1674,7 +1835,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Rectangle Fraction Models printable | NoCharge",
-      "description": "Rectangle Fraction Models: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Represent a fraction as equal areas of one rectangle. Prerequisite: identify the whole and equal shares."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1701,7 +1862,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "4/6 or 2/3",
         "3",
         "The fraction counts equal parts of the whole."
-      ]
+      ],
+      "example": "Shade 2 of 5 equal boxes in one rectangle. The shaded fraction is 2/5, not 2/3; the denominator counts every part.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 2,
+        "denominator": 5,
+        "explanation": "Model: 2/5. The outlined strip is one whole; 2 of its 5 equal parts are shaded."
+      }
     }
   },
   {
@@ -1709,7 +1890,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "fractions-along-a-number-line",
     "status": "published",
     "title": "Fractions Along a Number Line",
-    "summary": "Fractions Along a Number Line: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Locate fractions as equal distances from zero. Prerequisite: split a unit interval equally.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1724,7 +1905,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Fractions Along a Number Line printable | NoCharge",
-      "description": "Fractions Along a Number Line: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Locate fractions as equal distances from zero. Prerequisite: split a unit interval equally."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1751,6 +1932,21 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "3/4",
         "4/5",
         "1"
+      ],
+      "example": "Divide 0 to 1 into 5 equal intervals. The second step lands at 2/5. Count intervals, not the zero tick.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
       ]
     }
   },
@@ -1759,7 +1955,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "equivalent-fraction-strips",
     "status": "published",
     "title": "Equivalent Fraction Strips",
-    "summary": "Equivalent Fraction Strips: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Find equivalent fractions by subdividing the same whole. Prerequisite: name numerator and denominator.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1774,7 +1970,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Equivalent Fraction Strips printable | NoCharge",
-      "description": "Equivalent Fraction Strips: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Find equivalent fractions by subdividing the same whole. Prerequisite: name numerator and denominator."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1801,7 +1997,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "8",
         "15",
         "Both represent half the same whole; divide numerator and denominator by 2."
-      ]
+      ],
+      "example": "Two thirds equals four sixths: split each third into two equal parts. Multiply numerator and denominator by 2.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 2,
+        "denominator": 3,
+        "explanation": "Model: 2/3. The outlined strip is one whole; 2 of its 3 equal parts are shaded."
+      }
     }
   },
   {
@@ -1809,7 +2025,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "compare-like-denominators",
     "status": "published",
     "title": "Compare Like Denominators",
-    "summary": "Compare Like Denominators: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Compare fractions with the same denominator and same-sized whole. Prerequisite: count equal shares.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1824,7 +2040,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Compare Like Denominators printable | NoCharge",
-      "description": "Compare Like Denominators: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Compare fractions with the same denominator and same-sized whole. Prerequisite: count equal shares."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1851,7 +2067,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "7/10 > 4/10",
         "1/7, 4/7, 6/7",
         "The pieces have the same size because denominators match."
-      ]
+      ],
+      "example": "For the same whole, 2/7 < 4/7 because four sevenths contains more equal seventh-parts than two sevenths.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 2,
+        "denominator": 7,
+        "explanation": "Model: 2/7. The outlined strip is one whole; 2 of its 7 equal parts are shaded."
+      }
     }
   },
   {
@@ -1859,7 +2095,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "compare-like-numerators",
     "status": "published",
     "title": "Compare Like Numerators",
-    "summary": "Compare Like Numerators: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Compare equal numbers of differently sized unit fractions. Prerequisite: understand that more equal divisions make smaller parts.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1874,7 +2110,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Compare Like Numerators printable | NoCharge",
-      "description": "Compare Like Numerators: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Compare equal numbers of differently sized unit fractions. Prerequisite: understand that more equal divisions make smaller parts."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1901,7 +2137,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "3/8 < 3/4",
         "1/6, 1/3, 1/2",
         "For the same whole, fifths are larger pieces than ninths, and both use four pieces."
-      ]
+      ],
+      "example": "For identical wholes, 1/3 > 1/6: a third is larger than a sixth. Always check that the wholes have the same size.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 1,
+        "denominator": 3,
+        "explanation": "Model: 1/3. The outlined strip is one whole; 1 of its 3 equal parts are shaded."
+      }
     }
   },
   {
@@ -1909,7 +2165,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "find-common-denominators",
     "status": "published",
     "title": "Find Common Denominators",
-    "summary": "Find Common Denominators: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Rename fractions with a common unit. Prerequisite: equivalent fractions and multiplication facts.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1924,7 +2180,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Find Common Denominators printable | NoCharge",
-      "description": "Find Common Denominators: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Rename fractions with a common unit. Prerequisite: equivalent fractions and multiplication facts."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -1951,6 +2207,21 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "4/10 and 5/10",
         "24",
         "9/12 and 10/12"
+      ],
+      "example": "To compare 1/2 and 1/5, use tenths: 1/2 = 5/10 and 1/5 = 2/10. Both now count the same-sized parts.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
       ]
     }
   },
@@ -1959,7 +2230,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "add-fractions-with-like-denominators",
     "status": "published",
     "title": "Add Fractions With Like Denominators",
-    "summary": "Add Fractions With Like Denominators: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Combine counts of the same fractional unit. Prerequisite: identify numerator and denominator.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -1974,7 +2245,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Add Fractions With Like Denominators printable | NoCharge",
-      "description": "Add Fractions With Like Denominators: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Combine counts of the same fractional unit. Prerequisite: identify numerator and denominator."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2001,7 +2272,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "6/8 = 3/4",
         "6/9 = 2/3",
         "The unit fraction size stays the same; only the number of those parts increases."
-      ]
+      ],
+      "example": "1/8 + 3/8 = 4/8 = 1/2. Add the counts, not the denominators; the parts remain eighths.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 4,
+        "denominator": 8,
+        "explanation": "Model: 4/8. The outlined strip is one whole; 4 of its 8 equal parts are shaded."
+      }
     }
   },
   {
@@ -2009,7 +2300,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "subtract-fractions-with-like-denominators",
     "status": "published",
     "title": "Subtract Fractions With Like Denominators",
-    "summary": "Subtract Fractions With Like Denominators: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Subtract counts of the same fractional unit. Prerequisite: name equivalent fractions.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2024,7 +2315,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Subtract Fractions With Like Denominators printable | NoCharge",
-      "description": "Subtract Fractions With Like Denominators: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Subtract counts of the same fractional unit. Prerequisite: name equivalent fractions."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2051,7 +2342,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "4/10 = 2/5",
         "1/8",
         "4/12 = 1/3"
-      ]
+      ],
+      "example": "7/10 − 2/10 = 5/10 = 1/2. Five tenth-parts remain; the size of each part does not change.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 5,
+        "denominator": 10,
+        "explanation": "Model: 5/10. The outlined strip is one whole; 5 of its 10 equal parts are shaded."
+      }
     }
   },
   {
@@ -2059,7 +2370,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "add-fractions-with-unlike-denominators",
     "status": "published",
     "title": "Add Fractions With Unlike Denominators",
-    "summary": "Add Fractions With Unlike Denominators: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 5–6 (approximate). Add fractions by first naming a common unit. Prerequisite: equivalent fractions and common multiples.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2074,7 +2385,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Add Fractions With Unlike Denominators printable | NoCharge",
-      "description": "Add Fractions With Unlike Denominators: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 5–6 (approximate). Add fractions by first naming a common unit. Prerequisite: equivalent fractions and common multiples."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2101,6 +2412,21 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "11/12",
         "9/10",
         "11/12"
+      ],
+      "example": "1/4 + 1/6 = 3/12 + 2/12 = 5/12. Rename both fractions before adding numerators.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
       ]
     }
   },
@@ -2109,7 +2435,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "mixed-numbers-and-improper-fractions",
     "status": "published",
     "title": "Mixed Numbers and Improper Fractions",
-    "summary": "Mixed Numbers and Improper Fractions: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Convert between whole units plus a fraction and improper fractions. Prerequisite: division and unit fractions.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2124,7 +2450,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Mixed Numbers and Improper Fractions printable | NoCharge",
-      "description": "Mixed Numbers and Improper Fractions: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Convert between whole units plus a fraction and improper fractions. Prerequisite: division and unit fractions."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2151,6 +2477,21 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "11/4",
         "2 3/5",
         "7/2"
+      ],
+      "example": "9/4 contains two groups of four fourths with one fourth left: 2 1/4. Check 2 × 4 + 1 = 9.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
       ]
     }
   },
@@ -2159,7 +2500,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "multiply-a-fraction-by-a-whole-number",
     "status": "published",
     "title": "Multiply a Fraction by a Whole Number",
-    "summary": "Multiply a Fraction by a Whole Number: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Interpret multiplication as repeated fractional groups. Prerequisite: repeated addition and fractions.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2174,7 +2515,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Multiply a Fraction by a Whole Number printable | NoCharge",
-      "description": "Multiply a Fraction by a Whole Number: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Interpret multiplication as repeated fractional groups. Prerequisite: repeated addition and fractions."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2201,7 +2542,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "10/3 = 3 1/3",
         "12/8 = 3/2 = 1 1/2",
         "2/5 + 2/5 = 4/5"
-      ]
+      ],
+      "example": "2 × 1/5 = 1/5 + 1/5 = 2/5. Two copies of one fifth make two fifths.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 2,
+        "denominator": 5,
+        "explanation": "Model: 2/5. The outlined strip is one whole; 2 of its 5 equal parts are shaded."
+      }
     }
   },
   {
@@ -2209,7 +2570,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "multiply-two-proper-fractions",
     "status": "published",
     "title": "Multiply Two Proper Fractions",
-    "summary": "Multiply Two Proper Fractions: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 5–6 (approximate). Find a fractional part of another fractional amount. Prerequisite: equal partitions and fraction meaning.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2224,7 +2585,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Multiply Two Proper Fractions printable | NoCharge",
-      "description": "Multiply Two Proper Fractions: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 5–6 (approximate). Find a fractional part of another fractional amount. Prerequisite: equal partitions and fraction meaning."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2251,7 +2612,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "6/12 = 1/2",
         "6/35",
         "Taking half of a positive amount makes it smaller; 1/2 × 1/4 = 1/8."
-      ]
+      ],
+      "example": "One half of one fourth is one eighth: (1 × 1)/(2 × 4) = 1/8. Dividing each fourth in half creates eight equal parts.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 1,
+        "denominator": 8,
+        "explanation": "Model: 1/8. The outlined strip is one whole; 1 of its 8 equal parts are shaded."
+      }
     }
   },
   {
@@ -2259,7 +2640,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "divide-fractions-by-whole-numbers",
     "status": "published",
     "title": "Divide Fractions by Whole Numbers",
-    "summary": "Divide Fractions by Whole Numbers: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 5–6 (approximate). Share a fractional amount equally among whole-number groups. Prerequisite: division as sharing and unit fractions.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2274,7 +2655,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Divide Fractions by Whole Numbers printable | NoCharge",
-      "description": "Divide Fractions by Whole Numbers: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 5–6 (approximate). Share a fractional amount equally among whole-number groups. Prerequisite: division as sharing and unit fractions."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2301,7 +2682,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "1/4",
         "1/6",
         "Each gets 2/5; half of 4/5 is 2/5."
-      ]
+      ],
+      "example": "Share 1/3 equally between 2 people. Each receives 1/6 because 1/6 + 1/6 = 1/3.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 1,
+        "denominator": 6,
+        "explanation": "Model: 1/6. The outlined strip is one whole; 1 of its 6 equal parts are shaded."
+      }
     }
   },
   {
@@ -2309,7 +2710,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "tenths-as-decimals",
     "status": "published",
     "title": "Tenths as Decimals",
-    "summary": "Tenths as Decimals: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Connect tenths with decimal place value. Prerequisite: whole-number place value and equal shares.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2324,7 +2725,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Tenths as Decimals printable | NoCharge",
-      "description": "Tenths as Decimals: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Connect tenths with decimal place value. Prerequisite: whole-number place value and equal shares."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2351,7 +2752,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "7/10",
         "1.4",
         "0.2, 0.5, 0.9"
-      ]
+      ],
+      "example": "7/10 is 0.7. The first place to the right of the decimal point counts tenths.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 7,
+        "denominator": 10,
+        "explanation": "Model: 7/10. The outlined strip is one whole; 7 of its 10 equal parts are shaded."
+      }
     }
   },
   {
@@ -2359,7 +2780,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "hundredths-as-decimals",
     "status": "published",
     "title": "Hundredths as Decimals",
-    "summary": "Hundredths as Decimals: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Connect hundredths with two decimal places. Prerequisite: tenths and place value.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2374,7 +2795,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Hundredths as Decimals printable | NoCharge",
-      "description": "Hundredths as Decimals: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Connect hundredths with two decimal places. Prerequisite: tenths and place value."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2401,6 +2822,21 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "9/100",
         "0.08",
         "60"
+      ],
+      "example": "42/100 is 0.42: 4 tenths and 2 hundredths. A zero before the point shows there is no whole unit.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
       ]
     }
   },
@@ -2409,7 +2845,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "compare-decimal-values",
     "status": "published",
     "title": "Compare Decimal Values",
-    "summary": "Compare Decimal Values: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Compare decimal places from left to right. Prerequisite: tenths, hundredths and equivalent decimals.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2424,7 +2860,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Compare Decimal Values printable | NoCharge",
-      "description": "Compare Decimal Values: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Compare decimal places from left to right. Prerequisite: tenths, hundredths and equivalent decimals."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2451,6 +2887,21 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Equal",
         "0.09, 0.19, 0.9",
         "7 tenths is 70 hundredths."
+      ],
+      "example": "Compare 0.6 and 0.58 by writing 0.60. Six tenths exceeds five tenths, so 0.6 > 0.58.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
       ]
     }
   },
@@ -2459,7 +2910,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "simple-fractions-to-decimals",
     "status": "published",
     "title": "Simple Fractions to Decimals",
-    "summary": "Simple Fractions to Decimals: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 4–5 (approximate). Rename familiar fractions as tenths or hundredths. Prerequisite: equivalent fractions and decimal place value.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2474,7 +2925,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Simple Fractions to Decimals printable | NoCharge",
-      "description": "Simple Fractions to Decimals: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 4–5 (approximate). Rename familiar fractions as tenths or hundredths. Prerequisite: equivalent fractions and decimal place value."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2501,7 +2952,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "0.25",
         "0.75",
         "0.4"
-      ]
+      ],
+      "example": "3/4 = 75/100 = 0.75. Multiply both numerator and denominator by 25 before writing the decimal.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 3,
+        "denominator": 4,
+        "explanation": "Model: 3/4. The outlined strip is one whole; 3 of its 4 equal parts are shaded."
+      }
     }
   },
   {
@@ -2509,7 +2980,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "repair-a-fraction-model",
     "status": "published",
     "title": "Repair a Fraction Model",
-    "summary": "Repair a Fraction Model: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 3–4 (approximate). Explain why fraction models need equal parts and a defined whole. Prerequisite: distinguish equal and unequal areas.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -2524,7 +2995,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Repair a Fraction Model printable | NoCharge",
-      "description": "Repair a Fraction Model: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 3–4 (approximate). Explain why fraction models need equal parts and a defined whole. Prerequisite: distinguish equal and unequal areas."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -2551,7 +3022,27 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "2/3; the unit remains thirds.",
         "No; the wholes are different sizes.",
         "3/4 > 3/8 for the same whole; fourths are larger than eighths."
-      ]
+      ],
+      "example": "A strip cut into one large and one small piece is not a model of halves. Redraw two equal parts of the same whole.",
+      "vocabulary": [
+        {
+          "term": "Numerator",
+          "definition": "The top number: how many fractional parts are counted."
+        },
+        {
+          "term": "Denominator",
+          "definition": "The bottom number: how many equal parts make one whole."
+        },
+        {
+          "term": "Whole",
+          "definition": "The complete unit being divided or measured."
+        }
+      ],
+      "fractionModel": {
+        "numerator": 1,
+        "denominator": 2,
+        "explanation": "Model: 1/2. The outlined strip is one whole; 1 of its 2 equal parts are shaded."
+      }
     }
   },
   {
@@ -3559,7 +4050,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "times-on-the-hour",
     "status": "published",
     "title": "Times on the Hour",
-    "summary": "Times on the Hour: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 1–2 (approximate). Read and write whole-hour times. Prerequisite: count to 12 and recognize clock hands.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -3574,7 +4065,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Times on the Hour printable | NoCharge",
-      "description": "Times on the Hour: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 1–2 (approximate). Read and write whole-hour times. Prerequisite: count to 12 and recognize clock hands."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -3601,6 +4092,25 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "At 12",
         "At 11",
         "Minute hand at 12; hour hand at 6."
+      ],
+      "clockModel": {
+        "hour": 2,
+        "minute": 0,
+        "explanation": "The long minute hand points to 12: zero minutes have passed. The short hour hand points to 2. Write 2:00."
+      },
+      "vocabulary": [
+        {
+          "term": "Hour hand",
+          "definition": "The shorter hand; it moves between hour numbers as minutes pass."
+        },
+        {
+          "term": "Minute hand",
+          "definition": "The longer hand; one full turn measures 60 minutes."
+        },
+        {
+          "term": "Digital time",
+          "definition": "Numbers showing the hour, then a colon, then the minutes."
+        }
       ]
     }
   },
@@ -3609,7 +4119,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "half-hour-clock-reasoning",
     "status": "published",
     "title": "Half Hour Clock Reasoning",
-    "summary": "Half Hour Clock Reasoning: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 1–2 (approximate). Connect half past an hour to :30. Prerequisite: whole-hour time and halves.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -3624,7 +4134,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Half Hour Clock Reasoning printable | NoCharge",
-      "description": "Half Hour Clock Reasoning: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 1–2 (approximate). Connect half past an hour to :30. Prerequisite: whole-hour time and halves."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -3651,6 +4161,25 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "At 6",
         "Halfway between 7 and 8",
         "9:30"
+      ],
+      "clockModel": {
+        "hour": 2,
+        "minute": 30,
+        "explanation": "The long hand points to 6: 6 groups of 5 minutes make 30. The short hand is halfway from 2 to 3, so the time is 2:30, not 3:30."
+      },
+      "vocabulary": [
+        {
+          "term": "Hour hand",
+          "definition": "The shorter hand; it moves between hour numbers as minutes pass."
+        },
+        {
+          "term": "Minute hand",
+          "definition": "The longer hand; one full turn measures 60 minutes."
+        },
+        {
+          "term": "Digital time",
+          "definition": "Numbers showing the hour, then a colon, then the minutes."
+        }
       ]
     }
   },
@@ -3659,7 +4188,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "five-minute-clock-steps",
     "status": "published",
     "title": "Five Minute Clock Steps",
-    "summary": "Five Minute Clock Steps: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 2–3 (approximate). Read five-minute intervals and translate past/to language. Prerequisite: count by fives and read whole hours.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -3674,7 +4203,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Five Minute Clock Steps printable | NoCharge",
-      "description": "Five Minute Clock Steps: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 2–3 (approximate). Read five-minute intervals and translate past/to language. Prerequisite: count by fives and read whole hours."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -3701,6 +4230,25 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "6:25",
         "7:50",
         "15"
+      ],
+      "clockModel": {
+        "hour": 3,
+        "minute": 20,
+        "explanation": "Count by fives from 12 to 4: 5, 10, 15, 20. The hour hand is just past 3. Write 3:20."
+      },
+      "vocabulary": [
+        {
+          "term": "Hour hand",
+          "definition": "The shorter hand; it moves between hour numbers as minutes pass."
+        },
+        {
+          "term": "Minute hand",
+          "definition": "The longer hand; one full turn measures 60 minutes."
+        },
+        {
+          "term": "Digital time",
+          "definition": "Numbers showing the hour, then a colon, then the minutes."
+        }
       ]
     }
   },
@@ -3709,7 +4257,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "analog-and-digital-time-descriptions",
     "status": "published",
     "title": "Analog and Digital Time Descriptions",
-    "summary": "Analog and Digital Time Descriptions: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "summary": "Suggested US grades 2–3 (approximate). Connect analog hand positions with digital time. Prerequisite: recognize hour/minute hands and count by fives.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -3724,7 +4272,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Analog and Digital Time Descriptions printable | NoCharge",
-      "description": "Analog and Digital Time Descriptions: Solve each task and show how you know. Use the answer guide after checking your work."
+      "description": "Suggested US grades 2–3 (approximate). Connect analog hand positions with digital time. Prerequisite: recognize hour/minute hands and count by fives."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -3751,6 +4299,25 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Minute at 9; hour between 5 and 6, closer to 6.",
         "10:30",
         "It moves gradually toward 5 during the hour."
+      ],
+      "clockModel": {
+        "hour": 10,
+        "minute": 15,
+        "explanation": "The long hand points to 3, meaning 15 minutes. The short hand is a little past 10. The digital display is 10:15: a quarter past ten."
+      },
+      "vocabulary": [
+        {
+          "term": "Hour hand",
+          "definition": "The shorter hand; it moves between hour numbers as minutes pass."
+        },
+        {
+          "term": "Minute hand",
+          "definition": "The longer hand; one full turn measures 60 minutes."
+        },
+        {
+          "term": "Digital time",
+          "definition": "Numbers showing the hour, then a colon, then the minutes."
+        }
       ]
     }
   },
@@ -5559,7 +6126,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "the-missing-library-book-reading-questions",
     "status": "published",
     "title": "The Missing Library Book Reading Questions",
-    "summary": "The Missing Library Book Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 2–3 with support as needed (not a measured reading level). Locate details and sequence a character’s search. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5574,7 +6141,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "The Missing Library Book Reading Questions printable | NoCharge",
-      "description": "The Missing Library Book Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 2–3 with support as needed (not a measured reading level). Locate details and sequence a character’s search. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -5602,7 +6169,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "A folded blanket.",
         "She put the book in her bag, then left again."
       ],
-      "passage": "Mina reached the library desk without her borrowed book. She remembered reading it beside the window that morning. At home, she checked the window seat first. A folded blanket covered the book. Mina put it in her bag before leaving again."
+      "passage": "Mina reached the library desk without her borrowed book. She remembered reading it beside the window that morning. At home, she checked the window seat first. A folded blanket covered the book. Mina put it in her bag before leaving again.",
+      "example": "Strategy model using a different text: Lia left her hat on a chair, then checked the chair first. To explain her choice, point to the sentence naming where she left it.",
+      "vocabulary": [
+        {
+          "term": "borrowed",
+          "definition": "Taken temporarily with permission; expected to be returned."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -5610,7 +6188,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-seedling-by-the-window-reading-questions",
     "status": "published",
     "title": "A Seedling by the Window Reading Questions",
-    "summary": "A Seedling by the Window Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–4 with support as needed (not a measured reading level). Compare conditions and distinguish observation from proof. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5625,7 +6203,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A Seedling by the Window Reading Questions printable | NoCharge",
-      "description": "A Seedling by the Window Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–4 with support as needed (not a measured reading level). Compare conditions and distinguish observation from proof. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -5653,7 +6231,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "No, both sprouted.",
         "It was only one trial; more evidence would be needed for a general rule."
       ],
-      "passage": "Jo planted two bean seeds in separate cups. Each cup received the same soil and water. One stood by a bright window; the other stood in a cupboard. After a week, both had sprouted. The cupboard seedling was pale. Jo wrote down the difference rather than claiming that one trial proved a rule."
+      "passage": "Jo planted two bean seeds in separate cups. Each cup received the same soil and water. One stood by a bright window; the other stood in a cupboard. After a week, both had sprouted. The cupboard seedling was pale. Jo wrote down the difference rather than claiming that one trial proved a rule.",
+      "example": "Strategy model using a different text: A note says one plant grew taller this week. That is an observation; it does not prove what will happen to every plant.",
+      "vocabulary": [
+        {
+          "term": "trial",
+          "definition": "One attempt at an investigation."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -5661,7 +6250,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "the-rainy-picnic-plan-reading-questions",
     "status": "published",
     "title": "The Rainy Picnic Plan Reading Questions",
-    "summary": "The Rainy Picnic Plan Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 2–3 with support as needed (not a measured reading level). Explain cause and effect and order story events. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5676,7 +6265,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "The Rainy Picnic Plan Reading Questions printable | NoCharge",
-      "description": "The Rainy Picnic Plan Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 2–3 with support as needed (not a measured reading level). Explain cause and effect and order story events. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -5704,7 +6293,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Walked to the park.",
         "Cleared space and made an indoor picnic possible."
       ],
-      "passage": "Dark clouds gathered as the family packed its picnic. When rain began, Ari cleared the kitchen floor and spread the picnic blanket there. They ate sandwiches inside and listened to the rain. Later, when the sky cleared, they walked to the park without the food basket."
+      "passage": "Dark clouds gathered as the family packed its picnic. When rain began, Ari cleared the kitchen floor and spread the picnic blanket there. They ate sandwiches inside and listened to the rain. Later, when the sky cleared, they walked to the park without the food basket.",
+      "example": "Strategy model using a different text: The wind blew, so Ben closed the window. The wind is the cause; closing the window is the effect.",
+      "vocabulary": [
+        {
+          "term": "cause",
+          "definition": "The reason an event happens."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -5712,7 +6312,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "two-ways-across-a-stream-reading-questions",
     "status": "published",
     "title": "Two Ways Across a Stream Reading Questions",
-    "summary": "Two Ways Across a Stream Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–4 with support as needed (not a measured reading level). Compare route details and infer reasons for a decision. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5727,7 +6327,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Two Ways Across a Stream Reading Questions printable | NoCharge",
-      "description": "Two Ways Across a Stream Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–4 with support as needed (not a measured reading level). Compare route details and infer reasons for a decision. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -5755,7 +6355,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "She was carrying a heavy box and preferred the flatter surface.",
         "No; it describes Leena’s choice in this situation."
       ],
-      "passage": "A footbridge crossed the stream near the village. Farther upstream, a row of stepping stones crossed the same water. The bridge route was longer from the campsite but had a flat wooden surface. The stones made a shorter route, yet several were slippery. Leena chose the bridge because she was carrying a heavy box."
+      "passage": "A footbridge crossed the stream near the village. Farther upstream, a row of stepping stones crossed the same water. The bridge route was longer from the campsite but had a flat wooden surface. The stones made a shorter route, yet several were slippery. Leena chose the bridge because she was carrying a heavy box.",
+      "example": "Strategy model using a different text: A path is steep; another is flat. A person pushing a cart might choose the flat path. Connect that inference to the cart and path details.",
+      "vocabulary": [
+        {
+          "term": "route",
+          "definition": "A way of traveling from one place to another."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -5763,7 +6374,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-collection-with-a-purpose-reading-questions",
     "status": "published",
     "title": "A Collection With a Purpose Reading Questions",
-    "summary": "A Collection With a Purpose Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 2–3 with support as needed (not a measured reading level). Identify a problem, a solution and its purpose. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5778,7 +6389,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A Collection With a Purpose Reading Questions printable | NoCharge",
-      "description": "A Collection With a Purpose Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 2–3 with support as needed (not a measured reading level). Identify a problem, a solution and its purpose. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -5806,7 +6417,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "A simple organizing change made the collection easier to use.",
         "They could count the tubes and see needed sizes after arranging them in the tray."
       ],
-      "passage": "The class collected cardboard tubes for a model town. At first, tubes rolled off the shelf and were hard to count. Niko brought a shallow tray. The class stood the tubes upright in rows inside it. Now they could count them and see which sizes were still needed."
+      "passage": "The class collected cardboard tubes for a model town. At first, tubes rolled off the shelf and were hard to count. Niko brought a shallow tray. The class stood the tubes upright in rows inside it. Now they could count them and see which sizes were still needed.",
+      "example": "Strategy model using a different text: Pencils roll off a desk, so Ana puts them in a cup. Name the problem first, then explain how the cup solves it.",
+      "vocabulary": [
+        {
+          "term": "purpose",
+          "definition": "The reason something is done."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -5814,7 +6436,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "watching-a-nest-from-a-distance-reading-questions",
     "status": "published",
     "title": "Watching a Nest From a Distance Reading Questions",
-    "summary": "Watching a Nest From a Distance Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–4 with support as needed (not a measured reading level). Separate direct observation from assumptions about wildlife. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5829,7 +6451,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Watching a Nest From a Distance Reading Questions printable | NoCharge",
-      "description": "Watching a Nest From a Distance Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–4 with support as needed (not a measured reading level). Separate direct observation from assumptions about wildlife. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -5857,7 +6479,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Stayed on the path, used binoculars, and did not touch the hedge.",
         "No; eggs were not observed."
       ],
-      "passage": "From a path, Sam watched a bird carry grass into a hedge. Sam stayed on the path and used binoculars rather than moving closer. Over ten minutes, the bird returned four times with material. Sam recorded only what was visible and did not touch the hedge or look for eggs."
+      "passage": "From a path, Sam watched a bird carry grass into a hedge. Sam stayed on the path and used binoculars rather than moving closer. Over ten minutes, the bird returned four times with material. Sam recorded only what was visible and did not touch the hedge or look for eggs.",
+      "example": "Strategy model using a different text: A child sees a squirrel carry a nut. The child can report that action, but cannot know where the nut was found without more evidence.",
+      "vocabulary": [
+        {
+          "term": "binoculars",
+          "definition": "An instrument for seeing distant things more clearly."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -5865,7 +6498,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-workshop-notice-reading-questions",
     "status": "published",
     "title": "A Workshop Notice Reading Questions",
-    "summary": "A Workshop Notice Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 2–4 with support as needed (not a measured reading level). Retrieve practical details and conditions from a notice. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5880,7 +6513,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A Workshop Notice Reading Questions printable | NoCharge",
-      "description": "A Workshop Notice Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 2–4 with support as needed (not a measured reading level). Retrieve practical details and conditions from a notice. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -5908,7 +6541,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "No; a helper can make cuts.",
         "No."
       ],
-      "passage": "Paper Model Workshop: Saturday, 10:00–11:30 a.m., in the library meeting room. Scrap paper and pencils are provided. Bring your own scissors if you can use them safely; a helper will make cuts for anyone who prefers not to cut. No registration is required. Finished models may be taken home."
+      "passage": "Paper Model Workshop: Saturday, 10:00–11:30 a.m., in the library meeting room. Scrap paper and pencils are provided. Bring your own scissors if you can use them safely; a helper will make cuts for anyone who prefers not to cut. No registration is required. Finished models may be taken home.",
+      "example": "Strategy model using a different text: A notice says bring a bottle; water is provided. Separate what participants bring from what the organizers supply.",
+      "vocabulary": [
+        {
+          "term": "registration",
+          "definition": "Signing up for an activity."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -5916,7 +6560,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "the-order-of-a-simple-recipe-reading-questions",
     "status": "published",
     "title": "The Order of a Simple Recipe Reading Questions",
-    "summary": "The Order of a Simple Recipe Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 2–3 with support as needed (not a measured reading level). Follow a sequence and explain a safety instruction. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5931,7 +6575,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "The Order of a Simple Recipe Reading Questions printable | NoCharge",
-      "description": "The Order of a Simple Recipe Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 2–3 with support as needed (not a measured reading level). Follow a sequence and explain a safety instruction. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -5959,7 +6603,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "After stirring in the bowl.",
         "Cleaning and safe preparation come before mixing and serving."
       ],
-      "passage": "To make a cold fruit cup, first wash your hands and rinse the fruit. Ask an adult to cut any large pieces. Next, put the prepared fruit in a bowl and stir gently. Finally, divide it among small cups. Keep it chilled until serving. Do not use fruit you cannot safely eat."
+      "passage": "To make a cold fruit cup, first wash your hands and rinse the fruit. Ask an adult to cut any large pieces. Next, put the prepared fruit in a bowl and stir gently. Finally, divide it among small cups. Keep it chilled until serving. Do not use fruit you cannot safely eat.",
+      "example": "Strategy model using a different text: Instructions say rinse a cup, then fill it. The word then tells which action follows the first.",
+      "vocabulary": [
+        {
+          "term": "sequence",
+          "definition": "The order in which steps or events happen."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -5967,7 +6622,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "directions-to-the-reading-room-reading-questions",
     "status": "published",
     "title": "Directions to the Reading Room Reading Questions",
-    "summary": "Directions to the Reading Room Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 2–3 with support as needed (not a measured reading level). Track ordered directions and resolve a condition. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -5982,7 +6637,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Directions to the Reading Room Reading Questions printable | NoCharge",
-      "description": "Directions to the Reading Room Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 2–3 with support as needed (not a measured reading level). Track ordered directions and resolve a condition. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6010,7 +6665,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "A storage room.",
         "Ask at the front desk."
       ],
-      "passage": "Enter the community center through the front door. Walk past the desk and turn left at the water fountain. The reading room is the second door on the right. The first door is a storage room. If the reading room is closed, ask at the front desk rather than entering another room."
+      "passage": "Enter the community center through the front door. Walk past the desk and turn left at the water fountain. The reading room is the second door on the right. The first door is a storage room. If the reading room is closed, ask at the front desk rather than entering another room.",
+      "example": "Strategy model using a different text: Turn right at the stairs, then take the first door. Mark the turn before counting doors; the stairs are the landmark.",
+      "vocabulary": [
+        {
+          "term": "landmark",
+          "definition": "An easy-to-recognize feature used to find a place."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6018,7 +6684,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-letter-about-a-bench-reading-questions",
     "status": "published",
     "title": "A Letter About a Bench Reading Questions",
-    "summary": "A Letter About a Bench Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 2–4 with support as needed (not a measured reading level). Identify the audience and requests in a short letter. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6033,7 +6699,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A Letter About a Bench Reading Questions printable | NoCharge",
-      "description": "A Letter About a Bench Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 2–4 with support as needed (not a measured reading level). Identify the audience and requests in a short letter. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6061,7 +6727,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Dev and grandfather used the steady seat during their walk.",
         "No; Dev asks the team to check it."
       ],
-      "passage": "Dear Park Team, Thank you for repairing the bench beside the pond. My grandfather and I stopped there during our walk yesterday. The seat is steady now, and the path beside it is clear. Could you also check the loose sign near the gate? Thank you, Dev."
+      "passage": "Dear Park Team, Thank you for repairing the bench beside the pond. My grandfather and I stopped there during our walk yesterday. The seat is steady now, and the path beside it is clear. Could you also check the loose sign near the gate? Thank you, Dev.",
+      "example": "Strategy model using a different text: Dear Coach identifies the reader. Please replace the net states a request; Thank you expresses appreciation.",
+      "vocabulary": [
+        {
+          "term": "request",
+          "definition": "Something someone asks another person to do."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6069,7 +6746,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-new-teammate-s-view-reading-questions",
     "status": "published",
     "title": "A New Teammate’s View Reading Questions",
-    "summary": "A New Teammate’s View Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–4 with support as needed (not a measured reading level). Infer a character’s feelings using actions and stated thoughts. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6084,7 +6761,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A New Teammate’s View Reading Questions printable | NoCharge",
-      "description": "A New Teammate’s View Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–4 with support as needed (not a measured reading level). Infer a character’s feelings using actions and stated thoughts. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6112,7 +6789,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "It helped complete the next step.",
         "They can help quieter members contribute; the invitation gave Noor an opening."
       ],
-      "passage": "On her first day at the puzzle club, Noor stayed quiet while others discussed a clue. She had noticed a repeated symbol but worried someone had already mentioned it. When Luis invited each person to share one observation, Noor spoke. The group used her idea to complete the next step."
+      "passage": "On her first day at the puzzle club, Noor stayed quiet while others discussed a clue. She had noticed a repeated symbol but worried someone had already mentioned it. When Luis invited each person to share one observation, Noor spoke. The group used her idea to complete the next step.",
+      "example": "Strategy model using a different text: A character hides a drawing but smiles when invited to share. An inference about nervousness needs those actions as evidence, not a guess alone.",
+      "vocabulary": [
+        {
+          "term": "observation",
+          "definition": "Something noticed through looking or listening."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6120,7 +6808,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "the-bicycle-bell-reading-questions",
     "status": "published",
     "title": "The Bicycle Bell Reading Questions",
-    "summary": "The Bicycle Bell Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 2–3 with support as needed (not a measured reading level). Trace a problem-solving sequence and explain a result. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6135,7 +6823,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "The Bicycle Bell Reading Questions printable | NoCharge",
-      "description": "The Bicycle Bell Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 2–3 with support as needed (not a measured reading level). Trace a problem-solving sequence and explain a result. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6163,7 +6851,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Moving the strap aside.",
         "The strap touching the cover; moving it restored the sound."
       ],
-      "passage": "Tess pressed the bicycle bell, but it made only a dull click. She noticed that its cover was touching a strap from her bag. She moved the strap aside and tried again. This time the bell rang clearly. Tess checked the strap’s position before starting her ride."
+      "passage": "Tess pressed the bicycle bell, but it made only a dull click. She noticed that its cover was touching a strap from her bag. She moved the strap aside and tried again. This time the bell rang clearly. Tess checked the strap’s position before starting her ride.",
+      "example": "Strategy model using a different text: A lid sticks; Pat removes the caught ribbon and tries again. Explain what changed between the first and second attempts.",
+      "vocabulary": [
+        {
+          "term": "strap",
+          "definition": "A narrow band used to hold or carry something."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6171,7 +6870,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-duck-s-feet-reading-questions",
     "status": "published",
     "title": "A Duck’s Feet Reading Questions",
-    "summary": "A Duck’s Feet Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–4 with support as needed (not a measured reading level). Use a definition in context and explain a structure’s function. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6186,7 +6885,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A Duck’s Feet Reading Questions printable | NoCharge",
-      "description": "A Duck’s Feet Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–4 with support as needed (not a measured reading level). Use a definition in context and explain a structure’s function. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6214,7 +6913,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Move forward in water.",
         "No; other foot shapes are described."
       ],
-      "passage": "A duck’s toes are joined by flexible skin called webbing. When a duck pushes its feet backward through water, the spread feet move water behind it. This helps the bird move forward. Other birds have different foot shapes suited to different uses, such as gripping branches."
+      "passage": "A duck’s toes are joined by flexible skin called webbing. When a duck pushes its feet backward through water, the spread feet move water behind it. This helps the bird move forward. Other birds have different foot shapes suited to different uses, such as gripping branches.",
+      "example": "Strategy model using a different text: A text says claws grip bark. Link the structure, claws, to its stated function, gripping, rather than adding an unsupported use.",
+      "vocabulary": [
+        {
+          "term": "webbing",
+          "definition": "Skin joining an animal’s toes."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6222,7 +6932,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "checking-a-water-claim-reading-questions",
     "status": "published",
     "title": "Checking a Water Claim Reading Questions",
-    "summary": "Checking a Water Claim Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 4–5 with support as needed (not a measured reading level). Compare the scope of a claim with the evidence collected. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6237,7 +6947,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Checking a Water Claim Reading Questions printable | NoCharge",
-      "description": "Checking a Water Claim Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 4–5 with support as needed (not a measured reading level). Compare the scope of a claim with the evidence collected. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6265,7 +6975,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "One.",
         "Their evidence covered only the six checked taps, not every school tap."
       ],
-      "passage": "A poster claimed that every tap in the school wasted water. The science club checked six classroom taps and found that one dripped after being closed. They reported the dripping tap for repair. Their report said which six taps they had checked, rather than repeating the poster’s claim about every tap."
+      "passage": "A poster claimed that every tap in the school wasted water. The science club checked six classroom taps and found that one dripped after being closed. They reported the dripping tap for repair. Their report said which six taps they had checked, rather than repeating the poster’s claim about every tap.",
+      "example": "Strategy model using a different text: Checking three chairs does not show that every chair in a school is broken. State exactly which chairs were checked.",
+      "vocabulary": [
+        {
+          "term": "claim",
+          "definition": "A statement that can be examined using evidence."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6273,7 +6994,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-fictional-news-brief-reading-questions",
     "status": "published",
     "title": "A Fictional News Brief Reading Questions",
-    "summary": "A Fictional News Brief Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 4–5 with support as needed (not a measured reading level). Distinguish a reported count from an opinion and name its source. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6288,7 +7009,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A Fictional News Brief Reading Questions printable | NoCharge",
-      "description": "A Fictional News Brief Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 4–5 with support as needed (not a measured reading level). Distinguish a reported count from an opinion and name its source. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6316,7 +7037,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "The visitor’s claim that it was the best event of the year.",
         "It does not say so; it attributes the count to the organizer."
       ],
-      "passage": "The Willow Club held a swap on Tuesday. According to the organizer’s count, 24 people attended and 31 books changed hands. A visitor called it the best event of the year. The brief lists the count separately from the visitor’s opinion and notes that the attendance figure came from the organizer."
+      "passage": "The Willow Club held a swap on Tuesday. According to the organizer’s count, 24 people attended and 31 books changed hands. A visitor called it the best event of the year. The brief lists the count separately from the visitor’s opinion and notes that the attendance figure came from the organizer.",
+      "example": "Strategy model using a different text: The captain counted 12 players is attributed information. The finest team ever is a judgment, not a count.",
+      "vocabulary": [
+        {
+          "term": "source",
+          "definition": "The person or record supplying information."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6324,7 +7056,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "reading-a-museum-label-reading-questions",
     "status": "published",
     "title": "Reading a Museum Label Reading Questions",
-    "summary": "Reading a Museum Label Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–5 with support as needed (not a measured reading level). Read an informational label and notice uncertainty. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6339,7 +7071,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Reading a Museum Label Reading Questions printable | NoCharge",
-      "description": "Reading a Museum Label Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–5 with support as needed (not a measured reading level). Read an informational label and notice uncertainty. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6367,7 +7099,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "The region where it was found.",
         "The label explicitly distinguishes finding place from making place."
       ],
-      "passage": "Clay Storage Jar. Made about 200 years ago. Maker unknown. This jar was used to hold dry grain. A repaired crack runs along one side. The small map beside the label shows the region where the jar was found, not necessarily where it was made."
+      "passage": "Clay Storage Jar. Made about 200 years ago. Maker unknown. This jar was used to hold dry grain. A repaired crack runs along one side. The small map beside the label shows the region where the jar was found, not necessarily where it was made.",
+      "example": "Strategy model using a different text: Found near a river does not necessarily mean made near that river. Keep the discovery place separate from the place of manufacture.",
+      "vocabulary": [
+        {
+          "term": "unknown",
+          "definition": "Not known from the available information."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6375,7 +7118,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "two-accounts-of-one-event-reading-questions",
     "status": "published",
     "title": "Two Accounts of One Event Reading Questions",
-    "summary": "Two Accounts of One Event Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–5 with support as needed (not a measured reading level). Compare two viewpoints without inventing a contradiction. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6390,7 +7133,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "Two Accounts of One Event Reading Questions printable | NoCharge",
-      "description": "Two Accounts of One Event Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–5 with support as needed (not a measured reading level). Compare two viewpoints without inventing a contradiction. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6418,7 +7161,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Opening the curtain.",
         "No; the observers had different positions and actions."
       ],
-      "passage": "Kai wrote: “The room went dark, and I heard chairs scrape. I stayed beside the table.” Mira wrote: “When the lights went out, I opened the curtain. Daylight made the room bright enough to find the door.” Both described the same short power cut from different positions in the room."
+      "passage": "Kai wrote: “The room went dark, and I heard chairs scrape. I stayed beside the table.” Mira wrote: “When the lights went out, I opened the curtain. Daylight made the room bright enough to find the door.” Both described the same short power cut from different positions in the room.",
+      "example": "Strategy model using a different text: One witness hears a whistle; another sees a train. Different details can describe the same event without either account being false.",
+      "vocabulary": [
+        {
+          "term": "account",
+          "definition": "A description of an event from a particular source or viewpoint."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6426,7 +7180,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-small-original-poem-reading-questions",
     "status": "published",
     "title": "A Small Original Poem Reading Questions",
-    "summary": "A Small Original Poem Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–5 with support as needed (not a measured reading level). Identify sensory images and support an interpretation of a poem. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6441,7 +7195,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A Small Original Poem Reading Questions printable | NoCharge",
-      "description": "A Small Original Poem Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–5 with support as needed (not a measured reading level). Identify sensory images and support an interpretation of a poem. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6469,7 +7223,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "The path grows dark, then bright again.",
         "Answers vary; refer to a specific image such as the blackbird beside a seed."
       ],
-      "passage": "Rain taps the empty watering can.\nA leaf tips out its silver bead.\nThe path grows dark, then bright again.\nA blackbird pauses by a seed."
+      "passage": "Rain taps the empty watering can.\nA leaf tips out its silver bead.\nThe path grows dark, then bright again.\nA blackbird pauses by a seed.",
+      "example": "Strategy model using a different text: The line branches scratch the wall suggests a sound and movement. Quote the words that support your interpretation; more than one reading may fit.",
+      "vocabulary": [
+        {
+          "term": "image",
+          "definition": "Language that helps a reader imagine a sensory experience."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6477,7 +7242,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "a-small-invention-for-sorting-reading-questions",
     "status": "published",
     "title": "A Small Invention for Sorting Reading Questions",
-    "summary": "A Small Invention for Sorting Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–4 with support as needed (not a measured reading level). Trace a design problem, test and revision. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6492,7 +7257,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "A Small Invention for Sorting Reading Questions printable | NoCharge",
-      "description": "A Small Invention for Sorting Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–4 with support as needed (not a measured reading level). Trace a design problem, test and revision. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6520,7 +7285,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "Tiny buttons slipped through a corner.",
         "She taped the corner and tested again."
       ],
-      "passage": "Loose buttons kept sliding under the art-room shelf. Bea folded a strip of cardboard into a shallow tray with three compartments. She labeled them small, medium and large. During a trial, tiny buttons still slipped through one corner. Bea taped that corner and tested the tray again."
+      "passage": "Loose buttons kept sliding under the art-room shelf. Bea folded a strip of cardboard into a shallow tray with three compartments. She labeled them small, medium and large. During a trial, tiny buttons still slipped through one corner. Bea taped that corner and tested the tray again.",
+      "example": "Strategy model using a different text: A paper holder tips over in a test. Adding a wider base is a revision; another test checks whether it helps.",
+      "vocabulary": [
+        {
+          "term": "compartment",
+          "definition": "A separate space within a larger container."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {
@@ -6528,7 +7304,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "slug": "the-long-way-home-reading-questions",
     "status": "published",
     "title": "The Long Way Home Reading Questions",
-    "summary": "The Long Way Home Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response.",
+    "summary": "Suggested US grades 3–4 with support as needed (not a measured reading level). Explain linked causes and distinguish necessary from optional events. Prerequisite: read a short English text independently or with a helper.",
     "section": "printables",
     "kind": "printable",
     "category": "Learning & Practice",
@@ -6543,7 +7319,7 @@ export const teacherPrintables: readonly PrintableItem[] = [
     "updatedAt": "2026-12-09",
     "seo": {
       "title": "The Long Way Home Reading Questions printable | NoCharge",
-      "description": "The Long Way Home Reading Questions: Read the original passage. Answer in your own words and point to a detail that supports each response."
+      "description": "Suggested US grades 3–4 with support as needed (not a measured reading level). Explain linked causes and distinguish necessary from optional events. Prerequisite: read a short English text independently or with a helper."
     },
     "relatedSlugs": [
       "printing-browser-sheets-on-letter-and-a4",
@@ -6571,7 +7347,18 @@ export const teacherPrintables: readonly PrintableItem[] = [
         "The notice said work would continue until evening.",
         "Check the repair notice before leaving for club."
       ],
-      "passage": "After club, Ivo found the short footpath closed for repairs. He could have waited beside the barrier, but the notice said work would continue until evening. He chose the longer street route. On the way, he met a neighbor carrying spilled apples and stopped to help gather them. Ivo arrived home later than planned. He explained both the closed path and his stop, then decided to check the repair notice before leaving for club the next day."
+      "passage": "After club, Ivo found the short footpath closed for repairs. He could have waited beside the barrier, but the notice said work would continue until evening. He chose the longer street route. On the way, he met a neighbor carrying spilled apples and stopped to help gather them. Ivo arrived home later than planned. He explained both the closed path and his stop, then decided to check the repair notice before leaving for club the next day.",
+      "example": "Strategy model using a different text: A bus is late and a traveler stops for a snack. Both can affect arrival time, but only the stop was the traveler’s choice.",
+      "vocabulary": [
+        {
+          "term": "barrier",
+          "definition": "Something that blocks access or movement."
+        },
+        {
+          "term": "Text evidence",
+          "definition": "Words or details from the passage that support an answer."
+        }
+      ]
     }
   },
   {

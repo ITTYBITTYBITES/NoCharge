@@ -328,6 +328,9 @@ export interface PrintableItem extends CatalogEntryBase<'printables', 'printable
     prompts: readonly string[];
     passage?: string;
     example?: string;
+    vocabulary?: readonly { term: string; definition: string }[];
+    fractionModel?: { numerator: number; denominator: number; explanation: string };
+    clockModel?: { hour: number; minute: number; explanation: string };
     responseLines?: number;
     grid?: readonly (readonly string[])[];
     answers?: readonly string[];

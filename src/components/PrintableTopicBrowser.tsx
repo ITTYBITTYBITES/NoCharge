@@ -16,7 +16,14 @@ export function PrintableTopicBrowser({ collectionName }: { collectionName?: str
       <SectionHeading id="printable-topics-title" eyebrow="Find a specific activity" title="Browse available topics.">
         Choose a topic to see its published sheets. More topics will appear as new activities are ready.
       </SectionHeading>
-      {hubs.length > 0 && <nav aria-label="Teacher printable categories"><ul>{hubs.map(hub => <li key={hub.id}><Link to={getPrintableTopicPath(hub.slug)}>{hub.name} · {hub.entries.length} activities</Link></li>)}</ul></nav>}
+      {hubs.length > 0 && <nav aria-label="Teacher printable categories">{[
+        { name: 'Math', ids: ['E01', 'E02', 'E03', 'E04', 'E05'] },
+        { name: 'Reading & Language', ids: ['E06', 'E07', 'E08'] },
+        { name: 'Science & Classroom', ids: ['E09', 'E10'] },
+      ].map(group => {
+        const members = hubs.filter(hub => group.ids.includes(hub.id));
+        return members.length ? <section key={group.name} aria-label={`${group.name} printables`}><h3>{group.name}</h3><ul>{members.map(hub => <li key={hub.id}><Link to={getPrintableTopicPath(hub.slug)}>{hub.name} · {hub.entries.length} activities</Link></li>)}</ul></section> : null;
+      })}</nav>}
       <div className="printable-topic-browser__controls" role="group" aria-label="Available printable topics">
         <button className="button button--secondary" type="button" aria-pressed={!selectedTopic} onClick={() => setSelected('')}>All topics</button>
         {topics.map(topic => (

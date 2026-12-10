@@ -1157,9 +1157,12 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
       if (printable.sheetType === 'worksheet' && !printable.sheetData) issue('invalid-content', 'worksheets require authored data.');
       if (printable.leafId !== undefined && !/^E(?:0[1-9]|10)$/.test(printable.leafId)) issue('invalid-content', 'unknown teacher leaf ID.');
       if (printable.sheetData) {
-        const { prompts, grid, answers, passage, example, responseLines } = printable.sheetData;
+        const { prompts, grid, answers, passage, example, responseLines, vocabulary, clockModel, fractionModel } = printable.sheetData;
         if (passage !== undefined && !nonEmptyString(passage)) issue('invalid-content', 'worksheet passage must be non-empty.');
         if (example !== undefined && !nonEmptyString(example)) issue('invalid-content', 'worksheet example must be non-empty.');
+        if (vocabulary !== undefined && (!Array.isArray(vocabulary) || !vocabulary.length || vocabulary.some(v => !v || !nonEmptyString(v.term) || !nonEmptyString(v.definition)))) issue('invalid-content', 'worksheet vocabulary requires non-empty terms and definitions.');
+        if (clockModel !== undefined && (!clockModel || !Number.isInteger(clockModel.hour) || clockModel.hour < 1 || clockModel.hour > 12 || !Number.isInteger(clockModel.minute) || clockModel.minute < 0 || clockModel.minute > 59 || !nonEmptyString(clockModel.explanation))) issue('invalid-content', 'clock models require valid hour/minute values and an explanation.');
+        if (fractionModel !== undefined && (!fractionModel || !Number.isInteger(fractionModel.denominator) || fractionModel.denominator < 2 || fractionModel.denominator > 12 || !Number.isInteger(fractionModel.numerator) || fractionModel.numerator < 0 || fractionModel.numerator > fractionModel.denominator || !nonEmptyString(fractionModel.explanation))) issue('invalid-content', 'fraction models require a supported proper fraction and explanation.');
         if (responseLines !== undefined && (!Number.isInteger(responseLines) || responseLines < 1 || responseLines > 4)) issue('invalid-content', 'response lines must be between 1 and 4.');
         if (!Array.isArray(prompts) || prompts.length < 2 || prompts.some((prompt) => !nonEmptyString(prompt))) {
           issue('invalid-content', 'authored printable sheets require at least two non-empty prompts.');
