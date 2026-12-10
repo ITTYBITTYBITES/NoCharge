@@ -590,7 +590,7 @@ try {
     }
   }
 
-  assert.equal(experiencePaletteChecks, 4 * 16 * 2 * 2 + 1 * 2 * 2, 'four static Experiences cover all 16 palettes and the local BRC game covers both themes and viewports');
+  assert.equal(experiencePaletteChecks, 4 * 16 * 2 * 2 + interactiveExperienceSlugs.length * 2 * 2, 'four static Experiences cover all 16 palettes and all three local engines cover both themes and viewports');
   assert.equal(miniSitePaletteChecks, 2 * 16 * 2 * 2, 'both editorial mini-sites receive contrast audits in both themes, both widths, and all 16 palettes');
   assert.equal(miniSiteImageChecks, 5 * 16 * 2 * 2, 'all five local mini-site images load in every required palette/theme/viewport state');
   assert.ok(miniSiteContrastChecks >= miniSitePaletteChecks * 35, 'static mini-site text clears 4.5:1 in every required state');
@@ -605,7 +605,7 @@ try {
   assert.deepEqual(failedRequests, [], 'Experience and Shop routes have no unexpected failed requests');
   assert.deepEqual(pageErrors, [], 'Experience and Shop routes have no uncaught page errors');
   assert.deepEqual(consoleErrors, [], 'Experience and Shop routes have no console errors');
-  console.log(`Experience / Shop browser checks passed: ${routeChecks} route visits; ${experiencePaletteChecks} Experience/theme/viewport visits (256 static palette checks and four local BRC checks); ${miniSitePaletteChecks} editorial mini-site palette checks (${miniSiteContrastChecks} contrast checks, ${miniSiteImageChecks} image loads); ${staticShowcaseChecks} static showcase palette checks (${staticShowcaseContrastChecks} contrast checks); ${trailerClickChecks} explicit trailer loads; ${expectedTrailerAborts.length} expected YouTube aborts during route teardown; ${productLinkChecks} exact app links; ${viewportChecks} overflow checks; app legal routes, source status, and Shop handoff verified; zero unapproved external, unexpected failed, page, or console requests.`)
+  console.log(`Experience / Shop browser checks passed: ${routeChecks} route visits; ${experiencePaletteChecks} Experience/theme/viewport visits (256 static palette checks and twelve local engine checks); ${miniSitePaletteChecks} editorial mini-site palette checks (${miniSiteContrastChecks} contrast checks, ${miniSiteImageChecks} image loads); ${staticShowcaseChecks} static showcase palette checks (${staticShowcaseContrastChecks} contrast checks); ${trailerClickChecks} explicit trailer loads; ${expectedTrailerAborts.length} expected YouTube aborts during route teardown; ${productLinkChecks} exact app links; ${viewportChecks} overflow checks; app legal routes, source status, and Shop handoff verified; zero unapproved external, unexpected failed, page, or console requests.`)
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.httpServer.close(resolve));
