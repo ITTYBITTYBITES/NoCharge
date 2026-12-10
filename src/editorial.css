@@ -634,3 +634,10 @@
 .printable-pagination > span:last-child { flex-basis: 100%; text-align: center; }
 .printable-results-count { font-variant-numeric: tabular-nums; }
 @media print { .printable-pagination { display: none !important; } }
+
+.printable-search-controls { margin-block: 1rem; }
+.printable-search-controls label { display: block; font-weight: 700; margin-bottom: .5rem; }
+.printable-search-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.printable-search-row input { flex: 1 1 15rem; min-width: 0; width: 100%; min-height: 44px; padding: .75rem; color: var(--ink); background: var(--surface-muted); border: 1px solid var(--border-medium); border-radius: 8px; font: inherit; }
+.printable-search-controls > p { font-size: .85rem; }
+@media print { .printable-search-controls { display: none !important; } }

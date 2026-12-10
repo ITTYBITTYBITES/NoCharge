@@ -14,3 +14,11 @@ Collection pages, teacher topic pages and selected topic-filter results use the 
 - Existing detail URLs, canonical paths, sitemap inventory, advertising positions and print controls are unchanged. Pagination controls are excluded from printing.
 
 The dedicated browser regression covers the 200-sheet collection's first/next/final pages, reload/back, 20-sheet topic pages, filter reset, compact hub previews, narrow-screen overflow, and no-JavaScript link availability. The teacher browser suite expects 12 visible cards on each 20-sheet hub after enhancement, while SSR tests continue to verify all 20 crawlable entries.
+
+## Printable-only search
+
+The hub has a top search field across published printables only. Collection and topic grids have scoped search. Title, summary, category, sheet type and tags are matched using all query words with case/accent normalization. Search is client-side with no new analytics events, storage, backend or search-query URLs. Changing the query resets pagination; clearing the hub search returns to compact previews. Empty matches explain how to recover. Search controls are disabled before hydration and no-JavaScript visitors retain browsing links.
+
+## Next-phase feedback (not implemented in this PR)
+
+The reviewer finds accessibility and previews clear. Put the skill and suggested grade level in the page description; put worked examples/models, helpful visuals and vocabulary on the worksheet. Provide a separate answer-key sheet where appropriate. Separate math from reading in navigation. Review K5 Learning's math organization as a reference, without copying materials or transferring its curriculum claims. Grade-level guidance needs careful editorial review; no validated reading-level claim is implied. Await the next instructional-content phase before implementing these changes.

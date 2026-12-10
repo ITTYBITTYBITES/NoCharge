@@ -50,9 +50,9 @@ try {
   await vite.close();
 }
 
-assert.equal(engines.filter(({ section }) => section === 'arcade').length, 28, 'all 28 published Arcade engines are covered');
+assert.equal(engines.filter(({ section }) => section === 'arcade').length, 30, 'all 30 published Arcade engines are covered');
 assert.equal(engines.filter(({ section }) => section === 'experiences').length, 1, 'Barn Road Chronicles is the one published Experience with a local engine');
-assert.equal(engines.length, 29, 'the audit covers 28 published Arcade engines and one local Experience engine');
+assert.equal(engines.length, 31, 'the audit covers 30 published Arcade engines and one local Experience engine');
 assert.equal(staticExperienceRoutes.length, 4, 'the two Android showcases and two editorial product overviews remain static');
 assert.ok(prerenderPaths.length > engines.length, 'the audit covers all prerender routes');
 assert.equal(new Set(prerenderPaths).size, prerenderPaths.length, 'the prerender set has no duplicate route paths');

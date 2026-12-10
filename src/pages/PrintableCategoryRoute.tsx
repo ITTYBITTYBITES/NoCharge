@@ -21,7 +21,6 @@ export function PrintableCategoryRoute() {
         breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: category.name }]}
         status={false}
       />
-      <PrintableTopicBrowser collectionName={category.name} />
       <section className="catalog-directory" aria-labelledby="printable-category-directory-title">
         <SectionHeading
           id="printable-category-directory-title"
@@ -33,6 +32,7 @@ export function PrintableCategoryRoute() {
         </SectionHeading>
         <PaginatedPrintables key={category.slug} entries={category.entries} catalogId={category.slug} />
       </section>
+      <PrintableTopicBrowser collectionName={category.name} />
       <p className="printable-category-back"><Link to="/printables/">← All printables</Link></p>
       <AdSlot slotId="printables-category-footer" />
     </div>

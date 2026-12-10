@@ -1,3 +1,4 @@
+import { filterPrintableEntries } from '../content/printableSearch';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ContentCard } from './ContentCard';
 import type { PublishedPrintableItem } from '../content/schemas';
@@ -8,12 +9,15 @@ export const PRINTABLE_PAGE_SIZE = 12;
  * After hydration, fragment-backed paging shortens the grid without generating
  * indexable query combinations, fetching data, or recording visitor activity.
  */
-export function PaginatedPrintables({ entries, catalogId }: { entries: readonly PublishedPrintableItem[]; catalogId: string }) {
+export function PaginatedPrintables({ entries, catalogId, searchOnly = false }: { entries: readonly PublishedPrintableItem[]; catalogId: string; searchOnly?: boolean }) {
   const [enhanced, setEnhanced] = useState(false);
   const [page, setPage] = useState(1);
+  const [query, setQuery] = useState('');
+  const filtered = filterPrintableEntries(entries, query);
+  const hasQuery = Boolean(query.trim());
   const gridId = useId();
   const container = useRef<HTMLDivElement>(null);
-  const totalPages = Math.max(1, Math.ceil(entries.length / PRINTABLE_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PRINTABLE_PAGE_SIZE));
   const fragmentKey = `printables-${catalogId}-page`;
   useEffect(() => {
     const sync = () => {
@@ -28,7 +32,15 @@ export function PaginatedPrintables({ entries, catalogId }: { entries: readonly 
   }, [fragmentKey, totalPages]);
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * PRINTABLE_PAGE_SIZE;
-  const visible = enhanced ? entries.slice(start, start + PRINTABLE_PAGE_SIZE) : entries;
+  const visible = enhanced ? filtered.slice(start, start + PRINTABLE_PAGE_SIZE) : filtered;
+  const showResults = !searchOnly || hasQuery;
+  const updateQuery = (value: string) => {
+    setQuery(value); setPage(1);
+    const hash = new URLSearchParams(window.location.hash.slice(1));
+    hash.delete(fragmentKey);
+    const suffix = hash.toString();
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${suffix ? `#${suffix}` : ''}`);
+  };
   const go = (next: number) => {
     setPage(next);
     const hash = new URLSearchParams(window.location.hash.slice(1));
@@ -39,7 +51,18 @@ export function PaginatedPrintables({ entries, catalogId }: { entries: readonly 
     container.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
   };
   return <div className="paginated-printables" data-printable-catalog={catalogId} ref={container} tabIndex={-1}>
-    <p className="printable-results-count" role="status">{enhanced ? `Showing ${entries.length ? start + 1 : 0}–${Math.min(start + PRINTABLE_PAGE_SIZE, entries.length)} of ${entries.length} sheets` : `${entries.length} sheets`}</p>
+    <div className="printable-search-controls">
+      <label htmlFor={`${gridId}-search`}>{searchOnly ? 'Search all printables' : 'Search these printables'}</label>
+      <div className="printable-search-row">
+        <input id={`${gridId}-search`} type="search" value={query} disabled={!enhanced} onChange={event => updateQuery(event.target.value)} placeholder="Try sudoku, fractions or reading…" autoComplete="off" maxLength={120} aria-controls={showResults ? gridId : undefined} aria-describedby={`${gridId}-help`} />
+        {hasQuery && <button type="button" className="button button--secondary" onClick={() => updateQuery('')}>Clear search</button>}
+      </div>
+      <p id={`${gridId}-help`}>{searchOnly ? 'Search printable titles, descriptions and tags only—not games or tools.' : 'Search within this printable collection.'} Search runs on this device; no new search-tracking events are sent.</p>
+      <noscript>Search needs JavaScript. Browse the collection links and sheets below instead.</noscript>
+    </div>
+    {showResults && <>
+    <p className="printable-results-count" role="status">{enhanced ? `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PRINTABLE_PAGE_SIZE, filtered.length)} of ${filtered.length} sheets${hasQuery ? ' matching your search' : ''}` : `${filtered.length} sheets`}</p>
+    {filtered.length === 0 && <p>No matching sheets. Try fewer words or clear your search.</p>}
     <div id={gridId} className="catalog-grid">{visible.map(entry => <ContentCard key={entry.id} entry={entry} />)}</div>
     {enhanced && totalPages > 1 && <nav className="printable-pagination" aria-label="Printable result pages" aria-controls={gridId}>
       <button type="button" className="button button--secondary" disabled={currentPage === 1} onClick={() => go(currentPage - 1)}>← Previous</button>
@@ -51,5 +74,6 @@ export function PaginatedPrintables({ entries, catalogId }: { entries: readonly 
       <button type="button" className="button button--secondary" disabled={currentPage === totalPages} onClick={() => go(currentPage + 1)}>Next →</button>
       <span>Page {currentPage} of {totalPages}</span>
     </nav>}
+    </>}
   </div>;
 }
