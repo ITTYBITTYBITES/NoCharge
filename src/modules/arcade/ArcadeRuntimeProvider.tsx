@@ -1,3 +1,4 @@
+import { recordRecentPlay } from '../../lib/recentPlay';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { PropsWithChildren } from 'react';
 import { h5GamesAdsAdapter, previewRewardAdapter } from '../../integrations/advertising';
@@ -46,7 +47,14 @@ export function ArcadeRuntimeProvider({
   }
   const coordinator = coordinatorRef.current;
   const effectGeneration = useRef(0);
-  const register = useCallback((runtime: ArcadeGameRuntime) => coordinator.register(runtime), [coordinator]);
+  const register = useCallback((runtime: ArcadeGameRuntime) => coordinator.register({
+    ...runtime,
+    start() {
+      runtime.start();
+      // BRC begins its runtime on mount; it records its real entry separately.
+      if (contentId.startsWith('arcade-')) recordRecentPlay(contentId);
+    },
+  }), [coordinator, contentId]);
   const start = useCallback(() => coordinator.start(), [coordinator]);
   const requestBreak = useCallback(async (point: ArcadeBreakPoint, event: ArcadeBreakEvent) => {
     await coordinator.requestBreak(point, event);

@@ -5,4 +5,4 @@ export interface BrcGameController {
   destroy: () => void;
 }
 
-export function initBarnRoadGame(rootEl: HTMLElement): BrcGameController;
+export function initBarnRoadGame(rootEl: HTMLElement, onPlay?: () => void): BrcGameController;

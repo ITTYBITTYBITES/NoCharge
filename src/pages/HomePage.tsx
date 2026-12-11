@@ -1,3 +1,4 @@
+import { HomeHighlights, RecentlyPlayed } from '../components/HomeDiscovery';
 import { Link } from 'react-router';
 import { ContentCard } from '../components/ContentCard';
 import { AdSlot } from '../components/AdSlot';
@@ -80,6 +81,9 @@ export function HomePage() {
         <HeroArtwork />
       </section>
 
+      <RecentlyPlayed />
+      <HomeHighlights />
+
       <section className="home-destinations section-spacing" id="destinations" aria-labelledby="destinations-title">
         <SectionHeading id="destinations-title" eyebrow="Five ways in" title="One place, plenty to explore." aside={<span className="section-index">01 <i>/</i> 05</span>}>
           Choose a destination, or browse everything together in Discover.
@@ -109,8 +113,8 @@ export function HomePage() {
       </section>
 
       <section className="home-experiences section-spacing" aria-labelledby="home-experiences-title">
-        <SectionHeading id="home-experiences-title" eyebrow="ITTYBITTYBITES Apps &amp; Games" title="Explore all five app experiences." aside={<TextLink to="/experiences/">View Experiences directory</TextLink>}>
-          Play Barn Road Chronicles: Act 1 locally in your browser, explore Android releases Coo&apos;s Joint: Coffee Idle and The 2-Second Witness, and review ProfiVue and RideSide utilities.
+        <SectionHeading id="home-experiences-title" eyebrow="ITTYBITTYBITES Apps &amp; Games" title={`Explore all ${experienceEntries.length} app experiences.`} aside={<TextLink to="/experiences/">View Experiences directory</TextLink>}>
+          Play Shattered Foil, Yearglass Sanctuary, and Barn Road Chronicles: Act 1 locally in your browser, explore Android releases Coo&apos;s Joint: Coffee Idle and The 2-Second Witness, and review ProfiVue and RideSide utilities.
         </SectionHeading>
         <div className="catalog-grid home-experiences__grid">
           {experienceEntries.map((entry) => <ContentCard key={entry.id} entry={entry} compact />)}

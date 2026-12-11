@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 668, 'sitemap includes two Experience guides and fourteen Russian/Italian canonical routes');
+  assert.equal(sitemapPaths.length, 669, 'sitemap includes the Barn Road first-session supporting guide');
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {
@@ -890,6 +890,7 @@ try {
   assert.ok(prerenderedHtml.get('/guides/a-practical-guide-to-interface-contrast/')?.includes('Related Guides &amp; Tools'), 'existing guide navigation keeps its established accessible heading');
   // Newly migrated Experiences need crawlable, reciprocal task-focused support.
   for (const [experience, guide] of [
+    ['barn-road-chronicles', 'barn-road-chronicles-controls-saves-and-first-session'],
     ['shattered-foil', 'shattered-foil-modes-controls-and-local-settings'],
     ['yearglass-sanctuary', 'yearglass-sanctuary-care-journal-and-browser-saves'],
   ]) {

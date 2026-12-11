@@ -123,5 +123,17 @@
   "tool.storage.resultsHeading": "匹配的键名",
   "tool.storage.empty": "未找到匹配的键名。该扫描并不代表不存在其他浏览器数据。",
   "tool.storage.valueNotAccessed": "未访问值。此 V2 检查器不会为未知键指定用途。",
-  "tool.storage.limits": "该扫描无法看到其他站点、浏览器配置、隐私会话、Cookie、IndexedDB 或另一台设备上的数据。请使用浏览器的站点数据控件删除数据；此工具没有删除操作。"
+  "tool.storage.limits": "该扫描无法看到其他站点、浏览器配置、隐私会话、Cookie、IndexedDB 或另一台设备上的数据。请使用浏览器的站点数据控件删除数据；此工具没有删除操作。",
+  "home.featured.eyebrow": "NoCharge 精选",
+  "home.featured.title": "NoCharge 推荐",
+  "home.featured.description": "探索三款本地浏览器互动体验。这是编辑推荐，不是付费广告。",
+  "home.featured.pick": "精选体验",
+  "home.featured.open": "探索体验",
+  "home.recent.eyebrow": "最近玩过",
+  "home.recent.title": "回来继续探索",
+  "home.recent.description": "仅保存在此浏览器中。这些链接会重新打开游戏，但不保证恢复上次的游戏状态。",
+  "home.recent.clear": "清除最近玩过",
+  "home.recent.open": "打开 {title}",
+  "home.recent.cleared": "已清除最近玩过的列表。游戏存档和偏好设置未更改。",
+  "home.recent.failed": "无法清除最近玩过的列表。请检查浏览器的网站数据权限。"
 }

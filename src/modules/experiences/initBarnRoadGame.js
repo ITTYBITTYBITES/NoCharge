@@ -1,4 +1,4 @@
-export function initBarnRoadGame(rootEl) {
+export function initBarnRoadGame(rootEl, onPlay = () => {}) {
     /* Keep every game timer frozen across an optional rewarded break without mutating global window timers. */
     var runtimePaused = false;
     var runtimeTimerRecords = new Map();
@@ -2297,6 +2297,7 @@ export function initBarnRoadGame(rootEl) {
         });
 
         document.getElementById('game-viewport').addEventListener('click', function (e) {
+          onPlay();
           if (e.target.closest('#glass-ui-layer')) return;
           var hs = e.target.closest('.hotspot');
           document.querySelectorAll('.hotspot.is-open').forEach(function (h) {
@@ -2480,6 +2481,7 @@ export function initBarnRoadGame(rootEl) {
       }
 
       function commitPlayerName(raw, useDefault) {
+        onPlay();
         var result = useDefault ? { name: 'Mechanic', fallback: false } : sanitizePlayerName(raw);
         GameState.playerName = result.name;
         saveState();
@@ -2648,6 +2650,7 @@ export function initBarnRoadGame(rootEl) {
       }
 
       function endArrival() {
+        onPlay();
         GameState.arrivalSeen = true;
         saveState();
         SoundEngine.stopArrival();

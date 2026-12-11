@@ -42,3 +42,9 @@
 ## Interface language coverage
 
 English, Spanish, Simplified Chinese, Korean, Brazilian Portuguese, Hindi, Russian and Italian are available for shared navigation and game/tool shells. Russian and Italian entry points are https://nocharge.net/ru/ and https://nocharge.net/it/. The corresponding /arcade/, /tools/, /about/, /advertising/, /privacy/ and /terms/ routes have locale-prefixed canonical addresses and reciprocal language alternates. Page-body articles, guides, printables and native Experience controls remain English where not translated; these routes do not imply full translated editorial content or language-based regional consent rules.
+
+## Return to a local game
+
+The homepage has editorial features and a browser-local Recently played list populated by entering or starting a supported game, not by reading its description. Open links do not guarantee session restoration. Clearing the list does not clear game saves. No account, server-side play history or new analytics events are used.
+
+- [Barn Road Chronicles controls, saves and first session](https://nocharge.net/guides/barn-road-chronicles-controls-saves-and-first-session/): spoiler-light hotspots, inventory gestures, narration, current expanded/fullscreen controls and browser-save limits. Companion to https://nocharge.net/experiences/barn-road-chronicles/.

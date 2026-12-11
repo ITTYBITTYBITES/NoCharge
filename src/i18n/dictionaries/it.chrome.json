@@ -123,5 +123,17 @@
   "tool.storage.resultsHeading": "Nomi delle chiavi corrispondenti",
   "tool.storage.empty": "Nessun nome di chiave corrispondente trovato. La scansione non dimostra l'assenza di altri dati del browser.",
   "tool.storage.valueNotAccessed": "Valore non consultato. Questo ispettore V2 non attribuisce uno scopo a una chiave sconosciuta.",
-  "tool.storage.limits": "La scansione non vede altre origini, profili del browser, sessioni private, cookie, IndexedDB o dati su altri dispositivi. Usa i controlli dei dati dei siti del browser per rimuoverli; questo strumento non elimina dati."
+  "tool.storage.limits": "La scansione non vede altre origini, profili del browser, sessioni private, cookie, IndexedDB o dati su altri dispositivi. Usa i controlli dei dati dei siti del browser per rimuoverli; questo strumento non elimina dati.",
+  "home.featured.eyebrow": "Selezionati da NoCharge",
+  "home.featured.title": "In evidenza su NoCharge",
+  "home.featured.description": "Tre esperienze locali da esplorare nel browser. Scelte editoriali, non pubblicità a pagamento.",
+  "home.featured.pick": "Esperienza in evidenza",
+  "home.featured.open": "Esplora l’esperienza",
+  "home.recent.eyebrow": "Giocati di recente",
+  "home.recent.title": "Torna a giocare",
+  "home.recent.description": "Solo in questo browser. Questi link riaprono i giochi; non garantiscono una sessione salvata.",
+  "home.recent.clear": "Cancella i giochi recenti",
+  "home.recent.open": "Apri {title}",
+  "home.recent.cleared": "Elenco dei giochi recenti cancellato. Salvataggi e preferenze non sono stati modificati.",
+  "home.recent.failed": "Impossibile cancellare i giochi recenti. Controlla le autorizzazioni dei dati del sito nel browser."
 }

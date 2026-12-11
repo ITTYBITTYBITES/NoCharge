@@ -3897,3 +3897,23 @@ html[lang='hi'] {
 }
 html[lang='hi'] :is(button, select, input, textarea) { font-family: inherit; }
 html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-label) { line-height: 1.6; }
+
+/* Editorial recommendations and private return links are not advertising slots. */
+.home-spotlight__grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; }
+.home-spotlight__lead { min-width: 0; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 20px; background: var(--paper-strong); }
+.home-spotlight__copy { padding: clamp(20px, 3vw, 36px); }
+.home-spotlight__copy h3 { margin: 12px 0; font-size: clamp(25px, 4vw, 38px); line-height: 1.15; }
+.home-spotlight__copy > p:not(.eyebrow) { color: var(--text-secondary); line-height: 1.65; }
+.home-spotlight__copy .button { margin-top: 12px; }
+.home-spotlight__art { display: flex; align-items: center; justify-content: center; min-height: 190px; padding: 28px; background: var(--surface-muted); }
+.home-spotlight__art span { display: grid; place-items: center; width: 90px; height: 126px; border: 2px solid var(--text-accent); border-radius: 12px; color: var(--ink); background: var(--paper-strong); font-size: 42px; transform: rotate(-12deg); }
+.home-spotlight__art span:nth-child(2) { transform: translateY(-10px); color: var(--text-accent); }
+.home-spotlight__art span:nth-child(3) { transform: rotate(12deg); }
+.home-spotlight__supporting { display: grid; gap: 20px; min-width: 0; }
+.home-recent__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.home-recent__list li { min-width: 0; padding: 20px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--paper-strong); overflow-wrap: anywhere; }
+.home-recent__list h3 { margin: 0 0 12px; font-size: 18px; }
+.home-recent__list a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) {
+  .home-spotlight__grid, .home-recent__list { grid-template-columns: minmax(0, 1fr); }
+}

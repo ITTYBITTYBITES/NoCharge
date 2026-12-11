@@ -1,1 +1,1 @@
-export function initShatteredFoil(root: HTMLElement): () => void;
+export function initShatteredFoil(root: HTMLElement, onPlay?: () => void): () => void;

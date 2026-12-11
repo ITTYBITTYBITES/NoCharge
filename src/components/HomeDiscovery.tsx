@@ -1,0 +1,60 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
+import { getHomeHighlights, getRecentlyPlayableEntries } from '../content/homeDiscovery';
+import { getContentPath } from '../content/sections';
+import { clearRecentPlay, readRecentPlay, RECENT_PLAY_EVENT, RECENT_PLAY_KEY } from '../lib/recentPlay';
+import { useT } from '../i18n/useT';
+import { ContentCard } from './ContentCard';
+import { SectionHeading } from './Primitives';
+
+export function HomeHighlights() {
+  const { t } = useT();
+  const [lead, ...supporting] = getHomeHighlights();
+  if (!lead) return null;
+  return <section className="home-spotlight section-spacing" aria-labelledby="home-spotlight-title" data-editorial-features>
+    <SectionHeading id="home-spotlight-title" eyebrow={t('home.featured.eyebrow')} title={t('home.featured.title')}>
+      {t('home.featured.description')}
+    </SectionHeading>
+    <div className="home-spotlight__grid">
+      <article className="home-spotlight__lead" data-entry-slug={lead.slug}>
+        <div className="home-spotlight__art" aria-hidden="true"><span>♠</span><span>♦</span><span>♣</span></div>
+        <div className="home-spotlight__copy"><p className="eyebrow">{t('home.featured.pick')}</p>
+          <h3><Link to={getContentPath(lead)}>{lead.title}</Link></h3><p>{lead.summary}</p>
+          <Link className="button button--primary" to={getContentPath(lead)}>{t('home.featured.open')}</Link>
+        </div>
+      </article>
+      <div className="home-spotlight__supporting">{supporting.map(entry => <ContentCard key={entry.id} entry={entry} compact />)}</div>
+    </div>
+  </section>;
+}
+
+export function RecentlyPlayed() {
+  const { t } = useT();
+  // Match SSR on the first render; private browser history is never prerendered.
+  const [ids, setIds] = useState<string[]>([]);
+  const [message, setMessage] = useState<'cleared' | 'failed' | ''>('');
+  useEffect(() => {
+    const update = () => setIds(readRecentPlay());
+    const storage = (event: StorageEvent) => { if (event.key === RECENT_PLAY_KEY || event.key === null) update(); };
+    update();
+    window.addEventListener(RECENT_PLAY_EVENT, update);
+    window.addEventListener('storage', storage);
+    return () => { window.removeEventListener(RECENT_PLAY_EVENT, update); window.removeEventListener('storage', storage); };
+  }, []);
+  const entries = getRecentlyPlayableEntries(ids);
+  if (!entries.length && !message) return null;
+  return <section className="home-recent section-spacing" aria-labelledby="home-recent-title" data-recently-played>
+    <SectionHeading id="home-recent-title" eyebrow={t('home.recent.eyebrow')} title={t('home.recent.title')}
+      aside={entries.length ? <button type="button" className="button button--secondary" onClick={() => {
+        const cleared = clearRecentPlay();
+        if (cleared) setIds([]);
+        setMessage(cleared ? 'cleared' : 'failed');
+      }}>{t('home.recent.clear')}</button> : undefined}>
+      {t('home.recent.description')}
+    </SectionHeading>
+    {message && <p role="status">{t(`home.recent.${message}`)}</p>}
+    <ul className="home-recent__list">{entries.map(entry => <li key={entry.id}>
+      <h3>{entry.title}</h3><Link to={getContentPath(entry)}>{t('home.recent.open', { title: entry.title })}</Link>
+    </li>)}</ul>
+  </section>;
+}

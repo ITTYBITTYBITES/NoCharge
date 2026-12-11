@@ -1,3 +1,4 @@
+import { barnRoadGuide } from './barn-road-guide';
 import { experienceGuides } from './experience-guides';
 import { migratedExperiences } from './migrated-experiences';
 import { spatialArcadeEntries } from './arcade-spatial';
@@ -343,7 +344,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
       'Use the on-screen dial buttons or swipe the lock tumblers; drag the flywheel clockwise and swipe down each tarp rope.',
       'In the Restoration Bay, choose a tool and scrub or spray with a pointer or touch gesture. Use the in-game Audio button to mute or unmute sound.',
     ],
-    relatedSlugs: ['session-planner', 'focus-order-demo', 'a-local-first-workflow-for-browser-tools'],
+    relatedSlugs: ['barn-road-chronicles-controls-saves-and-first-session', 'session-planner', 'focus-order-demo', 'a-local-first-workflow-for-browser-tools'],
     itchIoUrl: 'https://ittybittybites.itch.io/barn-road-chronicles-act-1/',
     documentation: {
       directAnswer: 'Barn Road Chronicles: Act 1 (Act I of Barn Road Chronicles) is a locally hosted HTML5 point-and-click mystery game by ITTYBITTYBITES that you can play directly in your browser on NoCharge. Follow Silas’s trail through five illustrated scenes—Barn Gate, Outer Barn, Zen Chamber, Restoration Bay, and Open Road—solving the 1958 padlock, barn-circuit repair, and Apex Atom restoration with local narration, touch and mouse controls, and browser saves.',
@@ -598,6 +599,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
   ...guideArticles,
   ...pillarGuides,
   ...experienceGuides,
+  barnRoadGuide,
   ...printableGuides,
   ...printableEntries,
 ];

@@ -105,6 +105,7 @@ for (const key of ['nav.home', 'footer.languageLabel', 'arcade.fullscreen.short'
 // `useT()` import in each file. Adding a new component to this list is the
 // deliberate act; removing one needs a written reason.
 const CHROME_SOURCES = [
+  'src/components/HomeDiscovery.tsx',
   'src/components/Brand.tsx',
   'src/components/ConsentBanner.tsx',
   'src/components/LanguageSelector.tsx',

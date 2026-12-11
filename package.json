@@ -16,7 +16,7 @@
     "test:spatial-puzzles-browser": "node scripts/playwright-spatial-puzzles-test.mjs",
     "test:spatial-puzzles": "node scripts/spatial-puzzles-test.mjs",
     "test:calendar": "node scripts/holiday-calendar-test.mjs",
-    "test:content": "npm run test:printables-search && npm run test:spatial-puzzles && npm run test:printables-plan && npm run test:teacher-printables && node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && node scripts/i18n-chrome-parity-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs && node scripts/locale-pinning-test.mjs",
+    "test:content": "npm run test:home-discovery && npm run test:printables-search && npm run test:spatial-puzzles && npm run test:printables-plan && npm run test:teacher-printables && node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && node scripts/i18n-chrome-parity-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs && node scripts/locale-pinning-test.mjs",
     "test:assets": "node scripts/asset-registry-test.mjs",
     "test:assets-browser": "node scripts/playwright-asset-test.mjs",
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",
@@ -36,7 +36,7 @@
     "test:printables-pagination-browser": "node scripts/playwright-printables-pagination-test.mjs",
     "test:printable-instruction-browser": "node scripts/playwright-printable-instruction-test.mjs",
     "test:printables-browser": "npm run test:printable-instruction-browser && npm run test:printables-pagination-browser && node scripts/playwright-printables-test.mjs && npm run test:teacher-printables-browser",
-    "test:content-browser": "npm run test:spatial-puzzles-browser && node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:arcade-fullscreen-browser && npm run test:ads-placement-browser && npm run test:analytics-browser && npm run test:experience-shop-browser && npm run test:embed-support-browser && npm run test:printables-browser && npm run test:i18n-browser",
+    "test:content-browser": "npm run test:home-discovery-browser && npm run test:spatial-puzzles-browser && node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:arcade-fullscreen-browser && npm run test:ads-placement-browser && npm run test:analytics-browser && npm run test:experience-shop-browser && npm run test:embed-support-browser && npm run test:printables-browser && npm run test:i18n-browser",
     "test:playwright": "node scripts/playwright-holiday-test.mjs",
     "test:theme-state-browser": "node scripts/playwright-theme-state-test.mjs",
     "test:ambient-mixer": "node scripts/ambient-mixer-test.mjs",
@@ -45,7 +45,9 @@
     "test": "node scripts/run-verification.mjs",
     "test:edge-headers": "node scripts/check-edge-headers.mjs",
     "test:edge-headers-unit": "node scripts/edge-header-test.mjs",
-    "test:locale-pinning": "node scripts/locale-pinning-test.mjs"
+    "test:locale-pinning": "node scripts/locale-pinning-test.mjs",
+    "test:home-discovery": "node scripts/home-discovery-test.mjs",
+    "test:home-discovery-browser": "node scripts/playwright-home-discovery-test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
