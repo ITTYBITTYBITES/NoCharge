@@ -34,7 +34,7 @@
       // (scripts/i18n-chrome-parity-test.mjs) fails when they drift.
       (() => {
         const root = document.documentElement;
-        const locales = { en: 'en', es: 'es', 'zh-hans': 'zh-Hans', zh: 'zh-Hans', ko: 'ko', 'pt-br': 'pt-BR', pt: 'pt-BR', hi: 'hi' };
+        const locales = { en: 'en', es: 'es', 'zh-hans': 'zh-Hans', zh: 'zh-Hans', ko: 'ko', 'pt-br': 'pt-BR', pt: 'pt-BR', hi: 'hi', ru: 'ru', it: 'it' };
         const resolve = (value) => {
           if (typeof value !== 'string') return '';
           const tag = value.trim().replace(/[._]/gu, '-').split('.')[0].toLowerCase();

@@ -1,3 +1,7 @@
+import ruChrome from './dictionaries/ru.chrome.json';
+import itChrome from './dictionaries/it.chrome.json';
+import ruTools from './dictionaries/ru.tools.json';
+import itTools from './dictionaries/it.tools.json';
 import ptBRChrome from './dictionaries/pt-BR.chrome.json';
 import hiChrome from './dictionaries/hi.chrome.json';
 import ptBRTools from './dictionaries/pt-BR.tools.json';
@@ -73,6 +77,8 @@ const DICTIONARIES: Readonly<Record<DictionaryNamespace, Readonly<Record<string,
     ko: koChrome as Dictionary,
     'pt-BR': ptBRChrome as Dictionary,
     hi: hiChrome as Dictionary,
+    ru: ruChrome as Dictionary,
+    it: itChrome as Dictionary,
   },
   tools: {
     en: enTools as Dictionary,
@@ -81,6 +87,8 @@ const DICTIONARIES: Readonly<Record<DictionaryNamespace, Readonly<Record<string,
     ko: koTools as Dictionary,
     'pt-BR': ptBRTools as Dictionary,
     hi: hiTools as Dictionary,
+    ru: ruTools as Dictionary,
+    it: itTools as Dictionary,
   },
 };
 

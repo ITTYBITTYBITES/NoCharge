@@ -33,3 +33,12 @@
 
 - [Full LLM Reference](https://nocharge.net/llms-full.txt): Extended entity summaries, verified URLs, platform details, and Q&A for all seven ITTYBITTYBITES experiences.
 - [Coo's Joint Theater](https://nocharge.net/experiences/coosjoint/theater/): Animated shorts from the Coo's Joint / Coos Joint universe, including 5:00 AM, Parkside and Closing Time. Game trailers remain on their experience pages.
+
+## Native Experience supporting guides
+
+- [Shattered Foil modes, controls and local settings](https://nocharge.net/guides/shattered-foil-modes-controls-and-local-settings/): card selection, prototype limitations, atmosphere choices, procedural audio and browser-local preferences. Play at https://nocharge.net/experiences/shattered-foil/.
+- [Yearglass Sanctuary care, journal and browser saves](https://nocharge.net/guides/yearglass-sanctuary-care-journal-and-browser-saves/): room/focus views, digital care, journal privacy, IndexedDB persistence, reset and rendering fallback. Open https://nocharge.net/experiences/yearglass-sanctuary/.
+
+## Interface language coverage
+
+English, Spanish, Simplified Chinese, Korean, Brazilian Portuguese, Hindi, Russian and Italian are available for shared navigation and game/tool shells. Russian and Italian entry points are https://nocharge.net/ru/ and https://nocharge.net/it/. The corresponding /arcade/, /tools/, /about/, /advertising/, /privacy/ and /terms/ routes have locale-prefixed canonical addresses and reciprocal language alternates. Page-body articles, guides, printables and native Experience controls remain English where not translated; these routes do not imply full translated editorial content or language-based regional consent rules.

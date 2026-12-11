@@ -103,3 +103,12 @@
 
 - [Shattered Foil](https://nocharge.net/experiences/shattered-foil/): Locally hosted stained-glass solitaire collection by ITTYBITTYBITES with card modes, source prototype variants, deck inspection and procedural audio. Menu progression is illustrative; no ad-based unlocking or Arcade contracts are enabled.
 - [Yearglass Sanctuary](https://nocharge.net/experiences/yearglass-sanctuary/): Local procedural terrarium with plants, Pip the ladybug, journal, room/focus views and optional synthesized ambience. Dedicated IndexedDB saves, Canvas2D fallback and no Arcade storage or ads. Adapted MIT-licensed source; no cloud synchronization.
+
+## Native Experience supporting guides
+
+- [Shattered Foil modes, controls and local settings](https://nocharge.net/guides/shattered-foil-modes-controls-and-local-settings/): card selection, prototype limitations, atmosphere choices, procedural audio and browser-local preferences. Play at https://nocharge.net/experiences/shattered-foil/.
+- [Yearglass Sanctuary care, journal and browser saves](https://nocharge.net/guides/yearglass-sanctuary-care-journal-and-browser-saves/): room/focus views, digital care, journal privacy, IndexedDB persistence, reset and rendering fallback. Open https://nocharge.net/experiences/yearglass-sanctuary/.
+
+## Interface language coverage
+
+English, Spanish, Simplified Chinese, Korean, Brazilian Portuguese, Hindi, Russian and Italian are available for shared navigation and game/tool shells. Russian and Italian entry points are https://nocharge.net/ru/ and https://nocharge.net/it/. The corresponding /arcade/, /tools/, /about/, /advertising/, /privacy/ and /terms/ routes have locale-prefixed canonical addresses and reciprocal language alternates. Page-body articles, guides, printables and native Experience controls remain English where not translated; these routes do not imply full translated editorial content or language-based regional consent rules.

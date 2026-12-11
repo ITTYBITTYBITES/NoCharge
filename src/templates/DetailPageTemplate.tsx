@@ -348,11 +348,13 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
             <div>
               <p className="eyebrow">Keep exploring</p>
               <h2 id="related-content-title">
-                {entry.kind === 'arcade' || entry.kind === 'tool' || entry.kind === 'guide'
+                {entry.kind === 'guide' && related.some((candidate) => candidate.kind === 'experience')
+                  ? 'Related Experiences, Guides & Tools'
+                  : entry.kind === 'arcade' || entry.kind === 'tool' || entry.kind === 'guide'
                   ? 'Related Guides & Tools'
                   : entry.kind === 'experience' && entry.presentation === 'editorial-mini-site'
                     ? 'Companion Guides & Tools'
-                    : entry.kind === 'experience' ? 'Related Experiences & Tools' : 'Related published entries'}
+                    : entry.kind === 'experience' ? 'Related Guides, Experiences & Tools' : 'Related published entries'}
               </h2>
             </div>
             <Link to={section.path}>Browse {section.title} <span aria-hidden="true">→</span></Link>
