@@ -30,7 +30,7 @@ export const LOCALE_STORAGE_KEY = 'nocharge-locale';
 /** Smallest BCP-47 language tag we accept after normalization. */
 const LOCALE_TAG_PATTERN = /^[a-z]{2,3}(?:-[a-z0-9]{1,8})*$/u;
 
-export type LocaleId = 'en' | 'es' | 'zh-Hans' | 'ko' | 'pt-BR' | 'hi';
+export type LocaleId = 'en' | 'es' | 'zh-Hans' | 'ko' | 'pt-BR' | 'hi' | 'ru' | 'it';
 
 export interface LocaleDefinition {
   /** Stable id used in dictionaries, storage, and the selector's option value. */
@@ -66,6 +66,8 @@ export const LOCALES: readonly LocaleDefinition[] = Object.freeze([
   { id: 'ko', tag: 'ko', label: '한국어', dir: 'ltr' },
   { id: 'pt-BR', tag: 'pt-BR', label: 'Português (Brasil)', aliases: ['pt'], dir: 'ltr' },
   { id: 'hi', tag: 'hi', label: 'हिन्दी', dir: 'ltr' },
+  { id: 'ru', tag: 'ru', label: 'Русский', dir: 'ltr' },
+  { id: 'it', tag: 'it', label: 'Italiano', dir: 'ltr' },
 ]);
 
 export const SUPPORTED_LOCALES: readonly LocaleId[] = Object.freeze(
@@ -204,7 +206,7 @@ export const PHASE3_LOCALIZED_PATHS: readonly string[] = [
   '/terms/',
 ];
 
-export const PHASE3_PREFIX_LOCALES: readonly LocaleId[] = ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
+export const PHASE3_PREFIX_LOCALES: readonly LocaleId[] = ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
 
 export function isPhase3LocalizedPath(pathname: string): boolean {
   const normalized = pathname.endsWith('/') ? pathname : `${pathname}/`;

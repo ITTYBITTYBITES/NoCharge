@@ -189,13 +189,13 @@ try {
     checks += 1;
 
     // New LTR locales: selector, persistence, prefixed routes and arcade geometry.
-    for (const locale of ['pt-BR', 'hi']) {
+    for (const locale of ['pt-BR', 'hi', 'ru', 'it']) {
       await page.locator('.site-footer__language-select').selectOption(locale);
       assert.equal(await page.evaluate(() => localStorage.getItem('nocharge-locale')), locale);
-      for (const route of [`/${locale}/`, `/${locale}/tools/`, `/${locale}/privacy/`, '/arcade/twenty-forty-eight/']) {
+      for (const route of [`/${locale}/`, ...['arcade', 'tools', 'about', 'advertising', 'privacy', 'terms'].map(section => `/${locale}/${section}/`), '/arcade/twenty-forty-eight/']) {
         await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
         await page.waitForFunction((value) => document.documentElement.lang === value, locale);
-        assert.equal(await page.locator('.primary-nav .nav-link').first().innerText(), locale === 'pt-BR' ? 'Início' : 'होम', `${locale} actually translates navigation`);
+        assert.equal(await page.locator('.primary-nav .nav-link').first().innerText(), ({ 'pt-BR': 'Início', hi: 'होम', ru: 'Главная', it: 'Home' })[locale], `${locale} actually translates navigation`);
         assert.deepEqual(await collectOverflow(page), [], `${locale} ${route} fits ${viewport.width}px`);
         assert.deepEqual(await chromeOverflow(page, '.site-footer__language'), [], `${locale} selector fits`);
         const clipped = await page.locator('.site-footer__language-label, .game-fullscreen-toggle').evaluateAll((nodes) => nodes.filter((node) => node.scrollHeight > node.clientHeight + 1 || node.scrollWidth > node.clientWidth + 1).map((node) => node.textContent));

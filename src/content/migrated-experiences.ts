@@ -33,6 +33,7 @@ export const migratedExperiences: readonly ExperienceItem[] = [
     "Use the stock, Undo and Hint buttons on the board; open Settings for sound, music and display preferences."
   ],
   "relatedSlugs": [
+    "shattered-foil-modes-controls-and-local-settings",
     "a-local-first-workflow-for-browser-tools",
     "session-planner"
   ],
@@ -105,6 +106,7 @@ export const migratedExperiences: readonly ExperienceItem[] = [
     "Open Settings to change lamp and sound preferences or explicitly reset sanctuary data."
   ],
   "relatedSlugs": [
+    "yearglass-sanctuary-care-journal-and-browser-saves",
     "a-local-first-workflow-for-browser-tools",
     "session-planner"
   ],

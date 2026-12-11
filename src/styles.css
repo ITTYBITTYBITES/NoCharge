@@ -19,7 +19,7 @@ svg { display: block; }
 .skip-link { position: absolute; z-index: 100; top: 10px; left: 14px; padding: 12px 18px; transform: translateY(-160%); border-radius: 99px; background: var(--surface-inverse); color: var(--text-on-inverse); font-weight: 700; }
 .skip-link:focus { transform: translateY(0); }
 .site-header { position: relative; z-index: 20; border-bottom: 1px solid var(--border-soft); background: var(--surface-header); }
-.site-header__inner { width: min(calc(100% - 64px), 1320px); min-height: 84px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; }
+.site-header__inner { width: min(calc(100% - 64px), 1320px); min-height: 84px; margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 28px; }
 /* Scoped to the site chrome on purpose: `.brand` is also the class name the
    embedded Barn Road Chronicles HUD uses for its wordmark, and a global
    `width: max-content` there locks the HUD grid's first column forever. */
@@ -28,7 +28,7 @@ svg { display: block; }
 .brand-mark--small { width: 32px; height: 32px; }
 .brand-wordmark { font-size: 23px; letter-spacing: -.065em; line-height: 1; font-weight: 500; }
 .brand-wordmark strong { font-weight: 850; }
-.primary-nav { display: flex; align-items: center; justify-content: center; gap: clamp(11px, 1.7vw, 25px); }
+.primary-nav { display: flex; flex-wrap: wrap; min-width: 0; padding-block: 8px; align-items: center; justify-content: center; gap: clamp(11px, 1.7vw, 25px); }
 .nav-link { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--text-secondary); font-size: 13px; font-weight: 650; white-space: nowrap; transition: color var(--ease); }
 .nav-link:hover, .nav-link.is-active { color: var(--ink); }
 .nav-link::after { position: absolute; right: 0; bottom: 4px; left: 0; height: 2px; border-radius: 99px; background: var(--coral); content: ""; transform: scaleX(0); transform-origin: left; transition: transform var(--ease); }

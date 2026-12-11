@@ -5,11 +5,11 @@ import { createServer } from 'vite';
 
 
 const PHASE3_PATHS = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
-const PHASE3_LOCALES = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
+const PHASE3_LOCALES = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
 const ORIGIN = 'https://nocharge.net';
 
 function stripLocale(routePath) {
-  for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi']) {
+  for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) {
     if (routePath === `/${loc}/`) return { locale: loc, basePath: '/' };
     if (routePath.startsWith(`/${loc}/`)) return { locale: loc, basePath: routePath.slice(loc.length + 1) };
   }
@@ -117,7 +117,7 @@ try {
   };
 
   // Localized canonical pages include crawlable content and translated chrome.
-  for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi']) {
+  for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) {
     for (const basePath of PHASE3_PATHS) {
       const locPath = basePath === '/' ? `/${loc}/` : `/${loc}${basePath}`;
       const basePage = site.prerenderPages.find((p) => p.path === basePath);
@@ -198,7 +198,7 @@ try {
   await writeFile(path.join(dist, 'llms-full.txt'), `${llmsFullBase.trimEnd()}\n\n## Published Printables by Category\n\n${printableDirectory}\n`, 'utf8');
 
   const allSitemapPaths = [...site.indexablePaths];
-  for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi']) {
+  for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) {
     for (const basePath of PHASE3_PATHS) {
       allSitemapPaths.push(basePath === '/' ? `/${loc}/` : `/${loc}${basePath}`);
     }
@@ -221,7 +221,7 @@ try {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
   await writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
   console.log(`  generated sitemap.xml (${allSitemapPaths.length} indexable URL${allSitemapPaths.length === 1 ? '' : 's'})`);
-  for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi']) {
+  for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) {
     const locDir = path.join(dist, loc);
     await mkdir(locDir, { recursive: true });
     const header = `# NoCharge (${loc})\n# Localized routes: ${PHASE3_PATHS.map((p) => localizedUrl(p, loc)).join(', ')}\n`;

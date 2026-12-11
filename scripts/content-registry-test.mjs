@@ -235,8 +235,8 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 652, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
-  const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
+  assert.equal(sitemapPaths.length, 668, 'sitemap includes two Experience guides and fourteen Russian/Italian canonical routes');
+  const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {
     for (const locale of localeIds) {
@@ -245,6 +245,8 @@ try {
       assert.ok(html.includes(`<html lang="${locale}"`), `${route} has the correct document language`);
       assert.ok(html.includes(`rel="canonical" href="https://nocharge.net${route}"`), `${route} is self canonical`);
       if (locale === 'pt-BR') assert.ok(html.includes('Início'), `${route} prerenders Portuguese chrome`);
+      if (locale === 'ru') assert.ok(html.includes('Главная'), `${route} prerenders Russian chrome`);
+      if (locale === 'it') assert.ok(html.includes('Strumenti'), `${route} prerenders Italian chrome`);
       if (locale === 'hi') assert.ok(html.includes('होम'), `${route} prerenders Hindi chrome`);
       assert.ok(html.includes('<h1') && !html.includes('<!--app-html-->'), `${route} has crawlable page content`);
       const sitemapEntry = sitemap.split('<url>').find((entry) => entry.includes(`<loc>https://nocharge.net${route}</loc>`));
@@ -256,11 +258,11 @@ try {
       }
     }
   }
-  for (const locale of ['pt-BR', 'hi']) {
+  for (const locale of ['pt-BR', 'hi', 'ru', 'it']) {
     const llms = await readFile(path.join(dist, locale, 'llms.txt'), 'utf8');
     for (const base of localizedPaths) assert.ok(llms.includes(`https://nocharge.net/${locale}${base}`));
   }
-  const phase3Localized = ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi'].flatMap((loc) => ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'].map((bp) => bp === '/' ? `/${loc}/` : `/${loc}${bp}`));
+  const phase3Localized = ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'].flatMap((loc) => ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'].map((bp) => bp === '/' ? `/${loc}/` : `/${loc}${bp}`));
   assert.deepEqual(
     [...sitemapPaths].sort(),
     [...site.indexablePaths, ...phase3Localized].sort(),
@@ -885,6 +887,23 @@ try {
 
   const discoverHtml = prerenderedHtml.get('/discover/');
   const toolsHtml = prerenderedHtml.get('/tools/');
+  // Newly migrated Experiences need crawlable, reciprocal task-focused support.
+  for (const [experience, guide] of [
+    ['shattered-foil', 'shattered-foil-modes-controls-and-local-settings'],
+    ['yearglass-sanctuary', 'yearglass-sanctuary-care-journal-and-browser-saves'],
+  ]) {
+    const guidePath = `/guides/${guide}/`;
+    const experiencePath = `/experiences/${experience}/`;
+    const guideHtml = prerenderedHtml.get(guidePath);
+    assert.ok(guideHtml?.includes(`href="${experiencePath}"`), `${guide} links to the actual Experience`);
+    assert.ok(prerenderedHtml.get(experiencePath)?.includes(`href="${guidePath}"`), `${experience} links to its supporting guide`);
+    assert.ok(graphNodes(structuredDataByPath.get(guidePath), 'Article').length, `${guide} exposes matching Article schema`);
+    assert.ok(sitemapPaths.includes(guidePath), `${guide} is indexable and included in the sitemap`);
+    for (const filename of ['llms.txt', 'llms-full.txt']) {
+      const inventory = await readFile(path.join(dist, filename), 'utf8');
+      assert.ok(inventory.includes(`https://nocharge.net${guidePath}`), `${filename} includes ${guide}`);
+    }
+  }
   const guidesHtml = prerenderedHtml.get('/guides/');
   assert.ok(discoverHtml && toolsHtml && guidesHtml, 'published directories are available for gating checks');
   const visibleDiscoverHtml = htmlEntities(discoverHtml);

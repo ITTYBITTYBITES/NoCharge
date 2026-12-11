@@ -11,12 +11,12 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 321,
+    "publishedDetailRoutes": 323,
     "publishedCounts": {
       "arcade": 30,
       "experiences": 7,
       "tools": 23,
-      "guides": 7,
+      "guides": 9,
       "printables": 254
     },
     "publishedArcadeSlugs": [
@@ -83,7 +83,9 @@
       "tabletop-dice-probability-explained",
       "creator-aspect-ratio-ppi-tempo",
       "printing-browser-sheets-on-letter-and-a4",
-      "paper-puzzles-without-a-screen"
+      "paper-puzzles-without-a-screen",
+      "shattered-foil-modes-controls-and-local-settings",
+      "yearglass-sanctuary-care-journal-and-browser-saves"
     ],
     "publishedPrintableSlugs": [
       "acorn-4x4-sudoku",
@@ -350,8 +352,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 643,
-    "canonicalSitemapUrls": 617,
+    "prerenderedPages": 645,
+    "canonicalSitemapUrls": 619,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

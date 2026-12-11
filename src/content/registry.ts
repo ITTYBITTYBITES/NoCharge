@@ -1,3 +1,4 @@
+import { experienceGuides } from './experience-guides';
 import { migratedExperiences } from './migrated-experiences';
 import { spatialArcadeEntries } from './arcade-spatial';
 import type {
@@ -596,6 +597,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
   ...newToolEntries,
   ...guideArticles,
   ...pillarGuides,
+  ...experienceGuides,
   ...printableGuides,
   ...printableEntries,
 ];
@@ -1243,10 +1245,10 @@ export function validateContentRegistry(entries: readonly CatalogEntry[]): Regis
       if (entry.status === 'published' && (entry.kind === 'tool' || entry.kind === 'guide' || entry.kind === 'arcade' || entry.kind === 'printable')) {
         const supportedRelatedKind = target.kind === 'tool'
           || target.kind === 'guide'
-          || entry.kind === 'guide' && target.kind === 'printable'
+          || entry.kind === 'guide' && (target.kind === 'printable' || target.kind === 'experience')
           || entry.kind === 'printable' && target.kind === 'arcade';
         if (!supportedRelatedKind) {
-          const allowed = entry.kind === 'printable' ? 'published Arcade games, tools, or guides' : 'published tools or guides';
+          const allowed = entry.kind === 'printable' ? 'published Arcade games, tools, or guides' : entry.kind === 'guide' ? 'published tools, guides, printables, or Experiences' : 'published tools or guides';
           issues.push({ code: 'invalid-related-link', message: `published ${entry.kind} “${entry.slug}” may relate only to ${allowed}.`, entryId: entry.id, slug: entry.slug });
         }
       }
