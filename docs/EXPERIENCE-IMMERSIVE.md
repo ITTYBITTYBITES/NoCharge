@@ -47,3 +47,31 @@ dialog still receives Escape before the immersive shell exits.
 Pass 3 remains unreleased pending all-pass completion and full release CI.
 Google H5 remains disabled. Coo's Joint merch notice/link work is deferred and
 requires separate specific written approval; no merchandise UI is included.
+
+## Pass 4: disabled H5 lifecycle readiness
+
+Google H5 and AdSense remain hard-disabled by monetization configuration, even
+when enable-request environment flags are supplied. This pass introduces no
+Google SDK loader, publisher setup, requests, automatic breaks or production
+reward buttons. Adsterra display banners remain independent. Readiness is not
+an assertion of Google approval or a working enabled-provider integration.
+
+The runtime's injected-adapter boundary now has a two-minute safety deadline
+(test cases use a short injected deadline). A provider that throws, rejects,
+returns without filling, or never settles cannot leave the game ad-paused or
+grant a late reward. Completion clears only the ad pause reason; hidden/blur
+pause reasons remain. Unmount/disposal cancels promptly. Old callbacks and
+finalizers cannot pause, resume or reward a replacement game, even if the same
+runtime object is reused during effect replay. Reward requests remain explicit,
+serialized and at-most-once; natural game-end notifications still do not load ads.
+
+`h5-lifecycle-cases.mjs` is called by the existing advertising contract test, so
+it runs in the normal content/static verification inventory. Existing tests also
+retain dismissal, duplicate-view, restart and unmount reward gating. Browser
+advertising checks retain their Google-network prohibition and iframe sandbox
+assertions. Development-only reward previews are simulations, not live ads.
+
+Future activation requires a separate approved provider integration and review
+of eligibility, provider timeouts, focus/audio restoration and actual provider
+outcomes. Switching banner providers is a separate decision too. Release still
+requires the final all-pass full CI run and production verification after merge.

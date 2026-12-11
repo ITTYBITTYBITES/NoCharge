@@ -18,6 +18,8 @@ export interface ArcadeRuntimeCoordinatorOptions {
   contentId: string;
   allowedBreakpoints: readonly ArcadeBreakPoint[];
   adapter: ArcadeRuntimeAdapter | Pick<H5GamesAdsAdapter, 'requestBreak'>;
+  /** Safety deadline for an adapter that never settles; no network is loaded. */
+  rewardTimeoutMs?: number;
   onBreakpoint?: (point: ArcadeBreakPoint) => void;
   onPauseStateChange?: (paused: boolean) => void;
 }
@@ -34,6 +36,7 @@ export class ArcadeRuntimeCoordinator {
   private disposed = false;
   private generation = 0;
   private rewardPending = false;
+  private cancelReward: (() => void) | null = null;
 
   constructor(private readonly options: ArcadeRuntimeCoordinatorOptions) {}
 
@@ -45,7 +48,7 @@ export class ArcadeRuntimeCoordinator {
     // painted on top of the stage forever.
     if (this.disposed) {
       this.disposed = false;
-      this.generation = 0;
+      this.generation += 1;
       this.pauseReasons.clear();
       this.rewardPending = false;
     }
@@ -93,30 +96,50 @@ export class ArcadeRuntimeCoordinator {
     let granted = false;
     let dismissed = false;
     let finished = false;
+    let deadline: ReturnType<typeof setTimeout> | undefined;
+    let cancel!: () => void;
+    const cancelled = new Promise<void>(resolve => { cancel = () => { finished = true; resolve(); }; });
+    this.cancelReward = cancel;
+    const isCurrent = () => !finished && !this.disposed && this.runtime === runtime && this.generation === generation;
+    const timeoutMs = this.options.rewardTimeoutMs ?? 120_000;
+    deadline = setTimeout(cancel, Number.isFinite(timeoutMs) && timeoutMs > 0 ? timeoutMs : 120_000);
     try {
-      await this.options.adapter.requestBreak({
-        type: 'reward', name: `${this.options.contentId}:${name}`,
-        onBeforeAd: () => { if (!finished && !this.disposed && this.runtime === runtime) this.setPauseReason('ad-break', true); },
-        onAfterAd: () => { if (!finished) this.setPauseReason('ad-break', false); },
-        onAdDismissed: () => { dismissed = true; },
-        onAdViewed: () => {
-          if (!finished && !dismissed && !granted && !this.disposed && this.runtime === runtime && this.generation === generation) {
-            granted = true;
-            grant();
-          }
-        },
-      });
+      // A stale or hung provider cannot hold the game's pause ledger forever.
+      // Promise.race also observes late rejections after cancellation.
+      await Promise.race([cancelled, (() => {
+        if (!isCurrent()) return Promise.resolve();
+        return this.options.adapter.requestBreak({
+          type: 'reward', name: `${this.options.contentId}:${name}`,
+          onBeforeAd: () => { if (isCurrent()) this.setPauseReason('ad-break', true); },
+          onAfterAd: () => { if (isCurrent()) this.setPauseReason('ad-break', false); },
+          onAdDismissed: () => { if (isCurrent()) dismissed = true; },
+          onAdViewed: () => {
+            if (isCurrent() && !dismissed && !granted) {
+              granted = true;
+              grant();
+            }
+          },
+        });
+      })()]);
     } catch {
       // A provider failure cannot grant a reward or strand the game paused.
     } finally {
       finished = true;
-      this.setPauseReason('ad-break', false);
-      this.rewardPending = false;
+      clearTimeout(deadline);
+      // An old request must never clear a replacement game's active ad pause.
+      if (this.cancelReward === cancel) {
+        this.cancelReward = null;
+        this.setPauseReason('ad-break', false);
+        this.rewardPending = false;
+      }
     }
   }
 
   dispose(): void {
     if (this.disposed) return;
+    this.cancelReward?.();
+    this.cancelReward = null;
+    this.rewardPending = false;
     this.disposed = true;
     this.generation += 1;
     const runtime = this.runtime;
@@ -127,6 +150,9 @@ export class ArcadeRuntimeCoordinator {
 
   private unregister(runtime: ArcadeGameRuntime): void {
     if (this.runtime !== runtime) return;
+    this.cancelReward?.();
+    this.cancelReward = null;
+    this.rewardPending = false;
     this.runtime = null;
     this.generation += 1;
     this.setPauseReason('ad-break', false);
