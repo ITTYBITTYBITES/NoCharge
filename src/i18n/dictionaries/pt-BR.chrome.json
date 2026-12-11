@@ -123,5 +123,17 @@
   "tool.storage.resultsHeading": "Nomes de chaves correspondentes",
   "tool.storage.empty": "Nenhum nome de chave correspondente foi encontrado. A busca não conclui que não existam outros dados do navegador.",
   "tool.storage.valueNotAccessed": "Valor não acessado. Este inspetor V2 não atribui finalidade a uma chave desconhecida.",
-  "tool.storage.limits": "A busca não vê outras origens, perfis do navegador, sessões privadas, cookies, IndexedDB ou dados em outro dispositivo. Use os controles de dados do site do navegador para remover dados; esta ferramenta não tem ação de exclusão."
+  "tool.storage.limits": "A busca não vê outras origens, perfis do navegador, sessões privadas, cookies, IndexedDB ou dados em outro dispositivo. Use os controles de dados do site do navegador para remover dados; esta ferramenta não tem ação de exclusão.",
+  "home.featured.eyebrow": "Selecionados pelo NoCharge",
+  "home.featured.title": "Destaques do NoCharge",
+  "home.featured.description": "Três experiências locais para explorar no navegador. Escolhas editoriais, não publicidade paga.",
+  "home.featured.pick": "Experiência em destaque",
+  "home.featured.open": "Explorar experiência",
+  "home.recent.eyebrow": "Jogados recentemente",
+  "home.recent.title": "Volte a jogar",
+  "home.recent.description": "Somente neste navegador. Estes links reabrem jogos; não garantem uma sessão salva.",
+  "home.recent.clear": "Limpar jogos recentes",
+  "home.recent.open": "Abrir {title}",
+  "home.recent.cleared": "Lista de jogos recentes limpa. Jogos salvos e preferências não foram alterados.",
+  "home.recent.failed": "Não foi possível limpar os jogos recentes. Verifique as permissões de dados do site no navegador."
 }

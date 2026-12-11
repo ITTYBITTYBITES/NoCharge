@@ -1,3 +1,4 @@
+import { recordRecentPlay } from '../../lib/recentPlay';
 import { ArcadeGameStage } from '../arcade/ArcadeGameStage';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useArcadeGameRuntime } from '../arcade/ArcadeRuntimeProvider';
@@ -48,7 +49,7 @@ export default function BarnRoadChronicles() {
     const rootEl = gameRootRef.current;
     if (!rootEl) return;
 
-    const controller = initBarnRoadGame(rootEl);
+    const controller = initBarnRoadGame(rootEl, () => recordRecentPlay('experience-barn-road-chronicles'));
     controllerRef.current = controller;
     controller.setRuntimePaused(runtimePaused.current);
     setGameReady(true);

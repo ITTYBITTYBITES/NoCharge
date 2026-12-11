@@ -1,5 +1,5 @@
 // Adapted from publisher source; see docs/EXPERIENCE-MIGRATION-AUDIT.md.
-export function initShatteredFoil(root) {
+export function initShatteredFoil(root, onPlay = () => {}) {
   let disposed = false;
   const cleanup = [], timers = new Set(), frames = new Set();
   const listen = (target, type, handler, options) => {
@@ -1418,6 +1418,7 @@ export function initShatteredFoil(root) {
     }
 
     function startNewDeal(isDaily) {
+      onPlay();
       closeModal('quickPlayModal');
       closeModal('dailyModal');
       closeModal('victoryModal');
@@ -1452,6 +1453,7 @@ export function initShatteredFoil(root) {
     }
 
     function resumeActiveGame() {
+      onPlay();
       closeModal('quickPlayModal');
       closeModal('dailyModal');
       document.getElementById('mainMenuView').classList.add('view-hidden');

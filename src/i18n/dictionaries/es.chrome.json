@@ -123,5 +123,17 @@
   "tool.storage.resultsHeading": "Nombres de clave coincidentes",
   "tool.storage.empty": "No se encontraron nombres de clave coincidentes. El escaneo no deduce que no existan otros datos del navegador.",
   "tool.storage.valueNotAccessed": "Valor no consultado. Este inspector V2 no asigna un propósito a una clave desconocida.",
-  "tool.storage.limits": "El escaneo no puede ver otros orígenes, perfiles del navegador, sesiones privadas, cookies, IndexedDB ni datos en otro dispositivo. Usa los controles de datos del sitio de tu navegador para borrar datos; esta herramienta no tiene acción de borrado."
+  "tool.storage.limits": "El escaneo no puede ver otros orígenes, perfiles del navegador, sesiones privadas, cookies, IndexedDB ni datos en otro dispositivo. Usa los controles de datos del sitio de tu navegador para borrar datos; esta herramienta no tiene acción de borrado.",
+  "home.featured.eyebrow": "Selección de NoCharge",
+  "home.featured.title": "Destacados en NoCharge",
+  "home.featured.description": "Tres experiencias locales para explorar en el navegador. Selecciones editoriales, no publicidad pagada.",
+  "home.featured.pick": "Experiencia destacada",
+  "home.featured.open": "Explorar experiencia",
+  "home.recent.eyebrow": "Jugados recientemente",
+  "home.recent.title": "Vuelve a jugar",
+  "home.recent.description": "Solo en este navegador. Estos enlaces abren los juegos; no garantizan una sesión guardada.",
+  "home.recent.clear": "Borrar jugados recientemente",
+  "home.recent.open": "Abrir {title}",
+  "home.recent.cleared": "Historial de juegos recientes borrado. Las partidas guardadas y preferencias no cambiaron.",
+  "home.recent.failed": "No se pudo borrar el historial reciente. Revisa los permisos de datos del sitio en el navegador."
 }

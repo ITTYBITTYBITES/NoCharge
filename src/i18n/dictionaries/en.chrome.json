@@ -123,5 +123,17 @@
   "tool.storage.resultsHeading": "Matching key names",
   "tool.storage.empty": "No matching key names were found. The scan does not infer that no other browser data exists.",
   "tool.storage.valueNotAccessed": "Value not accessed. This V2 inspector does not assign a purpose to an unknown key.",
-  "tool.storage.limits": "The scan cannot see other origins, browser profiles, private sessions, cookies, IndexedDB, or data on another device. Use your browser's site-data controls to remove data; this tool has no delete action."
+  "tool.storage.limits": "The scan cannot see other origins, browser profiles, private sessions, cookies, IndexedDB, or data on another device. Use your browser's site-data controls to remove data; this tool has no delete action.",
+  "home.featured.eyebrow": "Selected by NoCharge",
+  "home.featured.title": "Featured on NoCharge",
+  "home.featured.description": "Three local browser experiences to explore. Editorial selections, not paid advertising.",
+  "home.featured.pick": "Featured experience",
+  "home.featured.open": "Explore experience",
+  "home.recent.eyebrow": "Recently played",
+  "home.recent.title": "Jump back in",
+  "home.recent.description": "This browser only. These links reopen games; they do not guarantee a saved session.",
+  "home.recent.clear": "Clear recently played",
+  "home.recent.open": "Open {title}",
+  "home.recent.cleared": "Recently played cleared. Game saves and preferences were not changed.",
+  "home.recent.failed": "Could not clear recently played. Check your browser’s site-data permissions."
 }

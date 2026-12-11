@@ -123,5 +123,17 @@
   "tool.storage.resultsHeading": "일치하는 키 이름",
   "tool.storage.empty": "일치하는 키 이름을 찾지 못했습니다. 이 결과가 다른 브라우저 데이터가 없다는 뜻은 아닙니다.",
   "tool.storage.valueNotAccessed": "값에 접근하지 않았습니다. 이 V2 검사기는 알 수 없는 키에 용도를 지정하지 않습니다.",
-  "tool.storage.limits": "이 스캔은 다른 사이트, 브라우저 프로필, 비공개 세션, 쿠키, IndexedDB 또는 다른 기기의 데이터를 볼 수 없습니다. 데이터를 삭제하려면 브라우저의 사이트 데이터 설정을 사용하세요. 이 도구에는 삭제 기능이 없습니다."
+  "tool.storage.limits": "이 스캔은 다른 사이트, 브라우저 프로필, 비공개 세션, 쿠키, IndexedDB 또는 다른 기기의 데이터를 볼 수 없습니다. 데이터를 삭제하려면 브라우저의 사이트 데이터 설정을 사용하세요. 이 도구에는 삭제 기능이 없습니다.",
+  "home.featured.eyebrow": "NoCharge 선정",
+  "home.featured.title": "NoCharge 추천",
+  "home.featured.description": "브라우저에서 실행되는 세 가지 로컬 체험을 살펴보세요. 유료 광고가 아닌 편집 추천입니다.",
+  "home.featured.pick": "추천 체험",
+  "home.featured.open": "체험 살펴보기",
+  "home.recent.eyebrow": "최근 플레이",
+  "home.recent.title": "다시 찾아가기",
+  "home.recent.description": "이 브라우저에만 저장됩니다. 링크는 게임을 다시 열며 저장된 세션 복원을 보장하지 않습니다.",
+  "home.recent.clear": "최근 플레이 지우기",
+  "home.recent.open": "{title} 열기",
+  "home.recent.cleared": "최근 플레이 목록을 지웠습니다. 게임 저장 데이터와 환경설정은 변경되지 않았습니다.",
+  "home.recent.failed": "최근 플레이 목록을 지우지 못했습니다. 브라우저의 사이트 데이터 권한을 확인하세요."
 }

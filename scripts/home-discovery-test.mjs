@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'vite';
+
+const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
+try {
+  const recent = await server.ssrLoadModule('/src/lib/recentPlay.ts');
+  const discovery = await server.ssrLoadModule('/src/content/homeDiscovery.ts');
+  const values = new Map([['brc_act1_state', '{"keep":true}'], ['nocharge-locale', 'hi']]);
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
+  assert.deepEqual(recent.readRecentPlay(), [], 'SSR never accesses browser data');
+  for (let n = 0; n < 10; n++) recent.recordRecentPlay(`arcade-test-${n}`, storage);
+  assert.equal(recent.readRecentPlay(storage).length, 6);
+  assert.equal(recent.readRecentPlay(storage)[0], 'arcade-test-9');
+  recent.recordRecentPlay('arcade-test-4', storage);
+  assert.equal(recent.readRecentPlay(storage)[0], 'arcade-test-4');
+  assert.equal(new Set(recent.readRecentPlay(storage)).size, 6);
+  assert.equal(recent.recordRecentPlay('https://example.invalid/', storage), false);
+  assert.equal(recent.recordRecentPlay('<script>', storage), false);
+  assert.deepEqual(Object.keys(JSON.parse(values.get(recent.RECENT_PLAY_KEY))).sort(), ['ids', 'version'], 'no timestamps or save contents');
+  for (const raw of ['{', 'null', '[]', '{"version":2,"ids":[]}', 'x'.repeat(5000)]) {
+    values.set(recent.RECENT_PLAY_KEY, raw);
+    assert.deepEqual(recent.readRecentPlay(storage), []);
+  }
+  values.set(recent.RECENT_PLAY_KEY, JSON.stringify({ version: 1, ids: ['arcade-pattern-pairs', 'arcade-pattern-pairs', null, 2, '../privacy/', '<script>'] }));
+  assert.deepEqual(recent.readRecentPlay(storage), ['arcade-pattern-pairs']);
+  assert.equal(recent.clearRecentPlay(storage), true);
+  assert.equal(values.get('brc_act1_state'), '{"keep":true}');
+  assert.equal(values.get('nocharge-locale'), 'hi');
+  const denied = { getItem() { throw Error('denied'); }, setItem() { throw Error('denied'); }, removeItem() { throw Error('denied'); } };
+  assert.deepEqual(recent.readRecentPlay(denied), []);
+  assert.equal(recent.recordRecentPlay('arcade-pattern-pairs', denied), false);
+  assert.equal(recent.clearRecentPlay(denied), false);
+  assert.deepEqual(discovery.getHomeHighlights().map(entry => entry.slug), ['shattered-foil', 'yearglass-sanctuary', 'barn-road-chronicles']);
+  const resolved = discovery.getRecentlyPlayableEntries(['experience-unknown', 'guide-a-local-first-workflow-for-browser-tools', 'experience-coosjoint', 'experience-shattered-foil', 'arcade-pattern-pairs', 'arcade-pattern-pairs']);
+  assert.deepEqual(resolved.map(entry => entry.id), ['experience-shattered-foil', 'arcade-pattern-pairs'], 'only unique published playable entries can become return links');
+  const home = await readFile('dist/index.html', 'utf8');
+  assert.ok(home.includes('data-editorial-features'));
+  for (const entry of discovery.getHomeHighlights()) assert.ok(home.includes(`href="/experiences/${entry.slug}/"`));
+  assert.ok(!home.includes('data-recently-played'), 'private history never enters prerendered HTML');
+  const privacy = await readFile('dist/privacy/index.html', 'utf8');
+  assert.ok(privacy.includes(recent.RECENT_PLAY_KEY));
+  console.log('Home discovery checks passed: published features, SSR privacy, six-item MRU/deduplication, malformed/blocked storage, canonical-only resolution and isolated clearing.');
+} finally { await server.close(); }
