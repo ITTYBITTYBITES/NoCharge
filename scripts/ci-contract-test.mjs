@@ -43,7 +43,7 @@ assert.ok(workflow.includes('if: always()'), 'aggregation cannot silently skip a
 const gate = workflow.match(/run: \|\n(          test "\$PREPARE"[\s\S]*?)          echo "Verification level/u)?.[1];
 assert.ok(gate, 'the stable build gate is available to exercise');
 if (process.platform !== 'win32') {
-  const succeeds = overrides => spawnSync('bash', ['-e', '-c', gate.replace(/^ {10}/gmu, '')], {
+  const succeeds = overrides => spawnSync('bash', ['-e', '-c', gate.replace(/^ {10}/gmu, '') + '\necho gate-completed' ], {
     env: { ...process.env, MODE: 'full', PREPARE: 'success', SMOKE: 'success', BROWSER: 'success', SEASONAL: 'success', EDGE: 'success', ...overrides },
   }).status === 0;
   assert.ok(succeeds({}));

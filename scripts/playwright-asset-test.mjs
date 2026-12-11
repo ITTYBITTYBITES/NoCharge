@@ -225,9 +225,12 @@ try {
       });
       page.on('requestfailed', (request) => {
         const reason = request.failure()?.errorText ?? 'unknown';
-        // Navigating away can cancel an already-stubbed ad-frame script. This is
-        // not a failed site request; keep reporting every other failure.
-        if (reason === 'net::ERR_ABORTED' && isAdsterraDeliveryUrl(request.url())) return;
+        // Navigation can cancel an already-stubbed ad or GA script. Only these
+        // known non-image requests may be ignored, and only for ERR_ABORTED.
+        // Image failures, other error types and unknown hosts still fail.
+        const stubbedGaScript = request.resourceType() === 'script'
+          && /^https:\/\/(?:www\.)?googletagmanager\.com\/gtag\/js(?:\?|$)/iu.test(request.url());
+        if (reason === 'net::ERR_ABORTED' && (isAdsterraDeliveryUrl(request.url()) || stubbedGaScript)) return;
         failedRequests.push({ theme, viewport: viewport.name, route: currentRoute, url: request.url(), reason });
       });
 
