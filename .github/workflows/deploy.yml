@@ -5,73 +5,209 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
   workflow_dispatch:
+    inputs:
+      verification:
+        description: Verification level (fast does not certify a release)
+        required: true
+        default: full
+        type: choice
+        options: [fast, full]
+  schedule:
+    - cron: '23 5 * * 1'
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  prepare:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 30
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v5
-
-      - name: Setup Node
-        uses: actions/setup-node@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright Chromium
-        if: github.event_name != 'push'
-        run: npx playwright install --with-deps chromium
-
-      - name: Run full V2 verification suite on PRs and manual runs
-        if: github.event_name != 'push'
-        run: npm test
-
-      - name: Run build and fast non-browser checks on main pushes
-        if: github.event_name == 'push'
+      - name: Select verification level
+        id: mode
         run: |
-          npm run build
-          npm run test:calendar
-          npm run test:ambient-mixer
-          npm run test:vertical-slice
-          npm run test:analytics
-          node scripts/smoke-test.mjs
-          npm run test:content
-          npm run test:assets
-
-      - name: Setup Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-
-      - name: Upload artifact
-        if: github.event_name != 'pull_request'
+          node --input-type=module <<'JS'
+          import { readFileSync, appendFileSync } from 'node:fs';
+          import { verificationMode } from './scripts/verification-groups.mjs';
+          const mode = verificationMode(process.env.GITHUB_EVENT_NAME, JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')));
+          appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\n`);
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Verification: ${mode}\nDraft PRs use development smoke checks. Ready PRs run complete release coverage.\n`);
+          JS
+      - run: npm ci
+      - name: Build once and run non-browser checks
+        run: node scripts/run-verification.mjs
+        env:
+          CI_VERIFY_GROUP: static
+      - name: Share exact build with browser jobs
+        if: steps.mode.outputs.mode != 'deploy'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-site
+          path: dist
+          include-hidden-files: true
+          retention-days: 3
+      - name: Prepare Pages artifact
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && steps.mode.outputs.mode == 'full'))
         uses: actions/upload-pages-artifact@v4
         with:
-          path: ./dist
+          path: dist
+
+  smoke:
+    needs: prepare
+    if: needs.prepare.outputs.mode != 'deploy'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-site
+          path: dist
+      - run: npx playwright install --with-deps chromium
+      - name: Representative development browser checks
+        run: node scripts/run-verification.mjs
+        env:
+          CI_VERIFY_GROUP: smoke
+
+  browser:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'full'
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [core, advertising, printables, localization]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-site
+          path: dist
+      - run: npx playwright install --with-deps chromium
+      - name: Browser regression group
+        run: node scripts/run-verification.mjs
+        env:
+          CI_VERIFY_GROUP: ${{ matrix.group }}
+      - name: Save browser diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-${{ matrix.group }}
+          path: .nocharge-review
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  seasonal:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'full'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: verified-site
+          path: dist
+      - run: npx playwright install --with-deps chromium
+      - name: Full seasonal matrix, route shard ${{ matrix.shard }}/6
+        run: node scripts/run-verification.mjs
+        env:
+          CI_VERIFY_GROUP: holiday
+          HOLIDAY_ROUTE_BATCH: ${{ matrix.shard }}/6
+      - name: Save seasonal diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seasonal-${{ matrix.shard }}
+          path: .nocharge-review
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
+  edge:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - run: node scripts/check-edge-headers.mjs
+
+  # Preserve the existing stable check name. A green draft check is explicitly
+  # development-only; ready_for_review triggers the full current-commit gate.
+  build:
+    if: always()
+    needs: [prepare, smoke, browser, seasonal, edge]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all checks for the selected level
+        env:
+          MODE: ${{ needs.prepare.outputs.mode }}
+          PREPARE: ${{ needs.prepare.result }}
+          SMOKE: ${{ needs.smoke.result }}
+          BROWSER: ${{ needs.browser.result }}
+          SEASONAL: ${{ needs.seasonal.result }}
+          EDGE: ${{ needs.edge.result }}
+        run: |
+          test "$PREPARE" = success
+          case "$MODE" in
+            deploy) ;;
+            fast) test "$SMOKE" = success ;;
+            full)
+              for result in "$SMOKE" "$BROWSER" "$SEASONAL" "$EDGE"; do
+                test "$result" = success || exit 1
+              done
+              ;;
+            *) exit 1 ;;
+          esac
+          echo "Verification level: $MODE. Full release coverage is required before merging substantial changes." >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
-    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && needs.prepare.outputs.mode == 'full'))
+    needs: [prepare, build]
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
     steps:
+      - uses: actions/configure-pages@v5
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

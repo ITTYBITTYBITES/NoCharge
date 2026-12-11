@@ -1,3 +1,4 @@
+import { ExperienceStage } from './ExperienceStage';
 import { recordRecentPlay } from '../../lib/recentPlay';
 import { useEffect, useRef, useState } from 'react';
 import { SimulationEngine } from './yearglass/simulation/SimulationEngine';
@@ -30,12 +31,12 @@ export default function YearglassSanctuary() {
       host.replaceChildren();
     };
   }, [generation]);
-  return <section className="interactive-module yearglass-experience" aria-label="Yearglass Sanctuary">
+  return <ExperienceStage title="Yearglass Sanctuary" slug="yearglass-sanctuary"><section className="interactive-module yearglass-experience" aria-label="Yearglass Sanctuary">
     <div className="yearglass-frame">
       <div ref={root} className="yearglass-host" data-yearglass-ready={ready} />
       {!entered && <div className="yearglass-intro"><h2>I was here waiting for you.</h2><p>A living sanctuary, saved in this browser.</p><button className="button button--primary" disabled={!ready} onClick={() => { setEntered(true); recordRecentPlay('experience-yearglass-sanctuary'); }}>{ready ? 'Enter your sanctuary' : 'Preparing sanctuary…'}</button></div>}
       {error && <p className="yearglass-error" role="alert">{error}</p>}
     </div>
     <p className="experience-source-note">Adapted from YearGlass Sanctuary. <a href="/licenses/yearglass-sanctuary.txt">MIT license notice</a>.</p>
-  </section>;
+  </section></ExperienceStage>;
 }

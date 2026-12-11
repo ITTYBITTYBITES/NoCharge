@@ -135,5 +135,11 @@
   "home.recent.clear": "Borrar jugados recientemente",
   "home.recent.open": "Abrir {title}",
   "home.recent.cleared": "Historial de juegos recientes borrado. Las partidas guardadas y preferencias no cambiaron.",
-  "home.recent.failed": "No se pudo borrar el historial reciente. Revisa los permisos de datos del sitio en el navegador."
+  "home.recent.failed": "No se pudo borrar el historial reciente. Revisa los permisos de datos del sitio en el navegador.",
+  "experience.stage.enter": "Entrar en la experiencia",
+  "experience.stage.exit": "Salir de la experiencia",
+  "experience.stage.help": "Ayuda",
+  "experience.stage.closeHelp": "Cerrar ayuda",
+  "experience.stage.unavailable": "La pantalla completa del navegador no está disponible. El modo inmersivo sigue disponible.",
+  "experience.stage.instructions": "El modo inmersivo mantiene el juego activo y aprovecha el espacio de la pantalla. Usa Salir de la experiencia o Escape para volver a la página. La pantalla completa es opcional. Cierra los diálogos del juego antes de salir con Escape. Gira el dispositivo si resulta útil; las columnas largas de cartas pueden desplazarse dentro del tablero."
 }

@@ -322,8 +322,8 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
   assert.equal(await article.locator('[data-app-microsite-footer="barn-road-chronicles"]').count(), 1, 'BRC renders its dedicated footer');
   assert.equal(await article.locator('[data-microsite-footer-link="site-privacy"]').getAttribute('href'), '/privacy/', 'BRC uses general NoCharge Privacy');
   assert.equal(await article.locator('[data-microsite-footer-link="site-terms"]').getAttribute('href'), '/terms/', 'BRC uses general NoCharge Terms');
-  assert.equal(await article.locator('[data-app-legal-links], [data-app-legal-link], [data-ad-slot], [data-h5-game-id], [data-h5-ad-slot]').count(), 0,
-    'BRC has no Android-specific legal route, display-ad slot, or H5 ad placement');
+  assert.equal(await article.locator('[data-app-legal-links], [data-app-legal-link], [data-h5-game-id], [data-h5-ad-slot]').count(), 0,
+    'BRC has no Android-specific legal route or H5 ad placement');
   assert.equal(await article.locator('.experience-documentation h2').count() >= 5, true, 'BRC documents its local game and Act I');
   await article.locator('.brc-native-root').waitFor({ state: 'visible' });
   assert.equal(await article.locator('iframe:not([data-ad-frame])').count(), 0, 'BRC contains no non-ad iframe');
@@ -572,10 +572,12 @@ try {
             if (slug === 'barn-road-chronicles') await inspectLocalBarnRoad(page, mode, viewport, event, mode === 'light' && viewport.name === 'desktop-1440');
             else {
               await page.locator('.interactive-module').waitFor();
-              assert.equal(await page.locator('.arcade-inline-banner-strip, [data-arcade-inline-banner-strip], [data-ad-slot]').count(), 0, `${slug} has no ad slots`);
+              assert.equal(await page.locator('.arcade-inline-banner-strip, [data-arcade-inline-banner-strip]').count(), 0, `${slug} does not reuse Arcade strips`);
               if (slug === 'yearglass-sanctuary') await page.getByRole('button', { name: 'Enter your sanctuary', exact: true }).click();
               else await page.locator('[data-sf-click]').filter({ hasText: 'Play Solitaire' }).click();
             }
+            assert.equal(await page.locator('[data-ad-slot]').count(), 1, `${slug} has exactly one display-ad slot`);
+            assert.equal(await page.locator('.experience-stage [data-ad-slot="experience-detail-after-interaction"]').count(), 1, `${slug} banner is inside fullscreen target`);
             assert.equal(externalRequests.length, externalRequestCountBeforeRoute, 'Experience makes no third-party request on load or play without selecting its optional external link');
           } else {
             assert.fail(`${slug} is not a supported Experience presentation`);

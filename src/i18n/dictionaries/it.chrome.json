@@ -135,5 +135,11 @@
   "home.recent.clear": "Cancella i giochi recenti",
   "home.recent.open": "Apri {title}",
   "home.recent.cleared": "Elenco dei giochi recenti cancellato. Salvataggi e preferenze non sono stati modificati.",
-  "home.recent.failed": "Impossibile cancellare i giochi recenti. Controlla le autorizzazioni dei dati del sito nel browser."
+  "home.recent.failed": "Impossibile cancellare i giochi recenti. Controlla le autorizzazioni dei dati del sito nel browser.",
+  "experience.stage.enter": "Entra nell’esperienza",
+  "experience.stage.exit": "Esci dall’esperienza",
+  "experience.stage.help": "Aiuto",
+  "experience.stage.closeHelp": "Chiudi aiuto",
+  "experience.stage.unavailable": "Lo schermo intero del browser non è disponibile. La modalità immersiva resta disponibile.",
+  "experience.stage.instructions": "La modalità immersiva mantiene il gioco attivo e usa lo spazio disponibile sullo schermo. Usa Esci dall’esperienza o Escape per tornare alla pagina. Lo schermo intero è facoltativo. Chiudi le finestre del gioco prima di uscire con Escape. Ruota il dispositivo se utile; le colonne di carte lunghe possono scorrere nel tavolo."
 }

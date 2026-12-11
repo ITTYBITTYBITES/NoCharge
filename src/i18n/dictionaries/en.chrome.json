@@ -135,5 +135,11 @@
   "home.recent.clear": "Clear recently played",
   "home.recent.open": "Open {title}",
   "home.recent.cleared": "Recently played cleared. Game saves and preferences were not changed.",
-  "home.recent.failed": "Could not clear recently played. Check your browser’s site-data permissions."
+  "home.recent.failed": "Could not clear recently played. Check your browser’s site-data permissions.",
+  "experience.stage.enter": "Enter Experience",
+  "experience.stage.exit": "Exit Experience",
+  "experience.stage.help": "Help",
+  "experience.stage.closeHelp": "Close help",
+  "experience.stage.unavailable": "Browser fullscreen is unavailable. Immersive mode is still available.",
+  "experience.stage.instructions": "Immersive mode keeps the game running while giving it the available screen area. Use Exit Experience or Escape to return to the page. Browser fullscreen is optional. Close an in-game dialog before exiting with Escape. Rotate your device if useful; long card columns may scroll inside the board."
 }

@@ -1,3 +1,4 @@
+import { verifyH5Lifecycle } from './h5-lifecycle-cases.mjs';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -93,6 +94,7 @@ try {
   const advertising = await vite.ssrLoadModule('/src/integrations/advertising.ts');
   const site = await vite.ssrLoadModule('/src/site.ts');
   const arcadeRuntime = await vite.ssrLoadModule('/src/modules/arcade/runtime.ts');
+  await verifyH5Lifecycle(arcadeRuntime.ArcadeRuntimeCoordinator, advertising.h5GamesAdsAdapter);
   assert.equal(advertising.MONETIZATION_CONFIG.enabled, true, 'the Adsterra display provider is active centrally');
   assert.equal(advertising.MONETIZATION_CONFIG.networkRequestsAllowed, true, 'Adsterra delivery requests are allowed centrally');
   assert.equal(advertising.MONETIZATION_CONFIG.adsense.enabled, false, 'AdSense is disabled centrally');

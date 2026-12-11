@@ -1,0 +1,110 @@
+import { AdSlot } from '../../components/AdSlot';
+import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
+import { useT } from '../../i18n/useT';
+import './experienceStage.css';
+
+/** Presentation only: never remounts the game or owns its saves/audio/ad lifecycle. */
+export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ title: string; slug: string }>) {
+  const { t } = useT();
+  const stage = useRef<HTMLDivElement>(null);
+  const enter = useRef<HTMLButtonElement>(null);
+  const exit = useRef<HTMLButtonElement>(null);
+  const helpButton = useRef<HTMLButtonElement>(null);
+  const [active, setActive] = useState(false);
+  const [native, setNative] = useState(false);
+  const [help, setHelp] = useState(false);
+  const helpRef = useRef(false); helpRef.current = help;
+  const [notice, setNotice] = useState(false);
+  const [supported, setSupported] = useState(false);
+  useEffect(() => {
+    const host = stage.current;
+    const legacy = () => setActive(true);
+    host?.addEventListener('experience-request-immersive', legacy);
+    setSupported(Boolean(document.fullscreenEnabled && stage.current?.requestFullscreen));
+    const changed = () => setNative(document.fullscreenElement === stage.current);
+    document.addEventListener('fullscreenchange', changed);
+    return () => { document.removeEventListener('fullscreenchange', changed); host?.removeEventListener('experience-request-immersive', legacy); };
+  }, []);
+  useEffect(() => {
+    if (!active || !stage.current) return;
+    const host = stage.current;
+    const x = window.scrollX, y = window.scrollY;
+    const overflow = document.documentElement.style.overflow;
+    const previous = document.documentElement.dataset.experienceImmersive;
+    document.documentElement.style.overflow = 'hidden';
+    document.documentElement.dataset.experienceImmersive = slug;
+    // Inert only siblings along the ancestry path, never the live game itself.
+    const siblings: Array<{ element: HTMLElement; inert: boolean }> = [];
+    let node: HTMLElement = host;
+    while (node.parentElement && node !== document.body) {
+      for (const sibling of node.parentElement.children) if (sibling !== node && sibling instanceof HTMLElement) {
+        siblings.push({ element: sibling, inert: sibling.inert }); sibling.inert = true;
+      }
+      node = node.parentElement;
+    }
+    exit.current?.focus({ preventScroll: true });
+    window.dispatchEvent(new Event('resize'));
+    const keydown = (event: KeyboardEvent) => {
+      if (event.defaultPrevented) return;
+      if (event.key === 'Escape') {
+        // Browser Escape exits native fullscreen first; leave immersive mode intact.
+        if (document.fullscreenElement === host) return;
+        if (helpRef.current) { event.preventDefault(); setHelp(false); helpButton.current?.focus(); return; }
+        if ([...host.querySelectorAll<HTMLElement>('.modal-overlay.open, [role="dialog"], .scrim[aria-hidden="false"]')].some(element => element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden' && !element.closest('[aria-hidden="true"]'))) return;
+        event.preventDefault(); setActive(false);
+      }
+      if (event.key === 'Tab') {
+        const focusable = [...host.querySelectorAll<HTMLElement>('button, a[href], input, select, textarea, [tabindex]')]
+          .filter(element => element.tabIndex >= 0 && !element.matches(':disabled') && element.getClientRects().length && !element.closest('[inert]'));
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (!host.contains(document.activeElement)) { event.preventDefault(); first?.focus(); }
+        else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    window.addEventListener('keydown', keydown, true);
+    return () => {
+      window.removeEventListener('keydown', keydown, true);
+      for (const sibling of siblings) sibling.element.inert = sibling.inert;
+      document.documentElement.style.overflow = overflow;
+      if (previous === undefined) delete document.documentElement.dataset.experienceImmersive;
+      else document.documentElement.dataset.experienceImmersive = previous;
+      window.scrollTo(x, y);
+      window.dispatchEvent(new Event('resize'));
+      enter.current?.focus({ preventScroll: true });
+    };
+  }, [active, slug]);
+  const leave = async () => {
+    if (document.fullscreenElement === stage.current) {
+      try { await document.exitFullscreen(); } catch { setNotice(true); return; }
+    }
+    setHelp(false); setActive(false);
+  };
+  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined} data-game-stage={slug === 'barn-road-chronicles' ? slug : undefined} data-game-fullscreen={slug === 'barn-road-chronicles' ? active ? 'fallback' : 'off' : undefined}>
+    <div className="experience-stage__toolbar">
+      <strong>{title}</strong>
+      <div className="experience-stage__actions">
+        {!active ? <button ref={enter} data-game-fullscreen-toggle={slug === 'barn-road-chronicles' ? true : undefined} aria-pressed={false} type="button" className="button button--primary" onClick={() => { setNotice(false); setActive(true); }}>{t('experience.stage.enter')}</button>
+          : <button ref={exit} data-game-fullscreen-toggle={slug === 'barn-road-chronicles' ? true : undefined} aria-pressed={true} type="button" className="button button--secondary" onClick={() => void leave()}>{t('experience.stage.exit')}</button>}
+        {active && supported && <button type="button" className="button button--secondary" aria-pressed={native} onClick={async () => {
+          try {
+            if (document.fullscreenElement === stage.current) await document.exitFullscreen();
+            else await stage.current?.requestFullscreen();
+            setNotice(false);
+          } catch { setNotice(true); }
+        }}>{t(native ? 'arcade.fullscreen.exit' : 'arcade.fullscreen.enter')}</button>}
+        <button ref={helpButton} type="button" className="button button--secondary" aria-expanded={help} onClick={() => setHelp(value => !value)}>{t('experience.stage.help')}</button>
+      </div>
+    </div>
+    {notice && <p className="experience-stage__notice" role="status">{t('experience.stage.unavailable')}</p>}
+    {help && <div className="experience-stage__help" role="region" aria-label={t('experience.stage.help')}>
+      <p>{t('experience.stage.instructions')}</p>
+      <button className="button button--secondary" type="button" onClick={() => { setHelp(false); helpButton.current?.focus(); }}>{t('experience.stage.closeHelp')}</button>
+    </div>}
+    <div className="experience-stage__surface">{children}</div>
+    {/* One persistent slot inside the native fullscreen target, never over play. */}
+    <div className="experience-stage__advertising" data-experience-banner-strip>
+      <AdSlot slotId="experience-detail-after-interaction" />
+    </div>
+  </div>;
+}

@@ -59,7 +59,14 @@ try{
   const toggle=page.locator('.barn-road-game-stage [data-game-fullscreen-toggle]');await toggle.click();
   await page.waitForFunction(()=>document.querySelector('.barn-road-game-stage [data-game-fullscreen="fallback"]'));
   const root=page.locator('.brc-native-root');
-  const box=await root.boundingBox();assert.ok(box.width>viewport.width-70&&box.height>viewport.height-130,JSON.stringify({viewport,box}));
+  const box=await root.boundingBox();
+  const shell=page.locator('.experience-stage');
+  const toolbar=await shell.locator('.experience-stage__toolbar').boundingBox();
+  const banner=await shell.locator('[data-experience-banner-strip]').boundingBox();
+  const expectedHeight=viewport.height<=500?360:viewport.height-toolbar.height-banner.height;
+  assert.ok(box.width>viewport.width-70&&Math.abs(box.height-expectedHeight)<=2,JSON.stringify({viewport,box,expectedHeight}));
+  assert.ok(banner.y>=box.y+box.height-1, 'reserved banner rail never overlaps the game');
+  assert.ok(box.height>=358, `short landscape keeps a 360px surface within border rounding: ${JSON.stringify({box, expectedHeight})}`);
   assert.equal(await root.locator('#game-viewport').getAttribute('data-view'),'view-exterior');
   const name=root.locator('#player-name-modal');
   if(await name.getAttribute('aria-hidden')==='false')await root.locator('#btn-name-default').click();
@@ -83,7 +90,9 @@ try{
    assert.ok(await page.evaluate(() => JSON.parse(localStorage.getItem('brc_act1_state') || '{}').inventory.some(item => item.id === 'postcard-1958')));
   }
   await page.screenshot({path:`.nocharge-review/spatial/brc-expanded-${viewport.width}.png`,fullPage:false});
-  await page.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(()=>document.querySelector('.barn-road-game-stage [data-game-fullscreen-toggle]')?.getAttribute('aria-pressed')==='false');
+  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
   assert.equal(await root.locator('#game-viewport').getAttribute('data-view'),'view-exterior');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  }
