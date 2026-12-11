@@ -1,0 +1,1712 @@
+
+    .shattered-foil-root *, .shattered-foil-root *::before, .shattered-foil-root *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* THEME SYSTEM: LUXURY STAINED GLASS ATMOSPHERES */
+    .shattered-foil-root {
+      /* Theme 1: Dark Cathedral Oak (Default) */
+      --bg-canvas: #090B0E;
+      --bg-workbench: #0F141C;
+      --bg-workbench-vignette: radial-gradient(circle at 50% 30%, #16202E 0%, #0D131C 55%, #06080B 100%);
+      --copper-foil: #C86432;
+      --copper-foil-bright: #F08E58;
+      --copper-foil-glint: #FFC49B;
+      --copper-foil-dark: #7A3617;
+      --solder-lead: #282C34;
+      --cathedral-glow: rgba(255, 235, 180, 0.25);
+      --text-parchment: #F5EFE0;
+      --text-muted: #8E98A8;
+      --glass-panel: rgba(15, 20, 28, 0.94);
+      --glass-border: rgba(200, 100, 50, 0.45);
+      --btn-grad-start: #1D2633;
+      --btn-grad-end: #101620;
+      --card-bg: #0C121A;
+      --card-face-bg: #101622;
+      --ad-bg: #050709;
+      --shadow-color: rgba(0, 0, 0, 0.75);
+
+      /* Surface tokens (were hardcoded; now themable) */
+      --slot-bg: rgba(0, 0, 0, 0.25);
+      --slot-border: rgba(200, 100, 50, 0.35);
+      --slot-text: rgba(200, 100, 50, 0.45);
+      --card-back-bg: #0C121A;
+      --card-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+      --card-drag-shadow: 0 14px 28px rgba(0, 0, 0, 0.7);
+      --fillet-border: rgba(200, 100, 50, 0.25);
+
+      /* Clean Stained Glass Suit Colors */
+      --glass-red: #FF4757;
+      --glass-red-bg: rgba(255, 71, 87, 0.08);
+      --glass-black: #70A1FF;
+      --glass-black-bg: rgba(112, 161, 255, 0.08);
+      --glass-diamond: #FF4757;
+      --glass-diamond-bg: rgba(255, 71, 87, 0.08);
+      --glass-club: #70A1FF;
+      --glass-club-bg: rgba(112, 161, 255, 0.08);
+    }
+
+    /* 4-Color Accessibility Palette */
+    .shattered-foil-root.four-color-suits {
+      --glass-red: #FF4757; /* Hearts: Ruby Red */
+      --glass-black: #3498DB; /* Spades: Sapphire Blue */
+      --glass-diamond: #FFA502; /* Diamonds: Amber Orange */
+      --glass-club: #2ED573; /* Clubs: Emerald Green */
+    }
+
+    .shattered-foil-root[data-theme="sapphire"] {
+      --bg-canvas: #04060A;
+      --bg-workbench: #0A0F1A;
+      --bg-workbench-vignette: radial-gradient(circle at 50% 30%, #17243B 0%, #09101C 80%, #020408 100%);
+      --copper-foil: #E07A48;
+      --copper-foil-bright: #FFA473;
+      --copper-foil-glint: #FFE5D4;
+      --copper-foil-dark: #8F3A15;
+      --solder-lead: #1F242E;
+      --cathedral-glow: rgba(0, 180, 255, 0.3);
+      --text-parchment: #FFFFFF;
+      --text-muted: #7E8C9F;
+      --glass-panel: rgba(8, 14, 24, 0.95);
+      --glass-border: rgba(224, 122, 72, 0.55);
+      --btn-grad-start: #131E30;
+      --btn-grad-end: #0A101C;
+      --card-bg: #09101C;
+      --card-face-bg: #0A1220;
+      --ad-bg: #020408;
+      --shadow-color: rgba(0, 0, 0, 0.95);
+    }
+
+    .shattered-foil-root[data-theme="amethyst"] {
+      --bg-canvas: #07040A;
+      --bg-workbench: #120A1A;
+      --bg-workbench-vignette: radial-gradient(circle at 50% 30%, #261436 0%, #100817 80%, #040206 100%);
+      --copper-foil: #D47242;
+      --copper-foil-bright: #FF9B6A;
+      --copper-foil-glint: #FFE0D0;
+      --copper-foil-dark: #7A2E10;
+      --solder-lead: #281D33;
+      --cathedral-glow: rgba(180, 80, 255, 0.28);
+      --text-parchment: #F8F2FC;
+      --text-muted: #9E8AA8;
+      --glass-panel: rgba(18, 10, 26, 0.95);
+      --glass-border: rgba(212, 114, 66, 0.5);
+      --btn-grad-start: #20122E;
+      --btn-grad-end: #100817;
+      --card-bg: #100817;
+      --card-face-bg: #160C20;
+      --ad-bg: #040206;
+      --shadow-color: rgba(0, 0, 0, 0.95);
+    }
+
+    .shattered-foil-root[data-theme="obsidian"] {
+      --bg-canvas: #000000;
+      --bg-workbench: #000000;
+      --bg-workbench-vignette: radial-gradient(circle at 50% 30%, #0F1216 0%, #000000 70%, #000000 100%);
+      --copper-foil: #C86432;
+      --copper-foil-bright: #F08E58;
+      --copper-foil-glint: #FFC49B;
+      --copper-foil-dark: #7A3617;
+      --solder-lead: #1B1D22;
+      --cathedral-glow: rgba(200, 100, 50, 0.2);
+      --text-parchment: #FFFFFF;
+      --text-muted: #808894;
+      --glass-panel: rgba(5, 6, 8, 0.98);
+      --glass-border: rgba(200, 100, 50, 0.5);
+      --btn-grad-start: #14171C;
+      --btn-grad-end: #080A0D;
+      --card-bg: #06080A;
+      --card-face-bg: #06080A;
+      --ad-bg: #000000;
+      --shadow-color: rgba(0, 0, 0, 0.98);
+    }
+
+    /* Theme 5: Cathedral Daylight (Light — default) */
+    .shattered-foil-root[data-theme="daylight"] {
+      --bg-canvas: #E6DCC8;
+      --bg-workbench: #F6F1E5;
+      /* Daylight through a leaded window: pools of amber, rose and cool blue
+         glass cast onto a warm cream ground, rather than a flat parchment
+         wash. Mirrors how the dark themes light a single hue out of the
+         gloom -- same premise, lit from the other side. */
+      --bg-workbench-vignette:
+        radial-gradient(ellipse at 20% 14%, rgba(255, 168, 76, 0.34) 0%, rgba(255, 168, 76, 0) 44%),
+        radial-gradient(ellipse at 82% 20%, rgba(203, 82, 114, 0.26) 0%, rgba(203, 82, 114, 0) 42%),
+        radial-gradient(ellipse at 72% 90%, rgba(96, 150, 194, 0.16) 0%, rgba(96, 150, 194, 0) 42%),
+        radial-gradient(circle at 50% 30%, #FFFEF9 0%, #F6EEDF 54%, #E7DCC6 100%);
+      --copper-foil: #A8541F;
+      --copper-foil-bright: #99490F;
+      --copper-foil-glint: #7A3510;
+      --copper-foil-dark: #5E2A0C;
+      --solder-lead: #8A7B62;
+      --cathedral-glow: rgba(255, 198, 122, 0.42);
+      --text-parchment: #2A2118;
+      --text-muted: #6B6053;
+      --glass-panel: rgba(253, 250, 244, 0.97);
+      --glass-border: rgba(168, 84, 31, 0.34);
+      --btn-grad-start: #FFFFFF;
+      --btn-grad-end: #EFE6D6;
+      --card-bg: #FFFDF8;
+      --card-face-bg: #FFFDF8;
+      --ad-bg: #E3D9C5;
+      --shadow-color: rgba(92, 72, 46, 0.30);
+
+      --slot-bg: rgba(120, 96, 60, 0.10);
+      --slot-border: rgba(168, 84, 31, 0.38);
+      --slot-text: rgba(120, 62, 24, 0.55);
+      --card-back-bg: #FFFDF8;
+      --card-shadow: 0 2px 6px rgba(92, 72, 46, 0.30);
+      --card-drag-shadow: 0 14px 26px rgba(92, 72, 46, 0.42);
+      --fillet-border: rgba(168, 84, 31, 0.22);
+
+      /* High-contrast pips on a light card face */
+      --glass-red: #C0392B;
+      --glass-red-bg: rgba(192, 57, 43, 0.10);
+      --glass-black: #1C2330;
+      --glass-black-bg: rgba(28, 35, 48, 0.09);
+      --glass-diamond: #C0392B;
+      --glass-diamond-bg: rgba(192, 57, 43, 0.10);
+      --glass-club: #1C2330;
+      --glass-club-bg: rgba(28, 35, 48, 0.09);
+    }
+
+    /* Keep the 4-colour palette legible on the light theme */
+    .shattered-foil-root[data-theme="daylight"] .shattered-foil-root.four-color-suits, .shattered-foil-root.four-color-suits[data-theme="daylight"] {
+      --glass-red: #C0392B;
+      --glass-black: #1F6FB2;
+      --glass-diamond: #B4700A;
+      --glass-club: #1E8449;
+    }
+
+    .shattered-foil-root {
+      background-color: var(--bg-canvas);
+      color: var(--text-parchment);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px;
+      padding-top: max(6px, env(safe-area-inset-top));
+      padding-bottom: max(6px, env(safe-area-inset-bottom));
+      padding-left: max(6px, env(safe-area-inset-left));
+      padding-right: max(6px, env(safe-area-inset-right));
+      overflow: hidden;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Standalone Mobile App Frame */
+    .shattered-foil-root .app-frame {
+      width: 100%;
+      max-width: 420px;
+      height: 840px;
+      max-height: 98vh;
+      background: var(--bg-workbench-vignette);
+      border: 1.5px solid var(--copper-foil);
+      border-radius: 32px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 60px -15px var(--shadow-color), 0 0 0 1px rgba(200, 100, 50, 0.25);
+    }
+
+    .shattered-foil-root .app-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 28%, var(--cathedral-glow) 0%, transparent 60%);
+      pointer-events: none;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    /* View Switcher */
+    .shattered-foil-root .view-container {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .shattered-foil-root .view-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      display: none !important;
+    }
+
+    /* 1. INTRO SPLASH SCREEN */
+    .shattered-foil-root .intro-splash-screen {
+      position: absolute;
+      inset: 0;
+      background: #06080B;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+      transition: opacity 0.4s ease;
+    }
+
+    .shattered-foil-root .intro-splash-screen.fade-out {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      display: none !important;
+    }
+
+    .shattered-foil-root .sponsor-tag {
+      font-size: 9.5px;
+      letter-spacing: 4px;
+      color: var(--copper-foil-bright);
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .shattered-foil-root .studio-logo-emblem {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 3px solid var(--copper-foil);
+      background: radial-gradient(circle, #281710 0%, #06080B 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 0 32px rgba(200, 100, 50, 0.55);
+      margin-bottom: 14px;
+    }
+
+    .shattered-foil-root .studio-name {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--text-parchment);
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .shattered-foil-root .studio-subtext {
+      font-size: 10.5px;
+      color: var(--copper-foil-glint);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .shattered-foil-root .tap-to-skip {
+      position: absolute;
+      bottom: 24px;
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+
+    /* 2. PRELOADER */
+    .shattered-foil-root .preloader-screen {
+      position: absolute;
+      inset: 0;
+      background: #090B0E;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.4s ease;
+    }
+
+    .shattered-foil-root .preloader-screen.hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      display: none !important;
+    }
+
+    .shattered-foil-root .loader-card-preview {
+      width: 90px;
+      height: 130px;
+      border-radius: 12px;
+      border: 2px solid var(--copper-foil);
+      background: #111A24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(200, 100, 50, 0.4);
+      margin-bottom: 20px;
+      animation: sf-pulseGlow 2.5s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    @keyframes sf-pulseGlow {
+      0%, 100% { transform: translateY(0); box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(200, 100, 50, 0.3); }
+      50% { transform: translateY(-5px); box-shadow: 0 18px 40px rgba(0,0,0,0.9), 0 0 30px rgba(200, 100, 50, 0.6); }
+    }
+
+    .shattered-foil-root .loader-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-parchment);
+      margin-bottom: 3px;
+    }
+
+    .shattered-foil-root .loader-quote {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--copper-foil-bright);
+      margin-bottom: 22px;
+    }
+
+    .shattered-foil-root .progress-track {
+      width: 100%;
+      max-width: 230px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .shattered-foil-root .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #C86432 0%, #F08E58 50%, #FFC49B 100%);
+      box-shadow: 0 0 12px rgba(240, 142, 88, 0.8);
+      border-radius: 10px;
+      transition: width 0.15s ease-out;
+    }
+
+    .shattered-foil-root .loader-status-text {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-family: -apple-system, sans-serif;
+    }
+
+    /* 3. PRIVACY CONSENT MODAL */
+    .shattered-foil-root .consent-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 450;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .shattered-foil-root .consent-overlay.open {
+      display: flex !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    .shattered-foil-root .consent-card {
+      width: 100%;
+      max-height: 85%;
+      background: var(--glass-panel);
+      border-top: 2.5px solid var(--copper-foil-bright);
+      border-radius: 28px 28px 0 0;
+      padding: 18px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -20px 50px rgba(0,0,0,0.95);
+      font-family: -apple-system, sans-serif;
+      overflow-y: auto;
+    }
+
+    .shattered-foil-root .consent-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: rgba(200, 100, 50, 0.2);
+      border: 1px solid var(--copper-foil-bright);
+      color: var(--copper-foil-glint);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .shattered-foil-root .consent-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-parchment);
+      margin-bottom: 6px;
+    }
+
+    .shattered-foil-root .consent-body {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .shattered-foil-root .consent-preferences-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .shattered-foil-root .consent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .shattered-foil-root .consent-item-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-parchment);
+    }
+
+    .shattered-foil-root .consent-item-desc {
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .shattered-foil-root .consent-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .shattered-foil-root .btn-consent {
+      width: 100%;
+      height: 44px;
+      border-radius: 22px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+      touch-action: manipulation;
+    }
+
+    .shattered-foil-root .btn-consent:active {
+      transform: scale(0.98);
+    }
+
+    .shattered-foil-root .btn-consent-primary {
+      background: linear-gradient(135deg, #C86432 0%, #7A3617 100%);
+      border: 1.5px solid var(--copper-foil-bright);
+      color: #FFF;
+      box-shadow: 0 4px 14px rgba(200,100,50,0.4);
+    }
+
+    .shattered-foil-root .btn-consent-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    /* 4. MAIN MENU */
+    .shattered-foil-root .menu-header {
+      padding: 14px 18px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: var(--glass-panel);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .shattered-foil-root .shards-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      padding: 3px 10px;
+      border-radius: 18px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .shattered-foil-root .icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--copper-foil-bright);
+      touch-action: manipulation;
+    }
+
+    .shattered-foil-root .icon-btn.muted {
+      color: var(--text-muted);
+      opacity: 0.5;
+    }
+
+    .shattered-foil-root .icon-btn.music-active, .shattered-foil-root .hud-action-btn.music-active {
+      color: #F1C40F !important;
+      border-color: #F1C40F !important;
+      box-shadow: 0 0 12px rgba(241, 196, 15, 0.5) !important;
+      animation: sf-musicPulsing 2.2s infinite ease-in-out;
+    }
+
+    @keyframes sf-musicPulsing {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 6px rgba(241, 196, 15, 0.35); }
+      50% { transform: scale(1.06); box-shadow: 0 0 14px rgba(241, 196, 15, 0.7); }
+    }
+
+    .shattered-foil-root .hud-action-btn.is-active {
+      color: var(--copper-foil-glint) !important;
+      border-color: var(--copper-foil-bright) !important;
+    }
+
+    .shattered-foil-root .icon-btn.muted, .shattered-foil-root .hud-action-btn.muted {
+      color: var(--text-muted) !important;
+      opacity: 0.45 !important;
+    }
+
+    /* Glass Toast Notification */
+    .shattered-foil-root .glass-toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-70px);
+      background: rgba(13, 15, 18, 0.94);
+      border: 1.5px solid var(--copper-foil);
+      color: var(--text-parchment);
+      padding: 8px 18px;
+      border-radius: 24px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 16px rgba(200, 100, 50, 0.4);
+      backdrop-filter: blur(14px);
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.35s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+
+    .shattered-foil-root .glass-toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* Settings Audio Sliders & Selectors */
+    .shattered-foil-root .settings-group-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--copper-foil-bright);
+      margin: 10px 0 2px 4px;
+    }
+
+    .shattered-foil-root .settings-row {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .shattered-foil-root .settings-slider-row {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .shattered-foil-root .settings-slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-parchment);
+    }
+
+    .shattered-foil-root .settings-slider {
+      width: 100%;
+      accent-color: var(--copper-foil-bright);
+      cursor: pointer;
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .shattered-foil-root .settings-select {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid var(--copper-foil);
+      color: var(--text-parchment);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+      max-width: 175px;
+    }
+
+    .shattered-foil-root .hero-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      perspective: 1000px;
+      padding: 4px 16px 14px;
+      margin-top: -6px;
+      touch-action: none;
+    }
+
+    .shattered-foil-root .title-group {
+      text-align: center;
+      margin-bottom: 8px;
+      pointer-events: none;
+    }
+
+    .shattered-foil-root .brand-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 3.5px;
+      color: var(--copper-foil-bright);
+      text-transform: uppercase;
+      margin-bottom: 1px;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .shattered-foil-root .brand-title {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, var(--text-parchment) 30%, var(--copper-foil-bright) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+
+    .shattered-foil-root .brand-subtitle {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .shattered-foil-root .card-3d-wrapper {
+      position: relative;
+      width: 168px;
+      height: 242px;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.08s linear;
+      margin-top: 2px;
+      margin-bottom: 6px;
+      pointer-events: none;
+    }
+
+    .shattered-foil-root .floating-idle {
+      animation: sf-floatGlass 4.5s ease-in-out infinite;
+    }
+
+    @keyframes sf-floatGlass {
+      0%, 100% { transform: translateY(0px) rotateX(7deg) rotateY(-8deg); }
+      50% { transform: translateY(-7px) rotateX(11deg) rotateY(-3deg); }
+    }
+
+    .shattered-foil-root .card-glass-pane {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 3.5px solid var(--copper-foil);
+      box-shadow: 0 20px 36px -6px rgba(0, 0, 0, 0.85), 0 0 25px rgba(200, 100, 50, 0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shattered-foil-root .deck-badge {
+      position: absolute;
+      bottom: -8px;
+      background: linear-gradient(135deg, var(--copper-foil-bright), var(--copper-foil-dark));
+      color: #090B0E;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 11px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      border: 1px solid var(--copper-foil-glint);
+      font-family: -apple-system, sans-serif;
+    }
+
+    .shattered-foil-root .action-stack {
+      padding: 6px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      z-index: 10;
+    }
+
+    .shattered-foil-root .btn-action {
+      position: relative;
+      width: 100%;
+      height: 48px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, var(--btn-grad-start) 0%, var(--btn-grad-end) 100%);
+      border: 1.5px solid var(--glass-border);
+      color: var(--text-parchment);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: -apple-system, sans-serif;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      touch-action: manipulation;
+    }
+
+    .shattered-foil-root .btn-hero {
+      height: 54px;
+      background: linear-gradient(135deg, #2B1E17 0%, #15100E 100%);
+      border: 2px solid var(--copper-foil-bright);
+      box-shadow: 0 6px 20px rgba(200, 100, 50, 0.35);
+    }
+
+    .shattered-foil-root .btn-hero .btn-main-text {
+      color: var(--copper-foil-glint);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    /* 5. ULTRA-CLEAN MOBILE GAME HUD */
+    .shattered-foil-root .game-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      height: 48px;
+      background: var(--glass-panel);
+      border-bottom: 1.5px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      z-index: 50;
+    }
+
+    .shattered-foil-root .hud-menu-btn {
+      padding: 5px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--copper-foil-bright);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      touch-action: manipulation;
+    }
+
+    .shattered-foil-root .hud-center-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--glass-border);
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 11px;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .shattered-foil-root .hud-center-pill span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .shattered-foil-root .hud-center-pill strong {
+      color: var(--copper-foil-glint);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .shattered-foil-root .hud-action-icons {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .shattered-foil-root .hud-menu-btn {
+      flex-shrink: 0;
+    }
+
+    .shattered-foil-root .hud-action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--glass-border);
+      color: var(--text-parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.1s ease;
+    }
+
+    .shattered-foil-root .hud-action-btn:active {
+      transform: scale(0.92);
+      background: rgba(200, 100, 50, 0.3);
+    }
+
+    .shattered-foil-root .hud-action-btn:disabled {
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       6. IMMACULATE TABLETOP CARDS (NO UGLY WATERMARKS / OVERLAYS)
+       ========================================================================== */
+    .shattered-foil-root .board-area {
+      flex: 1;
+      padding: 10px 8px 6px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .shattered-foil-root.left-handed .top-grid-row {
+      direction: rtl;
+    }
+    .shattered-foil-root.left-handed .top-grid-row > * {
+      direction: ltr;
+    }
+
+    .shattered-foil-root .top-grid-row {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      margin-bottom: 12px;
+      z-index: 10;
+    }
+
+    .shattered-foil-root .tableau-grid-row {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      position: relative;
+    }
+
+    .shattered-foil-root .tableau-grid-row.spider-grid {
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3px;
+    }
+
+    .shattered-foil-root .tableau-grid-row.freecell-grid {
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+    }
+
+    .shattered-foil-root .tableau-col {
+      position: relative;
+      height: 100%;
+    }
+
+    .shattered-foil-root .card-slot {
+      width: 100%;
+      aspect-ratio: 1 / 1.42;
+      border: 1.5px dashed var(--slot-border);
+      border-radius: 6px;
+      background: var(--slot-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--slot-text);
+      font-size: 13px;
+      font-weight: 700;
+      position: relative;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+
+    .shattered-foil-root .stock-counter-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      background: var(--copper-foil-bright);
+      color: #090B0E;
+      font-size: 8.5px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    /* Pure, Luminous Stained Glass Card (Zero Clutter) */
+    .shattered-foil-root .game-card {
+      width: 100%;
+      aspect-ratio: 1 / 1.42;
+      border-radius: 6px;
+      border: 1.8px solid var(--copper-foil);
+      background: var(--card-face-bg);
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3.5px 4px;
+      position: absolute;
+      top: 0;
+      left: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.12s ease;
+      pointer-events: auto;
+      overflow: hidden;
+    }
+
+    .shattered-foil-root .game-card:active {
+      transform: scale(0.96);
+    }
+
+    /* Face Down: Immaculate Pure Stained Glass Art (Zero text overlays) */
+    .shattered-foil-root .game-card.face-down {
+      background: var(--card-back-bg);
+      border: 1.8px solid var(--copper-foil);
+      padding: 0;
+    }
+
+    /* Face Up: Pure Clean Crisp Pips */
+    .shattered-foil-root .game-card.suit-hearts {
+      color: var(--glass-red);
+      background: linear-gradient(180deg, var(--glass-red-bg) 0%, var(--card-face-bg) 70%);
+    }
+
+    .shattered-foil-root .game-card.suit-diamonds {
+      color: var(--glass-diamond);
+      background: linear-gradient(180deg, var(--glass-diamond-bg) 0%, var(--card-face-bg) 70%);
+    }
+
+    .shattered-foil-root .game-card.suit-spades {
+      color: var(--glass-black);
+      background: linear-gradient(180deg, var(--glass-black-bg) 0%, var(--card-face-bg) 70%);
+    }
+
+    .shattered-foil-root .game-card.suit-clubs {
+      color: var(--glass-club);
+      background: linear-gradient(180deg, var(--glass-club-bg) 0%, var(--card-face-bg) 70%);
+    }
+
+    /* Corner index. Left-aligned like a real deck so the rank+suit of a
+       covered card reads in the sliver left visible by the card above it. */
+    .shattered-foil-root .card-corner {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 2px;
+      line-height: 1;
+      pointer-events: none;
+      text-shadow: 0 1px 2px var(--shadow-color);
+    }
+
+    .shattered-foil-root .card-rank {
+      font-size: 16px;
+      font-weight: 900;
+      font-family: Georgia, serif;
+      letter-spacing: -0.5px;
+    }
+
+    .shattered-foil-root .card-suit {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Narrow boards (Spider 10-col / FreeCell 8-col) get a small step down. */
+    .shattered-foil-root .tableau-grid-row.spider-grid .card-rank, .shattered-foil-root .tableau-grid-row.freecell-grid .card-rank { font-size: 13px; }
+    .shattered-foil-root .tableau-grid-row.spider-grid .card-suit, .shattered-foil-root .tableau-grid-row.freecell-grid .card-suit { font-size: 11px; }
+
+    .shattered-foil-root .card-inner-fillet {
+      position: absolute;
+      inset: 2px;
+      border: 1px solid var(--fillet-border);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    /* Draggable faces must own the gesture. 'manipulation' lets the browser
+       claim the touch for panning mid-drag, which cancels the pointer stream. */
+    .shattered-foil-root .game-card.is-draggable {
+      touch-action: none;
+    }
+
+    .shattered-foil-root .game-card.drag-source-hidden {
+      opacity: 0.26;
+      filter: grayscale(0.35);
+    }
+
+    .shattered-foil-root .drag-ghost {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9000;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .shattered-foil-root .drag-ghost .game-card {
+      box-shadow: var(--card-drag-shadow);
+      transform: scale(1.04);
+      transition: none;
+    }
+
+    .shattered-foil-root .drag-ghost.is-returning {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Drop feedback */
+    .shattered-foil-root .card-slot.drop-ok, .shattered-foil-root .game-card.drop-ok {
+      outline: 2.5px solid #2ED573;
+      outline-offset: 1px;
+      box-shadow: 0 0 14px rgba(46, 213, 115, 0.55) !important;
+    }
+
+    .shattered-foil-root .tableau-col.drop-ok::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border: 2.5px solid #2ED573;
+      border-radius: 8px;
+      box-shadow: 0 0 14px rgba(46, 213, 115, 0.45);
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    @keyframes sf-cardRefuse {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .shattered-foil-root .game-card.refuse-shake {
+      animation: sf-cardRefuse 0.22s ease;
+    }
+
+    .shattered-foil-root .game-card.highlight-hint {
+      border-color: #F1C40F !important;
+      box-shadow: 0 0 15px #F1C40F !important;
+      animation: sf-pulseHint 1s ease-in-out infinite;
+    }
+
+    @keyframes sf-pulseHint {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    /* The HUD was already over-subscribed before the fullscreen button was
+       added: menu + pill + icons overflow a 420px frame, and flexbox was
+       silently squashing the pill. Below 430px the mode name steps aside so
+       the live values (score and timer) always stay readable. */
+    @media (max-width: 430px) {
+      .shattered-foil-root .game-hud {
+        padding: 8px 8px;
+      }
+
+      .shattered-foil-root .hud-action-icons {
+        gap: 3px;
+      }
+
+      .shattered-foil-root .hud-action-btn {
+        width: 28px;
+        height: 28px;
+        font-size: 11px;
+      }
+
+      .shattered-foil-root .hud-center-pill {
+        padding: 4px 8px;
+        gap: 6px;
+        font-size: 10.5px;
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .shattered-foil-root .hud-mode-chip {
+        display: none;
+      }
+    }
+
+    /* ------------------------------------------------------------------
+       LANDSCAPE (phones)
+
+       Portrait keeps the 420px phone frame. In landscape the frame goes
+       edge to edge, the foundations/stock move into a two-column rail on the
+       left, and the tableau takes the full remaining height.
+
+       Card width is capped in vh rather than left at 1fr: a full-width
+       landscape grid would make each card enormously wide, and since cards
+       are a fixed 1:1.42 ratio that height is exactly what a 13-card fan
+       cannot afford. Capping by viewport height keeps the fan readable.
+       ------------------------------------------------------------------ */
+    @media (orientation: landscape) and (max-height: 600px) {
+      .shattered-foil-root {
+        padding: 0;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+
+      .shattered-foil-root .app-frame {
+        max-width: 100%;
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        border-width: 0;
+      }
+
+      .shattered-foil-root .game-hud {
+        height: 38px;
+        padding: 4px 10px;
+      }
+
+      .shattered-foil-root .hud-action-btn {
+        width: 27px;
+        height: 27px;
+        font-size: 11px;
+      }
+
+      .shattered-foil-root .board-area {
+        flex-direction: row;
+        align-items: stretch;
+        gap: 8px;
+        padding: 6px 10px 5px;
+      }
+
+      /* Foundations + waste + stock become a left rail. */
+      .shattered-foil-root .top-grid-row {
+        grid-template-columns: repeat(2, minmax(0, 12vh));
+        grid-auto-rows: min-content;
+        align-content: start;
+        justify-content: start;
+        flex: 0 0 auto;
+        margin-bottom: 0;
+        gap: 5px;
+      }
+
+      .shattered-foil-root.left-handed .board-area {
+        flex-direction: row-reverse;
+      }
+
+      .shattered-foil-root .top-grid-row .grid-spacer {
+        display: none;
+      }
+
+      .shattered-foil-root .tableau-grid-row {
+        flex: 1;
+        grid-template-columns: repeat(7, minmax(0, 13vh));
+        justify-content: center;
+        align-content: start;
+      }
+
+      .shattered-foil-root .tableau-grid-row.spider-grid {
+        grid-template-columns: repeat(10, minmax(0, 10.5vh));
+      }
+
+      .shattered-foil-root .tableau-grid-row.freecell-grid {
+        grid-template-columns: repeat(8, minmax(0, 12vh));
+      }
+
+      .shattered-foil-root .bottom-ad-space {
+        height: 34px;
+        padding: 1px 10px;
+      }
+
+      .shattered-foil-root .ad-label {
+        display: none;
+      }
+
+      .shattered-foil-root .ad-placeholder {
+        height: 26px;
+      }
+    }
+
+    /* Bottom Display Ad Space */
+    .shattered-foil-root .bottom-ad-space {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 50px;
+      background: var(--ad-bg);
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .shattered-foil-root .ad-label {
+      font-size: 7.5px;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .shattered-foil-root .ad-placeholder {
+      width: 100%;
+      max-width: 300px;
+      height: 30px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(200, 100, 50, 0.25);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    /* 7. THE GLASS ATELIER: 3D CARD SHOWCASE */
+    .shattered-foil-root .atelier-inspector-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    .shattered-foil-root .atelier-preview-card {
+      width: 78px;
+      height: 112px;
+      border-radius: 10px;
+      border: 2.5px solid var(--copper-foil-bright);
+      background: #0C121A;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.8), 0 0 15px rgba(200,100,50,0.35);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shattered-foil-root .atelier-info-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .shattered-foil-root .deck-category-badge {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--copper-foil-bright);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .shattered-foil-root .deck-inspector-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-parchment);
+      margin-bottom: 4px;
+    }
+
+    .shattered-foil-root .deck-inspector-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .shattered-foil-root .deck-actions-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .shattered-foil-root .deck-equip-btn {
+      padding: 5px 12px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--copper-foil-bright), var(--copper-foil-dark));
+      color: #090B0E;
+      box-shadow: 0 2px 8px rgba(200,100,50,0.4);
+      touch-action: manipulation;
+    }
+
+    .shattered-foil-root .deck-equip-btn.equipped {
+      background: rgba(255,255,255,0.08);
+      color: var(--text-parchment);
+      border: 1px solid var(--glass-border);
+      box-shadow: none;
+    }
+
+    .shattered-foil-root .deck-stamp-btn {
+      padding: 5px 10px;
+      border-radius: 14px;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid var(--copper-foil-bright);
+      background: rgba(200,100,50,0.2);
+      color: var(--copper-foil-glint);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .shattered-foil-root .deck-catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .shattered-foil-root .deck-thumb-box {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .shattered-foil-root .deck-thumb-box:active {
+      transform: scale(0.96);
+    }
+
+    .shattered-foil-root .deck-thumb-box.active-deck {
+      border-color: var(--copper-foil-bright);
+      background: rgba(200, 100, 50, 0.15);
+      box-shadow: 0 0 12px rgba(200, 100, 50, 0.3);
+    }
+
+    .shattered-foil-root .deck-mini-glass-frame {
+      width: 46px;
+      height: 66px;
+      border-radius: 7px;
+      border: 1.8px solid var(--copper-foil);
+      background: #0C121A;
+      margin-bottom: 5px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .shattered-foil-root .deck-thumb-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-parchment);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .shattered-foil-root .deck-thumb-status {
+      font-size: 8px;
+      color: var(--copper-foil-bright);
+      font-weight: 800;
+      margin-top: 1px;
+    }
+
+    /* S-Curve Campaign Realm Map */
+    .shattered-foil-root .campaign-scurve-box {
+      background: radial-gradient(circle at 50% 50%, #17243B 0%, #060B12 100%);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shattered-foil-root .campaign-node-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+    }
+
+    .shattered-foil-root .campaign-node-row.active {
+      border-color: var(--copper-foil-bright);
+      background: rgba(200, 100, 50, 0.2);
+    }
+
+    /* MODAL OVERLAYS (STRICT DISPLAY TOGGLE) */
+    .shattered-foil-root .modal-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 300;
+      display: none;
+      flex-direction: column;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .shattered-foil-root .modal-overlay.open {
+      display: flex !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
+    }
+
+    .shattered-foil-root .modal-card {
+      width: 100%;
+      max-height: 86%;
+      background: var(--glass-panel);
+      border-top: 2.5px solid var(--copper-foil-bright);
+      border-radius: 28px 28px 0 0;
+      padding: 18px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.95);
+      overflow-y: auto;
+    }
+
+    .shattered-foil-root .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .shattered-foil-root .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--copper-foil-bright);
+      text-transform: uppercase;
+    }
+
+    .shattered-foil-root .close-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text-parchment);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .shattered-foil-root .info-circle-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(200, 100, 50, 0.2);
+      border: 1px solid var(--copper-foil-bright);
+      color: var(--copper-foil-glint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .shattered-foil-root .history-card {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+      font-size: 12px;
+      color: var(--text-parchment);
+    }
+
+    .shattered-foil-root .history-year {
+      display: inline-block;
+      background: var(--copper-foil-bright);
+      color: #090B0E;
+      font-weight: 900;
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .shattered-foil-root .theme-card-option {
+      background: rgba(0, 0, 0, 0.4);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .shattered-foil-root .theme-card-option.active {
+      border-color: var(--copper-foil-bright);
+      background: rgba(200, 100, 50, 0.22);
+    }
+
+    .shattered-foil-root .theme-thumb-swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1.5px solid var(--copper-foil);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    /* 8. SCRUBBABLE MOVE TIMELINE & STEP LOG */
+    .shattered-foil-root .timeline-scrubber-box {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .shattered-foil-root .scrubber-slider {
+      width: 100%;
+      accent-color: var(--copper-foil-bright);
+      margin: 8px 0;
+    }
+
+    .shattered-foil-root .steps-timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 180px;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 8px;
+      font-size: 11px;
+      font-family: -apple-system, sans-serif;
+    }
+
+    .shattered-foil-root .step-entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .shattered-foil-root .step-num {
+      font-weight: 800;
+      color: var(--copper-foil-bright);
+      width: 24px;
+    }
+
+    .shattered-foil-root .step-desc {
+      flex: 1;
+      color: var(--text-parchment);
+      padding: 0 6px;
+    }
+
+    .shattered-foil-root .step-pts {
+      font-weight: 700;
+      color: var(--copper-foil-glint);
+    }
+  
+.shattered-foil-root { position: relative; isolation: isolate; width: 100%; height: min(850px, 90svh); min-height: 640px; overflow: auto; border-radius: 16px; }
+.shattered-foil-root .app-frame { min-height: 100%; height: 100%; width: 100%; }
+.shattered-foil-root .modal-overlay, .shattered-foil-root .preloader-screen, .shattered-foil-root .glass-toast { position: absolute; }
+.shattered-foil-root:fullscreen { height: 100dvh; width: 100vw; border-radius: 0; }
+
+.shattered-foil-root { display: flex; }
+.shattered-foil-root [role="button"]:focus-visible, .shattered-foil-root button:focus-visible { outline: 3px solid var(--copper-foil-bright); outline-offset: 2px; }
+
+.shattered-foil-root .drag-ghost { position: absolute; }
+
+/* Readable local text surfaces; decorative glass remains on the cards/room. */
+.shattered-foil-root { --text-muted: #c5cdd8; }
+.shattered-foil-root[data-theme="daylight"] { --text-muted: #514336; }
+.shattered-foil-root .title-group { background: var(--bg-workbench); border-radius: 12px; padding: 6px 12px; }
+.shattered-foil-root .brand-title { background: none; color: var(--text-parchment); -webkit-text-fill-color: currentColor; }
+.shattered-foil-root .deck-badge { background: var(--bg-workbench); color: var(--text-parchment); }
+.shattered-foil-root .btn-hero { background: linear-gradient(180deg, var(--btn-grad-start), var(--btn-grad-end)); }
+.shattered-foil-root .menu-header > div:first-child > div:first-child { background: var(--bg-workbench) !important; color: var(--text-parchment) !important; border: 1px solid var(--copper-foil); }
+.shattered-foil-root .shards-pill { background: var(--bg-workbench); color: var(--text-parchment); }
+.shattered-foil-root #menuShards, .shattered-foil-root #menuStars { color: var(--text-parchment) !important; }

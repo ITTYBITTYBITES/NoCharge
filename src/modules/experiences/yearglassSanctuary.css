@@ -1,0 +1,11 @@
+.yearglass-frame { position: relative; isolation: isolate; overflow: hidden; height: min(820px, 85svh); min-height: 620px; border-radius: 16px; background: #0d0d0e; }
+.yearglass-host { position: absolute; inset: 0; overflow: hidden; font-family: system-ui, sans-serif; color: #f0ede8; }
+.yearglass-host *, .yearglass-host *::before, .yearglass-host *::after { box-sizing: border-box; }
+.yearglass-host canvas { position: absolute; inset: 0; max-width: 100%; touch-action: none; }
+.yearglass-host button { cursor: pointer; min-height: 36px; }
+.yearglass-host [role="dialog"] { max-height: 95%; overflow: auto; }
+.yearglass-intro { position: absolute; inset: 0; z-index: 10001; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1.5rem; text-align: center; background: radial-gradient(ellipse, #102018dd, #080a08f5); color: #f5f2ea; }
+.yearglass-intro h2 { color: inherit; font-weight: 300; }
+.yearglass-error { position: absolute; inset: 1rem; z-index: 10002; padding: 1rem; background: white; color: #111; }
+.yearglass-host .yg-modal-overlay { padding: 1rem !important; }
+.yearglass-host .yg-modal-card { max-height: 95%; overflow: auto; }

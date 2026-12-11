@@ -10,9 +10,12 @@
 - [ProfiVue](https://nocharge.net/experiences/profivue/): Reseller profit and marketplace fee calculator for Android by ITTYBITTYBITES (estimated net profit, ROI, margin, break-even price, and optional tax reserve). Alternate names / search variants: `Profi Vue`, `ProfiVue Reseller Calculator`. Legal pages: [Privacy Policy](https://nocharge.net/privacy/profivue/) and [Terms of Service](https://nocharge.net/terms/profivue/).
 - [RideSide](https://nocharge.net/experiences/rideside/): Boat, personal watercraft (PWC), and jet ski checklist and trip-note organizer for Android by ITTYBITTYBITES. Alternate names / search variants: `Ride Side`, `RideSide: Checklist`, `RideSide: Jet Ski & PWC Checklist`. Legal pages: [Privacy Policy](https://nocharge.net/privacy/rideside/) and [Terms of Service](https://nocharge.net/terms/rideside/).
 
+- [Shattered Foil](https://nocharge.net/experiences/shattered-foil/): Locally hosted stained-glass solitaire collection by ITTYBITTYBITES with card modes, source prototype variants, deck inspection and procedural audio. Menu progression is illustrative; no ad-based unlocking or Arcade contracts are enabled.
+- [Yearglass Sanctuary](https://nocharge.net/experiences/yearglass-sanctuary/): Local procedural terrarium with plants, Pip the ladybug, journal, room/focus views and optional synthesized ambience. Dedicated IndexedDB saves, Canvas2D fallback and no Arcade storage or ads. Adapted MIT-licensed source; no cloud synchronization.
+
 ## Main Directories & Policies
 
-- [Home](https://nocharge.net/): Site hub linking Arcade, Experiences, Tools, Guides, Printables, Discover, and all five ITTYBITTYBITES experiences.
+- [Home](https://nocharge.net/): Site hub linking Arcade, Experiences, Tools, Guides, Printables, Discover, and all seven ITTYBITTYBITES experiences.
 - [Experiences Directory](https://nocharge.net/experiences/): Complete directory for ITTYBITTYBITES games and practical Android utilities.
 - [Arcade](https://nocharge.net/arcade/): Browser puzzle, word, board, and memory games playable locally.
 - [Tools](https://nocharge.net/tools/): Local-first browser utilities.
@@ -28,5 +31,5 @@
 
 ## Optional Full Context
 
-- [Full LLM Reference](https://nocharge.net/llms-full.txt): Extended entity summaries, verified URLs, platform details, and Q&A for all five ITTYBITTYBITES experiences.
+- [Full LLM Reference](https://nocharge.net/llms-full.txt): Extended entity summaries, verified URLs, platform details, and Q&A for all seven ITTYBITTYBITES experiences.
 - [Coo's Joint Theater](https://nocharge.net/experiences/coosjoint/theater/): Animated shorts from the Coo's Joint / Coos Joint universe, including 5:00 AM, Parkside and Closing Time. Game trailers remain on their experience pages.

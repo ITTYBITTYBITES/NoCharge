@@ -64,7 +64,8 @@ function pageSEO(
 }
 
 function experienceSchemaTypes(entry: Extract<PublishedCatalogEntry, { kind: 'experience' }>): string[] {
-  if (entry.slug === 'barn-road-chronicles') return ['WebApplication', 'VideoGame'];
+  if (entry.slug === 'barn-road-chronicles' || entry.slug === 'shattered-foil') return ['WebApplication', 'VideoGame'];
+  if (entry.slug === 'yearglass-sanctuary') return ['WebApplication'];
   if (entry.slug === 'coosjoint' || entry.slug === 'twosecondwitness') return ['SoftwareApplication', 'VideoGame'];
   return ['SoftwareApplication', 'MobileApplication'];
 }
@@ -465,7 +466,7 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
     const faqId = `${canonical}#faq`;
     const editorial = entry.presentation === 'editorial-mini-site';
     const showcase = entry.presentation === 'showcase';
-    const localGame = entry.slug === 'barn-road-chronicles';
+    const localGame = ['barn-road-chronicles', 'shattered-foil', 'yearglass-sanctuary'].includes(entry.slug);
     const androidApp = editorial || showcase && Boolean(entry.googlePlayUrl);
     const schemaType = experienceSchemaTypes(entry);
     const trailerUrls = (entry.youtubeTrailers ?? []).map((trailer) => `https://youtu.be/${trailer.videoId}`);

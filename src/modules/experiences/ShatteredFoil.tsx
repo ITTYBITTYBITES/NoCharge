@@ -1,0 +1,16 @@
+import { useEffect, useRef } from 'react';
+import { initShatteredFoil } from './initShatteredFoil';
+import { shatteredFoilMarkup } from './shatteredFoilMarkup';
+import './shatteredFoil.css';
+
+export default function ShatteredFoil() {
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const host = root.current;
+    if (!host) return;
+    host.innerHTML = shatteredFoilMarkup;
+    const destroy = initShatteredFoil(host);
+    return () => { destroy(); host.replaceChildren(); };
+  }, []);
+  return <section className="interactive-module" aria-label="Shattered Foil"><p className="experience-source-note">Publisher build: TriPeaks and Pyramid are source prototypes, menu progression counters are illustrative, and the daily button deals a fresh shuffle rather than a shared seeded challenge. Ad-based deck unlocking is unavailable.</p><div ref={root} className="shattered-foil-root" data-theme="daylight" /></section>;
+}

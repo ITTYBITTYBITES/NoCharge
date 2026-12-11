@@ -22,7 +22,7 @@ const products = [
 ];
 const staticExperienceSlugs = ['profivue', 'rideside'];
 const showcaseExperienceSlugs = ['coosjoint', 'twosecondwitness'];
-const interactiveExperienceSlugs = ['barn-road-chronicles'];
+const interactiveExperienceSlugs = ['barn-road-chronicles', 'shattered-foil', 'yearglass-sanctuary'];
 const experienceSlugs = [...showcaseExperienceSlugs, ...interactiveExperienceSlugs, ...staticExperienceSlugs];
 const experiencesHtml = await readFile(path.join(dist, 'experiences', 'index.html'), 'utf8');
 const calendarMatch = experiencesHtml.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/u);
@@ -461,7 +461,7 @@ try {
       assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, 'Shop and store links are absent from the Experiences shell');
       assert.equal(await page.locator('.primary-nav a[href="/experiences/"]').count(), 1, 'Experiences navigation remains available');
       assert.equal(await page.locator('.catalog-filters select').count(), 3, 'existing Experience filters remain available');
-      assert.equal(await page.locator('.catalog-grid .catalog-card').count(), 5, 'the local BRC game, two static release showcases, and two editorial overviews remain searchable');
+      assert.equal(await page.locator('.catalog-grid .catalog-card').count(), 7, 'the local BRC game, two static release showcases, and two editorial overviews remain searchable');
       assert.equal(await page.locator('a[href="https://store.nocharge.net"]').count(), 0, 'the Experiences directory has no NoCharge store destination or commerce CTA');
       assert.equal(await page.locator('main a[href^="https://play.google.com"], main a[download], main [data-nocharge-store-link]').count(), 0, 'the Experiences directory does not promote downloads, app-store installs, or NoCharge commerce');
       await inspectBarnRoadDirectory(page, mode, viewport, 'halloween');
@@ -569,8 +569,14 @@ try {
             await page.unroute('https://www.youtube-nocookie.com/**');
             trailerClickChecks += 1;
           } else if (interactiveExperienceSlugs.includes(slug)) {
-            await inspectLocalBarnRoad(page, mode, viewport, event, mode === 'light' && viewport.name === 'desktop-1440');
-            assert.equal(externalRequests.length, externalRequestCountBeforeRoute, 'BRC makes no third-party request on load or play without selecting its optional external link');
+            if (slug === 'barn-road-chronicles') await inspectLocalBarnRoad(page, mode, viewport, event, mode === 'light' && viewport.name === 'desktop-1440');
+            else {
+              await page.locator('.interactive-module').waitFor();
+              assert.equal(await page.locator('.arcade-inline-banner-strip, [data-arcade-inline-banner-strip], [data-ad-slot]').count(), 0, `${slug} has no ad slots`);
+              if (slug === 'yearglass-sanctuary') await page.getByRole('button', { name: 'Enter your sanctuary', exact: true }).click();
+              else await page.locator('[data-sf-click]').filter({ hasText: 'Play Solitaire' }).click();
+            }
+            assert.equal(externalRequests.length, externalRequestCountBeforeRoute, 'Experience makes no third-party request on load or play without selecting its optional external link');
           } else {
             assert.fail(`${slug} is not a supported Experience presentation`);
           }
@@ -584,7 +590,7 @@ try {
     }
   }
 
-  assert.equal(experiencePaletteChecks, 4 * 16 * 2 * 2 + 1 * 2 * 2, 'four static Experiences cover all 16 palettes and the local BRC game covers both themes and viewports');
+  assert.equal(experiencePaletteChecks, 4 * 16 * 2 * 2 + interactiveExperienceSlugs.length * 2 * 2, 'four static Experiences cover all 16 palettes and all three local engines cover both themes and viewports');
   assert.equal(miniSitePaletteChecks, 2 * 16 * 2 * 2, 'both editorial mini-sites receive contrast audits in both themes, both widths, and all 16 palettes');
   assert.equal(miniSiteImageChecks, 5 * 16 * 2 * 2, 'all five local mini-site images load in every required palette/theme/viewport state');
   assert.ok(miniSiteContrastChecks >= miniSitePaletteChecks * 35, 'static mini-site text clears 4.5:1 in every required state');
@@ -599,7 +605,7 @@ try {
   assert.deepEqual(failedRequests, [], 'Experience and Shop routes have no unexpected failed requests');
   assert.deepEqual(pageErrors, [], 'Experience and Shop routes have no uncaught page errors');
   assert.deepEqual(consoleErrors, [], 'Experience and Shop routes have no console errors');
-  console.log(`Experience / Shop browser checks passed: ${routeChecks} route visits; ${experiencePaletteChecks} Experience/theme/viewport visits (256 static palette checks and four local BRC checks); ${miniSitePaletteChecks} editorial mini-site palette checks (${miniSiteContrastChecks} contrast checks, ${miniSiteImageChecks} image loads); ${staticShowcaseChecks} static showcase palette checks (${staticShowcaseContrastChecks} contrast checks); ${trailerClickChecks} explicit trailer loads; ${expectedTrailerAborts.length} expected YouTube aborts during route teardown; ${productLinkChecks} exact app links; ${viewportChecks} overflow checks; app legal routes, source status, and Shop handoff verified; zero unapproved external, unexpected failed, page, or console requests.`)
+  console.log(`Experience / Shop browser checks passed: ${routeChecks} route visits; ${experiencePaletteChecks} Experience/theme/viewport visits (256 static palette checks and twelve local engine checks); ${miniSitePaletteChecks} editorial mini-site palette checks (${miniSiteContrastChecks} contrast checks, ${miniSiteImageChecks} image loads); ${staticShowcaseChecks} static showcase palette checks (${staticShowcaseContrastChecks} contrast checks); ${trailerClickChecks} explicit trailer loads; ${expectedTrailerAborts.length} expected YouTube aborts during route teardown; ${productLinkChecks} exact app links; ${viewportChecks} overflow checks; app legal routes, source status, and Shop handoff verified; zero unapproved external, unexpected failed, page, or console requests.`)
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.httpServer.close(resolve));

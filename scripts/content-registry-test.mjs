@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 650, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
+  assert.equal(sitemapPaths.length, 652, 'sitemap includes 48 additional sheets, an indexable About page, and 14 additional localized routes');
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {
@@ -604,6 +604,15 @@ try {
         const hrefs = [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/gu)].map((match) => htmlEntities(match[1]));
         const externalHrefs = hrefs.filter((href) => href.startsWith('https://'));
         assert.deepEqual(externalHrefs, [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean), `static showcase renders only release and social destinations: ${page.path}`);
+      } else if (['shattered-foil', 'yearglass-sanctuary'].includes(entry.slug)) {
+        assert.equal(application.operatingSystem, 'Web browser');
+        assert.equal(application.publisher.name, 'ITTYBITTYBITES');
+        assert.equal(application.sameAs, undefined, 'no fabricated project/store destinations');
+        assert.ok(html.includes('data-experience-page="interactive-demo"') && html.includes('interactive-viewport'));
+        assert.ok(!html.includes('data-arcade-runtime-contract=') && !html.includes('arcade-inline-banner-strip'));
+        assert.ok(!html.includes('data-ad-slot=') && !html.includes('data-h5-candidate='));
+        assert.ok(!/<iframe\b/iu.test(html), 'migrated Experience mounts natively');
+        if (entry.slug === 'shattered-foil') assert.ok(graphNodes(structuredData, 'VideoGame').length);
       } else {
         assert.equal(entry.slug, 'barn-road-chronicles', `BRC is the published local interactive Experience: ${page.path}`);
         assert.equal(application.operatingSystem, 'Web browser', `locally authored Experience schema describes browser delivery: ${page.path}`);

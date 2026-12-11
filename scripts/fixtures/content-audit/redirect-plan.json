@@ -11,10 +11,10 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 319,
+    "publishedDetailRoutes": 321,
     "publishedCounts": {
       "arcade": 30,
-      "experiences": 5,
+      "experiences": 7,
       "tools": 23,
       "guides": 7,
       "printables": 254
@@ -342,14 +342,16 @@
       "weekly-reading-log"
     ],
     "publishedExperienceSlugs": [
-      "coosjoint",
-      "twosecondwitness",
       "barn-road-chronicles",
+      "coosjoint",
       "profivue",
-      "rideside"
+      "rideside",
+      "shattered-foil",
+      "twosecondwitness",
+      "yearglass-sanctuary"
     ],
-    "prerenderedPages": 641,
-    "canonicalSitemapUrls": 615,
+    "prerenderedPages": 643,
+    "canonicalSitemapUrls": 617,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

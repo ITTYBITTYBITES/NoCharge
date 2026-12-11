@@ -98,3 +98,8 @@
 
 - [Print browser worksheets on US Letter or A4](https://nocharge.net/guides/printing-browser-sheets-on-letter-and-a4/): choosing paper size, checking print preview, and preserving readable margins.
 - [A calm way to solve paper puzzles without a screen](https://nocharge.net/guides/paper-puzzles-without-a-screen/): pencil strategies for Sudoku, nonograms, word searches, practice pages, and a flexible reading log.
+
+## Locally hosted Experiences
+
+- [Shattered Foil](https://nocharge.net/experiences/shattered-foil/): Locally hosted stained-glass solitaire collection by ITTYBITTYBITES with card modes, source prototype variants, deck inspection and procedural audio. Menu progression is illustrative; no ad-based unlocking or Arcade contracts are enabled.
+- [Yearglass Sanctuary](https://nocharge.net/experiences/yearglass-sanctuary/): Local procedural terrarium with plants, Pip the ladybug, journal, room/focus views and optional synthesized ambience. Dedicated IndexedDB saves, Canvas2D fallback and no Arcade storage or ads. Adapted MIT-licensed source; no cloud synchronization.
