@@ -1,0 +1,31 @@
+/** Shared inventory: parallel CI and local full verification use the same checks. */
+export const verificationGroups = {
+  static: [
+    'node scripts/ci-contract-test.mjs',
+    'npm run build', 'npm run test:calendar', 'npm run test:ambient-mixer',
+    'npm run test:vertical-slice', 'npm run test:analytics', 'node scripts/smoke-test.mjs',
+    'npm run test:content', 'npm run test:assets',
+  ],
+  core: [
+    'npm run test:ambient-mixer-browser', 'npm run test:assets-browser',
+    'npm run test:home-discovery-browser', 'npm run test:spatial-puzzles-browser',
+    'node scripts/playwright-content-test.mjs', 'npm run test:engine-loading-browser',
+    'npm run test:arcade-fullscreen-browser',
+  ],
+  advertising: [
+    'npm run test:ads-placement-browser', 'npm run test:analytics-browser',
+    'npm run test:experience-shop-browser', 'npm run test:embed-support-browser',
+  ],
+  printables: ['npm run test:printables-browser'],
+  localization: ['npm run test:i18n-browser'],
+  edge: ['npm run test:edge-headers'],
+  holiday: ['npm run test:playwright'],
+  smoke: ['node scripts/playwright-release-smoke-test.mjs'],
+};
+
+/** Drafts get fast feedback; ready PRs and explicit full runs retain release coverage. */
+export function verificationMode(eventName, event = {}) {
+  if (eventName === 'pull_request') return event.pull_request?.draft === true ? 'fast' : 'full';
+  if (eventName === 'workflow_dispatch') return event.inputs?.verification === 'fast' ? 'fast' : 'full';
+  return eventName === 'push' ? 'deploy' : 'full';
+}

@@ -47,7 +47,10 @@
     "test:edge-headers-unit": "node scripts/edge-header-test.mjs",
     "test:locale-pinning": "node scripts/locale-pinning-test.mjs",
     "test:home-discovery": "node scripts/home-discovery-test.mjs",
-    "test:home-discovery-browser": "node scripts/playwright-home-discovery-test.mjs"
+    "test:home-discovery-browser": "node scripts/playwright-home-discovery-test.mjs",
+    "test:fast": "node scripts/run-verification.mjs --fast",
+    "test:release": "node scripts/run-verification.mjs",
+    "test:ci-contract": "node scripts/ci-contract-test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
