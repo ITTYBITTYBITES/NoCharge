@@ -58,3 +58,14 @@ stylesheet rather than a lazy component stylesheet. No-JavaScript browser
 checks cover both pages at 320/390/1440px; direct notice palette checks also
 cover Presidents Day and Thanksgiving. No overflow or contrast threshold was
 relaxed. A fresh full CI run is required for this fix.
+
+### Asset-suite navigation synchronization
+
+The second full run passed every seasonal shard but exposed an asset-suite
+navigation race: prerendered icons were checked before the tool's lazy engine
+and CSS had completed loading, so the next navigation canceled those requests.
+The suite now waits for the actual interactive module (and rejects loading/error
+fallbacks) before its icon assertions and next navigation. No additional request
+failure is ignored, and existing icon, contrast and overflow checks are retained.
+The complete local suite passes all 408 mapped-icon checks and four structural
+fallbacks with zero page, console or request errors.
