@@ -1,3 +1,4 @@
+import { CoosJointMerchLink } from '../components/CoosJointMerchLink';
 import { AppLegalLinks } from '../components/AppLegalLinks';
 import { ClickToLoadYouTubeTrailer } from '../components/ClickToLoadYouTubeTrailer';
 import { ExperienceMicroSiteFooter } from '../components/ExperienceMicroSiteFooter';
@@ -53,6 +54,7 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
               <span className="experience-showcase__cta-arrow" aria-hidden="true">→</span>
             </a>
           )}
+          {entry.slug === 'coosjoint' && <CoosJointMerchLink illustrated />}
           <p className="experience-showcase__showcase-note">Official release showcase on NoCharge with verified Android and itch.io links, legal policies, and a click-to-load trailer.</p>
           {entry.appLegalSlug && <AppLegalLinks appSlug={entry.appLegalSlug} draft={legalIsDraft} />}
         </div>
@@ -165,6 +167,7 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
         </dl>
       </section>
 
+      {entry.slug === 'coosjoint' && <CoosJointMerchLink />}
       <ExperienceMicroSiteFooter slug={entry.slug} appName={entry.title} />
     </div>
   );

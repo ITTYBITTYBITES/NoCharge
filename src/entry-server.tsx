@@ -12,6 +12,7 @@ async function serverPageComponentsFor(routeId: PageRouteId, pathname: string): 
   switch (routeId) {
     case 'home': return { home: (await import('./pages/HomePage')).HomePage };
     case 'arcadeHub': return { arcadeHub: (await import('./pages/ArcadePage')).ArcadePage };
+    case 'coosShop': return { coosShop: (await import('./pages/CoosJointShopPage')).CoosJointShopPage };
     case 'coosTheater': return { coosTheater: (await import('./pages/CoosJointTheaterPage')).CoosJointTheaterPage };
     case 'experiencesHub': return { experiencesHub: (await import('./pages/ExperiencesPage')).ExperiencesPage };
     case 'toolsHub': return { toolsHub: (await import('./pages/ToolsPage')).ToolsPage };

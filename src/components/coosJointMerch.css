@@ -1,0 +1,7 @@
+.coos-merch-art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.coos-merch-cta__body { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-width: 0; }
+.coos-merch-cta--illustrated { flex-direction: column; align-items: stretch; overflow: hidden; padding: 0; }
+.coos-merch-cta--illustrated .coos-merch-cta__body { padding: 15px 18px; }
+.coos-merch-collection { margin: 24px 0; max-width: 1000px; }
+.coos-merch-collection .coos-merch-art { border-radius: 12px; }
+.coos-merch-collection figcaption { margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
