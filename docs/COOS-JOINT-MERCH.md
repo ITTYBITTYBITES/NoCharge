@@ -48,3 +48,13 @@ The deployment-condition fix and its regression tests are part of this branch.
 Full final-SHA CI is required before merge; after merge confirm the `deploy` job
 actually succeeds, not just that the aggregate build is green. No live
 publication is claimed by local validation or PR creation.
+
+### Pre-hydration layout regression
+
+The first full CI run caught intrinsic image-width overflow during two seasonal
+probes before lazy route CSS arrived. This was reproduced with JavaScript off:
+a 390px viewport had a 1626px scroll width. Merch sizing now ships in the main
+stylesheet rather than a lazy component stylesheet. No-JavaScript browser
+checks cover both pages at 320/390/1440px; direct notice palette checks also
+cover Presidents Day and Thanksgiving. No overflow or contrast threshold was
+relaxed. A fresh full CI run is required for this fix.

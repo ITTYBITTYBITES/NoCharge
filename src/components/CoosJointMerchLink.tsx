@@ -1,5 +1,3 @@
-import './coosJointMerch.css';
-
 export function CoosJointMerchArt({ scene }: { scene: 'cafe' | 'collection' }) {
   return <img className="coos-merch-art"
     src={`/images/coosjoint/merch/${scene}-1280.webp`}

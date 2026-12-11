@@ -20,7 +20,7 @@ try {
       localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
     }, theme);
     const p = await c.newPage(); const errors = []; p.on('pageerror', e => errors.push(e.message));
-    for (const event of ['none', 'halloween']) {
+    for (const event of ['none', 'halloween', 'presidents-day', 'thanksgiving']) {
       await p.goto(`${origin}/experiences/coosjoint/?previewEvent=${event}`);
       const links = p.locator('[data-coos-merch-link]'); assert.equal(await links.count(), 2);
       assert.equal(await p.locator('a[href*="printful.me"]').count(), 0);
@@ -43,6 +43,12 @@ try {
         assert.deepEqual(await p.evaluate(visibleTextContrast), [], `${theme}/${width}: unchanged contrast probe`);
         await notice.locator('[data-coos-merch-back]').click(); await p.waitForURL('**/experiences/coosjoint/');
       }
+      // Also visit the notice directly under the requested palette, as the
+      // canonical entry link intentionally does not carry preview query params.
+      await p.goto(`${origin}/coos-joint-shop/?previewEvent=${event}`);
+      if (event !== 'none') await p.waitForFunction(expected => document.documentElement.dataset.event === expected, event);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${event}: direct notice has no overflow`);
+      assert.deepEqual(await p.evaluate(visibleTextContrast), [], `${event}: notice contrast`);
       checks++;
     }
     assert.equal(outbound, 0, 'no Printful request before deliberate outbound click');
@@ -57,5 +63,19 @@ try {
     assert.deepEqual(errors, []);
     await c.close();
   }
-  console.log(`Coo's Joint merch browser checks passed: ${checks} theme/viewport/event combinations, both entry links, notice/back, no pre-click shop request, plain new-tab outbound, contrast and overflow.`);
+  // SSR must fit before hydration or even with JavaScript disabled. This catches
+  // image intrinsic-width flashes that route-specific lazy CSS cannot prevent.
+  for (const width of [320, 390, 1440]) {
+    const c = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 900 } });
+    const p = await c.newPage();
+    for (const route of ['/coos-joint-shop/', '/experiences/coosjoint/']) {
+      await p.goto(`${origin}${route}`);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${route}/${width}: prerendered artwork fits without hydration`);
+      const image = p.locator('.coos-merch-art');
+      assert.equal(await image.count(), 1);
+      assert.ok(await image.evaluate(node => node.getBoundingClientRect().width <= innerWidth), 'global CSS constrains artwork before JavaScript');
+    }
+    await c.close();
+  }
+  console.log(`Coo's Joint merch browser checks passed: ${checks} theme/viewport/event combinations, both entry links, notice/back, no pre-click shop request, plain new-tab outbound, contrast, overflow and no-JavaScript layout.`);
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }
