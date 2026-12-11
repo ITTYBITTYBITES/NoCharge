@@ -887,6 +887,7 @@ try {
 
   const discoverHtml = prerenderedHtml.get('/discover/');
   const toolsHtml = prerenderedHtml.get('/tools/');
+  assert.ok(prerenderedHtml.get('/guides/a-practical-guide-to-interface-contrast/')?.includes('Related Guides &amp; Tools'), 'existing guide navigation keeps its established accessible heading');
   // Newly migrated Experiences need crawlable, reciprocal task-focused support.
   for (const [experience, guide] of [
     ['shattered-foil', 'shattered-foil-modes-controls-and-local-settings'],
@@ -895,6 +896,7 @@ try {
     const guidePath = `/guides/${guide}/`;
     const experiencePath = `/experiences/${experience}/`;
     const guideHtml = prerenderedHtml.get(guidePath);
+    assert.ok(guideHtml?.includes('Related Experiences, Guides &amp; Tools'), `${guide} labels its Experience companions accurately`);
     assert.ok(guideHtml?.includes(`href="${experiencePath}"`), `${guide} links to the actual Experience`);
     assert.ok(prerenderedHtml.get(experiencePath)?.includes(`href="${guidePath}"`), `${experience} links to its supporting guide`);
     assert.ok(graphNodes(structuredDataByPath.get(guidePath), 'Article').length, `${guide} exposes matching Article schema`);
