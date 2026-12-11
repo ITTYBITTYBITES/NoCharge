@@ -135,5 +135,11 @@
   "home.recent.clear": "清除最近玩过",
   "home.recent.open": "打开 {title}",
   "home.recent.cleared": "已清除最近玩过的列表。游戏存档和偏好设置未更改。",
-  "home.recent.failed": "无法清除最近玩过的列表。请检查浏览器的网站数据权限。"
+  "home.recent.failed": "无法清除最近玩过的列表。请检查浏览器的网站数据权限。",
+  "experience.stage.enter": "进入沉浸模式",
+  "experience.stage.exit": "退出沉浸模式",
+  "experience.stage.help": "帮助",
+  "experience.stage.closeHelp": "关闭帮助",
+  "experience.stage.unavailable": "浏览器全屏不可用。仍可使用沉浸模式。",
+  "experience.stage.instructions": "沉浸模式利用可用屏幕空间，并保持游戏运行。选择退出沉浸模式或按 Escape 返回页面。浏览器全屏是可选功能。使用 Escape 退出前，请先关闭游戏内的对话框。可按需要旋转设备；较长的牌列可在牌桌内滚动。"
 }

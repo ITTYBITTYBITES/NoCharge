@@ -135,5 +135,11 @@
   "home.recent.clear": "Limpar jogos recentes",
   "home.recent.open": "Abrir {title}",
   "home.recent.cleared": "Lista de jogos recentes limpa. Jogos salvos e preferências não foram alterados.",
-  "home.recent.failed": "Não foi possível limpar os jogos recentes. Verifique as permissões de dados do site no navegador."
+  "home.recent.failed": "Não foi possível limpar os jogos recentes. Verifique as permissões de dados do site no navegador.",
+  "experience.stage.enter": "Entrar na experiência",
+  "experience.stage.exit": "Sair da experiência",
+  "experience.stage.help": "Ajuda",
+  "experience.stage.closeHelp": "Fechar ajuda",
+  "experience.stage.unavailable": "A tela cheia do navegador não está disponível. O modo imersivo continua disponível.",
+  "experience.stage.instructions": "O modo imersivo mantém o jogo ativo e usa o espaço disponível na tela. Use Sair da experiência ou Escape para voltar à página. A tela cheia é opcional. Feche as caixas de diálogo do jogo antes de sair com Escape. Gire o dispositivo se ajudar; colunas longas de cartas podem rolar dentro do tabuleiro."
 }

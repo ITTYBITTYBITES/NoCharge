@@ -1,0 +1,43 @@
+.experience-stage { position: relative; min-width: 0; border: 1px solid var(--border-medium); border-radius: 16px; background: var(--paper); color: var(--ink); }
+.experience-stage__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border-medium); }
+.experience-stage__toolbar > strong { min-width: 0; overflow-wrap: anywhere; font-size: 14px; }
+.experience-stage__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.experience-stage__actions .button { min-height: 44px; padding: 8px 12px; font-size: 12px; }
+.experience-stage__surface { min-width: 0; min-height: 0; }
+.experience-stage__help, .experience-stage__notice { margin: 0; padding: 12px; background: var(--paper-strong); color: var(--ink); }
+.experience-stage__help p { margin-top: 0; }
+.experience-stage[data-immersive="on"] { position: fixed; inset: 0; z-index: 100000; width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); isolation: isolate; overflow: hidden; }
+.experience-stage[data-immersive="on"] .experience-stage__toolbar { flex: 0 0 auto; }
+.experience-stage[data-immersive="on"] .experience-stage__toolbar > strong { display: none; }
+.experience-stage[data-immersive="on"] .experience-stage__surface { flex: 1 1 0; overflow: auto; overscroll-behavior: contain; }
+.experience-stage[data-immersive="on"] .experience-source-note { display: none; }
+.experience-stage[data-immersive="on"] .experience-stage__help { max-height: 45%; overflow: auto; flex: 0 0 auto; }
+.experience-stage[data-immersive="on"] .experience-stage__surface > .interactive-module { height: 100%; min-height: 0; margin: 0; padding: 0; }
+.experience-stage[data-immersive="on"] .yearglass-frame { height: 100%; min-height: 0; border-radius: 0; }
+.experience-stage[data-immersive="on"] .barn-road-game__frame-shell, .experience-stage[data-immersive="on"] .brc-native-root { height: 100%; min-height: 0; }
+.experience-stage[data-immersive="on"] .shattered-foil-root { width: 100%; height: 100%; min-height: 0; padding: 0; }
+.experience-stage[data-immersive="on"] .shattered-foil-root .app-frame { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; border: 0; box-shadow: none; }
+.experience-stage[data-immersive="on"] .shattered-foil-root .tableau-grid-row { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.experience-stage[data-immersive="on"] .shattered-foil-root .board-area { min-height: 0; }
+.experience-stage[data-immersive="on"] .shattered-foil-root #btnFullscreen { display: none; }
+/* Large tables retain card proportions without growing a card to screen height. */
+@media (min-width: 700px) and (min-height: 601px) {
+  .experience-stage[data-immersive="on"] .shattered-foil-root .board-area { width: min(100%, 1100px); margin-inline: auto; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .top-grid-row { grid-template-columns: repeat(7, minmax(0, 90px)); justify-content: space-between; }
+}
+@media (max-height: 500px) {
+  .experience-stage[data-immersive="on"] .experience-stage__actions .button { min-height: 36px; padding: 5px 9px; }
+  .experience-stage[data-immersive="on"] .experience-stage__toolbar { padding-block: 4px; }
+}
+/* The shared shell never forces orientation; retain the stored preference but
+   do not expose the standalone-only orientation-lock switch as functional. */
+.experience-stage .shattered-foil-root .settings-row:has(#toggleLandscapeLock) { display: none; }
+/* Opaque shell chrome stays legible above animated canvases and translucent
+   Experience palettes, including hover/focus states in either site theme. */
+.experience-stage .experience-stage__toolbar,
+.experience-stage .experience-stage__help,
+.experience-stage .experience-stage__notice { background: #17212b; color: #fff; }
+.experience-stage .experience-stage__toolbar .button,
+.experience-stage .experience-stage__help .button,
+.experience-stage .experience-stage__toolbar .button:hover:not(:disabled),
+.experience-stage .experience-stage__help .button:hover:not(:disabled) { background: #fff; color: #20252b; border-color: #a0afbd; }

@@ -135,5 +135,11 @@
   "home.recent.clear": "최근 플레이 지우기",
   "home.recent.open": "{title} 열기",
   "home.recent.cleared": "최근 플레이 목록을 지웠습니다. 게임 저장 데이터와 환경설정은 변경되지 않았습니다.",
-  "home.recent.failed": "최근 플레이 목록을 지우지 못했습니다. 브라우저의 사이트 데이터 권한을 확인하세요."
+  "home.recent.failed": "최근 플레이 목록을 지우지 못했습니다. 브라우저의 사이트 데이터 권한을 확인하세요.",
+  "experience.stage.enter": "몰입 모드 시작",
+  "experience.stage.exit": "몰입 모드 나가기",
+  "experience.stage.help": "도움말",
+  "experience.stage.closeHelp": "도움말 닫기",
+  "experience.stage.unavailable": "브라우저 전체 화면을 사용할 수 없습니다. 몰입 모드는 계속 사용할 수 있습니다.",
+  "experience.stage.instructions": "몰입 모드는 게임을 유지하면서 사용 가능한 화면 공간을 활용합니다. 나가기 또는 Escape로 페이지에 돌아갈 수 있습니다. 브라우저 전체 화면은 선택 사항입니다. Escape로 나가기 전에 게임 대화상자를 닫으세요. 필요하면 기기를 회전하세요. 긴 카드 열은 보드 안에서 스크롤할 수 있습니다."
 }

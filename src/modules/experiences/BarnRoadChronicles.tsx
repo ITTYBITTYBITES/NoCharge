@@ -1,5 +1,5 @@
 import { recordRecentPlay } from '../../lib/recentPlay';
-import { ArcadeGameStage } from '../arcade/ArcadeGameStage';
+import { ExperienceStage } from './ExperienceStage';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useArcadeGameRuntime } from '../arcade/ArcadeRuntimeProvider';
 import { barnRoadGameMarkup } from './barnRoadGameMarkup';
@@ -124,7 +124,7 @@ export default function BarnRoadChronicles() {
       </section>
 
       <div className="barn-road-game-stage">
-      <ArcadeGameStage gameId="barn-road-chronicles" title="Barn Road Chronicles">
+      <ExperienceStage slug="barn-road-chronicles" title="Barn Road Chronicles">
       <div className="barn-road-game__frame-shell" data-game-controls-separated="true">
         <div
           ref={gameRootRef}
@@ -133,7 +133,7 @@ export default function BarnRoadChronicles() {
           dangerouslySetInnerHTML={{ __html: barnRoadGameMarkup }}
         />
       </div>
-      </ArcadeGameStage>
+      </ExperienceStage>
       </div>
       <p className="barn-road-game__runtime-note">
         Progress and the optional call sign are saved only in this browser. Audio can be muted in-game; the page’s Light/Dark preference also updates the game controls.

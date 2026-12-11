@@ -46,4 +46,4 @@ Draft updates no longer pay for the full matrix. Full release wall-clock time is
 
 ## Pass 2 scope
 
-This CI change is the first part of Pass 2. Immersive presentation and game-specific mobile layouts remain to implement and validate before the pass is marked ready. New Experience banner placements and Google HTML5 activation remain outside this pass.
+This CI change is the first part of Pass 2. The shared immersive shell is now implemented. `npm run test:immersive-browser` runs in draft smoke and full core verification: three Experiences, portrait/landscape/desktop, both themes, five solitaire modes, eight localized toolbars, engine identity, rejected fullscreen, keyboard exit and route cleanup. Full current-commit CI and device review are still required before release. New Experience banner placements and Google HTML5 activation remain outside this pass.

@@ -1418,6 +1418,7 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     }
 
     function startNewDeal(isDaily) {
+      root.dataset.mode = activeGameMode;
       onPlay();
       closeModal('quickPlayModal');
       closeModal('dailyModal');
@@ -2025,9 +2026,12 @@ export function initShatteredFoil(root, onPlay = () => {}) {
         var top = 0;
         els[0].style.top = '0px';
         for (var j = 1; j < els.length; j++) {
-          top += gaps[j - 1] * scale;
+          const immersive = root.closest('[data-immersive="on"]');
+          const minimum = pile[j - 1].isFaceUp ? 18 : 8;
+          top += immersive ? Math.max(minimum, gaps[j - 1] * scale) : gaps[j - 1] * scale;
           els[j].style.top = Math.round(top) + 'px';
         }
+        els[0].parentElement.style.minHeight = root.closest('[data-immersive="on"]') ? Math.ceil(top + cardH) + 'px' : '';
       }
     }
 
@@ -2177,6 +2181,10 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     }
 
     function toggleFullscreen() {
+      if (root.closest('[data-experience-stage]')) {
+        root.dispatchEvent(new CustomEvent('experience-request-immersive', { bubbles: true }));
+        return;
+      }
       SoundFX.playGlassTap();
 
       if (getFullscreenElement()) { exitFullscreen(); return; }
@@ -2226,6 +2234,9 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       }, 120);
     }
 
+    const stageObserver = new ResizeObserver(relayoutBoardSoon);
+    stageObserver.observe(root);
+    cleanup.push(() => stageObserver.disconnect());
     window.addEventListener('resize', relayoutBoardSoon);
     window.addEventListener('orientationchange', relayoutBoardSoon);
 

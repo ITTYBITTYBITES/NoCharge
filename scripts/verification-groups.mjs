@@ -7,6 +7,7 @@ export const verificationGroups = {
     'npm run test:content', 'npm run test:assets',
   ],
   core: [
+    'npm run test:immersive-browser',
     'npm run test:ambient-mixer-browser', 'npm run test:assets-browser',
     'npm run test:home-discovery-browser', 'npm run test:spatial-puzzles-browser',
     'node scripts/playwright-content-test.mjs', 'npm run test:engine-loading-browser',
@@ -20,7 +21,7 @@ export const verificationGroups = {
   localization: ['npm run test:i18n-browser'],
   edge: ['npm run test:edge-headers'],
   holiday: ['npm run test:playwright'],
-  smoke: ['node scripts/playwright-release-smoke-test.mjs'],
+  smoke: ['node scripts/playwright-release-smoke-test.mjs', 'npm run test:immersive-browser'],
 };
 
 /** Drafts get fast feedback; ready PRs and explicit full runs retain release coverage. */
