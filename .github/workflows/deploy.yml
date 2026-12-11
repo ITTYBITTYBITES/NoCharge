@@ -197,7 +197,9 @@ jobs:
           echo "Verification level: $MODE. Full release coverage is required before merging substantial changes." >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && needs.prepare.outputs.mode == 'full'))
+    # Evaluate even when upstream browser jobs were deliberately skipped.
+    # Explicit success checks still forbid deploying a failed or cancelled build.
+    if: ${{ !cancelled() && needs.prepare.result == 'success' && needs.build.result == 'success' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && needs.prepare.outputs.mode == 'full')) }}
     needs: [prepare, build]
     runs-on: ubuntu-latest
     permissions:
