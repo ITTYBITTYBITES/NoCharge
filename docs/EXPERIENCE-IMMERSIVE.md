@@ -15,3 +15,35 @@ Solitaire retains the five source modes and gameplay rules. Resize observes the 
 - Real mobile browser chrome/safe areas and supported native fullscreen need device review; automated native coverage here tests rejection, not all browser implementations.
 
 The PR remains draft. Full release CI at the final SHA is mandatory before merge, followed by successful production verification. This pass adds no banner slots and leaves existing advertising contracts untouched. Active banners across presentations belong to Pass 3; Google H5 remains disabled for Pass 4 readiness work.
+
+## Pass 3: persistent display banner
+
+The shared stage now owns one `experience-detail-after-interaction` Adsterra
+slot. Normal, immersive and native browser fullscreen use that same React slot;
+it stays inside the native fullscreen element and outside the game surface.
+There is no portal, second banner or banner overlay. Existing Experience unit
+selection (728×90 or 320×50), iframe sandbox and network/consent behavior are
+unchanged. A creative is replaced only when its selected size changes.
+
+The normal-mode rail is centered with viewport gutters so an inset game can
+still show a 320px banner on 390px phones. Containers too narrow to fit the
+creative omit it without cropping/scaling. In immersive mode a 40px buffer
+separates the play surface and ad. At viewport heights up to 500px, the game
+surface retains 360px and the stage scrolls to the banner below it, rather than
+pinning an ad over controls. Existing Arcade strip CSS is untouched.
+
+The new tests assert single-slot ownership, normal-mode banner availability at
+390px and above, unchanged unit sizes, creative identity when size is unchanged,
+40px immersive separation and native-fullscreen containment. The spatial suite
+measures the board against the space reserved for toolbar and banner, including
+the short-landscape scroll fallback. The unchanged general advertising suite
+continues to enforce Arcade spacing, iframe containment, sandbox protection,
+contrast and overflow.
+
+Game-dialog Escape detection ignores semantically hidden ancestors, including
+closing dialogs whose visibility animation has not finished. A visible game
+dialog still receives Escape before the immersive shell exits.
+
+Pass 3 remains unreleased pending all-pass completion and full release CI.
+Google H5 remains disabled. Coo's Joint merch notice/link work is deferred and
+requires separate specific written approval; no merchandise UI is included.

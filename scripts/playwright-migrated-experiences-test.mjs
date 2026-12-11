@@ -17,7 +17,9 @@ try{
    await p.goto(`${origin}/experiences/${slug}/?theme=${theme}`);
    await p.locator('.interactive-module').waitFor();
    const decline=p.getByRole('button',{name:'Decline',exact:true});if(await decline.count())await decline.click();
-   assert.equal(await p.locator('[data-arcade-inline-banner-strip], .arcade-inline-banner-strip, [data-ad-slot]').count(),0);
+   assert.equal(await p.locator('[data-ad-slot="experience-detail-after-interaction"]').count(),1);
+   assert.equal(await p.locator('[data-ad-slot]').count(),1, 'exactly one approved Experience slot');
+   assert.equal(await p.locator('[data-arcade-inline-banner-strip], .arcade-inline-banner-strip').count(),0);
    if(slug==='shattered-foil'){
     const root=p.locator('.shattered-foil-root');
     await root.locator('button[data-sf-click]').filter({hasText:'Play Solitaire'}).click();
@@ -94,5 +96,5 @@ try{
  assert.ok(await fp.locator('.yearglass-host canvas').count()>0);
  await fallback.close();
  assert.deepEqual(errors,[]);
- console.log('Migrated Experience browser checks passed: five card modes, undo/stock/atelier, sanctuary care/focus/settings/persistence, 320/390/1440 light/dark, no ad or arcade storage bleed, no overflow/errors and SPA teardown.');
+ console.log('Migrated Experience browser checks passed: five card modes, undo/stock/atelier, sanctuary care/focus/settings/persistence, 320/390/1440 light/dark, one Experience banner without arcade storage bleed, no overflow/errors and SPA teardown.');
 }finally{await browser.close();await new Promise(r=>server.httpServer.close(r));}

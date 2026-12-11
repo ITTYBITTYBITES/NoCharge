@@ -22,6 +22,11 @@ try {
       if (slug === 'shattered-foil') await stage.locator('#btnHeroAction').click();
       if (slug === 'barn-road-chronicles') await stage.locator('#btn-name-default').click();
       if (slug === 'yearglass-sanctuary') await stage.getByRole('button', { name: 'Enter your sanctuary', exact: true }).click();
+      assert.equal(await p.locator('[data-ad-slot]').count(), 1, 'one banner, never duplicated');
+      const ad = stage.locator('[data-ad-slot="experience-detail-after-interaction"]');
+      if (viewport.width >= 390) await ad.locator('iframe').waitFor({ state: 'attached' });
+      const initialUnit = await ad.getAttribute('data-ad-unit');
+      if (await ad.locator('iframe').count()) await ad.locator('iframe').evaluate(node => { window.__originalExperienceAd = node; });
       const rootSelector = slug === 'shattered-foil' ? '.shattered-foil-root' : slug === 'yearglass-sanctuary' ? '.yearglass-host canvas' : '.brc-native-root';
       await stage.locator(rootSelector).first().evaluate(node => { window.__immersiveOriginal = node; });
       const cardIds = slug === 'shattered-foil' ? await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id')).sort()) : null;
@@ -33,6 +38,19 @@ try {
       assert.ok(bounds.width >= viewport.width - 2 && bounds.height >= viewport.height - 2, `${slug}: viewport filled`);
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${slug}: no horizontal page overflow`);
       assert.equal(await stage.getByRole('button', { name: 'Exit Experience', exact: true }).evaluate(node => node === document.activeElement), true, 'entry focuses exit');
+      if (viewport.width >= 390) await ad.locator('iframe').waitFor({state:'attached'});
+      const adGeometry = await ad.evaluate(node => {
+        const rect = node.getBoundingClientRect();
+        const surface = node.closest('.experience-stage').querySelector('.experience-stage__surface').getBoundingClientRect();
+        const frame = node.querySelector('iframe');
+        return { gap: rect.top - surface.bottom, width: frame?.width, height: frame?.height, unit: node.dataset.adUnit };
+      });
+      if (viewport.width >= 390) {
+        assert.ok(adGeometry.gap >= 39, `${slug}: 40px buffer after play surface`);
+        assert.ok(['728x90', '320x50'].includes(adGeometry.unit), 'existing Experience unit contract');
+        assert.equal(`${adGeometry.width}x${adGeometry.height}`, adGeometry.unit, 'creative remains unscaled');
+        if (initialUnit === adGeometry.unit) assert.ok(await ad.locator('iframe').evaluate(node => node === window.__originalExperienceAd), 'entry does not reload unchanged creative');
+      } else assert.equal(await ad.locator('iframe').count(), 0, 'too narrow: no cropped creative');
       await stage.getByRole('button', { name: 'Help', exact: true }).click();
       await stage.getByRole('button', { name: 'Close help', exact: true }).waitFor();
       await p.keyboard.press('Escape');
@@ -80,6 +98,31 @@ try {
     }
     await c.close();
   }
+  // Exercise actual native fullscreen where Chromium exposes support; the same
+  // single banner must be a descendant of the fullscreen element, not a portal.
+  {
+    const c = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    await stubAdsterraNetwork(c);
+    const p = await c.newPage();
+    for (const slug of ['shattered-foil', 'yearglass-sanctuary', 'barn-road-chronicles']) {
+      await p.goto(`${origin}/experiences/${slug}/`);
+      const stage = p.locator('.experience-stage');
+      await stage.getByRole('button', { name: 'Enter Experience', exact: true }).click();
+      const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
+      if (await native.count()) {
+        await native.click();
+        await p.waitForFunction(() => document.fullscreenElement?.matches('.experience-stage'));
+        assert.equal(await stage.locator('[data-ad-slot]').count(), 1);
+        const frame = stage.locator('[data-ad-frame]'); await frame.waitFor({ state: 'attached' });
+        assert.equal(await frame.evaluate(node => document.fullscreenElement.contains(node)), true, 'native fullscreen includes banner');
+        await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
+        await p.waitForFunction(() => !document.fullscreenElement);
+        assert.equal(await stage.getAttribute('data-immersive'), 'on', 'native exit retains immersive mode');
+      }
+      await stage.getByRole('button', { name: 'Exit Experience', exact: true }).click();
+    }
+    await c.close();
+  }
   // Localized toolbars and controls fit a narrow phone without truncating labels.
   for (const locale of ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) {
     const c = await browser.newContext({ viewport: { width: 320, height: 700 } }); await stubAdsterraNetwork(c);
@@ -93,5 +136,5 @@ try {
     await stage.locator('.experience-stage__actions button').first().click(); await c.close();
   }
   assert.deepEqual(errors, []);
-  console.log(`Immersive Experience checks passed: ${visits} game/theme/viewport visits, eight localized toolbars, preserved engine/deal identity, resize, help, rejected fullscreen, inert background and exit/route cleanup.`);
+  console.log(`Immersive Experience checks passed: ${visits} game/theme/viewport visits, eight localized toolbars, preserved engine/deal identity, resize, help, native/rejected fullscreen, single unscaled banner with play buffer, inert background and exit/route cleanup.`);
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }

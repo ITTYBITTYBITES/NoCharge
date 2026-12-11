@@ -1,3 +1,4 @@
+import { AdSlot } from '../../components/AdSlot';
 import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
 import { useT } from '../../i18n/useT';
 import './experienceStage.css';
@@ -49,7 +50,7 @@ export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ t
         // Browser Escape exits native fullscreen first; leave immersive mode intact.
         if (document.fullscreenElement === host) return;
         if (helpRef.current) { event.preventDefault(); setHelp(false); helpButton.current?.focus(); return; }
-        if ([...host.querySelectorAll<HTMLElement>('.modal-overlay.open, [role="dialog"], .scrim[aria-hidden="false"]')].some(element => element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden' && element.getAttribute('aria-hidden') !== 'true')) return;
+        if ([...host.querySelectorAll<HTMLElement>('.modal-overlay.open, [role="dialog"], .scrim[aria-hidden="false"]')].some(element => element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden' && !element.closest('[aria-hidden="true"]'))) return;
         event.preventDefault(); setActive(false);
       }
       if (event.key === 'Tab') {
@@ -101,5 +102,9 @@ export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ t
       <button className="button button--secondary" type="button" onClick={() => { setHelp(false); helpButton.current?.focus(); }}>{t('experience.stage.closeHelp')}</button>
     </div>}
     <div className="experience-stage__surface">{children}</div>
+    {/* One persistent slot inside the native fullscreen target, never over play. */}
+    <div className="experience-stage__advertising" data-experience-banner-strip>
+      <AdSlot slotId="experience-detail-after-interaction" />
+    </div>
   </div>;
 }

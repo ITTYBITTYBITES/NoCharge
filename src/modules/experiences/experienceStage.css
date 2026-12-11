@@ -41,3 +41,24 @@
 .experience-stage .experience-stage__help .button,
 .experience-stage .experience-stage__toolbar .button:hover:not(:disabled),
 .experience-stage .experience-stage__help .button:hover:not(:disabled) { background: #fff; color: #20252b; border-color: #a0afbd; }
+
+/* Pass 3: keep the existing Experience slot's unit selection and reservation.
+   This separate strip does not change any Arcade inline-banner spacing. */
+.experience-stage__advertising { min-width: 0; padding: 0 8px 8px; }
+.experience-stage[data-immersive="on"] .experience-stage__advertising { flex: 0 0 auto; background: var(--paper); }
+.experience-stage[data-immersive="on"] .experience-stage__advertising .ad-slot { margin-block: 40px 0; }
+.experience-stage__advertising:has(.ad-slot[data-ad-status="inactive"]) { display: none; }
+.experience-stage__advertising:has(.ad-slot[data-ad-status="active"]:not([data-ad-unit])) { height: 0; padding-block: 0; overflow: hidden; }
+/* Short landscape fallback: do not squeeze the board under chrome + banner.
+   Scroll the stage to reach the banner below a usable-height game instead of
+   pinning an advertisement across controls or scaling the creative. */
+@media (max-height: 500px) {
+  .experience-stage[data-immersive="on"] { overflow-y: auto; overscroll-behavior: contain; }
+  .experience-stage[data-immersive="on"] .experience-stage__surface { flex: 0 0 auto; height: 360px; min-height: 360px; }
+}
+/* The game may be inset within an editorial card. Give the normal-mode banner
+   a centered gutter-safe rail so 390px phones can fit the unchanged 320px unit. */
+.experience-stage[data-immersive="off"] .experience-stage__advertising {
+  position: relative; left: 50%; transform: translateX(-50%);
+  width: min(calc(100% + 64px), calc(100vw - 32px)); padding-inline: 0;
+}

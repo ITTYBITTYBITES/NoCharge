@@ -243,7 +243,8 @@ try {
               if (route === '/experiences/barn-road-chronicles/') {
                 const article = page.locator('article[data-experience-page="interactive-demo"]');
                 assert.equal(await article.getAttribute('data-h5-candidate-status'), 'deferred', 'BRC stays a deferred-only H5 Games Ads candidate');
-                assert.equal(await article.locator('[data-ad-slot], [data-h5-game-id], [data-h5-ad-slot]').count(), 0, 'BRC has no advertising placement or provider runtime');
+                assert.equal(await article.locator('[data-h5-game-id], [data-h5-ad-slot]').count(), 0, 'BRC has no H5 provider runtime');
+                assert.equal(await article.locator('[data-ad-slot="experience-detail-after-interaction"]').count(), 1, 'BRC has one approved display banner');
                 assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, 'BRC mounts natively without any non-ad iframe');
                 const gameRoot = article.locator('.brc-native-root');
                 await gameRoot.locator('#game-viewport').waitFor({ state: 'visible' });
