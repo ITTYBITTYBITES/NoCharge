@@ -10,10 +10,10 @@ export function getHomeHighlights() {
   });
 }
 
-export function getRecentlyPlayableEntries(ids: readonly string[]) {
+export function getRecentlyPlayedArcadeEntries(ids: readonly string[]) {
   const entries = getPublishedEntries();
   return [...new Set(ids)].flatMap(id => {
     const entry = entries.find(candidate => candidate.id === id);
-    return entry && (entry.kind === 'arcade' || entry.kind === 'experience' && entry.presentation === 'interactive-demo') ? [entry] : [];
+    return entry && entry.kind === 'arcade' ? [entry] : [];
   }).slice(0, 6);
 }

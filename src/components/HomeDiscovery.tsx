@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
-import { getHomeHighlights, getRecentlyPlayableEntries } from '../content/homeDiscovery';
+import { getHomeHighlights, getRecentlyPlayedArcadeEntries } from '../content/homeDiscovery';
 import { getContentPath } from '../content/sections';
 import { clearRecentPlay, readRecentPlay, RECENT_PLAY_EVENT, RECENT_PLAY_KEY } from '../lib/recentPlay';
 import { useT } from '../i18n/useT';
@@ -28,7 +28,7 @@ export function HomeHighlights() {
   </section>;
 }
 
-export function RecentlyPlayed() {
+export function ArcadeRecentlyPlayed() {
   const { t } = useT();
   // Match SSR on the first render; private browser history is never prerendered.
   const [ids, setIds] = useState<string[]>([]);
@@ -41,10 +41,10 @@ export function RecentlyPlayed() {
     window.addEventListener('storage', storage);
     return () => { window.removeEventListener(RECENT_PLAY_EVENT, update); window.removeEventListener('storage', storage); };
   }, []);
-  const entries = getRecentlyPlayableEntries(ids);
+  const entries = getRecentlyPlayedArcadeEntries(ids);
   if (!entries.length && !message) return null;
-  return <section className="home-recent section-spacing" aria-labelledby="home-recent-title" data-recently-played>
-    <SectionHeading id="home-recent-title" eyebrow={t('home.recent.eyebrow')} title={t('home.recent.title')}
+  return <section className="home-recent section-spacing" aria-labelledby="arcade-recent-title" data-recently-played>
+    <SectionHeading id="arcade-recent-title" eyebrow={t('home.recent.eyebrow')} title={t('home.recent.title')}
       aside={entries.length ? <button type="button" className="button button--secondary" onClick={() => {
         const cleared = clearRecentPlay();
         if (cleared) setIds([]);

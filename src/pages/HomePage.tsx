@@ -1,5 +1,5 @@
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
-import { HomeHighlights, RecentlyPlayed } from '../components/HomeDiscovery';
+import { HomeHighlights } from '../components/HomeDiscovery';
 import { Link } from 'react-router';
 import { ContentCard } from '../components/ContentCard';
 import { AdSlot } from '../components/AdSlot';
@@ -91,7 +91,6 @@ export function HomePage() {
           <TextLink to={`/arcade/${entry.slug}/`}>Play {entry.title}</TextLink>
         </div>)}</div>
       </section>
-      <RecentlyPlayed />
       <HomeHighlights />
 
       <section className="home-destinations section-spacing" id="destinations" aria-labelledby="destinations-title">
