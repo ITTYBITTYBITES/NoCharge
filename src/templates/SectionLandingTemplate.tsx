@@ -1,3 +1,4 @@
+import { ArcadeRecentlyPlayed } from '../components/HomeDiscovery';
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
 import { useEffect, useMemo, useState } from 'react';
 import { AdSlot } from '../components/AdSlot';
@@ -145,6 +146,8 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
 
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} />}
+
+      {section === 'arcade' && initialCategory === undefined && <ArcadeRecentlyPlayed />}
 
       {section === 'arcade' && initialCategory === undefined && (
         <section className="flagship-games" aria-labelledby="flagship-games-title">

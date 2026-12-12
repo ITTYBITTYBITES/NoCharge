@@ -72,15 +72,15 @@ try {
   await p.goto(`${origin}/experiences/barn-road-chronicles/`);
   await p.locator('#btn-name-default').click();
   assert.equal((await ids(p))[0], 'experience-barn-road-chronicles');
-  await p.goto(origin); await p.locator('[data-recently-played]').waitFor();
-  assert.equal(await p.locator('.home-recent__list li').count(), 4);
+  await p.goto(`${origin}/arcade/`); await p.locator('[data-recently-played]').waitFor();
+  assert.equal(await p.locator('.home-recent__list li').count(), 1);
   await p.reload(); await p.locator('[data-recently-played]').waitFor();
-  assert.equal(await p.locator('.home-recent__list li').count(), 4);
-  await p.getByRole('link', { name: 'Open Yearglass Sanctuary', exact: true }).click();
-  await p.waitForURL(url => url.pathname === '/experiences/yearglass-sanctuary/');
+  assert.equal(await p.locator('.home-recent__list li').count(), 1);
+  await p.getByRole('link', { name: 'Open Tic-Tac-Toe', exact: true }).click();
+  await p.waitForURL(url => url.pathname === '/arcade/tic-tac-toe/');
   assert.equal((await ids(p))[0], 'experience-barn-road-chronicles', 'a return link opens the canonical page without claiming play or a restored save');
-  await p.goto(origin); await p.locator('[data-recently-played]').waitFor();
-  const second = await c.newPage(); await second.goto(origin); await second.locator('[data-recently-played]').waitFor();
+  await p.goto(`${origin}/arcade/`); await p.locator('[data-recently-played]').waitFor();
+  const second = await c.newPage(); await second.goto(`${origin}/arcade/`); await second.locator('[data-recently-played]').waitFor();
   const saved = await p.evaluate(() => ({ brc: localStorage.getItem('brc_act1_state'), theme: localStorage.getItem('nocharge-theme') }));
   await p.getByRole('button', { name: 'Clear recently played', exact: true }).focus();
   await p.keyboard.press('Enter');
@@ -88,6 +88,15 @@ try {
   assert.deepEqual(await ids(p), []);
   assert.deepEqual(await p.evaluate(() => ({ brc: localStorage.getItem('brc_act1_state'), theme: localStorage.getItem('nocharge-theme') })), saved);
   await c.close();
+
+  // An Experience-only history must not produce an empty or misleading Arcade section.
+  const experienceOnly=await context();
+  await experienceOnly.addInitScript(key=>{if(window.top===window && /^https?:$/u.test(location.protocol))localStorage.setItem(key,JSON.stringify({version:1,ids:['experience-shattered-foil','experience-yearglass-sanctuary']}));},key);
+  const ep=await experienceOnly.newPage();await ep.goto(`${origin}/arcade/`);await hydrated(ep);
+  assert.equal(await ep.locator('[data-recently-played]').count(),0);
+  await ep.goto(`${origin}/arcade/categories/puzzle/`);await hydrated(ep);
+  assert.equal(await ep.locator('[data-recently-played]').count(),0,'Only the main Arcade landing mounts return links');
+  await experienceOnly.close();
 
   // All eight locales, both base themes, three widths: history and features fit/read correctly.
   for (const locale of ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) for (const theme of ['light', 'dark']) for (const width of [320, 390, 1440]) {
@@ -98,10 +107,14 @@ try {
       localStorage.setItem('nocharge-locale', locale); localStorage.setItem('nocharge-theme', theme);
       localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
     }, { key, seed, locale, theme });
-    const p = await c.newPage(); await p.goto(origin); await p.locator('.home-recent__list li').first().waitFor();
+    const p = await c.newPage(); await p.goto(origin); await hydrated(p);
+    assert.equal(await p.locator('[data-recently-played]').count(),0,'Homepage never shows private return links');
+    assert.equal(await p.locator('[data-editorial-features] article').count(),3);
+    await layout(p,`home/${locale}/${theme}/${width}`);
+    await p.goto(`${origin}/arcade/`); await p.locator('.home-recent__list li').first().waitFor();
     await p.waitForFunction(locale => document.documentElement.lang === locale, locale);
-    assert.equal(await p.locator('.home-recent__list li').count(), 6);
-    assert.equal(await p.locator('[data-editorial-features] article').count(), 3);
+    assert.equal(await p.locator('.home-recent__list li').count(), 3);
+    assert.ok((await p.locator('.home-recent__list a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')))).every(href=>href.startsWith('/arcade/')),'No Experience return links');
     await layout(p, `${locale}/${theme}/${width}`);
     await c.close();
   }
@@ -117,7 +130,10 @@ try {
     }, { key, seed, theme });
     const p = await c.newPage();
     for (const event of events) {
-      await p.goto(`${origin}/?previewEvent=${event.id}`); await p.locator('.home-recent__list li').first().waitFor();
+      await p.goto(`${origin}/?previewEvent=${event.id}`); await hydrated(p);
+      assert.equal(await p.locator('[data-recently-played]').count(),0);
+      await layout(p,`home/${theme}/${event.id}`);
+      await p.goto(`${origin}/arcade/?previewEvent=${event.id}`); await p.locator('.home-recent__list li').first().waitFor();
       await p.waitForFunction(id => document.documentElement.dataset.event === id, event.id);
       await layout(p, `${theme}/${event.id}`);
     }
@@ -130,6 +146,8 @@ try {
   });
   const b = await blocked.newPage(); await b.goto(origin); await b.locator('[data-editorial-features]').waitFor();
   assert.equal(await b.locator('[data-recently-played]').count(), 0);
+  await b.goto(`${origin}/arcade/`);await b.locator('.catalog-directory').waitFor();
+  assert.equal(await b.locator('[data-recently-played]').count(),0);
   await blocked.close();
   assert.deepEqual(errors, []);
   console.log(`Home discovery browser checks passed: ${visits} locale/theme/width/season visits, actual entry/start versus view, MRU order, reload, cross-tab clear, save preservation, blocked storage, unchanged 4.5:1 contrast and no overflow.`);
