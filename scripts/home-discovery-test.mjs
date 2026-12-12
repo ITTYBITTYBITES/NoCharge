@@ -45,12 +45,15 @@ try {
   const resolved = discovery.getRecentlyPlayedArcadeEntries(['experience-unknown', 'guide-a-local-first-workflow-for-browser-tools', 'experience-coosjoint', 'experience-shattered-foil', 'arcade-pattern-pairs', 'arcade-pattern-pairs']);
   assert.deepEqual(resolved.map(entry => entry.id), ['arcade-pattern-pairs'], 'only unique published Arcade entries can become return links; Experiences are excluded');
   const home = await readFile('dist/index.html', 'utf8');
-  assert.ok(home.includes('New in the Arcade'));
-  for(const entry of latest.slice(0,2)) assert.ok(home.includes(`href="/arcade/${entry.slug}/"`));
+  assert.ok(!home.includes('New in the Arcade'), 'new-release shelf moved off homepage');
+
   assert.ok(home.includes('data-editorial-features'));
   for (const entry of discovery.getHomeHighlights()) assert.ok(home.includes(`href="/experiences/${entry.slug}/"`));
   assert.ok(!home.includes('data-recently-played'), 'private history never enters prerendered HTML');
   const arcadeHtml = await readFile('dist/arcade/index.html', 'utf8');
+  assert.ok(arcadeHtml.includes('New in the Arcade'));
+  for(const entry of latest.slice(0,2)) assert.ok(arcadeHtml.includes(`href="/arcade/${entry.slug}/"`));
+  assert.ok(!arcadeHtml.includes('flagship-games'));
   assert.ok(!arcadeHtml.includes('data-recently-played'), 'Arcade private history is also absent from prerendered HTML');
   assert.deepEqual(discovery.getRecentlyPlayedArcadeEntries(['experience-shattered-foil','experience-yearglass-sanctuary']), [], 'experience-only history yields no section');
   const privacy = await readFile('dist/privacy/index.html', 'utf8');
