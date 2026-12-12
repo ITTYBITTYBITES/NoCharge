@@ -1,4 +1,4 @@
-import { ArcadeRecentlyPlayed } from '../components/HomeDiscovery';
+import { NewArcadeGames } from '../components/NewArcadeGames';
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
 import { useEffect, useMemo, useState } from 'react';
 import { AdSlot } from '../components/AdSlot';
@@ -13,7 +13,6 @@ import { getToolGroups, toolHubFaq } from '../content/toolDiscovery';
 import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
 import { useT } from '../i18n/useT';
 
-const FLAGSHIP_GAME_SLUGS = ['sudoku-9x9', 'nonogram', 'minesweeper', 'word-search', 'freecell'] as const;
 
 type SortOrder = 'featured' | 'newest' | 'title';
 
@@ -147,21 +146,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} />}
 
-      {section === 'arcade' && initialCategory === undefined && <ArcadeRecentlyPlayed />}
-
-      {section === 'arcade' && initialCategory === undefined && (
-        <section className="flagship-games" aria-labelledby="flagship-games-title">
-          <SectionHeading id="flagship-games-title" eyebrow="Curated collection" title="Flagship games">
-            Five deeper puzzles and classics to settle into. Explore the full library below.
-          </SectionHeading>
-          <div className="catalog-grid">
-            {FLAGSHIP_GAME_SLUGS.map((slug) => {
-              const entry = entries.find((item) => item.slug === slug);
-              return entry ? <ContentCard key={entry.id} entry={entry} /> : null;
-            })}
-          </div>
-        </section>
-      )}
+      {section === 'arcade' && initialCategory === undefined && <NewArcadeGames />}
 
       {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-categories-title">
         <SectionHeading id="tool-categories-title" eyebrow="Find the right tool" title="Explore tools by category">Choose a task, then open a tool to use it or copy its embed code.</SectionHeading>

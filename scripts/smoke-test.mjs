@@ -42,12 +42,13 @@ for (const [route, expectedTitle, indexable] of routes) {
 }
 
 const arcadeHub = await readFile(path.join(dist, 'arcade', 'index.html'), 'utf8');
-const flagship = arcadeHub.match(/<section class="flagship-games"[\s\S]*?<\/section>/u)?.[0];
-assert.ok(flagship, 'flagship shelf is prerendered on the arcade hub');
-for (const slug of ['sudoku-9x9', 'nonogram', 'minesweeper', 'word-search', 'freecell']) {
-  assert.ok(flagship.includes(`href="/arcade/${slug}/"`), `flagship links to canonical ${slug} route`);
+const newest = arcadeHub.match(/<section class="section-spacing arcade-new"[\s\S]*?<\/section>/u)?.[0];
+assert.ok(newest, 'new-release shelf is prerendered on the Arcade hub');
+for (const slug of ['mancala', 'slitherlink']) {
+  assert.ok(newest.includes(`href="/arcade/${slug}/"`), `new-release shelf links to canonical ${slug} route`);
 }
-assert.equal((flagship.match(/data-entry-slug=/gu) ?? []).length, 5, 'flagship shelf contains exactly five games');
+assert.equal((newest.match(/data-entry-slug=/gu) ?? []).length, 2, 'new-release shelf contains exactly two games');
+assert.ok(!arcadeHub.includes('flagship-games') && !arcadeHub.includes('data-recently-played'), 'retired shelves are absent');
 
 const home = await readFile(path.join(dist, 'index.html'), 'utf8');
 assert.ok(home.includes('<html lang="en" data-event="none" data-event-preference="auto">'), 'prerendered HTML remains event-neutral and deterministic');

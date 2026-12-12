@@ -1,4 +1,3 @@
-import { compareArcadeNewest } from '../content/arcadeDiscovery';
 import { HomeHighlights } from '../components/HomeDiscovery';
 import { Link } from 'react-router';
 import { ContentCard } from '../components/ContentCard';
@@ -82,15 +81,6 @@ export function HomePage() {
         <HeroArtwork />
       </section>
 
-      <section className="section-spacing home-new-arcade" aria-labelledby="new-arcade-title">
-        <SectionHeading id="new-arcade-title" eyebrow="Fresh play" title="New in the Arcade" aside={<TextLink to="/arcade/">Browse all games</TextLink>}>
-          The latest additions, ready to play on mobile or desktop.
-        </SectionHeading>
-        <div className="home-new-arcade__grid">{[...getPublishedBySection('arcade')].sort(compareArcadeNewest).slice(0, 2).map(entry => <div key={entry.id}>
-          <ContentCard entry={entry} />
-          <TextLink to={`/arcade/${entry.slug}/`}>Play {entry.title}</TextLink>
-        </div>)}</div>
-      </section>
       <HomeHighlights />
 
       <section className="home-destinations section-spacing" id="destinations" aria-labelledby="destinations-title">

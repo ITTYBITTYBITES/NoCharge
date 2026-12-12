@@ -31,9 +31,14 @@ try {
   for(const width of [320,1440]) {
     const dc=await context({viewport:{width,height:900}}),dp=await dc.newPage();
     await dp.goto(`${origin}/`);await hydrated(dp);
-    const feature=dp.locator('.home-new-arcade');
+    assert.equal(await dp.locator('.arcade-new').count(),0,'Homepage has no new-release shelf');
+    await layout(dp,`home-${width}`);
+    await dp.goto(`${origin}/arcade/`);await hydrated(dp);
+    const feature=dp.locator('.arcade-new');
     assert.deepEqual(await feature.locator('[data-entry-slug]').evaluateAll(ns=>ns.map(n=>n.dataset.entrySlug)),['mancala','slitherlink']);
-    await layout(dp,`new-home-${width}`);
+    assert.equal(await dp.locator('.flagship-games,[data-recently-played]').count(),0);
+    await feature.getByRole('link',{name:'Play Mancala',exact:true}).click();
+    await dp.waitForURL(url=>url.pathname==='/arcade/mancala/');
     await dp.goto(`${origin}/arcade/`);await hydrated(dp);
     const sort=dp.getByRole('combobox',{name:'Sort entries',exact:true});
     assert.equal(await sort.inputValue(),'newest');
@@ -72,20 +77,13 @@ try {
   await p.goto(`${origin}/experiences/barn-road-chronicles/`);
   await p.locator('#btn-name-default').click();
   assert.equal((await ids(p))[0], 'experience-barn-road-chronicles');
-  await p.goto(`${origin}/arcade/`); await p.locator('[data-recently-played]').waitFor();
-  assert.equal(await p.locator('.home-recent__list li').count(), 1);
-  await p.reload(); await p.locator('[data-recently-played]').waitFor();
-  assert.equal(await p.locator('.home-recent__list li').count(), 1);
-  await p.getByRole('link', { name: 'Open Tic-Tac-Toe', exact: true }).click();
-  await p.waitForURL(url => url.pathname === '/arcade/tic-tac-toe/');
-  assert.equal((await ids(p))[0], 'experience-barn-road-chronicles', 'a return link opens the canonical page without claiming play or a restored save');
-  await p.goto(`${origin}/arcade/`); await p.locator('[data-recently-played]').waitFor();
-  const second = await c.newPage(); await second.goto(`${origin}/arcade/`); await second.locator('[data-recently-played]').waitFor();
   const saved = await p.evaluate(() => ({ brc: localStorage.getItem('brc_act1_state'), theme: localStorage.getItem('nocharge-theme') }));
-  await p.getByRole('button', { name: 'Clear recently played', exact: true }).focus();
-  await p.keyboard.press('Enter');
-  await second.waitForFunction(() => !document.querySelector('[data-recently-played]'));
-  assert.deepEqual(await ids(p), []);
+  const priorIds=await ids(p);
+  await p.goto(`${origin}/arcade/`);await hydrated(p);
+  assert.equal(await p.locator('[data-recently-played],.flagship-games').count(),0,'Mixed history cannot revive retired shelves');
+  await p.reload();await hydrated(p);
+  assert.equal(await p.locator('[data-recently-played]').count(),0);
+  assert.deepEqual(await ids(p),priorIds,'Removing the shelf does not delete stored history');
   assert.deepEqual(await p.evaluate(() => ({ brc: localStorage.getItem('brc_act1_state'), theme: localStorage.getItem('nocharge-theme') })), saved);
   await c.close();
 
@@ -95,7 +93,7 @@ try {
   const ep=await experienceOnly.newPage();await ep.goto(`${origin}/arcade/`);await hydrated(ep);
   assert.equal(await ep.locator('[data-recently-played]').count(),0);
   await ep.goto(`${origin}/arcade/categories/puzzle/`);await hydrated(ep);
-  assert.equal(await ep.locator('[data-recently-played]').count(),0,'Only the main Arcade landing mounts return links');
+  assert.equal(await ep.locator('[data-recently-played]').count(),0,'Category pages have no return-link shelf');
   await experienceOnly.close();
 
   // All eight locales, both base themes, three widths: history and features fit/read correctly.
@@ -111,10 +109,11 @@ try {
     assert.equal(await p.locator('[data-recently-played]').count(),0,'Homepage never shows private return links');
     assert.equal(await p.locator('[data-editorial-features] article').count(),3);
     await layout(p,`home/${locale}/${theme}/${width}`);
-    await p.goto(`${origin}/arcade/`); await p.locator('.home-recent__list li').first().waitFor();
+    await p.goto(`${origin}/arcade/`); await p.locator('.arcade-new').waitFor();
     await p.waitForFunction(locale => document.documentElement.lang === locale, locale);
-    assert.equal(await p.locator('.home-recent__list li').count(), 3);
-    assert.ok((await p.locator('.home-recent__list a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')))).every(href=>href.startsWith('/arcade/')),'No Experience return links');
+    assert.equal(await p.locator('[data-recently-played],.flagship-games').count(),0);
+    assert.equal(await p.locator('.arcade-new [data-entry-slug]').count(),2);
+    assert.ok((await p.locator('.arcade-new .catalog-card a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')))).every(href=>href.startsWith('/arcade/')),'No Experience return links');
     await layout(p, `${locale}/${theme}/${width}`);
     await c.close();
   }
@@ -133,7 +132,7 @@ try {
       await p.goto(`${origin}/?previewEvent=${event.id}`); await hydrated(p);
       assert.equal(await p.locator('[data-recently-played]').count(),0);
       await layout(p,`home/${theme}/${event.id}`);
-      await p.goto(`${origin}/arcade/?previewEvent=${event.id}`); await p.locator('.home-recent__list li').first().waitFor();
+      await p.goto(`${origin}/arcade/?previewEvent=${event.id}`); await p.locator('.arcade-new').waitFor();
       await p.waitForFunction(id => document.documentElement.dataset.event === id, event.id);
       await layout(p, `${theme}/${event.id}`);
     }
@@ -150,5 +149,5 @@ try {
   assert.equal(await b.locator('[data-recently-played]').count(),0);
   await blocked.close();
   assert.deepEqual(errors, []);
-  console.log(`Home discovery browser checks passed: ${visits} locale/theme/width/season visits, actual entry/start versus view, MRU order, reload, cross-tab clear, save preservation, blocked storage, unchanged 4.5:1 contrast and no overflow.`);
+  console.log(`Home discovery browser checks passed: ${visits} locale/theme/width/season visits, actual entry/start versus view, history isolation, reload, removed shelves, save preservation, blocked storage, unchanged 4.5:1 contrast and no overflow.`);
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }

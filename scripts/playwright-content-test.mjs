@@ -563,7 +563,7 @@ try {
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
         const arcadeDirectoryCards = page.locator('.catalog-directory .catalog-card');
         await arcadeDirectoryCards.first().waitFor({ state: 'visible' });
-        assert.equal(await arcadeDirectoryCards.count(), 32, 'the Arcade directory retains thirty games and adds Mancala and Slitherlink, separate from five flagship cards');
+        assert.equal(await arcadeDirectoryCards.count(), 32, 'the Arcade directory retains thirty games and adds Mancala and Slitherlink, separate from two new-release cards');
         await page.locator('select[aria-label="Filter by category"]').selectOption({ label: 'Puzzle' });
         assert.equal(await arcadeDirectoryCards.count(), 3, 'Puzzle filter returns Pattern Pairs, Lights Out, and Twenty Forty-Eight');
         assert.ok((await arcadeDirectoryCards.locator('h3').allInnerTexts()).some((title) => title.includes('Lights Out')), 'category filter includes a rebuilt logic game');
