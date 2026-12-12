@@ -35,7 +35,7 @@
     "test:experience-shop-browser": "npm run test:migrated-experiences-browser && node scripts/playwright-experience-shop-test.mjs",
     "test:printables-pagination-browser": "node scripts/playwright-printables-pagination-test.mjs",
     "test:printable-instruction-browser": "node scripts/playwright-printable-instruction-test.mjs",
-    "test:printables-browser": "npm run test:printable-instruction-browser && npm run test:printables-pagination-browser && node scripts/playwright-printables-test.mjs && npm run test:teacher-printables-browser && npm run test:logic-printables-browser && npm run test:empty-category-printables-browser",
+    "test:printables-browser": "npm run test:control-readiness-browser && npm run test:printable-instruction-browser && npm run test:printables-pagination-browser && node scripts/playwright-printables-test.mjs && npm run test:teacher-printables-browser && npm run test:logic-printables-browser && npm run test:empty-category-printables-browser",
     "test:content-browser": "npm run test:arcade-audit-browser && npm run test:immersive-browser && npm run test:home-discovery-browser && npm run test:spatial-puzzles-browser && node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:arcade-fullscreen-browser && npm run test:ads-placement-browser && npm run test:analytics-browser && npm run test:experience-shop-browser && npm run test:embed-support-browser && npm run test:printables-browser && npm run test:i18n-browser && npm run test:coos-merch-browser && npm run test:website-resources-browser",
     "test:playwright": "node scripts/playwright-holiday-test.mjs",
     "test:theme-state-browser": "node scripts/playwright-theme-state-test.mjs",
@@ -59,7 +59,8 @@
     "test:empty-category-printables": "node scripts/empty-category-printables-test.mjs",
     "test:empty-category-printables-browser": "node scripts/playwright-empty-category-printables-test.mjs",
     "test:arcade-audit": "node scripts/arcade-audit-test.mjs",
-    "test:arcade-audit-browser": "node scripts/playwright-arcade-audit-test.mjs"
+    "test:arcade-audit-browser": "node scripts/playwright-arcade-audit-test.mjs",
+    "test:control-readiness-browser": "node scripts/playwright-control-readiness-test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

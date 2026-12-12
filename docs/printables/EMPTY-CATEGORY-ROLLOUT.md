@@ -79,3 +79,7 @@ Ten fixed original instances follow plan slots P04-01–P04-10: five three-item 
 - 120 representative PDFs from the 64-sheet batch were checked for text outside physical page bounds. Raster review covered inequality/crossword grids, handwriting, coordinate axes, monthly calendar, comic panels, cooperative map and the eight-player bracket. Generated review files stay ignored.
 - No additional public topic hubs are indexed: all 60 topics are available in existing discovery filters, while only ten complete teacher hubs remain routed. No empty/thin hub publication.
 - Existing legacy and teacher suites remain mandatory in the final full PR verification. See `docs/ARCADE-PLAYABILITY-AUDIT.md` for the additional user-authorized game review.
+
+## Full-CI follow-up: control readiness
+
+The first full run exposed lost clicks on prerendered answer/theme controls before hydration or saved-preference initialization completed. Printable paper/key/print controls now remain disabled until their component effect has run. Header preference controls remain disabled until the providers commit their initial saved preferences; initial rendering stays SSR-compatible. No storage keys, bootstrap palette logic or assertion thresholds changed. A browser regression holds JavaScript delivery, verifies the SSR disabled state, releases it and checks that the first key/theme/seasonal interactions work. No-JavaScript visitors retain readable printable paper and browser-native printing. The 191-sheet/382-PDF teacher regression passed locally after this fix.

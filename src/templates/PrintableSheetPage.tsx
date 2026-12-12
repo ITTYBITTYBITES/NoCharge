@@ -1,6 +1,6 @@
 import { PrintableActivityLayout } from '../components/PrintableActivityLayout';
 import { PrintableClockModel } from '../components/PrintableClockModel';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
@@ -677,6 +677,8 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
 }
 
 export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem }) {
+  const [controlsReady, setControlsReady] = useState(false);
+  useEffect(() => setControlsReady(true), []);
   const [paperSize, setPaperSize] = useState<PrintablePaperSize>('letter');
   const [showAnswerKey, setShowAnswerKey] = useState(false);
   const [foundWords, setFoundWords] = useState<ReadonlySet<string>>(() => new Set());
@@ -711,7 +713,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
       <div className="printable-page-tools" data-print-controls role="group" aria-label="Printable page controls">
         <label className="printable-paper-select">
           <span>Paper size</span>
-          <select aria-label="Paper size" value={paperSize} onChange={(event) => setPaperSize(event.target.value as PrintablePaperSize)}>
+          <select aria-label="Paper size" disabled={!controlsReady} value={paperSize} onChange={(event) => setPaperSize(event.target.value as PrintablePaperSize)}>
             {entry.paperSizes.map((size) => <option key={size} value={size}>{paperLabel(size)}</option>)}
           </select>
         </label>
@@ -719,6 +721,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
           <button
             className="button button--secondary"
             type="button"
+            disabled={!controlsReady}
             aria-expanded={showAnswerKey}
             aria-controls="printable-answer-key"
             onClick={() => setShowAnswerKey((visible) => !visible)}
@@ -726,7 +729,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
             {showAnswerKey ? 'Hide answer key' : 'Show answer key'}
           </button>
         )}
-        <button className="button button--primary" type="button" onClick={() => window.print()}>Print or save as PDF</button>
+        <button className="button button--primary" type="button" disabled={!controlsReady} onClick={() => window.print()}>Print or save as PDF</button>
         <p className="printable-controls-note" aria-live="polite">
           {entry.sheetType === 'word-search' ? `${wordSearchProgress} ` : ''}
           {paperLabel(paperSize)} selected. Preview before printing.

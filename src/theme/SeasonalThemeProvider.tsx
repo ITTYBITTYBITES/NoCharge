@@ -10,6 +10,7 @@ import type { HolidayEvent, SeasonalPreference } from './holidayCalendar';
 const STORAGE_KEY = 'nocharge-seasonal-mode';
 
 type SeasonalThemeContextValue = Readonly<{
+  ready: boolean;
   preference: SeasonalPreference;
   activeEvent: HolidayEvent | null;
   isPreview: boolean;
@@ -77,6 +78,7 @@ function readInitialState(): SeasonalState {
 export function SeasonalThemeProvider({ children }: PropsWithChildren) {
   // Server rendering starts neutral (`data-event="none"`); the head bootstrap
   // resolves the client date before styles paint. This state hydrates identically.
+  const [ready, setReady] = useState(false);
   const [state, setState] = useState<SeasonalState>(INITIAL_STATE);
 
   const setPreference = useCallback((preference: SeasonalPreference) => {
@@ -99,7 +101,7 @@ export function SeasonalThemeProvider({ children }: PropsWithChildren) {
 
   useEffect(() => {
     const initial = readInitialState();
-    startTransition(() => setState(initial));
+    startTransition(() => { setState(initial); setReady(true); });
     applyRootState(initial);
 
     const onStorage = (event: StorageEvent) => {
@@ -142,11 +144,12 @@ export function SeasonalThemeProvider({ children }: PropsWithChildren) {
   }, []);
 
   const value = useMemo<SeasonalThemeContextValue>(() => ({
+    ready,
     preference: state.preference,
     activeEvent: state.activeEvent ? findHolidayEvent(state.activeEvent.id, holidayCalendar) : null,
     isPreview: state.isPreview,
     setPreference,
-  }), [state, setPreference]);
+  }), [ready, state, setPreference]);
 
   return <SeasonalThemeContext.Provider value={value}>{children}</SeasonalThemeContext.Provider>;
 }

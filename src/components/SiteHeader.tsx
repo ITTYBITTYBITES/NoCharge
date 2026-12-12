@@ -28,7 +28,7 @@ function NavigationLinks({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function ThemeControl() {
-  const { preference, setPreference } = useTheme();
+  const { ready, preference, setPreference } = useTheme();
   const { t } = useT();
   const label = t(`theme.option.${preference}`);
   const Icon = preference === 'system' ? SystemThemeIcon : preference === 'light' ? LightThemeIcon : DarkThemeIcon;
@@ -38,6 +38,7 @@ function ThemeControl() {
       <Icon className="theme-control__icon" />
       <span className="theme-control__value" aria-hidden="true">{label}</span>
       <select
+        disabled={!ready}
         aria-label={t('theme.label')}
         aria-describedby="theme-control-help"
         value={preference}
@@ -53,7 +54,7 @@ function ThemeControl() {
 }
 
 function SeasonalControl() {
-  const { preference, activeEvent, isPreview, setPreference } = useSeasonalTheme();
+  const { ready, preference, activeEvent, isPreview, setPreference } = useSeasonalTheme();
   const { t } = useT();
   const label = activeEvent?.label ?? t(preference === 'auto' ? 'seasonal.value.auto' : 'seasonal.value.standard');
   const title = activeEvent
@@ -68,6 +69,7 @@ function SeasonalControl() {
       <span className="seasonal-control__mark" aria-hidden="true" />
       <span className="seasonal-control__value" aria-hidden="true">{label}</span>
       <select
+        disabled={!ready}
         aria-label={t('seasonal.label')}
         aria-describedby="seasonal-control-help seasonal-control-status"
         value={preference}
