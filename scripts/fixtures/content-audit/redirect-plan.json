@@ -11,9 +11,9 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 399,
+    "publishedDetailRoutes": 401,
     "publishedCounts": {
-      "arcade": 30,
+      "arcade": 32,
       "experiences": 7,
       "tools": 23,
       "guides": 11,
@@ -32,6 +32,8 @@
       "word-loom",
       "warehouse-push",
       "pipe-connect",
+      "mancala",
+      "slitherlink",
       "beacon-lattice",
       "checkers",
       "color-flip",
@@ -428,8 +430,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 722,
-    "canonicalSitemapUrls": 696,
+    "prerenderedPages": 724,
+    "canonicalSitemapUrls": 698,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

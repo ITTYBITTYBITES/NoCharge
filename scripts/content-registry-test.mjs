@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 745, 'sitemap retains existing routes and adds 74 printable sheets');
+  assert.equal(sitemapPaths.length, 747, 'sitemap retains existing routes and adds two batch-one Arcade games');
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {

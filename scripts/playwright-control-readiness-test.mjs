@@ -23,6 +23,17 @@ try {
   assert.equal(await key.getAttribute('aria-expanded'),'true');
   await theme.selectOption('system');assert.equal(await page.evaluate(()=>localStorage.getItem('nocharge-theme')),'system');
   await seasonal.selectOption('standard');assert.equal(await page.evaluate(()=>localStorage.getItem('nocharge-seasonal-mode')),'standard');
+  // The printable hub must not silently drop its first topic selection either.
+  const hubContext=await browser.newContext({viewport:{width:320,height:800}});
+  let releaseHub;const hubHeld=new Promise(resolve=>{releaseHub=resolve;});
+  await hubContext.route('**/*.js',async route=>{await hubHeld;return new URL(route.request().url()).hostname==='localhost'?route.continue():route.abort();});
+  try {
+    const hub=await hubContext.newPage();await hub.goto('http://localhost:4197/printables/',{waitUntil:'commit'});
+    const topic=hub.getByRole('button',{name:'Number Sense & Place Value (20)',exact:true});await topic.waitFor();
+    assert.equal(await topic.isDisabled(),true,'SSR topic filter cannot accept a lost first tap');
+    releaseHub();await topic.click();
+    await hub.locator('[data-printable-catalog="filter-number-sense"]').getByRole('status').filter({hasText:'Showing 1–12 of 20 sheets'}).waitFor();
+  } finally {releaseHub();await hubContext.close();}
   assert.deepEqual(errors,[]);
   const noJS=await browser.newContext({javaScriptEnabled:false});const staticPage=await noJS.newPage();
   await staticPage.goto('http://localhost:4197/printables/count-and-compare-small-collections/');

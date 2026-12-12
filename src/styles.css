@@ -3928,3 +3928,29 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .coos-merch-collection figcaption { margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
 
 .coos-merch-page section > p { max-width: 76ch; }
+
+/* Pocket Arcade batch: original CSS/vector boards; no external image requests. */
+.batch-one-game { container-type: inline-size; }
+.mancala-table { display:grid; grid-template-columns:36px minmax(0,1fr) 36px; grid-template-rows:1fr 1fr; gap:10px 6px; padding:16px 6px; border:3px solid #704021; border-radius:30px; background:repeating-linear-gradient(7deg,#ead0a5 0 8px,#e6c79a 9px 11px); color:#302012; box-shadow:inset 0 2px 6px #70402166; }
+.mancala-row { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
+.row-two { grid-column:2;grid-row:1; }.row-one {grid-column:2;grid-row:2;}
+.mancala-pit { position:relative; min-width:0; min-height:66px; padding:3px 0; border:2px solid #704021; border-radius:45%; background:#fff2d8; color:#302012; box-shadow:inset 0 3px 5px #70402155; cursor:pointer; }
+.mancala-pit:disabled { opacity:1;cursor:default; }.mancala-pit:not(:disabled) { outline:2px solid #176d63; outline-offset:1px; }.mancala-pit:focus-visible { outline:3px solid #111;outline-offset:3px; }.mancala-pit.is-last { background:#fce79b; }
+.mancala-stones { display:flex;flex-wrap:wrap;justify-content:center;align-content:center;min-height:32px;gap:2px;padding:2px; }.mancala-stones i { width:7px;height:9px;border-radius:60%;background:#176d63;box-shadow:inset 1px 1px 1px #ffffff88;animation:stone-arrive .2s ease-out; }.mancala-stones i:nth-child(3n) {background:#a63532;}.mancala-stones i:nth-child(3n + 1){background:#285b95;}
+.mancala-store { grid-row:1/3;display:flex;flex-direction:column;justify-content:center;align-items:center;border:2px solid #704021;border-radius:24px;background:#fff2d8; }.store-two{grid-column:1;}.store-one{grid-column:3;}.mancala-store strong{font-size:1.35rem;}
+.pocket-loop {position:relative;width:calc(100% - 48px);max-width:420px;aspect-ratio:3/2;margin:38px 24px 44px;color:var(--text-primary);}
+.loop-dot {position:absolute;width:8px;height:8px;background:currentColor;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;}.loop-clue{position:absolute;transform:translate(-50%,-50%);font-size:1.5rem;}.loop-clue.is-over{text-decoration:underline double;}
+.loop-edge {position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;}.loop-edge.is-horizontal{width:28%;height:44px;}.loop-edge.is-vertical{height:40%;width:44px;}.loop-edge span{display:block;font-size:1.7rem;}.loop-edge.mark-0 span{background:currentColor;opacity:.25;}.loop-edge.is-horizontal span{width:100%;height:3px;}.loop-edge.is-vertical span{width:3px;height:100%;}.loop-edge.mark-1 span{background:currentColor;border-radius:4px;animation:stone-arrive .15s ease-out;}.loop-edge.mark-2 span{width:auto;height:auto;}.loop-edge:disabled{opacity:1;cursor:default;}.loop-edge:focus-visible{outline:3px solid currentColor;outline-offset:1px;}.pocket-loop.is-solved{outline:3px double currentColor;outline-offset:24px;}
+@keyframes stone-arrive {from{transform:scale(.7)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.mancala-stones i,.loop-edge.mark-1 span{animation:none;}}
+/* On narrow stages use a vertical sowing circuit, not six tiny tap targets. */
+.mancala-narrow-help {display:none;}
+@container (max-width:420px) {
+ .mancala-wide-help {display:none;}.mancala-narrow-help {display:inline;}
+ .mancala-table {grid-template-columns:1fr 1fr;grid-template-rows:44px auto 44px;padding:12px;gap:8px 16px;max-width:300px;margin-inline:auto;}
+ .mancala-row {grid-template-columns:1fr;gap:6px;}
+ .row-one {grid-column:1;grid-row:2;}.row-two {grid-column:2;grid-row:2;}
+ .mancala-pit {min-height:46px;display:flex;align-items:center;justify-content:space-around;padding:4px 8px;border-radius:40%;}
+ .mancala-stones {max-width:54px;min-height:26px;}.mancala-store {grid-column:1/3;grid-row:auto;flex-direction:row;gap:14px;}
+ .store-two {grid-row:1;}.store-one {grid-row:3;}
+}
