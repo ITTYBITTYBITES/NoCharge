@@ -161,7 +161,7 @@ equal(rushResult.state.rowsAdded, 1, 'Word Tile Rush raises the grid after an ac
 
 assertValidContentRegistry(contentRegistry);
 equal(contentRegistry.length, getPublishedEntries().length, 'all current registry entries are published');
-const expectedCounts = { arcade: 30, experiences: 7, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length, printables: 254 } as const;
+const expectedCounts = { arcade: 30, experiences: 7, tools: contentRegistry.filter(entry => entry.section === 'tools' && entry.status === 'published').length, guides: contentRegistry.filter(entry => entry.section === 'guides' && entry.status === 'published').length, printables: 328 } as const;
 for (const [section, expected] of Object.entries(expectedCounts) as [keyof typeof expectedCounts, number][]) {
   equal(getPublishedBySection(section).length, expected, `${section} has the expected published entry count`);
 }
@@ -567,7 +567,7 @@ console.log('Content registry tests passed (publication gates, unique word count
 
 // Every added sheet has distinct content, validated answers, and the shared print contract.
 const authoredSheets = publishedPrintables.filter((entry) => entry.kind === 'printable' && entry.sheetData);
-equal(authoredSheets.length, 239, '48 existing authored sheets plus 191 new teacher worksheets');
+equal(authoredSheets.length, 313, '48 original authored sheets, 191 teacher worksheets and 74 empty-category sheets');
 const newSudokuLayouts = authoredSheets.flatMap((entry) => entry.kind === 'printable' && entry.sheetType === 'mini-sudoku' && entry.sheetData?.grid
   ? [entry.sheetData.grid.flat().map((cell) => cell ? '1' : '0').join('')] : []);
 equal(new Set(newSudokuLayouts).size, 8, 'new Sudoku sheets have distinct clue layouts, not only renamed digits');

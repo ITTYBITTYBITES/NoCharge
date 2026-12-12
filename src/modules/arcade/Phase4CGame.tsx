@@ -178,15 +178,12 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
 
   useEffect(() => {
     if (game !== 'word-tile-rush' || !started || !model.startedClock || paused || model.complete) return undefined;
-    const timer = window.setInterval(() => {
-      const result = phase4cTransition(game, model, { type: 'tick' });
-      setModel(result.state);
-      if (result.message) setStatus({ key: 'p4c.engineMessage', vars: { message: result.message } });
-      if (result.breakpoint && result.outcome) setPendingBreak({ outcome: result.outcome, round: 1, breakpoint: result.breakpoint });
-    }, 1_000);
+    // Use the latest action handler without rearming the clock on every tile
+    // selection or cleared path. Otherwise rapid input can freeze time at 90s.
+    const timer = window.setInterval(() => actRef.current({ type: 'tick' }), 1_000);
     timerRef.current = timer;
     return () => { window.clearInterval(timer); if (timerRef.current === timer) timerRef.current = null; };
-  }, [game, model, started, paused]);
+  }, [game, model.startedClock, model.complete, started, paused]);
 
   useEffect(() => {
     if (game !== 'nonogram') return;

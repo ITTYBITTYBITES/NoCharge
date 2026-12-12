@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchDate": "2026-12-09",
-  "status": "teacher-batch-implemented-remainder-production-backlog",
+  "status": "teacher-batch-and-empty-category-starters-implemented-remainder-backlog",
   "targetLeafCategories": 60,
   "targetActivitiesPerLeaf": 20,
   "targetActivities": 1200,
@@ -961,7 +961,7 @@
       "keywordHypothesis": "free printable logic grid puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P04-01",
@@ -973,7 +973,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-02",
@@ -985,7 +985,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-03",
@@ -997,7 +997,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-04",
@@ -1009,7 +1009,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-05",
@@ -1021,7 +1021,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-06",
@@ -1033,7 +1033,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-07",
@@ -1045,7 +1045,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-08",
@@ -1057,7 +1057,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-09",
@@ -1069,7 +1069,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-10",
@@ -1081,7 +1081,7 @@
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-11",
@@ -1227,7 +1227,7 @@
       "keywordHypothesis": "free printable kakuro",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P05-01",
@@ -1239,7 +1239,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-02",
@@ -1251,7 +1251,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-03",
@@ -1493,7 +1493,7 @@
       "keywordHypothesis": "free printable futoshiki",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P06-01",
@@ -1505,7 +1505,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-02",
@@ -1517,7 +1517,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-03",
@@ -1759,7 +1759,7 @@
       "keywordHypothesis": "free printable binary logic puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P07-01",
@@ -1771,7 +1771,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-02",
@@ -1783,7 +1783,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-03",
@@ -2025,7 +2025,7 @@
       "keywordHypothesis": "free printable bridges puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P08-01",
@@ -2037,7 +2037,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-02",
@@ -2049,7 +2049,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-03",
@@ -2291,7 +2291,7 @@
       "keywordHypothesis": "free printable loop puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P09-01",
@@ -2303,7 +2303,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-02",
@@ -2315,7 +2315,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-03",
@@ -2557,7 +2557,7 @@
       "keywordHypothesis": "free printable number path puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P10-01",
@@ -2569,7 +2569,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-02",
@@ -2581,7 +2581,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-03",
@@ -3091,7 +3091,7 @@
       "keywordHypothesis": "free printable crosswords",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W02-01",
@@ -3103,7 +3103,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-02",
@@ -3115,7 +3115,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-03",
@@ -3358,7 +3358,7 @@
       "keywordHypothesis": "free printable word ladders",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W03-01",
@@ -3370,7 +3370,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-02",
@@ -3382,7 +3382,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-03",
@@ -3624,7 +3624,7 @@
       "keywordHypothesis": "free printable anagrams & word scrambles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W04-01",
@@ -3636,7 +3636,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-02",
@@ -3648,7 +3648,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-03",
@@ -4158,7 +4158,7 @@
       "keywordHypothesis": "free printable vocabulary builders",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W06-01",
@@ -4170,7 +4170,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-02",
@@ -4182,7 +4182,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-03",
@@ -4425,7 +4425,7 @@
       "keywordHypothesis": "free printable creative writing prompts",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W07-01",
@@ -4437,7 +4437,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-02",
@@ -4449,7 +4449,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-03",
@@ -4959,7 +4959,7 @@
       "keywordHypothesis": "free printable language & conversation games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W09-01",
@@ -4971,7 +4971,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-02",
@@ -4983,7 +4983,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-03",
@@ -8165,7 +8165,7 @@
       "keywordHypothesis": "free printable daily planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O01-01",
@@ -8177,7 +8177,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-02",
@@ -8189,7 +8189,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-03",
@@ -8432,7 +8432,7 @@
       "keywordHypothesis": "free printable weekly planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O02-01",
@@ -8444,7 +8444,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-02",
@@ -8456,7 +8456,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-03",
@@ -8699,7 +8699,7 @@
       "keywordHypothesis": "free printable monthly planners & calendars",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O03-01",
@@ -8711,7 +8711,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-02",
@@ -8723,7 +8723,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-03",
@@ -8966,7 +8966,7 @@
       "keywordHypothesis": "free printable project planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O04-01",
@@ -8978,7 +8978,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-02",
@@ -8990,7 +8990,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-03",
@@ -9501,7 +9501,7 @@
       "keywordHypothesis": "free printable study & assignment planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O06-01",
@@ -9513,7 +9513,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-02",
@@ -9525,7 +9525,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-03",
@@ -9768,7 +9768,7 @@
       "keywordHypothesis": "free printable practice & skill logs",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O07-01",
@@ -9780,7 +9780,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-02",
@@ -9792,7 +9792,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-03",
@@ -10034,7 +10034,7 @@
       "keywordHypothesis": "free printable household checklists",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O08-01",
@@ -10046,7 +10046,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-02",
@@ -10058,7 +10058,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-03",
@@ -10301,7 +10301,7 @@
       "keywordHypothesis": "free printable event & gathering planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O09-01",
@@ -10313,7 +10313,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-02",
@@ -10325,7 +10325,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-03",
@@ -10569,7 +10569,7 @@
       "keywordHypothesis": "free printable reflection journals",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "O10-01",
@@ -10581,7 +10581,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-02",
@@ -10593,7 +10593,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-03",
@@ -10836,7 +10836,7 @@
       "keywordHypothesis": "free printable graph & coordinate paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "A01-01",
@@ -10848,7 +10848,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-02",
@@ -10860,7 +10860,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-03",
@@ -11103,7 +11103,7 @@
       "keywordHypothesis": "free printable dot grid paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "A02-01",
@@ -11115,7 +11115,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-02",
@@ -11127,7 +11127,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-03",
@@ -11370,7 +11370,7 @@
       "keywordHypothesis": "free printable lined & note paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "A03-01",
@@ -11382,7 +11382,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-02",
@@ -11394,7 +11394,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-03",
@@ -11638,7 +11638,7 @@
       "keywordHypothesis": "free printable handwriting practice paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "A04-01",
@@ -11650,7 +11650,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-02",
@@ -11662,7 +11662,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-03",
@@ -12442,7 +12442,7 @@
       "keywordHypothesis": "free printable storyboard templates",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "A07-01",
@@ -12454,7 +12454,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-02",
@@ -12466,7 +12466,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-03",
@@ -12710,7 +12710,7 @@
       "keywordHypothesis": "free printable comic strip templates",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "A08-01",
@@ -12722,7 +12722,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-02",
@@ -12734,7 +12734,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-03",
@@ -14848,7 +14848,7 @@
       "keywordHypothesis": "free printable tournament brackets",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T06-01",
@@ -14860,7 +14860,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-02",
@@ -14872,7 +14872,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-03",
@@ -15115,7 +15115,7 @@
       "keywordHypothesis": "free printable round robin schedules",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T07-01",
@@ -15127,7 +15127,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-02",
@@ -15139,7 +15139,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-03",
@@ -15383,7 +15383,7 @@
       "keywordHypothesis": "free printable dice & roll-and-write games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T08-01",
@@ -15395,7 +15395,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-02",
@@ -15407,7 +15407,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-03",
@@ -15651,7 +15651,7 @@
       "keywordHypothesis": "free printable cooperative paper games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T09-01",
@@ -15663,7 +15663,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-02",
@@ -15675,7 +15675,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-03",
@@ -15918,7 +15918,7 @@
       "keywordHypothesis": "free printable make your own tabletop games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T10-01",
@@ -15930,7 +15930,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-02",
@@ -15942,7 +15942,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-03",

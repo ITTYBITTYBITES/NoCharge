@@ -1,3 +1,5 @@
+import { emptyCategoryPrintables } from './empty-category-printables';
+import { logicPrintables } from './logic-printables';
 import { teacherPrintables } from './teacher-printables';
 import { expandedPrintables } from './printable-expansion';
 import type { PrintableItem } from './schemas';
@@ -6,6 +8,8 @@ const PUBLISHED_ON = '2026-12-08';
 
 /** Printable records describe local, HTML/SVG sheets; nothing is uploaded or generated on a server. */
 export const printableEntries: readonly PrintableItem[] = [
+  ...emptyCategoryPrintables,
+  ...logicPrintables,
   ...expandedPrintables,
   ...teacherPrintables,
   {

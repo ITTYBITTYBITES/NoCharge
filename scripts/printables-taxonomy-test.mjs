@@ -9,7 +9,7 @@ try {
   const { getPrintableCategories } = await server.ssrLoadModule('/src/content/printableDiscovery.ts');
   assert.deepEqual(plannedPrintableLeaves, plan.categories.map(({ id, collection, slug, name, audiences, teacherFocused }) => ({ id, collection, slug, name, audiences, teacherFocused })));
   const published = getPublishedBySection('printables');
-  assert.equal(published.length, 254, 'Teacher batch adds 191 pages');
+  assert.equal(published.length, 328, 'Teacher batch plus 74 empty-category activities');
   assert.equal(getPrintableCategories().length, 6, 'Legacy discovery must remain intact');
   for (const entry of published.filter(entry => !entry.leafId)) {
     const mapping = plan.existingContentMap.find(e => e.slug === entry.slug);
@@ -21,11 +21,12 @@ try {
   }
   const { getAvailablePrintableTopics, getPublishedPrintableTopics } = await server.ssrLoadModule('/src/content/printableTopics.ts');
   const topics = getAvailablePrintableTopics();
-  assert.equal(topics.flatMap(topic => topic.entries).length, 253);
+  assert.equal(topics.flatMap(topic => topic.entries).length, 327);
   assert.equal(getPublishedPrintableTopics().length, 10);
   assert.ok(getPublishedPrintableTopics().every(topic => topic.entries.length === 20));
+  assert.equal(topics.length, 60, 'All planned non-coloring topics now have published activities');
   assert.ok(topics.every(topic => topic.entries.length > 0));
-  assert.equal(new Set(topics.flatMap(topic => topic.entries.map(entry => entry.id))).size, 253);
+  assert.equal(new Set(topics.flatMap(topic => topic.entries.map(entry => entry.id))).size, 327);
   assert.equal(getAvailablePrintableTopics('Nonexistent collection').length, 0);
   for (const category of getPrintableCategories()) {
     assert.ok(getAvailablePrintableTopics(category.name).every(topic => topic.entries.every(entry => entry.category === category.name)));

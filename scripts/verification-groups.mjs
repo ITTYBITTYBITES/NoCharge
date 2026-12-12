@@ -7,6 +7,7 @@ export const verificationGroups = {
     'npm run test:content', 'npm run test:assets',
   ],
   core: [
+    'npm run test:arcade-audit-browser',
     'npm run test:immersive-browser',
     'npm run test:ambient-mixer-browser', 'npm run test:assets-browser',
     'npm run test:home-discovery-browser', 'npm run test:spatial-puzzles-browser',

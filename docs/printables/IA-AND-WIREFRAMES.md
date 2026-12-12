@@ -2,6 +2,8 @@
 
 Research snapshot: 2026-12-09. Status: ten teacher categories implemented; remaining categories are a production plan, not a claim of 1,200 published sheets.
 
+> Follow-up: the 74-activity empty-category starter release is documented in [EMPTY-CATEGORY-ROLLOUT.md](./EMPTY-CATEGORY-ROLLOUT.md). The taxonomy remains 60 leaves with exactly ten teacher-focused leaves; it is not a claim that all 1,200 sheets are finished.
+
 ## Scope and honest inventory
 
 **60 leaf categories × 20 activities = 1,200 target slots.** Six collection headings organize those leaves; they are not six extra categories. Exactly ten leaves (E01–E10) are teacher-focused: 200 target activities. Audience filters cross collections rather than creating duplicate teacher, parent and homeschool copies.

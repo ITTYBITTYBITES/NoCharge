@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 671, 'sitemap retains existing routes and adds the reseller planning guide');
+  assert.equal(sitemapPaths.length, 745, 'sitemap retains existing routes and adds 74 printable sheets');
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {
@@ -735,9 +735,9 @@ try {
   const printableDiscovery = await vite.ssrLoadModule('/src/content/printableDiscovery.ts');
   const printableCategories = printableDiscovery.getPrintableCategories();
   const printableEntries = registry.getPublishedBySection('printables');
-  assert.equal(printableEntries.length, 254, '191 new sheets complete ten 20-activity teacher categories');
-  const expectedPrintableCounts = { 'Art & Design': 10, 'Learning & Practice': 200, 'Planning & Logs': 10, 'Puzzles & Logic': 12, 'Tabletop & Game Night': 12, 'Words & Language': 10 };
-  for (const category of printableCategories) assert.equal(category.entries.length, expectedPrintableCounts[category.name], `${category.name} has eight new sheets`);
+  assert.equal(printableEntries.length, 328, 'Existing sheets retained alongside 74 new activities');
+  const expectedPrintableCounts = { 'Art & Design': 22, 'Learning & Practice': 200, 'Planning & Logs': 28, 'Puzzles & Logic': 34, 'Tabletop & Game Night': 22, 'Words & Language': 22 };
+  for (const category of printableCategories) assert.equal(category.entries.length, expectedPrintableCounts[category.name], `${category.name} matches the published printable inventory`);
   const printablesHubHtml = htmlEntities(prerenderedHtml.get('/printables/'));
   assert.equal(printableCategories.length, 6, 'six published category routes are derived from the printable registry');
   assert.ok(printablesHubHtml.includes('Choose, adjust, print.'), 'the printables hub explains the browser-only print workflow');

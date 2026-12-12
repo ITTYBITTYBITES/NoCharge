@@ -1,5 +1,6 @@
+import { PrintableActivityLayout } from '../components/PrintableActivityLayout';
 import { PrintableClockModel } from '../components/PrintableClockModel';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
@@ -630,9 +631,9 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   onWordFoundChange: (word: string, checked: boolean) => void;
 }) {
   if (entry.sheetData) {
-    const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, responseLines = 1 } = entry.sheetData;
+    const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, logicGroups, activity, responseLines = 1 } = entry.sheetData;
     return <>
-      <section className={`printable-activity${entry.sheetType === 'worksheet' ? ' printable-worksheet' : ''}`} aria-label={entry.title}>
+      <section className={`printable-activity${entry.sheetType === 'worksheet' ? ' printable-worksheet' : ''}${logicGroups ? ' printable-logic-activity' : ''}${activity ? ' printable-paper-activity' : ''}`} aria-label={entry.title}>
         {passage && <div className="printable-passage"><h3>Read first</h3>{passage.split('\n').map((line, index) => <p key={index}>{line}</p>)}</div>}
         {example && <p className="printable-worked-example"><strong>Example: </strong>{example}</p>}
         {vocabulary && <dl className="printable-vocabulary" aria-label="Key vocabulary">{vocabulary.map(({ term, definition }) => <div key={term}><dt>{term}</dt><dd>{definition}</dd></div>)}</dl>}
@@ -641,7 +642,13 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
         </svg><figcaption>{fractionModel.explanation}</figcaption></figure>}
         {clockModel && <PrintableClockModel {...clockModel} />}
         {grid && <div className={entry.sheetType === 'mini-sudoku' ? 'printable-authored-sudoku' : undefined}>{answerGrid(grid, `${entry.title} working grid`)}</div>}
-        <ol className="printable-authored-prompts">{prompts.map((prompt) => <li key={prompt}><p>{prompt}</p>{Array.from({ length: responseLines }, (_, index) => <div className="printable-response-line" aria-hidden="true" key={index} />)}</li>)}</ol>
+        <ol className="printable-authored-prompts">{prompts.map((prompt) => <li key={prompt}><p>{prompt}</p>{Array.from({ length: logicGroups || activity ? 0 : responseLines }, (_, index) => <div className="printable-response-line" aria-hidden="true" key={index} />)}</li>)}</ol>
+        {activity && <PrintableActivityLayout activity={activity} />}
+        {logicGroups && <div className="printable-logic-matrices">{[[0, 1], [0, 2], [1, 2]].map(([a, b]) => <table className="printable-logic-matrix" key={`${a}-${b}`}>
+          <caption>{logicGroups[a].label} × {logicGroups[b].label}</caption>
+          <thead><tr><th scope="col">{logicGroups[a].label} ↓</th>{logicGroups[b].members.map(member => <th scope="col" key={member}>{member}</th>)}</tr></thead>
+          <tbody>{logicGroups[a].members.map(member => <tr key={member}><th scope="row">{member}</th>{logicGroups[b].members.map(other => <td key={other}><span className="sr-only">Blank: {member} / {other}</span></td>)}</tr>)}</tbody>
+        </table>)}</div>}
       </section>
       {answers && <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-label="Answer key">
         <h3>Answer key</h3>
@@ -670,6 +677,8 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
 }
 
 export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem }) {
+  const [controlsReady, setControlsReady] = useState(false);
+  useEffect(() => setControlsReady(true), []);
   const [paperSize, setPaperSize] = useState<PrintablePaperSize>('letter');
   const [showAnswerKey, setShowAnswerKey] = useState(false);
   const [foundWords, setFoundWords] = useState<ReadonlySet<string>>(() => new Set());
@@ -704,7 +713,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
       <div className="printable-page-tools" data-print-controls role="group" aria-label="Printable page controls">
         <label className="printable-paper-select">
           <span>Paper size</span>
-          <select aria-label="Paper size" value={paperSize} onChange={(event) => setPaperSize(event.target.value as PrintablePaperSize)}>
+          <select aria-label="Paper size" disabled={!controlsReady} value={paperSize} onChange={(event) => setPaperSize(event.target.value as PrintablePaperSize)}>
             {entry.paperSizes.map((size) => <option key={size} value={size}>{paperLabel(size)}</option>)}
           </select>
         </label>
@@ -712,6 +721,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
           <button
             className="button button--secondary"
             type="button"
+            disabled={!controlsReady}
             aria-expanded={showAnswerKey}
             aria-controls="printable-answer-key"
             onClick={() => setShowAnswerKey((visible) => !visible)}
@@ -719,7 +729,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
             {showAnswerKey ? 'Hide answer key' : 'Show answer key'}
           </button>
         )}
-        <button className="button button--primary" type="button" onClick={() => window.print()}>Print or save as PDF</button>
+        <button className="button button--primary" type="button" disabled={!controlsReady} onClick={() => window.print()}>Print or save as PDF</button>
         <p className="printable-controls-note" aria-live="polite">
           {entry.sheetType === 'word-search' ? `${wordSearchProgress} ` : ''}
           {paperLabel(paperSize)} selected. Preview before printing.

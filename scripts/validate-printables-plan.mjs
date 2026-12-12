@@ -17,7 +17,7 @@ for (const category of plan.categories) {
   assert.equal(category.activities.length, 20);
   assert.ok(plan.collections.some(c => c.id === category.collection));
   assert.ok(category.evidence.every(id => sources.has(id)));
-  assert.equal(category.publicationState, category.teacherFocused ? 'implemented' : 'planned-not-routed');
+  assert.equal(category.publicationState, category.teacherFocused ? 'implemented' : category.activities.some(a => a.status === 'implemented') ? 'partial-not-routed' : 'planned-not-routed');
   assert.equal(category.monthlySearchVolume, null);
   for (const activity of category.activities) {
     for (const key of ['title', 'brief', 'format', 'answerPolicy', 'acceptance', 'status']) assert.ok(activity[key]?.length, `${activity.id}: ${key}`);
@@ -35,7 +35,7 @@ assert.equal(activities.filter(a => a.action === 'retain-and-review').length, 62
 assert.equal(activities.filter(a => a.action === 'create-original').length, 1138);
 assert.equal(plan.existingContentMap.filter(e => !e.targetCategoryId)[0].slug, 'pixel-sail-color-by-number');
 if (process.argv.includes('--write-docs')) {
-  let md = '# Activity brief directory\n\nGenerated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.\n\n1,200 target slots: 62 existing-review slots and 1,138 new briefs. The teacher batch is implemented; the remaining non-teacher slots are still briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.\n\n## Research references\n\n';
+  let md = '# Activity brief directory\n\nGenerated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.\n\n1,200 target slots: 62 existing-review slots and 1,138 new briefs. The teacher batch is implemented; the 74 empty-category starter slots are implemented; remaining non-teacher slots are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.\n\n## Research references\n\n';
   for (const s of plan.sources) md += `- **${s.id}** [${s.title}](${s.url}) — ${s.observation}\n`;
   for (const collection of plan.collections) {
     md += `\n## ${collection.name}\n\n`;
@@ -48,4 +48,4 @@ if (process.argv.includes('--write-docs')) {
   for (const e of plan.existingContentMap) md += `| ${e.canonicalPath} | ${e.targetCategoryId ?? 'Outside non-coloring rollout'} | ${e.decision} |\n`;
   writeFileSync(new URL('../docs/printables/ACTIVITY-BRIEFS.md', import.meta.url), md);
 }
-console.log('Printables plan valid: 6 collections, 60 leaves, 10 teacher leaves, 1200 slots, 62 reused + 1138 original slots (191 implemented); 63 legacy URLs preserved.');
+console.log('Printables plan valid: 6 collections, 60 leaves, 10 teacher leaves, 1200 slots, 62 reused + 1138 original slots (265 implemented); 63 legacy URLs preserved.');

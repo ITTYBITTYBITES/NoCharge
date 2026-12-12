@@ -250,7 +250,8 @@ export function phase4cTransition(game: Phase4cGameId, state: Phase4cState, acti
         const promoted = piece === 'r' && Math.floor(target / 8) === 0 ? 'R' : piece === 'b' && Math.floor(target / 8) === 7 ? 'B' : piece;
         board[target] = promoted;
         const captured = Math.abs(Math.floor(target / 8) - Math.floor(selected / 8)) === 2;
-        const moreJumps = captured ? checkersCaptureMoves(board, target) : [];
+        // English draughts ends a man’s capture turn when it is crowned.
+        const moreJumps = captured && promoted === piece ? checkersCaptureMoves(board, target) : [];
         const other = next.turn === 'r' ? 'b' : 'r';
         const opponentPieces = board.filter((item: string | null) => item && item.toLowerCase() === other).length;
         const canMove = board.some((item: string | null, index: number) => item && item.toLowerCase() === other && checkersMoves(board, index).length > 0);
@@ -416,6 +417,9 @@ export function phase4cTransition(game: Phase4cGameId, state: Phase4cState, acti
         const grid = [...next.grid]; next.path.forEach((index: number) => { grid[index] = ''; });
         settleColumns(grid, 6, 8);
         const rowsAdded = next.rowsAdded + 1;
+        // Lift settled survivors before inserting the new row; overwriting the
+        // bottom cells erased unrelated letters and prevented the stack rising.
+        for (let index = 0; index < 42; index += 1) grid[index] = grid[index + 6]!;
         for (let column = 0; column < 6; column += 1) grid[(8 - 1) * 6 + column] = String.fromCharCode(65 + ((rowsAdded * 7 + column * 5) % 26));
         next.grid = grid; next.rowsAdded = rowsAdded; next.path = []; next.score += word.length;
         if (grid.slice(0, 6).some(Boolean)) return complete('loss', `The rising letters reached the top after ${next.score} points.`);
@@ -561,7 +565,9 @@ function minesweeperAction(state: Phase4cState, action: Phase4cAction, complete:
   if (state.firstClick) {
     let seed = state.seed; const mines = new Set<number>();
     while (mines.size < state.mines) { seed = nextSeed(seed); const index = seed % (size * size); if (index !== start) mines.add(index); }
-    state.cells = Array.from({ length: size * size }, (_, index) => ({ mine: mines.has(index), open: false, flag: false, count: 0 }));
+    // Mine placement is deferred, but players may already have placed optional flags.
+    const priorFlags = state.cells.map((cell: { flag: boolean }) => cell.flag);
+    state.cells = Array.from({ length: size * size }, (_, index) => ({ mine: mines.has(index), open: false, flag: priorFlags[index], count: 0 }));
     for (let index = 0; index < state.cells.length; index += 1) {
       if (state.cells[index].mine) continue;
       const row = Math.floor(index / size); const column = index % size;
@@ -625,7 +631,11 @@ function morrisAction(state: Phase4cState, action: Phase4cAction, complete: (out
   board[state.selected] = 0; board[point] = mine; state.selected = -1; state.moves += 1;
   if (isInMill(board, point)) { state.removeMode = true; return { state, message: `Player ${mine}'s Turn. Mill formed; remove an opposing stone.` }; }
   const opponent = mine === 1 ? 2 : 1;
-  if (!board.some((owner: number, index: number) => owner === opponent && morrisNeighbors(index).some((to) => board[to] === 0))) return complete('win', `Player ${mine} wins: the opponent has no legal move.`);
+  const opponentCount = board.filter((owner) => owner === opponent).length;
+  const opponentCanMove = board.some((owner: number, index: number) => owner === opponent && (opponentCount === 3
+    ? board.some((cell) => cell === 0)
+    : morrisNeighbors(index).some((to) => board[to] === 0)));
+  if (state.reserve[opponent - 1] === 0 && !opponentCanMove) return complete('win', `Player ${mine} wins: the opponent has no legal move.`);
   state.turn = opponent;
   return { state, message: `Player ${opponent}'s Turn.` };
 }

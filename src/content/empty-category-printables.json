@@ -1,0 +1,3225 @@
+[
+  {
+    "leafId": "P05",
+    "slotId": "P05-01",
+    "slug": "kakuro-two-cell-sums-introduction",
+    "title": "Kakuro: Two-cell sums introduction",
+    "summary": "A compact cross-sum puzzle with intersecting two-cell across runs, no-repeat rules and a completed checking grid.",
+    "instructions": "Write digits 1–9 in the empty cells. An arrow number is the sum of the complete row (→) or column (↓) beside it. Do not repeat a digit within a row or column; a digit may be reused in a different run. Every empty cell belongs to one across run and one down run.",
+    "prompts": [
+      "Use the smallest sums to list candidate combinations.",
+      "Check every row total, every column total, and the no-repeat rule."
+    ],
+    "activity": {
+      "type": "kakuro",
+      "across": [
+        4,
+        3
+      ],
+      "down": [
+        3,
+        4
+      ]
+    },
+    "answers": [
+      "Row 1: 1 · 3",
+      "Row 2: 2 · 1"
+    ],
+    "verification": {
+      "solution": [
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-02",
+    "slug": "kakuro-three-cell-sums-introduction",
+    "title": "Kakuro: Three-cell sums introduction",
+    "summary": "A compact cross-sum puzzle with intersecting three-cell across runs, no-repeat rules and a completed checking grid.",
+    "instructions": "Write digits 1–9 in the empty cells. An arrow number is the sum of the complete row (→) or column (↓) beside it. Do not repeat a digit within a row or column; a digit may be reused in a different run. Every empty cell belongs to one across run and one down run.",
+    "prompts": [
+      "Use the smallest sums to list candidate combinations.",
+      "Check every row total, every column total, and the no-repeat rule."
+    ],
+    "activity": {
+      "type": "kakuro",
+      "across": [
+        6,
+        7
+      ],
+      "down": [
+        3,
+        6,
+        4
+      ]
+    },
+    "answers": [
+      "Row 1: 1 · 2 · 3",
+      "Row 2: 2 · 4 · 1"
+    ],
+    "verification": {
+      "solution": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          4,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-01",
+    "slug": "futoshiki-4x4-inequality-orientation",
+    "title": "Futoshiki: 4x4 inequality orientation",
+    "summary": "A four-by-four inequality puzzle with a starting digit, row/column uniqueness rules and a separate completed grid.",
+    "instructions": "Fill every cell with 1, 2, 3 or 4. Use each number exactly once in each row and column. Obey every inequality: the pointed end faces the smaller number. For vertical marks, ∨ means the top cell is smaller; ∧ means the top cell is larger. No box rule applies.",
+    "prompts": [
+      "Start with a long chain of inequalities; a four-cell increasing chain must be 1, 2, 3, 4.",
+      "Check all rows, columns and inequality marks before using the key."
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            3
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "sign": "<"
+        }
+      ]
+    },
+    "answers": [
+      "Row 1: 1 · 4 · 2 · 3",
+      "Row 2: 4 · 1 · 3 · 2",
+      "Row 3: 2 · 3 · 4 · 1",
+      "Row 4: 3 · 2 · 1 · 4"
+    ],
+    "verification": {
+      "solution": [
+        [
+          1,
+          4,
+          2,
+          3
+        ],
+        [
+          4,
+          1,
+          3,
+          2
+        ],
+        [
+          2,
+          3,
+          4,
+          1
+        ],
+        [
+          3,
+          2,
+          1,
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-02",
+    "slug": "futoshiki-4x4-row-chains",
+    "title": "Futoshiki: 4x4 row chains",
+    "summary": "Follow linked inequalities across a four-by-four Latin-square puzzle; use each digit 1–4 once per row and column and compare with a separate completed grid.",
+    "instructions": "Fill every cell with 1, 2, 3 or 4. Use each number exactly once in each row and column. Obey every inequality: the pointed end faces the smaller number. For vertical marks, ∨ means the top cell is smaller; ∧ means the top cell is larger. No box rule applies.",
+    "prompts": [
+      "Start with a long chain of inequalities; a four-cell increasing chain must be 1, 2, 3, 4.",
+      "Check all rows, columns and inequality marks before using the key."
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "3",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            0,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            1
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            3
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            1
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            1
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": ">"
+        }
+      ]
+    },
+    "answers": [
+      "Row 1: 3 · 4 · 2 · 1",
+      "Row 2: 2 · 1 · 3 · 4",
+      "Row 3: 4 · 3 · 1 · 2",
+      "Row 4: 1 · 2 · 4 · 3"
+    ],
+    "verification": {
+      "solution": [
+        [
+          3,
+          4,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          3,
+          4
+        ],
+        [
+          4,
+          3,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          4,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-01",
+    "slug": "binary-puzzles-4x4-equal-count-introduction",
+    "title": "Binary Logic Puzzles: 4x4 equal-count introduction",
+    "summary": "A four-by-four binary logic puzzle with equal-count, no-three and distinct-line rules, plus a completed checking grid.",
+    "instructions": "Fill blank cells with 0 or 1. Each row and each column must contain exactly two 0s and two 1s. Never place three identical digits consecutively in a row or column. No two complete rows may be identical, and no two complete columns may be identical. Keep all printed digits.",
+    "prompts": [
+      "Use rows or columns that already contain two of one digit.",
+      "Check counts, triples, and duplicate complete lines separately."
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "0",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "",
+          "0"
+        ]
+      ]
+    },
+    "answers": [
+      "Row 1: 0 · 1 · 0 · 1",
+      "Row 2: 1 · 0 · 0 · 1",
+      "Row 3: 1 · 0 · 1 · 0",
+      "Row 4: 0 · 1 · 1 · 0"
+    ],
+    "verification": {
+      "solution": [
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-02",
+    "slug": "binary-puzzles-4x4-no-three-introduction",
+    "title": "Binary Logic Puzzles: 4x4 no-three introduction",
+    "summary": "Complete a second four-by-four binary grid by combining no-three-in-a-row deductions with equal counts and distinct complete rows and columns.",
+    "instructions": "Fill blank cells with 0 or 1. Each row and each column must contain exactly two 0s and two 1s. Never place three identical digits consecutively in a row or column. No two complete rows may be identical, and no two complete columns may be identical. Keep all printed digits.",
+    "prompts": [
+      "Use rows or columns that already contain two of one digit.",
+      "Check counts, triples, and duplicate complete lines separately."
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "1",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "0",
+          "1",
+          "",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "0",
+          "1"
+        ]
+      ]
+    },
+    "answers": [
+      "Row 1: 1 · 0 · 1 · 0",
+      "Row 2: 0 · 1 · 0 · 1",
+      "Row 3: 0 · 1 · 1 · 0",
+      "Row 4: 1 · 0 · 0 · 1"
+    ],
+    "verification": {
+      "solution": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P08",
+    "slotId": "P08-01",
+    "slug": "bridges-puzzles-four-island-introduction",
+    "title": "Bridges Puzzles: Four-island introduction",
+    "summary": "A small numbered-island bridges puzzle with a connected solution and explicit no-crossing/no-diagonal rules.",
+    "instructions": "Join all islands into one connected network. Draw straight horizontal or vertical bridges only between nearest visible islands. Use zero, one or two parallel bridges between neighbors. Bridges cannot cross, pass through an island, or run diagonally. Each island number is its total number of incident bridges, counting a double bridge as two.",
+    "prompts": [
+      "Check islands with only one visible neighbor first.",
+      "Check that all islands belong to one network, not disconnected groups."
+    ],
+    "activity": {
+      "type": "bridges",
+      "size": 3,
+      "islands": [
+        {
+          "x": 0,
+          "y": 0,
+          "degree": 2
+        },
+        {
+          "x": 2,
+          "y": 0,
+          "degree": 2
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "degree": 2
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "degree": 2
+        }
+      ]
+    },
+    "answers": [
+      "Island at column 1, row 1 → column 3, row 1: 1 bridge.",
+      "Island at column 1, row 1 → column 1, row 3: 1 bridge.",
+      "Island at column 3, row 1 → column 3, row 3: 1 bridge.",
+      "Island at column 1, row 3 → column 3, row 3: 1 bridge."
+    ],
+    "verification": {
+      "edges": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P08",
+    "slotId": "P08-02",
+    "slug": "bridges-puzzles-single-bridge-starter",
+    "title": "Bridges Puzzles: Single-bridge starter",
+    "summary": "Connect five numbered islands on a bent route, checking each degree and whole-network connectivity; includes a coordinate-based bridge key.",
+    "instructions": "Join all islands into one connected network. Draw straight horizontal or vertical bridges only between nearest visible islands. Use zero, one or two parallel bridges between neighbors. Bridges cannot cross, pass through an island, or run diagonally. Each island number is its total number of incident bridges, counting a double bridge as two.",
+    "prompts": [
+      "Check islands with only one visible neighbor first.",
+      "Check that all islands belong to one network, not disconnected groups."
+    ],
+    "activity": {
+      "type": "bridges",
+      "size": 5,
+      "islands": [
+        {
+          "x": 0,
+          "y": 0,
+          "degree": 1
+        },
+        {
+          "x": 4,
+          "y": 0,
+          "degree": 2
+        },
+        {
+          "x": 4,
+          "y": 2,
+          "degree": 2
+        },
+        {
+          "x": 2,
+          "y": 2,
+          "degree": 2
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "degree": 1
+        }
+      ]
+    },
+    "answers": [
+      "Island at column 1, row 1 → column 5, row 1: 1 bridge.",
+      "Island at column 5, row 1 → column 5, row 3: 1 bridge.",
+      "Island at column 5, row 3 → column 3, row 3: 1 bridge.",
+      "Island at column 3, row 3 → column 3, row 5: 1 bridge."
+    ],
+    "verification": {
+      "edges": [
+        [
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          3,
+          1
+        ],
+        [
+          3,
+          4,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P09",
+    "slotId": "P09-01",
+    "slug": "loop-puzzles-3x3-zero-clue-introduction",
+    "title": "Loop Puzzles: 3x3 zero clue introduction",
+    "summary": "A three-by-three single-loop puzzle with dot intersections, cell edge-count clues and an explicit segment-by-segment key.",
+    "instructions": "Draw one closed loop along horizontal or vertical edges between neighboring dots. A number tells how many of that cell’s four sides belong to the loop. The loop may not branch, cross itself, revisit a dot, or form disconnected smaller loops. A 0 cell has no selected sides. All numbered cells must be satisfied.",
+    "prompts": [
+      "Mark impossible edges lightly before drawing the loop.",
+      "Check each clue, then follow the whole loop back to its starting dot."
+    ],
+    "activity": {
+      "type": "loop",
+      "clues": [
+        [
+          2,
+          1,
+          2
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ]
+    },
+    "answers": [
+      "Dot row 1, column 1 ↔ row 1, column 2",
+      "Dot row 1, column 1 ↔ row 2, column 1",
+      "Dot row 1, column 2 ↔ row 1, column 3",
+      "Dot row 1, column 3 ↔ row 1, column 4",
+      "Dot row 1, column 4 ↔ row 2, column 4",
+      "Dot row 2, column 1 ↔ row 3, column 1",
+      "Dot row 2, column 4 ↔ row 3, column 4",
+      "Dot row 3, column 1 ↔ row 4, column 1",
+      "Dot row 3, column 4 ↔ row 4, column 4",
+      "Dot row 4, column 1 ↔ row 4, column 2",
+      "Dot row 4, column 2 ↔ row 4, column 3",
+      "Dot row 4, column 3 ↔ row 4, column 4"
+    ],
+    "verification": {
+      "edges": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        [
+          [
+            2,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        [
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P09",
+    "slotId": "P09-02",
+    "slug": "loop-puzzles-3x3-three-clue-introduction",
+    "title": "Loop Puzzles: 3x3 three clue introduction",
+    "summary": "Use three-edge clues to build one closed loop on a three-by-three dot grid, then check each segment against the separate key.",
+    "instructions": "Draw one closed loop along horizontal or vertical edges between neighboring dots. A number tells how many of that cell’s four sides belong to the loop. The loop may not branch, cross itself, revisit a dot, or form disconnected smaller loops. A 0 cell has no selected sides. All numbered cells must be satisfied.",
+    "prompts": [
+      "Mark impossible edges lightly before drawing the loop.",
+      "Check each clue, then follow the whole loop back to its starting dot."
+    ],
+    "activity": {
+      "type": "loop",
+      "clues": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3,
+          2,
+          3
+        ],
+        [
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "answers": [
+      "Dot row 2, column 1 ↔ row 2, column 2",
+      "Dot row 2, column 1 ↔ row 3, column 1",
+      "Dot row 2, column 2 ↔ row 2, column 3",
+      "Dot row 2, column 3 ↔ row 2, column 4",
+      "Dot row 2, column 4 ↔ row 3, column 4",
+      "Dot row 3, column 1 ↔ row 3, column 2",
+      "Dot row 3, column 2 ↔ row 3, column 3",
+      "Dot row 3, column 3 ↔ row 3, column 4"
+    ],
+    "verification": {
+      "edges": [
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P10",
+    "slotId": "P10-01",
+    "slug": "number-paths-3x3-consecutive-path-starter",
+    "title": "Number Path Puzzles: 3x3 consecutive path starter",
+    "summary": "A 3×3 consecutive-number path with printed endpoints, interior anchors and a completed checking grid.",
+    "instructions": "Place every number from 1 to 9 exactly once in the grid. Consecutive numbers must share a side, not just a corner. Keep all printed numbers. The path starts at 1 and finishes at 9; it may turn but cannot jump, branch, or reuse a cell.",
+    "prompts": [
+      "Trace side-sharing moves from both printed endpoints.",
+      "Check every consecutive pair and every printed anchor against your final path."
+    ],
+    "activity": {
+      "type": "number-path",
+      "grid": [
+        [
+          "1",
+          "",
+          ""
+        ],
+        [
+          "6",
+          "5",
+          ""
+        ],
+        [
+          "",
+          "",
+          "9"
+        ]
+      ]
+    },
+    "answers": [
+      "Row 1: 1 · 2 · 3",
+      "Row 2: 6 · 5 · 4",
+      "Row 3: 7 · 8 · 9"
+    ],
+    "verification": {
+      "solution": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          6,
+          5,
+          4
+        ],
+        [
+          7,
+          8,
+          9
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P10",
+    "slotId": "P10-02",
+    "slug": "number-paths-4x4-corner-to-corner-path",
+    "title": "Number Path Puzzles: 4x4 corner-to-corner path",
+    "summary": "A 4×4 consecutive-number path with printed endpoints, interior anchors and a completed checking grid.",
+    "instructions": "Place every number from 1 to 16 exactly once in the grid. Consecutive numbers must share a side, not just a corner. Keep all printed numbers. The path starts at 1 and finishes at 16; it may turn but cannot jump, branch, or reuse a cell.",
+    "prompts": [
+      "Trace side-sharing moves from both printed endpoints.",
+      "Check every consecutive pair and every printed anchor against your final path."
+    ],
+    "activity": {
+      "type": "number-path",
+      "grid": [
+        [
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "8",
+          "",
+          "6",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "16",
+          "",
+          "",
+          ""
+        ]
+      ]
+    },
+    "answers": [
+      "Row 1: 1 · 2 · 3 · 4",
+      "Row 2: 8 · 7 · 6 · 5",
+      "Row 3: 9 · 10 · 11 · 12",
+      "Row 4: 16 · 15 · 14 · 13"
+    ],
+    "verification": {
+      "solution": [
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          8,
+          7,
+          6,
+          5
+        ],
+        [
+          9,
+          10,
+          11,
+          12
+        ],
+        [
+          16,
+          15,
+          14,
+          13
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "W02",
+    "slotId": "W02-01",
+    "slug": "crosswords-everyday-objects-mini",
+    "title": "Crosswords: Everyday objects mini",
+    "summary": "A connected mini crossword with four original clues, numbered starts, answer lengths and a separate checking list.",
+    "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue.",
+    "prompts": [
+      "Read both clue lists before writing.",
+      "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+    ],
+    "activity": {
+      "type": "crossword",
+      "grid": [
+        [
+          "",
+          "#",
+          "#",
+          "#",
+          ""
+        ],
+        [
+          "",
+          "#",
+          "",
+          "#",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "#",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 2,
+          "column": 0,
+          "direction": "Across",
+          "answer": "SPOON",
+          "text": "A utensil with a bowl-shaped end for eating soup.",
+          "number": 4
+        },
+        {
+          "row": 0,
+          "column": 0,
+          "direction": "Down",
+          "answer": "DESK",
+          "text": "A work table with space for writing.",
+          "number": 1
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "direction": "Down",
+          "answer": "COIN",
+          "text": "A small round piece of metal money.",
+          "number": 3
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "direction": "Down",
+          "answer": "PEN",
+          "text": "An ink writing tool.",
+          "number": 2
+        }
+      ]
+    },
+    "answers": [
+      "4 Across: SPOON",
+      "1 Down: DESK",
+      "2 Down: PEN",
+      "3 Down: COIN"
+    ],
+    "verification": {
+      "solution": [
+        [
+          "D",
+          "#",
+          "#",
+          "#",
+          "P"
+        ],
+        [
+          "E",
+          "#",
+          "C",
+          "#",
+          "E"
+        ],
+        [
+          "S",
+          "P",
+          "O",
+          "O",
+          "N"
+        ],
+        [
+          "K",
+          "#",
+          "I",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "N",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "W02",
+    "slotId": "W02-02",
+    "slug": "crosswords-garden-mini",
+    "title": "Crosswords: Garden mini",
+    "summary": "A connected garden mini crossword with plant, digging-tool, weather and stalk clues, numbered starts and crossing-letter checks.",
+    "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue.",
+    "prompts": [
+      "Read both clue lists before writing.",
+      "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+    ],
+    "activity": {
+      "type": "crossword",
+      "grid": [
+        [
+          "",
+          "#",
+          "",
+          "#",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "#",
+          "",
+          "#",
+          ""
+        ],
+        [
+          "",
+          "#",
+          "",
+          "#",
+          ""
+        ],
+        [
+          "",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 1,
+          "column": 0,
+          "direction": "Across",
+          "answer": "PLANT",
+          "text": "A living thing that can grow roots, stems and leaves.",
+          "number": 4
+        },
+        {
+          "row": 0,
+          "column": 0,
+          "direction": "Down",
+          "answer": "SPADE",
+          "text": "A digging tool with a flat blade.",
+          "number": 1
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "direction": "Down",
+          "answer": "RAIN",
+          "text": "Water falling in drops from clouds.",
+          "number": 2
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "direction": "Down",
+          "answer": "STEM",
+          "text": "The main stalk that supports leaves.",
+          "number": 3
+        }
+      ]
+    },
+    "answers": [
+      "4 Across: PLANT",
+      "1 Down: SPADE",
+      "2 Down: RAIN",
+      "3 Down: STEM"
+    ],
+    "verification": {
+      "solution": [
+        [
+          "S",
+          "#",
+          "R",
+          "#",
+          "S"
+        ],
+        [
+          "P",
+          "L",
+          "A",
+          "N",
+          "T"
+        ],
+        [
+          "A",
+          "#",
+          "I",
+          "#",
+          "E"
+        ],
+        [
+          "D",
+          "#",
+          "N",
+          "#",
+          "M"
+        ],
+        [
+          "E",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "W03",
+    "slotId": "W03-01",
+    "slug": "word-ladders-three-letter-two-step-chain",
+    "title": "Word Ladders: Three-letter two-step chain",
+    "summary": "A clued three-letter word ladder with a box for each step and a letter-change checking guide.",
+    "instructions": "Follow the ladder in order. Change exactly one letter at each step without rearranging the other letters. Every answer is a three-letter English word and must fit its clue. Write the changed position beside each new word; compare the complete chain with the separate answer key.",
+    "prompts": [
+      "Start: CAT, a small feline.",
+      "Change one letter to name a narrow bed.",
+      "Change one letter to name a small round mark: DOT."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "One word per rung",
+          "columns": [
+            "Rung",
+            "Word",
+            "Changed position"
+          ],
+          "rows": 3,
+          "labels": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "CAT → COT → DOT",
+      "Changed positions (count from the left): 2, 1"
+    ],
+    "verification": {
+      "chain": [
+        "CAT",
+        "COT",
+        "DOT"
+      ]
+    }
+  },
+  {
+    "leafId": "W03",
+    "slotId": "W03-02",
+    "slug": "word-ladders-three-letter-three-step-chain",
+    "title": "Word Ladders: Three-letter three-step chain",
+    "summary": "Change HEN into GET through three one-letter changes, using meaning clues to identify the two intermediate words and checking changed positions.",
+    "instructions": "Follow the ladder in order. Change exactly one letter at each step without rearranging the other letters. Every answer is a three-letter English word and must fit its clue. Write the changed position beside each new word; compare the complete chain with the separate answer key.",
+    "prompts": [
+      "Start: HEN, a female chicken.",
+      "Change one letter to name an ink writing tool.",
+      "Change one letter to name an animal kept for companionship.",
+      "Change one letter to reach GET, meaning obtain."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "One word per rung",
+          "columns": [
+            "Rung",
+            "Word",
+            "Changed position"
+          ],
+          "rows": 4,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "HEN → PEN → PET → GET",
+      "Changed positions (count from the left): 1, 3, 1"
+    ],
+    "verification": {
+      "chain": [
+        "HEN",
+        "PEN",
+        "PET",
+        "GET"
+      ]
+    }
+  },
+  {
+    "leafId": "W04",
+    "slotId": "W04-01",
+    "slug": "anagrams-kitchen-word-scrambles",
+    "title": "Anagrams & Word Scrambles: Kitchen word scrambles",
+    "summary": "Six themed letter scrambles with meaning clues, roomy answer fields and a letter-for-letter checking key.",
+    "instructions": "Rearrange all the letters in each scramble to make one word matching its meaning clue. Use every letter exactly once and add no letters. A word with the same letters is acceptable only if it also fits the clue. Write your answer, then check its spelling and letter counts against the key.",
+    "prompts": [
+      "NOOPS — Soup utensil (5 letters)",
+      "RFKO — Utensil with prongs (4 letters)",
+      "ETALP — Flat dish (5 letters)",
+      "WLOB — Deep round dish (4 letters)",
+      "PNA — Shallow cooking vessel (3 letters)",
+      "PUC — Drinking vessel (3 letters)"
+    ],
+    "answers": [
+      "SPOON",
+      "FORK",
+      "PLATE",
+      "BOWL",
+      "PAN",
+      "CUP"
+    ],
+    "verification": {
+      "scrambles": [
+        {
+          "scramble": "NOOPS",
+          "answer": "SPOON"
+        },
+        {
+          "scramble": "RFKO",
+          "answer": "FORK"
+        },
+        {
+          "scramble": "ETALP",
+          "answer": "PLATE"
+        },
+        {
+          "scramble": "WLOB",
+          "answer": "BOWL"
+        },
+        {
+          "scramble": "PNA",
+          "answer": "PAN"
+        },
+        {
+          "scramble": "PUC",
+          "answer": "CUP"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W04",
+    "slotId": "W04-02",
+    "slug": "anagrams-garden-word-scrambles",
+    "title": "Anagrams & Word Scrambles: Garden word scrambles",
+    "summary": "Unscramble six garden words using meaning clues, then check that every original letter was used once; includes a separate word key.",
+    "instructions": "Rearrange all the letters in each scramble to make one word matching its meaning clue. Use every letter exactly once and add no letters. A word with the same letters is acceptable only if it also fits the clue. Write your answer, then check its spelling and letter counts against the key.",
+    "prompts": [
+      "DEES — Can grow into a plant (4 letters)",
+      "OTRO — Plant part usually below ground (4 letters)",
+      "FAEL — Flat plant part that catches light (4 letters)",
+      "METS — Supports leaves (4 letters)",
+      "LISO — Growing medium (4 letters)",
+      "KARE — Tool with teeth (4 letters)"
+    ],
+    "answers": [
+      "SEED",
+      "ROOT",
+      "LEAF",
+      "STEM",
+      "SOIL",
+      "RAKE"
+    ],
+    "verification": {
+      "scrambles": [
+        {
+          "scramble": "DEES",
+          "answer": "SEED"
+        },
+        {
+          "scramble": "OTRO",
+          "answer": "ROOT"
+        },
+        {
+          "scramble": "FAEL",
+          "answer": "LEAF"
+        },
+        {
+          "scramble": "METS",
+          "answer": "STEM"
+        },
+        {
+          "scramble": "LISO",
+          "answer": "SOIL"
+        },
+        {
+          "scramble": "KARE",
+          "answer": "RAKE"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W06",
+    "slotId": "W06-01",
+    "slug": "vocabulary-builders-synonym-strength-scale",
+    "title": "Vocabulary Builders: Synonym strength scale",
+    "summary": "Compare the intensity of related words in context, then explain why a stronger synonym can change a sentence.",
+    "instructions": "Read each word group and sentence carefully. Arrange words from mildest to strongest for the stated situation. Strength depends on context, so explain your choice rather than assuming synonyms are interchangeable. The guide gives one defensible ordering, not a universal ranking.",
+    "prompts": [
+      "For a gradually louder sound, order: deafening, quiet, loud. Explain the strongest word.",
+      "For increasing anger, order: furious, annoyed, angry. Give a situation where annoyed is more accurate than furious.",
+      "Revise “The room was loud” for a quiet library and then for a concert. Use one word from the first group each time.",
+      "Choose a different sentence where the strongest word would exaggerate. Rewrite it with a milder word."
+    ],
+    "answers": [
+      "Quiet → loud → deafening. Deafening suggests extremely loud sound.",
+      "Annoyed → angry → furious is a reasonable order in the stated context. A small delay may be annoying rather than fury-inducing.",
+      "For example: “The room was quiet” in the library; “The room was deafening” at a very loud concert. Other supported revisions are possible.",
+      "Open response: the revision should reduce the stated intensity and fit the situation."
+    ]
+  },
+  {
+    "leafId": "W06",
+    "slotId": "W06-02",
+    "slug": "vocabulary-builders-antonym-pairs-in-context",
+    "title": "Vocabulary Builders: Antonym pairs in context",
+    "summary": "Choose opposites that fit four short contexts and explain how the contrast changes each sentence.",
+    "instructions": "Find an opposite that fits the specific sentence, not merely a memorized word pair. Keep the other facts unchanged when rewriting. Some words have more than one opposite depending on meaning. Use the guide to compare reasonable answers; explain any alternative.",
+    "prompts": [
+      "The empty box held no books. Replace empty with its opposite and rewrite the sentence so it still makes sense.",
+      "The path was wide enough for three people. Write an opposite of wide and adjust the description.",
+      "The lamp made the room bright. Use an opposite of bright for a room with the lamp switched off.",
+      "A light parcel was easy to carry. Give the opposite of light here. Why is dark not the opposite in this sentence?"
+    ],
+    "answers": [
+      "Full; for example, “The full box held many books.”",
+      "Narrow; for example, “The path was narrow, so people walked one at a time.”",
+      "Dim or dark; a suitable sentence states the lower light level.",
+      "Heavy. Light refers to weight here, not illumination."
+    ]
+  },
+  {
+    "leafId": "W07",
+    "slotId": "W07-01",
+    "slug": "creative-writing-unexpected-object-at-the-door",
+    "title": "Creative Writing Prompts: Unexpected object at the door",
+    "summary": "Plan and draft a short scene about an unexpected object, using sensory detail, a character choice and a consequence.",
+    "instructions": "Imagine an object appears outside a fictional character’s door. Do not include real addresses or private details. Plan a short scene using the boxes, then draft on separate paper if needed. There is no single correct story; check that the final action follows from a choice.",
+    "prompts": [
+      "Choose an ordinary object and give it one surprising feature. Describe it with two senses.",
+      "Decide what the character wants and why the object creates a problem.",
+      "Write the moment of choice using one line of dialogue.",
+      "End with a visible consequence; underline the detail that caused it."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Scene plan",
+          "columns": [
+            "Object / sensory detail",
+            "Want / obstacle"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Draft: discovery → choice → consequence",
+          "columns": [
+            "Scene text"
+          ],
+          "rows": 5
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W07",
+    "slotId": "W07-02",
+    "slug": "creative-writing-a-map-with-one-missing-place",
+    "title": "Creative Writing Prompts: A map with one missing place",
+    "summary": "Build a fictional map mystery with a missing place, evidence, competing explanations and a short scene.",
+    "instructions": "Invent a small fictional map; do not use real private locations. One important place is absent. Develop two explanations before selecting one. Use the plan to write a scene where a character tests an explanation. Open-ended work has no answer key.",
+    "prompts": [
+      "Name three visible places and the missing place. Sketch their relationships.",
+      "List one clue that supports each of two different explanations for the omission.",
+      "Choose a character who needs the missing place. What can they try safely in the story?",
+      "Draft the discovery and show which clue changes the character’s mind."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Map sketch and legend",
+          "columns": [
+            "Map / symbols"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Two explanations",
+          "columns": [
+            "Explanation",
+            "Supporting clue"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Scene draft",
+          "columns": [
+            "Action / evidence / changed belief"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W09",
+    "slotId": "W09-01",
+    "slug": "language-games-describe-without-the-key-word",
+    "title": "Language & Conversation Games: Describe without the key word",
+    "summary": "A partner description game with six secret prompt words, optional passing and a shared clue log.",
+    "instructions": "For two or more players. Cut or cover the prompt list so only the describer can see the selected word. Describe its use or features without saying the word, any part of it, a rhyme, or a translation. The other players guess; rotate after each word. Pass at any time. No timer is required; aim to solve together rather than rank players.",
+    "prompts": [
+      "Prompt words: umbrella, bicycle, library, sandwich, mountain, telescope.",
+      "After each round, record one helpful clue without naming a person. Discuss why it worked."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Six shared rounds",
+          "columns": [
+            "Round",
+            "Helpful description",
+            "Solved / passed"
+          ],
+          "rows": 6,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "heading": "Reflect",
+          "columns": [
+            "One clue strategy to try next time"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W09",
+    "slotId": "W09-02",
+    "slug": "language-games-build-a-shared-sentence",
+    "title": "Language & Conversation Games: Build a shared sentence",
+    "summary": "A cooperative sentence-building game with turn rules, repair options and a three-round writing record.",
+    "instructions": "For two or more players. Pick a starter, then take turns adding one word to a shared sentence. Anyone may propose a full stop once the sentence makes sense. If it becomes impossible to finish, agree to remove the last two words and try again. Everyone may pass. Play three rounds; there are no points or correct final sentences.",
+    "prompts": [
+      "Starters: “Beyond the gate”; “The tiny robot”; “During the storm”. Use one per round.",
+      "After each round, read the sentence aloud. Agree on a revision that improves clarity without changing the main event."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Shared sentences",
+          "columns": [
+            "Starter",
+            "First sentence",
+            "Agreed revision"
+          ],
+          "rows": 3,
+          "labels": [
+            "Beyond the gate",
+            "The tiny robot",
+            "During the storm"
+          ]
+        },
+        {
+          "heading": "Notice",
+          "columns": [
+            "What helped everyone contribute?"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-01",
+    "slug": "daily-planners-three-priority-day-plan",
+    "title": "Daily Planners: Three-priority day plan",
+    "summary": "Separate three priorities from time-specific commitments and leave room to adapt a single day.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Pick at most three priorities and a concrete next action for each. Add fixed commitments first, then estimate flexible tasks. Leave unassigned space for breaks and changes. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write a date or leave it reusable. Pick at most three priorities and a concrete next action for each.",
+      "Add fixed commitments first, then estimate flexible tasks. Leave unassigned space for breaks and changes."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Day / priorities",
+          "columns": [
+            "Date or day",
+            "Priority",
+            "Next action"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Commitments and buffers",
+          "columns": [
+            "Time / window",
+            "Commitment",
+            "Buffer after"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Close the day",
+          "columns": [
+            "Carry forward",
+            "What can wait?"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-02",
+    "slug": "daily-planners-appointment-and-buffer-day-plan",
+    "title": "Daily Planners: Appointment and buffer day plan",
+    "summary": "Plan appointments with travel and preparation buffers rather than filling every available minute.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write each appointment time and the preparation or travel it needs. Estimate rather than imply exact travel times. Mark the earliest departure, a recovery gap and one fallback if a commitment changes. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write each appointment time and the preparation or travel it needs. Estimate rather than imply exact travel times.",
+      "Mark the earliest departure, a recovery gap and one fallback if a commitment changes."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Appointment map",
+          "columns": [
+            "Time",
+            "Commitment",
+            "Prepare / travel",
+            "Leave by"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Protect open time",
+          "columns": [
+            "Buffer / break",
+            "Fallback if delayed"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "End-of-day check",
+          "columns": [
+            "What moved?",
+            "Next action"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-01",
+    "slug": "weekly-planners-weekly-priorities-and-appointments",
+    "title": "Weekly Planners: Weekly priorities and appointments",
+    "summary": "Map a week of priorities and appointments with a separate next-week carryover area.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write the week start date and no more than three outcomes. Place fixed appointments before flexible work. Review the week once plans change. Move work deliberately to the carryover area rather than silently deleting it. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write the week start date and no more than three outcomes. Place fixed appointments before flexible work.",
+      "Review the week once plans change. Move work deliberately to the carryover area rather than silently deleting it."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Week starting / three outcomes",
+          "columns": [
+            "Week / outcome",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Seven-day map",
+          "columns": [
+            "Day",
+            "Fixed commitments",
+            "Flexible focus"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Carryover",
+          "columns": [
+            "Item",
+            "Next week / release"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-02",
+    "slug": "weekly-planners-family-shared-commitments-week",
+    "title": "Weekly Planners: Family shared commitments week",
+    "summary": "Coordinate household commitments using role labels, availability and a conflict-resolution space.",
+    "instructions": "Use pencil so this sheet can change with your plans. Use initials or role labels, not private personal details. Ask each person before assigning a commitment. Record shared transport or equipment conflicts and agree on a backup. This sheet is an agreement aid, not a record of personal movements. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Use initials or role labels, not private personal details. Ask each person before assigning a commitment.",
+      "Record shared transport or equipment conflicts and agree on a backup. This sheet is an agreement aid, not a record of personal movements."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Shared week",
+          "columns": [
+            "Day",
+            "Agreed commitments",
+            "Role / shared resource"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Resolve conflicts",
+          "columns": [
+            "Conflict",
+            "Agreed change",
+            "Backup"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-01",
+    "slug": "monthly-planners-monthly-goals-and-commitments",
+    "title": "Monthly Planners & Calendars: Monthly goals and commitments",
+    "summary": "An undated month-at-a-glance calendar with six week rows and space for goals and carryover.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write month and year. Check a trusted calendar, then enter the day numbers under the correct weekday; leave unused cells blank. Add only key commitments. Keep detailed daily tasks elsewhere and review the carryover area at month end. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write month and year. Check a trusted calendar, then enter the day numbers under the correct weekday; leave unused cells blank.",
+      "Add only key commitments. Keep detailed daily tasks elsewhere and review the carryover area at month end."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Month / year / goals",
+          "columns": [
+            "Month and year",
+            "Three outcomes"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Undated calendar — Monday through Sunday",
+          "columns": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri",
+            "Sat",
+            "Sun"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Next month",
+          "columns": [
+            "Carryover",
+            "First step"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-02",
+    "slug": "monthly-planners-project-milestone-month",
+    "title": "Monthly Planners & Calendars: Project milestone month",
+    "summary": "Lay out milestone windows across an undated month, including dependencies and schedule risks.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write the month and year, then put milestones in realistic week windows. No date is prefilled. Identify what must finish before each milestone and leave a backup window. Review after any dependency changes. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write the month and year, then put milestones in realistic week windows. No date is prefilled.",
+      "Identify what must finish before each milestone and leave a backup window. Review after any dependency changes."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Month / project",
+          "columns": [
+            "Month and year",
+            "Project outcome"
+          ],
+          "rows": 1
+        },
+        {
+          "heading": "Milestone windows",
+          "columns": [
+            "Week / dates",
+            "Milestone",
+            "Depends on",
+            "Backup window"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "End-of-month review",
+          "columns": [
+            "Finished / moved",
+            "Reason",
+            "Next decision"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-01",
+    "slug": "project-planners-one-page-project-brief",
+    "title": "Project Planners: One-page project brief",
+    "summary": "Define a small project through its outcome, audience, deliverable, constraints and next decision.",
+    "instructions": "Use pencil so this sheet can change with your plans. Describe one project, not an entire ongoing responsibility. Make the outcome observable. Complete the constraints and review fields before scheduling tasks. Use roles rather than names where the sheet may be shared. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Describe one project, not an entire ongoing responsibility. Make the outcome observable.",
+      "Complete the constraints and review fields before scheduling tasks. Use roles rather than names where the sheet may be shared."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project brief",
+          "columns": [
+            "Project / audience",
+            "Observable outcome"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Working boundaries",
+          "columns": [
+            "Deliverable",
+            "Time / resource limits",
+            "Evidence of done"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Start and review",
+          "columns": [
+            "First action",
+            "Role",
+            "Review trigger"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-02",
+    "slug": "project-planners-scope-and-non-goals-worksheet",
+    "title": "Project Planners: Scope and non-goals worksheet",
+    "summary": "Separate a project’s essential scope from non-goals and define a process for proposed changes.",
+    "instructions": "Use pencil so this sheet can change with your plans. List the smallest useful deliverable. Put attractive but unnecessary additions into non-goals. For each proposed change, record its cost and who must agree. Decide whether to add, defer or decline it before doing the work. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "List the smallest useful deliverable. Put attractive but unnecessary additions into non-goals.",
+      "For each proposed change, record its cost and who must agree. Decide whether to add, defer or decline it before doing the work."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Scope boundary",
+          "columns": [
+            "Must include",
+            "Explicitly not included"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Change decisions",
+          "columns": [
+            "Proposed change",
+            "Tradeoff",
+            "Add / defer / decline"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Completion test",
+          "columns": [
+            "What would prove this version is done?"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-01",
+    "slug": "study-planners-assignment-due-date-inventory",
+    "title": "Study & Assignment Planners: Assignment due-date inventory",
+    "summary": "Collect assignment deadlines and first actions without mixing due dates with work-session dates.",
+    "instructions": "Use pencil so this sheet can change with your plans. Use course or topic labels only; avoid learner identifiers. Confirm every due date from the original instructions. Record a first action and planned start separately from the deadline. Flag unknown requirements to ask about. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Use course or topic labels only; avoid learner identifiers. Confirm every due date from the original instructions.",
+      "Record a first action and planned start separately from the deadline. Flag unknown requirements to ask about."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Assignment inventory",
+          "columns": [
+            "Topic",
+            "Deliverable / due",
+            "Start / first action",
+            "Question"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "This week",
+          "columns": [
+            "Earliest deadline",
+            "Next work session"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-02",
+    "slug": "study-planners-break-down-a-long-assignment",
+    "title": "Study & Assignment Planners: Break down a long assignment",
+    "summary": "Break one long assignment into checkable parts, dependencies and review time.",
+    "instructions": "Use pencil so this sheet can change with your plans. Copy the actual deliverable and deadline, then list the component tasks. Estimate each task as a range. Schedule a review before the deadline and identify a smaller fallback if time is short. This is a planning aid, not a grade prediction. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Copy the actual deliverable and deadline, then list the component tasks. Estimate each task as a range.",
+      "Schedule a review before the deadline and identify a smaller fallback if time is short. This is a planning aid, not a grade prediction."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Assignment / deadline",
+          "columns": [
+            "Deliverable",
+            "Due date",
+            "Requirements"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Task breakdown",
+          "columns": [
+            "Task",
+            "Depends on",
+            "Estimate / planned session"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Review and fallback",
+          "columns": [
+            "Check before submitting",
+            "If time runs short"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-01",
+    "slug": "practice-logs-music-phrase-practice-log",
+    "title": "Practice & Skill Logs: Music phrase practice log",
+    "summary": "Record short music-phrase practice trials, a specific focus and one adjustment between attempts.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose a short phrase and one focus such as even rhythm. Use comfortable settings and stop if playing causes pain. Record what you actually tried, including tempo only if measured. Compare attempts rather than scoring personal ability. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose a short phrase and one focus such as even rhythm. Use comfortable settings and stop if playing causes pain.",
+      "Record what you actually tried, including tempo only if measured. Compare attempts rather than scoring personal ability."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Phrase and focus",
+          "columns": [
+            "Piece / phrase",
+            "Specific focus",
+            "Comfortable setup"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Practice trials",
+          "columns": [
+            "Attempt / tempo if known",
+            "What happened",
+            "One adjustment"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Next session",
+          "columns": [
+            "Keep",
+            "Try next"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-02",
+    "slug": "practice-logs-drawing-observation-practice-log",
+    "title": "Practice & Skill Logs: Drawing observation practice log",
+    "summary": "Track observation-based drawing practice through repeated looks, measured comparisons and revisions.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose an ordinary object and a fixed viewing angle. Draw on separate paper or in the note fields. Before revising, look again and record one observed relationship such as relative width. Describe changes without judging talent. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose an ordinary object and a fixed viewing angle. Draw on separate paper or in the note fields.",
+      "Before revising, look again and record one observed relationship such as relative width. Describe changes without judging talent."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Observation setup",
+          "columns": [
+            "Object / viewpoint",
+            "Relationship to inspect"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Look → draw → compare",
+          "columns": [
+            "Attempt",
+            "Observed proportion",
+            "Revision to try"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Reflect",
+          "columns": [
+            "What changed after looking again?"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-01",
+    "slug": "household-checklists-room-by-room-tidying-checklist",
+    "title": "Household Checklists: Room-by-room tidying checklist",
+    "summary": "A room-by-room tidying checklist that distinguishes putting away, routine cleaning and tasks needing help.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose rooms and define a small finish point. Use this for ordinary tidying only, not repairs, chemicals or hazardous cleanup. Mark done only after checking the finish point. Put unsafe or unclear tasks in “needs help” rather than attempting them. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose rooms and define a small finish point. Use this for ordinary tidying only, not repairs, chemicals or hazardous cleanup.",
+      "Mark done only after checking the finish point. Put unsafe or unclear tasks in “needs help” rather than attempting them."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Tidying checklist",
+          "columns": [
+            "Room / zone",
+            "Put away / routine task",
+            "Finish point",
+            "Done / help"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Needs help / supplies",
+          "columns": [
+            "Task",
+            "Safe next step"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-02",
+    "slug": "household-checklists-shared-household-task-agreement",
+    "title": "Household Checklists: Shared household task agreement",
+    "summary": "Agree on shared household tasks with frequency, roles, a clear finish point and a review date.",
+    "instructions": "Use pencil so this sheet can change with your plans. Discuss tasks before assigning them. Use role labels and avoid private household schedules on a shared copy. Agree on a finish point, support needed and how to swap a task. Review the agreement rather than using it to rank people. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Discuss tasks before assigning them. Use role labels and avoid private household schedules on a shared copy.",
+      "Agree on a finish point, support needed and how to swap a task. Review the agreement rather than using it to rank people."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Shared task agreement",
+          "columns": [
+            "Task / frequency",
+            "Agreed role",
+            "Finish point",
+            "Support / swap"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Review",
+          "columns": [
+            "Review date",
+            "What needs renegotiating?"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-01",
+    "slug": "event-planners-game-night-running-order",
+    "title": "Event & Gathering Planners: Game-night running order",
+    "summary": "Plan a game night around arrival, rules explanation, short rounds and a clear stopping time.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose games suitable for the group and confirm access needs without recording private details. Leave time for rules and breaks. Agree on a stopping point and a shorter fallback if the session starts late. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose games suitable for the group and confirm access needs without recording private details.",
+      "Leave time for rules and breaks. Agree on a stopping point and a shorter fallback if the session starts late."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Session details",
+          "columns": [
+            "Date / window",
+            "Games / materials"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Running order",
+          "columns": [
+            "Time / duration",
+            "Activity",
+            "Setup / role"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Fallback and access",
+          "columns": [
+            "Shorter option",
+            "Breaks / access arrangements"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-02",
+    "slug": "event-planners-book-club-meeting-plan",
+    "title": "Event & Gathering Planners: Book-club meeting plan",
+    "summary": "Structure a book-club meeting with a spoiler agreement, evidence-based questions and an ending reflection.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write the book and agreed reading boundary. Ask permission before discussing material beyond that point. Choose questions that allow different interpretations, then close with a shared next step. Do not record private participant details. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write the book and agreed reading boundary. Ask permission before discussing material beyond that point.",
+      "Choose questions that allow different interpretations, then close with a shared next step. Do not record private participant details."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Meeting agreement",
+          "columns": [
+            "Book / reading boundary",
+            "Date / time",
+            "Spoiler rule"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Discussion sequence",
+          "columns": [
+            "Opening / question",
+            "Page or evidence",
+            "Time window"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Close",
+          "columns": [
+            "Next reading / meeting",
+            "One question to carry forward"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-01",
+    "slug": "reflection-journals-what-worked-today-reflection",
+    "title": "Reflection Journals: What worked today reflection",
+    "summary": "Reflect on one day using specific evidence, controllable choices and a manageable next step.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose an ordinary moment, not a private event you do not want on paper. Skip any prompt you prefer not to answer. Describe what happened before evaluating it. This is an optional reflection sheet, not a mental-health assessment or treatment. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose an ordinary moment, not a private event you do not want on paper. Skip any prompt you prefer not to answer.",
+      "Describe what happened before evaluating it. This is an optional reflection sheet, not a mental-health assessment or treatment."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Notice",
+          "columns": [
+            "What happened?",
+            "What helped?"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Learn",
+          "columns": [
+            "One choice within my control",
+            "What I would keep or change"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When I might try it"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-02",
+    "slug": "reflection-journals-one-useful-lesson-reflection",
+    "title": "Reflection Journals: One useful lesson reflection",
+    "summary": "Turn a single experience into a tentative lesson, counterexample and small future experiment.",
+    "instructions": "Use pencil so this sheet can change with your plans. Pick a low-stakes experience. Separate an observation from your interpretation; do not turn one event into a rule about yourself. Write a small optional experiment and how you will notice its result. Leave out private details and skip prompts freely. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Pick a low-stakes experience. Separate an observation from your interpretation; do not turn one event into a rule about yourself.",
+      "Write a small optional experiment and how you will notice its result. Leave out private details and skip prompts freely."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Experience",
+          "columns": [
+            "Observation",
+            "My interpretation"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Test the lesson",
+          "columns": [
+            "Possible lesson",
+            "Counterexample / uncertainty"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Try next",
+          "columns": [
+            "Small experiment",
+            "What I will observe",
+            "Review point"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-01",
+    "slug": "graph-paper-square-grid-with-coordinate-margins",
+    "title": "Graph & Coordinate Paper: Square grid with coordinate margins",
+    "summary": "Square grid with numbered margins; 0–20, relative units only. A reusable local paper surface with no download registration or data collection.",
+    "instructions": "Use the numbered margins to describe positions or sketch a shape. For the four-quadrant sheet, x increases right and y increases up. If measuring a drawing, choose your own scale and verify it with a real ruler. Printed cells do not claim a physical measurement. Print at a readable size; no curriculum, grade-level or clinical claim is made.",
+    "prompts": [
+      "Use the numbered margins to describe positions or sketch a shape. For the four-quadrant sheet, x increases right and y increases up.",
+      "If measuring a drawing, choose your own scale and verify it with a real ruler. Printed cells do not claim a physical measurement."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Square grid with numbered margins; 0–20, relative units only."
+    }
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-02",
+    "slug": "graph-paper-four-quadrant-coordinate-plane",
+    "title": "Graph & Coordinate Paper: Four-quadrant coordinate plane",
+    "summary": "Four-quadrant coordinate plane; each grid step is one coordinate unit. A reusable local paper surface with no download registration or data collection.",
+    "instructions": "Use the numbered margins to describe positions or sketch a shape. For the four-quadrant sheet, x increases right and y increases up. If measuring a drawing, choose your own scale and verify it with a real ruler. Printed cells do not claim a physical measurement. Print at a readable size; no curriculum, grade-level or clinical claim is made.",
+    "prompts": [
+      "Use the numbered margins to describe positions or sketch a shape. For the four-quadrant sheet, x increases right and y increases up.",
+      "If measuring a drawing, choose your own scale and verify it with a real ruler. Printed cells do not claim a physical measurement."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "coordinate",
+      "caption": "Four-quadrant coordinate plane; each grid step is one coordinate unit."
+    }
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-01",
+    "slug": "dot-grid-paper-full-page-dot-workspace",
+    "title": "Dot Grid Paper: Full-page dot workspace",
+    "summary": "Open dot workspace — connect, sketch or plan with the dot spacing as a relative unit. A reusable local paper surface with no download registration or data collection.",
+    "instructions": "Choose a starting dot and keep a consistent relative spacing for your design. Add a legend or project notes if helpful. Dot spacing is not a calibrated measurement. Print at a readable size; no curriculum, grade-level or clinical claim is made.",
+    "prompts": [
+      "Choose a starting dot and keep a consistent relative spacing for your design.",
+      "Add a legend or project notes if helpful. Dot spacing is not a calibrated measurement."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Open dot workspace — connect, sketch or plan with the dot spacing as a relative unit."
+    }
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-02",
+    "slug": "dot-grid-paper-dot-grid-with-project-header",
+    "title": "Dot Grid Paper: Dot grid with project header",
+    "summary": "Project: ____________________  Date: __________  Scale / legend: ____________________ A reusable local paper surface with no download registration or data collection.",
+    "instructions": "Choose a starting dot and keep a consistent relative spacing for your design. Add a legend or project notes if helpful. Dot spacing is not a calibrated measurement. Print at a readable size; no curriculum, grade-level or clinical claim is made.",
+    "prompts": [
+      "Choose a starting dot and keep a consistent relative spacing for your design.",
+      "Add a legend or project notes if helpful. Dot spacing is not a calibrated measurement."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Project: ____________________  Date: __________  Scale / legend: ____________________"
+    }
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-01",
+    "slug": "lined-paper-full-page-ruled-notes",
+    "title": "Lined & Note Paper: Full-page ruled notes",
+    "summary": "Ruled notes — topic: ____________________ date: __________ A reusable local paper surface with no download registration or data collection.",
+    "instructions": "Write a topic and date if useful; leave private details off shared copies. For cue-and-summary notes, capture ideas in the main area, add retrieval questions at left, and summarize below. Print at a readable size; no curriculum, grade-level or clinical claim is made.",
+    "prompts": [
+      "Write a topic and date if useful; leave private details off shared copies.",
+      "For cue-and-summary notes, capture ideas in the main area, add retrieval questions at left, and summarize below."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Ruled notes — topic: ____________________ date: __________"
+    }
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-02",
+    "slug": "lined-paper-cornell-cue-and-summary-notes",
+    "title": "Lined & Note Paper: Cornell cue-and-summary notes",
+    "summary": "Cue column, main notes and a separate summary area. A reusable local paper surface with no download registration or data collection.",
+    "instructions": "Write a topic and date if useful; leave private details off shared copies. For cue-and-summary notes, capture ideas in the main area, add retrieval questions at left, and summarize below. Print at a readable size; no curriculum, grade-level or clinical claim is made.",
+    "prompts": [
+      "Write a topic and date if useful; leave private details off shared copies.",
+      "For cue-and-summary notes, capture ideas in the main area, add retrieval questions at left, and summarize below."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Cue column, main notes and a separate summary area."
+    }
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-01",
+    "slug": "handwriting-practice-print-stroke-direction-practice",
+    "title": "Handwriting Practice Paper: Print stroke direction practice",
+    "summary": "Straight strokes: start at the arrow and move in the shown direction, then practice between the guides. A reusable local paper surface with no download registration or data collection.",
+    "instructions": "Use a comfortable grip and a movement range that feels easy; stop if writing hurts. Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models, then copy in the open space. Letter shapes and teaching methods vary. Print at a readable size; no curriculum, grade-level or clinical claim is made.",
+    "prompts": [
+      "Use a comfortable grip and a movement range that feels easy; stop if writing hurts.",
+      "Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models, then copy in the open space. Letter shapes and teaching methods vary."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Straight strokes: start at the arrow and move in the shown direction, then practice between the guides.",
+      "sample": "↓  ↓  ↓  |  →  →  →|L  L  L  |T  T  T"
+    }
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-02",
+    "slug": "handwriting-practice-print-lowercase-round-letters",
+    "title": "Handwriting Practice Paper: Print lowercase round letters",
+    "summary": "Round-letter practice: trace lightly, then copy c, o and a between the guides. A reusable local paper surface with no download registration or data collection.",
+    "instructions": "Use a comfortable grip and a movement range that feels easy; stop if writing hurts. Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models, then copy in the open space. Letter shapes and teaching methods vary. Print at a readable size; no curriculum, grade-level or clinical claim is made.",
+    "prompts": [
+      "Use a comfortable grip and a movement range that feels easy; stop if writing hurts.",
+      "Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models, then copy in the open space. Letter shapes and teaching methods vary."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Round-letter practice: trace lightly, then copy c, o and a between the guides.",
+      "sample": "c  c  c|o  o  o|a  a  a"
+    }
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-01",
+    "slug": "storyboard-templates-three-shot-beginning-middle-end",
+    "title": "Storyboard Templates: Three-shot beginning middle end",
+    "summary": "A 3-panel storyboard with dedicated drawing space and action/dialogue notes for each beat.",
+    "instructions": "Plan an original short scene. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Choose a goal and a change that the viewer can see.",
+      "Use the captions as prompts, not fixed story answers. Review the scene for clear cause and effect."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Beginning: establish place and goal",
+        "Middle: show obstacle and choice",
+        "End: show the consequence"
+      ],
+      "columns": 1
+    }
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-02",
+    "slug": "storyboard-templates-six-shot-short-scene",
+    "title": "Storyboard Templates: Six-shot short scene",
+    "summary": "A 6-panel storyboard with dedicated drawing space and action/dialogue notes for each beat.",
+    "instructions": "Plan an original short scene. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Choose a goal and a change that the viewer can see.",
+      "Use the captions as prompts, not fixed story answers. Review the scene for clear cause and effect."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Establish the location",
+        "Introduce the goal",
+        "Show an obstacle",
+        "Show the choice",
+        "Show the result",
+        "Close on a changed detail"
+      ],
+      "columns": 2
+    }
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-01",
+    "slug": "comic-templates-three-panel-setup-and-payoff",
+    "title": "Comic Strip Templates: Three-panel setup and payoff",
+    "summary": "A 3-panel comic with dedicated drawing space and action/dialogue notes for each beat.",
+    "instructions": "Plan an original short scene. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Choose a goal and a change that the viewer can see.",
+      "Use the captions as prompts, not fixed story answers. Review the scene for clear cause and effect."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Setup: who wants what?",
+        "Turn: what changes?",
+        "Payoff: show the result"
+      ],
+      "columns": 1
+    }
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-02",
+    "slug": "comic-templates-four-panel-cause-and-effect",
+    "title": "Comic Strip Templates: Four-panel cause and effect",
+    "summary": "A 4-panel comic with dedicated drawing space and action/dialogue notes for each beat.",
+    "instructions": "Plan an original short scene. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Choose a goal and a change that the viewer can see.",
+      "Use the captions as prompts, not fixed story answers. Review the scene for clear cause and effect."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Cause: an action begins",
+        "Reaction: someone responds",
+        "Complication: an effect spreads",
+        "Result: what changes?"
+      ],
+      "columns": 2
+    }
+  },
+  {
+    "leafId": "T06",
+    "slotId": "T06-01",
+    "slug": "tournament-brackets-four-player-single-elimination",
+    "title": "Tournament Brackets: Four-player single elimination",
+    "summary": "A 4-player single-elimination bracket with connected advancement lines, a written tie rule and a final winner.",
+    "instructions": "Agree on the game, scoring and tie rule before starting. Write one player or team label on each first-round line; do not use private identifiers. Each match has one advancing winner. Follow the connectors into the next round; a loss ends participation in this bracket. No consolation or third-place match is implied.",
+    "prompts": [
+      "Write the game and tie rule in the margin before play.",
+      "Record each winner on the connected next-round line. Do not reseed between rounds."
+    ],
+    "activity": {
+      "type": "bracket",
+      "players": 4
+    },
+    "verification": {
+      "matchCount": 3
+    }
+  },
+  {
+    "leafId": "T06",
+    "slotId": "T06-02",
+    "slug": "tournament-brackets-eight-player-single-elimination",
+    "title": "Tournament Brackets: Eight-player single elimination",
+    "summary": "A 8-player single-elimination bracket with connected advancement lines, a written tie rule and a final winner.",
+    "instructions": "Agree on the game, scoring and tie rule before starting. Write one player or team label on each first-round line; do not use private identifiers. Each match has one advancing winner. Follow the connectors into the next round; a loss ends participation in this bracket. No consolation or third-place match is implied.",
+    "prompts": [
+      "Write the game and tie rule in the margin before play.",
+      "Record each winner on the connected next-round line. Do not reseed between rounds."
+    ],
+    "activity": {
+      "type": "bracket",
+      "players": 8
+    },
+    "verification": {
+      "matchCount": 7
+    }
+  },
+  {
+    "leafId": "T07",
+    "slotId": "T07-01",
+    "slug": "round-robin-schedules-three-participant-single-round-robin",
+    "title": "Round Robin Schedules: Three-participant single round robin",
+    "summary": "A complete single round-robin schedule in which every pair meets once, with result fields and explicit rest rounds.",
+    "instructions": "Assign the printed labels to players or teams. Agree on game, scoring, ties and time limits before starting. Play each listed match once; matches in a round use disjoint participants and may run at the same time if equipment allows. Record results without changing later pairings. Standings and tie-breaks are not pre-decided by this sheet.",
+    "prompts": [
+      "Write the label-to-team mapping privately if needed.",
+      "Check off completed matches; a listed rest means no match in that round."
+    ],
+    "activity": {
+      "type": "round-robin",
+      "participants": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rounds": [
+        [
+          [
+            "A",
+            "B"
+          ]
+        ],
+        [
+          [
+            "A",
+            "C"
+          ]
+        ],
+        [
+          [
+            "B",
+            "C"
+          ]
+        ]
+      ]
+    },
+    "verification": {
+      "matchCount": 3
+    }
+  },
+  {
+    "leafId": "T07",
+    "slotId": "T07-02",
+    "slug": "round-robin-schedules-four-participant-single-round-robin",
+    "title": "Round Robin Schedules: Four-participant single round robin",
+    "summary": "A four-participant, three-round schedule with six unique pairings, two disjoint matches per round and spaces to record agreed scoring and results.",
+    "instructions": "Assign the printed labels to players or teams. Agree on game, scoring, ties and time limits before starting. Play each listed match once; matches in a round use disjoint participants and may run at the same time if equipment allows. Record results without changing later pairings. Standings and tie-breaks are not pre-decided by this sheet.",
+    "prompts": [
+      "Write the label-to-team mapping privately if needed.",
+      "Check off completed matches; a listed rest means no match in that round."
+    ],
+    "activity": {
+      "type": "round-robin",
+      "participants": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "rounds": [
+        [
+          [
+            "A",
+            "D"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ],
+        [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "D",
+            "B"
+          ]
+        ],
+        [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C",
+            "D"
+          ]
+        ]
+      ]
+    },
+    "verification": {
+      "matchCount": 6
+    }
+  },
+  {
+    "leafId": "T08",
+    "slotId": "T08-01",
+    "slug": "dice-games-roll-and-add-target-race",
+    "title": "Dice & Roll-and-Write Games: Roll and add target race",
+    "summary": "A two-player dice game with six turns each, add-or-bank decisions, a fixed finish and a turn ledger.",
+    "instructions": "Use one ordinary six-sided die and pencil. Two players start at 0 and alternate six turns each. On a turn, roll once and choose either to add the roll to your total or keep your total unchanged. You may not subtract. Aim to finish as close as possible to 21 without going over. A total above 21 is a bust and loses to any non-bust total. If both bust, the smaller total wins. Equal totals tie. Stop after six turns each; no extra rolls.",
+    "prompts": [
+      "Before play, each player writes their label and starting total 0.",
+      "Each turn record the roll, add/keep decision and new total. Compare final totals using the rules."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Six turns each",
+          "columns": [
+            "Turn",
+            "A: roll / choice / total",
+            "B: roll / choice / total"
+          ],
+          "rows": 6,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "heading": "Finish",
+          "columns": [
+            "A final / bust?",
+            "B final / bust?",
+            "Result / tie"
+          ],
+          "rows": 1
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T08",
+    "slotId": "T08-02",
+    "slug": "dice-games-roll-and-subtract-countdown",
+    "title": "Dice & Roll-and-Write Games: Roll and subtract countdown",
+    "summary": "A two-player countdown dice game with six turns each, subtract-or-keep choices and an exact-zero finish.",
+    "instructions": "Use one ordinary six-sided die and pencil. Each player starts at 20. Alternate six turns each, rolling once per turn. If the roll is no greater than your current total, choose to subtract it or keep your total. If it is greater, you must keep your total. Never go below 0. Reaching 0 ends the game immediately and wins. Otherwise, after both sixth turns the lower remaining total wins; equal totals tie.",
+    "prompts": [
+      "Record the starting total 20 and label the two players A and B.",
+      "Each turn write the roll, subtract/keep choice and remaining total; check the subtraction before passing."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Countdown ledger",
+          "columns": [
+            "Turn",
+            "A: roll / choice / left",
+            "B: roll / choice / left"
+          ],
+          "rows": 6,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "heading": "Finish",
+          "columns": [
+            "Reached 0 / stopped after six?",
+            "Final result"
+          ],
+          "rows": 1
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T09",
+    "slotId": "T09-01",
+    "slug": "cooperative-paper-games-shared-route-building-challenge",
+    "title": "Cooperative Paper Games: Shared route-building challenge",
+    "summary": "A cooperative route-building game with a shared 5×5 map, blocked cells, a six-turn limit and an explicit success test.",
+    "instructions": "For two or more players, use this grid and a pencil. Label columns A–E left to right and rows 1–5 top to bottom. Start at A1; the goal is E5. Block C2, C3 and C4. Take six turns total, alternating players cyclically. On a turn, add one or two side-sharing steps from the route endpoint without entering a blocked or previously visited cell. You may discuss before moving. Win together if the route reaches E5 within six turns; otherwise stop and review. Diagonal steps are not allowed.",
+    "prompts": [
+      "Before playing, label and block the stated cells. Mark the start and goal.",
+      "Count turns in the margin. After play, check the route and discuss one shared planning choice."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Shared 5×5 map — label rows and columns",
+          "columns": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "verification": {
+      "blocked": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        4,
+        4
+      ],
+      "maxTurns": 6,
+      "maxStepsPerTurn": 2
+    }
+  },
+  {
+    "leafId": "T09",
+    "slotId": "T09-02",
+    "slug": "cooperative-paper-games-team-symbol-code-explanation",
+    "title": "Cooperative Paper Games: Team symbol-code explanation",
+    "summary": "A shared symbol-code game with a fixed symbol key, alternating explanation turns and a checkable practice message.",
+    "instructions": "For two or more players, use the public key: circle = A, triangle = B, square = C, star = D. First decode the practice message together. Then one player writes a private four-symbol message using only those symbols and explains it aloud using shape descriptions, without saying letters or drawing in the listener’s area. The listener draws what they understand and decodes it. Compare, discuss, then swap roles. Play two rounds; no timer or scoring is needed.",
+    "prompts": [
+      "Practice message: star, circle, square, triangle. Decode it before checking the guide.",
+      "For each round, record the intended message, the listener’s drawing and one clarification that helped."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Two explanation rounds",
+          "columns": [
+            "Round",
+            "Intended symbols",
+            "Listener drawing / decoding",
+            "Clarification"
+          ],
+          "rows": 2,
+          "labels": [
+            "1",
+            "2"
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "Practice message: D A C B. Original messages vary; compare each shape to the public key."
+    ],
+    "verification": {
+      "code": {
+        "circle": "A",
+        "triangle": "B",
+        "square": "C",
+        "star": "D"
+      },
+      "message": [
+        "star",
+        "circle",
+        "square",
+        "triangle"
+      ],
+      "decoded": "DACB"
+    }
+  },
+  {
+    "leafId": "T10",
+    "slotId": "T10-01",
+    "slug": "game-design-templates-one-page-game-concept-brief",
+    "title": "Make Your Own Tabletop Games: One-page game concept brief",
+    "summary": "Develop a tabletop-game concept through its player goal, turn loop, components and first playtest question.",
+    "instructions": "Design one small original game using common materials such as paper, counters and one die. State player count, objective and the event that ends play before adding special powers. Use labels rather than personal information when recording a playtest. This is a design brief, not a promise that the game is balanced.",
+    "prompts": [
+      "Write what a player does on an ordinary turn and how the shared state changes.",
+      "Specify legal choices, a stopping rule, and how ties or impossible moves are handled."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Game concept",
+          "columns": [
+            "Title / players",
+            "Goal / end condition"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Core loop",
+          "columns": [
+            "Start state / materials",
+            "Turn choices / state change"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Test one question",
+          "columns": [
+            "Question",
+            "What to observe",
+            "Change after test"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T10",
+    "slotId": "T10-02",
+    "slug": "game-design-templates-player-goal-and-end-condition-map",
+    "title": "Make Your Own Tabletop Games: Player goal and end condition map",
+    "summary": "Map the relationship between player goals, legal actions, progress and a finite end condition.",
+    "instructions": "Start from a simple goal. Draw or describe how legal actions move players toward it, then test whether a player can stall forever. Define what happens on a tie, a turn with no legal move and an early finish. Do not add chance or scoring unless the written rules explain it.",
+    "prompts": [
+      "Trace a sample opening and a sample final turn using only the written rules.",
+      "Find one loophole or stalemate and revise the end condition or turn rule to handle it."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goal-to-action map",
+          "columns": [
+            "Goal",
+            "Legal action",
+            "Visible progress"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Stopping and edge cases",
+          "columns": [
+            "End trigger",
+            "Tie / no move / stall rule"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Sample trace",
+          "columns": [
+            "Opening state → action → state",
+            "Final state / result"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  }
+]

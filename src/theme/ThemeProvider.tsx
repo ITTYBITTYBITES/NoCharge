@@ -4,6 +4,7 @@ import type { PropsWithChildren } from 'react';
 export type ThemePreference = 'system' | 'light' | 'dark';
 
 type ThemeContextValue = {
+  ready: boolean;
   preference: ThemePreference;
   setPreference: (preference: ThemePreference) => void;
 };
@@ -45,6 +46,7 @@ function applyPreference(preference: ThemePreference): void {
 export function ThemeProvider({ children }: PropsWithChildren) {
   // A stable server/client first render prevents hydration differences. The head
   // bootstrap has already applied the persisted or system-resolved palette.
+  const [ready, setReady] = useState(false);
   const [preference, setPreferenceState] = useState<ThemePreference>('system');
 
   const setPreference = useCallback((next: ThemePreference) => {
@@ -60,7 +62,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
   useEffect(() => {
     const root = document.documentElement;
     const initial = readStoredPreference() ?? parsePreference(root.dataset.themePreference) ?? 'system';
-    startTransition(() => setPreferenceState(initial));
+    startTransition(() => { setPreferenceState(initial); setReady(true); });
     applyPreference(initial);
 
     const media = window.matchMedia?.('(prefers-color-scheme: dark)');
@@ -87,7 +89,7 @@ export function ThemeProvider({ children }: PropsWithChildren) {
     };
   }, []);
 
-  const value = useMemo(() => ({ preference, setPreference }), [preference, setPreference]);
+  const value = useMemo(() => ({ ready, preference, setPreference }), [ready, preference, setPreference]);
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }
 
