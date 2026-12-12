@@ -3926,3 +3926,5 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .coos-merch-collection { margin: 24px 0; max-width: 1000px; }
 .coos-merch-collection .coos-merch-art { border-radius: 12px; }
 .coos-merch-collection figcaption { margin-top: 8px; font-size: 13px; color: var(--text-secondary); }
+
+.coos-merch-page section > p { max-width: 76ch; }

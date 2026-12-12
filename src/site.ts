@@ -1,3 +1,4 @@
+import { coosJointMerch } from './content/coosJointMerch';
 import { getPublishedPrintableTopics, getPrintableTopicPath } from './content/printableTopics';
 import { stripLocalePrefix, isPhase3LocalizedPath } from './i18n/config';
 import {
@@ -161,8 +162,13 @@ const theaterSchema = {
 export const sitePages = [
   {
     path: '/coos-joint-shop/',
-    title: "Coo's Joint merch · US shipping only",
-    seo: pageSEO('/coos-joint-shop/', "Coo's Joint merch · US shipping only | NoCharge", "Coo's Joint merch ships to the United States only. Read the US shipping only notice before visiting the made-to-order Printful shop.", true),
+    title: coosJointMerch.title,
+    seo: pageSEO('/coos-joint-shop/', coosJointMerch.seoTitle, coosJointMerch.description, true, {
+      '@context': 'https://schema.org', '@type': ['WebPage', 'CollectionPage'],
+      '@id': `${SITE_URL}/coos-joint-shop/#page`, url: `${SITE_URL}/coos-joint-shop/`,
+      name: coosJointMerch.title, description: coosJointMerch.description,
+      isPartOf: { '@id': SITE_WEBSITE_ID },
+    }),
   },
   { path: theaterPath, title: "Coo's Joint Theater", seo: pageSEO(theaterPath, "Coo's Joint Theater | NoCharge", theaterDescription, true, theaterSchema) },
   {

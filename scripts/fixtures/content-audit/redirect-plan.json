@@ -11,12 +11,12 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 324,
+    "publishedDetailRoutes": 325,
     "publishedCounts": {
       "arcade": 30,
       "experiences": 7,
       "tools": 23,
-      "guides": 10,
+      "guides": 11,
       "printables": 254
     },
     "publishedArcadeSlugs": [
@@ -77,6 +77,7 @@
       "screen-calculator"
     ],
     "publishedGuideSlugs": [
+      "reseller-profit-fees-margin-and-sourcing-checklist",
       "a-practical-guide-to-interface-contrast",
       "a-local-first-workflow-for-browser-tools",
       "classroom-workshop-timeboxing",
@@ -353,8 +354,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 647,
-    "canonicalSitemapUrls": 621,
+    "prerenderedPages": 648,
+    "canonicalSitemapUrls": 622,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

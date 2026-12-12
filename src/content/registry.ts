@@ -1,3 +1,4 @@
+import { resellerGuides } from './reseller-guides';
 import { barnRoadGuide } from './barn-road-guide';
 import { experienceGuides } from './experience-guides';
 import { migratedExperiences } from './migrated-experiences';
@@ -385,7 +386,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
     status: 'published',
     title: 'ProfiVue',
     alternateNames: ['Profi Vue', 'ProfiVue Reseller Calculator'],
-    summary: 'ProfiVue (also searched as Profi Vue) is a reseller profit and fee calculator for Android by ITTYBITTYBITES, helping sellers estimate marketplace fees, net profit, ROI, margin, and break-even price.',
+    summary: 'ProfiVue is an Android reseller profit and fee calculator. Explore its described pricing workflow, then use the supporting cost checklist and worked examples to review your assumptions.',
     section: 'experiences',
     kind: 'experience',
     category: 'Practical Utilities',
@@ -399,10 +400,10 @@ export const contentRegistry: readonly CatalogEntry[] = [
     },
     presentation: 'editorial-mini-site',
     appLegalSlug: 'profivue',
-    relatedSlugs: ['json-workbench', 'storage-inspector', 'a-local-first-workflow-for-browser-tools'],
+    relatedSlugs: ['reseller-profit-fees-margin-and-sourcing-checklist'],
     productWebsiteUrl: 'https://nocharge.net/experiences/profivue/',
     documentation: {
-      directAnswer: 'ProfiVue (also searched as Profi Vue) is a reseller profit and fee calculator for Android by ITTYBITTYBITES: select a marketplace profile, enter an item cost, expected selling price, and related expenses, then review estimated profit, ROI, margin, and break-even price. Its public description also lists a tax reserve and custom profiles.',
+      directAnswer: 'ProfiVue is a reseller profit and fee calculator for Android by ITTYBITTYBITES. Its described workflow combines purchase cost, expected sale price and selling expenses to estimate profit, ROI, margin and break-even price. Use the website resources below to prepare a cost checklist and independently check a simplified example; they are not a replica of the app.',
       overview: [
         'ProfiVue is presented as a profit-and-fee calculator for people who source items to resell. Its described calculation brings together an acquisition cost, an expected sale amount, marketplace charges, shipping, packaging, and other expenses so a seller can estimate what a transaction may leave behind.',
         'The current public description names eBay, Amazon, Poshmark, Mercari, Etsy, Depop, and Facebook Marketplace, and also refers to custom profiles for local or niche channels. This overview restates those public details; it does not guarantee that every fee schedule, market, field, or calculation remains current.',
@@ -599,6 +600,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
   ...guideArticles,
   ...pillarGuides,
   ...experienceGuides,
+  ...resellerGuides,
   barnRoadGuide,
   ...printableGuides,
   ...printableEntries,
