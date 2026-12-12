@@ -83,3 +83,7 @@ Ten fixed original instances follow plan slots P04-01–P04-10: five three-item 
 ## Full-CI follow-up: control readiness
 
 The first full run exposed lost clicks on prerendered answer/theme controls before hydration or saved-preference initialization completed. Printable paper/key/print controls now remain disabled until their component effect has run. Header preference controls remain disabled until the providers commit their initial saved preferences; initial rendering stays SSR-compatible. No storage keys, bootstrap palette logic or assertion thresholds changed. A browser regression holds JavaScript delivery, verifies the SSR disabled state, releases it and checks that the first key/theme/seasonal interactions work. No-JavaScript visitors retain readable printable paper and browser-native printing. The 191-sheet/382-PDF teacher regression passed locally after this fix.
+
+## Full-CI follow-up: tracing contrast
+
+The second run passed the complete printable/core/advertising/localization suites and five seasonal shards; the remaining shard correctly rejected the new light-gray handwriting models (2.85:1). Their fill is now #666 (over 5.7:1 on white), and square/coordinate guide strokes were darkened to #888. The existing 4.5:1 text assertion is unchanged. A focused regression passed 136 combinations (two sheets × light/dark × 17 event states × 320/1440 viewports), and is included in the printable browser release group. The next full PR run is the final release gate.
