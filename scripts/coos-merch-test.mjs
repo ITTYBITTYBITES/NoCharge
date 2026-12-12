@@ -28,8 +28,13 @@ try {
   assert.equal((article.match(/<img\b/gu) ?? []).length, 1, 'one collection image, no product grid');
   assert.match(article, /collection-1280\.webp/);
   assert.match(article, /United States only/);
-  assert.match(article, /made to order by Printful/);
-  assert.match(article, /not the brand/);
+  assert.match(article, /made to order/);
+  assert.doesNotMatch(article.replace(/<[^>]+>/gu, ''), /Printful|\btest\b/iu, 'customer copy names the collection, not the provider or a test');
+  assert.doesNotMatch(html.match(/<title>(.*?)<\/title>/u)?.[1] ?? '', /Printful|\btest\b/iu);
+  assert.match(html, /CollectionPage/);
+  assert.doesNotMatch(html, /"@type":"(?:Product|Offer|AggregateRating)"/u);
+  assert.match(article, /Collection questions/);
+  assert.match(article, /crewnecks/);
   const links = [...article.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gu)];
   assert.equal(links.length, 2);
   for (const link of links) assert.match(link[2], /US shipping only/u);

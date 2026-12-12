@@ -9,9 +9,10 @@ recognizes its slashless form. No existing routes were renamed or repurposed.
 
 The upper experience callout includes the supplied café artwork; the lower
 callout remains text-only. Both include “US shipping only” and link to the
-notice, not the external shop. The notice explains United States shipping,
-made-to-order items, the small-test scope and Printful's handling of checkout,
-fulfillment and returns under its policies. Its plain anchor opens Printful in
+collection landing page, not the external shop. The landing page explains
+United States shipping, made-to-order items and the collection's café theme.
+Customer-facing copy does not name the fulfillment provider or describe the
+collection as a test. Its plain anchor opens the store in
 a new tab with noopener/noreferrer. Its explicit Go back link returns to the
 experience page. Nothing opens Printful automatically.
 
@@ -25,8 +26,8 @@ cards, prices, individual item links or store iframe were added. US-only text
 remains HTML outside the images.
 
 No main-navigation addition, homepage shop shortcut, Square-store change,
-analytics change or Google H5 enablement is included. ProfiVue resource work
-remains a separate follow-up.
+analytics change or Google H5 enablement is included. ProfiVue website resources
+are documented in `docs/WEBSITE-RESOURCES.md`; no app work is in scope.
 
 ## Verification
 
@@ -69,3 +70,13 @@ fallbacks) before its icon assertions and next navigation. No additional request
 failure is ignored, and existing icon, contrast and overflow checks are retained.
 The complete local suite passes all 408 mapped-icon checks and four structural
 fallbacks with zero page, console or request errors.
+
+### Collection landing content
+
+The same canonical URL now carries descriptive collection content and visible
+FAQs, a unique search title/description and WebPage/CollectionPage structured
+data. The schema describes this NoCharge page, not the external storefront or
+individual products. No Product, Offer, price, stock, review or merchant-feed
+markup is added. The external address remains visible to browsers as the link
+destination, but the provider is not named in customer-facing copy or metadata.
+Search ranking, indexing and generative-search inclusion are not guaranteed.

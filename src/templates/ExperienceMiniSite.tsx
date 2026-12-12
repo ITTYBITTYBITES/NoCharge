@@ -68,6 +68,17 @@ export function ExperienceMiniSite({ entry }: { entry: EditorialExperienceItem }
         )}
       </section>
 
+      {entry.slug === 'profivue' && <section className="experience-mini-site__section" aria-labelledby="profivue-resources-title">
+        <p className="eyebrow">Reseller planning resources</p>
+        <h2 id="profivue-resources-title">Check the numbers before you source</h2>
+        <p>Prepare your expenses, compare profit measures and work through a fictional-fee example. These website resources explain a simple model, not the app&apos;s internal calculations or any marketplace&apos;s live rates.</p>
+        <ul>
+          <li><a href="/guides/reseller-profit-fees-margin-and-sourcing-checklist/#build-a-reusable-resale-cost-checklist">Build a resale cost checklist</a></li>
+          <li><a href="/guides/reseller-profit-fees-margin-and-sourcing-checklist/#work-through-one-fictional-resale-example">Check a worked profit example</a></li>
+          <li><a href="/guides/reseller-profit-fees-margin-and-sourcing-checklist/#compare-break-even-price-with-a-sourcing-ceiling">Compare break-even and a purchase ceiling</a></li>
+        </ul>
+      </section>}
+
       <section className="experience-mini-site__section experience-mini-site__overview" aria-labelledby={`${titleBase}-overview-title`}>
         <p className="eyebrow">{eyebrows.overview}</p>
         <h2 id={`${titleBase}-overview-title`}>Overview</h2>
