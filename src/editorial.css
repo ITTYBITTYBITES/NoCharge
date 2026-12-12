@@ -654,3 +654,69 @@
 .printable-fraction-model { margin: .7rem 0; break-inside: avoid; }
 .printable-fraction-model svg { display: block; width: min(100%, 320px); }
 .printable-fraction-model figcaption { font-size: .85rem; }
+
+/* Pencil deduction matrices: semantic headers, no interactive state or tracking. */
+.printable-logic-activity .printable-authored-prompts { margin-block: 0; font-size: 12px; }
+.printable-logic-activity .printable-authored-prompts li { margin-block: 0.25rem; }
+.printable-logic-activity .printable-authored-prompts p { margin-block: 0; }
+.printable-logic-matrices { display: grid; gap: 14px; }
+.printable-logic-matrix { width: 100%; table-layout: fixed; border-collapse: collapse; color: var(--printable-ink); font-size: 11px; break-inside: avoid; }
+.printable-logic-matrix caption { text-align: left; font-weight: 700; padding-bottom: 4px; }
+.printable-logic-matrix th, .printable-logic-matrix td { border: 1px solid #666; height: 26px; padding: 2px; text-align: center; overflow-wrap: anywhere; }
+.printable-logic-matrix th { background: #f1f3f0; font-weight: 700; }
+@media (max-width: 480px) {
+  .printable-logic-matrix { font-size: 9px; }
+}
+@media print {
+  .printable-logic-matrix { font-size: 10px; }
+  .printable-logic-matrix th, .printable-logic-matrix td { height: 22px; }
+  .printable-logic-matrix th { background: #f1f3f0 !important; }
+}
+@media print {
+  .printable-logic-matrices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+
+/* Category-specific authored paper surfaces; all remain static and ink-friendly. */
+.printable-paper-activity .printable-authored-prompts { margin-block: 0; font-size: 11px; }
+.printable-paper-activity .printable-authored-prompts li { margin-block: 0.3rem; }
+.printable-paper-activity .printable-authored-prompts p { margin-block: 0; }
+.paper-form { display: grid; gap: 14px; }
+.paper-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10px; color: var(--printable-ink); }
+.paper-table caption { text-align: left; font-weight: 700; margin-bottom: 4px; }
+.paper-table th, .paper-table td { border: 1px solid #888; padding: 5px; overflow-wrap: anywhere; vertical-align: top; }
+.paper-table thead th { background: #f1f3f0; text-align: left; }
+.paper-table tbody td, .paper-table tbody th { height: 33px; }
+.paper-table tbody th { font-weight: 400; text-align: left; }
+.paper-table tr { break-inside: avoid; }
+.paper-workspace { margin: 0; }
+.paper-workspace figcaption { font-size: 11px; margin-bottom: 5px; }
+.paper-workspace svg { display: block; width: 100%; max-height: 510px; }
+.paper-diagram { display: block; width: 100%; max-height: 480px; overflow: visible; }
+.paper-diagram--compact { max-width: 370px; margin-inline: auto; }
+.paper-panels { display: grid; gap: 12px; font-size: 10px; }
+.paper-panel { min-width: 0; break-inside: avoid; }
+.paper-panel__drawing { min-height: 95px; border: 1px solid #777; margin-top: 5px; }
+.paper-panel p { font-size: 10px; margin-block: 4px; }
+.paper-cell-grid { border-collapse: collapse; table-layout: fixed; margin: 6px auto 12px; width: min(100%, 340px); font-size: 19px; color: var(--printable-ink); }
+.paper-cell-grid td, .paper-cell-grid th { position: relative; border: 1px solid #555; height: 43px; padding: 3px; text-align: center; font-weight: 400; }
+.paper-cell-grid th { font-size: 14px; background: #eee; }
+.paper-cell-grid .paper-cell-black { background: #222 !important; }
+.paper-cell-grid small { position: absolute; top: 1px; left: 3px; font-size: 9px; }
+.paper-cell-grid .paper-inequality { border: 0; width: 18px; height: 17px; font-size: 19px; padding: 0; }
+.paper-crossword-clues { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 11px; }
+.paper-crossword-clues ul { padding-inline-start: 0; list-style: none; }
+.paper-crossword-clues li { margin-block: 6px; }
+@media (max-width: 480px) {
+  .paper-table th, .paper-table td { padding: 3px; font-size: 9px; }
+  .paper-panel__drawing { min-height: 70px; }
+  .paper-panels { grid-template-columns: 1fr !important; }
+}
+@media print {
+  .paper-table th { background: #f1f3f0 !important; }
+  .paper-workspace svg { max-height: 480px; }
+  .paper-panels { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  .paper-panel__drawing { min-height: 95px; }
+  .paper-diagram { max-height: 370px; }
+  .paper-bracket { max-height: 430px; }
+  .paper-table tbody td, .paper-table tbody th { height: 29px; }
+}

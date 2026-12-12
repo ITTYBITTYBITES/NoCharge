@@ -1,3 +1,5 @@
+import { isPaperActivity } from './paperActivities';
+import { plannedPrintableLeaves } from './printableTaxonomy';
 import { resellerGuides } from './reseller-guides';
 import { barnRoadGuide } from './barn-road-guide';
 import { experienceGuides } from './experience-guides';
@@ -1163,9 +1165,17 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
       }
       if (printable.orientation !== 'portrait') issue('invalid-content', 'published printables require a supported portrait layout.');
       if (printable.sheetType === 'worksheet' && !printable.sheetData) issue('invalid-content', 'worksheets require authored data.');
-      if (printable.leafId !== undefined && !/^E(?:0[1-9]|10)$/.test(printable.leafId)) issue('invalid-content', 'unknown teacher leaf ID.');
+      if (printable.leafId !== undefined && !plannedPrintableLeaves.some(leaf => leaf.id === printable.leafId)) issue('invalid-content', 'unknown published printable leaf ID.');
       if (printable.sheetData) {
-        const { prompts, grid, answers, passage, example, responseLines, vocabulary, clockModel, fractionModel } = printable.sheetData;
+        const { prompts, grid, answers, passage, example, responseLines, vocabulary, clockModel, fractionModel, logicGroups, activity } = printable.sheetData;
+        if (activity !== undefined && !isPaperActivity(activity)) issue('invalid-content', 'invalid authored paper activity layout.');
+        if (logicGroups !== undefined && (!Array.isArray(logicGroups) || logicGroups.length !== 3
+          || logicGroups.some(group => !group || !nonEmptyString(group.label) || !Array.isArray(group.members)
+            || ![3, 4].includes(group.members.length) || group.members.length !== logicGroups[0]?.members?.length
+            || group.members.some((member: unknown) => !nonEmptyString(member)) || new Set(group.members).size !== group.members.length)
+          || new Set(logicGroups.map(group => group.label)).size !== 3)) {
+          issue('invalid-content', 'logic grids require three uniquely labeled groups of three or four distinct members.');
+        }
         if (passage !== undefined && !nonEmptyString(passage)) issue('invalid-content', 'worksheet passage must be non-empty.');
         if (example !== undefined && !nonEmptyString(example)) issue('invalid-content', 'worksheet example must be non-empty.');
         if (vocabulary !== undefined && (!Array.isArray(vocabulary) || !vocabulary.length || vocabulary.some(v => !v || !nonEmptyString(v.term) || !nonEmptyString(v.definition)))) issue('invalid-content', 'worksheet vocabulary requires non-empty terms and definitions.');

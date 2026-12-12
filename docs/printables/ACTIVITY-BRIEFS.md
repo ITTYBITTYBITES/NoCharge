@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,200 target slots: 62 existing-review slots and 1,138 new briefs. The teacher batch is implemented; the remaining non-teacher slots are still briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,200 target slots: 62 existing-review slots and 1,138 new briefs. The teacher batch is implemented; the 74 empty-category starter slots are implemented; remaining non-teacher slots are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -648,7 +648,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-01 — Logic Grid Puzzles: Three friends and three snacks
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-three-friends-and-three-snacks/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Three friends and three snacks
@@ -658,7 +658,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-02 — Logic Grid Puzzles: Three pets and owners
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-three-pets-and-owners/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Three pets and owners
@@ -668,7 +668,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-03 — Logic Grid Puzzles: Three books and shelves
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-three-books-and-shelves/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Three books and shelves
@@ -678,7 +678,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-04 — Logic Grid Puzzles: Three travelers and seats
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-three-travelers-and-seats/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Three travelers and seats
@@ -688,7 +688,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-05 — Logic Grid Puzzles: Three gardeners and plants
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-three-gardeners-and-plants/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Three gardeners and plants
@@ -698,7 +698,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-06 — Logic Grid Puzzles: Four artists and tools
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-artists-and-tools/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Four artists and tools
@@ -708,7 +708,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-07 — Logic Grid Puzzles: Four hikers and routes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-hikers-and-routes/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Four hikers and routes
@@ -718,7 +718,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-08 — Logic Grid Puzzles: Four readers and genres
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-readers-and-genres/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Four readers and genres
@@ -728,7 +728,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-09 — Logic Grid Puzzles: Four cooks and dishes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-cooks-and-dishes/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Four cooks and dishes
@@ -738,7 +738,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-10 — Logic Grid Puzzles: Four musicians and instruments
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-musicians-and-instruments/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
 - **Task:** Four musicians and instruments
@@ -854,7 +854,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-01 — Kakuro: Two-cell sums introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-two-cell-sums-introduction/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Two-cell sums introduction
@@ -864,7 +864,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-02 — Kakuro: Three-cell sums introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-three-cell-sums-introduction/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Three-cell sums introduction
@@ -1060,7 +1060,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-01 — Futoshiki: 4x4 inequality orientation
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-4x4-inequality-orientation/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 inequality orientation
@@ -1070,7 +1070,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-02 — Futoshiki: 4x4 row chains
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-4x4-row-chains/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 row chains
@@ -1266,7 +1266,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-01 — Binary Logic Puzzles: 4x4 equal-count introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-4x4-equal-count-introduction/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 equal-count introduction
@@ -1276,7 +1276,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-02 — Binary Logic Puzzles: 4x4 no-three introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-4x4-no-three-introduction/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 no-three introduction
@@ -1472,7 +1472,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-01 — Bridges Puzzles: Four-island introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-four-island-introduction/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Four-island introduction
@@ -1482,7 +1482,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-02 — Bridges Puzzles: Single-bridge starter
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-single-bridge-starter/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Single-bridge starter
@@ -1678,7 +1678,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-01 — Loop Puzzles: 3x3 zero clue introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-3x3-zero-clue-introduction/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 3x3 zero clue introduction
@@ -1688,7 +1688,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-02 — Loop Puzzles: 3x3 three clue introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-3x3-three-clue-introduction/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 3x3 three clue introduction
@@ -1884,7 +1884,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-01 — Number Path Puzzles: 3x3 consecutive path starter
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-3x3-consecutive-path-starter/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 3x3 consecutive path starter
@@ -1894,7 +1894,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-02 — Number Path Puzzles: 4x4 corner-to-corner path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-4x4-corner-to-corner-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 4x4 corner-to-corner path
@@ -2299,7 +2299,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-01 — Crosswords: Everyday objects mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-everyday-objects-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Everyday objects mini
@@ -2309,7 +2309,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-02 — Crosswords: Garden mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-garden-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Garden mini
@@ -2505,7 +2505,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-01 — Word Ladders: Three-letter two-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-two-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter two-step chain
@@ -2515,7 +2515,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-02 — Word Ladders: Three-letter three-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-three-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter three-step chain
@@ -2711,7 +2711,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-01 — Anagrams & Word Scrambles: Kitchen word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-kitchen-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Kitchen word scrambles
@@ -2721,7 +2721,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-02 — Anagrams & Word Scrambles: Garden word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-garden-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Garden word scrambles
@@ -3123,7 +3123,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-01 — Vocabulary Builders: Synonym strength scale
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-synonym-strength-scale/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Synonym strength scale
@@ -3133,7 +3133,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-02 — Vocabulary Builders: Antonym pairs in context
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-antonym-pairs-in-context/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Antonym pairs in context
@@ -3329,7 +3329,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-01 — Creative Writing Prompts: Unexpected object at the door
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-unexpected-object-at-the-door/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Unexpected object at the door
@@ -3339,7 +3339,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-02 — Creative Writing Prompts: A map with one missing place
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-a-map-with-one-missing-place/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** A map with one missing place
@@ -3741,7 +3741,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-01 — Language & Conversation Games: Describe without the key word
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-describe-without-the-key-word/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Describe without the key word
@@ -3751,7 +3751,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-02 — Language & Conversation Games: Build a shared sentence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-build-a-shared-sentence/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Build a shared sentence
@@ -6219,7 +6219,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-01 — Daily Planners: Three-priority day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-three-priority-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Three-priority day plan
@@ -6229,7 +6229,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-02 — Daily Planners: Appointment and buffer day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-appointment-and-buffer-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Appointment and buffer day plan
@@ -6425,7 +6425,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-01 — Weekly Planners: Weekly priorities and appointments
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-weekly-priorities-and-appointments/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Weekly priorities and appointments
@@ -6435,7 +6435,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-02 — Weekly Planners: Family shared commitments week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-family-shared-commitments-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Family shared commitments week
@@ -6631,7 +6631,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-01 — Monthly Planners & Calendars: Monthly goals and commitments
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-monthly-goals-and-commitments/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Monthly goals and commitments
@@ -6641,7 +6641,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-02 — Monthly Planners & Calendars: Project milestone month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-project-milestone-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Project milestone month
@@ -6837,7 +6837,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-01 — Project Planners: One-page project brief
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-one-page-project-brief/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** One-page project brief
@@ -6847,7 +6847,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-02 — Project Planners: Scope and non-goals worksheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-scope-and-non-goals-worksheet/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Scope and non-goals worksheet
@@ -7249,7 +7249,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-01 — Study & Assignment Planners: Assignment due-date inventory
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-assignment-due-date-inventory/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Assignment due-date inventory
@@ -7259,7 +7259,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-02 — Study & Assignment Planners: Break down a long assignment
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-break-down-a-long-assignment/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Break down a long assignment
@@ -7455,7 +7455,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-01 — Practice & Skill Logs: Music phrase practice log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-music-phrase-practice-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Music phrase practice log
@@ -7465,7 +7465,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-02 — Practice & Skill Logs: Drawing observation practice log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-drawing-observation-practice-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Drawing observation practice log
@@ -7661,7 +7661,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-01 — Household Checklists: Room-by-room tidying checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-room-by-room-tidying-checklist/`.
 - **Audience:** families, adult-learners.
 - **Task:** Room-by-room tidying checklist
@@ -7671,7 +7671,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-02 — Household Checklists: Shared household task agreement
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-shared-household-task-agreement/`.
 - **Audience:** families, adult-learners.
 - **Task:** Shared household task agreement
@@ -7867,7 +7867,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-01 — Event & Gathering Planners: Game-night running order
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-game-night-running-order/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Game-night running order
@@ -7877,7 +7877,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-02 — Event & Gathering Planners: Book-club meeting plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-book-club-meeting-plan/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Book-club meeting plan
@@ -8073,7 +8073,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-01 — Reflection Journals: What worked today reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-what-worked-today-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** What worked today reflection
@@ -8083,7 +8083,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-02 — Reflection Journals: One useful lesson reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-one-useful-lesson-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** One useful lesson reflection
@@ -8282,7 +8282,7 @@ Proposed hub: `/printables/topics/graph-paper/` (not routed). Audiences: makers,
 
 #### A01-01 — Graph & Coordinate Paper: Square grid with coordinate margins
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-square-grid-with-coordinate-margins/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Square grid with coordinate margins
@@ -8292,7 +8292,7 @@ Proposed hub: `/printables/topics/graph-paper/` (not routed). Audiences: makers,
 
 #### A01-02 — Graph & Coordinate Paper: Four-quadrant coordinate plane
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-four-quadrant-coordinate-plane/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Four-quadrant coordinate plane
@@ -8488,7 +8488,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (not routed). Audiences: make
 
 #### A02-01 — Dot Grid Paper: Full-page dot workspace
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-full-page-dot-workspace/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Full-page dot workspace
@@ -8498,7 +8498,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (not routed). Audiences: make
 
 #### A02-02 — Dot Grid Paper: Dot grid with project header
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-with-project-header/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid with project header
@@ -8694,7 +8694,7 @@ Proposed hub: `/printables/topics/lined-paper/` (not routed). Audiences: student
 
 #### A03-01 — Lined & Note Paper: Full-page ruled notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-full-page-ruled-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Full-page ruled notes
@@ -8704,7 +8704,7 @@ Proposed hub: `/printables/topics/lined-paper/` (not routed). Audiences: student
 
 #### A03-02 — Lined & Note Paper: Cornell cue-and-summary notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-cornell-cue-and-summary-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Cornell cue-and-summary notes
@@ -8900,7 +8900,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (not routed). Audiences
 
 #### A04-01 — Handwriting Practice Paper: Print stroke direction practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-stroke-direction-practice/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print stroke direction practice
@@ -8910,7 +8910,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (not routed). Audiences
 
 #### A04-02 — Handwriting Practice Paper: Print lowercase round letters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-lowercase-round-letters/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print lowercase round letters
@@ -9518,7 +9518,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (not routed). Audiences
 
 #### A07-01 — Storyboard Templates: Three-shot beginning middle end
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-three-shot-beginning-middle-end/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Three-shot beginning middle end
@@ -9528,7 +9528,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (not routed). Audiences
 
 #### A07-02 — Storyboard Templates: Six-shot short scene
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-six-shot-short-scene/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Six-shot short scene
@@ -9724,7 +9724,7 @@ Proposed hub: `/printables/topics/comic-templates/` (not routed). Audiences: fam
 
 #### A08-01 — Comic Strip Templates: Three-panel setup and payoff
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-three-panel-setup-and-payoff/`.
 - **Audience:** families, makers, students.
 - **Task:** Three-panel setup and payoff
@@ -9734,7 +9734,7 @@ Proposed hub: `/printables/topics/comic-templates/` (not routed). Audiences: fam
 
 #### A08-02 — Comic Strip Templates: Four-panel cause and effect
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-four-panel-cause-and-effect/`.
 - **Audience:** families, makers, students.
 - **Task:** Four-panel cause and effect
@@ -11375,7 +11375,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-01 — Tournament Brackets: Four-player single elimination
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-four-player-single-elimination/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Four-player single elimination
@@ -11385,7 +11385,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-02 — Tournament Brackets: Eight-player single elimination
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-eight-player-single-elimination/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Eight-player single elimination
@@ -11581,7 +11581,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-01 — Round Robin Schedules: Three-participant single round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-three-participant-single-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Three-participant single round robin
@@ -11591,7 +11591,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-02 — Round Robin Schedules: Four-participant single round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-four-participant-single-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Four-participant single round robin
@@ -11787,7 +11787,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-01 — Dice & Roll-and-Write Games: Roll and add target race
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-roll-and-add-target-race/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Roll and add target race
@@ -11797,7 +11797,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-02 — Dice & Roll-and-Write Games: Roll and subtract countdown
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-roll-and-subtract-countdown/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Roll and subtract countdown
@@ -11993,7 +11993,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-01 — Cooperative Paper Games: Shared route-building challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-shared-route-building-challenge/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Shared route-building challenge
@@ -12003,7 +12003,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-02 — Cooperative Paper Games: Team symbol-code explanation
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-team-symbol-code-explanation/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Team symbol-code explanation
@@ -12199,7 +12199,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-01 — Make Your Own Tabletop Games: One-page game concept brief
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-one-page-game-concept-brief/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** One-page game concept brief
@@ -12209,7 +12209,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-02 — Make Your Own Tabletop Games: Player goal and end condition map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-player-goal-and-end-condition-map/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Player goal and end condition map

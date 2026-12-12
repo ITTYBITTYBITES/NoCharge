@@ -1,3 +1,4 @@
+import type { PaperActivity } from './paperActivities';
 import type { ComponentType } from 'react';
 import type { AssetIconId } from '../assets/iconIds';
 
@@ -327,12 +328,15 @@ export interface PrintableItem extends CatalogEntryBase<'printables', 'printable
   leafId?: string;
   /** Optional authored activity data; legacy sheets retain their original renderer. */
   sheetData?: {
+    activity?: PaperActivity;
     prompts: readonly string[];
     passage?: string;
     example?: string;
     vocabulary?: readonly { term: string; definition: string }[];
     fractionModel?: { numerator: number; denominator: number; explanation: string };
     clockModel?: { hour: number; minute: number; explanation: string };
+    /** Three finite categories for pencil deduction matrices. */
+    logicGroups?: readonly { label: string; members: readonly string[] }[];
     responseLines?: number;
     grid?: readonly (readonly string[])[];
     answers?: readonly string[];

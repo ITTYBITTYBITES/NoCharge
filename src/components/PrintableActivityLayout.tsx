@@ -1,0 +1,42 @@
+import type { PaperActivity } from '../content/paperActivities';
+
+/** Static pencil surfaces. No input state, network access, or generated puzzles. */
+export function PrintableActivityLayout({ activity: a }: { activity: PaperActivity }) {
+  if (a.type === 'form') return <div className="paper-form">{a.sections.map(section => <table key={section.heading} className="paper-table"><caption>{section.heading}</caption><thead><tr>{section.columns.map(c => <th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{Array.from({ length: section.rows }, (_, r) => <tr key={r}>{section.columns.map((c, i) => i === 0 && section.labels ? <th scope="row" key={c}>{section.labels[r]}</th> : <td key={c}> </td>)}</tr>)}</tbody></table>)}</div>;
+  if (a.type === 'panels') return <div className="paper-panels" style={{ gridTemplateColumns: `repeat(${a.columns}, minmax(0, 1fr))` }}>{a.captions.map((caption, i) => <div className="paper-panel" key={caption}><strong>{i + 1}. {caption}</strong><div className="paper-panel__drawing" /><p>Action / dialogue / notes:</p><div className="printable-response-line" /></div>)}</div>;
+  if (a.type === 'round-robin') return <div className="paper-form"><table className="paper-table"><caption>Match schedule — record results using your chosen rules</caption><thead><tr><th scope="col">Round</th><th scope="col">Match</th><th scope="col">Result</th><th scope="col">Resting</th></tr></thead><tbody>{a.rounds.flatMap((round, i) => round.map(([x, y], j) => <tr key={`${i}-${j}`}><th scope="row">{i + 1}</th><td>{x} vs {y}</td><td> </td><td>{a.participants.filter(p => !round.flat().includes(p)).join(', ') || 'None'}</td></tr>))}</tbody></table><p>Agreement before play: game, scoring, time limit, tie rule</p><div className="printable-response-line" /></div>;
+  if (a.type === 'workspace') {
+    const rows = Array.from({ length: 21 }, (_, i) => i);
+    const cols = Array.from({ length: 21 }, (_, i) => i);
+    return <figure className="paper-workspace"><figcaption>{a.caption}</figcaption><svg viewBox={['ruled', 'cornell', 'handwriting'].includes(a.style) ? '0 0 700 510' : '0 0 500 510'} role="img" aria-label={a.caption}>
+      {(a.style === 'square' || a.style === 'coordinate') && <g stroke="#aaa" strokeWidth="0.6">{rows.map(i => <g key={i}><line x1="40" y1={35 + i * 21} x2="460" y2={35 + i * 21} /><line x1={40 + i * 21} y1="35" x2={40 + i * 21} y2="455" /></g>)}</g>}
+      {a.style === 'square' && <g fontSize="9" textAnchor="middle">{cols.map(i => <g key={i}><text x={40 + i * 21} y="25">{i}</text><text x="25" y={458 - i * 21}>{i}</text></g>)}</g>}
+      {a.style === 'coordinate' && <><g stroke="#111" strokeWidth="1.5"><line x1="30" y1="245" x2="475" y2="245" /><line x1="250" y1="465" x2="250" y2="20" /></g><g fontSize="9" textAnchor="middle">{cols.filter(i => i !== 10).map(i => <g key={i}><text x={40 + i * 21} y="258">{i - 10}</text><text x="237" y={458 - i * 21}>{i - 10}</text></g>)}<text x="260" y="258">0</text><text x="485" y="248">x</text><text x="252" y="13">y</text></g></>}
+      {a.style === 'dots' && <g fill="#777">{rows.map(r => cols.map(c => <circle key={`${r}-${c}`} cx={40 + c * 21} cy={35 + r * 21} r="1.3" />))}</g>}
+      {(a.style === 'ruled' || a.style === 'cornell') && <g stroke="#888" strokeWidth="0.8">{rows.slice(0, a.style === 'cornell' ? 15 : 19).map(i => <line key={i} x1="20" y1={35 + i * 23} x2="680" y2={35 + i * 23} />)}{a.style === 'cornell' && <><line x1="135" y1="15" x2="135" y2="375" /><line x1="20" y1="390" x2="680" y2="390" /></>}</g>}
+      {a.style === 'cornell' && <g fontSize="11"><text x="25" y="18">Cues / questions</text><text x="145" y="18">Notes / examples</text><text x="25" y="412">Summary in your own words:</text></g>}
+      {a.style === 'handwriting' && <>{Array.from({ length: 6 }, (_, i) => <g key={i} stroke="#777" strokeWidth="1"><line x1="20" y1={40 + i * 74} x2="680" y2={40 + i * 74} /><line strokeDasharray="5 4" x1="20" y1={60 + i * 74} x2="680" y2={60 + i * 74} /><line x1="20" y1={80 + i * 74} x2="680" y2={80 + i * 74} /></g>)}<g fontFamily="sans-serif" fontSize="33" fill="#999">{(a.sample || '').split('|').map((s, i) => <text key={i} x="30" y={78 + i * 74}>{s}</text>)}</g></>}
+    </svg></figure>;
+  }
+  if (a.type === 'bracket') {
+    const n = a.players;
+    return <svg className="paper-diagram paper-bracket" viewBox={`0 0 600 ${n * 46 + 50}`} role="img" aria-label={`${n}-player single elimination bracket; winners advance to the connected match`}>
+      {Array.from({ length: Math.log2(n) }, (_, round) => {
+        const count = n / 2 ** round;
+        return Array.from({ length: count }, (_, i) => {
+          const x = 15 + round * 175, y = 25 + (i + 0.5) * 46 * 2 ** round;
+          return <g key={`${round}-${i}`} stroke="#444" fill="none"><line x1={x} y1={y} x2={x + 145} y2={y} />{<path d={`M${x + 145},${y} H${x + 158} V${25 + (Math.floor(i / 2) + 0.5) * 46 * 2 ** (round + 1)} H${x + 175}`} />}<text stroke="none" fill="#333" fontSize="12" x={x} y={y - 8}>{round === 0 ? `Player ${i + 1}:` : `Winner of match ${round === 1 ? i + 1 : n / 2 + i + 1}:`}</text></g>;
+        });
+      })}<line x1={15 + Math.log2(n) * 175} y1={25 + n * 23} x2="595" y2={25 + n * 23} stroke="#444" /><text x={15 + Math.log2(n) * 175} y={17 + n * 23} fontSize="12">Winner:</text>
+    </svg>;
+  }
+  if (a.type === 'bridges') return <svg className="paper-diagram paper-diagram--compact" viewBox="0 0 400 340" role="img" aria-label="Bridges puzzle: numbered islands; draw horizontal or vertical bridges between visible neighboring islands">{a.islands.map((island, i) => <g key={i}><circle cx={35 + island.x * 300 / (a.size - 1)} cy={25 + island.y * 280 / (a.size - 1)} r="15" fill="white" stroke="#222" strokeWidth="2" /><text textAnchor="middle" x={35 + island.x * 300 / (a.size - 1)} y={31 + island.y * 280 / (a.size - 1)} fontSize="18">{island.degree}</text></g>)}</svg>;
+  if (a.type === 'loop') return <svg className="paper-diagram paper-diagram--compact" viewBox="0 0 320 320" role="img" aria-label="Loop puzzle: draw a single loop along edges between dots, matching each numbered cell's edge count">{Array.from({ length: 4 }, (_, r) => Array.from({ length: 4 }, (_, c) => <circle key={`${r}-${c}`} cx={25 + c * 90} cy={25 + r * 90} r="3" />))}{a.clues.flatMap((row, r) => row.map((v, c) => v === null ? null : <text key={`${r}-${c}`} x={70 + c * 90} y={77 + r * 90} textAnchor="middle" fontSize="22">{v}</text>))}</svg>;
+  if (a.type === 'kakuro') return <table className="paper-cell-grid" aria-label="Kakuro sum grid"><tbody><tr><td className="paper-cell-black" />{a.down.map((n, c) => <th scope="col" key={c}>↓ {n}</th>)}</tr>{a.across.map((n, r) => <tr key={r}><th scope="row">→ {n}</th>{a.down.map((_, c) => <td key={c}> </td>)}</tr>)}</tbody></table>;
+  if (a.type === 'futoshiki') {
+    const horizontal = (r: number, c: number) => a.inequalities.find(e => e.a[0] === r && e.a[1] === c && e.b[0] === r && e.b[1] === c + 1)?.sign || '';
+    const vertical = (r: number, c: number) => { const e = a.inequalities.find(e => e.a[0] === r && e.a[1] === c && e.b[0] === r + 1 && e.b[1] === c); return e ? e.sign === '<' ? '∨' : '∧' : ''; };
+    return <table className="paper-cell-grid paper-futoshiki" aria-label="Futoshiki grid; the point of each inequality faces the smaller value"><tbody>{a.grid.flatMap((row, r) => [<tr key={`r${r}`}>{row.flatMap((v, c) => [<td key={`v${c}`}>{v}</td>, ...(c < 3 ? [<td className="paper-inequality" key={`h${c}`}>{horizontal(r, c)}</td>] : [])])}</tr>, ...(r < 3 ? [<tr key={`b${r}`}>{row.flatMap((_, c) => [<td className="paper-inequality" key={`d${c}`}>{vertical(r, c)}</td>, ...(c < 3 ? [<td className="paper-inequality" key={`e${c}`} />] : [])])}</tr>] : [])])}</tbody></table>;
+  }
+  return <div><table className="paper-cell-grid" aria-label={`${a.type} working grid`}><tbody>{a.grid.map((row, r) => <tr key={r}>{row.map((v, c) => <td key={c} className={v === '#' ? 'paper-cell-black' : undefined}>{a.type === 'crossword' && <small>{a.clues.find(clue => clue.row === r && clue.column === c)?.number}</small>}{v === '#' ? <span className="sr-only">Blocked</span> : v}</td>)}</tr>)}</tbody></table>{a.type === 'crossword' && <div className="paper-crossword-clues">{['Across', 'Down'].map(direction => <div key={direction}><h3>{direction}</h3><ul>{a.clues.filter(c => c.direction === direction).map(c => <li key={c.number}>{c.number}. {c.text} ({c.answer.length})</li>)}</ul></div>)}</div>}</div>;
+}
