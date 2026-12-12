@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { PaginatedPrintables } from './PaginatedPrintables';
 import { SectionHeading } from './Primitives';
 import { getPublishedPrintableTopics, getPrintableTopicPath, getAvailablePrintableTopics } from '../content/printableTopics';
@@ -8,6 +8,8 @@ import { getPublishedPrintableTopics, getPrintableTopicPath, getAvailablePrintab
 export function PrintableTopicBrowser({ collectionName }: { collectionName?: string }) {
   const topics = getAvailablePrintableTopics(collectionName);
   const hubs = getPublishedPrintableTopics().filter(hub => topics.some(topic => topic.id === hub.id));
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const [selected, setSelected] = useState('');
   const selectedTopic = topics.find(topic => topic.id === selected);
   if (!topics.length) return null;
@@ -25,9 +27,9 @@ export function PrintableTopicBrowser({ collectionName }: { collectionName?: str
         return members.length ? <section key={group.name} aria-label={`${group.name} printables`}><h3>{group.name}</h3><ul>{members.map(hub => <li key={hub.id}><Link to={getPrintableTopicPath(hub.slug)}>{hub.name} · {hub.entries.length} activities</Link></li>)}</ul></section> : null;
       })}</nav>}
       <div className="printable-topic-browser__controls" role="group" aria-label="Available printable topics">
-        <button className="button button--secondary" type="button" aria-pressed={!selectedTopic} onClick={() => setSelected('')}>All topics</button>
+        <button className="button button--secondary" type="button" disabled={!ready} aria-pressed={!selectedTopic} onClick={() => setSelected('')}>All topics</button>
         {topics.map(topic => (
-          <button className="button button--secondary" type="button" key={topic.id} aria-pressed={selectedTopic?.id === topic.id} onClick={() => setSelected(topic.id)}>
+          <button className="button button--secondary" type="button" disabled={!ready} key={topic.id} aria-pressed={selectedTopic?.id === topic.id} onClick={() => setSelected(topic.id)}>
             {topic.name} ({topic.entries.length})
           </button>
         ))}

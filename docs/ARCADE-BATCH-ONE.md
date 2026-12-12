@@ -25,3 +25,7 @@ Future pairs remain separate work: Word Ladder + Pyramid Solitaire, then Takuzu 
 - `node scripts/ci-contract-test.mjs`: unchanged full-release gate and deployment conditions passed. No workflow edits.
 
 The two new regressions are included in the existing static/core release groups. Full remote release CI must pass on the PR head before merge, followed by the main deployment and live-page verification. Physical iOS/Android hardware and screen-reader output have not been tested; touch checks use a touch-enabled Chromium browser.
+
+## Full-CI follow-up
+
+The initial PR run exposed an existing pre-hydration topic-filter click on the printable hub (the expected filtered catalog never appeared). Its SSR topic buttons now stay disabled until the component effect installs the handlers, consistent with the previously gated printable controls. The held-JavaScript readiness regression now also proves the hub topic buttons are disabled before hydration and that the first enabled tap opens the expected 12-of-20 catalog. That regression and the retained full pagination/filter/back/reload/no-JavaScript suite both passed locally after the safeguard; no assertions, advertising behavior or filter storage changed.
