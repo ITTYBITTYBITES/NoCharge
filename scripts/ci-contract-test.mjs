@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -56,3 +57,28 @@ if (process.platform !== 'win32') {
   assert.equal(succeeds({ MODE: 'unknown' }), false);
 }
 console.log('CI contracts passed: original release coverage preserved, draft/ready/manual modes, complete disjoint seasonal shards and stable aggregate gate.');
+
+// Read the real job condition: merely testing a separate policy function would
+// miss GitHub's implicit success() skip propagation through build's needs.
+const deployCondition = workflow.match(/\n  deploy:\n(?:    #.*\n)*    if: \$\{\{ (.+) \}\}/u)?.[1];
+assert.ok(deployCondition, 'deployment has an explicit expression');
+assert.match(deployCondition, /!cancelled\(\)/u, 'a status function overrides implicit success() skip propagation');
+function deploys(overrides = {}) {
+  const { cancelled = false, ref = 'refs/heads/main', event = 'push', prepare = 'success', build = 'success', mode = 'deploy' } = overrides;
+  return runInNewContext(deployCondition, {
+    cancelled: () => cancelled,
+    github: { ref, event_name: event },
+    needs: { prepare: { result: prepare, outputs: { mode } }, build: { result: build } },
+  }, { timeout: 1000 });
+}
+assert.equal(deploys(), true, 'main push may deploy after the explicit build gate succeeds');
+assert.equal(deploys({ event: 'workflow_dispatch', mode: 'full' }), true);
+for (const job of ['prepare', 'build']) for (const result of ['failure', 'cancelled', 'skipped']) {
+  assert.equal(deploys({ [job]: result }), false, `deployment rejects ${job}=${result}`);
+}
+for (const overrides of [
+  { cancelled: true }, { ref: 'refs/heads/feature' }, { event: 'pull_request' },
+  { event: 'schedule', mode: 'full' }, { event: 'workflow_dispatch', mode: 'fast' },
+  { event: 'workflow_dispatch', mode: 'unexpected' },
+]) assert.equal(deploys(overrides), false, JSON.stringify(overrides));
+console.log('Deployment condition contracts passed: explicit status handling, successful main push/manual full only, failures/cancellation rejected.');

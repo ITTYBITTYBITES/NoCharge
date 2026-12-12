@@ -14,6 +14,7 @@ export type PageRouteId =
   | 'home'
   | 'arcadeHub'
   | 'experiencesHub'
+  | 'coosShop'
   | 'coosTheater'
   | 'toolsHub'
   | 'guidesHub'
@@ -53,6 +54,7 @@ type PageLoader = () => Promise<{ default: ComponentType }>;
 const pageLoaders: Record<PageRouteId, PageLoader> = {
   home: () => import('./pages/HomePage').then(({ HomePage }) => ({ default: HomePage })),
   arcadeHub: () => import('./pages/ArcadePage').then(({ ArcadePage }) => ({ default: ArcadePage })),
+  coosShop: () => import('./pages/CoosJointShopPage').then(({ CoosJointShopPage }) => ({ default: CoosJointShopPage })),
   coosTheater: () => import('./pages/CoosJointTheaterPage').then(({ CoosJointTheaterPage }) => ({ default: CoosJointTheaterPage })),
   experiencesHub: () => import('./pages/ExperiencesPage').then(({ ExperiencesPage }) => ({ default: ExperiencesPage })),
   toolsHub: () => import('./pages/ToolsPage').then(({ ToolsPage }) => ({ default: ToolsPage })),
@@ -89,6 +91,7 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   home: lazy(pageLoaders.home),
   arcadeHub: lazy(pageLoaders.arcadeHub),
   experiencesHub: lazy(pageLoaders.experiencesHub),
+  coosShop: lazy(pageLoaders.coosShop),
   coosTheater: lazy(pageLoaders.coosTheater),
   toolsHub: lazy(pageLoaders.toolsHub),
   guidesHub: lazy(pageLoaders.guidesHub),
@@ -130,6 +133,7 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   const route = normalizePath(stripLocalePrefix(pathname).basePath);
   if (route === '/') return 'home';
   if (route === '/arcade/') return 'arcadeHub';
+  if (route === '/coos-joint-shop/') return 'coosShop';
   if (route === '/experiences/coosjoint/theater/') return 'coosTheater';
   if (route === '/experiences/') return 'experiencesHub';
   if (route === '/tools/') return 'toolsHub';
@@ -345,6 +349,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/printables/categories/:slug/" element={page('printablesCategory')} />
       <Route path="/printables/:slug/" element={page('printableDetail')} />
       <Route path="/discover/" element={page('discover')} />
+      <Route path="/coos-joint-shop/" element={page('coosShop')} />
       <Route path="/shop/" element={page('shop')} />
       <Route path="/shop/:brandSlug/" element={page('storefrontBrand')} />
       <Route path="/arcade/categories/:slug/" element={page('arcadeCategory')} />

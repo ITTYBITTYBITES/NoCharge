@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 669, 'sitemap includes the Barn Road first-session supporting guide');
+  assert.equal(sitemapPaths.length, 670, 'sitemap retains existing routes and adds the Coo’s Joint US-shipping notice');
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {

@@ -26,6 +26,15 @@ const surfaces = [
   { route: '/tools/storage-inspector/', assetId: 'NC19-B02-R3.1', iconId: 'storage-inspector-tool', selector: '.detail-header__title-icon', size: 52 },
   { route: '/tools/zoom-visualizer/', assetId: 'NC20-B02-R3.1', iconId: 'zoom-visualizer-tool', selector: '.detail-header__title-icon', size: 52 },
 ];
+// Icon markup is prerendered, but tool engines and their CSS are lazy-loaded
+// after hydration. Do not leave a route while its own module is still loading.
+async function waitForRouteModule(page, route) {
+  if (/^\/tools\/[^/]+\/$/u.test(route)) {
+    await page.locator('.interactive-viewport .interactive-module').first().waitFor({ state: 'visible', timeout: 15_000 });
+    assert.equal(await page.locator('.interactive-viewport .module-loading, .interactive-viewport .module-error').count(), 0, `${route}: engine finished loading before icon assertions/navigation`);
+  }
+}
+
 const accentByTheme = { light: 'rgb(15, 125, 71)', dark: 'rgb(18, 182, 106)' };
 const failures = [];
 let routeChecks = 0;
@@ -244,6 +253,7 @@ try {
               && document.documentElement.dataset.event === selectedEvent
               && document.querySelector('select[aria-label="Seasonal theme preference"]')?.value === 'auto',
             { selectedTheme: theme, selectedEvent: event.id });
+            await waitForRouteModule(page, target.route);
             await inspectMappedIcon(page, theme, event.id, target);
             await expectNoOverflow(page, `${theme}/${event.id}/${target.route}/${viewport.name}`, viewport.width);
           }
@@ -256,6 +266,7 @@ try {
           await page.waitForFunction((selectedTheme) => document.documentElement.dataset.theme === selectedTheme
             && document.documentElement.dataset.event === 'halloween'
             && document.querySelector('select[aria-label="Seasonal theme preference"]')?.value === 'auto', theme);
+          await waitForRouteModule(page, target.route);
           await inspectMappedIcon(page, theme, 'halloween', target);
           await expectNoOverflow(page, `${theme}/halloween/${target.route}/${viewport.name}`, viewport.width);
         }

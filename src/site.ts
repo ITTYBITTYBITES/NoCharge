@@ -159,6 +159,11 @@ const theaterSchema = {
 };
 
 export const sitePages = [
+  {
+    path: '/coos-joint-shop/',
+    title: "Coo's Joint merch · US shipping only",
+    seo: pageSEO('/coos-joint-shop/', "Coo's Joint merch · US shipping only | NoCharge", "Coo's Joint merch ships to the United States only. Read the US shipping only notice before visiting the made-to-order Printful shop.", true),
+  },
   { path: theaterPath, title: "Coo's Joint Theater", seo: pageSEO(theaterPath, "Coo's Joint Theater | NoCharge", theaterDescription, true, theaterSchema) },
   {
     path: '/',
