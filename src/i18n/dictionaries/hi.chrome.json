@@ -94,6 +94,7 @@
   "filters.featuredOnly": "केवल चुनिंदा",
   "filters.clear": "फ़िल्टर हटाएँ",
   "filters.sort.featured": "पहले चुनिंदा",
+  "filters.sort.newlyPublished": "सबसे नए पहले",
   "filters.sort.newest": "हाल में अपडेट किए गए",
   "filters.sort.title": "शीर्षक A–Z",
   "catalog.count.entries_one": "{count} प्रकाशित प्रविष्टि",

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './Phase3BTools.css';
 
 type Scene = 'meadow' | 'stream' | 'night' | 'soft-tones';
-type AudioGraph = { context: AudioContext; master: GainNode; noise: GainNode; tones: GainNode; nodes: AudioScheduledSourceNode[] };
+type AudioGraph = { context: AudioContext; master: GainNode; noise: GainNode; tones: GainNode; nodes: AudioScheduledSourceNode[]; started: boolean };
 const scenes: { id: Scene; label: string; description: string }[] = [
   { id: 'meadow', label: 'Meadow air', description: 'Soft filtered noise with two quiet, sustained tones.' },
   { id: 'stream', label: 'Flowing stream', description: 'A brighter filtered-noise texture with a slow low tone.' },
@@ -88,6 +88,7 @@ function stopNodes(nodes: AudioScheduledSourceNode[]) {
 }
 
 function disposeGraph(graph: AudioGraph) {
+  graph.context.onstatechange = null;
   stopNodes(graph.nodes);
   for (const node of [graph.noise, graph.tones, graph.master]) {
     try { node.disconnect(); } catch { /* Cleanup must not prevent closing the context. */ }
@@ -96,7 +97,9 @@ function disposeGraph(graph: AudioGraph) {
 }
 
 export default function AmbientMixer() {
-  const initial = selectedFromUrl();
+  // Match prerendered HTML first; apply optional URL preferences after hydration.
+  const initial = { scene: 'meadow' as Scene, volume: 24 };
+  const [ready, setReady] = useState(false);
   const [scene, setScene] = useState<Scene>(initial.scene);
   const [volume, setVolume] = useState(initial.volume);
   const [noiseVolume, setNoiseVolume] = useState(100);
@@ -136,7 +139,7 @@ export default function AmbientMixer() {
       const master = context.createGain();
       const noise = context.createGain();
       const tones = context.createGain();
-      graph = { context, master, noise, tones, nodes: [] };
+      graph = { context, master, noise, tones, nodes: [], started: false };
       graphRef.current = graph;
       master.gain.value = mutedRef.current ? 0 : volumeRef.current / 100;
       noise.gain.value = noiseRef.current / 100;
@@ -150,6 +153,12 @@ export default function AmbientMixer() {
       await resumed;
       if (graphRef.current !== graph) return;
       if (context.state !== 'running') throw new Error('The browser did not start the audio context.');
+      graph.started = true;
+      context.onstatechange = () => {
+        if (graphRef.current === graph && graph?.started && graph.context.state !== 'running') {
+          stopAudio('Audio interrupted by the browser. Press Play to start again.');
+        }
+      };
       setPlayback('playing');
       setStatus(`${scenes.find((item) => item.id === sceneRef.current)?.label ?? 'Scene'} playing at ${volumeRef.current} percent volume${mutedRef.current ? ' (muted)' : ''}.`);
     } catch (error) {
@@ -164,6 +173,9 @@ export default function AmbientMixer() {
   };
 
   useEffect(() => {
+    const preferences = selectedFromUrl();
+    sceneRef.current = preferences.scene; volumeRef.current = preferences.volume;
+    setScene(preferences.scene); setVolume(preferences.volume); setReady(true);
     const onVisibility = () => {
       if (document.visibilityState === 'hidden' && graphRef.current) {
         stopAudio('Paused while this page is hidden. Press Play to start again.');
@@ -222,24 +234,24 @@ export default function AmbientMixer() {
       <p className="phase3b-tool__intro">These four textures are synthesized in this page with the Web Audio API. Playback begins only after you press Play; no audio file, recording, or server stream is loaded.</p>
       <div className="phase3b-tool__fields">
         <label className="phase3b-tool__field">Soundscape
-          <select aria-label="Soundscape" value={scene} onChange={(event) => changeScene(event.target.value as Scene)}>
+          <select aria-label="Soundscape" disabled={!ready} value={scene} onChange={(event) => changeScene(event.target.value as Scene)}>
             {scenes.map((item) => <option value={item.id} key={item.id}>{item.label}</option>)}
           </select>
         </label>
         <label className="phase3b-tool__field">Volume <output>{volume}%</output>
-          <input aria-label="Soundscape volume" type="range" min="0" max="100" value={volume} onChange={(event) => changeVolume(Number(event.target.value))} />
+          <input aria-label="Soundscape volume" type="range" disabled={!ready} min="0" max="100" value={volume} onChange={(event) => changeVolume(Number(event.target.value))} />
         </label>
         <label className="phase3b-tool__field">Noise <output>{noiseVolume}%</output>
-          <input aria-label="Noise volume" type="range" min="0" max="100" value={noiseVolume} onChange={(event) => changeChannel('noise', Number(event.target.value))} />
+          <input aria-label="Noise volume" type="range" disabled={!ready} min="0" max="100" value={noiseVolume} onChange={(event) => changeChannel('noise', Number(event.target.value))} />
         </label>
         <label className="phase3b-tool__field">Tones <output>{toneVolume}%</output>
-          <input aria-label="Tones volume" type="range" min="0" max="100" value={toneVolume} onChange={(event) => changeChannel('tones', Number(event.target.value))} />
+          <input aria-label="Tones volume" type="range" disabled={!ready} min="0" max="100" value={toneVolume} onChange={(event) => changeChannel('tones', Number(event.target.value))} />
         </label>
       </div>
       <p className="phase3b-tool__note">{scenes.find((item) => item.id === scene)?.description}</p>
       <div className="phase3b-tool__actions">
-        <button className="button button--primary" type="button" onClick={() => void startAudio()} disabled={playback !== 'stopped'}>Play soundscape</button>
-        <button className="button button--secondary" type="button" onClick={toggleMute} aria-pressed={muted}>{muted ? 'Unmute' : 'Mute'}</button>
+        <button className="button button--primary" type="button" onClick={() => void startAudio()} disabled={!ready || playback !== 'stopped'}>Play soundscape</button>
+        <button className="button button--secondary" type="button" onClick={toggleMute} disabled={!ready} aria-pressed={muted}>{muted ? 'Unmute' : 'Mute'}</button>
         <button className="button button--secondary" type="button" onClick={() => stopAudio()} disabled={playback === 'stopped'}>Stop</button>
       </div>
       <p className="phase3b-tool__status" role="status" aria-live="polite">{status}</p>

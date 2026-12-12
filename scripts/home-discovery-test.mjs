@@ -6,6 +6,16 @@ const server = await createServer({ server: { middlewareMode: true, hmr: false }
 try {
   const recent = await server.ssrLoadModule('/src/lib/recentPlay.ts');
   const discovery = await server.ssrLoadModule('/src/content/homeDiscovery.ts');
+  const registry = await server.ssrLoadModule('/src/content/registry.ts');
+  const arcade = await server.ssrLoadModule('/src/content/arcadeDiscovery.ts');
+  const games = registry.getPublishedBySection('arcade');
+  assert.equal(games.length,32,'No new games in this pass');
+  const latest = [...games].sort(arcade.compareArcadeNewest);
+  assert.deepEqual(latest.slice(0,2).map(e=>e.slug),['mancala','slitherlink']);
+  const older={...latest[0],publishedAt:'2020-01-01',updatedAt:'2099-01-01'};
+  assert.ok(arcade.compareArcadeNewest(older,latest[1])>0,'An edit is not a new release');
+  assert.equal(arcade.arcadePlayMode(games.find(e=>e.slug==='four-in-a-row')),'2-Player Pass & Play');
+  assert.equal(arcade.arcadePlayMode(latest[1]),'Single Player');
   const values = new Map([['brc_act1_state', '{"keep":true}'], ['nocharge-locale', 'hi']]);
   const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value), removeItem: key => values.delete(key) };
   assert.deepEqual(recent.readRecentPlay(), [], 'SSR never accesses browser data');
@@ -35,6 +45,8 @@ try {
   const resolved = discovery.getRecentlyPlayableEntries(['experience-unknown', 'guide-a-local-first-workflow-for-browser-tools', 'experience-coosjoint', 'experience-shattered-foil', 'arcade-pattern-pairs', 'arcade-pattern-pairs']);
   assert.deepEqual(resolved.map(entry => entry.id), ['experience-shattered-foil', 'arcade-pattern-pairs'], 'only unique published playable entries can become return links');
   const home = await readFile('dist/index.html', 'utf8');
+  assert.ok(home.includes('New in the Arcade'));
+  for(const entry of latest.slice(0,2)) assert.ok(home.includes(`href="/arcade/${entry.slug}/"`));
   assert.ok(home.includes('data-editorial-features'));
   for (const entry of discovery.getHomeHighlights()) assert.ok(home.includes(`href="/experiences/${entry.slug}/"`));
   assert.ok(!home.includes('data-recently-played'), 'private history never enters prerendered HTML');

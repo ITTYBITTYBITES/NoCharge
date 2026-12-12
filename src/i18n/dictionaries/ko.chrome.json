@@ -94,6 +94,7 @@
   "filters.featuredOnly": "추천만",
   "filters.clear": "필터 지우기",
   "filters.sort.featured": "추천 순",
+  "filters.sort.newlyPublished": "최신 출시순",
   "filters.sort.newest": "최근 업데이트순",
   "filters.sort.title": "제목 가나다순",
   "catalog.count.entries_one": "게시된 항목 {count}개",

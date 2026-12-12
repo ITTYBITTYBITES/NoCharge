@@ -94,6 +94,7 @@
   "filters.featuredOnly": "仅精选",
   "filters.clear": "清除筛选",
   "filters.sort.featured": "精选优先",
+  "filters.sort.newlyPublished": "最新发布优先",
   "filters.sort.newest": "最近更新",
   "filters.sort.title": "标题 A–Z",
   "catalog.count.entries_one": "{count} 条已发布条目",
