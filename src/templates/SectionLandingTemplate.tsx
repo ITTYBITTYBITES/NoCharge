@@ -1,3 +1,4 @@
+import { compareArcadeNewest } from '../content/arcadeDiscovery';
 import { useEffect, useMemo, useState } from 'react';
 import { AdSlot } from '../components/AdSlot';
 import type { AdSlotId } from '../integrations/advertising';
@@ -41,7 +42,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay);
   const [category, setCategory] = useState(initialCategory ?? 'all');
   const [tag, setTag] = useState('all');
-  const [sort, setSort] = useState<SortOrder>('featured');
+  const [sort, setSort] = useState<SortOrder>(section === 'arcade' ? 'newest' : 'featured');
 
   useEffect(() => {
     if (initialCategory !== undefined) setCategory(initialCategory);
@@ -63,14 +64,15 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
     .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => foldAsciiCase(entryTag) === foldAsciiCase(tag)))
     .sort((left, right) => {
       if (sort === 'featured' && left.featured !== right.featured) return left.featured ? -1 : 1;
+      if (sort === 'newest' && section === 'arcade') return compareArcadeNewest(left, right);
       if (sort === 'newest' && left.updatedAt !== right.updatedAt) return compareUpdatedAt(right.updatedAt, left.updatedAt);
       return compareForDisplay(left.title, right.title);
-    }), [entries, category, tag, sort]);
+    }), [entries, category, tag, sort, section]);
 
   const resetFilters = () => {
     setCategory('all');
     setTag('all');
-    setSort('featured');
+    setSort(section === 'arcade' ? 'newest' : 'featured');
   };
 
   const introLead = section === 'experiences'
@@ -218,7 +220,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
             <span>{t('filters.sort')}</span>
             <select aria-label={t('filters.sortEntries')} value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}>
               <option value="featured">{t('filters.sort.featured')}</option>
-              <option value="newest">{t('filters.sort.newest')}</option>
+              <option value="newest">{t(section === 'arcade' ? 'filters.sort.newlyPublished' : 'filters.sort.newest')}</option>
               <option value="title">{t('filters.sort.title')}</option>
             </select>
           </label>

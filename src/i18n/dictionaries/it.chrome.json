@@ -94,6 +94,7 @@
   "filters.featuredOnly": "Solo in evidenza",
   "filters.clear": "Azzera i filtri",
   "filters.sort.featured": "Prima in evidenza",
+  "filters.sort.newlyPublished": "Più recenti prima",
   "filters.sort.newest": "Aggiornati di recente",
   "filters.sort.title": "Titolo A–Z",
   "catalog.count.entries_one": "{count} voce pubblicata",

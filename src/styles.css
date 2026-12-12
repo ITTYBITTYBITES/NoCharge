@@ -3954,3 +3954,8 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
  .mancala-stones {max-width:54px;min-height:26px;}.mancala-store {grid-column:1/3;grid-row:auto;flex-direction:row;gap:14px;}
  .store-two {grid-row:1;}.store-one {grid-row:3;}
 }
+
+.home-new-arcade__grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px; }
+.home-new-arcade__grid > div { min-width:0; }
+.home-new-arcade__grid .catalog-card { margin-bottom:12px; }
+@media(max-width:600px){.home-new-arcade__grid {grid-template-columns:1fr;}}

@@ -27,6 +27,26 @@ async function layout(p, label) {
   visits++;
 }
 try {
+  // Shared publication ordering, directory controls and newest homepage cards.
+  for(const width of [320,1440]) {
+    const dc=await context({viewport:{width,height:900}}),dp=await dc.newPage();
+    await dp.goto(`${origin}/`);await hydrated(dp);
+    const feature=dp.locator('.home-new-arcade');
+    assert.deepEqual(await feature.locator('[data-entry-slug]').evaluateAll(ns=>ns.map(n=>n.dataset.entrySlug)),['mancala','slitherlink']);
+    await layout(dp,`new-home-${width}`);
+    await dp.goto(`${origin}/arcade/`);await hydrated(dp);
+    const sort=dp.getByRole('combobox',{name:'Sort entries',exact:true});
+    assert.equal(await sort.inputValue(),'newest');
+    const cards=dp.locator('.catalog-directory [data-entry-slug]');
+    assert.equal(await cards.count(),32);
+    assert.deepEqual((await cards.evaluateAll(ns=>ns.map(n=>n.dataset.entrySlug))).slice(0,2),['mancala','slitherlink']);
+    await sort.selectOption('title');
+    assert.match(await cards.first().innerText(),/Beacon Lattice/);
+    await sort.selectOption('newest');
+    await dp.getByRole('combobox',{name:'Filter by category',exact:true}).selectOption({label:'Pass & Play strategy'});
+    assert.match(await cards.first().innerText(),/Mancala/);
+    await layout(dp,`new-directory-${width}`);await dc.close();
+  }
   // Viewing a description/menu does not create history. Real entry and game starts do.
   const c = await context({ viewport: { width: 1440, height: 1000 } });
   await c.addInitScript(() => { if (window.top !== window || !/^https?:$/u.test(location.protocol)) return; localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() })); });

@@ -1,3 +1,4 @@
+import { arcadePlayMode } from '../content/arcadeDiscovery';
 import { Link } from 'react-router';
 import { AdaptiveIcon } from './AdaptiveIcon';
 import { getContentPath, getSectionDefinition } from '../content/sections';
@@ -16,6 +17,7 @@ export function ContentCard({ entry, compact = false }: { entry: PublishedCatalo
         <span>{section.title}</span>
         <span aria-hidden="true">·</span>
         <span>{entry.category}</span>
+        {entry.kind === 'arcade' && <><span aria-hidden="true">·</span><span>{arcadePlayMode(entry)}</span></>}
       </div>
       <h3><Link className="catalog-card__title-link" to={getContentPath(entry)}>
         {entry.assetIconId && <AdaptiveIcon iconId={entry.assetIconId} size={32} className="catalog-card__icon" />}

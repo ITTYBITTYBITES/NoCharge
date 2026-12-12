@@ -9,7 +9,7 @@ assert.ok(address && typeof address === 'object');
 const origin = `http://127.0.0.1:${address.port}`;
 let browser;
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
   const context = await browser.newContext({ timezoneId: 'UTC' });
   // Only the sandboxed Adsterra delivery frame is allowed off-origin; it is stubbed.
   await stubAdsterraNetwork(context);
@@ -67,8 +67,19 @@ try {
   assert.ok(Math.abs(await page.evaluate(() => window.__contexts[0].__master.gain.value) - 0.24) < 0.000001);
   await page.getByLabel('Soundscape', { exact: true }).selectOption('soft-tones');
   assert.equal(await page.evaluate(() => window.__contexts.length), 1, 'scene changes reuse the active context');
+  // A real context suspension must not strand the UI in a false playing state.
+  await page.evaluate(()=>window.__contexts[0].suspend());
+  await page.getByRole('status').filter({hasText:'Audio interrupted'}).waitFor();
+  assert.equal(await page.evaluate(()=>window.__contexts[0].state),'closed');
+  await page.getByRole('button',{name:'Play soundscape',exact:true}).click();
+  await page.getByRole('status').filter({hasText:'playing at 24 percent'}).waitFor();
   await page.getByRole('button', { name: 'Stop', exact: true }).click();
-  assert.equal(await page.evaluate(() => window.__contexts[0].state), 'closed');
+  assert.equal(await page.evaluate(() => window.__contexts[1].state), 'closed');
+  await page.goto(`${origin}/tools/ambient-mixer/?scene=stream&vol=35`);
+  assert.equal(await page.getByLabel('Soundscape',{exact:true}).inputValue(),'stream');
+  await page.getByRole('button',{name:'Play soundscape',exact:true}).click();
+  await page.getByRole('status').filter({hasText:'Flowing stream playing at 35 percent'}).waitFor();
+  await page.getByRole('button',{name:'Stop',exact:true}).click();
   assert.deepEqual(external, [], 'no external audio or other network requests');
   assert.deepEqual(errors, [], 'no uncaught page errors');
   assert.deepEqual(await page.evaluate(() => window.__cspViolations), [], 'no CSP violations');

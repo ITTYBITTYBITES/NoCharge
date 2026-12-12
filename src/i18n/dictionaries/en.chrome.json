@@ -94,6 +94,7 @@
   "filters.featuredOnly": "Featured only",
   "filters.clear": "Clear filters",
   "filters.sort.featured": "Featured first",
+  "filters.sort.newlyPublished": "Newest first",
   "filters.sort.newest": "Recently updated",
   "filters.sort.title": "Title A–Z",
   "catalog.count.entries_one": "{count} published entry",

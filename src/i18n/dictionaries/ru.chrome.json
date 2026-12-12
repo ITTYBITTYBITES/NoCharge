@@ -94,6 +94,7 @@
   "filters.featuredOnly": "Только рекомендуемое",
   "filters.clear": "Сбросить фильтры",
   "filters.sort.featured": "Сначала рекомендуемое",
+  "filters.sort.newlyPublished": "Сначала новые",
   "filters.sort.newest": "Недавно обновлённые",
   "filters.sort.title": "Название А–Я",
   "catalog.count.entries_one": "Опубликовано записей: {count}",
