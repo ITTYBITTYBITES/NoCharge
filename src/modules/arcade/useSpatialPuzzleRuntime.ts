@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { ArcadeGameOutcome } from '../../content/schemas';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
 
-export function useSpatialPuzzleRuntime(solved: boolean, resetBoard: () => void) {
+export function useSpatialPuzzleRuntime(solved: boolean, resetBoard: () => void, outcome: ArcadeGameOutcome = 'win') {
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
@@ -15,9 +16,9 @@ export function useSpatialPuzzleRuntime(solved: boolean, resetBoard: () => void)
   useEffect(() => {
     if (solved && started && !reported.current) {
       reported.current = true;
-      void runtime.onGameOver({ outcome: 'win', round: 1 });
+      void runtime.onGameOver({ outcome, round: 1 });
     }
-  }, [solved, started, runtime]);
+  }, [solved, started, runtime, outcome]);
   const begin = () => { if (!pausedRef.current && !started) runtime.begin(); };
   return { paused, pausedRef, begin, reset, state: paused ? 'paused' : solved ? 'game-over' : started ? 'playing' : 'idle' };
 }

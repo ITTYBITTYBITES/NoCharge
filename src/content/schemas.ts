@@ -7,7 +7,7 @@ export type ContentStatus = 'draft' | 'published' | 'archived';
 export type ContentSection = 'arcade' | 'experiences' | 'tools' | 'guides' | 'printables';
 
 export type InteractiveModuleId =
-  | 'warehouse-push' | 'pipe-connect'
+  | 'mancala' | 'slitherlink' | 'warehouse-push' | 'pipe-connect'
   | 'pattern-pairs'
   | 'sum-sprint'
   | 'simon'
@@ -120,7 +120,7 @@ export interface ArcadeDocumentation {
 
 export interface ArcadeItem extends CatalogEntryBase<'arcade', 'arcade'> {
   moduleId:
-    | 'warehouse-push' | 'pipe-connect'
+    | 'mancala' | 'slitherlink' | 'warehouse-push' | 'pipe-connect'
     | 'pattern-pairs' | 'sum-sprint' | 'simon'
     | 'lights-out' | 'last-token' | 'hangman' | 'tic-tac-toe'
     | 'four-in-a-row' | 'twenty-forty-eight' | 'word-loom'

@@ -1,3 +1,4 @@
+import { batchOneArcadeEntries } from './arcade-batch-one';
 import { isPaperActivity } from './paperActivities';
 import { plannedPrintableLeaves } from './printableTaxonomy';
 import { resellerGuides } from './reseller-guides';
@@ -212,6 +213,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
   ...arcadeBatchEntries,
   ...migratedExperiences,
   ...spatialArcadeEntries,
+  ...batchOneArcadeEntries,
   ...phase4cArcadeEntries,
   {
     id: 'experience-coos-joint-coffee-idle',
