@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime } from './useProgressRuntime';
 
 const SYMBOLS = ['◆', '●', '▲', '■', '✦', '⬟', '♥', '✿'] as const;
 type Tile = Readonly<{ id: string; symbol: (typeof SYMBOLS)[number] }>;

@@ -1,7 +1,7 @@
 import { completeDaily, dateKey, requestedDay } from '../../lib/arcadeDaily';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime } from './useProgressRuntime';
 
 type Feedback = 'correct' | 'present' | 'absent';
 type Guess = { word: string; feedback: Feedback[] };
@@ -95,8 +95,9 @@ export default function WordLoom() {
     reported.current = true;
     const completed = pendingBreak;
     setPendingBreak(null);
+    runtime.reportPersonalBest({mode, ...(completed.outcome==='win' && dailyDay.current ? {daily:{date:dailyDay.current}} : {})});
     void runtime.onGameOver({ round: completed.round, outcome: completed.outcome });
-  }, [pendingBreak, runtime]);
+  }, [pendingBreak, runtime, mode]);
 
   const submitGuess = (event?: FormEvent<HTMLFormElement>) => {
     event?.preventDefault();

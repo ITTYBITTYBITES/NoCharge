@@ -30,11 +30,11 @@ try{
   await page.getByLabel('Level',{exact:true}).selectOption(String(level));
   const board=page.getByRole('group',{name:'Warehouse board. Arrow keys move the worker.'});await board.focus();
   for(const direction of solutions[level]) await page.keyboard.press(`Arrow${direction[0].toUpperCase()+direction.slice(1)}`);
-  assert.match(await page.getByRole('status').innerText(),/Warehouse solved/);
+  assert.match(await page.locator('.interactive-module').getByRole('status').innerText(),/Warehouse solved/);
   await page.getByRole('button',{name:'Undo move',exact:true}).click();
-  assert.ok(!(await page.getByRole('status').innerText()).includes('solved'));
+  assert.ok(!(await page.locator('.interactive-module').getByRole('status').innerText()).includes('solved'));
   await page.getByRole('button',{name:'Restart level',exact:true}).click();
-  assert.match(await page.getByRole('status').innerText(),/Moves: 0/);
+  assert.match(await page.locator('.interactive-module').getByRole('status').innerText(),/Moves: 0/);
  }
  await page.goto('http://localhost:4191/arcade/pipe-connect/');await page.locator('[data-spatial-game]').waitFor();
  for(let level=0;level<5;level++){
@@ -44,13 +44,13 @@ try{
   for(const index of engine.pipePaths[level]){
    let mask=initial[index];
    while(mask!==target[index]){
-    if((await page.getByRole('status').innerText()).includes('solved'))break;
+    if((await page.locator('.interactive-module').getByRole('status').innerText()).includes('solved'))break;
     await page.locator('.pipe-cell').nth(index).click();mask=engine.rotatePipe(mask);
    }
   }
-  assert.match(await page.getByRole('status').innerText(),/Pipeline solved/);
+  assert.match(await page.locator('.interactive-module').getByRole('status').innerText(),/Pipeline solved/);
   await page.getByRole('button',{name:'Undo rotation',exact:true}).click();
-  assert.ok(!(await page.getByRole('status').innerText()).includes('solved'));
+  assert.ok(!(await page.locator('.interactive-module').getByRole('status').innerText()).includes('solved'));
  }
  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:1440,height:900}]){
   await context.clearCookies();await page.setViewportSize(viewport);

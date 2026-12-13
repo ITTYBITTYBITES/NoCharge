@@ -79,6 +79,7 @@ function ensureGaLoaded(measurementId: string = GA_MEASUREMENT_ID): void {
     window.gtag('config', measurementId, {
       send_page_view: false,
       anonymize_ip: true,
+      page_location: window.location.href.split('#')[0],
     });
   } else {
     window.gtag('consent', 'update', {
@@ -128,7 +129,7 @@ export function trackPageView(pagePath: string, pageTitle?: string): void {
   lastTrackedPath = normalizedPath;
   window.gtag?.('event', 'page_view', {
     page_path: normalizedPath,
-    page_location: window.location.href,
+    page_location: window.location.href.split('#')[0],
     page_title: pageTitle ?? document.title,
   });
 }

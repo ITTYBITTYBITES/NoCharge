@@ -80,7 +80,7 @@ const events = JSON.parse(calendarMatch[1]);
 assert.equal(events.length, 16, 'all 16 seasonal palettes are available for ad-theme QA');
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 const sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(([, url]) => new URL(url).pathname);
-const arcadeDetails = sitemapRoutes.filter((route) => route !== '/arcade/daily/' && /^\/arcade\/[^/]+\/$/u.test(route));
+const arcadeDetails = sitemapRoutes.filter((route) => !['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/'].includes(route) && /^\/arcade\/[^/]+\/$/u.test(route));
 const toolDetails = sitemapRoutes.filter((route) => /^\/tools\/[^/]+\/$/u.test(route));
 assert.ok(arcadeDetails.length > 0 && toolDetails.length > 0, 'Arcade and Tool detail routes are present in the sitemap');
 

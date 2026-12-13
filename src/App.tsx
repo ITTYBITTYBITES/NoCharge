@@ -12,6 +12,8 @@ import { trackPageView } from './integrations/analytics';
 
 export type PageRouteId =
   | 'home'
+  | 'arcadeTrophies'
+  | 'arcadeSync'
   | 'arcadeDaily'
   | 'arcadeHub'
   | 'experiencesHub'
@@ -54,6 +56,8 @@ type PageLoader = () => Promise<{ default: ComponentType }>;
 
 const pageLoaders: Record<PageRouteId, PageLoader> = {
   home: () => import('./pages/HomePage').then(({ HomePage }) => ({ default: HomePage })),
+  arcadeTrophies: () => import('./pages/ArcadeProgressPages').then(m => ({ default: m.ArcadeTrophyPage })),
+  arcadeSync: () => import('./pages/ArcadeProgressPages').then(m => ({ default: m.ArcadeSyncPage })),
   arcadeDaily: () => import('./pages/ArcadeDailyPage').then(({ ArcadeDailyPage }) => ({ default: ArcadeDailyPage })),
   arcadeHub: () => import('./pages/ArcadePage').then(({ ArcadePage }) => ({ default: ArcadePage })),
   coosShop: () => import('./pages/CoosJointShopPage').then(({ CoosJointShopPage }) => ({ default: CoosJointShopPage })),
@@ -91,6 +95,8 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
 
 const clientPageComponents: Record<PageRouteId, ElementType> = {
   home: lazy(pageLoaders.home),
+  arcadeTrophies: lazy(pageLoaders.arcadeTrophies),
+  arcadeSync: lazy(pageLoaders.arcadeSync),
   arcadeDaily: lazy(pageLoaders.arcadeDaily),
   arcadeHub: lazy(pageLoaders.arcadeHub),
   experiencesHub: lazy(pageLoaders.experiencesHub),
@@ -145,6 +151,8 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (/^\/printables\/topics\/[^/]+\/$/u.test(route)) return 'printablesTopic';
   if (/^\/printables\/categories\/[^/]+\/$/u.test(route)) return 'printablesCategory';
   if (/^\/printables\/[^/]+\/$/u.test(route)) return 'printableDetail';
+  if (route === '/arcade/trophies/') return 'arcadeTrophies';
+  if (route === '/arcade/sync/') return 'arcadeSync';
   if (route === '/arcade/daily/') return 'arcadeDaily';
   if (route === '/discover/') return 'discover';
   if (route === '/shop/') return 'shop';
@@ -214,7 +222,7 @@ function scrollInstantlyToTop(): void {
 }
 
 function scrollInstantlyToHash(hash: string): () => void {
-  const fragment = hash.slice(1);
+  const fragment = hash.startsWith('#sync=') ? '' : hash.slice(1);
   if (!fragment) {
     scrollInstantlyToTop();
     return () => {};
@@ -357,6 +365,8 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/shop/" element={page('shop')} />
       <Route path="/shop/:brandSlug/" element={page('storefrontBrand')} />
       <Route path="/arcade/categories/:slug/" element={page('arcadeCategory')} />
+      <Route path="/arcade/trophies/" element={page('arcadeTrophies')} />
+      <Route path="/arcade/sync/" element={page('arcadeSync')} />
       <Route path="/arcade/daily/" element={page('arcadeDaily')} />
       <Route path="/arcade/:slug/" element={page('arcadeDetail')} />
       <Route path="/experiences/coosjoint/theater/" element={page('coosTheater')} />

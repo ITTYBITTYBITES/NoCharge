@@ -5,7 +5,7 @@ export default function Slitherlink() {
   const [ready,setReady]=useState(false);useEffect(()=>setReady(true),[]);
   const [level,setLevel]=useState(0), [marks,setMarks]=useState<number[]>(Array(17).fill(0));
   const reset=useCallback(()=>{setLevel(0);setMarks(Array(17).fill(0));},[]);
-  const solved=loopSolved(marks,loopPuzzles[level].clues),game=useSpatialPuzzleRuntime(solved,reset);
+  const solved=loopSolved(marks,loopPuzzles[level].clues),game=useSpatialPuzzleRuntime(solved,reset,'win',`level-${level + 1}`);
   return <div className="interactive-module game-module batch-one-game" data-game-state={game.state} data-controls-ready={ready} data-batch-game="slitherlink">
     <h2>Slitherlink · Pocket Loops</h2><p>Join the dots into exactly one closed loop. Each number tells you how many of its four surrounding edges belong to the loop. No branches or separate loops.</p>
     <label>Puzzle <select aria-label="Puzzle" value={level} disabled={!ready || game.paused} onChange={e=>{const n=Number(e.target.value);game.reset();setLevel(n);setMarks(Array(17).fill(0));}}>{loopPuzzles.map((p,i)=><option key={p.name} value={i}>{p.name}</option>)}</select></label>
