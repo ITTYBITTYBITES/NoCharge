@@ -27,7 +27,7 @@ try {
   await page.locator('.module-loading').waitFor();
   assert.ok((await page.locator('h1').innerText()).includes('Last Token'));
   const before = await page.locator('.arcade-inline-banner-strip').boundingBox();
-  assert.ok((await page.locator('.interactive-viewport').first().boundingBox()).height >= 720);
+  assert.ok((await page.locator('.interactive-viewport').first().boundingBox()).height >= 640);
   release();
   await page.locator('.arcade-last-token').waitFor();
   const after = await page.locator('.arcade-inline-banner-strip').boundingBox();

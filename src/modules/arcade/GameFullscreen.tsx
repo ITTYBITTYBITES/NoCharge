@@ -14,12 +14,22 @@ export interface GameFullscreenHandle {
 export function useGameFullscreen(elementRef: { current: HTMLElement | null }): GameFullscreenHandle {
   const [mode, setMode] = useState<FullscreenMode>('idle');
   const modeRef = useRef<FullscreenMode>('idle');
+  const savedScroll = useRef<{ left: number; top: number } | null>(null);
 
   const applyMode = useCallback((next: FullscreenMode) => {
+    if (next === 'fallback' && modeRef.current === 'idle') {
+      savedScroll.current = { left: window.scrollX, top: window.scrollY };
+    }
     modeRef.current = next;
     const host = elementRef.current;
     if (host) host.dataset.gameFullscreen = next === 'idle' ? 'off' : next;
     document.documentElement.dataset.gameFullscreen = next === 'idle' ? 'off' : next;
+    // Taking a tall stage out of document flow can clamp the page scroll. Do
+    // not rely on browser anchoring to recover it after restoring normal flow.
+    if (next === 'idle' && savedScroll.current) {
+      window.scrollTo({ ...savedScroll.current, behavior: 'instant' });
+      savedScroll.current = null;
+    }
     setMode(next);
   }, [elementRef]);
 

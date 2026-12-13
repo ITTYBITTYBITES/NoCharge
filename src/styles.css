@@ -969,9 +969,6 @@ svg { display: block; }
 .interactive-viewport[data-arcade-runtime-contract] { min-height: 640px; }
 .interactive-viewport[data-module-id] > .module-loading,
 .interactive-viewport[data-module-id] > .module-error { min-height: inherit; }
-@media (max-width: 680px) {
-  .interactive-viewport[data-arcade-runtime-contract] { min-height: 720px; }
-}
 .arcade-runtime-provider { display: contents; }
 .interactive-module { min-width: 0; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--border-medium); border-radius: 20px; background: var(--paper-strong); color: var(--ink); }
 .barn-road-game { display: grid; gap: 16px; padding: clamp(14px, 2vw, 22px); }
