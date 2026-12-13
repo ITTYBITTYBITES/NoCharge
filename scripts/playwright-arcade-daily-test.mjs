@@ -27,6 +27,7 @@ try {
     await page.locator('.word-loom-form input').fill(answers[hash % answers.length]);
     await page.getByRole('button', { name: 'Submit guess', exact: true }).click();
     await page.getByText('Solved in 1 guess.', { exact: false }).waitFor();
+    await page.waitForFunction(() => {const s=JSON.parse(localStorage.getItem('nocharge-arcade-progression-v1')??'null');return s && Object.values(s.actors).some(games=>Object.values(games).some(c=>c.sessions.length>0));});
     const saved = await page.evaluate(() => localStorage.getItem('nocharge-arcade-daily-v1'));
     assert.ok(JSON.parse(saved).completed.includes(`word-loom:${day}`));
     await page.goto(origin + '/arcade/daily/');

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ArcadeGameOutcome } from '../../content/schemas';
-import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime } from './useProgressRuntime';
 
 export function useSpatialPuzzleRuntime(solved: boolean, resetBoard: () => void, outcome: ArcadeGameOutcome = 'win') {
   const [started, setStarted] = useState(false);

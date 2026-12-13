@@ -1,3 +1,4 @@
+import { ArcadeProgressToast } from '../components/ArcadeProgressToast';
 import type { ReactNode } from 'react';
 import { useLocation } from 'react-router';
 import { ConsentBanner } from '../components/ConsentBanner';
@@ -13,6 +14,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <main id="main-content" className="site-main" tabIndex={-1}>
         {children}
       </main>
+      {pathname.startsWith('/arcade/') && <ArcadeProgressToast />}
       {!isToolEmbed && <SiteFooter />}
       {!isToolEmbed && <ConsentBanner />}
     </div>

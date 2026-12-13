@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
-import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime } from './useProgressRuntime';
 import { useLocalArcadeAudio } from './useLocalArcadeAudio';
 import { useT } from '../../i18n/useT';
 import { readSliceRecords, updateSliceRecords } from './game-storage';
@@ -196,8 +196,9 @@ export default function TwentyFortyEight() {
     reported.current = true;
     const completed = pendingBreak;
     setPendingBreak(null);
+    runtime.reportPersonalBest({score});
     void runtime.onGameOver({ round: completed.round, outcome: completed.outcome });
-  }, [pendingBreak, runtime]);
+  }, [pendingBreak, runtime, score]);
 
   const slide = useCallback((direction: Direction) => {
     if (!started || pausedRef.current || gameOver) return;

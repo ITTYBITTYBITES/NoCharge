@@ -3967,3 +3967,18 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .arcade-daily { padding: 24px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--paper-strong); overflow-wrap: anywhere; }
 .daily-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .daily-card { min-width: 0; padding: 16px; border: 1px solid var(--border-soft); border-radius: 10px; }
+
+/* Static, non-blocking progress announcements; intentionally no motion. */
+.arcade-progress-notice:not(:empty) {
+  position: fixed; inset: auto 1rem 1rem; z-index: 40;
+  max-width: 36rem; padding: .75rem 1rem;
+  background: var(--color-surface, #fff); color: var(--color-text, #17212b);
+  border: 2px solid currentColor; border-radius: .5rem;
+  pointer-events: none;
+}
+.page-container textarea { max-width: 100%; width: 100%; overflow-wrap: anywhere; }
+.arcade-progress-page { overflow-wrap: anywhere; }
+.arcade-progress-page fieldset { min-width: 0; }
+.arcade-progress-page img { max-width: 100%; height: auto; }
+.arcade-progress-page input[type="file"] { max-width: 100%; }
+.arcade-progress-page button { white-space: normal; max-width: 100%; }

@@ -1,0 +1,164 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'vite';
+const vite = await createServer({
+  optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, hmr: false },
+  appType: 'custom',
+  logLevel: 'error',
+});
+try {
+  const p = await vite.ssrLoadModule('/src/lib/arcadeProgression.ts');
+  const t = await vite.ssrLoadModule('/src/lib/arcadeProgressTransport.ts');
+  const r = await vite.ssrLoadModule('/src/lib/arcadeProgressRegistry.ts');
+  const catalog = await vite.ssrLoadModule('/src/content/registry.ts');
+  assert.deepEqual(
+    r.PROGRESS_GAMES.map((g) => g.slug).sort(),
+    catalog
+      .getPublishedEntries()
+      .filter((g) => g.section === 'arcade')
+      .map((g) => g.slug)
+      .sort(),
+  );
+  const a = p.emptyProgress('2020-01-01');
+  a.actors['aaaaaaaa-aaaaaaaa'] = {
+    0: { starts: [[1, 20]], sessions: [[1, 20]], wins: [[1, 2]] },
+  };
+  a.bests[0] = { score: 20, milliseconds: 500 };
+  a.daily = ['0:2020-01-01'];
+  a.activityDays = ['2020-01-01', '2026-12-09'];
+  const b = structuredClone(a);
+  b.actors['bbbbbbbb-bbbbbbbb'] = {
+    0: { starts: [[1, 5]], sessions: [[1, 5]], wins: [] },
+  };
+  b.bests[0] = { score: 10, milliseconds: 200 };
+  b.daily.push('0:2020-01-02');
+  const merged = p.mergeArcadeProgress(a, b);
+  assert.equal(p.stats(merged).sessions, 25);
+  assert.equal(merged.bests[0].score, 20);
+  assert.equal(merged.bests[0].milliseconds, 200);
+  assert.equal(merged.daily.length, 2);
+  assert.equal(merged.tiers[0], 3);
+  assert.deepEqual(p.mergeArcadeProgress(merged, b), merged);
+  assert.deepEqual(p.mergeArcadeProgress(a, b), p.mergeArcadeProgress(b, a));
+  assert.equal(p.xp(p.mergeArcadeProgress(merged, merged)), p.xp(merged));
+  assert.deepEqual(
+    p.unionRanges(
+      [
+        [1, 3],
+        [8, 9],
+      ],
+      [[3, 8]],
+    ),
+    [[1, 9]],
+  );
+  for (const n of [0, 1, 7, 200, 257, 1000]) {
+    const tiers = Array.from({ length: n }, (_, i) => i % 6);
+    assert.deepEqual(t.unpackTiers(t.packTiers(tiers), n), tiers);
+  }
+  assert.equal(t.packTiers(Array(200).fill(5)).length, 75);
+  assert.deepEqual(
+    t.unpackBadges(t.packBadges([0, 7, 8, 82, 1000])),
+    [0, 7, 8, 82, 1000],
+  );
+  assert.throws(() => t.packTiers([6]));
+  assert.throws(() => t.unpackTiers(new Uint8Array([7]), 1));
+  for (const compress of [false, true]) {
+    const decoded = await t.decodeArcadeProgress(
+      await t.encodeArcadeProgress(merged, compress),
+    );
+    assert.deepEqual(p.mergeArcadeProgress(decoded, merged), merged);
+  }
+  await assert.rejects(t.decodeArcadeProgress('u!'));
+  assert.throws(() => p.validateProgress({ ...a, version: 99 }));
+  assert.throws(() => p.validateProgress({ ...a, firstSeen: 'bad' }));
+  assert.throws(() => p.validateProgress({ ...a, tiers: { 0: 6 } }));
+  const games = Array.from({ length: 250 }, (_, id) => ({
+    ...r.PROGRESS_GAMES[0],
+    id,
+  }));
+  const big = p.emptyProgress('2020-01-01');
+  big.actors['aaaaaaaa-aaaaaaaa'] = Object.fromEntries(
+    games.map((g) => [
+      g.id,
+      { starts: [[1, 250]], sessions: [[1, 250]], wins: [] },
+    ]),
+  );
+  const evaluated = p.evaluateProgress(big, games);
+  assert.equal(
+    Object.values(evaluated.tiers).filter((t) => t === 5).length,
+    250,
+  );
+  assert.ok(evaluated.badges.includes(6));
+  assert.ok(evaluated.badges.includes(36));
+  for (const n of [1, 7, 30, 100, 365, 730, 1000]) {
+    const daily = p.emptyProgress('2020-01-01');
+    daily.daily = Array.from(
+      { length: n },
+      (_, i) =>
+        `0:${new Date(Date.UTC(2020, 0, i + 1)).toISOString().slice(0, 10)}`,
+    );
+    assert.ok(
+      p
+        .evaluateProgress(daily)
+        .badges.includes(40 + [1, 7, 30, 100, 365, 730, 1000].indexOf(n)),
+    );
+  }
+  assert.equal(p.arcadeRank(0).level, 1);
+  assert.equal(p.arcadeRank(100).level, 2);
+  assert.equal(p.arcadeRank(1e9).level, 100);
+  assert.equal(
+    new Set(
+      Array.from({ length: 100 }, (_, i) => p.arcadeRank(i * i * 100).title),
+    ).size,
+    100,
+  );
+  const data = new Map();
+  const storage = {
+    getItem: (key) => data.get(key) ?? null,
+    setItem: (key, value) => data.set(key, value),
+  };
+  globalThis.localStorage = storage;
+  globalThis.window = Object.assign(new EventTarget(), {
+    localStorage: storage,
+  });
+  try {
+    assert.equal(p.beginArcadeSession('not-a-game'), null);
+    const token = p.beginArcadeSession('word-loom');
+    assert.ok(token);
+    assert.equal(p.stats(p.readProgress()).sessions, 0);
+    assert.ok(
+      p.recordArcadeSession(token, { win: true, score: 30, milliseconds: 400 }),
+    );
+    assert.ok(
+      p.recordArcadeSession(token, { win: true, score: 20, milliseconds: 600 }),
+    );
+    assert.equal(p.stats(p.readProgress()).sessions, 1);
+    assert.equal(p.stats(p.readProgress()).wins, 1);
+    assert.equal(p.readProgress().bests[token.gameId].score, 30);
+    assert.equal(p.readProgress().bests[token.gameId].milliseconds, 400);
+    p.recordDailyCompletion('word-loom', '2026-12-09');
+    p.recordDailyCompletion('word-loom', '2026-12-09');
+    assert.equal(p.stats(p.readProgress()).daily, 1);
+    data.set(
+      'nocharge-arcade-daily-v1',
+      JSON.stringify({ version: 1, completed: ['nonogram:2025-01-01'] }),
+    );
+    assert.equal(p.stats(p.readProgress()).daily, 2);
+    data.set(p.PROGRESS_KEY, '{"version":99}');
+    assert.equal(p.saveProgress(a), false);
+    assert.equal(data.get(p.PROGRESS_KEY), '{"version":99}');
+    storage.setItem = () => {
+      throw Error('blocked');
+    };
+    data.delete(p.PROGRESS_KEY);
+    assert.equal(p.saveProgress(a), false);
+  } finally {
+    delete globalThis.window;
+    delete globalThis.localStorage;
+  }
+  console.log(
+    'PASS progression rules, 100 ranks, cumulative dailies, 250-game scaling, bitpacking, codecs, conflict merges and duplicate sync',
+  );
+} finally {
+  await vite.close();
+}

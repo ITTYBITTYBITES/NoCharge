@@ -235,7 +235,8 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 749, 'sitemap retains existing routes and adds the daily hub and Game Night Kit');
+  assert.equal(sitemapPaths.length, 751, 'sitemap retains existing routes and adds local trophies and sync');
+  for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
   for (const base of localizedPaths) {

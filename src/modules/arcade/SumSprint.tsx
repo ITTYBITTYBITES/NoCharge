@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime } from './useProgressRuntime';
 
 type Question = Readonly<{ prompt: string; answer: number; choices: number[] }>;
 
@@ -105,8 +105,9 @@ export default function SumSprint() {
   useEffect(() => {
     if (!gameOverPending) return;
     setGameOverPending(false);
+    runtime.reportPersonalBest({score});
     void runtime.onGameOver({ outcome: 'draw', round: 1 });
-  }, [gameOverPending, runtime]);
+  }, [gameOverPending, runtime, score]);
 
   const answerQuestion = (answer: number) => {
     if (!running || pausedRef.current) return;

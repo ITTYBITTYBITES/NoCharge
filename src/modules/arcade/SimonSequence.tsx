@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ArcadePauseReason } from '../../content/schemas';
-import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime } from './useProgressRuntime';
 
 type SimonPadId = 'ring' | 'wave' | 'peak' | 'bloom';
 type SimonRunState = 'idle' | 'playing' | 'input' | 'round-end' | 'game-over';

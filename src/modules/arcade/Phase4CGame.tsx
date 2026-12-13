@@ -1,7 +1,7 @@
 import { completeDaily, dateKey, requestedDay } from '../../lib/arcadeDaily';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
-import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime } from './useProgressRuntime';
 import { useLocalArcadeAudio } from './useLocalArcadeAudio';
 import { claimStrokeCell, dailyNonogram, getNonogramPuzzle, NONOGRAM_PUZZLES } from './nonogram-puzzles';
 import { readSliceRecords, updateSliceRecords } from './game-storage';
@@ -171,9 +171,10 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     reportedRef.current = true;
     const completed = pendingBreak;
     setPendingBreak(null);
+    if (typeof model.score === 'number') runtime.reportPersonalBest({score:model.score});
     if (completed.breakpoint === 'round-end') void runtime.onRoundEnd({ outcome: completed.outcome, round: completed.round });
     else void runtime.onGameOver({ outcome: completed.outcome, round: completed.round });
-  }, [pendingBreak, runtime]);
+  }, [pendingBreak, runtime, model.score]);
 
   useEffect(() => {
     if (game !== 'memory-match' || !model.mismatch || paused || model.complete) return undefined;

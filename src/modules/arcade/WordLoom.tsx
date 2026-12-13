@@ -1,7 +1,7 @@
 import { completeDaily, dateKey, requestedDay } from '../../lib/arcadeDaily';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
-import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime } from './useProgressRuntime';
 
 type Feedback = 'correct' | 'present' | 'absent';
 type Guess = { word: string; feedback: Feedback[] };

@@ -161,6 +161,8 @@ const theaterSchema = {
 };
 
 export const sitePages = [
+  { path: '/arcade/trophies/', title: 'Local Trophy Case', seo: pageSEO('/arcade/trophies/', 'Local Arcade Trophy Case | NoCharge', 'Browser-local Arcade ranks, mastery tiers and cumulative daily badges.', true) },
+  { path: '/arcade/sync/', title: 'Sync Arcade Progress', seo: pageSEO('/arcade/sync/', 'Sync Arcade Progress | NoCharge', 'Preview and merge local Arcade progress with a private link, QR or JSON backup.', true) },
   { path: '/arcade/daily/', title: 'Daily Arcade Challenges', seo: pageSEO('/arcade/daily/', 'Daily Arcade Challenges | NoCharge', 'Play dated Word Loom and Nonogram challenges with a daily spotlight and browser-local completion badges.', true) },
   {
     path: '/coos-joint-shop/',
