@@ -1,3 +1,4 @@
+import { PageIntro } from '../components/Primitives';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
 import QRCode from 'qrcode';
@@ -37,26 +38,18 @@ function useProgress() {
 }
 function Intro({ sync = false }: { sync?: boolean }) {
   return (
-    <header className="page-intro">
-      <p className="eyebrow">Arcade / Local progress</p>
-      <h1>{sync ? 'Sync Arcade Progress' : 'Local Trophy Case'}</h1>
-      <p>
-        Stored only in this browser. No account, public profile, money, credits
-        or spending. Clearing browser storage removes progress; export a backup
-        to keep it. Shared-device play belongs to this browser, not a person.
-      </p>
-      <p>
-        Progress metadata does not transfer game boards, saved games, App
-        Experiences or Android progress.
-      </p>
-      <nav aria-label="Arcade progress">
+    <div className="arcade-progress-intro">
+      <PageIntro eyebrow="Arcade / Local progress" title={sync ? 'Sync Arcade Progress' : 'Local Trophy Case'}
+        lead="Stored only in this browser. No account, public profile, money, credits or spending. Clearing browser storage removes progress; export a backup to keep it. Shared-device play belongs to this browser, not a person." status={false} />
+      <p className="page-note">Progress metadata does not transfer game boards, saved games, App Experiences or Android progress.</p>
+      <nav className="local-navigation" aria-label="Arcade progress">
         <Link to="/arcade/">Arcade</Link> ·{' '}
         <Link to="/arcade/daily/">Daily challenges</Link> ·{' '}
         <Link to={sync ? '/arcade/trophies/' : '/arcade/sync/'}>
           {sync ? 'Trophy Case' : 'Sync & backup'}
         </Link>
       </nav>
-    </header>
+    </div>
   );
 }
 export function ArcadeTrophyPage() {
@@ -75,7 +68,7 @@ export function ArcadeTrophyPage() {
   return (
     <div className="page-container arcade-progress-page">
       <Intro />
-      <section aria-labelledby="rank">
+      <section className="surface-panel" aria-labelledby="rank">
         <h2 id="rank">
           Level {rank.level}: {rank.title}
         </h2>
@@ -96,12 +89,12 @@ export function ArcadeTrophyPage() {
           streaks.
         </p>
       </section>
-      <fieldset>
+      <fieldset className="filter-pills">
         <legend>Show trophies</legend>
         {['In Progress', 'Unlocked', 'Game Mastery', 'Daily & Seasonal'].map(
           (f) => (
             <button
-              className="button button--primary"
+              className="category-chip"
               type="button"
               key={f}
               aria-pressed={filter === f}
@@ -114,7 +107,7 @@ export function ArcadeTrophyPage() {
       </fieldset>
       <p role="status">{message}</p>
       {state.pinned.length > 0 && (
-        <section>
+        <section className="surface-panel">
           <h2>Pinned favorites</h2>
           <ul>
             {state.pinned.map((id) => (
@@ -126,7 +119,7 @@ export function ArcadeTrophyPage() {
         </section>
       )}
       {filter === 'Game Mastery' ? (
-        <section>
+        <section className="surface-panel">
           <h2>Game Mastery</h2>
           <p>
             Session tiers: Bronze 1 · Silver 5 · Gold 15 · Platinum 40 ·
@@ -184,7 +177,7 @@ export function ArcadeTrophyPage() {
           </ul>
         </section>
       ) : (
-        <section>
+        <section className="surface-panel">
           <h2>{filter}</h2>
           <ul>
             {BADGE_RULES.filter((b) =>
@@ -270,7 +263,7 @@ export function ArcadeSyncPage() {
         trust. This page does not send progress to a server.
       </p>
       <p role="status">{message}</p>
-      <section>
+      <section className="surface-panel">
         <h2>Export this browser</h2>
         <button
           className="button button--primary"
@@ -298,12 +291,12 @@ export function ArcadeSyncPage() {
         </button>
         {link && (
           <>
-            <label>
+            <label className="form-field">
               Private sync link
-              <textarea readOnly value={link} rows={3} />
+              <textarea className="form-control" readOnly value={link} rows={3} />
             </label>
             <button
-              className="button button--primary"
+              className="button button--secondary"
               type="button"
               onClick={() => {
                 void navigator.clipboard.writeText(link).then(
@@ -333,7 +326,7 @@ export function ArcadeSyncPage() {
           </>
         )}
         <button
-          className="button button--primary"
+          className="button button--secondary"
           type="button"
           disabled={!state}
           onClick={() => {
@@ -352,11 +345,12 @@ export function ArcadeSyncPage() {
           Download JSON backup
         </button>
       </section>
-      <section>
+      <section className="surface-panel">
         <h2>Preview an import</h2>
-        <label>
+        <label className="form-field">
           Sync link, payload or JSON
           <textarea
+            className="form-control"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             rows={4}
@@ -369,9 +363,10 @@ export function ArcadeSyncPage() {
         >
           Preview backup
         </button>
-        <label>
+        <label className="form-field">
           Or choose a JSON backup
           <input
+            className="form-control"
             type="file"
             accept="application/json,.json"
             onChange={async (e) => {
@@ -387,7 +382,7 @@ export function ArcadeSyncPage() {
         </label>
       </section>
       {pending && combined && state && (
-        <section aria-labelledby="review">
+        <section className="surface-panel" aria-labelledby="review">
           <h2 id="review">Confirm smart merge</h2>
           <p>
             Completed sessions: {stats(state).sessions} →{' '}
@@ -415,7 +410,7 @@ export function ArcadeSyncPage() {
             Confirm merge into this browser
           </button>
           <button
-            className="button button--primary"
+            className="button button--secondary"
             type="button"
             onClick={() => {
               setPending(null);

@@ -55,7 +55,9 @@ try {
   assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
   const lightPaper = await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--paper').trim());
   assert.notEqual(darkPaper, lightPaper, 'light and dark preferences change the actual CSS palette');
+  await page.waitForFunction(() => localStorage.getItem('nocharge-theme') === 'light');
   await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForFunction(() => !document.querySelector('[aria-label="Color theme preference"]')?.disabled);
   assert.equal(await color.inputValue(), 'light');
   assert.equal(await seasonal.inputValue(), 'auto');
   assert.equal(await page.locator('html').getAttribute('data-event'), 'none');

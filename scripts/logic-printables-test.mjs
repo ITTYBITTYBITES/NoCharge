@@ -53,8 +53,8 @@ try {
     assert.equal(site.getPageSEO(path).robots, 'index,follow');
   }
   assert.equal(getAvailablePrintableTopics().find(t => t.id === 'P04').entries.length, 10);
-  assert.equal(getPublishedPrintableTopics().length, 10, 'Only existing complete teacher hubs are routed');
-  assert.equal(site.getPageSEO('/printables/topics/logic-grids/').robots, 'noindex,nofollow');
+  assert.equal(getPublishedPrintableTopics().length, 60, 'All populated topic hubs are routed');
+  assert.equal(site.getPageSEO('/printables/topics/logic-grids/').robots, 'index,follow');
   for (const groups of [[], [{label: 'Only one', members:['A','B','C']}], data[0].groups.map(members => ({label:'Duplicate',members})), data[0].groups.map((members,i) => ({label:String(i), members:i ? members : ['A','A','B']}))]) {
     const bad = { ...logicPrintables[0], sheetData: { ...logicPrintables[0].sheetData, logicGroups: groups } };
     assert.ok(validateContentRegistry([bad]).some(issue => issue.message.includes('logic grids require')));

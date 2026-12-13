@@ -6,7 +6,7 @@ const loader = await createServer({ server: { middlewareMode: true }, optimizeDe
 let entries, topics;
 try {
   entries = (await loader.ssrLoadModule('/src/content/teacher-printables.ts')).teacherPrintables;
-  topics = (await loader.ssrLoadModule('/src/content/printableTopics.ts')).getPublishedPrintableTopics();
+  topics = (await loader.ssrLoadModule('/src/content/printableTopics.ts')).getPublishedPrintableTopics().filter(topic => topic.teacherFocused);
 } finally { await loader.close(); }
 const server = await preview({ preview: { host: '0.0.0.0', port: 4189, strictPort: true } });
 const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });

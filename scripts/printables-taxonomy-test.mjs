@@ -22,8 +22,8 @@ try {
   const { getAvailablePrintableTopics, getPublishedPrintableTopics } = await server.ssrLoadModule('/src/content/printableTopics.ts');
   const topics = getAvailablePrintableTopics();
   assert.equal(topics.flatMap(topic => topic.entries).length, 327);
-  assert.equal(getPublishedPrintableTopics().length, 10);
-  assert.ok(getPublishedPrintableTopics().every(topic => topic.entries.length === 20));
+  assert.equal(getPublishedPrintableTopics().length, 60);
+  assert.ok(getPublishedPrintableTopics().filter(topic => topic.teacherFocused).every(topic => topic.entries.length === 20));
   assert.equal(topics.length, 60, 'All planned non-coloring topics now have published activities');
   assert.ok(topics.every(topic => topic.entries.length > 0));
   assert.equal(new Set(topics.flatMap(topic => topic.entries.map(entry => entry.id))).size, 327);
