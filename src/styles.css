@@ -963,6 +963,15 @@ svg { display: block; }
 .detail-instructions li { position: relative; padding-left: 18px; color: var(--text-secondary); font-size: 11px; line-height: 1.5; }
 .detail-instructions li::before { position: absolute; top: .52em; left: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); content: ""; }
 .interactive-viewport { min-width: 0; margin-top: 15px; }
+/* The reservation survives lazy loading, errors and retries. Keep rules and
+   instructions outside the boundary, and never clip a taller accessible game. */
+.interactive-viewport[data-module-id] { min-height: 360px; }
+.interactive-viewport[data-arcade-runtime-contract] { min-height: 640px; }
+.interactive-viewport[data-module-id] > .module-loading,
+.interactive-viewport[data-module-id] > .module-error { min-height: inherit; }
+@media (max-width: 680px) {
+  .interactive-viewport[data-arcade-runtime-contract] { min-height: 720px; }
+}
 .arcade-runtime-provider { display: contents; }
 .interactive-module { min-width: 0; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--border-medium); border-radius: 20px; background: var(--paper-strong); color: var(--ink); }
 .barn-road-game { display: grid; gap: 16px; padding: clamp(14px, 2vw, 22px); }

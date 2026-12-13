@@ -1,5 +1,6 @@
 import { InitialLocaleContext } from './i18n/useT';
-import { stripLocalePrefix } from './i18n/config';
+import { readStoredLocale, stripLocalePrefix } from './i18n/config';
+import { loadLocale } from './i18n/t';
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
@@ -58,6 +59,14 @@ const hasMatchingPrerender = Boolean(
 );
 
 async function mountApplication(): Promise<void> {
+  const routeLocale = stripLocalePrefix(appPath).locale;
+  // Keep the prerender visible until the exact hydration dictionary is ready.
+  // Preload a stored preference too, so its layout-effect adoption is atomic.
+  await loadLocale(routeLocale);
+  const storedLocale = readStoredLocale();
+  if (storedLocale && storedLocale !== routeLocale) {
+    await loadLocale(storedLocale).catch(() => undefined);
+  }
   if (root.querySelector('.site-shell') && hasMatchingPrerender) {
     // Resolve the initial route chunk before hydration. The static HTML remains
     // visible during this request, and the matching component avoids a lazy

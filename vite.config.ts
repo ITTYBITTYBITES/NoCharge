@@ -18,6 +18,20 @@ export default defineConfig(({ mode }) => {
       outDir: 'dist',
       emptyOutDir: true,
       sourcemap: false,
+      manifest: true,
+      rollupOptions: {
+        output: {
+          onlyExplicitManualChunks: true,
+          manualChunks(id) {
+            // Split authored catalog data at real module boundaries, not by
+            // raising the warning limit. Engines retain their dynamic imports.
+            if (/\/src\/content\/teacher-printables\.ts$/.test(id)) return 'catalog-teacher';
+            if (/\/src\/content\/(printables|printable-expansion|empty-category-printables|logic-printables)\.(ts|json)$/.test(id)) return 'catalog-printables';
+            if (/\/src\/content\/(arcade-batch|arcade-batch-one|arcade-phase4c|arcade-spatial)\.ts$/.test(id)) return 'catalog-arcade';
+            if (/\/src\/content\/(entries|new-tools|phase3b-tools)\.ts$/.test(id)) return 'catalog-tools';
+          },
+        },
+      },
     },
   };
 });

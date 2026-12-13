@@ -90,6 +90,7 @@ export function InteractiveModuleSlot({
   return (
     <section
       className="interactive-viewport"
+      data-module-id={moduleId}
       aria-label={t('shell.viewportLabel', { title })}
       data-arcade-runtime-contract={arcadeRuntime ? 'nocharge-arcade-v1' : undefined}
     >
