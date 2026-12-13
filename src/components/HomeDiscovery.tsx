@@ -1,8 +1,9 @@
+import { getPublishedBySection } from '../content/registry';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { getHomeHighlights, getRecentlyPlayedArcadeEntries } from '../content/homeDiscovery';
 import { getContentPath } from '../content/sections';
-import { clearRecentPlay, readRecentPlay, RECENT_PLAY_EVENT, RECENT_PLAY_KEY } from '../lib/recentPlay';
+import { clearRecentPlay, readRecentPlay, RECENT_PLAY_EVENT, RECENT_PLAY_KEY, EXPERIENCE_RECENT_KEY } from '../lib/recentPlay';
 import { useT } from '../i18n/useT';
 import { ContentCard } from './ContentCard';
 import { SectionHeading } from './Primitives';
@@ -28,29 +29,31 @@ export function HomeHighlights() {
   </section>;
 }
 
-export function ArcadeRecentlyPlayed() {
+export function ArcadeRecentlyPlayed() { return <RecentReturnLinks section="arcade" />; }
+
+export function RecentReturnLinks({ section }: { section: 'arcade' | 'experiences' }) {
   const { t } = useT();
   // Match SSR on the first render; private browser history is never prerendered.
   const [ids, setIds] = useState<string[]>([]);
   const [message, setMessage] = useState<'cleared' | 'failed' | ''>('');
   useEffect(() => {
-    const update = () => setIds(readRecentPlay());
-    const storage = (event: StorageEvent) => { if (event.key === RECENT_PLAY_KEY || event.key === null) update(); };
+    const update = () => setIds(readRecentPlay(undefined, section));
+    const storage = (event: StorageEvent) => { if (event.key === RECENT_PLAY_KEY || event.key === EXPERIENCE_RECENT_KEY || event.key === null) update(); };
     update();
     window.addEventListener(RECENT_PLAY_EVENT, update);
     window.addEventListener('storage', storage);
     return () => { window.removeEventListener(RECENT_PLAY_EVENT, update); window.removeEventListener('storage', storage); };
-  }, []);
-  const entries = getRecentlyPlayedArcadeEntries(ids);
-  if (!entries.length && !message) return null;
-  return <section className="home-recent section-spacing" aria-labelledby="arcade-recent-title" data-recently-played>
-    <SectionHeading id="arcade-recent-title" eyebrow={t('home.recent.eyebrow')} title={t('home.recent.title')}
+  }, [section]);
+  const entries = section === 'arcade' ? getRecentlyPlayedArcadeEntries(ids) : getPublishedBySection('experiences').filter(entry => ids.includes(entry.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+  if (!entries.length) return null;
+  return <section className="home-recent section-spacing" aria-labelledby="arcade-recent-title" data-recently-played={section}>
+    <SectionHeading id="arcade-recent-title" eyebrow="On this device" title={section === 'arcade' ? 'Recently Played Arcade' : 'Recently Opened Experiences'}
       aside={entries.length ? <button type="button" className="button button--secondary" onClick={() => {
-        const cleared = clearRecentPlay();
+        const cleared = clearRecentPlay(undefined, section);
         if (cleared) setIds([]);
         setMessage(cleared ? 'cleared' : 'failed');
       }}>{t('home.recent.clear')}</button> : undefined}>
-      {t('home.recent.description')}
+      Quick return links only—not saved-state resume. Individual Experiences may offer their own local saves.
     </SectionHeading>
     {message && <p role="status">{t(`home.recent.${message}`)}</p>}
     <ul className="home-recent__list">{entries.map(entry => <li key={entry.id}>

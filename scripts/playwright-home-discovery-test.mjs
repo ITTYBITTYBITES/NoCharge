@@ -52,39 +52,19 @@ try {
     assert.match(await cards.first().innerText(),/Mancala/);
     await layout(dp,`new-directory-${width}`);await dc.close();
   }
-  // Viewing a description/menu does not create history. Real entry and game starts do.
-  const c = await context({ viewport: { width: 1440, height: 1000 } });
-  await c.addInitScript(() => { if (window.top !== window || !/^https?:$/u.test(location.protocol)) return; localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() })); });
-  const p = await c.newPage();
-  for (const slug of ['shattered-foil', 'yearglass-sanctuary', 'barn-road-chronicles']) {
-    await p.goto(`${origin}/experiences/${slug}/`); await p.locator('.interactive-module').first().waitFor();
-    await hydrated(p); assert.deepEqual(await ids(p), [], `${slug}: visit alone is not play`);
-    if (slug === 'shattered-foil') {
-      await p.locator('#btnHeroAction').waitFor();
-    }
-  }
-  await p.goto(`${origin}/experiences/yearglass-sanctuary/`);
-  await p.getByRole('button', { name: 'Enter your sanctuary', exact: true }).click();
-  assert.deepEqual(await ids(p), ['experience-yearglass-sanctuary']);
-  await p.goto(`${origin}/experiences/shattered-foil/`);
-  await p.locator('.shattered-foil-root button[data-sf-click]').filter({ hasText: 'Play Solitaire' }).click();
-  await p.locator('#gameplayView:not(.view-hidden)').waitFor();
-  assert.equal((await ids(p))[0], 'experience-shattered-foil');
-  await p.goto(`${origin}/arcade/tic-tac-toe/`); await p.getByRole('button', { name: 'Start match', exact: true }).waitFor();
-  assert.ok(!(await ids(p)).includes('arcade-tic-tac-toe'));
+  // Experience opens and Arcade starts populate independent shelves.
+  const c = await context(); const p = await c.newPage();
+  await p.goto(`${origin}/experiences/coosjoint/`); await hydrated(p);
+  await p.goto(`${origin}/experiences/`); await hydrated(p);
+  await p.locator('[data-recently-played="experiences"]').waitFor();
+  assert.match(await p.locator('[data-recently-played]').innerText(), /Coo/);
+  await p.goto(`${origin}/arcade/tic-tac-toe/`);
   await p.getByRole('button', { name: 'Start match', exact: true }).click();
-  assert.equal((await ids(p))[0], 'arcade-tic-tac-toe');
-  await p.goto(`${origin}/experiences/barn-road-chronicles/`);
-  await p.locator('#btn-name-default').click();
-  assert.equal((await ids(p))[0], 'experience-barn-road-chronicles');
-  const saved = await p.evaluate(() => ({ brc: localStorage.getItem('brc_act1_state'), theme: localStorage.getItem('nocharge-theme') }));
-  const priorIds=await ids(p);
-  await p.goto(`${origin}/arcade/`);await hydrated(p);
-  assert.equal(await p.locator('[data-recently-played],.flagship-games').count(),0,'Mixed history cannot revive retired shelves');
-  await p.reload();await hydrated(p);
-  assert.equal(await p.locator('[data-recently-played]').count(),0);
-  assert.deepEqual(await ids(p),priorIds,'Removing the shelf does not delete stored history');
-  assert.deepEqual(await p.evaluate(() => ({ brc: localStorage.getItem('brc_act1_state'), theme: localStorage.getItem('nocharge-theme') })), saved);
+  await p.goto(`${origin}/arcade/`); await hydrated(p);
+  await p.locator('[data-recently-played="arcade"]').waitFor();
+  assert.equal(await p.locator('[data-recently-played] a[href^="/experiences/"]').count(), 0);
+  await p.reload(); await hydrated(p);
+  await p.locator('[data-recently-played="arcade"]').waitFor();
   await c.close();
 
   // An Experience-only history must not produce an empty or misleading Arcade section.
@@ -111,7 +91,8 @@ try {
     await layout(p,`home/${locale}/${theme}/${width}`);
     await p.goto(`${origin}/arcade/`); await p.locator('.arcade-new').waitFor();
     await p.waitForFunction(locale => document.documentElement.lang === locale, locale);
-    assert.equal(await p.locator('[data-recently-played],.flagship-games').count(),0);
+    await p.locator('[data-recently-played="arcade"]').waitFor();
+    assert.equal(await p.locator('[data-recently-played] a[href^="/experiences/"]').count(),0);
     assert.equal(await p.locator('.arcade-new [data-entry-slug]').count(),2);
     assert.ok((await p.locator('.arcade-new .catalog-card a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')))).every(href=>href.startsWith('/arcade/')),'No Experience return links');
     await layout(p, `${locale}/${theme}/${width}`);

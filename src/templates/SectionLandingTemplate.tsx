@@ -1,3 +1,4 @@
+import { RecentReturnLinks } from '../components/HomeDiscovery';
 import { categoryLabel, categoryMatches, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
 import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
 import { NewArcadeGames } from '../components/NewArcadeGames';
@@ -145,6 +146,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
         />
       )}
 
+      {(section === 'arcade' || isExperiences) && initialCategory === undefined && <RecentReturnLinks section={isExperiences ? 'experiences' : 'arcade'} />}
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} />}
 
