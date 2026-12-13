@@ -171,7 +171,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     reportedRef.current = true;
     const completed = pendingBreak;
     setPendingBreak(null);
-    if (typeof model.score === 'number') runtime.reportPersonalBest({score:model.score});
+    runtime.reportPersonalBest({...(typeof model.score === 'number'?{score:model.score}:{}), ...(typeof model.size === 'number'?{mode:`size-${model.size}`}:{})});
     if (completed.breakpoint === 'round-end') void runtime.onRoundEnd({ outcome: completed.outcome, round: completed.round });
     else void runtime.onGameOver({ outcome: completed.outcome, round: completed.round });
   }, [pendingBreak, runtime, model.score]);

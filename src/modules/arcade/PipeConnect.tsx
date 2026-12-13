@@ -16,7 +16,7 @@ export default function PipeConnect() {
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const resetBoard = useCallback(() => dispatch({ type: 'level', level: 0 }), []);
   const solved = pipeWon(state.cells), connected = connectedPipes(state.cells);
-  const game = useSpatialPuzzleRuntime(solved, resetBoard);
+  const game = useSpatialPuzzleRuntime(solved, resetBoard, 'win', `level-${state.level + 1}`);
   return <div className="interactive-module game-module spatial-game" data-game-state={game.state} data-spatial-game="pipe">
     <h2>Pipe Connect</h2><p>Rotate tiles clockwise. Connect IN at the upper-left west edge to OUT at the lower-right east edge. Unused tiles may remain disconnected.</p>
     <label>Level <select aria-label="Level" disabled={game.paused} value={state.level} onChange={e => { game.reset(); dispatch({ type: 'level', level: Number(e.target.value) }); }}>{pipePaths.map((_, i) => <option key={i} value={i}>Pipeline {i + 1}</option>)}</select></label>

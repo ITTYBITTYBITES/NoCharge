@@ -29,6 +29,8 @@ export interface ArcadeProgress {
   badges: number[];
   daily: string[];
   bests: Record<string, Best>;
+  /** Optional mode/difficulty PBs; older schema-1 backups omit this field. */
+  scopedBests?: Record<string, Best>;
   recent: Record<string, number>;
   activityDays: string[];
   pinned: number[];
@@ -307,6 +309,16 @@ export function mergeArcadeProgress(
           best.milliseconds,
         );
     }
+    for (const [key, best] of Object.entries(state.scopedBests ?? {})) {
+      const old = ((out.scopedBests ??= {})[key] ??= {});
+      if (best.score !== undefined)
+        old.score = Math.max(old.score ?? -Infinity, best.score);
+      if (best.milliseconds !== undefined)
+        old.milliseconds = Math.min(
+          old.milliseconds ?? Infinity,
+          best.milliseconds,
+        );
+    }
     for (const [id, at] of Object.entries(state.recent))
       out.recent[id] = Math.max(out.recent[id] ?? 0, at);
   }
@@ -391,6 +403,23 @@ export function validateProgress(value: unknown): ArcadeProgress {
       )
     )
       throw Error('Invalid personal best.');
+  if (s.scopedBests !== undefined) {
+    if (!object(s.scopedBests)) throw Error('Invalid scoped personal bests.');
+    for (const [key, best] of Object.entries(s.scopedBests)) {
+      const [game, mode, difficulty, ...rest] = key.split(':');
+      if (
+        !id(game) ||
+        rest.length ||
+        !validScope(mode) ||
+        !validScope(difficulty)
+      )
+        throw Error('Invalid personal-best scope.');
+      validateProgress({
+        ...emptyProgress(s.firstSeen),
+        bests: { [game]: best },
+      });
+    }
+  }
   for (const [key, at] of Object.entries(s.recent))
     if (!id(key) || !int(at, 8640000000000000))
       throw Error('Invalid recent activity.');
@@ -427,6 +456,7 @@ export function validateProgress(value: unknown): ArcadeProgress {
     badges: s.badges,
     daily: s.daily,
     bests: s.bests,
+    ...(s.scopedBests ? { scopedBests: s.scopedBests } : {}),
     recent: s.recent,
     activityDays: s.activityDays,
     pinned: s.pinned,
@@ -493,22 +523,121 @@ export interface ArcadeSessionToken {
 export function beginArcadeSession(slug: string): ArcadeSessionToken | null {
   const game = progressGame(slug);
   if (!game || typeof window === 'undefined') return null;
-  writer ??= crypto.randomUUID();
+  try {
+    writer ??= crypto.randomUUID();
+  } catch {
+    return null;
+  }
   const sequence = (sequences.get(game.id) ?? 0) + 1;
   sequences.set(game.id, sequence);
   const token = { actor: writer, gameId: game.id, sequence };
   recordArcadeSession(token, { startedOnly: true });
   return token;
 }
+export type ArcadeOutcome = 'win' | 'complete' | 'loss';
+export interface ArcadeDailyReport {
+  gameId: string | number;
+  date: string;
+  challengeId?: string;
+}
+export interface ArcadeSessionResult {
+  startedOnly?: boolean;
+  /** Legacy spelling retained for existing callers. Prefer outcome. */
+  win?: boolean;
+  outcome?: ArcadeOutcome;
+  score?: number;
+  durationMs?: number;
+  milliseconds?: number;
+  day?: string;
+  mode?: string;
+  difficulty?: string;
+  daily?: { date: string; challengeId?: string };
+}
+export interface ArcadeOutcomeReport extends ArcadeSessionResult {
+  gameId: string | number;
+  /** Reuse the token for duplicate exit callbacks; allocate a new one on a new run. */
+  session: ArcadeSessionToken | null;
+  outcome: ArcadeOutcome;
+}
+const validScope = (value: unknown): value is string =>
+  typeof value === 'string' && /^[a-zA-Z0-9_. -]{1,64}$/.test(value);
+const reportingGame = (id: unknown) =>
+  typeof id === 'string'
+    ? progressGame(id)
+    : PROGRESS_GAMES.find((g) => g.id === id);
+export function recordArcadeSession(report: ArcadeOutcomeReport): boolean;
 export function recordArcadeSession(
   token: ArcadeSessionToken,
-  result: {
-    startedOnly?: boolean;
-    win?: boolean;
-    score?: number;
-    milliseconds?: number;
-    day?: string;
-  } = {},
+  result?: ArcadeSessionResult,
+): boolean;
+/** Never throw through a game action, even with malformed JS input or blocked storage. */
+export function recordArcadeSession(
+  input: ArcadeSessionToken | ArcadeOutcomeReport,
+  result: ArcadeSessionResult = {},
+): boolean {
+  try {
+    if (
+      !input ||
+      typeof input !== 'object' ||
+      !result ||
+      typeof result !== 'object'
+    )
+      return false;
+    let token: ArcadeSessionToken;
+    if ('session' in input) {
+      const game = reportingGame(input.gameId);
+      if (!game || !input.session || input.session.gameId !== game.id)
+        return false;
+      token = input.session;
+      result = input;
+    } else token = input;
+    if (
+      result.outcome !== undefined &&
+      !['win', 'complete', 'loss'].includes(result.outcome)
+    )
+      return false;
+    if (
+      (result.mode !== undefined && !validScope(result.mode)) ||
+      (result.difficulty !== undefined && !validScope(result.difficulty))
+    )
+      return false;
+    const duration = result.durationMs ?? result.milliseconds;
+    if (
+      result.score !== undefined &&
+      (typeof result.score !== 'number' ||
+        !Number.isFinite(result.score) ||
+        result.score < 0 ||
+        result.score > 1e15)
+    )
+      return false;
+    if (
+      duration !== undefined &&
+      (typeof duration !== 'number' ||
+        !Number.isFinite(duration) ||
+        duration <= 0 ||
+        duration > 1e15)
+    )
+      return false;
+    if (
+      result.daily &&
+      (!validDay(result.daily.date) ||
+        !validChallenge(result.daily.challengeId))
+    )
+      return false;
+    if (result.daily && (result.outcome === 'loss' || result.startedOnly))
+      return false;
+    return recordSession(token, {
+      ...result,
+      milliseconds: result.outcome === 'loss' ? undefined : duration,
+      win: result.outcome ? result.outcome === 'win' : result.win,
+    });
+  } catch {
+    return false;
+  }
+}
+function recordSession(
+  token: ArcadeSessionToken,
+  result: ArcadeSessionResult,
 ): boolean {
   if (
     !PROGRESS_GAMES.some((g) => g.id === token.gameId) ||
@@ -527,7 +656,12 @@ export function recordArcadeSession(
     c.sessions = unionRanges(c.sessions, [[token.sequence, token.sequence]]);
   if (!result.startedOnly && result.win)
     c.wins = unionRanges(c.wins, [[token.sequence, token.sequence]]);
-  const best = (state.bests[token.gameId] ??= {});
+  const best =
+    result.mode || result.difficulty
+      ? ((state.scopedBests ??= {})[
+          `${token.gameId}:${result.mode ?? 'default'}:${result.difficulty ?? 'default'}`
+        ] ??= {})
+      : (state.bests[token.gameId] ??= {});
   if (
     result.score !== undefined &&
     Number.isFinite(result.score) &&
@@ -547,12 +681,57 @@ export function recordArcadeSession(
   state.firstSeen = state.firstSeen < day ? state.firstSeen : day;
   state.lastSeen = state.lastSeen > day ? state.lastSeen : day;
   state.recent[token.gameId] = Date.now();
-  return saveProgress(state);
+  if (result.daily)
+    state.daily = union(state.daily, [`${token.gameId}:${result.daily.date}`]);
+  const saved = saveProgress(state);
+  if (saved && result.daily) projectDaily(token.gameId, result.daily.date);
+  return saved;
 }
-export function recordDailyCompletion(slug: string, day: string): boolean {
-  const game = progressGame(slug);
-  if (!game || !validDay(day)) return false;
-  const state = readProgress();
-  state.daily = union(state.daily, [`${game.id}:${day}`]);
-  return saveProgress(state);
+const validChallenge = (value: unknown) =>
+  value === undefined ||
+  (typeof value === 'string' && /^[a-zA-Z0-9_.-]{1,80}$/.test(value));
+/** The date is the stable daily identity: replay/challenge aliases never award twice. */
+export function recordDailyCompletion(report: ArcadeDailyReport): boolean;
+export function recordDailyCompletion(slug: string, day: string): boolean;
+export function recordDailyCompletion(
+  input: string | ArcadeDailyReport,
+  day?: string,
+): boolean {
+  try {
+    const game = reportingGame(
+      typeof input === 'string' ? input : input?.gameId,
+    );
+    const date = typeof input === 'string' ? day : input?.date;
+    if (
+      !game ||
+      !validDay(date ?? null) ||
+      (typeof input === 'object' && !validChallenge(input.challengeId))
+    )
+      return false;
+    const state = readProgress();
+    state.daily = union(state.daily, [`${game.id}:${date}`]);
+    const saved = saveProgress(state);
+    if (saved) projectDaily(game.id, date!);
+    return saved;
+  } catch {
+    return false;
+  }
+}
+function projectDaily(gameId: number, day: string) {
+  const game = PROGRESS_GAMES.find((g) => g.id === gameId);
+  if (!game || !['word-loom', 'nonogram'].includes(game.slug)) return;
+  try {
+    const completed = union(readDaily(localStorage), [`${game.slug}:${day}`])
+      .sort((a, b) =>
+        a.slice(-10) < b.slice(-10) ? -1 : a.slice(-10) > b.slice(-10) ? 1 : 0,
+      )
+      .slice(-800);
+    localStorage.setItem(
+      'nocharge-arcade-daily-v1',
+      JSON.stringify({ version: 1, completed }),
+    );
+    window.dispatchEvent(new Event('nocharge:daily-change'));
+  } catch {
+    /* Optional legacy projection never breaks gameplay. */
+  }
 }

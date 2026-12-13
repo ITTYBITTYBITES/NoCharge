@@ -40,3 +40,30 @@ A future `RTCDataChannel` adapter can exchange the same schema snapshots and inv
 Production build generated 751 localized indexable URLs. The new browser suite passed with reduced-motion enabled at 320px and 1440px; the existing daily solve suite also verified a real completed session reaches progression storage. Analytics/consent unit checks passed against 780 prerendered HTML files. The new unit suite additionally covers unknown/corrupt schema preservation, blocked writes, legacy daily union, start-only events and repeated outcome deduplication. These are automated checks, not certification.
 
 Full `test:content` passed after updating the route ledger and detail-only test selectors for the two new metadata pages: 402 published entries, 751 canonical URLs, 728 base prerender routes, zero internal 404s, H5 disabled-no-op lifecycle checks and bundle budgets. Existing Arcade audit browser checks passed across 32 games / 96 viewport visits. The batch-one browser suite passed 16 visits including complete Mancala/Slitherlink outcomes, restarts, contrast and fullscreen. The CI inventory contract includes the new tests in both the local full suite and parallel CI groups. Full seasonal/accessibility matrices remain CI work; no comprehensive compliance claim is made.
+
+## Outcome reporting API and game wiring follow-up
+
+```ts
+// One token per real run. Keep it for duplicate completion callbacks.
+const session = beginArcadeSession('word-loom');
+recordArcadeSession({
+  session,
+  gameId: 'word-loom', // append-only numeric ID also accepted
+  outcome: 'win', // 'complete' for non-win completion, or 'loss'
+  durationMs: 42000,
+  mode: 'daily',
+  daily: { date: '2026-12-09', challengeId: 'dated-word' },
+});
+// Standalone daily metadata, e.g. existing daily-history flows:
+recordDailyCompletion({ gameId: 'nonogram', date: '2026-12-09' });
+```
+
+`recordArcadeSession(token, result)` and `recordDailyCompletion(slug, date)` remain compatible. The helpers return `false`, never throw, for unknown/non-Arcade game IDs, malformed payloads, mismatched tokens, invalid metrics/scopes, or failed persistence. A failed outcome cannot award a daily completion or fastest successful time. Start-only callbacks never count as finished sessions. Challenge identifiers are validated metadata; the canonical daily identity is still game/date, so replaying under another identifier cannot award duplicate daily XP.
+
+The game-side `useProgressRuntime` is separate from the unchanged H5 runtime/provider. It stages optional metrics, records one combined outcome at the existing natural exit point, and passes the original lifecycle event through unchanged. It excludes runtime pauses from elapsed win time. Generic win/complete/loss reporting covers all 32 Arcade games through their shared wrappers. Sum Sprint, 2048, Simon and the relevant Phase4C score games supply real score metrics; other games are not assigned invented scores. Word Loom separates practice/daily PBs; grid sizes and spatial puzzle levels get scoped PBs where supplied. Scoped score maxima/time minima are saved, displayed and synced independently, never compared across supplied modes/difficulties. Older schema-1 links remain readable; the optional thirteenth compact tuple field carries scoped PBs.
+
+Simon intermediate sequence boundaries do not finish a run or award a win. Continuing preserves its original session token and active clock; reset/restart creates a fresh token. Actual run completion or loss reports its completed-round score. Existing Tic Tac Toe round endings still count as completed games. Existing daily-history behavior remains; progression can project successful Word Loom/Nonogram daily reports back into the legacy daily shelf without recursive reporting.
+
+The first PR CI run completed with two failures: a spatial browser test used an ambiguous global status selector after the new polite toast was added, and the seasonal matrix found insufficient dark-palette contrast on unstyled Trophy Case/sync buttons. The selector now targets the game's own status; the buttons use the existing themed action styles. No accessibility threshold was lowered. A local smoke test passed 56 representative visits before this follow-up. Extended tests exercise actual Simon continuation/loss, Sum Sprint scores and lower-score preservation, real daily Word Loom **and Nonogram** solves, mode-scoped PBs and codec compatibility, malformed inputs, blocked-storage gameplay/restart, and the previously failing seasonal contrasts.
+
+Follow-up local verification passed: production build; full `test:content`; progression units; progression/daily browsers (including real Nonogram solve); spatial, batch-one and 32-game audit browsers; broader content browser (244 visits, 107 interactions, 76 pass-and-play layout assertions); analytics and CI inventory contracts; and the 56-visit release smoke. The H5 provider remains byte-for-byte unchanged from the branch base. Previously failing seasonal palettes are checked explicitly in the progression browser suite; the complete remote matrix must still pass before merge.

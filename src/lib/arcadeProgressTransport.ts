@@ -95,10 +95,15 @@ function compact(state: ArcadeProgress): unknown[] {
     Object.entries(state.recent).map(([id, at]) => [Number(id), at]),
     state.activityDays,
     state.pinned,
+    ...(state.scopedBests ? [state.scopedBests] : []),
   ];
 }
 function expand(value: unknown): ArcadeProgress {
-  if (!Array.isArray(value) || value.length !== 12 || value[0] !== 1)
+  if (
+    !Array.isArray(value) ||
+    ![12, 13].includes(value.length) ||
+    value[0] !== 1
+  )
     throw Error('Unsupported sync envelope.');
   const [
     version,
@@ -113,6 +118,7 @@ function expand(value: unknown): ArcadeProgress {
     recent,
     activityDays,
     pinned,
+    scopedBests,
   ] = value;
   const result = {
     version,
@@ -147,6 +153,7 @@ function expand(value: unknown): ArcadeProgress {
         ],
       ),
     ),
+    ...(scopedBests ? { scopedBests } : {}),
     recent: Object.fromEntries(recent),
     activityDays,
     pinned,

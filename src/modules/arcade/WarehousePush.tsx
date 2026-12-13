@@ -14,7 +14,7 @@ export default function WarehousePush() {
   const [state, dispatch] = useReducer(reducer, 0, initial);
   const resetBoard = useCallback(() => dispatch({ type: 'level', level: 0 }), []);
   const solved = warehouseWon(warehouseLevels[state.level], state.board);
-  const game = useSpatialPuzzleRuntime(solved, resetBoard);
+  const game = useSpatialPuzzleRuntime(solved, resetBoard, 'win', `level-${state.level + 1}`);
   const move = (direction: Direction) => { if (game.pausedRef.current || solved) return; game.begin(); dispatch({ type: 'move', direction }); };
   const keys: Record<string, Direction> = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left' };
   return <div className="interactive-module game-module spatial-game" data-game-state={game.state} data-spatial-game="warehouse">

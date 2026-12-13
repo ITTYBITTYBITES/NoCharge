@@ -6,6 +6,7 @@ import {
   beginArcadeSession,
   recordArcadeSession,
   type ArcadeSessionToken,
+  type ArcadeSessionResult,
 } from '../../lib/arcadeProgression';
 /** Progress reporting wraps game actions, not the disabled advertising hooks. */
 export function useArcadeGameRuntime(
@@ -13,17 +14,28 @@ export function useArcadeGameRuntime(
     ArcadeGameRuntime,
     'init' | 'start' | 'pause' | 'resume' | 'destroy'
   >,
+  options: {
+    intermediateRounds?: boolean;
+    continueSession?: () => boolean;
+  } = {},
 ) {
   const { pathname } = useLocation();
   const slug = pathname.split('/').filter(Boolean).at(-1) ?? '';
   const clock = useRef({ started: 0, pausedAt: 0, pausedMs: 0 });
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
+  const pending = useRef<ArcadeSessionResult>({});
   const token = useRef<ArcadeSessionToken | null>(null);
   const actionsRef = useRef(actions);
   actionsRef.current = actions;
   const start = useCallback(() => {
+    const continuation = optionsRef.current.continueSession?.() ?? false;
     actionsRef.current.start();
-    clock.current = { started: performance.now(), pausedAt: 0, pausedMs: 0 };
-    token.current = beginArcadeSession(slug);
+    if (!continuation) {
+      clock.current = { started: performance.now(), pausedAt: 0, pausedMs: 0 };
+      token.current = beginArcadeSession(slug);
+      pending.current = {};
+    }
   }, [slug]);
   const runtime = useExistingRuntime({
     ...actions,
@@ -54,28 +66,43 @@ export function useArcadeGameRuntime(
       ...runtime,
       onGameOver: (event: Parameters<ArcadeGameRuntime['onGameOver']>[0]) => {
         if (token.current)
-          recordArcadeSession(token.current, {
-            win: event.outcome === 'win',
+          recordArcadeSession({
+            session: token.current,
+            gameId: slug,
+            ...pending.current,
+            outcome: event.outcome === 'draw' ? 'complete' : event.outcome,
             ...(event.outcome === 'win' ? { milliseconds: elapsed() } : {}),
           });
+
         return runtime.onGameOver(event);
       },
       onRoundEnd: (event: Parameters<ArcadeGameRuntime['onRoundEnd']>[0]) => {
-        if (token.current)
-          recordArcadeSession(token.current, {
-            win: event.outcome === 'win',
+        if (token.current && !options.intermediateRounds)
+          recordArcadeSession({
+            session: token.current,
+            gameId: slug,
+            ...pending.current,
+            outcome: event.outcome === 'draw' ? 'complete' : event.outcome,
             ...(event.outcome === 'win' ? { milliseconds: elapsed() } : {}),
           });
+
         return runtime.onRoundEnd(event);
       },
-      reportPersonalBest: (result: {
-        score?: number;
-        milliseconds?: number;
-      }) => {
-        if (token.current)
-          recordArcadeSession(token.current, { ...result, startedOnly: true });
+      // Stage game-specific metrics; the natural exit persists all progress in one call.
+      reportPersonalBest: (
+        result: Pick<
+          ArcadeSessionResult,
+          | 'score'
+          | 'milliseconds'
+          | 'durationMs'
+          | 'mode'
+          | 'difficulty'
+          | 'daily'
+        >,
+      ) => {
+        pending.current = { ...pending.current, ...result };
       },
     }),
-    [runtime],
+    [runtime, slug, options.intermediateRounds],
   );
 }

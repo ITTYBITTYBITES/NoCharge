@@ -266,7 +266,7 @@ export default function SimonSequence() {
     pause,
     resume,
     destroy,
-  });
+  }, { intermediateRounds: true, continueSession: () => runStateRef.current === 'round-end' });
 
   useEffect(() => {
     if (!pendingBreak) return;
@@ -274,9 +274,10 @@ export default function SimonSequence() {
     if (dispatchedBreak.current === key) return;
     dispatchedBreak.current = key;
     setPendingBreak(null);
+    runtime.reportPersonalBest({score: bestRound});
     if (pendingBreak.point === 'round-end') void runtime.onRoundEnd(pendingBreak);
     else void runtime.onGameOver(pendingBreak);
-  }, [pendingBreak, runtime]);
+  }, [pendingBreak, runtime, bestRound]);
 
   const selectPad = useCallback((padId: SimonPadId) => {
     if (pausedRef.current || runStateRef.current !== 'input') return;

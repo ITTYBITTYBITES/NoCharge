@@ -95,8 +95,9 @@ export default function WordLoom() {
     reported.current = true;
     const completed = pendingBreak;
     setPendingBreak(null);
+    runtime.reportPersonalBest({mode, ...(completed.outcome==='win' && dailyDay.current ? {daily:{date:dailyDay.current}} : {})});
     void runtime.onGameOver({ round: completed.round, outcome: completed.outcome });
-  }, [pendingBreak, runtime]);
+  }, [pendingBreak, runtime, mode]);
 
   const submitGuess = (event?: FormEvent<HTMLFormElement>) => {
     event?.preventDefault();

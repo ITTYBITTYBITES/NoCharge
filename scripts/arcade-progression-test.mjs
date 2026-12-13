@@ -144,6 +144,72 @@ try {
       JSON.stringify({ version: 1, completed: ['nonogram:2025-01-01'] }),
     );
     assert.equal(p.stats(p.readProgress()).daily, 2);
+    const newToken = p.beginArcadeSession('word-loom');
+    const report = {
+      gameId: 'word-loom',
+      session: newToken,
+      outcome: 'win',
+      score: 80,
+      durationMs: 1200,
+      mode: 'daily',
+      difficulty: 'normal',
+      daily: { date: '2026-12-08', challengeId: 'dated-puzzle' },
+    };
+    assert.ok(p.recordArcadeSession(report));
+    assert.ok(
+      p.recordArcadeSession({ ...report, score: 70, durationMs: 1800 }),
+    );
+    let updated = p.readProgress();
+    const scope = `${newToken.gameId}:daily:normal`;
+    assert.equal(updated.scopedBests[scope].score, 80);
+    assert.equal(updated.scopedBests[scope].milliseconds, 1200);
+    assert.equal(p.gameCounts(updated, newToken.gameId).sessions, 2);
+    assert.ok(updated.badges.includes(0));
+    assert.ok(updated.tiers[newToken.gameId] >= 1);
+    assert.ok(p.xp(updated) > 0);
+    assert.ok(
+      JSON.parse(data.get('nocharge-arcade-daily-v1')).completed.includes(
+        'word-loom:2026-12-08',
+      ),
+    );
+    assert.ok(
+      p.recordArcadeSession({ ...report, mode: 'practice', durationMs: 600 }),
+    );
+    assert.equal(p.readProgress().scopedBests[scope].milliseconds, 1200);
+    const restored = await t.decodeArcadeProgress(
+      await t.encodeArcadeProgress(updated),
+    );
+    assert.deepEqual(restored.scopedBests, updated.scopedBests);
+    assert.deepEqual(
+      p.mergeArcadeProgress(updated, restored).scopedBests,
+      updated.scopedBests,
+    );
+    for (const malformed of [
+      null,
+      {},
+      { gameId: 'barn-road-chronicles', session: newToken, outcome: 'win' },
+      { ...report, durationMs: NaN },
+      { ...report, score: Infinity },
+      { ...report, outcome: 'bogus' },
+      { ...report, mode: 'bad:scope' },
+      { ...report, session: null },
+    ])
+      assert.equal(p.recordArcadeSession(malformed), false);
+    assert.equal(p.recordDailyCompletion(null), false);
+    assert.equal(
+      p.recordDailyCompletion({
+        gameId: 'barn-road-chronicles',
+        date: '2026-12-09',
+      }),
+      false,
+    );
+    assert.ok(
+      p.recordDailyCompletion({
+        gameId: 'nonogram',
+        date: '2026-12-07',
+        challengeId: 'daily-grid',
+      }),
+    );
     data.set(p.PROGRESS_KEY, '{"version":99}');
     assert.equal(p.saveProgress(a), false);
     assert.equal(data.get(p.PROGRESS_KEY), '{"version":99}');

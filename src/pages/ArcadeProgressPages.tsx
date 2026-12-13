@@ -101,6 +101,7 @@ export function ArcadeTrophyPage() {
         {['In Progress', 'Unlocked', 'Game Mastery', 'Daily & Seasonal'].map(
           (f) => (
             <button
+              className="button button--primary"
               type="button"
               key={f}
               aria-pressed={filter === f}
@@ -146,6 +147,19 @@ export function ArcadeTrophyPage() {
                   ` · Best score ${state.bests[g.id].score}`}
                 {state.bests[g.id]?.milliseconds !== undefined &&
                   ` · Best time ${(state.bests[g.id].milliseconds! / 1000).toFixed(1)} seconds`}
+                {Object.entries(state.scopedBests ?? {})
+                  .filter(([key]) => key.startsWith(`${g.id}:`))
+                  .map(([key, best]) => (
+                    <p key={key}>
+                      {key.split(':').slice(1).join(' / ')}
+                      {best.score !== undefined
+                        ? ` · Best score ${best.score}`
+                        : ''}
+                      {best.milliseconds !== undefined
+                        ? ` · Best time ${(best.milliseconds / 1000).toFixed(1)} seconds`
+                        : ''}
+                    </p>
+                  ))}
               </li>
             ))}
           </ul>
@@ -168,6 +182,7 @@ export function ArcadeTrophyPage() {
                 <p>{b.criteria}</p>
                 {state.badges.includes(b.id) && (
                   <button
+                    className="button button--primary"
                     type="button"
                     aria-pressed={state.pinned.includes(b.id)}
                     onClick={() => {
@@ -239,6 +254,7 @@ export function ArcadeSyncPage() {
       <section>
         <h2>Export this browser</h2>
         <button
+          className="button button--primary"
           type="button"
           disabled={!state}
           onClick={async () => {
@@ -268,6 +284,7 @@ export function ArcadeSyncPage() {
               <textarea readOnly value={link} rows={3} />
             </label>
             <button
+              className="button button--primary"
               type="button"
               onClick={() => {
                 void navigator.clipboard.writeText(link).then(
@@ -297,6 +314,7 @@ export function ArcadeSyncPage() {
           </>
         )}
         <button
+          className="button button--primary"
           type="button"
           disabled={!state}
           onClick={() => {
@@ -325,7 +343,11 @@ export function ArcadeSyncPage() {
             rows={4}
           />
         </label>
-        <button type="button" onClick={() => void preview(input)}>
+        <button
+          className="button button--primary"
+          type="button"
+          onClick={() => void preview(input)}
+        >
           Preview backup
         </button>
         <label>
@@ -361,6 +383,7 @@ export function ArcadeSyncPage() {
             not verify scores or other players’ identities.
           </p>
           <button
+            className="button button--primary"
             type="button"
             onClick={() => {
               if (saveProgress(mergeArcadeProgress(readProgress(), pending))) {
@@ -373,6 +396,7 @@ export function ArcadeSyncPage() {
             Confirm merge into this browser
           </button>
           <button
+            className="button button--primary"
             type="button"
             onClick={() => {
               setPending(null);

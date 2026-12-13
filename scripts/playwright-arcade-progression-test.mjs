@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
+import { visibleTextContrast } from './visible-text-contrast.mjs';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { stubGa4Network } from './ga4-route-stub.mjs';
 const server = await preview({
@@ -97,9 +98,143 @@ try {
       .waitFor();
     await context.close();
   }
+  const context = await browser.newContext();
+  await stubAdsterraNetwork(context);
+  await stubGa4Network(context);
+  const page = await context.newPage();
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(origin + '/arcade/simon/');
+  await page.getByLabel('Calm cues').check();
+  await page.getByRole('button', { name: 'Begin run', exact: true }).click();
+  const cue = page.locator('.arcade-simon__pad[data-active="true"]');
+  await cue.waitFor();
+  const pad = await cue.getAttribute('data-pad');
+  await page.waitForFunction(
+    () =>
+      document.querySelector('.arcade-simon')?.dataset.gameState === 'input',
+  );
+  await page.locator(`.arcade-simon__pad[data-pad="${pad}"]`).click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector('.arcade-simon')?.dataset.gameState ===
+      'round-end',
+  );
+  const counts = () =>
+    page.evaluate(() =>
+      Object.values(
+        JSON.parse(localStorage.getItem('nocharge-arcade-progression-v1'))
+          .actors,
+      )
+        .flatMap((g) => g[2]?.sessions ?? [])
+        .reduce((n, [a, b]) => n + b - a + 1, 0),
+    );
+  assert.equal(
+    await counts(),
+    0,
+    'an intermediate Simon round is not a completed run',
+  );
+  await page
+    .getByRole('button', { name: 'Next sequence', exact: true })
+    .click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector('.arcade-simon')?.dataset.gameState === 'input',
+  );
+  const wrong = await page
+    .locator('.arcade-simon__pad')
+    .evaluateAll(
+      (pads, first) => pads.find((p) => p.dataset.pad !== first).dataset.pad,
+      pad,
+    );
+  await page.locator(`.arcade-simon__pad[data-pad="${wrong}"]`).click();
+  await page.waitForFunction(
+    () =>
+      document.querySelector('.arcade-simon')?.dataset.gameState ===
+      'game-over',
+  );
+  assert.equal(await counts(), 1);
+  const simon = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem('nocharge-arcade-progression-v1')),
+  );
+  assert.equal(simon.bests[2].score, 1);
+  assert.ok(
+    !simon.bests[2].milliseconds,
+    'losses do not set fastest successful time',
+  );
+  await page.goto(origin + '/arcade/sum-sprint/');
+  await page.clock.install();
+  await page.locator('.module-actions .button--primary').click();
+  for (let i = 0; i < 3; i++)
+    await page.locator('.answer-choice[data-correct="true"]').click();
+  await page.clock.runFor(61000);
+  await page.waitForFunction(
+    () =>
+      JSON.parse(localStorage.getItem('nocharge-arcade-progression-v1'))
+        ?.bests[1]?.score === 3,
+  );
+  await page.locator('.module-actions .button--primary').click();
+  await page.locator('.answer-choice[data-correct="true"]').click();
+  await page.clock.runFor(61000);
+  assert.equal(
+    await page.evaluate(
+      () =>
+        JSON.parse(localStorage.getItem('nocharge-arcade-progression-v1'))
+          .bests[1].score,
+    ),
+    3,
+    'a lower score never overwrites the personal best',
+  );
+  await context.close();
+  for (const theme of ['light', 'dark']) {
+    const contrastContext = await browser.newContext({
+      reducedMotion: 'reduce',
+    });
+    await stubAdsterraNetwork(contrastContext);
+    await stubGa4Network(contrastContext);
+    await contrastContext.addInitScript(
+      (theme) => localStorage.setItem('nocharge-theme', theme),
+      theme,
+    );
+    const contrastPage = await contrastContext.newPage();
+    for (const event of ['memorial-day', 'labor-day', 'thanksgiving'])
+      for (const route of ['/arcade/trophies/', '/arcade/sync/']) {
+        await contrastPage.goto(origin + route + '?previewEvent=' + event);
+        await contrastPage.getByRole('button').last().waitFor();
+        assert.deepEqual(
+          await contrastPage.evaluate(visibleTextContrast),
+          [],
+          `${theme} ${event} ${route} text contrast`,
+        );
+      }
+    await contrastContext.close();
+  }
+  const blocked = await browser.newContext();
+  await stubAdsterraNetwork(blocked);
+  await stubGa4Network(blocked);
+  await blocked.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new DOMException('Blocked', 'SecurityError');
+    };
+  });
+  const blockedPage = await blocked.newPage();
+  blockedPage.on('pageerror', (e) => errors.push(e.message));
+  await blockedPage.goto(origin + '/arcade/sum-sprint/');
+  await blockedPage.clock.install();
+  await blockedPage.locator('.module-actions .button--primary').click();
+  await blockedPage.locator('.answer-choice[data-correct="true"]').click();
+  await blockedPage.clock.runFor(61000);
+  await blockedPage
+    .getByRole('button', { name: 'Play again', exact: true })
+    .click();
+  assert.equal(
+    await blockedPage.locator('.answer-choice:enabled').count(),
+    4,
+    'blocked progress storage leaves restart and input intact',
+  );
+  await blocked.close();
   assert.deepEqual(errors, []);
   console.log(
-    'PASS Trophy Case 32 games, real QR/link, preview without writes, keyboard confirmation, hash cancel, invalid schema, reduced-motion 320/1440 reflow, no browser errors',
+    'PASS Trophy Case 32 games, real QR/link, preview without writes, keyboard confirmation, hash cancel, invalid schema, reduced-motion 320/1440 reflow, no browser errors; real Simon/Sum Sprint reporting, seasonal contrast and blocked-storage restart',
   );
 } finally {
   await browser.close();
