@@ -34,7 +34,7 @@ export default function GameFinder() {
 
   return (
     <div className="interactive-module phase3b-tool">
-      <p className="phase3b-tool__intro">Choose any combination of answers. The tool intersects the selected constraints against the currently published V2 catalog and orders matches by title, not by a recommendation score.</p>
+      <p className="phase3b-tool__intro">Choose any combination of answers. The tool intersects the selected constraints against the curated Pattern Pairs and Sum Sprint subset and orders matches by title, not by a recommendation score.</p>
       <div className="phase3b-tool__results">
         {groups.map((group) => (
           <fieldset className="phase3b-tool__card" key={group.key}>

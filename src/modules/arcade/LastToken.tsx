@@ -99,7 +99,7 @@ export default function LastToken() {
     <div className="interactive-module game-module arcade-pass-and-play arcade-last-token" data-game-state={paused ? 'paused' : winner ? 'game-over' : started ? 'playing' : 'idle'}>
       <div className="module-scoreboard" aria-label={t('lt.hudLabel')}>
         <div><span>{t('lt.tokensLeft')}</span><output aria-label={t('lt.tokensRemaining')}>{pile}</output></div>
-        <div><span>{t('lt.turn')}</span><output aria-label={t('lt.currentPlayer')}>{started && !winner ? t('lt.player', { player }) : '—'}</output></div>
+        <div><span>{t('lt.currentPlayer')}</span><output aria-label={t('lt.currentPlayer')}>{started && !winner ? t('lt.player', { player }) : '—'}</output></div>
         <div><span>{t('lt.lastToken')}</span><output>{t('lt.lose')}</output></div>
       </div>
       <p className="module-live-status" role="status" aria-live="polite">{paused ? t('lt.paused') : message}</p>

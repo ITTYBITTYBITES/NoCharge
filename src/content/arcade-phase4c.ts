@@ -110,7 +110,7 @@ function makeEntry(spec: Phase4cEditorialSpec): ArcadeItem {
 export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   makeEntry({
     id: 'arcade-beacon-lattice', slug: 'beacon-lattice', title: 'Beacon Lattice', moduleId: 'beacon-lattice', component: 'BeaconLattice',
-    category: 'Spatial puzzle', tags: ['logic', 'spatial', 'grid', 'puzzle'],
+    category: 'Spatial puzzle', tags: ['logic', 'spatial', 'grid', 'puzzle', 'single player', 'untimed', 'single session'],
     summary: 'Fit five distinct pentomino beacons across a five-by-five map. Rotate and position each piece so every square is covered exactly once without overlap.',
     seoDescription: 'Play Beacon Lattice, a clean-room spatial puzzle with five distinct rotatable pentominoes, a five-by-five coverage board, deterministic reset, and labeled touch-friendly controls.',
     instructions: 'Choose one of five distinct five-cell beacon shapes, rotate it, and select an anchor square. Place every piece so each location on the five-by-five lattice is covered exactly once. Invalid overlaps or out-of-bounds placements are rejected.',
@@ -136,7 +136,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-checkers', slug: 'checkers', title: 'Checkers', moduleId: 'checkers', component: 'Checkers',
-    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play'],
+    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play', 'untimed', 'single session'],
     summary: 'Play English draughts on an eight-by-eight board. Move diagonally, capture with mandatory jumps, crown kings, and follow the live turn status for direct pass-and-play.',
     seoDescription: 'Play Checkers in your browser with mandatory jumps, king promotion, legal-move highlights, direct pass-and-play turns, and local seeded reset.',
     instructions: 'Red and black alternate moving one piece diagonally forward. A jump over an opponent is compulsory whenever a capture is available, and a jumping piece continues while another capture remains. Reach the far row to become a king; crowning ends that turn.',
@@ -162,7 +162,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-color-flip', slug: 'color-flip', title: 'Color Flip', moduleId: 'color-flip', component: 'ColorFlip',
-    category: 'Color & pattern', tags: ['color', 'pattern', 'attention', 'quick play'],
+    category: 'Color & pattern', tags: ['color', 'pattern', 'attention', 'quick play', 'single player', 'untimed', 'single session'],
     summary: 'Follow a visible trail of color targets by choosing swatches in order. Trail and cycling modes offer deliberate, readable play without a countdown.',
     seoDescription: 'Try Color Flip, a local color-pattern challenge with a ten-step target trail, optional palette rotation, labeled swatches, and no timer.',
     instructions: 'Read the next named color in the trail, select its swatch, and lock the choice to advance. Choose Trail session for a fixed palette or Color cycle to rotate the active swatch after each step.',
@@ -188,7 +188,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-dots-and-boxes', slug: 'dots-and-boxes', title: 'Dots & Boxes', moduleId: 'dots-and-boxes', component: 'DotsAndBoxes',
-    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play'],
+    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play', 'untimed', 'single session'],
     summary: 'Take turns drawing edges between dots on a four-by-four box board. Complete a square to claim it and keep the turn; the most boxes wins.',
     seoDescription: 'Play Dots & Boxes locally with 40 labeled edge controls, box counts, extra turns for completed squares, and direct two-player turns.',
     instructions: 'Players alternate drawing one undrawn horizontal or vertical edge. Completing the fourth side of a square claims that box and grants another edge; otherwise the live status immediately names the next player.',
@@ -214,7 +214,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-freecell', slug: 'freecell', title: 'FreeCell', moduleId: 'freecell', component: 'FreeCell',
-    category: 'Solitaire', tags: ['cards', 'solitaire', 'planning', 'strategy'],
+    category: 'Solitaire', tags: ['cards', 'solitaire', 'planning', 'strategy', 'single player', 'untimed', 'single session'],
     summary: 'Arrange a full deck into four suit foundations. Use four temporary free cells and alternating-color tableau runs to uncover the cards you need.',
     seoDescription: 'Play FreeCell Solitaire with a deterministic 52-card deal, four free cells, eight tableau columns, legal supermove capacity checks, and local reset.',
     instructions: 'Move cards between the eight tableau columns, four free cells, and four foundations. Build descending alternating-color runs in the tableau and move each suit upward from Ace to King.',
@@ -240,7 +240,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-gomoku', slug: 'gomoku', title: 'Gomoku', moduleId: 'gomoku', component: 'Gomoku',
-    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play'],
+    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play', 'untimed', 'single session'],
     summary: 'Place alternating black and white stones on a 15-by-15 grid. Connect five or more in a straight horizontal, vertical, or diagonal line to win.',
     seoDescription: 'Play Gomoku on a local 15-by-15 board with row and column selectors, touch-friendly placement, direct player turns, and deterministic reset.',
     instructions: 'Players alternate placing one stone on any empty intersection. The first player to create a continuous line of five or more stones horizontally, vertically, or diagonally wins.',
@@ -266,7 +266,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-klondike', slug: 'klondike', title: 'Klondike', moduleId: 'klondike', component: 'Klondike',
-    category: 'Solitaire', tags: ['cards', 'solitaire', 'planning', 'classic'],
+    category: 'Solitaire', tags: ['cards', 'solitaire', 'planning', 'classic', 'single player', 'untimed', 'single session'],
     summary: 'Play a local Klondike solitaire deal with a stock, waste, seven tableau columns, and four foundations. Build alternating-color runs and reveal hidden cards.',
     seoDescription: 'Play Klondike Solitaire with a seeded 52-card deal, draw-one or draw-three stock, seven tableau columns, suit foundations, and keyboard-friendly card controls.',
     instructions: 'Move face-up cards between tableau columns, turn over newly exposed cards, draw from the stock, and build foundations from Ace to King by suit. Tableau runs descend in alternating colors.',
@@ -292,7 +292,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-memory-match', slug: 'memory-match', title: 'Memory Match', moduleId: 'memory-match', component: 'MemoryMatch',
-    category: 'Memory puzzle', tags: ['memory', 'matching', 'focus', 'quick play'],
+    category: 'Memory puzzle', tags: ['memory', 'matching', 'focus', 'quick play', 'single player', 'untimed', 'single session'],
     summary: 'Reveal two cards at a time and match eight symbol pairs on a four-by-four board. Mismatches stay visible briefly, then turn over for another try.',
     seoDescription: 'Play Memory Match, a local four-by-four matching game with eight symbol pairs, a deterministic shuffle, a readable mismatch pause, and no countdown.',
     instructions: 'Choose two covered cards per turn. Matching symbols remain visible; a mismatch is shown briefly before both cards turn down. Clear all eight pairs while tracking your attempts.',
@@ -318,7 +318,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-minesweeper', slug: 'minesweeper', title: 'Minesweeper', moduleId: 'minesweeper', component: 'Minesweeper',
-    category: 'Logic puzzle', tags: ['logic', 'deduction', 'grid', 'puzzle'],
+    category: 'Logic puzzle', tags: ['logic', 'deduction', 'grid', 'puzzle', 'single player', 'untimed', 'single session'],
     summary: 'Open safe squares on a nine-by-nine minefield and use neighboring counts to reason about hidden mines. The first revealed square is always safe.',
     seoDescription: 'Play Minesweeper in your browser with a deterministic ten-mine board, first-click safety, optional flags, neighboring counts, and touch-friendly reveal mode.',
     instructions: 'Reveal covered cells without opening a mine. Each number reports how many mines touch that cell, including diagonals. Optional flags mark suspected locations; open every safe cell to clear the field.',
@@ -344,7 +344,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-mini-sudoku', slug: 'mini-sudoku', title: 'Mini Sudoku', moduleId: 'mini-sudoku', component: 'MiniSudoku',
-    category: 'Number puzzle', tags: ['sudoku', 'numbers', 'logic', 'puzzle'],
+    category: 'Number puzzle', tags: ['sudoku', 'numbers', 'logic', 'puzzle', 'single player', 'untimed', 'single session'],
     summary: 'Solve a compact six-by-six Sudoku with two-by-three boxes. Fill each row, column, and box with digits one through six without repeating a value.',
     seoDescription: 'Play Mini Sudoku, a seeded six-by-six number puzzle with two-by-three boxes, fixed clues, duplicate-entry checks, and touch-friendly digit controls.',
     instructions: 'Select an empty cell and enter a digit from one through six. Each row, column, and two-by-three box must contain every digit once. Given clues cannot be changed.',
@@ -370,7 +370,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-nine-mens-morris', slug: 'nine-mens-morris', title: "Nine Men's Morris", moduleId: 'nine-mens-morris', component: 'NineMensMorris',
-    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play'],
+    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play', 'untimed', 'single session'],
     summary: 'Place nine stones each, form mills of three to remove an opposing stone, then move along connected points. A player with three stones may fly.',
     seoDescription: "Play Nine Men's Morris locally with 24 connected points, mill removals, movement and flying phases, direct turn changes, and touch-friendly controls.",
     instructions: 'Players alternate placing nine stones on empty points. Once all stones are placed, move one stone along a line to a connected empty point. A row of three forms a mill and lets you remove an unprotected opposing stone.',
@@ -396,7 +396,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-nonogram', slug: 'nonogram', title: 'Nonogram', moduleId: 'nonogram', component: 'Nonogram',
-    category: 'Logic puzzle', tags: ['logic', 'deduction', 'picture puzzle', 'grid'],
+    category: 'Logic puzzle', tags: ['logic', 'deduction', 'picture puzzle', 'grid', 'single player', 'untimed', 'local records'],
     summary: 'Use row and column run clues to uncover a small hidden picture. Mark cells filled or empty, or leave uncertain squares unknown as you reason.',
     seoDescription: 'Play Nonogram with five-by-five and ten-by-ten picture puzzles, explicit row and column clues, three-state cells, and touch-friendly controls.',
     instructions: 'Each clue lists consecutive filled-cell run lengths in order for one row or column. Choose Fill or Mark empty, then mark each cell; fill the complete picture without extra filled squares.',
@@ -422,7 +422,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-pass-the-picture', slug: 'pass-the-picture', title: 'Pass the Picture', moduleId: 'pass-the-picture', component: 'PassThePicture',
-    category: 'Creative play', tags: ['drawing', 'creative', 'pass and play', 'shared'],
+    category: 'Creative play', tags: ['drawing', 'creative', 'pass and play', 'shared', 'untimed', 'single session'],
     summary: 'Create a shared picture in eight turns. Each person adds a freehand line or a sample stroke, then passes the device to the next artist.',
     seoDescription: 'Make a shared local drawing in Pass the Picture with touch, mouse, or pen input, color choices, undo, SVG download, and direct artist turn changes.',
     instructions: 'Artists take turns adding a stroke to a shared canvas. Choose a color, draw with a pointer or touch, or add a sample line, then pass the screen along. Finish early or complete all eight passes.',
@@ -448,7 +448,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-reversi', slug: 'reversi', title: 'Reversi', moduleId: 'reversi', component: 'Reversi',
-    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play'],
+    category: 'Pass & Play strategy', tags: ['board game', 'strategy', 'two player', 'pass and play', 'untimed', 'single session'],
     summary: 'Place discs on an eight-by-eight board to bracket and flip opposing lines. The player with more discs wins when neither side can move.',
     seoDescription: 'Play Reversi locally with legal-move highlights, automatic pass handling, direct player turns, disc totals, and a deterministic opening board.',
     instructions: 'Place a disc on an empty square that brackets one or more opposing discs between the new disc and another of your color. Every bracketed line flips; if a player has no legal move, their turn is passed.',
@@ -474,7 +474,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-sudoku-9x9', slug: 'sudoku-9x9', title: 'Sudoku 9×9', moduleId: 'sudoku-9x9', component: 'Sudoku9x9',
-    category: 'Number puzzle', tags: ['sudoku', 'numbers', 'logic', 'puzzle'],
+    category: 'Number puzzle', tags: ['sudoku', 'numbers', 'logic', 'puzzle', 'single player', 'untimed', 'single session'],
     summary: 'Complete a standard nine-by-nine Sudoku. Fill each row, column, and three-by-three box with digits one through nine without repeating a value.',
     seoDescription: 'Play Sudoku 9×9 with a deterministic classic puzzle, locked givens, duplicate-entry validation, keyboard-accessible digit controls, and local reset.',
     instructions: 'Select an empty square and enter a digit from one through nine. Every row, column, and three-by-three box must contain each digit once. Given clues are locked.',
@@ -500,7 +500,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-tile-garden', slug: 'tile-garden', title: 'Tile Garden', moduleId: 'tile-garden', component: 'TileGarden',
-    category: 'Merge puzzle', tags: ['tiles', 'logic', 'merge', 'strategy'],
+    category: 'Merge puzzle', tags: ['tiles', 'logic', 'merge', 'strategy', 'single player', 'untimed', 'single session'],
     summary: 'Plant numbered seeds on an eight-by-eight garden. Matching two-by-two groups merge into a higher tier; grow a tier-five flower in the center.',
     seoDescription: 'Play Tile Garden, a local merge puzzle with seeded starter tiles, deterministic tier-one and tier-two seeds, a center-flower goal, and touch controls.',
     instructions: 'Choose an empty garden bed for the next seed. Four matching tiles that form a two-by-two square merge into one higher tier at the group’s first cell. Grow a tier-five flower in one of the four center beds.',
@@ -526,7 +526,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-word-search', slug: 'word-search', title: 'Word Search', moduleId: 'word-search', component: 'WordSearch',
-    category: 'Word puzzle', tags: ['words', 'search', 'letters', 'puzzle'],
+    category: 'Word puzzle', tags: ['words', 'search', 'letters', 'puzzle', 'single player', 'untimed', 'single session'],
     summary: 'Find four hidden words in an eight-by-eight letter grid. Select the first and last letter of each word in a straight horizontal, vertical, or diagonal line.',
     seoDescription: 'Play a local eight-by-eight Word Search with four seeded word placements, reverse-direction selection, a visible word list, and labeled touch controls.',
     instructions: 'Choose a word’s first and last letters in the grid. Hidden words run in straight horizontal, vertical, or diagonal lines and may read in either direction. Find all four listed words.',
@@ -552,7 +552,7 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
   }),
   makeEntry({
     id: 'arcade-word-tile-rush', slug: 'word-tile-rush', title: 'Word Tile Rush', moduleId: 'word-tile-rush', component: 'WordTileRush',
-    category: 'Word puzzle', tags: ['words', 'letters', 'quick play', 'spelling'],
+    category: 'Word puzzle', tags: ['words', 'letters', 'quick play', 'spelling', 'single player', 'timed', 'single session'],
     summary: 'Trace neighboring letters to form a local-list word before the 90-second clock runs out. Accepted words clear tiles, score points, and add a new row.',
     seoDescription: 'Play Word Tile Rush with a deterministic six-by-eight letter grid, neighboring-tile paths, a local word list, a pausable 90-second clock, and touch controls.',
     instructions: 'Select three or more adjacent letters without reusing a tile. Submit a word from the local word set to score its letter count; the remaining columns settle and a new row enters from the bottom.',

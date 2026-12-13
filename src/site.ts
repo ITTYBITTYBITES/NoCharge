@@ -1,6 +1,6 @@
 import { coosJointMerch } from './content/coosJointMerch';
 import { getPublishedPrintableTopics, getPrintableTopicPath } from './content/printableTopics';
-import { stripLocalePrefix, isPhase3LocalizedPath } from './i18n/config';
+import { LOCALES, stripLocalePrefix, isPhase3LocalizedPath } from './i18n/config';
 import {
   CONTENT_SECTIONS,
   contentRegistry,
@@ -218,7 +218,7 @@ export const sitePages = [
   {
     path: '/about/',
     title: 'About NoCharge',
-    seo: pageSEO('/about/', 'About NoCharge', 'Learn what NoCharge offers: browser games including a local HTML5 mystery, Android release showcases, local-first tools, and original guides.', true),
+    seo: pageSEO('/about/', 'About NoCharge', 'Meet NoCharge, operated by ITTYBITTYBITES: free browser games, practical tools, guides and Letter/A4 printables without required signup.', true),
   },
   {
     path: '/contact/',
@@ -723,10 +723,22 @@ export const contentAliasPages: PrerenderPage[] = contentAliases.map((alias) => 
   };
 });
 
+/** Interface-localized pages retain English body copy; make that scope explicit. */
+export function localizedPageSEO(base: PageSEO, locale: string, basePath: string): PageSEO {
+  const label = LOCALES.find(item => item.id === locale)?.label;
+  if (!label || locale === 'en') return base;
+  return {
+    ...base,
+    title: `${base.title} — ${label} interface`,
+    description: `${label} interface; page content in English. ${base.description}`,
+    canonical: new URL(`/${locale}${basePath === '/' ? '/' : basePath}`, SITE_URL).toString(),
+  };
+}
+
 export function getPageSEO(pathname: string): PageSEO {
   const { locale, basePath } = stripLocalePrefix(pathname);
   if (locale !== 'en' && isPhase3LocalizedPath(basePath)) {
-    return { ...getPageSEO(basePath), canonical: new URL(`/${locale}${basePath === '/' ? '/' : basePath}`, SITE_URL).toString() };
+    return localizedPageSEO(getPageSEO(basePath), locale, basePath);
   }
   const normalized = normalizePath(pathname);
   const staticPage = sitePages.find((page) => page.path === normalized);

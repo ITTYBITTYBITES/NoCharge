@@ -14,7 +14,9 @@ export const spatialArcadeEntries: readonly ArcadeItem[] = [
       "logic",
       "spatial reasoning",
       "untimed",
-      "puzzle"
+      "puzzle",
+      "single player",
+      "single session"
     ],
     "featured": false,
     "publishedAt": "2026-12-09",
@@ -77,7 +79,9 @@ export const spatialArcadeEntries: readonly ArcadeItem[] = [
       "logic",
       "spatial reasoning",
       "untimed",
-      "puzzle"
+      "puzzle",
+      "single player",
+      "single session"
     ],
     "featured": false,
     "publishedAt": "2026-12-09",

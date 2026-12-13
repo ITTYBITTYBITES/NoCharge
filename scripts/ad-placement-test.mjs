@@ -167,9 +167,12 @@ try {
     assert.ok(approvedUnitIds.includes(layout.mediumUnit), `${slotId} uses an approved medium unit`);
     if ('narrowUnit' in layout) assert.ok(approvedUnitIds.includes(layout.narrowUnit), `${slotId} uses an approved narrow unit`);
     assert.ok(layout.desktopMinHeight >= 90 + 46, `${slotId} reserves at least the leaderboard height plus the label allowance`);
+    for (const id of [layout.wideUnit, layout.mediumUnit, ...(layout.narrowUnit ? [layout.narrowUnit] : [])]) {
+      assert.ok(layout.desktopMinHeight >= advertising.ADSTERRA_UNITS[id].height + 46, `${slotId} reserves every eligible desktop creative, including narrow columns`);
+    }
     // The narrow breakpoint must never under-reserve, or the slot collapses
     // when a taller creative is selected below 728px.
-    assert.equal(layout.mobileMinHeight, advertising.ADSTERRA_UNITS[layout.narrowUnit ?? layout.mediumUnit].height + 46,
+    assert.equal(layout.mobileMinHeight, Math.max(...[layout.mediumUnit, ...(layout.narrowUnit ? [layout.narrowUnit] : [])].map(id => advertising.ADSTERRA_UNITS[id].height)) + 46,
       `${slotId} reserves the tallest selectable mobile creative plus the label allowance`);
   }
   const homeLayout = advertising.AD_SLOT_LAYOUTS['home-footer'];
@@ -200,7 +203,7 @@ try {
     ['leaderboard-728x90', 'leaderboard-728x90', 'banner-468x60', 'mobile-leaderboard-320x50', null],
     'the gameplay slot selects 728x90, then 468x60, then 320x50, and stays empty below 320px instead of cropping',
   );
-  assert.equal(gameplay.mobileMinHeight, 50 + 46, 'the gameplay slot reserves the mobile leaderboard height, the tallest narrow creative');
+  assert.equal(gameplay.mobileMinHeight, 60 + 46, 'the gameplay slot reserves the taller 468x60 banner even below the mobile CSS breakpoint');
 
   const eligibleGame = {
     contentId: 'arcade-pattern-pairs',

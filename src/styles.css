@@ -370,7 +370,7 @@ svg { display: block; }
 .about-statement__badge span { color: var(--coral); font-size: 28px; }
 .about-statement > p { max-width: 730px; margin: 0; font-size: clamp(20px, 3vw, 30px); line-height: 1.25; letter-spacing: -.04em; font-weight: 620; }
 .about-plan-list { border-top: 1px solid var(--line); }
-.about-plan { display: grid; grid-template-columns: 45px 50px 1fr 100px; align-items: center; gap: 18px; min-height: 92px; border-bottom: 1px solid var(--line); }
+.about-plan { display: grid; grid-template-columns: 45px 50px 1fr; align-items: center; gap: 18px; min-height: 92px; border-bottom: 1px solid var(--line); }
 .about-plan__number { color: var(--text-muted); font-size: 11px; font-weight: 800; }
 .about-plan__icon { display: grid; width: 43px; height: 43px; place-items: center; border-radius: 14px; background: var(--lime); color: var(--text-on-color); }
 .about-plan:nth-child(2) .about-plan__icon { background: #ffd0bd; }
@@ -380,7 +380,6 @@ svg { display: block; }
 .about-plan__icon svg { width: 25px; height: 25px; }
 .about-plan h3 { margin: 0; font-size: 17px; letter-spacing: -.03em; }
 .about-plan p { margin: 1px 0 0; color: var(--muted); font-size: 12px; }
-.about-plan__state { color: var(--text-muted); font-size: 11px; font-weight: 700; text-align: right; }
 .about-bottom { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .about-bottom h2 { max-width: 500px; margin: 0; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.05; letter-spacing: -.06em; }
 .about-bottom > div:nth-child(2) p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
@@ -782,7 +781,6 @@ svg { display: block; }
   .about-plan__icon { width: 38px; height: 38px; }
   .about-plan h3 { font-size: 15px; }
   .about-plan p { max-width: 240px; font-size: 10px; }
-  .about-plan__state { display: none; }
   .about-bottom { grid-template-columns: 1fr; gap: 14px; }
   .about-bottom h2 { font-size: 32px; }
   .contact-status-panel { grid-template-columns: 48px 1fr; gap: 14px; padding: 23px 19px; }
@@ -1430,7 +1428,7 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:n
 
 @media (max-width: 680px) {
   .ad-slot { min-height: var(--ad-slot-height-mobile); padding: 6px 12px; }
-  html[data-game-fullscreen="fallback"] { --arcade-expanded-strip-h: calc(96px + 18px + env(safe-area-inset-bottom, 0px)); }
+  html[data-game-fullscreen="fallback"] { --arcade-expanded-strip-h: calc(106px + 18px + env(safe-area-inset-bottom, 0px)); }
   .ad-slot--home-footer { margin-top: 48px; }
   .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer, .ad-slot--tools-hub-footer,
   .ad-slot--guides-hub-footer, .ad-slot--discover-footer,

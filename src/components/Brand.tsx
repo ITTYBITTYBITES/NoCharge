@@ -6,6 +6,8 @@ export function BrandMark({ small = false }: { small?: boolean }) {
     <svg
       aria-hidden="true"
       className={small ? 'brand-mark brand-mark--small' : 'brand-mark'}
+      width={small ? 32 : 42}
+      height={small ? 32 : 42}
       viewBox="0 0 48 48"
       fill="none"
     >

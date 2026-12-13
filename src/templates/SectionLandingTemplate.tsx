@@ -187,7 +187,9 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
         >
           {isExperiences
             ? 'Browse the local Barn Road Chronicles game, two Android game showcases, and practical RideSide and ProfiVue overviews. Filter by Games & Interactive Releases or Practical Utilities, then sort by title or update date.'
-            : 'Filter by category or tag, then choose how you want the directory ordered. Only published entries appear here.'}
+            : section === 'arcade'
+              ? <>Choose a category or tag: single player, timed, untimed, single session or local records. Pass &amp; Play means sharing one device. Local records keep best scores or completion marks, not a saved board. Try <a href="/arcade/pattern-pairs/">Pattern Pairs</a> for untimed solo play, <a href="/arcade/sum-sprint/">Sum Sprint</a> for a one-minute round, or <a href="/arcade/last-token/">Last Token</a> for two. <a href="/search/">Search all games and tools</a> by title or keyword.</>
+              : 'Filter by category or tag, then choose how you want the directory ordered. Only published entries appear here.'}
         </SectionHeading>
         <div className="catalog-filters" aria-label={t('filters.groupLabel', { label: definition.title })}>
           <label>
