@@ -11,12 +11,12 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 401,
+    "publishedDetailRoutes": 402,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
-      "guides": 11,
+      "guides": 12,
       "printables": 328
     },
     "publishedArcadeSlugs": [
@@ -89,7 +89,8 @@
       "paper-puzzles-without-a-screen",
       "shattered-foil-modes-controls-and-local-settings",
       "yearglass-sanctuary-care-journal-and-browser-saves",
-      "barn-road-chronicles-controls-saves-and-first-session"
+      "barn-road-chronicles-controls-saves-and-first-session",
+      "game-night-kit"
     ],
     "publishedPrintableSlugs": [
       "acorn-4x4-sudoku",
@@ -430,8 +431,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 725,
-    "canonicalSitemapUrls": 699,
+    "prerenderedPages": 726,
+    "canonicalSitemapUrls": 700,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

@@ -155,8 +155,9 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} />}
 
-      {section === 'arcade' && initialCategory === undefined && <><ArcadeDaily /><NewArcadeGames /></>}
+      {section === 'arcade' && initialCategory === undefined && <><ArcadeDaily /><p><a href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p><NewArcadeGames /></>}
 
+      {(section === 'guides' || section === 'printables') && <p><a href="/guides/game-night-kit/">Plan a family-friendly Game Night: print, set up, play and score →</a></p>}
       {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-categories-title">
         <SectionHeading id="tool-categories-title" eyebrow="Find the right tool" title="Explore tools by category">Choose a task, then open a tool to use it or copy its embed code.</SectionHeading>
         <nav aria-label="Jump to a tool category" className="tool-category-nav">{getToolGroups().map((group) => <a key={group.id} href={`#${group.id}`}>{group.category}</a>)}</nav>

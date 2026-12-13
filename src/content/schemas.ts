@@ -293,6 +293,7 @@ export interface ToolItem extends CatalogEntryBase<'tools', 'tool'> {
 
 export interface GuideSection {
   heading: string;
+  links?: readonly { label: string; path: string }[];
   table?: { caption: string; headers: readonly string[]; rows: readonly (readonly string[])[] };
   paragraphs: readonly string[];
   steps?: readonly string[];
