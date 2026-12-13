@@ -6,7 +6,7 @@ const sharedControls = [
 ];
 export const batchOneArcadeEntries: readonly ArcadeItem[] = [
   {
-    id:'arcade-mancala', slug:'mancala', title:'Mancala', section:'arcade', kind:'arcade', status:'published', category:'Pass & Play strategy', tags:['board game','strategy','two player','pass and play'], featured:false,
+    id:'arcade-mancala', slug:'mancala', title:'Mancala', section:'arcade', kind:'arcade', status:'published', category:'Pass & Play strategy', tags:['board game','strategy','two player','pass and play', 'untimed', 'single session'], featured:false,
     publishedAt:'2026-12-09', updatedAt:'2026-12-09', summary:'Play two-player Kalah on a warm wooden board. Sow colorful stones, capture opposite pits and earn extra turns, with direct tap controls and automatic handoffs.',
     seo:{title:'Mancala — two-player Kalah | NoCharge Arcade',description:'Play local two-player Kalah with six pits per side, four stones per pit, automatic turn changes and touch-friendly controls. No account or remote opponent.'},
     moduleId:'mancala', moduleLoader:()=>import('../modules/arcade/Mancala'), runtimeContract:'nocharge-arcade-v1',h5Breakpoints:['game-over'],relatedSlugs:['touch-target-checker','focus-order-demo'],
@@ -32,7 +32,7 @@ export const batchOneArcadeEntries: readonly ArcadeItem[] = [
     },
   },
   {
-    id:'arcade-slitherlink',slug:'slitherlink',title:'Slitherlink',section:'arcade',kind:'arcade',status:'published',category:'Logic puzzle',tags:['logic','deduction','loop','single player'],featured:false,publishedAt:'2026-12-09',updatedAt:'2026-12-09',
+    id:'arcade-slitherlink',slug:'slitherlink',title:'Slitherlink',section:'arcade',kind:'arcade',status:'published',category:'Logic puzzle',tags:['logic','deduction','loop','single player', 'untimed', 'single session'],featured:false,publishedAt:'2026-12-09',updatedAt:'2026-12-09',
     summary:'Solve three original pocket-sized loop puzzles. Join dots, satisfy every numbered cell and build one continuous loop with touch-friendly line and cross controls.',
     seo:{title:'Slitherlink — Pocket Loops | NoCharge Arcade',description:'Solve three original two-by-three Slitherlink puzzles. Draw one closed loop, match every clue and mark unused edges with crosses. Free untimed solo play.'},
     moduleId:'slitherlink',moduleLoader:()=>import('../modules/arcade/Slitherlink'),runtimeContract:'nocharge-arcade-v1',h5Breakpoints:['game-over'],relatedSlugs:['touch-target-checker','focus-order-demo'],

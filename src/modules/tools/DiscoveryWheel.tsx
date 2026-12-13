@@ -27,7 +27,7 @@ export default function DiscoveryWheel() {
 
   return (
     <div className="interactive-module phase3b-tool">
-      <p className="phase3b-tool__intro">Set a few boundaries, then rotate through a short list from the currently published V2 game catalog. Every selected filter is applied; the tool does not rank games.</p>
+      <p className="phase3b-tool__intro">Set a few boundaries, then rotate through a short list from the curated Pattern Pairs and Sum Sprint subset. Every selected filter is applied; the tool does not rank games.</p>
       <div className="phase3b-tool__fields">
         <label className="phase3b-tool__field">Session limit
           <select aria-label="Session limit" value={filters.minutes} onChange={(event) => update('minutes', event.target.value)}>
@@ -64,7 +64,7 @@ export default function DiscoveryWheel() {
           </article>
         ))}
       </div>
-      <p className="phase3b-tool__note">Session ranges are tool-owned planning estimates, not guarantees. The currently published V2 game catalog is small, so a filtered result may contain fewer than three choices.</p>
+      <p className="phase3b-tool__note">Session ranges are tool-owned planning estimates, not guarantees. The curated Pattern Pairs and Sum Sprint subset is small, so a filtered result may contain fewer than three choices.</p>
     </div>
   );
 }

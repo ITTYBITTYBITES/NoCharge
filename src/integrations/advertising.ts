@@ -104,7 +104,9 @@ export function buildAdsterraAtOptionsScript(unit: AdsterraUnit): string {
 /**
  * Builds the complete document for one sandboxed banner. The frame is sized to
  * the creative, cannot scroll, and loads the delivery script with
- * `data-cfasync="false"` exactly once.
+ * `data-cfasync="false"` exactly once. Keep the vendor snippet parser-ordered
+ * inside this fixed-size, lazy-loaded iframe: async/defer can break vendors
+ * that use document.write. No delivery script is inserted into the host page.
  */
 export function buildAdsterraIframeDocument(unit: AdsterraUnit): string {
   return [
@@ -243,9 +245,9 @@ function reservedHeightPx(unitId: AdsterraUnitId): number {
 }
 
 /**
- * `desktopUnit` is the unit each zone actually selects at the 1440px QA target,
- * so its reserved height prevents layout shift. A narrow editorial column never
- * fits the 728px leaderboard, so those slots reserve the rectangle instead.
+ * Reserve every eligible creative before measurement, not just the unit at a
+ * single QA viewport. Narrow columns can select a tall rectangle on desktop.
+ * Keep the desktop target argument for the existing placement configuration.
  */
 function adSlotLayout(
   pageType: AdPageType,
@@ -263,10 +265,10 @@ function adSlotLayout(
     wideUnit,
     mediumUnit,
     ...(narrowUnit ? { narrowUnit } : {}),
-    desktopMinHeight: reservedHeightPx(desktopUnit),
+    desktopMinHeight: Math.max(...[wideUnit, mediumUnit, desktopUnit, ...(narrowUnit ? [narrowUnit] : [])].map(reservedHeightPx)),
     // Reserve for the tallest unit the narrow breakpoints can still select, so
     // a 468x60-to-320x50 swap never collapses the reserved space underneath.
-    mobileMinHeight: reservedHeightPx(narrowUnit ?? mediumUnit),
+    mobileMinHeight: Math.max(...[mediumUnit, ...(narrowUnit ? [narrowUnit] : [])].map(reservedHeightPx)),
   });
 }
 

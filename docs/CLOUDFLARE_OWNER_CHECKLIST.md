@@ -47,3 +47,12 @@ Repository code cannot apply Cloudflare dashboard settings. Every item below is 
 - [ ] Recheck DNS and mail delivery after any DNS edit.
 
 Record the date, tester, affected Cloudflare rule names, and non-sensitive evidence in an owner-controlled change record. This checklist does not claim any dashboard setting has been applied.
+
+## Exact legacy redirects (December 2026 foundation pass)
+
+- [ ] Import the exact `301` mappings from [`public/_redirects`](../public/_redirects) into the production edge redirect configuration. The current workflow deploys **GitHub Pages**, which does **not** interpret `_redirects`; that file is executable configuration only for compatible static hosts such as Cloudflare Pages. It is also the reviewable edge import list. No dashboard settings have been applied by this repository change.
+- [ ] Include both slash and non-slash source variants, preserve incoming query parameters, and send directly to the absolute `https://nocharge.net/.../` destination. The list covers 59 previously approved exact migrations and the two bracket aliases (122 rules with slash variants). Do not add catch-all redirects from missing content to a hub.
+- [ ] Verify `curl -I 'https://nocharge.net/guides/last-token/?source=redirect-check'` returns **301** with `Location: https://nocharge.net/arcade/last-token/?source=redirect-check`, then confirm the destination is 200 with its self-canonical. Repeat for `/games/four-in-a-row/` and both bracket aliases. Browser navigation/HTML scripts alone are not proof of an HTTP redirect.
+- [ ] Keep HTTPS and preferred-host normalization at the edge. HTML canonicals use `https://nocharge.net` with trailing slashes; verify HTTP/www normalization separately, without introducing a loop or modifying mail records.
+
+Historical fixture ledgers remain historical approval snapshots, not production deployment evidence. `node scripts/foundations-test.mjs` checks the current static redirect list against built canonical replacements and checks sitemap/metadata/discovery invariants.

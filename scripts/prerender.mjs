@@ -122,7 +122,7 @@ try {
       const locPath = basePath === '/' ? `/${loc}/` : `/${loc}${basePath}`;
       const basePage = site.prerenderPages.find((p) => p.path === basePath);
       if (!basePage) continue;
-      const locSeo = { ...basePage.seo, canonical: localizedUrl(basePath, loc) };
+      const locSeo = site.localizedPageSEO(basePage.seo, loc, basePath);
       const html = withSEO(templateForRoute(locPath), locSeo, locPath).replace('<!--app-html-->', await render(locPath));
       const outputDir = path.join(dist, locPath.slice(1));
       await mkdir(outputDir, { recursive: true });

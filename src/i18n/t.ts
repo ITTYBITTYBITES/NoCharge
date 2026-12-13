@@ -1,11 +1,3 @@
-import ruChrome from './dictionaries/ru.chrome.json';
-import itChrome from './dictionaries/it.chrome.json';
-import ruTools from './dictionaries/ru.tools.json';
-import itTools from './dictionaries/it.tools.json';
-import ptBRChrome from './dictionaries/pt-BR.chrome.json';
-import hiChrome from './dictionaries/hi.chrome.json';
-import ptBRTools from './dictionaries/pt-BR.tools.json';
-import hiTools from './dictionaries/hi.tools.json';
 /**
  * Dictionary lookup with the Phase 1 fallback chain
  * (docs/MULTI_LANGUAGE_PLAN.md §3):
@@ -34,13 +26,7 @@ import hiTools from './dictionaries/hi.tools.json';
  */
 
 import enChrome from './dictionaries/en.chrome.json';
-import esChrome from './dictionaries/es.chrome.json';
-import zhHansChrome from './dictionaries/zh-Hans.chrome.json';
-import koChrome from './dictionaries/ko.chrome.json';
 import enTools from './dictionaries/en.tools.json';
-import esTools from './dictionaries/es.tools.json';
-import zhHansTools from './dictionaries/zh-Hans.tools.json';
-import koTools from './dictionaries/ko.tools.json';
 import {
   DEFAULT_LOCALE,
   FALLBACK_LOCALE,
@@ -69,28 +55,46 @@ export type MissingKeyReporter = (details: {
  * Dictionaries keyed by normalized locale tag. Every supported locale is
  * registered here; a locale without an entry simply resolves through `en`.
  */
-const DICTIONARIES: Readonly<Record<DictionaryNamespace, Readonly<Record<string, Dictionary>>>> = {
-  chrome: {
-    en: enChrome as Dictionary,
-    es: esChrome as Dictionary,
-    'zh-Hans': zhHansChrome as Dictionary,
-    ko: koChrome as Dictionary,
-    'pt-BR': ptBRChrome as Dictionary,
-    hi: hiChrome as Dictionary,
-    ru: ruChrome as Dictionary,
-    it: itChrome as Dictionary,
-  },
-  tools: {
-    en: enTools as Dictionary,
-    es: esTools as Dictionary,
-    'zh-Hans': zhHansTools as Dictionary,
-    ko: koTools as Dictionary,
-    'pt-BR': ptBRTools as Dictionary,
-    hi: hiTools as Dictionary,
-    ru: ruTools as Dictionary,
-    it: itTools as Dictionary,
-  },
+const DICTIONARIES: Record<DictionaryNamespace, Record<string, Dictionary>> = {
+  chrome: { en: enChrome },
+  tools: { en: enTools },
 };
+
+// SSR keeps synchronous lookup for renderToString and publication tests. Vite
+// removes this eager branch (and its JSON imports) from the browser build.
+if (import.meta.env.SSR) {
+  const dictionaries = import.meta.glob<Dictionary>('./dictionaries/*.json', { eager: true, import: 'default' });
+  for (const [path, dictionary] of Object.entries(dictionaries)) {
+    const match = path.match(/\/([^/]+)\.(chrome|tools)\.json$/);
+    if (match) DICTIONARIES[match[2] as DictionaryNamespace][match[1]] = dictionary;
+  }
+}
+
+const dictionaryLoaders = import.meta.glob<Dictionary>(['./dictionaries/*.json', '!./dictionaries/en.*.json'], { import: 'default' });
+const pendingLocales = new Map<string, Promise<void>>();
+export function isLocaleLoaded(locale: LocaleId): boolean {
+  return Boolean(DICTIONARIES.chrome[locale] && DICTIONARIES.tools[locale]);
+}
+
+/** Fetch only the chosen interface, atomically, before changing visible text. */
+export function loadLocale(locale: LocaleId): Promise<void> {
+  if (isLocaleLoaded(locale)) return Promise.resolve();
+  let pending = pendingLocales.get(locale);
+  if (!pending) {
+    pending = Promise.all((['chrome', 'tools'] as const).map(async namespace => {
+      const loader = dictionaryLoaders[`./dictionaries/${locale}.${namespace}.json`];
+      if (!loader) throw new Error(`Missing ${locale} ${namespace} dictionary`);
+      return [namespace, await loader()] as const;
+    })).then(dictionaries => {
+      for (const [namespace, dictionary] of dictionaries) DICTIONARIES[namespace][locale] = dictionary;
+    }).catch(error => {
+      pendingLocales.delete(locale);
+      throw error;
+    });
+    pendingLocales.set(locale, pending);
+  }
+  return pending;
+}
 
 /** Single-pass `{token}` interpolation. Unknown tokens stay visible on purpose. */
 export function interpolate(template: string, vars?: TranslationVars): string {

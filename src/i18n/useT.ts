@@ -26,7 +26,7 @@ import {
   type LocaleDefinition,
   type LocaleId,
 } from './config';
-import { t, tn, toLocaleId, type TranslationVars } from './t';
+import { isLocaleLoaded, loadLocale, t, tn, toLocaleId, type TranslationVars } from './t';
 
 /** Fired on `window` after the active locale changes in this document. */
 export const LOCALE_CHANGE_EVENT = 'nocharge:localechange';
@@ -70,6 +70,8 @@ function currentDocumentLocale(): LocaleId | null {
  * Announce a locale change. The sidebar selector and the header both read the
  * document, so a storage event or a second selector stays in sync.
  */
+let localeRequest = 0;
+
 function announce(locale: LocaleId): void {
   if (typeof window === 'undefined') return;
   window.dispatchEvent(new CustomEvent<{ locale: LocaleId }>(LOCALE_CHANGE_EVENT, { detail: { locale } }));
@@ -88,8 +90,10 @@ export function useT(): Translator {
   useIsomorphicLayoutEffect(() => {
     const stored = readStoredLocale();
     const active = stored ?? currentDocumentLocale() ?? DEFAULT_LOCALE;
-    applyDocumentLocale(active);
-    setLocaleState((previous) => (previous === active ? previous : active));
+    if (isLocaleLoaded(active)) {
+      applyDocumentLocale(active);
+      setLocaleState((previous) => (previous === active ? previous : active));
+    }
 
     const onLocaleChange = () => {
       const next = currentDocumentLocale() ?? DEFAULT_LOCALE;
@@ -100,8 +104,12 @@ export function useT(): Translator {
       const next = event.key === LOCALE_STORAGE_KEY
         ? resolveSupportedLocale(event.newValue) ?? DEFAULT_LOCALE
         : readStoredLocale() ?? DEFAULT_LOCALE;
-      applyDocumentLocale(next);
-      setLocaleState((previous) => (previous === next ? previous : next));
+      const request = ++localeRequest;
+      void loadLocale(next).then(() => {
+        if (request !== localeRequest) return;
+        applyDocumentLocale(next);
+        announce(next);
+      }).catch(() => { /* Keep the current interface if offline. */ });
     };
 
     window.addEventListener(LOCALE_CHANGE_EVENT, onLocaleChange);
@@ -114,10 +122,17 @@ export function useT(): Translator {
 
   const setLocale = useCallback((next: LocaleId) => {
     const supported = toLocaleId(next);
+    const request = ++localeRequest;
+    // Persist the selection immediately; apply text only once both dictionaries arrive.
     writeStoredLocale(supported);
-    applyDocumentLocale(supported);
-    setLocaleState(supported);
-    announce(supported);
+    const apply = () => {
+      if (request !== localeRequest) return;
+      applyDocumentLocale(supported);
+      setLocaleState(supported);
+      announce(supported);
+    };
+    if (isLocaleLoaded(supported)) apply();
+    else void loadLocale(supported).then(apply).catch(() => { /* Keep the current interface if offline. */ });
   }, []);
 
   return useMemo<Translator>(() => ({

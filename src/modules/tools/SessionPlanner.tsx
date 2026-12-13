@@ -19,7 +19,7 @@ export default function SessionPlanner() {
 
   return (
     <div className="interactive-module phase3b-tool">
-      <p className="phase3b-tool__intro">Minutes shape the approximate run count; player and input choices filter the catalog. The time budget does not remove a longer game from the list, so read each session range beside its estimate.</p>
+      <p className="phase3b-tool__intro">Minutes shape the approximate run count; player and input choices filter the curated Pattern Pairs and Sum Sprint subset. The time budget does not remove a longer game from the list, so read each session range beside its estimate.</p>
       <div className="phase3b-tool__fields">
         <label className="phase3b-tool__field">Minutes available
           <input aria-label="Minutes available" type="number" min="1" max="240" step="1" value={minutes} onChange={(event) => setMinutes(event.target.value)} />
