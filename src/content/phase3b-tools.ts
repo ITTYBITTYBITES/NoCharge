@@ -20,13 +20,13 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   makeTool({
     slug: 'discovery-wheel',
     title: 'Discovery Wheel',
-    summary: "Filter all published Arcade games and locally interactive Experiences by verified countdown, players, input and pace, then rotate up to three matches.",
+    summary: "Filter all published lightweight Arcade browser games by verified countdown, players, input and pace, then rotate up to three matches.",
     category: 'Game discovery',
     tags: ['game discovery', 'catalog filters', 'countdown', 'local processing'],
     featured: false,
     seo: {
       title: 'Discovery Wheel — filter a game shortlist | NoCharge Tools',
-      description: "Rotate a shortlist from all 32 Arcade games and local Experiences using verified countdown, player, input and pacing facts.",
+      description: "Rotate a shortlist from all 32 lightweight Arcade browser games using verified countdown, player, input and pacing facts.",
     },
     relatedSlugs: ['game-finder', 'session-planner', 'random-activity', 'a-local-first-workflow-for-browser-tools'],
     assetIconId: 'discovery-wheel-tool',
@@ -39,10 +39,10 @@ export const phase3bToolEntries: readonly ToolItem[] = [
       "Spin the shortlist to advance one position, or Reset filters to restore the full pool."
     ],
     howItWorks: [
-      "All 32 published Arcade games are included, together with Shattered Foil, Barn Road Chronicles and Yearglass Sanctuary, the locally interactive Experiences. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
+      "All 32 published lightweight Arcade browser games are included. App Experiences are a separate section and are never included, even when a richer HTML5 demo is playable locally. Shattered Foil, Barn Road Chronicles, Yearglass Sanctuary, Android app showcases and practical app release pages stay in their own Experience library and routes. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
       "A known countdown cap tests the actual round clock, not an estimated completion range. Sum Sprint has a 60-second countdown and Word Tile Rush has a 90-second countdown. Both may end early. Every other included activity is open-ended for planning purposes: an elapsed clock, ecosystem simulation or move counter is not a countdown deadline. No completion time is invented for those activities, so a selected numeric cap excludes them instead of promising they fit.",
-      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The locally hosted Experiences are included for pointer and touch without claiming their entire core loop is keyboard-complete. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
-      "Progress labels distinguish a single session from local records and a resumable Experience save. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. Barn Road Chronicles and Yearglass Sanctuary have browser-local saved progress, with no account backup or cross-device synchronization. Shattered Foil saves preferences but not a resumable deal. Private browsing, cleared site data or unavailable storage can prevent persistence.",
+      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The input choices describe Arcade only: locally hosted HTML5 Experiences and app showcases are excluded from the eligible pool regardless of their supported controls. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
+      "Progress labels distinguish a single session from local records. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. App Experiences may offer their own save systems, preferences or deeper progression, but those capabilities are not mixed into these Arcade recommendations. Private browsing, cleared site data or unavailable storage can prevent local records from persisting.",
       "Every active constraint is applied together. A no-match result is intentional and asks you to broaden a choice rather than silently ignoring an answer. The pickers do not inspect recent plays, scores, journal notes or browser saves to create recommendations. Filter and budget changes remain in the open component, are not transmitted and reset on reload. Catalog changes arrive with a site update; opening a result follows its existing internal canonical link.",
       "The wheel preserves catalog order and displays at most three consecutive matches. Each press advances the starting offset by one, wrapping at the end, so every eligible entry is reachable. This is a rotating shortlist rather than a random draw, popularity ranking or recommendation score. With one match the spin button is disabled; with no matches the result area explains that no filter was skipped."
     ],
@@ -59,13 +59,13 @@ export const phase3bToolEntries: readonly ToolItem[] = [
     pitfalls: [
       "A countdown cap excludes open-ended games; it does not estimate how quickly you solve a puzzle.",
       "Countdown capacity excludes setup, pauses and breaks and may legitimately be zero.",
-      "Local records are not saved boards, and browser-local saves can be unavailable or cleared.",
+      "Local records are not saved boards, and browser-local records can be unavailable or cleared.",
       "Input labels describe the supplied controls, not a guarantee for a particular device."
     ],
     faq: [
       {
         "question": "Does this cover the whole Arcade?",
-        "answer": "Yes. All 32 published Arcade games plus the three locally interactive Experiences are included; showcases and utilities are not local games."
+        "answer": "Yes. All 32 published lightweight Arcade browser games are included. App Experiences, HTML5 demos, app showcases and utilities are excluded, even when locally interactive."
       },
       {
         "question": "Why does a short countdown cap hide an untimed game?",
@@ -80,12 +80,12 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   makeTool({
     slug: 'game-finder',
     title: 'Game Finder',
-    summary: "Answer optional questions about countdowns, players, pace, input and category to find games and local Experiences across the full verified catalog.",
+    summary: "Answer optional questions about countdowns, players, pace, input and category to find Arcade browser games across the full verified catalog.",
     category: 'Game discovery',
     tags: ['game discovery', 'quiz', 'catalog filters', 'keyboard access'],
     seo: {
       title: 'Game Finder — build a NoCharge game shortlist | NoCharge Tools',
-      description: "Find matching games and local Experiences across all 32 Arcade games with verified pacing, player, category and progress facts.",
+      description: "Find matching Arcade browser games across all 32 Arcade games with verified pacing, player, category and progress facts.",
     },
     relatedSlugs: ['discovery-wheel', 'session-planner', 'random-activity', 'a-local-first-workflow-for-browser-tools'],
     assetIconId: 'game-finder-tool',
@@ -94,16 +94,16 @@ export const phase3bToolEntries: readonly ToolItem[] = [
     instructions: "Choose answers in any question groups. Include open-ended games leaves duration unrestricted. Every selected constraint must match; results are alphabetical, not ranked. Reset answers restores the full catalog.",
     controls: [
       "Choose optional countdown, player, pace, input, category and progress answers.",
-      "Read progress labels and open the canonical Arcade or Experience result link.",
+      "Read Arcade progress labels and open the canonical Arcade or Experience result link.",
       "Choose Reset answers to remove every constraint."
     ],
     howItWorks: [
-      "All 32 published Arcade games are included, together with Shattered Foil, Barn Road Chronicles and Yearglass Sanctuary, the locally interactive Experiences. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
+      "All 32 published lightweight Arcade browser games are included. App Experiences are a separate section and are never included, even when a richer HTML5 demo is playable locally. Shattered Foil, Barn Road Chronicles, Yearglass Sanctuary, Android app showcases and practical app release pages stay in their own Experience library and routes. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
       "A known countdown cap tests the actual round clock, not an estimated completion range. Sum Sprint has a 60-second countdown and Word Tile Rush has a 90-second countdown. Both may end early. Every other included activity is open-ended for planning purposes: an elapsed clock, ecosystem simulation or move counter is not a countdown deadline. No completion time is invented for those activities, so a selected numeric cap excludes them instead of promising they fit.",
-      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The locally hosted Experiences are included for pointer and touch without claiming their entire core loop is keyboard-complete. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
-      "Progress labels distinguish a single session from local records and a resumable Experience save. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. Barn Road Chronicles and Yearglass Sanctuary have browser-local saved progress, with no account backup or cross-device synchronization. Shattered Foil saves preferences but not a resumable deal. Private browsing, cleared site data or unavailable storage can prevent persistence.",
+      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The input choices describe Arcade only: locally hosted HTML5 Experiences and app showcases are excluded from the eligible pool regardless of their supported controls. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
+      "Progress labels distinguish a single session from local records. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. App Experiences may offer their own save systems, preferences or deeper progression, but those capabilities are not mixed into these Arcade recommendations. Private browsing, cleared site data or unavailable storage can prevent local records from persisting.",
       "Every active constraint is applied together. A no-match result is intentional and asks you to broaden a choice rather than silently ignoring an answer. The pickers do not inspect recent plays, scores, journal notes or browser saves to create recommendations. Filter and budget changes remain in the open component, are not transmitted and reset on reload. Catalog changes arrive with a site update; opening a result follows its existing internal canonical link.",
-      "The finder shows every matching result, sorted alphabetically using the site’s pinned display comparison. Its category choices are generated from the shared catalog labels, including local Experiences, rather than a hand-picked logic, memory and quick-round vocabulary. Changing a radio answer immediately recomputes the intersection. No popularity weight, quality score or inferred personal preference changes the order."
+      "The finder shows every matching result, sorted alphabetically using the site’s pinned display comparison. Its category choices are generated from the shared catalog labels, excluding App Experiences, rather than a hand-picked logic, memory and quick-round vocabulary. Changing a radio answer immediately recomputes the intersection. No popularity weight, quality score or inferred personal preference changes the order."
     ],
     workedExample: {
       "scenario": "A player wants an untimed solo memory activity without a guessed finish time.",
@@ -118,13 +118,13 @@ export const phase3bToolEntries: readonly ToolItem[] = [
     pitfalls: [
       "A countdown cap excludes open-ended games; it does not estimate how quickly you solve a puzzle.",
       "Countdown capacity excludes setup, pauses and breaks and may legitimately be zero.",
-      "Local records are not saved boards, and browser-local saves can be unavailable or cleared.",
+      "Local records are not saved boards, and browser-local records can be unavailable or cleared.",
       "Input labels describe the supplied controls, not a guarantee for a particular device."
     ],
     faq: [
       {
         "question": "Does this cover the whole Arcade?",
-        "answer": "Yes. All 32 published Arcade games plus the three locally interactive Experiences are included; showcases and utilities are not local games."
+        "answer": "Yes. All 32 published lightweight Arcade browser games are included. App Experiences, HTML5 demos, app showcases and utilities are excluded, even when locally interactive."
       },
       {
         "question": "Why does a short countdown cap hide an untimed game?",
@@ -139,7 +139,7 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   makeTool({
     slug: 'session-planner',
     title: 'Session Planner',
-    summary: "Plan a break across all 32 Arcade games and local Experiences with verified countdown capacity and clear open-ended and progress labels.",
+    summary: "Plan a break across all 32 lightweight Arcade browser games with verified countdown capacity and clear open-ended and Arcade progress labels.",
     category: 'Game discovery',
     tags: ['session planning', 'countdown', 'catalog filters', 'local processing'],
     seo: {
@@ -154,13 +154,13 @@ export const phase3bToolEntries: readonly ToolItem[] = [
     controls: [
       "Enter a numeric minute budget; blank or zero falls back to ten, and finite values are rounded and bounded to one through 240.",
       "Choose optional player, input and progress filters.",
-      "Compare countdown capacity, open-ended status and progress labels across all matches."
+      "Compare countdown capacity, open-ended status and Arcade progress labels across all matches."
     ],
     howItWorks: [
-      "All 32 published Arcade games are included, together with Shattered Foil, Barn Road Chronicles and Yearglass Sanctuary, the locally interactive Experiences. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
+      "All 32 published lightweight Arcade browser games are included. App Experiences are a separate section and are never included, even when a richer HTML5 demo is playable locally. Shattered Foil, Barn Road Chronicles, Yearglass Sanctuary, Android app showcases and practical app release pages stay in their own Experience library and routes. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
       "A known countdown cap tests the actual round clock, not an estimated completion range. Sum Sprint has a 60-second countdown and Word Tile Rush has a 90-second countdown. Both may end early. Every other included activity is open-ended for planning purposes: an elapsed clock, ecosystem simulation or move counter is not a countdown deadline. No completion time is invented for those activities, so a selected numeric cap excludes them instead of promising they fit.",
-      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The locally hosted Experiences are included for pointer and touch without claiming their entire core loop is keyboard-complete. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
-      "Progress labels distinguish a single session from local records and a resumable Experience save. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. Barn Road Chronicles and Yearglass Sanctuary have browser-local saved progress, with no account backup or cross-device synchronization. Shattered Foil saves preferences but not a resumable deal. Private browsing, cleared site data or unavailable storage can prevent persistence.",
+      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The input choices describe Arcade only: locally hosted HTML5 Experiences and app showcases are excluded from the eligible pool regardless of their supported controls. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
+      "Progress labels distinguish a single session from local records. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. App Experiences may offer their own save systems, preferences or deeper progression, but those capabilities are not mixed into these Arcade recommendations. Private browsing, cleared site data or unavailable storage can prevent local records from persisting.",
       "Every active constraint is applied together. A no-match result is intentional and asks you to broaden a choice rather than silently ignoring an answer. The pickers do not inspect recent plays, scores, journal notes or browser saves to create recommendations. Filter and budget changes remain in the open component, are not transmitted and reset on reload. Catalog changes arrive with a site update; opening a result follows its existing internal canonical link.",
       "The planner displays every matching card alphabetically, with no twelve-card cutoff. It divides the bounded minute budget by the actual countdown length and rounds down, without forcing a minimum of one. This is countdown capacity only: rules reading, setup, pauses, switching and breaks are not included. Open-ended activities show no numeric run count; a longer budget does not turn unknown completion times into measured estimates."
     ],
@@ -177,13 +177,13 @@ export const phase3bToolEntries: readonly ToolItem[] = [
     pitfalls: [
       "A countdown cap excludes open-ended games; it does not estimate how quickly you solve a puzzle.",
       "Countdown capacity excludes setup, pauses and breaks and may legitimately be zero.",
-      "Local records are not saved boards, and browser-local saves can be unavailable or cleared.",
+      "Local records are not saved boards, and browser-local records can be unavailable or cleared.",
       "Input labels describe the supplied controls, not a guarantee for a particular device."
     ],
     faq: [
       {
         "question": "Does this cover the whole Arcade?",
-        "answer": "Yes. All 32 published Arcade games plus the three locally interactive Experiences are included; showcases and utilities are not local games."
+        "answer": "Yes. All 32 published lightweight Arcade browser games are included. App Experiences, HTML5 demos, app showcases and utilities are excluded, even when locally interactive."
       },
       {
         "question": "Does a short budget hide an untimed game?",

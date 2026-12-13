@@ -21,7 +21,7 @@ export default function DiscoveryWheel() {
 
   return (
     <div className="interactive-module phase3b-tool">
-      <p className="phase3b-tool__intro">Set a few boundaries, then rotate through a short list from all published Arcade games and locally interactive Experiences. Every selected filter is applied; the tool does not rank games.</p>
+      <p className="phase3b-tool__intro">Set a few boundaries, then rotate through a short list from all published lightweight Arcade browser games. Every selected filter is applied; the tool does not rank games.</p>
       <div className="phase3b-tool__fields">
         <GameProgressFilter value={filters.progress} onChange={value => update('progress', value)} />
         <label className="phase3b-tool__field">Known countdown cap

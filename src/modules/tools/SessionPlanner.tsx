@@ -22,7 +22,7 @@ export default function SessionPlanner() {
 
   return (
     <div className="interactive-module phase3b-tool">
-      <p className="phase3b-tool__intro">Plan a break across all published Arcade games and locally interactive Experiences. The budget shows countdown capacity only where a real round timer is known. Open-ended games have no guaranteed finish time.</p>
+      <p className="phase3b-tool__intro">Plan a break across all published lightweight Arcade browser games. The budget shows countdown capacity only where a real round timer is known. Open-ended games have no guaranteed finish time.</p>
       <div className="phase3b-tool__fields">
         <GameProgressFilter value={progress} onChange={setProgress} />
         <label className="phase3b-tool__field">Minutes available
@@ -46,7 +46,7 @@ export default function SessionPlanner() {
           </article>;
         })}
       </div>
-      <p className="phase3b-tool__note">Countdown capacity is floor(budget ÷ round timer), with no forced minimum. It excludes rules reading, setup and breaks. Untimed games have no run estimate. Local records do not resume a board; saved Experiences depend on this browser’s storage.</p>
+      <p className="phase3b-tool__note">Countdown capacity is floor(budget ÷ round timer), with no forced minimum. It excludes rules reading, setup and breaks. Untimed games have no run estimate. Local records do not resume a board; App Experiences have their own separate library.</p>
     </div>
   );
 }

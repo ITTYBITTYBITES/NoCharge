@@ -25,7 +25,7 @@ export default function GameFinder() {
 
   return (
     <div className="interactive-module phase3b-tool">
-      <p className="phase3b-tool__intro">Choose any combination of answers. The tool intersects the selected constraints against all published Arcade games and locally interactive Experiences and orders matches by title, not by a recommendation score.</p>
+      <p className="phase3b-tool__intro">Choose any combination of answers. The tool intersects the selected constraints against all published lightweight Arcade browser games and orders matches by title, not by a recommendation score.</p>
       <div className="phase3b-tool__results">
         {groups.map((group) => (
           <fieldset className="phase3b-tool__card" key={group.key}>
@@ -53,7 +53,7 @@ export default function GameFinder() {
           </article>
         ))}
       </div>
-      <p className="phase3b-tool__note">A countdown cap includes only games with a verified countdown, not open-ended games with unknown completion times. Local records are not resumable boards. Experience saves depend on browser storage.</p>
+      <p className="phase3b-tool__note">A countdown cap includes only games with a verified countdown, not open-ended games with unknown completion times. Local records are not resumable boards. App Experiences have their own separate library.</p>
     </div>
   );
 }

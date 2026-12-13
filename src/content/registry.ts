@@ -1350,8 +1350,8 @@ export interface ContentFacets {
   tags: string[];
 }
 
-export function getFacets(entries: readonly CatalogEntry[] = contentRegistry): ContentFacets {
-  const published = getPublishedEntries(entries);
+export function getFacets(entries: readonly CatalogEntry[] = contentRegistry, section?: ContentSection): ContentFacets {
+  const published = getPublishedEntries(entries).filter(entry => !section || entry.section === section);
   return {
     sections: CONTENT_SECTIONS.map((section) => ({
       id: section.id,

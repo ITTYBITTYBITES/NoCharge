@@ -1173,20 +1173,20 @@ try {
         await page.getByLabel('Pace', { exact: true }).selectOption('untimed');
         assert.equal(await page.locator('.phase3b-tool__results article').count(), 0, 'a countdown cap and no countdown conflict honestly');
         await page.getByRole('button', { name: 'Reset filters' }).click();
-        assert.match(await page.locator('.phase3b-tool__status').innerText(), /35 matches/);
+        assert.match(await page.locator('.phase3b-tool__status').innerText(), /32 matches/);
         interactionChecks += 1;
 
         currentRoute = '/tools/game-finder/ (full catalog interaction)';
         await page.goto(pathWithEvent('/tools/game-finder/'), { waitUntil: 'domcontentloaded' });
         await page.locator('article.phase3b-tool__card').first().waitFor();
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
-        assert.equal(await page.locator('article.phase3b-tool__card').count(), 35);
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), 32);
         await page.getByRole('radio', { name: 'Memory puzzle', exact: true }).check();
         assert.equal(await page.locator('article.phase3b-tool__card').count(), 1);
         await page.getByRole('radio', { name: 'Mouse or touch' }).check();
         assert.equal(await page.locator('article.phase3b-tool__card').count(), 1);
         await page.getByRole('button', { name: 'Reset answers' }).click();
-        assert.equal(await page.locator('article.phase3b-tool__card').count(), 35, 'reset restores all games and applicable Experiences');
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), 32, 'reset restores all Arcade games');
         await page.getByLabel('Progress', { exact: true }).selectOption('local-records');
         assert.equal(await page.locator('article.phase3b-tool__card').count(), 2);
         interactionChecks += 1;
@@ -1195,7 +1195,7 @@ try {
         await page.goto(pathWithEvent('/tools/session-planner/'), { waitUntil: 'domcontentloaded' });
         await page.locator('.phase3b-tool__results article').first().waitFor();
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
-        assert.equal(await page.locator('.phase3b-tool__results article').count(), 35, 'no twelve-result truncation');
+        assert.equal(await page.locator('.phase3b-tool__results article').count(), 32, 'no twelve-result truncation');
         const plannerCards = await page.locator('.phase3b-tool__results article').allInnerTexts();
         assert.ok(plannerCards.some(text => text.includes('10 full countdowns in 10 min')));
         assert.ok(plannerCards.some(text => text.includes('Choose your own stopping point')));
@@ -1203,9 +1203,9 @@ try {
         assert.ok((await page.locator('.phase3b-tool__results').innerText()).includes('0 full countdowns in 1 min'));
         await page.getByLabel('Minutes available').fill('20');
         assert.match(await page.locator('.phase3b-tool__status').innerText(), /20 min/);
-        await page.getByLabel('Progress', { exact: true }).selectOption('local-save');
+        await page.getByLabel('Progress', { exact: true }).selectOption('local-records');
         assert.equal(await page.locator('.phase3b-tool__results article').count(), 2);
-        for (const href of await page.locator('.phase3b-tool__results h3 a').evaluateAll(links => links.map(link => link.getAttribute('href')))) assert.ok(href.startsWith('/experiences/'));
+        for (const href of await page.locator('.phase3b-tool__results h3 a').evaluateAll(links => links.map(link => link.getAttribute('href')))) assert.ok(href.startsWith('/arcade/'));
         interactionChecks += 1;
 
         currentRoute = '/tools/random-activity/ (Phase 3B interaction)';

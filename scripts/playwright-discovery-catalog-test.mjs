@@ -39,26 +39,26 @@ try {
     await visit('/tools/game-finder/');
     await page.locator('article.phase3b-tool__card').first().waitFor();
     const finder = page.locator('article.phase3b-tool__card');
-    assert.equal(await finder.count(), 35);
-    await page.getByLabel('Progress', { exact: true }).selectOption('local-save');
+    assert.equal(await finder.count(), 32);
+    await page.getByLabel('Progress', { exact: true }).selectOption('local-records');
     assert.equal(await finder.count(), 2);
-    assert.ok((await finder.locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).every(href => href.startsWith('/experiences/')));
+    assert.ok((await finder.locator('a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).every(href => href.startsWith('/arcade/')));
     await page.getByRole('button', { name: 'Reset answers' }).click();
     await page.getByRole('radio', { name: 'Timed', exact: true }).check();
     assert.equal(await finder.count(), 2);
     await page.getByRole('radio', { name: 'Pass and play', exact: true }).check();
     assert.equal(await finder.count(), 0);
     await page.getByRole('button', { name: 'Reset answers' }).click();
-    assert.equal(await finder.count(), 35);
+    assert.equal(await finder.count(), 32);
     await visit('/tools/discovery-wheel/');
     await page.locator('.phase3b-tool__results article').first().waitFor();
     const wheel = page.locator('.phase3b-tool__results article');
     const seen = new Set();
-    for (let offset = 0; offset < 35; offset++) {
+    for (let offset = 0; offset < 32; offset++) {
       (await wheel.locator('h3 a').evaluateAll(nodes => nodes.map(node => node.getAttribute('href')))).forEach(href => seen.add(href));
       await page.getByRole('button', { name: 'Spin the shortlist' }).click();
     }
-    assert.equal(seen.size, 35, 'all catalog entries reachable');
+    assert.equal(seen.size, 32, 'all catalog entries reachable');
     await page.getByLabel('Session limit').selectOption('5');
     assert.equal(await wheel.count(), 2);
     await page.getByLabel('Pace', { exact: true }).selectOption('untimed');
@@ -66,7 +66,7 @@ try {
     await visit('/tools/session-planner/');
     await page.locator('.phase3b-tool__results article').first().waitFor();
     const planner = page.locator('.phase3b-tool__results article');
-    assert.equal(await planner.count(), 35);
+    assert.equal(await planner.count(), 32);
     await page.getByLabel('Minutes available').fill('1');
     assert.match(await planner.filter({ hasText: 'Word Tile Rush' }).innerText(), /0 full countdowns/);
     assert.match(await planner.filter({ hasText: 'Pattern Pairs' }).innerText(), /Choose your own stopping point/);
@@ -76,5 +76,5 @@ try {
     await context.close();
   }
   assert.deepEqual(errors, []);
-  console.log(`PASS full-catalog discovery browser: ${checks} routes, two widths, legacy routes, grouped facets, all 35 wheel targets, exact filters, honest countdown capacity`);
+  console.log(`PASS full-catalog discovery browser: ${checks} routes, two widths, legacy routes, grouped facets, all 32 wheel targets, exact filters, honest countdown capacity`);
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }
