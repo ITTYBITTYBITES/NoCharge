@@ -37,7 +37,7 @@ try {
   assert.equal(merged.bests[0].score, 20);
   assert.equal(merged.bests[0].milliseconds, 200);
   assert.equal(merged.daily.length, 2);
-  assert.equal(merged.tiers[0], 3);
+  assert.equal(merged.tiers[0], 5); // Fast Pattern Pairs PB is now an optional skill route.
   assert.deepEqual(p.mergeArcadeProgress(merged, b), merged);
   assert.deepEqual(p.mergeArcadeProgress(a, b), p.mergeArcadeProgress(b, a));
   assert.equal(p.xp(p.mergeArcadeProgress(merged, merged)), p.xp(merged));
@@ -107,9 +107,7 @@ try {
   assert.equal(p.arcadeRank(100).level, 2);
   assert.equal(p.arcadeRank(1e9).level, 100);
   assert.equal(
-    new Set(
-      Array.from({ length: 100 }, (_, i) => p.arcadeRank(i * i * 100).title),
-    ).size,
+    new Set(p.RANK_XP.map((points) => p.arcadeRank(points).title)).size,
     100,
   );
   const data = new Map();

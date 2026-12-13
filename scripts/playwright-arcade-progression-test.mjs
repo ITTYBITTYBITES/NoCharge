@@ -98,6 +98,63 @@ try {
       .waitFor();
     await context.close();
   }
+  // Reload a historical schema-1 record: upgrades are additive and do not rewrite storage.
+  const legacyContext = await browser.newContext();
+  await stubAdsterraNetwork(legacyContext);
+  await stubGa4Network(legacyContext);
+  const legacy = {
+    version: 1,
+    firstSeen: '2024-02-29',
+    lastSeen: '2024-02-29',
+    actors: {
+      'aaaaaaaa-aaaaaaaa': {
+        1: { starts: [[1, 15]], sessions: [[1, 15]], wins: [[1, 5]] },
+      },
+    },
+    tiers: { 1: 2 },
+    badges: [0, 40, 41, 42],
+    daily: [],
+    bests: {},
+    recent: {},
+    activityDays: [],
+    pinned: [42],
+  };
+  const rawLegacy = JSON.stringify(legacy);
+  await legacyContext.addInitScript((raw) => {
+    localStorage.setItem('nocharge-arcade-progression-v1', raw);
+    localStorage.setItem(
+      'nocharge:consent',
+      JSON.stringify({ status: 'declined', updatedAt: Date.now() }),
+    );
+  }, rawLegacy);
+  const legacyPage = await legacyContext.newPage();
+  legacyPage.on('pageerror', (e) => errors.push(e.message));
+  await legacyPage.goto(origin + '/arcade/trophies/');
+  await legacyPage.getByRole('heading', { name: /^Level / }).waitFor();
+  assert.ok(
+    Number(
+      (
+        await legacyPage.getByRole('heading', { name: /^Level / }).textContent()
+      ).match(/Level (\d+)/)[1],
+    ) >= 3,
+  );
+  await legacyPage
+    .getByRole('button', { name: 'Game Mastery', exact: true })
+    .click();
+  const sumMastery = legacyPage
+    .locator('li')
+    .filter({
+      has: legacyPage.getByRole('link', { name: 'sum sprint', exact: true }),
+    });
+  assert.match(await sumMastery.innerText(), /Gold/);
+  assert.match(await sumMastery.innerText(), /Silver ≥ 12 points/);
+  assert.equal(
+    await legacyPage.evaluate(() =>
+      localStorage.getItem('nocharge-arcade-progression-v1'),
+    ),
+    rawLegacy,
+  );
+  await legacyContext.close();
   const context = await browser.newContext();
   await stubAdsterraNetwork(context);
   await stubGa4Network(context);

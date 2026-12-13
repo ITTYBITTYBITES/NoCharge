@@ -109,6 +109,31 @@ export interface BadgeRule {
   group: 'breadth' | 'daily' | 'longevity' | 'seasonal';
   test: (state: ArcadeProgress, games: readonly ProgressGame[]) => boolean;
 }
+/** Stable IDs: existing daily bits 40–46 retain their original meanings.
+ * New milestones occupy unused bits below the existing highest badge (123). */
+export const DAILY_MILESTONES = [
+  [1, 40],
+  [3, 47],
+  [7, 41],
+  [14, 48],
+  [30, 42],
+  [60, 49],
+  [100, 43],
+  [180, 55],
+  [365, 44],
+  [500, 56],
+  [730, 45],
+  [1000, 46],
+] as const;
+/** Local calendar strings only; Feb 29 anniversaries begin Feb 28 in non-leap years.
+ * Mar 1 and later returns qualify too; in leap years the boundary stays Feb 29. */
+export function anniversaryDate(firstSeen: string, years: number): string {
+  const year = String(Number(firstSeen.slice(0, 4)) + years).padStart(4, '0');
+  const candidate = `${year}${firstSeen.slice(4)}`;
+  return firstSeen.endsWith('-02-29') && !validDay(candidate)
+    ? `${year}-02-28`
+    : candidate;
+}
 export const BADGE_RULES: readonly BadgeRule[] = [
   {
     id: 0,
@@ -143,8 +168,8 @@ export const BADGE_RULES: readonly BadgeRule[] = [
     group: 'breadth',
     test: (s) => Object.values(s.tiers).filter((t) => t > 0).length >= n,
   })),
-  ...[1, 7, 30, 100, 365, 730, 1000].map((n, i): BadgeRule => ({
-    id: 40 + i,
+  ...DAILY_MILESTONES.map(([n, id]): BadgeRule => ({
+    id,
     title: `Daily Challenger ${n}`,
     criteria: `Complete daily puzzles on ${n} distinct dates; missed days never reset progress.`,
     group: 'daily',
@@ -156,14 +181,16 @@ export const BADGE_RULES: readonly BadgeRule[] = [
     criteria: `Return to Arcade on or after your ${n}-year local anniversary.`,
     group: 'longevity',
     test: (s) =>
-      s.activityDays.some(
-        (day) =>
-          day >=
-          `${Number(s.firstSeen.slice(0, 4)) + n}${s.firstSeen.slice(4)}`,
-      ),
+      s.activityDays.some((day) => day >= anniversaryDate(s.firstSeen, n)),
   })),
   ...[
-    { name: 'New Year', match: (d: string) => d.endsWith('-01-01') },
+    {
+      name: 'New Year',
+      match: (d: string) =>
+        d.slice(5, 7) === '01' &&
+        Number(d.slice(8)) >= 1 &&
+        Number(d.slice(8)) <= 7,
+    },
     { name: 'March', match: (d: string) => d.slice(5, 7) === '03' },
     { name: 'June', match: (d: string) => d.slice(5, 7) === '06' },
     { name: 'September', match: (d: string) => d.slice(5, 7) === '09' },
@@ -171,7 +198,10 @@ export const BADGE_RULES: readonly BadgeRule[] = [
   ].map((rule, i): BadgeRule => ({
     id: 60 + i,
     title: `${rule.name} Stamp`,
-    criteria: `Play in ${rule.name}, according to this device’s date.`,
+    criteria:
+      rule.name === 'New Year'
+        ? 'Play January 1–7, according to this device’s date.'
+        : `Play in ${rule.name}, according to this device’s date.`,
     group: 'seasonal',
     test: (s) => s.activityDays.some(rule.match),
   })),
@@ -218,10 +248,41 @@ export function evaluateProgress(
   const state = structuredClone(input);
   for (const game of games) {
     const rule = game.mastery ?? DEFAULT_MASTERY;
-    const value = gameCounts(state, game.id)[rule.metric];
+    const counts = gameCounts(state, game.id);
+    const value = counts[rule.metric];
+    let skillTier = 0;
+    if (counts.sessions > 0)
+      for (const benchmark of rule.skill ?? []) {
+        // Missing scope is legacy/default only; never pool unrelated variants.
+        const best =
+          benchmark.mode || benchmark.difficulty
+            ? state.scopedBests?.[
+                `${game.id}:${benchmark.mode ?? 'default'}:${benchmark.difficulty ?? 'default'}`
+              ]
+            : state.bests[game.id];
+        const metric = best?.[benchmark.metric];
+        if (metric === undefined || !Number.isFinite(metric) || metric < 0)
+          continue;
+        if (
+          benchmark.metric === 'milliseconds' &&
+          (counts.wins === 0 || metric <= 0)
+        )
+          continue;
+        const reached = benchmark.thresholds.filter((threshold) =>
+          benchmark.metric === 'score'
+            ? metric >= threshold
+            : metric <= threshold,
+        ).length;
+        if (reached > 0)
+          skillTier = Math.max(
+            skillTier,
+            Math.min(5, rule.thresholds.length, reached + 1),
+          );
+      }
     state.tiers[game.id] = Math.max(
       state.tiers[game.id] ?? 0,
       rule.thresholds.filter((n) => value >= n).length,
+      skillTier,
     );
   }
   // Fixed point: future badge rules may refer to other milestones, never award XP incrementally.
@@ -255,11 +316,28 @@ const rankNames = [
   'Legend',
   'Constellation',
 ];
+/** Cumulative thresholds for levels 1–100. Linear per-rank cost ramps avoid
+ * exponential cliffs. Every threshold is at or below the legacy quadratic curve. */
+export const RANK_XP: readonly number[] = (() => {
+  const floors = [0];
+  for (let rank = 2; rank <= 100; rank++) {
+    const cost =
+      rank === 2
+        ? 100
+        : rank <= 15
+          ? 150
+          : rank <= 50
+            ? 200 + 40 * (rank - 16)
+            : 1600 + 60 * (rank - 51);
+    floors.push(floors[floors.length - 1] + cost);
+  }
+  return Object.freeze(floors);
+})();
 export function arcadeRank(points: number) {
   let level = 1;
-  while (level < 100 && points >= level * level * 100) level++;
-  const floor = (level - 1) ** 2 * 100;
-  const next = level === 100 ? floor : level ** 2 * 100;
+  while (level < 100 && points >= RANK_XP[level]) level++;
+  const floor = RANK_XP[level - 1];
+  const next = level === 100 ? floor : RANK_XP[level];
   return {
     level,
     title: `${rankNames[Math.min(9, Math.floor((level - 1) / 10))]} ${((level - 1) % 10) + 1}`,
@@ -473,7 +551,7 @@ export function readProgress(): ArcadeProgress {
       if (game)
         state.daily = union(state.daily, [`${game.id}:${key.slice(-10)}`]);
     }
-    return state;
+    return raw || state.daily.length ? evaluateProgress(state) : state;
   } catch {
     return emptyProgress();
   }

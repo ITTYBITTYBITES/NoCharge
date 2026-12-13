@@ -70,7 +70,7 @@
     "test:arcade-daily": "node scripts/arcade-daily-test.mjs",
     "test:arcade-daily-browser": "node scripts/playwright-arcade-daily-test.mjs",
     "test:game-night-kit": "node scripts/game-night-kit-test.mjs",
-    "test:arcade-progression": "node scripts/arcade-progression-test.mjs",
+    "test:arcade-progression": "node scripts/arcade-progression-test.mjs && node scripts/arcade-pacing-test.mjs",
     "test:arcade-progression-browser": "node scripts/playwright-arcade-progression-test.mjs"
   },
   "dependencies": {
