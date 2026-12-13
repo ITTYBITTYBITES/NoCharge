@@ -1,3 +1,5 @@
+import { gameNightKit } from './gameNightKit';
+import { categoryLabel, tagLabel, uniqueLabels } from './discoveryTaxonomy';
 import { batchOneArcadeEntries } from './arcade-batch-one';
 import { isPaperActivity } from './paperActivities';
 import { plannedPrintableLeaves } from './printableTaxonomy';
@@ -603,6 +605,7 @@ export const contentRegistry: readonly CatalogEntry[] = [
   ...newToolEntries,
   ...guideArticles,
   ...pillarGuides,
+  gameNightKit,
   ...experienceGuides,
   ...resellerGuides,
   barnRoadGuide,
@@ -1131,7 +1134,7 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
           if (candidate.status === 'published') issue('invalid-content', 'guide sections must be objects with a heading and substantive paragraphs.');
           continue;
         }
-        const section = sectionValue as { heading?: unknown; paragraphs?: unknown; steps?: unknown };
+        const section = sectionValue as { heading?: unknown; paragraphs?: unknown; steps?: unknown; links?: unknown };
         const heading = nonEmptyString(section.heading) ? section.heading : 'Untitled';
         const normalizedHeading = foldAsciiCase(heading.trim());
         if (candidate.status === 'published') {
@@ -1141,6 +1144,7 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
           }
           if (headings.has(normalizedHeading)) issue('invalid-content', `guide heading “${heading}” is duplicated.`);
           headings.add(normalizedHeading);
+          if (section.links !== undefined && (!Array.isArray(section.links) || section.links.some((link: unknown) => !link || typeof link !== 'object' || !('label' in link) || !nonEmptyString(link.label) || !('path' in link) || typeof link.path !== 'string' || !/^\/(?!\/)[a-z0-9/-]+\/$/.test(link.path)))) issue('invalid-content', 'Guide links require a label and an internal canonical path.');
           if (section.steps !== undefined && (!Array.isArray(section.steps) || section.steps.some((step: unknown) => !nonEmptyString(step)))) {
             issue('invalid-content', `guide section “${heading}” has an invalid steps list.`);
           }
@@ -1327,12 +1331,12 @@ export function getRelatedEntries(
       .filter((candidate): candidate is PublishedCatalogEntry => candidate !== undefined && candidate.id !== entry.id)
       .slice(0, limit);
   }
-  const targetTags = new Set(entry.tags.map((tag) => foldAsciiCase(tag)));
+  const targetTags = new Set(entry.tags.map((tag) => foldAsciiCase(tagLabel(tag))));
   return getPublishedEntries(entries)
     .filter((candidate) => candidate.id !== entry.id && candidate.slug !== entry.slug)
     .map((candidate) => {
-      const sharedTags = candidate.tags.filter((tag) => targetTags.has(foldAsciiCase(tag))).length;
-      const score = sharedTags * 4 + (candidate.category === entry.category ? 2 : 0) + (candidate.section === entry.section ? 1 : 0) + (candidate.featured ? 0.5 : 0);
+      const sharedTags = candidate.tags.filter((tag) => targetTags.has(foldAsciiCase(tagLabel(tag)))).length;
+      const score = sharedTags * 4 + (categoryLabel(candidate.category) === categoryLabel(entry.category) ? 2 : 0) + (candidate.section === entry.section ? 1 : 0) + (candidate.featured ? 0.5 : 0);
       return { candidate, score };
     })
     .filter(({ score }) => score > 0)
@@ -1349,16 +1353,16 @@ export interface ContentFacets {
   tags: string[];
 }
 
-export function getFacets(entries: readonly CatalogEntry[] = contentRegistry): ContentFacets {
-  const published = getPublishedEntries(entries);
+export function getFacets(entries: readonly CatalogEntry[] = contentRegistry, section?: ContentSection): ContentFacets {
+  const published = getPublishedEntries(entries).filter(entry => !section || entry.section === section);
   return {
     sections: CONTENT_SECTIONS.map((section) => ({
       id: section.id,
       label: section.title,
       count: published.filter((entry) => entry.section === section.id).length,
     })).filter((section) => section.count > 0),
-    categories: [...new Set(published.map((entry) => entry.category))].sort(compareForDisplay),
-    tags: [...new Set(published.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay),
+    categories: uniqueLabels(published.map(entry => entry.category), categoryLabel),
+    tags: uniqueLabels(published.flatMap(entry => [...entry.tags]), tagLabel),
   };
 }
 

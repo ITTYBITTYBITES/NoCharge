@@ -1,18 +1,23 @@
+import { categoryMatches, tagMatches } from '../content/discoveryTaxonomy';
+import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
 import { DestinationGlyph } from '../components/Icons';
 import { EmptyState, PageIntro, SectionHeading } from '../components/Primitives';
+import type { ContentSection } from '../content/schemas';
 import { CONTENT_SECTIONS } from '../content/sections';
 import { getFacets, getPublishedEntries } from '../content/registry';
-import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
+import { compareForDisplay, compareUpdatedAt } from '../lib/localePinning';
 import { useT } from '../i18n/useT';
 
 export function DiscoverPage() {
   const entries = getPublishedEntries();
-  const facets = getFacets();
+  const sectionFacets = getFacets();
   const [section, setSection] = useState('all');
+  const sectionEntries = entries.filter(entry => section === 'all' || entry.section === section);
+  const facets = getFacets(undefined, section === 'all' ? undefined : section as ContentSection);
   const [category, setCategory] = useState('all');
   const [tag, setTag] = useState('all');
   const [featuredOnly, setFeaturedOnly] = useState(false);
@@ -20,8 +25,8 @@ export function DiscoverPage() {
 
   const visibleEntries = useMemo(() => entries
     .filter((entry) => section === 'all' || entry.section === section)
-    .filter((entry) => category === 'all' || entry.category === category)
-    .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => foldAsciiCase(entryTag) === foldAsciiCase(tag)))
+    .filter((entry) => categoryMatches(entry.category, category))
+    .filter((entry) => tagMatches(entry.tags, tag))
     .filter((entry) => !featuredOnly || entry.featured)
     .sort((left, right) => Number(right.featured) - Number(left.featured)
       || compareUpdatedAt(right.updatedAt, left.updatedAt)
@@ -40,20 +45,20 @@ export function DiscoverPage() {
       <PageIntro
         eyebrow="05 / Find something"
         title="Good things, ready to explore."
-        lead="Browse the local Barn Road Chronicles game, Android app and release pages, practical tools, and guides from one place. Filter by section, category, tag, or featured pick."
+        lead="Browse lightweight Arcade browser games, richer App Experiences, practical tools, and guides. Arcade and App Experiences are separate sections; choose either to see only its entries and filters."
         breadcrumb={[{ label: 'Discover' }]}
         status={false}
       />
       <section className="discover-directory" aria-labelledby="discover-library-title">
-        <SectionHeading id="discover-library-title" eyebrow="The published library" title="Find a useful next click." aside={<span className="catalog-count">{tn('catalog.count.entries', entries.length)}</span>}>
+        <SectionHeading id="discover-library-title" eyebrow="The published library" title="Find a useful next click." aside={<span className="catalog-count">{tn('catalog.count.entries', sectionEntries.length)}</span>}>
           Every card links to its public detail page. Draft and archived records are not included in these results or filters.
         </SectionHeading>
         <div className="catalog-filters catalog-filters--discover" aria-label={t('filters.discoverGroup')}>
           <label>
             <span>{t('filters.section')}</span>
-            <select aria-label={t('filters.bySection')} value={section} onChange={(event) => setSection(event.target.value)}>
+            <select aria-label={t('filters.bySection')} value={section} onChange={(event) => { setSection(event.target.value); setCategory('all'); setTag('all'); }}>
               <option value="all">{t('filters.allSections')}</option>
-              {facets.sections.map((item) => <option key={item.id} value={item.id}>{item.label} ({item.count})</option>)}
+              {sectionFacets.sections.map((item) => <option key={item.id} value={item.id}>{item.label} ({item.count})</option>)}
             </select>
           </label>
           <label>
@@ -67,7 +72,7 @@ export function DiscoverPage() {
             <span>{t('filters.tag')}</span>
             <select aria-label={t('filters.discoverTag')} value={tag} onChange={(event) => setTag(event.target.value)}>
               <option value="all">{t('filters.allTags')}</option>
-              {facets.tags.map((value) => <option key={value} value={value}>{value}</option>)}
+              <DiscoveryTagOptions tags={facets.tags} />
             </select>
           </label>
           <label className="catalog-checkbox">
@@ -75,7 +80,7 @@ export function DiscoverPage() {
             <span>{t('filters.featuredOnly')}</span>
           </label>
         </div>
-        <p className="catalog-results-count" aria-live="polite">{tn('catalog.results.showingPublished', entries.length, { visible: visibleEntries.length, total: entries.length })}</p>
+        <p className="catalog-results-count" aria-live="polite">{tn('catalog.results.showingPublished', sectionEntries.length, { visible: visibleEntries.length, total: sectionEntries.length })}</p>
         {visibleEntries.length > 0 ? (
           <div className="catalog-grid">
             {visibleEntries.map((entry) => <ContentCard key={entry.id} entry={entry} />)}

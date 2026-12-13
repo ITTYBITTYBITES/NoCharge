@@ -1,5 +1,7 @@
 # Arcade-only return links
 
+> Current contract: see [ARCADE-DAILY-AND-RETURN-USE.md](ARCADE-DAILY-AND-RETURN-USE.md), which supersedes the return-link placement below.
+
 Moves “Jump back in” from the homepage to the main `/arcade/` landing, ahead of the flagship collection. Category landings do not mount it. The homepage retains its newest Arcade feature and editorial Experience highlights; only the private return-links block moves.
 
 `getRecentlyPlayedArcadeEntries` resolves unique IDs against published content and accepts Arcade entries only. Interactive Experiences, unknown IDs, guides and other content cannot appear. Empty or Experience-only history leaves the section absent. No local history enters prerendered HTML.

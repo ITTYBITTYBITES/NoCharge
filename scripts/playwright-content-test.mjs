@@ -10,7 +10,7 @@ import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stu
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
 const toolCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/tools\/[^/]+\/<\/loc>/gu)].length;
-const catalogCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/(?:arcade|experiences|tools|guides|printables)\/[^/]+\/<\/loc>/gu)].length;
+const catalogCount = [...sitemap.replace('<loc>https://nocharge.net/arcade/daily/</loc>', '').matchAll(/<loc>https:\/\/nocharge\.net\/(?:arcade|experiences|tools|guides|printables)\/[^/]+\/<\/loc>/gu)].length;
 const reportDirectory = path.join(root, '.nocharge-review', 'content-phase4c');
 const viewports = [
   { name: 'desktop-1440', width: 1440, height: 1000 },
@@ -736,6 +736,8 @@ try {
         currentRoute = '/arcade/hangman/ (letter input, repeat guard, and pause)';
         await page.goto(pathWithEvent('/arcade/hangman/'), { waitUntil: 'domcontentloaded' });
         await page.getByRole('button', { name: 'Start round' }).click();
+        await page.waitForFunction(() => document.querySelector('.arcade-hangman')?.getAttribute('data-game-state') === 'playing');
+        await page.locator('.arcade-hangman').focus();
         await page.keyboard.press('R');
         await page.waitForFunction(() => document.querySelector('[aria-label="Letters guessed"]')?.textContent === '1');
         assert.equal(await page.locator('[aria-label="Incorrect guesses"]').innerText(), '0 / 6', 'a physical keyboard letter is accepted without a miss');
@@ -1163,31 +1165,49 @@ try {
 
         currentRoute = '/tools/discovery-wheel/ (Phase 3B interaction)';
         await page.goto(pathWithEvent('/tools/discovery-wheel/'), { waitUntil: 'domcontentloaded' });
-        await page.getByRole('link', { name: 'Pattern Pairs' }).waitFor({ state: 'visible' });
+        await page.locator('.phase3b-tool__results article').first().waitFor();
+        await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
+        const beforeSpin = await page.locator('.phase3b-tool__results h3 a').allTextContents();
         await page.getByRole('button', { name: 'Spin the shortlist' }).click();
-        await page.locator('.phase3b-tool__results h3 a').first().getByText('Sum Sprint', { exact: true }).waitFor({ state: 'visible' });
+        assert.notDeepEqual(await page.locator('.phase3b-tool__results h3 a').allTextContents(), beforeSpin);
         await page.getByLabel('Session limit').selectOption('5');
-        await page.getByLabel('Pace').selectOption('untimed');
-        assert.equal(await page.locator('.phase3b-tool__results article').count(), 1, 'Discovery Wheel intersects its time and no-countdown constraints');
+        assert.equal(await page.locator('.phase3b-tool__results article').count(), 2, 'only verified countdowns pass the cap');
+        await page.getByLabel('Pace', { exact: true }).selectOption('untimed');
+        assert.equal(await page.locator('.phase3b-tool__results article').count(), 0, 'a countdown cap and no countdown conflict honestly');
+        await page.getByRole('button', { name: 'Reset filters' }).click();
+        assert.match(await page.locator('.phase3b-tool__status').innerText(), /32 matches/);
         interactionChecks += 1;
 
-        currentRoute = '/tools/game-finder/ (Phase 3B interaction)';
+        currentRoute = '/tools/game-finder/ (full catalog interaction)';
         await page.goto(pathWithEvent('/tools/game-finder/'), { waitUntil: 'domcontentloaded' });
-        await page.getByRole('radio', { name: 'Memory' }).check();
-        assert.equal(await page.locator('article.phase3b-tool__card').count(), 1, 'Game Finder intersects its activity category with the published game facts');
+        await page.locator('article.phase3b-tool__card').first().waitFor();
+        await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), 32);
+        await page.getByRole('radio', { name: 'Memory puzzle', exact: true }).check();
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), 1);
         await page.getByRole('radio', { name: 'Mouse or touch' }).check();
-        assert.equal(await page.locator('article.phase3b-tool__card').count(), 1, 'Game Finder keeps the matching input-compatible result');
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), 1);
         await page.getByRole('button', { name: 'Reset answers' }).click();
-        assert.equal(await page.locator('article.phase3b-tool__card').count(), 2, 'Game Finder reset restores the unfiltered catalog');
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), 32, 'reset restores all Arcade games');
+        await page.getByLabel('Progress', { exact: true }).selectOption('local-records');
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), 2);
         interactionChecks += 1;
 
-        currentRoute = '/tools/session-planner/ (Phase 3B interaction)';
+        currentRoute = '/tools/session-planner/ (verified countdown capacity)';
         await page.goto(pathWithEvent('/tools/session-planner/'), { waitUntil: 'domcontentloaded' });
-        await page.locator('.phase3b-tool__results article').first().waitFor({ state: 'visible' });
+        await page.locator('.phase3b-tool__results article').first().waitFor();
+        await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
+        assert.equal(await page.locator('.phase3b-tool__results article').count(), 32, 'no twelve-result truncation');
         const plannerCards = await page.locator('.phase3b-tool__results article').allInnerTexts();
-        assert.ok(plannerCards.some((text) => text.includes('about 2 runs in 10 min')), 'Session Planner shows the rounded-midpoint run estimate beside the range');
+        assert.ok(plannerCards.some(text => text.includes('10 full countdowns in 10 min')));
+        assert.ok(plannerCards.some(text => text.includes('Choose your own stopping point')));
+        await page.getByLabel('Minutes available').fill('1');
+        assert.ok((await page.locator('.phase3b-tool__results').innerText()).includes('0 full countdowns in 1 min'));
         await page.getByLabel('Minutes available').fill('20');
-        assert.ok((await page.locator('.phase3b-tool__status').innerText()).includes('20 min'), 'Session Planner updates its bounded minute budget');
+        assert.match(await page.locator('.phase3b-tool__status').innerText(), /20 min/);
+        await page.getByLabel('Progress', { exact: true }).selectOption('local-records');
+        assert.equal(await page.locator('.phase3b-tool__results article').count(), 2);
+        for (const href of await page.locator('.phase3b-tool__results h3 a').evaluateAll(links => links.map(link => link.getAttribute('href')))) assert.ok(href.startsWith('/arcade/'));
         interactionChecks += 1;
 
         currentRoute = '/tools/random-activity/ (Phase 3B interaction)';
@@ -1365,7 +1385,7 @@ try {
       'Contrast Checker exact ratio, swap, thresholds, and invalid-hex handling',
       'Discovery Wheel filtering and rotating shortlist',
       'Game Finder intersections, input facts, and reset',
-      'Session Planner rounded-midpoint run estimates',
+      'Session Planner verified countdown capacity and open-ended labels',
       'Random Activity draw, canonical link, and display-only clear',
       'Ambient Mixer explicit audio start/stop and default volume',
       'Singing Bowl presets, frequency bounds, URL fragment restore, and hydration',

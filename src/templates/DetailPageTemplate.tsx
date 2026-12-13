@@ -1,3 +1,4 @@
+import { availabilityLabel } from '../content/experienceAvailability';
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
@@ -130,6 +131,11 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
           <h1>{entry.title}</h1>
         </div>
         <p className="detail-header__summary">{entry.summary}</p>
+        {entry.kind === 'experience' && <div className="experience-availability" data-experience-availability>
+          <span className="experience-platform-badge">{availabilityLabel(entry)}</span>
+          {entry.presentation === 'interactive-demo' && <a className="button button--primary" href="#instructions-title">Play Here</a>}
+          {entry.presentation === 'editorial-mini-site' && <><a className="button button--primary" href={`#${entry.slug}-overview-title`}>Read Product Overview</a><p>Review the product workflow and platform notes below; this page is not an interactive app demo.</p></>}
+        </div>}
         {entry.kind === 'tool' && <p>For people working with {foldAsciiCase(entry.category)}, including educators, creators, and site owners. This free tool runs client-side in your browser: no signup or file upload is required.</p>}
         <div className="detail-header__metadata">
           {entry.kind === 'guide' && <span>By NoCharge</span>}
@@ -154,6 +160,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                 <section id={anchorFor(sectionItem.heading)}>
                   <h2>{sectionItem.heading}</h2>
                   {sectionItem.paragraphs.map((paragraph, paragraphIndex) => <p key={`${sectionItem.heading}-${paragraphIndex}`}>{paragraph}</p>)}
+                  {sectionItem.links && <ul>{sectionItem.links.map(link => <li key={link.label}><a href={link.path}>{link.label}</a></li>)}</ul>}
                   {sectionItem.table && <div className="guide-table-wrap"><table><caption>{sectionItem.table.caption}</caption><thead><tr>{sectionItem.table.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{sectionItem.table.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}>{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}
                   {sectionItem.steps && <ol>{sectionItem.steps.map((step, stepIndex) => <li key={`${sectionItem.heading}-step-${stepIndex}`}>{step}</li>)}</ol>}
                 </section>

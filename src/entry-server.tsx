@@ -11,6 +11,7 @@ import { ConsentProvider } from './theme/ConsentProvider';
 async function serverPageComponentsFor(routeId: PageRouteId, pathname: string): Promise<ServerPageComponents> {
   switch (routeId) {
     case 'home': return { home: (await import('./pages/HomePage')).HomePage };
+    case 'arcadeDaily': return { arcadeDaily: (await import('./pages/ArcadeDailyPage')).ArcadeDailyPage };
     case 'arcadeHub': return { arcadeHub: (await import('./pages/ArcadePage')).ArcadePage };
     case 'coosShop': return { coosShop: (await import('./pages/CoosJointShopPage')).CoosJointShopPage };
     case 'coosTheater': return { coosTheater: (await import('./pages/CoosJointTheaterPage')).CoosJointTheaterPage };

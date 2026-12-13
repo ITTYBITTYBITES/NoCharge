@@ -3963,3 +3963,7 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .arcade-new__grid > div { min-width:0; }
 .arcade-new__grid .catalog-card { margin-bottom:12px; }
 @media(max-width:600px){.arcade-new__grid {grid-template-columns:1fr;}}
+
+.arcade-daily { padding: 24px; border: 1px solid var(--border-soft); border-radius: 14px; background: var(--paper-strong); overflow-wrap: anywhere; }
+.daily-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
+.daily-card { min-width: 0; padding: 16px; border: 1px solid var(--border-soft); border-radius: 10px; }

@@ -12,6 +12,7 @@ import { trackPageView } from './integrations/analytics';
 
 export type PageRouteId =
   | 'home'
+  | 'arcadeDaily'
   | 'arcadeHub'
   | 'experiencesHub'
   | 'coosShop'
@@ -53,6 +54,7 @@ type PageLoader = () => Promise<{ default: ComponentType }>;
 
 const pageLoaders: Record<PageRouteId, PageLoader> = {
   home: () => import('./pages/HomePage').then(({ HomePage }) => ({ default: HomePage })),
+  arcadeDaily: () => import('./pages/ArcadeDailyPage').then(({ ArcadeDailyPage }) => ({ default: ArcadeDailyPage })),
   arcadeHub: () => import('./pages/ArcadePage').then(({ ArcadePage }) => ({ default: ArcadePage })),
   coosShop: () => import('./pages/CoosJointShopPage').then(({ CoosJointShopPage }) => ({ default: CoosJointShopPage })),
   coosTheater: () => import('./pages/CoosJointTheaterPage').then(({ CoosJointTheaterPage }) => ({ default: CoosJointTheaterPage })),
@@ -89,6 +91,7 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
 
 const clientPageComponents: Record<PageRouteId, ElementType> = {
   home: lazy(pageLoaders.home),
+  arcadeDaily: lazy(pageLoaders.arcadeDaily),
   arcadeHub: lazy(pageLoaders.arcadeHub),
   experiencesHub: lazy(pageLoaders.experiencesHub),
   coosShop: lazy(pageLoaders.coosShop),
@@ -142,6 +145,7 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (/^\/printables\/topics\/[^/]+\/$/u.test(route)) return 'printablesTopic';
   if (/^\/printables\/categories\/[^/]+\/$/u.test(route)) return 'printablesCategory';
   if (/^\/printables\/[^/]+\/$/u.test(route)) return 'printableDetail';
+  if (route === '/arcade/daily/') return 'arcadeDaily';
   if (route === '/discover/') return 'discover';
   if (route === '/shop/') return 'shop';
   if (/^\/shop\/[^/]+\/$/u.test(route)) return 'storefrontBrand';
@@ -353,6 +357,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/shop/" element={page('shop')} />
       <Route path="/shop/:brandSlug/" element={page('storefrontBrand')} />
       <Route path="/arcade/categories/:slug/" element={page('arcadeCategory')} />
+      <Route path="/arcade/daily/" element={page('arcadeDaily')} />
       <Route path="/arcade/:slug/" element={page('arcadeDetail')} />
       <Route path="/experiences/coosjoint/theater/" element={page('coosTheater')} />
       <Route path="/experiences/:slug/" element={page('experienceDetail')} />

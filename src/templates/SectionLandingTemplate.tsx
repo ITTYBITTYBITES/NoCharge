@@ -1,3 +1,8 @@
+import { EXPERIENCE_AVAILABILITY, experienceAvailability } from '../content/experienceAvailability';
+import { ArcadeDaily } from '../components/ArcadeDaily';
+import { RecentReturnLinks } from '../components/HomeDiscovery';
+import { categoryLabel, categoryMatches, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
+import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
 import { NewArcadeGames } from '../components/NewArcadeGames';
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
 import { useEffect, useMemo, useState } from 'react';
@@ -38,14 +43,15 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   const { t, tn } = useT();
   const entries = getPublishedBySection(section);
   const directoryAdSlot = directoryAdSlots[section];
-  const categories = [...new Set(entries.map((entry) => entry.category))].sort(compareForDisplay);
+  const categories = uniqueLabels(entries.map(entry => entry.category), categoryLabel);
   const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay);
-  const [category, setCategory] = useState(initialCategory ?? 'all');
+  const [category, setCategory] = useState(initialCategory ? categoryLabel(initialCategory) : 'all');
   const [tag, setTag] = useState('all');
+  const [availability, setAvailability] = useState('all');
   const [sort, setSort] = useState<SortOrder>(section === 'arcade' ? 'newest' : 'featured');
 
   useEffect(() => {
-    if (initialCategory !== undefined) setCategory(initialCategory);
+    if (initialCategory !== undefined) setCategory(categoryLabel(initialCategory));
   }, [initialCategory]);
 
   const studioFilter: StudioCategoryFilter = category === 'Games & Interactive Releases'
@@ -60,23 +66,25 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   };
 
   const visibleEntries = useMemo(() => entries
-    .filter((entry) => category === 'all' || entry.category === category)
-    .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => foldAsciiCase(entryTag) === foldAsciiCase(tag)))
+    .filter((entry) => categoryMatches(entry.category, category))
+    .filter((entry) => tagMatches(entry.tags, tag))
+    .filter(entry => availability === 'all' || entry.kind !== 'experience' || experienceAvailability(entry) === availability)
     .sort((left, right) => {
       if (sort === 'featured' && left.featured !== right.featured) return left.featured ? -1 : 1;
       if (sort === 'newest' && section === 'arcade') return compareArcadeNewest(left, right);
       if (sort === 'newest' && left.updatedAt !== right.updatedAt) return compareUpdatedAt(right.updatedAt, left.updatedAt);
       return compareForDisplay(left.title, right.title);
-    }), [entries, category, tag, sort, section]);
+    }), [entries, category, tag, sort, section, availability]);
 
   const resetFilters = () => {
     setCategory('all');
     setTag('all');
+    setAvailability('all');
     setSort(section === 'arcade' ? 'newest' : 'featured');
   };
 
   const introLead = section === 'experiences'
-    ? 'Play the local Barn Road Chronicles build, explore Android game releases, and compare practical boating and reseller utilities. Platform notes and legal links stay close to each release.'
+    ? 'Play Barn Road Chronicles: Act 1, Shattered Foil and Yearglass Sanctuary here. Explore Coo’s Joint: Coffee Idle and The 2-Second Witness for Android, plus ProfiVue and RideSide product overviews.'
     : definition.description;
 
   const isExperiences = section === 'experiences';
@@ -103,7 +111,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
               <p className="studio-hero__kicker">ITTYBITTYBITES STUDIO GALLERY</p>
               <p className="studio-hero__headline">An IttyBittyBites Experience</p>
               <p className="studio-hero__subcopy">
-                A local browser mystery, independent Android game releases, and practical marine and reseller utilities — each with clear controls, platform notes, and current destinations.
+                Three locally interactive experiences, two Android game showcases, and two practical product overviews — each with clear platform notes and current destinations.
               </p>
             </div>
             <div className="studio-hero__controls">
@@ -143,11 +151,13 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
         />
       )}
 
+      {(section === 'arcade' || isExperiences) && initialCategory === undefined && <RecentReturnLinks section={isExperiences ? 'experiences' : 'arcade'} />}
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
-      {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} />}
+      {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} />}
 
-      {section === 'arcade' && initialCategory === undefined && <NewArcadeGames />}
+      {section === 'arcade' && initialCategory === undefined && <><ArcadeDaily /><p><a href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p><NewArcadeGames /></>}
 
+      {(section === 'guides' || section === 'printables') && <p><a href="/guides/game-night-kit/">Plan a family-friendly Game Night: print, set up, play and score →</a></p>}
       {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-categories-title">
         <SectionHeading id="tool-categories-title" eyebrow="Find the right tool" title="Explore tools by category">Choose a task, then open a tool to use it or copy its embed code.</SectionHeading>
         <nav aria-label="Jump to a tool category" className="tool-category-nav">{getToolGroups().map((group) => <a key={group.id} href={`#${group.id}`}>{group.category}</a>)}</nav>
@@ -186,7 +196,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
           aside={<span className="catalog-count">{tn('catalog.count.entries', entries.length)}</span>}
         >
           {isExperiences
-            ? 'Browse the local Barn Road Chronicles game, two Android game showcases, and practical RideSide and ProfiVue overviews. Filter by Games & Interactive Releases or Practical Utilities, then sort by title or update date.'
+            ? 'Browse all seven releases. Choose Play Here, Android App or Product Overview, then optionally narrow by category. Browser demos and Android releases are separate builds; no save transfer or feature parity is implied.'
             : section === 'arcade'
               ? <>Choose a category or tag: single player, timed, untimed, single session or local records. Pass &amp; Play means sharing one device. Local records keep best scores or completion marks, not a saved board. Try <a href="/arcade/pattern-pairs/">Pattern Pairs</a> for untimed solo play, <a href="/arcade/sum-sprint/">Sum Sprint</a> for a one-minute round, or <a href="/arcade/last-token/">Last Token</a> for two. <a href="/search/">Search all games and tools</a> by title or keyword.</>
               : 'Filter by category or tag, then choose how you want the directory ordered. Only published entries appear here.'}
@@ -199,13 +209,20 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
               {categories.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </label>
+          {isExperiences ? <label><span>Availability</span>
+            <select aria-label="Experience availability" value={availability} onChange={event => setAvailability(event.target.value)}>
+              <option value="all">All Experiences</option>
+              {EXPERIENCE_AVAILABILITY.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
+            </select>
+          </label> : <>
           <label>
             <span>{t('filters.tag')}</span>
             <select aria-label={t('filters.byTag')} value={tag} onChange={(event) => setTag(event.target.value)}>
               <option value="all">{t('filters.allTags')}</option>
-              {tags.map((value) => <option key={value} value={value}>{value}</option>)}
+              <DiscoveryTagOptions tags={tags} />
             </select>
           </label>
+          </>}
           <label>
             <span>{t('filters.sort')}</span>
             <select aria-label={t('filters.sortEntries')} value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}>

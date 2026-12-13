@@ -37,6 +37,13 @@ try {
   assert.equal(recent.clearRecentPlay(storage), true);
   assert.equal(values.get('brc_act1_state'), '{"keep":true}');
   assert.equal(values.get('nocharge-locale'), 'hi');
+  for (let n = 0; n < 10; n++) recent.recordRecentPlay(`experience-test-${n}`, storage);
+  assert.equal(recent.readRecentPlay(storage, 'experiences').length, 6);
+  recent.recordRecentPlay('arcade-pattern-pairs', storage);
+  assert.equal(recent.readRecentPlay(storage).length, 1);
+  assert.equal(recent.readRecentPlay(storage, 'experiences').length, 6, 'independent caps');
+  recent.clearRecentPlay(storage);
+  assert.equal(recent.readRecentPlay(storage, 'experiences').length, 6, 'isolated clear');
   const denied = { getItem() { throw Error('denied'); }, setItem() { throw Error('denied'); }, removeItem() { throw Error('denied'); } };
   assert.deepEqual(recent.readRecentPlay(denied), []);
   assert.equal(recent.recordRecentPlay('arcade-pattern-pairs', denied), false);

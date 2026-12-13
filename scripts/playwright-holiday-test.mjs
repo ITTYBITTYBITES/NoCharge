@@ -226,7 +226,7 @@ try {
               && seasonalSelect?.value === 'auto'
               && seasonalControl?.getAttribute('data-active') === 'true';
           }, { eventId: event.id, theme: mode });
-          if (/^\/(?:arcade|experiences|tools)\/[^/]+\/$/u.test(route)) {
+          if (route !== '/arcade/daily/' && /^\/(?:arcade|experiences|tools)\/[^/]+\/$/u.test(route)) {
             if (staticExperienceRoutes.has(route)) {
               const slug = route.split('/')[2];
               const article = page.locator(`article[data-static-experience-route="${slug}"]`);

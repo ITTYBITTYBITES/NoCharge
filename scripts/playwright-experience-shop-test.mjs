@@ -120,7 +120,7 @@ async function inspectBarnRoadDirectory(page, mode, viewport, event) {
   });
   assert.equal(result.category, 'Games & Interactive Releases', `Barn Road Chronicles is categorized with games and interactive releases (${mode}/${event})`);
   assert.equal(result.href, '/experiences/barn-road-chronicles/', `the directory card points only to the local BRC route (${mode}/${event})`);
-  assert.deepEqual(result.links, ['/experiences/barn-road-chronicles/'], `the BRC card does not publish an unverified external product destination (${mode}/${event})`);
+  assert.deepEqual([...new Set(result.links)], ['/experiences/barn-road-chronicles/'], `the BRC card does not publish an unverified external product destination (${mode}/${event})`);
   assert.ok(result.title.includes('Barn Road Chronicles: Act 1'), `the BRC title remains readable in the directory (${mode}/${event})`);
   assert.equal(result.hasImages, false, `the Experience card has no unregistered or remote artwork (${mode}/${event})`);
   assert.equal(result.theme, mode, `the BRC directory card is checked in ${mode} theme`);
@@ -466,7 +466,7 @@ try {
       assert.equal(await page.locator('main a[href^="https://play.google.com"], main a[download], main [data-nocharge-store-link]').count(), 0, 'the Experiences directory does not promote downloads, app-store installs, or NoCharge commerce');
       await inspectBarnRoadDirectory(page, mode, viewport, 'halloween');
       for (const slug of experienceSlugs) {
-        assert.equal(await page.locator(`.catalog-grid .catalog-card a[href="/experiences/${slug}/"]`).count(), 1, `${slug} remains linked as a published local experience`);
+        assert.equal(await page.locator(`.catalog-grid .catalog-card a.catalog-card__title-link[href="/experiences/${slug}/"]`).count(), 1, `${slug} remains linked as a published local experience`);
       }
       for (const product of products) {
         const card = page.locator(`[data-experience-product-id="${product.id}"]`);

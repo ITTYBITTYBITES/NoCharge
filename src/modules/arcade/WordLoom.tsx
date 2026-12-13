@@ -1,3 +1,4 @@
+import { completeDaily, dateKey, requestedDay } from '../../lib/arcadeDaily';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
@@ -37,9 +38,7 @@ export function scoreWordGuess(answer: string, guess: string): Feedback[] {
   return result;
 }
 
-function dailyAnswer(): string {
-  const now = new Date();
-  const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+function dailyAnswer(day: string): string {
   let hash = 2166136261;
   for (const character of day) hash = Math.imul(hash ^ character.charCodeAt(0), 16777619) >>> 0;
   return ANSWERS[hash % ANSWERS.length]!;
@@ -55,6 +54,7 @@ export default function WordLoom() {
   const [paused, setPaused] = useState(false);
   const [message, setMessage] = useState('Choose a mode and start a round.');
   const [pendingBreak, setPendingBreak] = useState<BreakEvent | null>(null);
+  const dailyDay = useRef<string | null>(null);
   const practiceIndex = useRef(-1);
   const pausedRef = useRef(false);
   const reported = useRef(false);
@@ -75,9 +75,11 @@ export default function WordLoom() {
   const start = useCallback(() => {
     reset();
     if (mode === 'daily') {
-      setAnswer(dailyAnswer());
+      dailyDay.current = requestedDay() ?? dateKey();
+      setAnswer(dailyAnswer(dailyDay.current));
       setMessage('Daily puzzle started. Find the word in six accepted guesses.');
     } else {
+      dailyDay.current = null;
       practiceIndex.current = (practiceIndex.current + 1) % ANSWERS.length;
       setAnswer(ANSWERS[practiceIndex.current]!);
       setMessage('Practice round started. Find the word in six accepted guesses.');
@@ -117,6 +119,7 @@ export default function WordLoom() {
     if (candidate === answer) {
       setFinished(true);
       setMessage(`Solved in ${nextGuesses.length} ${nextGuesses.length === 1 ? 'guess' : 'guesses'}. The word was ${answer}.`);
+      if (dailyDay.current) completeDaily('word-loom', dailyDay.current);
       setPendingBreak({ outcome: 'win', round: 1 });
     } else if (nextGuesses.length >= MAX_GUESSES) {
       setFinished(true);
