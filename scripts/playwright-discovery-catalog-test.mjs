@@ -81,6 +81,10 @@ try {
     await page.getByLabel('Progress', { exact: true }).selectOption('local-records');
     assert.equal(await planner.count(), 2);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await visit('/guides/game-night-kit/');
+    assert.equal(await page.locator('.guide-article-body > section').count(), 4);
+    assert.equal(await page.locator('.guide-article-body a[href^="/experiences/"]').count(), 0);
+    assert.equal(await page.locator('.guide-article-body a[href^="/arcade/"]').count(), 9);
     await context.close();
   }
   assert.deepEqual(errors, []);

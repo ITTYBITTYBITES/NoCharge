@@ -736,6 +736,8 @@ try {
         currentRoute = '/arcade/hangman/ (letter input, repeat guard, and pause)';
         await page.goto(pathWithEvent('/arcade/hangman/'), { waitUntil: 'domcontentloaded' });
         await page.getByRole('button', { name: 'Start round' }).click();
+        await page.waitForFunction(() => document.querySelector('.arcade-hangman')?.getAttribute('data-game-state') === 'playing');
+        await page.locator('.arcade-hangman').focus();
         await page.keyboard.press('R');
         await page.waitForFunction(() => document.querySelector('[aria-label="Letters guessed"]')?.textContent === '1');
         assert.equal(await page.locator('[aria-label="Incorrect guesses"]').innerText(), '0 / 6', 'a physical keyboard letter is accepted without a miss');
@@ -1383,7 +1385,7 @@ try {
       'Contrast Checker exact ratio, swap, thresholds, and invalid-hex handling',
       'Discovery Wheel filtering and rotating shortlist',
       'Game Finder intersections, input facts, and reset',
-      'Session Planner rounded-midpoint run estimates',
+      'Session Planner verified countdown capacity and open-ended labels',
       'Random Activity draw, canonical link, and display-only clear',
       'Ambient Mixer explicit audio start/stop and default volume',
       'Singing Bowl presets, frequency bounds, URL fragment restore, and hydration',
