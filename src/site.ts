@@ -161,6 +161,7 @@ const theaterSchema = {
 };
 
 export const sitePages = [
+  { path: '/arcade/daily/', title: 'Daily Arcade Challenges', seo: pageSEO('/arcade/daily/', 'Daily Arcade Challenges | NoCharge', 'Play dated Word Loom and Nonogram challenges with a daily spotlight and browser-local completion badges.', true) },
   {
     path: '/coos-joint-shop/',
     title: coosJointMerch.title,

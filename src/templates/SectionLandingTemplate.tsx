@@ -1,3 +1,4 @@
+import { ArcadeDaily } from '../components/ArcadeDaily';
 import { RecentReturnLinks } from '../components/HomeDiscovery';
 import { categoryLabel, categoryMatches, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
 import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
@@ -150,7 +151,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} />}
 
-      {section === 'arcade' && initialCategory === undefined && <NewArcadeGames />}
+      {section === 'arcade' && initialCategory === undefined && <><ArcadeDaily /><NewArcadeGames /></>}
 
       {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-categories-title">
         <SectionHeading id="tool-categories-title" eyebrow="Find the right tool" title="Explore tools by category">Choose a task, then open a tool to use it or copy its embed code.</SectionHeading>

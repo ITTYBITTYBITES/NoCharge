@@ -1,3 +1,4 @@
+import { completeDaily, dateKey, requestedDay } from '../../lib/arcadeDaily';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
 import { useArcadeGameRuntime } from './ArcadeRuntimeProvider';
@@ -58,6 +59,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   const [nonogramTool, setNonogramTool] = useState<1 | 2>(1);
   const revisionRef = useRef(0);
   const chosenPuzzle = useRef('diamond-5');
+  const dailyDay = useRef<string | null>(null);
   const nonogramModelRef = useRef<Phase4cState | null>(null);
   const strokeRef = useRef<{ seen: Set<number>; mark: number } | null>(null);
   const [completedPuzzles, setCompletedPuzzles] = useState<string[]>([]);
@@ -109,7 +111,13 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     drawingPointsRef.current = null;
     setStatus({ key: 'p4c.ready', vars: { game: TITLES[game] } });
   }, [game]);
-  const init = useCallback(() => reset(), [reset]);
+  const init = useCallback(() => {
+    if (game === 'nonogram') {
+      dailyDay.current = requestedDay();
+      if (dailyDay.current) chosenPuzzle.current = dailyNonogram(new Date(`${dailyDay.current}T12:00:00Z`)).id;
+    }
+    reset();
+  }, [reset, game]);
   const start = useCallback(() => {
     setStarted(true);
     setStatus(PASS_AND_PLAY_GAMES.has(game)
@@ -191,15 +199,17 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   }, [game]);
   useEffect(() => {
     if (game !== 'nonogram' || !model.complete || !model.puzzleId || model.assisted) return;
+    if (dailyDay.current && model.puzzleId === dailyNonogram(new Date(`${dailyDay.current}T12:00:00Z`)).id) completeDaily('nonogram', dailyDay.current);
     setCompletedPuzzles((current) => {
       const next = [...new Set([...current, model.puzzleId as string])];
       try { updateSliceRecords(window.localStorage, { completed: next }); } catch { /* optional storage */ }
       return next;
     });
   }, [game, model.complete, model.puzzleId, model.assisted]);
-  const chooseNonogram = (id: string) => {
+  const chooseNonogram = (id: string, day: string | null = null) => {
     const puzzle = getNonogramPuzzle(id);
     if (!puzzle || pausedRef.current) return;
+    dailyDay.current = day;
     revisionRef.current += 1; chosenPuzzle.current = id;
     const next = makeNonogramState(puzzle.size, id);
     nonogramModelRef.current = next; setModel(next); setStarted(false);
@@ -444,7 +454,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
             <label>Puzzle <select aria-label="Choose Nonogram puzzle" value={model.puzzleId} disabled={paused} onChange={(event) => chooseNonogram(event.target.value)}>
               {NONOGRAM_PUZZLES.map((puzzle) => <option value={puzzle.id} key={puzzle.id}>{puzzle.title} · {puzzle.size}×{puzzle.size}{completedPuzzles.includes(puzzle.id) ? ' ✓' : ''}</option>)}
             </select></label>
-            <button type="button" className="button button--secondary" disabled={paused} onClick={() => chooseNonogram(dailyNonogram(new Date()).id)}>Daily puzzle (UTC)</button>
+            <button type="button" className="button button--secondary" disabled={paused} onClick={() => chooseNonogram(dailyNonogram(new Date()).id, dateKey(new Date(), true))}>Daily puzzle (UTC)</button>
             <span>{completedPuzzles.length} / {NONOGRAM_PUZZLES.length} completed</span>
           </div>
           <div className="phase4c-piece-row" role="group" aria-label="Nonogram puzzle size">

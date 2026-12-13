@@ -23,6 +23,7 @@ function htmlPathForRoute(route) {
 
 function expectedSlotIds(route) {
   if (route === '/') return ['home-footer'];
+  if (route === '/arcade/daily/') return [];
   if (route === '/arcade/') return ['arcade-hub-footer'];
   if (route === '/experiences/') return ['experiences-hub-footer'];
   if (route === '/tools/') return ['tools-hub-footer'];
@@ -420,7 +421,7 @@ try {
   // structural rules that keep the banner out of the fullscreen stage.
   const gameplaySlotsOnArcade = [];
   for (const [route, html] of routeHtml) {
-    const isArcadeDetail = /^\/arcade\/[^/]+\/$/u.test(route) && route !== '/arcade/categories/' && !route.startsWith('/arcade/categories/');
+    const isArcadeDetail = /^\/arcade\/[^/]+\/$/u.test(route) && route !== '/arcade/daily/' && route !== '/arcade/categories/' && !route.startsWith('/arcade/categories/');
     const hasGameplaySlot = html.includes('data-ad-slot="arcade-gameplay-leaderboard"');
     if (hasGameplaySlot) gameplaySlotsOnArcade.push(route);
     assert.equal(hasGameplaySlot, isArcadeDetail, `${route} ${isArcadeDetail ? 'carries' : 'never carries'} the gameplay banner`);
