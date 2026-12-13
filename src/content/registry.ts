@@ -1,3 +1,4 @@
+import { categoryLabel, tagLabel, uniqueLabels } from './discoveryTaxonomy';
 import { batchOneArcadeEntries } from './arcade-batch-one';
 import { isPaperActivity } from './paperActivities';
 import { plannedPrintableLeaves } from './printableTaxonomy';
@@ -1327,12 +1328,12 @@ export function getRelatedEntries(
       .filter((candidate): candidate is PublishedCatalogEntry => candidate !== undefined && candidate.id !== entry.id)
       .slice(0, limit);
   }
-  const targetTags = new Set(entry.tags.map((tag) => foldAsciiCase(tag)));
+  const targetTags = new Set(entry.tags.map((tag) => foldAsciiCase(tagLabel(tag))));
   return getPublishedEntries(entries)
     .filter((candidate) => candidate.id !== entry.id && candidate.slug !== entry.slug)
     .map((candidate) => {
-      const sharedTags = candidate.tags.filter((tag) => targetTags.has(foldAsciiCase(tag))).length;
-      const score = sharedTags * 4 + (candidate.category === entry.category ? 2 : 0) + (candidate.section === entry.section ? 1 : 0) + (candidate.featured ? 0.5 : 0);
+      const sharedTags = candidate.tags.filter((tag) => targetTags.has(foldAsciiCase(tagLabel(tag)))).length;
+      const score = sharedTags * 4 + (categoryLabel(candidate.category) === categoryLabel(entry.category) ? 2 : 0) + (candidate.section === entry.section ? 1 : 0) + (candidate.featured ? 0.5 : 0);
       return { candidate, score };
     })
     .filter(({ score }) => score > 0)
@@ -1357,8 +1358,8 @@ export function getFacets(entries: readonly CatalogEntry[] = contentRegistry): C
       label: section.title,
       count: published.filter((entry) => entry.section === section.id).length,
     })).filter((section) => section.count > 0),
-    categories: [...new Set(published.map((entry) => entry.category))].sort(compareForDisplay),
-    tags: [...new Set(published.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay),
+    categories: uniqueLabels(published.map(entry => entry.category), categoryLabel),
+    tags: uniqueLabels(published.flatMap(entry => [...entry.tags]), tagLabel),
   };
 }
 

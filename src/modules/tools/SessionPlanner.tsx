@@ -1,5 +1,6 @@
+import { GameProgressFilter } from './GameProgressFilter';
 import { useMemo, useState } from 'react';
-import { getToolGameFacts } from './toolCatalogFacts';
+import { durationLabel, progressLabels, getToolGameFacts } from './toolCatalogFacts';
 import { compareForDisplay } from '../../lib/localePinning';
 import './Phase3BTools.css';
 
@@ -8,19 +9,22 @@ const games = getToolGameFacts();
 export default function SessionPlanner() {
   const [minutes, setMinutes] = useState('10');
   const [players, setPlayers] = useState('any');
+  const [progress, setProgress] = useState('any');
   const [input, setInput] = useState('any');
   const parsed = Number(minutes);
   const total = Number.isFinite(parsed) && parsed !== 0 ? Math.round(Math.max(1, Math.min(240, parsed))) : 10;
   const matches = useMemo(() => games.filter((game) => {
+    if (progress !== 'any' && game.progress !== progress) return false;
     if (players !== 'any' && game.players !== players) return false;
     if (input !== 'any' && !game.inputs.includes(input as 'keyboard' | 'pointer' | 'touch')) return false;
     return true;
-  }).sort((a, b) => a.sessionMax - b.sessionMax || compareForDisplay(a.title, b.title)), [players, input]);
+  }).sort((a, b) => compareForDisplay(a.title, b.title)), [players, input, progress]);
 
   return (
     <div className="interactive-module phase3b-tool">
-      <p className="phase3b-tool__intro">Minutes shape the approximate run count; player and input choices filter the curated Pattern Pairs and Sum Sprint subset. The time budget does not remove a longer game from the list, so read each session range beside its estimate.</p>
+      <p className="phase3b-tool__intro">Plan a break across all published Arcade games and locally interactive Experiences. The budget shows countdown capacity only where a real round timer is known. Open-ended games have no guaranteed finish time.</p>
       <div className="phase3b-tool__fields">
+        <GameProgressFilter value={progress} onChange={setProgress} />
         <label className="phase3b-tool__field">Minutes available
           <input aria-label="Minutes available" type="number" min="1" max="240" step="1" value={minutes} onChange={(event) => setMinutes(event.target.value)} />
         </label>
@@ -33,17 +37,16 @@ export default function SessionPlanner() {
       </div>
       <p className="phase3b-tool__status" role="status" aria-live="polite">{matches.length ? `${total} min · ${players === 'any' ? 'any players' : players} · ${input === 'any' ? 'any input' : input} — ${matches.length} candidate game${matches.length === 1 ? '' : 's'}.` : 'No game matches both filters. Broaden one choice; nothing was ignored.'}</p>
       <div className="phase3b-tool__results">
-        {matches.slice(0, 12).map((game) => {
-          const midpoint = Math.max(1, Math.round((game.sessionMin + game.sessionMax) / 2));
-          const runs = Math.max(1, Math.floor(total / midpoint));
+        {matches.map((game) => {
+          const runs = game.roundMinutes === null ? null : Math.floor(total / game.roundMinutes);
           return <article className="phase3b-tool__card" key={game.slug}>
-            <h3><a href={`/arcade/${game.slug}/`}>{game.title}</a></h3>
-            <p>{game.category} · {game.sessionMin === game.sessionMax ? `${game.sessionMax} min` : `${game.sessionMin}–${game.sessionMax} min estimate`} · about {runs} run{runs === 1 ? '' : 's'} in {total} min</p>
+            <h3><a href={game.href}>{game.title}</a></h3>
+            <p>{game.category} · {durationLabel(game)} · {runs === null ? 'Choose your own stopping point' : `${runs} full countdown${runs === 1 ? '' : 's'} in ${total} min before setup or breaks`} · {progressLabels[game.progress]}</p>
             <p>{game.summary}</p>
           </article>;
         })}
       </div>
-      <p className="phase3b-tool__note">For each item, the midpoint of its estimated session range is rounded to a whole minute. The budget is divided by that value, rounded down, then floored at one run. No setup time or personal pace is measured.</p>
+      <p className="phase3b-tool__note">Countdown capacity is floor(budget ÷ round timer), with no forced minimum. It excludes rules reading, setup and breaks. Untimed games have no run estimate. Local records do not resume a board; saved Experiences depend on this browser’s storage.</p>
     </div>
   );
 }

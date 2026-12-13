@@ -1,3 +1,5 @@
+import { categoryLabel, categoryMatches, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
+import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
 import { NewArcadeGames } from '../components/NewArcadeGames';
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
 import { useEffect, useMemo, useState } from 'react';
@@ -38,14 +40,14 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   const { t, tn } = useT();
   const entries = getPublishedBySection(section);
   const directoryAdSlot = directoryAdSlots[section];
-  const categories = [...new Set(entries.map((entry) => entry.category))].sort(compareForDisplay);
+  const categories = uniqueLabels(entries.map(entry => entry.category), categoryLabel);
   const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay);
-  const [category, setCategory] = useState(initialCategory ?? 'all');
+  const [category, setCategory] = useState(initialCategory ? categoryLabel(initialCategory) : 'all');
   const [tag, setTag] = useState('all');
   const [sort, setSort] = useState<SortOrder>(section === 'arcade' ? 'newest' : 'featured');
 
   useEffect(() => {
-    if (initialCategory !== undefined) setCategory(initialCategory);
+    if (initialCategory !== undefined) setCategory(categoryLabel(initialCategory));
   }, [initialCategory]);
 
   const studioFilter: StudioCategoryFilter = category === 'Games & Interactive Releases'
@@ -60,8 +62,8 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   };
 
   const visibleEntries = useMemo(() => entries
-    .filter((entry) => category === 'all' || entry.category === category)
-    .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => foldAsciiCase(entryTag) === foldAsciiCase(tag)))
+    .filter((entry) => categoryMatches(entry.category, category))
+    .filter((entry) => tagMatches(entry.tags, tag))
     .sort((left, right) => {
       if (sort === 'featured' && left.featured !== right.featured) return left.featured ? -1 : 1;
       if (sort === 'newest' && section === 'arcade') return compareArcadeNewest(left, right);
@@ -203,7 +205,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
             <span>{t('filters.tag')}</span>
             <select aria-label={t('filters.byTag')} value={tag} onChange={(event) => setTag(event.target.value)}>
               <option value="all">{t('filters.allTags')}</option>
-              {tags.map((value) => <option key={value} value={value}>{value}</option>)}
+              <DiscoveryTagOptions tags={tags} />
             </select>
           </label>
           <label>

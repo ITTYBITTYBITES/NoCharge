@@ -1,3 +1,4 @@
+import { categoryLabel, resolveCategory } from './content/discoveryTaxonomy';
 import { coosJointMerch } from './content/coosJointMerch';
 import { getPublishedPrintableTopics, getPrintableTopicPath } from './content/printableTopics';
 import { LOCALES, stripLocalePrefix, isPhase3LocalizedPath } from './i18n/config';
@@ -694,8 +695,8 @@ function arcadeCategorySEO(path: string): PageSEO | undefined {
   const match = normalizePath(path).match(/^\/arcade\/categories\/([^/]+)\/$/);
   if (!match) return undefined;
   const slug = match[1];
-  const category = [...new Set(getPublishedBySection('arcade').map((entry) => entry.category))]
-    .find((value) => foldAsciiCase(value.normalize('NFD').replace(/\p{Diacritic}/gu, '')).replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '') === slug);
+  const rawCategory = resolveCategory(slug, getPublishedBySection('arcade').map(entry => entry.category));
+  const category = rawCategory ? categoryLabel(rawCategory) : undefined;
   if (!category) return undefined;
   return pageSEO(path, `${category} games | NoCharge Arcade`, `Published browser games in the ${category} category.`, false);
 }

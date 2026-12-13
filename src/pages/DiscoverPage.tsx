@@ -1,3 +1,5 @@
+import { categoryMatches, tagMatches } from '../content/discoveryTaxonomy';
+import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
@@ -6,7 +8,7 @@ import { DestinationGlyph } from '../components/Icons';
 import { EmptyState, PageIntro, SectionHeading } from '../components/Primitives';
 import { CONTENT_SECTIONS } from '../content/sections';
 import { getFacets, getPublishedEntries } from '../content/registry';
-import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
+import { compareForDisplay, compareUpdatedAt } from '../lib/localePinning';
 import { useT } from '../i18n/useT';
 
 export function DiscoverPage() {
@@ -20,8 +22,8 @@ export function DiscoverPage() {
 
   const visibleEntries = useMemo(() => entries
     .filter((entry) => section === 'all' || entry.section === section)
-    .filter((entry) => category === 'all' || entry.category === category)
-    .filter((entry) => tag === 'all' || entry.tags.some((entryTag) => foldAsciiCase(entryTag) === foldAsciiCase(tag)))
+    .filter((entry) => categoryMatches(entry.category, category))
+    .filter((entry) => tagMatches(entry.tags, tag))
     .filter((entry) => !featuredOnly || entry.featured)
     .sort((left, right) => Number(right.featured) - Number(left.featured)
       || compareUpdatedAt(right.updatedAt, left.updatedAt)
@@ -67,7 +69,7 @@ export function DiscoverPage() {
             <span>{t('filters.tag')}</span>
             <select aria-label={t('filters.discoverTag')} value={tag} onChange={(event) => setTag(event.target.value)}>
               <option value="all">{t('filters.allTags')}</option>
-              {facets.tags.map((value) => <option key={value} value={value}>{value}</option>)}
+              <DiscoveryTagOptions tags={facets.tags} />
             </select>
           </label>
           <label className="catalog-checkbox">

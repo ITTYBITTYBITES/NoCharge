@@ -16,7 +16,7 @@
     "test:spatial-puzzles-browser": "node scripts/playwright-spatial-puzzles-test.mjs",
     "test:spatial-puzzles": "node scripts/spatial-puzzles-test.mjs",
     "test:calendar": "node scripts/holiday-calendar-test.mjs",
-    "test:content": "npm run test:arcade-batch-one && npm run test:empty-category-printables && npm run test:arcade-audit && npm run test:logic-printables && npm run test:home-discovery && npm run test:printables-search && npm run test:spatial-puzzles && npm run test:printables-plan && npm run test:teacher-printables && node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && node scripts/i18n-chrome-parity-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs && node scripts/locale-pinning-test.mjs && node scripts/coos-merch-test.mjs && node scripts/profivue-resources-test.mjs && npm run test:bundle",
+    "test:content": "npm run test:arcade-batch-one && npm run test:empty-category-printables && npm run test:arcade-audit && npm run test:logic-printables && npm run test:home-discovery && npm run test:printables-search && npm run test:spatial-puzzles && npm run test:printables-plan && npm run test:teacher-printables && npm run test:discovery-catalog && node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && node scripts/i18n-chrome-parity-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs && node scripts/locale-pinning-test.mjs && node scripts/coos-merch-test.mjs && node scripts/profivue-resources-test.mjs && npm run test:bundle",
     "test:assets": "node scripts/asset-registry-test.mjs",
     "test:assets-browser": "node scripts/playwright-asset-test.mjs",
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",
@@ -47,7 +47,7 @@
     "test:edge-headers-unit": "node scripts/edge-header-test.mjs",
     "test:locale-pinning": "node scripts/locale-pinning-test.mjs",
     "test:home-discovery": "node scripts/home-discovery-test.mjs",
-    "test:home-discovery-browser": "node scripts/playwright-home-discovery-test.mjs",
+    "test:home-discovery-browser": "node scripts/playwright-home-discovery-test.mjs && npm run test:discovery-catalog-browser",
     "test:fast": "node scripts/run-verification.mjs --fast",
     "test:release": "node scripts/run-verification.mjs",
     "test:ci-contract": "node scripts/ci-contract-test.mjs",
@@ -64,7 +64,9 @@
     "test:paper-contrast-browser": "node scripts/playwright-paper-contrast-test.mjs",
     "test:arcade-batch-one": "node scripts/arcade-batch-one-test.mjs",
     "test:arcade-batch-one-browser": "node scripts/playwright-arcade-batch-one-test.mjs",
-    "test:bundle": "node scripts/bundle-budget-test.mjs"
+    "test:bundle": "node scripts/bundle-budget-test.mjs",
+    "test:discovery-catalog": "node scripts/discovery-catalog-test.mjs",
+    "test:discovery-catalog-browser": "node scripts/playwright-discovery-catalog-test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

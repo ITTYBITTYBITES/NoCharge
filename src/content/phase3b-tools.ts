@@ -20,149 +20,179 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   makeTool({
     slug: 'discovery-wheel',
     title: 'Discovery Wheel',
-    summary: 'Filter the currently published NoCharge games by session estimate, player mode, input, and pace, then rotate a shortlist without pretending its order is a quality ranking.',
+    summary: "Filter all published Arcade games and locally interactive Experiences by verified countdown, players, input and pace, then rotate up to three matches.",
     category: 'Game discovery',
-    tags: ['game discovery', 'catalog filters', 'session estimate', 'local processing'],
+    tags: ['game discovery', 'catalog filters', 'countdown', 'local processing'],
     featured: false,
     seo: {
       title: 'Discovery Wheel — filter a game shortlist | NoCharge Tools',
-      description: 'Filter published NoCharge games by estimated time, players, input, and pace, then rotate up to three matching choices in this browser.',
+      description: "Rotate a shortlist from all 32 Arcade games and local Experiences using verified countdown, player, input and pacing facts.",
     },
     relatedSlugs: ['game-finder', 'session-planner', 'random-activity', 'a-local-first-workflow-for-browser-tools'],
     assetIconId: 'discovery-wheel-tool',
     moduleId: 'discovery-wheel',
     moduleLoader: () => import('../modules/tools/DiscoveryWheel'),
-    instructions: 'Choose any session, player, input, and pace limits, then spin the shortlist to move its starting position. The wheel applies every selected condition to a small tool-owned fact map for published V2 games. Reset filters to clear the constraints; a missing match is shown directly instead of being replaced with a game that failed one of your choices.',
+    instructions: "Choose optional countdown, player, input and pace constraints. Include open-ended games leaves duration unrestricted. Spin advances one position through all matches, wrapping at the end; Reset filters restores the full catalog.",
     controls: [
-      'Set the maximum session range and any player, input, or pace constraints.',
-      'Choose Spin the shortlist to rotate the visible results; one match cannot rotate to a different item.',
-      'Use Reset filters to return every choice to Any and restore the starting order.',
+      "Choose a known countdown cap only when you want to exclude open-ended activities.",
+      "Set optional player, input, pace and progress constraints; every active filter must match.",
+      "Spin the shortlist to advance one position, or Reset filters to restore the full pool."
     ],
     howItWorks: [
-      'The picker starts from published Arcade entries, then joins only the small, explicit fact records maintained for this utility. That separation keeps estimated session ranges and picker categories out of the game records themselves. A game that has no companion fact is skipped rather than assigned a guessed duration, device capability, or pace. The result list therefore describes only entries the tool can explain, not every future page that might exist.',
-      'A chosen time limit is compared with the upper end of each stored session range. If the range is two to five minutes, an upper limit of five admits it, while a four-minute limit excludes it. This conservative boundary avoids presenting a longer range as a guaranteed fit simply because its lower estimate is short. These labels remain planning estimates and do not measure an individual round or promise that a person will finish within the stated time.',
-      'Player mode and input are exact membership checks against the companion facts. Keyboard means the record says the full core loop is keyboard-complete; pointer and touch mean that the corresponding input is listed. The pace test removes a game only when its recorded pace conflicts with the selected answer. A record marked for either pace is compatible with both choices, rather than being rejected as an ambiguous value.',
-      'All non-Any answers are combined with logical AND, so every returned item must pass every active test. The initial display uses the current catalog order and takes at most three consecutive matches. Spin advances the starting offset by one and wraps around at the end, which lets a small set be browsed repeatedly without changing its ordering or introducing a random score.',
-      'When no record satisfies the whole filter set, the result area reports that plainly and suggests broadening a choice. It does not silently relax an input, swap a selected answer, or send a request for a different catalog. Reset removes all four constraints. The current filters and offset are kept only in component state, so a reload returns the page to its initial shortlist and no choice history is saved.',
+      "All 32 published Arcade games are included, together with Shattered Foil, Barn Road Chronicles and Yearglass Sanctuary, the locally interactive Experiences. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
+      "A known countdown cap tests the actual round clock, not an estimated completion range. Sum Sprint has a 60-second countdown and Word Tile Rush has a 90-second countdown. Both may end early. Every other included activity is open-ended for planning purposes: an elapsed clock, ecosystem simulation or move counter is not a countdown deadline. No completion time is invented for those activities, so a selected numeric cap excludes them instead of promising they fit.",
+      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The locally hosted Experiences are included for pointer and touch without claiming their entire core loop is keyboard-complete. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
+      "Progress labels distinguish a single session from local records and a resumable Experience save. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. Barn Road Chronicles and Yearglass Sanctuary have browser-local saved progress, with no account backup or cross-device synchronization. Shattered Foil saves preferences but not a resumable deal. Private browsing, cleared site data or unavailable storage can prevent persistence.",
+      "Every active constraint is applied together. A no-match result is intentional and asks you to broaden a choice rather than silently ignoring an answer. The pickers do not inspect recent plays, scores, journal notes or browser saves to create recommendations. Filter and budget changes remain in the open component, are not transmitted and reset on reload. Catalog changes arrive with a site update; opening a result follows its existing internal canonical link.",
+      "The wheel preserves catalog order and displays at most three consecutive matches. Each press advances the starting offset by one, wrapping at the end, so every eligible entry is reachable. This is a rotating shortlist rather than a random draw, popularity ranking or recommendation score. With one match the spin button is disabled; with no matches the result area explains that no filter was skipped."
     ],
     workedExample: {
-      scenario: 'A player wants a short solo activity that has no countdown and can be completed using keyboard controls.',
-      input: 'Session up to five minutes; Solo; Keyboard; No countdown.',
-      steps: [
-        'The picker checks the upper session estimate, rather than the most optimistic lower number.',
-        'Pattern Pairs is listed as an untimed solo activity with keyboard-complete controls and a two-to-five-minute estimate.',
-        'Sum Sprint fails both the no-countdown condition and the five-minute upper-bound condition because its one-minute round is timed.',
+      "scenario": "A player wants no countdown, but also selects a known five-minute countdown cap.",
+      "input": "Session limit: 5; Pace: No countdown.",
+      "steps": [
+        "The cap admits only Sum Sprint and Word Tile Rush, whose countdowns are known.",
+        "Both are timed, so neither passes No countdown.",
+        "Change Session limit to Include open-ended games to browse untimed activities."
       ],
-      result: 'Pattern Pairs is the only matching result in the current two-game fact set. The result is a filter outcome, not a claim that it is more enjoyable or suitable for every player.',
+      "result": "The conflicting combination has no matches. Pattern Pairs is open-ended, not a promised five-minute activity."
     },
     pitfalls: [
-      'An estimated range is not a countdown or a finish-time guarantee; a person may need more time than the upper number suggests.',
-      'A keyboard-complete label is a catalog fact and does not check a particular keyboard, switch device, or assistive-technology setup.',
-      'The current shortlist can be small, and a combination can legitimately produce no match rather than a hidden fallback.',
-      'Spinning rotates the displayed list; it does not randomize results, assign weights, or avoid a repeated first card.',
+      "A countdown cap excludes open-ended games; it does not estimate how quickly you solve a puzzle.",
+      "Countdown capacity excludes setup, pauses and breaks and may legitimately be zero.",
+      "Local records are not saved boards, and browser-local saves can be unavailable or cleared.",
+      "Input labels describe the supplied controls, not a guarantee for a particular device."
     ],
     faq: [
-      { question: 'Does the wheel rank games?', answer: 'No. It filters with explicit facts, retains the catalog order, and rotates the first visible position. It does not calculate a score, rating, or personal preference profile.' },
-      { question: 'Why did a game disappear at a four-minute limit?', answer: 'The picker compares the maximum of the estimated session range. A range ending at five minutes fails a limit of four even if some rounds might take less time.' },
-      { question: 'Are my filter choices saved?', answer: 'No. The choices exist only in the open page. Reloading resets them, and the tool does not write a random seed or history to browser storage.' },
+      {
+        "question": "Does this cover the whole Arcade?",
+        "answer": "Yes. All 32 published Arcade games plus the three locally interactive Experiences are included; showcases and utilities are not local games."
+      },
+      {
+        "question": "Why does a short countdown cap hide an untimed game?",
+        "answer": "Its completion time is unknown. Choose Include open-ended games rather than treating an untimed game as guaranteed to fit."
+      },
+      {
+        "question": "Are my answers or play history saved?",
+        "answer": "No. These tools keep only the current page state and do not read game saves or transmit preferences."
+      }
     ],
   }),
   makeTool({
     slug: 'game-finder',
     title: 'Game Finder',
-    summary: 'Answer five optional questions about time, players, pace, input, and activity type to find matching published games without a recommendation score.',
+    summary: "Answer optional questions about countdowns, players, pace, input and category to find games and local Experiences across the full verified catalog.",
     category: 'Game discovery',
     tags: ['game discovery', 'quiz', 'catalog filters', 'keyboard access'],
     seo: {
       title: 'Game Finder — build a NoCharge game shortlist | NoCharge Tools',
-      description: 'Use five clear filters for time, players, pace, input, and category to find matching published NoCharge games in the current catalog.',
+      description: "Find matching games and local Experiences across all 32 Arcade games with verified pacing, player, category and progress facts.",
     },
     relatedSlugs: ['discovery-wheel', 'session-planner', 'random-activity', 'a-local-first-workflow-for-browser-tools'],
     assetIconId: 'game-finder-tool',
     moduleId: 'game-finder',
     moduleLoader: () => import('../modules/tools/GameFinder'),
-    instructions: 'Choose one answer in any question group. Unanswered groups begin at Any, and changing an answer immediately recomputes the shortlist. The finder applies all selected constraints together, sorts matching titles alphabetically, and displays an explicit no-match message when nothing in the current game catalog passes every check.',
+    instructions: "Choose answers in any question groups. Include open-ended games leaves duration unrestricted. Every selected constraint must match; results are alphabetical, not ranked. Reset answers restores the full catalog.",
     controls: [
-      'Select a time limit, player mode, pace, preferred input, or activity kind; Any leaves that filter open.',
-      'Read each matching entry and open its existing Arcade page from the result link.',
-      'Choose Reset answers to restore all five groups to Any.',
+      "Choose optional countdown, player, pace, input, category and progress answers.",
+      "Read progress labels and open the canonical Arcade or Experience result link.",
+      "Choose Reset answers to remove every constraint."
     ],
     howItWorks: [
-      'The finder reads published game entries from the V2 catalog and joins a separate set of picker facts for the entries that currently have them. The companion facts define estimated minutes, player mode, pace, input flags, keyboard completeness, and broad activity labels. Keeping these values inside the tool avoids changing or silently enriching Arcade records. Entries without a companion record are not presented as if their capabilities were verified.',
-      'Time is checked against the maximum minute estimate, not the midpoint. A game with an estimated upper limit above the chosen cap does not pass, even when a quick round might fit. Player answers require an exact match. For pace, a flexible record can satisfy either timed or untimed, while a specifically timed record cannot satisfy a no-countdown answer.',
-      'The keyboard answer uses the keyboard-complete fact, which is stricter than merely having one key action. The Mouse or touch answer accepts an explicit pointer or touch input flag; the picker does not infer touchscreen support from keyboard completeness. The activity-kind answer matches the tool’s explicit genre labels, so broad choices such as logic or numbers and quick round are limited to categories intentionally mapped to those questions.',
-      'The finder intersects every active constraint, then sorts surviving titles with the browser’s locale-aware string comparison. It does not weight a preferred answer more highly, learn from previous visits, or claim that a result is objectively best. If a filter combination is too narrow, the tool explains that no game matches rather than dropping one answer behind the scenes.',
-      'Changing a radio answer recomputes the results in the current page. The selected values are component state only; the tool does not save a quiz profile, inspect previous play, or send the answers to a remote service. The catalog and picker facts are part of the delivered site build, so an update to that information takes a site update rather than a network lookup during each quiz.',
+      "All 32 published Arcade games are included, together with Shattered Foil, Barn Road Chronicles and Yearglass Sanctuary, the locally interactive Experiences. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
+      "A known countdown cap tests the actual round clock, not an estimated completion range. Sum Sprint has a 60-second countdown and Word Tile Rush has a 90-second countdown. Both may end early. Every other included activity is open-ended for planning purposes: an elapsed clock, ecosystem simulation or move counter is not a countdown deadline. No completion time is invented for those activities, so a selected numeric cap excludes them instead of promising they fit.",
+      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The locally hosted Experiences are included for pointer and touch without claiming their entire core loop is keyboard-complete. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
+      "Progress labels distinguish a single session from local records and a resumable Experience save. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. Barn Road Chronicles and Yearglass Sanctuary have browser-local saved progress, with no account backup or cross-device synchronization. Shattered Foil saves preferences but not a resumable deal. Private browsing, cleared site data or unavailable storage can prevent persistence.",
+      "Every active constraint is applied together. A no-match result is intentional and asks you to broaden a choice rather than silently ignoring an answer. The pickers do not inspect recent plays, scores, journal notes or browser saves to create recommendations. Filter and budget changes remain in the open component, are not transmitted and reset on reload. Catalog changes arrive with a site update; opening a result follows its existing internal canonical link.",
+      "The finder shows every matching result, sorted alphabetically using the site’s pinned display comparison. Its category choices are generated from the shared catalog labels, including local Experiences, rather than a hand-picked logic, memory and quick-round vocabulary. Changing a radio answer immediately recomputes the intersection. No popularity weight, quality score or inferred personal preference changes the order."
     ],
     workedExample: {
-      scenario: 'A keyboard user wants a solo, untimed memory activity that fits a five-minute estimate.',
-      input: 'Up to five minutes; Solo; No countdown; Keyboard-complete; Memory.',
-      steps: [
-        'Pattern Pairs is tagged as a memory activity and is marked solo, untimed, and keyboard-complete.',
-        'Its listed two-to-five-minute range passes the selected upper limit exactly.',
-        'Sum Sprint is timed and has a math category, so it fails more than one selected condition.',
+      "scenario": "A player wants an untimed solo memory activity without a guessed finish time.",
+      "input": "Include open-ended games; Solo; No countdown; Category: Memory puzzle.",
+      "steps": [
+        "The finder keeps untimed solo entries in the selected category.",
+        "Memory Match satisfies those facts.",
+        "Timed games and other categories are excluded without changing the selected answers."
       ],
-      result: 'The alphabetical list contains Pattern Pairs. That result means only that its stored facts matched; it does not estimate a player’s enjoyment or personal completion speed.',
+      "result": "Memory Match appears with its actual single-session progress label, not a guessed completion range."
     },
     pitfalls: [
-      'Time labels are estimates; the quiz cannot observe how quickly you read, play, or learn a control scheme.',
-      'Keyboard-complete describes the intended loop, not compatibility with every keyboard layout or assistive device.',
-      'The combined Mouse or touch choice checks whether either input is listed; it does not prove that a gesture works on your specific touchscreen.',
-      'An empty result is not a malfunction when the current catalog has no entry matching all selected constraints.',
+      "A countdown cap excludes open-ended games; it does not estimate how quickly you solve a puzzle.",
+      "Countdown capacity excludes setup, pauses and breaks and may legitimately be zero.",
+      "Local records are not saved boards, and browser-local saves can be unavailable or cleared.",
+      "Input labels describe the supplied controls, not a guarantee for a particular device."
     ],
     faq: [
-      { question: 'Can I leave questions unanswered?', answer: 'Yes. Each group starts at Any, which means that dimension is not used to remove a game. Select only the constraints that matter for this session.' },
-      { question: 'Is the order a popularity ranking?', answer: 'No. Results are alphabetized after matching. There is no popularity, quality, or user-preference score in the calculation.' },
-      { question: 'Does the quiz learn from my previous choices?', answer: 'No. It reads the current answers and the bundled catalog facts in the open page. The answers are not saved or transmitted.' },
+      {
+        "question": "Does this cover the whole Arcade?",
+        "answer": "Yes. All 32 published Arcade games plus the three locally interactive Experiences are included; showcases and utilities are not local games."
+      },
+      {
+        "question": "Why does a short countdown cap hide an untimed game?",
+        "answer": "Its completion time is unknown. Choose Include open-ended games rather than treating an untimed game as guaranteed to fit."
+      },
+      {
+        "question": "Are my answers or play history saved?",
+        "answer": "No. These tools keep only the current page state and do not read game saves or transmit preferences."
+      }
     ],
   }),
   makeTool({
     slug: 'session-planner',
     title: 'Session Planner',
-    summary: 'Set a minute budget and filter by player mode and input to see current game estimates, sorted by their upper session range with a transparent run-count calculation.',
+    summary: "Plan a break across all 32 Arcade games and local Experiences with verified countdown capacity and clear open-ended and progress labels.",
     category: 'Game discovery',
-    tags: ['session planning', 'time estimate', 'catalog filters', 'local processing'],
+    tags: ['session planning', 'countdown', 'catalog filters', 'local processing'],
     seo: {
-      title: 'Session Planner — estimate game runs for a break | NoCharge Tools',
-      description: 'Plan a browser-game break with a one-to-240-minute budget, player and input filters, session ranges, and a visible approximate run formula.',
+      title: 'Session Planner — plan a browser-play break | NoCharge Tools',
+      description: "Plan browser play using actual countdown lengths, player and input filters, open-ended labels and browser-local progress facts.",
     },
     relatedSlugs: ['discovery-wheel', 'game-finder', 'random-activity', 'a-local-first-workflow-for-browser-tools'],
     assetIconId: 'session-planner-tool',
     moduleId: 'session-planner',
     moduleLoader: () => import('../modules/tools/SessionPlanner'),
-    instructions: 'Enter a minute count and choose any player and input filters. The planner lists all matching games regardless of whether their estimated range is longer than the number you entered; the budget changes the approximate run count only. Results are sorted by the upper end of the estimated session range and then by title.',
+    instructions: "Enter a budget from one to 240 minutes, then optionally filter by players, input and progress. All matching entries remain visible. Countdown capacity uses actual round timers; open-ended activities have no run estimate and no promised finish time.",
     controls: [
-      'Enter a minute budget; the calculation bounds finite values to one through 240 and rounds the budget to a whole minute.',
-      'Choose Any, Solo, or Pass and play and one supported input mode.',
-      'Read the range and estimated run count together; at most twelve matching cards are displayed.',
+      "Enter a numeric minute budget; blank or zero falls back to ten, and finite values are rounded and bounded to one through 240.",
+      "Choose optional player, input and progress filters.",
+      "Compare countdown capacity, open-ended status and progress labels across all matches."
     ],
     howItWorks: [
-      'The planner uses a numeric budget bounded to one through 240 minutes. A blank or zero entry falls back to ten minutes; a finite value below or above the permitted interval is brought to the nearest endpoint, then rounded to a whole minute. The field is a planning control, not a timer. No alarm is scheduled, and leaving the page does not start or reserve a session.',
-      'Player and input selections filter the tool-owned fact records. Any includes every record with companion data; Solo and Pass and play require the matching mode. Keyboard, pointer, and touch each check their own listed input. A record missing from the fact map cannot receive a guessed value merely to make the list feel complete.',
-      'Matching games are sorted first by the upper session estimate, then alphabetically by title when those upper values tie. The page shows the first twelve cards and includes the total candidate count in its status. It does not filter out a game because its estimate is above the budget. That distinction makes it possible to compare the estimated run count with the actual range rather than hiding a potentially useful candidate.',
-      'For each card, the calculation averages the minimum and maximum estimate, rounds that midpoint to a whole minute, divides the budget by that number, rounds down, and keeps a minimum display of one run. A one-run result does not prove that a longer game fits. The number is deliberately labeled approximate and should be read beside the session range.',
-      'The minutes and filters live only in component state. The planner does not read a play history, infer a personal pace, write browser storage, create a reminder, or modify a game record. Its estimates are static companion facts that can be reviewed and updated with the tool, rather than a live measurement gathered while a player is using an Arcade page.',
+      "All 32 published Arcade games are included, together with Shattered Foil, Barn Road Chronicles and Yearglass Sanctuary, the locally interactive Experiences. The shared catalog supplies titles, summaries, canonical links and genre categories. Arcade player count, countdown pacing and record behavior come directly from the verified discovery tags rather than a separate two-game list. Android release showcases and non-playable utilities are not recommended as local browser games.",
+      "A known countdown cap tests the actual round clock, not an estimated completion range. Sum Sprint has a 60-second countdown and Word Tile Rush has a 90-second countdown. Both may end early. Every other included activity is open-ended for planning purposes: an elapsed clock, ecosystem simulation or move counter is not a countdown deadline. No completion time is invented for those activities, so a selected numeric cap excludes them instead of promising they fit.",
+      "Player choices distinguish solo activities from sharing one device through pass-and-play. Input choices use the documented Arcade controls: keyboard actions or native labeled button and form alternatives, pointer and touch. The locally hosted Experiences are included for pointer and touch without claiming their entire core loop is keyboard-complete. These labels describe supplied controls, not a hardware probe or a guarantee for every assistive technology, browser or device.",
+      "Progress labels distinguish a single session from local records and a resumable Experience save. Twenty Forty-Eight stores local best-score and highest-tile records; Nonogram stores completed-puzzle records. Neither restores the current board after reloading. Barn Road Chronicles and Yearglass Sanctuary have browser-local saved progress, with no account backup or cross-device synchronization. Shattered Foil saves preferences but not a resumable deal. Private browsing, cleared site data or unavailable storage can prevent persistence.",
+      "Every active constraint is applied together. A no-match result is intentional and asks you to broaden a choice rather than silently ignoring an answer. The pickers do not inspect recent plays, scores, journal notes or browser saves to create recommendations. Filter and budget changes remain in the open component, are not transmitted and reset on reload. Catalog changes arrive with a site update; opening a result follows its existing internal canonical link.",
+      "The planner displays every matching card alphabetically, with no twelve-card cutoff. It divides the bounded minute budget by the actual countdown length and rounds down, without forcing a minimum of one. This is countdown capacity only: rules reading, setup, pauses, switching and breaks are not included. Open-ended activities show no numeric run count; a longer budget does not turn unknown completion times into measured estimates."
     ],
     workedExample: {
-      scenario: 'A player has ten minutes and wants to estimate how many rounds of a game labeled two to five minutes might fit.',
-      input: 'Available time: 10 minutes. Estimated range: 2–5 minutes.',
-      steps: [
-        'Average the range: (2 + 5) ÷ 2 = 3.5 minutes.',
-        'Round the midpoint to four minutes, then divide ten by four.',
-        'Round down: floor(10 ÷ 4) = 2 approximate runs.',
+      "scenario": "A player compares actual countdown capacity with an open-ended activity.",
+      "input": "Budget: 10 minutes; Sum Sprint: 1 minute; Word Tile Rush: 1.5 minutes.",
+      "steps": [
+        "For Sum Sprint calculate floor(10 ÷ 1) = 10 countdowns.",
+        "For Word Tile Rush calculate floor(10 ÷ 1.5) = 6 countdowns.",
+        "For Pattern Pairs show an open-ended label, not an invented run count."
       ],
-      result: 'The card displays about two runs in ten minutes. The remaining time does not reserve setup, reading, interruptions, or switching between pages.',
+      "result": "The capacity excludes setup and breaks and is not a promise that ten complete play cycles fit."
     },
     pitfalls: [
-      'The run estimate uses a rounded midpoint and does not model breaks, rules reading, rematches, or different player speeds.',
-      'A minimum display of one run is a lower bound for presentation, not evidence that a long session fits the budget.',
-      'Session ranges are maintained as estimates by this picker, not measurements from the Arcade record or a personal history.',
-      'Only twelve sorted matches are visible at once, so the candidate count can exceed the number of cards on screen.',
+      "A countdown cap excludes open-ended games; it does not estimate how quickly you solve a puzzle.",
+      "Countdown capacity excludes setup, pauses and breaks and may legitimately be zero.",
+      "Local records are not saved boards, and browser-local saves can be unavailable or cleared.",
+      "Input labels describe the supplied controls, not a guarantee for a particular device."
     ],
     faq: [
-      { question: 'Does a ten-minute budget hide games estimated above ten minutes?', answer: 'No. Minutes affect the approximate run count. Player and input filters control which records appear, and the range remains visible for comparison.' },
-      { question: 'Why can a long game show one run?', answer: 'The formula is floored at one for readability. It is not a promise that the game fits; compare the displayed estimate with the range and your own needs.' },
-      { question: 'Does the planner remember my schedule?', answer: 'No. The tool does not save answers, start a reminder, or store a schedule. Reloading returns the controls to their initial values.' },
+      {
+        "question": "Does this cover the whole Arcade?",
+        "answer": "Yes. All 32 published Arcade games plus the three locally interactive Experiences are included; showcases and utilities are not local games."
+      },
+      {
+        "question": "Does a short budget hide an untimed game?",
+        "answer": "No. The budget changes countdown capacity only. Open-ended games remain visible without a run estimate; player, input and progress filters determine which entries appear."
+      },
+      {
+        "question": "Are my answers or play history saved?",
+        "answer": "No. These tools keep only the current page state and do not read game saves or transmit preferences."
+      }
     ],
   }),
   makeTool({

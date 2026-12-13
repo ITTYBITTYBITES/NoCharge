@@ -1,22 +1,16 @@
+import { GameProgressFilter } from './GameProgressFilter';
 import { useMemo, useState } from 'react';
-import { getToolGameFacts } from './toolCatalogFacts';
+import { durationLabel, matchesGame, progressLabels, getToolGameFacts } from './toolCatalogFacts';
 import './Phase3BTools.css';
 
 const games = getToolGameFacts();
-type Filters = { minutes: string; players: string; input: string; pace: string };
-const defaults: Filters = { minutes: 'any', players: 'any', input: 'any', pace: 'any' };
+type Filters = { minutes: string; players: string; input: string; pace: string; progress: string };
+const defaults: Filters = { minutes: 'any', players: 'any', input: 'any', pace: 'any', progress: 'any' };
 
 export default function DiscoveryWheel() {
   const [filters, setFilters] = useState<Filters>(defaults);
   const [offset, setOffset] = useState(0);
-  const matches = useMemo(() => games.filter((game) => {
-    const limit = filters.minutes === 'any' ? Number.POSITIVE_INFINITY : Number(filters.minutes);
-    if (game.sessionMax > limit) return false;
-    if (filters.players !== 'any' && game.players !== filters.players) return false;
-    if (filters.input !== 'any' && !game.inputs.includes(filters.input as 'keyboard' | 'pointer' | 'touch')) return false;
-    if (filters.pace !== 'any' && game.pressure !== 'either' && game.pressure !== filters.pace) return false;
-    return true;
-  }), [filters]);
+  const matches = useMemo(() => games.filter(game => matchesGame(game, filters)), [filters]);
   const shown = matches.length
     ? Array.from({ length: Math.min(3, matches.length) }, (_, index) => matches[(offset + index) % matches.length]!)
     : [];
@@ -27,11 +21,12 @@ export default function DiscoveryWheel() {
 
   return (
     <div className="interactive-module phase3b-tool">
-      <p className="phase3b-tool__intro">Set a few boundaries, then rotate through a short list from the curated Pattern Pairs and Sum Sprint subset. Every selected filter is applied; the tool does not rank games.</p>
+      <p className="phase3b-tool__intro">Set a few boundaries, then rotate through a short list from all published Arcade games and locally interactive Experiences. Every selected filter is applied; the tool does not rank games.</p>
       <div className="phase3b-tool__fields">
-        <label className="phase3b-tool__field">Session limit
+        <GameProgressFilter value={filters.progress} onChange={value => update('progress', value)} />
+        <label className="phase3b-tool__field">Known countdown cap
           <select aria-label="Session limit" value={filters.minutes} onChange={(event) => update('minutes', event.target.value)}>
-            <option value="any">Any listed range</option><option value="5">Up to 5 minutes</option><option value="10">Up to 10 minutes</option><option value="20">Up to 20 minutes</option>
+            <option value="any">Include open-ended games</option><option value="5">Up to 5 minutes</option><option value="10">Up to 10 minutes</option><option value="20">Up to 20 minutes</option>
           </select>
         </label>
         <label className="phase3b-tool__field">Players
@@ -58,13 +53,13 @@ export default function DiscoveryWheel() {
       <div className="phase3b-tool__results">
         {shown.map((game) => (
           <article className="phase3b-tool__card" key={game.slug}>
-            <h3><a href={`/arcade/${game.slug}/`}>{game.title}</a></h3>
-            <p>{game.category} · {game.sessionMin === game.sessionMax ? `${game.sessionMax} min` : `${game.sessionMin}–${game.sessionMax} min estimate`} · {game.players === 'solo' ? 'Solo' : 'Pass and play'} · {game.pressure}</p>
+            <h3><a href={game.href}>{game.title}</a></h3>
+            <p>{game.category} · {durationLabel(game)} · {game.players === 'solo' ? 'Solo' : 'Pass and play'} · {game.pressure} · {progressLabels[game.progress]}</p>
             <p>{game.summary}</p>
           </article>
         ))}
       </div>
-      <p className="phase3b-tool__note">Session ranges are tool-owned planning estimates, not guarantees. The curated Pattern Pairs and Sum Sprint subset is small, so a filtered result may contain fewer than three choices.</p>
+      <p className="phase3b-tool__note">Countdown caps exclude open-ended games: no completion times are guessed. Spins advance one position so every match is reachable. Local records are not saved boards; browser saves are device-local and can be unavailable.</p>
     </div>
   );
 }
