@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import './Phase3BTools.css';
 
 type Scene = 'meadow' | 'stream' | 'night' | 'soft-tones';
-type AudioGraph = { context: AudioContext; master: GainNode; noise: GainNode; tones: GainNode; nodes: AudioScheduledSourceNode[]; started: boolean };
+type AudioGraph = { context: AudioContext; master: GainNode; noise: GainNode; tones: GainNode; nodes: AudioNode[]; started: boolean };
 const scenes: { id: Scene; label: string; description: string }[] = [
-  { id: 'meadow', label: 'Meadow air', description: 'Soft filtered noise with two quiet, sustained tones.' },
-  { id: 'stream', label: 'Flowing stream', description: 'A brighter filtered-noise texture with a slow low tone.' },
-  { id: 'night', label: 'Night field', description: 'A low noise bed and sparse, steady oscillator tones.' },
+  { id: 'meadow', label: 'Meadow air', description: 'A warm, slowly swelling breeze with gently moving high notes.' },
+  { id: 'stream', label: 'Flowing stream', description: 'A softly rippling water-like texture with a quiet, shifting tone.' },
+  { id: 'night', label: 'Night field', description: 'A quiet low rustle with softly pulsing, cricket-like high tones.' },
   { id: 'soft-tones', label: 'Soft tones', description: 'A small chord made from slowly detuned sine waves.' },
 ];
 
@@ -28,28 +28,55 @@ function createContext(): AudioContext {
   return new Constructor();
 }
 
-function addNoise(context: AudioContext, master: GainNode, nodes: AudioScheduledSourceNode[], color: 'low' | 'bright') {
-  const length = Math.max(1, Math.floor(context.sampleRate * 1.5));
+function addNoise(context: AudioContext, master: GainNode, nodes: AudioNode[], color: 'low' | 'bright') {
+  const length = Math.max(1, Math.floor(context.sampleRate * 8));
   const buffer = context.createBuffer(1, length, context.sampleRate);
   const data = buffer.getChannelData(0);
-  for (let index = 0; index < data.length; index += 1) data[index] = (Math.random() * 2 - 1) * 0.23;
+  // Correlated (brown) noise removes the flat, radio-static character of white
+  // noise. A periodic envelope gives the breeze/water texture audible movement.
+  let brown = 0;
+  for (let index = 0; index < data.length; index += 1) {
+    brown = (brown + (Math.random() * 2 - 1) * 0.035) / 1.02;
+    const phase = index / data.length * Math.PI * 2;
+    const swell = 0.65 + 0.2 * Math.sin(phase * (color === 'low' ? 2 : 7));
+    data[index] = brown * swell;
+  }
+  // Close the loop continuously instead of introducing a click every repeat.
+  const seam = Math.min(Math.floor(context.sampleRate * 0.08), Math.floor(length / 2));
+  for (let index = 0; index < seam; index += 1) {
+    const blend = index / Math.max(1, seam - 1);
+    data[length - seam + index] = data[length - seam + index]! * (1 - blend) + data[0]! * blend;
+  }
   const source = context.createBufferSource();
   source.buffer = buffer;
   source.loop = true;
   const filter = context.createBiquadFilter();
-  filter.type = color === 'low' ? 'lowpass' : 'bandpass';
-  filter.frequency.value = color === 'low' ? 560 : 1250;
+  filter.type = 'lowpass';
+  filter.frequency.value = color === 'low' ? 520 : 1800;
   filter.Q.value = 0.45;
   const level = context.createGain();
   level.gain.value = 0.42 * 0.22;
   source.connect(filter);
   filter.connect(level);
   level.connect(master);
-  nodes.push(source);
+  nodes.push(source, filter, level);
+  addMotion(context, filter.frequency, nodes, color === 'low' ? 0.09 : 0.3, color === 'low' ? 160 : 550);
   source.start();
 }
 
-function addTone(context: AudioContext, master: GainNode, nodes: AudioScheduledSourceNode[], frequency: number, waveform: OscillatorType, gain = 0.08) {
+function addMotion(context: AudioContext, parameter: AudioParam, nodes: AudioNode[], rate: number, depth: number) {
+  const motion = context.createOscillator();
+  const amount = context.createGain();
+  motion.type = 'sine';
+  motion.frequency.value = rate;
+  amount.gain.value = depth;
+  motion.connect(amount);
+  amount.connect(parameter);
+  nodes.push(motion, amount);
+  motion.start();
+}
+
+function addTone(context: AudioContext, master: GainNode, nodes: AudioNode[], frequency: number, waveform: OscillatorType, gain = 0.08) {
   const oscillator = context.createOscillator();
   const level = context.createGain();
   oscillator.type = waveform;
@@ -57,22 +84,30 @@ function addTone(context: AudioContext, master: GainNode, nodes: AudioScheduledS
   level.gain.value = gain * 0.22;
   oscillator.connect(level);
   level.connect(master);
-  nodes.push(oscillator);
+  nodes.push(oscillator, level);
   oscillator.start();
 }
 
-function buildScene(context: AudioContext, noise: GainNode, tones: GainNode, nodes: AudioScheduledSourceNode[], scene: Scene) {
+function buildScene(context: AudioContext, noise: GainNode, tones: GainNode, nodes: AudioNode[], scene: Scene) {
+  if (scene !== 'soft-tones') {
+    const texture = context.createGain();
+    texture.gain.value = 0.7;
+    texture.connect(tones);
+    nodes.push(texture);
+    addMotion(context, texture.gain, nodes, scene === 'night' ? 3.4 : 0.14, 0.25);
+    tones = texture;
+  }
   if (scene === 'meadow') {
     addNoise(context, noise, nodes, 'low');
-    addTone(context, tones, nodes, 174.61, 'sine', 0.055);
-    addTone(context, tones, nodes, 261.63, 'sine', 0.035);
+    addTone(context, tones, nodes, 523.25, 'sine', 0.035);
+    addTone(context, tones, nodes, 783.99, 'sine', 0.025);
   } else if (scene === 'stream') {
     addNoise(context, noise, nodes, 'bright');
-    addTone(context, tones, nodes, 130.81, 'triangle', 0.045);
+    addTone(context, tones, nodes, 261.63, 'sine', 0.035);
   } else if (scene === 'night') {
     addNoise(context, noise, nodes, 'low');
-    addTone(context, tones, nodes, 110, 'sine', 0.055);
-    addTone(context, tones, nodes, 164.81, 'sine', 0.035);
+    addTone(context, tones, nodes, 1760, 'sine', 0.018);
+    addTone(context, tones, nodes, 2349.32, 'sine', 0.012);
   } else {
     addTone(context, tones, nodes, 130.81, 'sine', 0.065);
     addTone(context, tones, nodes, 164.81, 'sine', 0.045);
@@ -80,9 +115,9 @@ function buildScene(context: AudioContext, noise: GainNode, tones: GainNode, nod
   }
 }
 
-function stopNodes(nodes: AudioScheduledSourceNode[]) {
+function stopNodes(nodes: AudioNode[]) {
   for (const node of nodes.splice(0)) {
-    try { node.stop(); } catch { /* A source may not have started or may already have stopped. */ }
+    try { if ('stop' in node) (node as AudioScheduledSourceNode).stop(); } catch { /* A source may not have started or may already have stopped. */ }
     try { node.disconnect(); } catch { /* Disconnect is best-effort cleanup. */ }
   }
 }

@@ -4,9 +4,11 @@ import { PageIntro, SectionHeading } from '../components/Primitives';
 
 const destinations = [
   { title: 'Arcade', path: '/arcade/', note: 'Solo puzzles, word and card games, and two-player Pass & Play on one device.', icon: 'arcade' as const },
+  { title: 'App Experiences', path: '/experiences/', note: "Play Barn Road Chronicles: Act 1 locally, explore Coo's Joint: Coffee Idle and The 2-Second Witness, and review ProfiVue and RideSide utilities.", icon: 'apps' as const },
   { title: 'Tools', path: '/tools/', note: 'Practical browser utilities for writing, numbers, audio and checking interfaces.', icon: 'tools' as const },
-  { title: 'Printables', path: '/printables/', note: 'Puzzles, practice sheets, game boards and planners for US Letter or A4 paper.', icon: 'printables' as const },
   { title: 'Guides', path: '/guides/', note: 'Instructions, worked examples and practical explanations to use alongside the activities.', icon: 'guides' as const },
+  { title: 'Printables', path: '/printables/', note: 'Puzzles, practice sheets, game boards and planners for US Letter or A4 paper.', icon: 'printables' as const },
+  { title: 'Discover', path: '/discover/', note: 'Filter the complete published library across games, experiences, tools, guides, and printables.', icon: 'discover' as const },
 ];
 
 export function AboutPage() {
@@ -15,12 +17,12 @@ export function AboutPage() {
       <PageIntro eyebrow="About NoCharge" title="Useful tools and play, without the extra steps."
         lead="NoCharge offers free browser games, practical web tools, guides and printable sheets. Open an activity and use it directly in your browser, with no required signup or download."
         breadcrumb={[{ label: 'About' }]} status={false} />
-      <section className="about-statement" aria-label="Who runs NoCharge">
+      <section className="about-statement" aria-label="The NoCharge approach">
         <div className="about-statement__badge">NOCHARGE <span aria-hidden="true">✳</span></div>
-        <p>NoCharge is operated by ITTYBITTYBITES. The aim is straightforward: make useful tasks and small games quick to reach, with clear instructions, accessible controls and as little setup as possible. Accessibility is an ongoing responsibility, not a claim that every experience works for everyone.</p>
+        <p>NoCharge brings together browser games, interactive experiences, practical tools, and printable sheets—all easy to reach with clear instructions, accessible controls, and minimal setup. Accessibility is something we keep improving as the site grows, rather than treating it as a finished checkbox.</p>
       </section>
       <section className="section-spacing" aria-labelledby="about-destinations-title">
-        <SectionHeading id="about-destinations-title" eyebrow="Available now" title="Four places to start." />
+        <SectionHeading id="about-destinations-title" eyebrow="Available now" title="Six places to start." />
         <div className="about-plan-list">{destinations.map((item, index) => (
           <div className="about-plan" key={item.path}>
             <span className="about-plan__number">0{index + 1}</span>

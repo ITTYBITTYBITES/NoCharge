@@ -218,7 +218,7 @@ export const sitePages = [
   {
     path: '/about/',
     title: 'About NoCharge',
-    seo: pageSEO('/about/', 'About NoCharge', 'Meet NoCharge, operated by ITTYBITTYBITES: free browser games, practical tools, guides and Letter/A4 printables without required signup.', true),
+    seo: pageSEO('/about/', 'About NoCharge', 'Explore NoCharge: free browser games, interactive experiences, practical tools, guides and Letter/A4 printables without required signup.', true),
   },
   {
     path: '/contact/',

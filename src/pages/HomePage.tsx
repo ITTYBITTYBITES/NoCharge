@@ -84,7 +84,7 @@ export function HomePage() {
       <HomeHighlights />
 
       <section className="home-destinations section-spacing" id="destinations" aria-labelledby="destinations-title">
-        <SectionHeading id="destinations-title" eyebrow="Five ways in" title="One place, plenty to explore." aside={<span className="section-index">01 <i>/</i> 05</span>}>
+        <SectionHeading id="destinations-title" eyebrow="Six ways in" title="One place, plenty to explore." aside={<span className="section-index">01 <i>/</i> {String(destinations.length).padStart(2, '0')}</span>}>
           Choose a destination, or browse everything together in Discover.
         </SectionHeading>
         <div className="destination-list">

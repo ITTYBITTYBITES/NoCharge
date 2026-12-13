@@ -23,11 +23,11 @@ class FakeContext {
   static instances = [];
   constructor() {
     this.state = 'suspended'; this.sampleRate = 100; this.destination = new FakeNode('destination');
-    this.gains = []; this.sources = []; FakeContext.instances.push(this);
+    this.gains = []; this.sources = []; this.buffers = []; this.filters = []; FakeContext.instances.push(this);
   }
   createGain() { const node = new FakeNode('gain'); this.gains.push(node); return node; }
-  createBiquadFilter() { return new FakeNode('filter'); }
-  createBuffer(_channels, length) { return { getChannelData: () => new Float32Array(length) }; }
+  createBiquadFilter() { const node = new FakeNode('filter'); this.filters.push(node); return node; }
+  createBuffer(_channels, length) { const data = new Float32Array(length); this.buffers.push(data); return { getChannelData: () => data }; }
   createBufferSource() { const node = new FakeNode('noise'); this.sources.push(node); return node; }
   createOscillator() { const node = new FakeNode('tone'); this.sources.push(node); return node; }
   resume() { this.resumeCalls = (this.resumeCalls ?? 0) + 1; return new Promise((resolve, reject) => { this.resolve = () => { if (this.state !== 'closed') this.state = 'running'; resolve(); }; this.reject = reject; }); }
@@ -58,6 +58,15 @@ assert.deepEqual(master.connections, [ctx.destination]);
 assert.deepEqual(noise.connections, [master]);
 assert.deepEqual(tones.connections, [master]);
 assert.ok(ctx.sources.every((node) => node.started), 'procedural sources start through the graph');
+const texture = ctx.buffers[0];
+assert.equal(texture.length, ctx.sampleRate * 8, 'texture uses a longer eight-second loop');
+assert.equal(texture.at(-1), texture[0], 'loop closes without a sample discontinuity');
+let energy = 0, differenceEnergy = 0;
+for (let i = 1; i < texture.length; i++) { energy += texture[i] ** 2; differenceEnergy += (texture[i] - texture[i - 1]) ** 2; }
+assert.ok(energy > 0 && differenceEnergy / energy < 0.8, 'correlated texture is smoother than flat white static');
+assert.equal(ctx.filters[0].type, 'lowpass', 'noise bed is softened instead of emphasizing hiss');
+assert.ok(ctx.sources.some(node => node.frequency.value === 0.3), 'stream filter has slow audio-rate modulation');
+assert.ok(ctx.sources.some(node => node.frequency.value === 0.14), 'tone movement is generated without JS timers');
 act(() => input('Soundscape volume').props.onChange({ target: { value: '75' } }));
 act(() => input('Noise volume').props.onChange({ target: { value: '20' } }));
 act(() => input('Tones volume').props.onChange({ target: { value: '40' } }));
@@ -71,6 +80,7 @@ assert.equal(master.gain.value, 0.5);
 const oldSources = [...ctx.sources];
 act(() => input('Soundscape').props.onChange({ target: { value: 'soft-tones' } }));
 assert.ok(oldSources.every((node) => node.stopped && node.disconnected));
+assert.ok(ctx.filters.every(node => node.disconnected), 'scene changes disconnect old processing chains too');
 assert.equal(ctx.sources.length - oldSources.length, 3, 'scene selection replaces the sources');
 await act(async () => { ctx.resolve(); await Promise.resolve(); });
 assert.match(status(), /Soft tones playing at 50 percent/);

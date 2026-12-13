@@ -57,7 +57,16 @@ try {
   for (const term of ['single player', 'timed', 'untimed', 'single session', 'local records', 'sharing one device', 'Search all games and tools']) assert.ok(arcade.includes(term), `prerendered discovery: ${term}`);
   const about = await readFile('dist/about/index.html', 'utf8');
   assert.ok(!/IN THE MAKING|Coming soon|<span[^>]*>Planned</.test(about));
-  for (const section of ['arcade', 'tools', 'guides', 'printables']) assert.ok(about.includes(`href="/${section}/"`));
+  const sectionPaths = ['arcade', 'experiences', 'tools', 'guides', 'printables', 'discover'];
+  assert.ok(about.includes('Six places to start.'));
+  assert.ok(about.includes('NoCharge brings together browser games, interactive experiences, practical tools, and printable sheets—all easy to reach with clear instructions, accessible controls, and minimal setup. Accessibility is something we keep improving as the site grows, rather than treating it as a finished checkbox.'));
+  assert.deepEqual([...about.matchAll(/<h3><a[^>]*href="([^"]+)"/g)].map(match => match[1]), sectionPaths.map(section => `/${section}/`), 'About lists all six homepage destinations in order');
+  assert.ok(!about.includes('NoCharge is operated by ITTYBITTYBITES'));
+  const home = await readFile('dist/index.html', 'utf8');
+  const counter = home.match(/class="section-index">([\s\S]*?)<\/span>/)?.[1].replace(/<!--[\s\S]*?-->|<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  assert.equal(counter, '01 / 06', 'homepage counter matches all six rendered destinations');
+  const experience = await readFile('dist/experiences/index.html', 'utf8');
+  assert.ok(experience.includes('ITTYBITTYBITES'), 'preserve appropriate app studio attribution');
   const lastToken = await readFile('dist/arcade/last-token/index.html', 'utf8');
   assert.ok(!lastToken.includes('Player {player}'));
   console.log(`Foundations passed: ${games.length} game metadata records, ${rules.length} exact 301 rules, ${urls.length} sitemap canonicals, About and Last Token HTML.`);
