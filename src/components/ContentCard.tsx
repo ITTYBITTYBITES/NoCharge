@@ -1,3 +1,4 @@
+import { availabilityLabel } from '../content/experienceAvailability';
 import { categoryLabel, tagLabel, uniqueLabels } from '../content/discoveryTaxonomy';
 import { arcadePlayMode } from '../content/arcadeDiscovery';
 import { Link } from 'react-router';
@@ -18,6 +19,7 @@ export function ContentCard({ entry, compact = false }: { entry: PublishedCatalo
         <span>{section.title}</span>
         <span aria-hidden="true">·</span>
         <span>{categoryLabel(entry.category)}</span>
+        {entry.kind === 'experience' && <span className="experience-platform-badge">{availabilityLabel(entry)}</span>}
         {entry.kind === 'arcade' && <><span aria-hidden="true">·</span><span>{arcadePlayMode(entry)}</span></>}
       </div>
       <h3><Link className="catalog-card__title-link" to={getContentPath(entry)}>
@@ -29,6 +31,7 @@ export function ContentCard({ entry, compact = false }: { entry: PublishedCatalo
         <div className="catalog-card__tags" aria-label="Tags">
           {uniqueLabels(entry.tags.slice(0, compact ? 2 : 3), tagLabel).map((tag) => <span key={tag}>{tag}</span>)}
         </div>
+        {entry.kind === 'experience' && <Link to={getContentPath(entry)}>{availabilityLabel(entry)} · {entry.title}</Link>}
         {entry.featured && <span className="catalog-card__featured">Featured</span>}
       </div>
     </article>

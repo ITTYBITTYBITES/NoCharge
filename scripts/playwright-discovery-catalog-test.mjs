@@ -36,6 +36,14 @@ try {
       await page.locator('.catalog-card').first().waitFor();
       assert.equal(await page.locator('.catalog-card').count(), count, slug + ': legacy or consolidated category matches');
     }
+    await visit('/experiences/');
+    assert.equal(await page.getByRole('combobox', { name: 'Filter by tag', exact: true }).count(), 0);
+    const availability = page.getByRole('combobox', { name: 'Experience availability', exact: true });
+    assert.equal(await availability.locator('option').count(), 4);
+    for (const [value, count] of [['play', 3], ['android', 2], ['overview', 2], ['all', 7]]) {
+      await availability.selectOption(value);
+      assert.equal(await page.locator('.catalog-directory .catalog-card').count(), count);
+    }
     await visit('/tools/game-finder/');
     await page.locator('article.phase3b-tool__card').first().waitFor();
     const finder = page.locator('article.phase3b-tool__card');

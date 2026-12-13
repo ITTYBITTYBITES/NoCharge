@@ -1,3 +1,5 @@
+import { getPublishedBySection } from '../content/registry';
+import { experienceAvailability } from '../content/experienceAvailability';
 import { Link } from 'react-router';
 import { SectionHeading } from './Primitives';
 import {
@@ -16,11 +18,13 @@ const filterToCategory: Record<Exclude<StudioCategoryFilter, 'all'>, ExperienceP
 };
 
 export function ExperienceProductDirectory({
-  activeFilter = 'all',
+  activeFilter = 'all', availability = 'all',
 }: {
-  activeFilter?: StudioCategoryFilter;
+  activeFilter?: StudioCategoryFilter; availability?: string;
 }) {
-  const products = getPublishedExperienceProducts();
+  const entries = getPublishedBySection('experiences');
+  const eligible = (slug: string) => availability === 'all' || entries.some(entry => entry.kind === 'experience' && entry.slug === slug && experienceAvailability(entry) === availability);
+  const products = getPublishedExperienceProducts().filter(product => eligible(product.slug));
   const brcTheme = getExperienceTheme('barn-road-chronicles');
   const visibleCategories = activeFilter === 'all'
     ? EXPERIENCE_PRODUCT_CATEGORIES
@@ -28,6 +32,12 @@ export function ExperienceProductDirectory({
 
   return (
     <div className="ittybitty-products" data-experience-product-directory="ittybittybites">
+      {(activeFilter === 'all' || activeFilter === 'games') && <div className="daily-grid">
+        {entries.filter(entry => ['shattered-foil', 'yearglass-sanctuary'].includes(entry.slug) && eligible(entry.slug)).map(entry => <article className="daily-card" key={entry.id}>
+          <p>ITTYBITTYBITES · Play Here</p><h3>{entry.title}</h3><p>{entry.summary}</p>
+          <Link className="button button--primary" to={`/experiences/${entry.slug}/`}>Play Here · {entry.title}</Link>
+        </article>)}
+      </div>}
       {visibleCategories.map((category) => {
         const categoryIndex = EXPERIENCE_PRODUCT_CATEGORIES.indexOf(category);
         const categoryProducts = products.filter((product) => product.category === category);
@@ -46,10 +56,10 @@ export function ExperienceProductDirectory({
               title={category}
             >
               {isGamesGroup
-                ? 'Play Barn Road Chronicles locally, then explore the Android releases and their official destinations.'
+                ? 'Play Barn Road Chronicles, Shattered Foil and Yearglass Sanctuary locally, or explore the separate Android releases.'
                 : 'Compare reseller estimates and organize boat or personal-watercraft checklists, craft notes, and trip details.'}
             </SectionHeading>
-            {categoryProducts.length > 0 ? (
+            {categoryProducts.length > 0 || (isGamesGroup && eligible('barn-road-chronicles')) ? (
               <div className={`ittybitty-products__grid${isGamesGroup ? ' ittybitty-products__grid--bento-games' : ' ittybitty-products__grid--bento-utilities'}`}>
                 {categoryProducts.map((product) => {
                   const theme = getExperienceTheme(product.slug);
@@ -81,7 +91,7 @@ export function ExperienceProductDirectory({
                         <h3>{product.name}</h3>
                         <p>{product.summary}</p>
                         <div className="ittybitty-product-card__availability">
-                          <span className="experience-platform-badge">{isEditorial ? 'Product overview' : 'App showcase'}</span>
+                          <span className="experience-platform-badge">{isEditorial ? 'Product Overview' : 'Android App'}</span>
                         </div>
                         <div className="ittybitty-product-card__bottom">
                           <div className="ittybitty-product-card__actions">
@@ -107,7 +117,7 @@ export function ExperienceProductDirectory({
                     </article>
                   );
                 })}
-                {isGamesGroup && (
+                {isGamesGroup && eligible('barn-road-chronicles') && (
                   <article
                     className="ittybitty-prototype-card"
                     data-card-theme="barn-road-chronicles"
@@ -130,7 +140,7 @@ export function ExperienceProductDirectory({
                         </p>
                       </div>
                       <div className="ittybitty-prototype-card__actions">
-                        <span className="experience-platform-badge">Locally playable · ad-free play area</span>
+                        <span className="experience-platform-badge">Play Here · ad-free play area</span>
                         <Link
                           className="button button--primary"
                           to="/experiences/barn-road-chronicles/"

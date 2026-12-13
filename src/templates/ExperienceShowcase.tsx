@@ -45,6 +45,26 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
           <p className="eyebrow">{eyebrows.intro}</p>
           <h2 id={`${prefix}-release-title`}>{`What is ${entry.title}?`}</h2>
           <p className="experience-showcase__direct-answer">{documentation.directAnswer ?? entry.summary}</p>
+          <div className="experience-platform-links" aria-label="Official Android and browser prototype destinations">
+          {entry.googlePlayUrl && (
+            <a className="button button--primary" href={entry.googlePlayUrl} target="_blank" rel="noopener noreferrer" data-google-play-link={entry.slug}>
+              Google Play app listing <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {entry.itchIoUrl && (
+            <a className="button button--secondary" href={entry.itchIoUrl} target="_blank" rel="noopener noreferrer" data-itchio-link={entry.slug}>
+              Separate itch.io browser prototype <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          {entry.facebookUrl && (
+            <a className="button button--secondary experience-showcase__facebook-link" href={entry.facebookUrl} target="_blank" rel="noopener noreferrer" data-facebook-link={entry.slug}>
+              <span>Follow Coo&apos;s Joint on Facebook</span>
+              <span className="experience-showcase__facebook-url">{entry.facebookUrl}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+          </div>
+          <p>The external browser prototype is a separate build. Features and saves do not transfer to the Android app.</p>
           {entry.slug === 'coosjoint' && (
             <a className="experience-showcase__cta" href="/experiences/coosjoint/theater/" data-theater-cta="coosjoint">
               <span className="experience-showcase__cta-copy">
@@ -130,25 +150,7 @@ export function ExperienceShowcase({ entry }: { entry: ShowcaseExperienceItem })
         <div className="experience-showcase__prose">
           {documentation.platformAndAvailability.map((paragraph, index) => <p key={`platform-${index}`}>{paragraph}</p>)}
         </div>
-        <div className="experience-showcase__links" aria-label="Release and social destinations">
-          {entry.googlePlayUrl && (
-            <a className="button button--primary" href={entry.googlePlayUrl} target="_blank" rel="noopener noreferrer" data-google-play-link={entry.slug}>
-              Google Play app listing <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          {entry.itchIoUrl && (
-            <a className="button button--secondary" href={entry.itchIoUrl} target="_blank" rel="noopener noreferrer" data-itchio-link={entry.slug}>
-              Separate itch.io project <span aria-hidden="true">↗</span>
-            </a>
-          )}
-          {entry.facebookUrl && (
-            <a className="button button--secondary experience-showcase__facebook-link" href={entry.facebookUrl} target="_blank" rel="noopener noreferrer" data-facebook-link={entry.slug}>
-              <span>Follow Coo&apos;s Joint on Facebook</span>
-              <span className="experience-showcase__facebook-url">{entry.facebookUrl}</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )}
-        </div>
+
       </section>
 
       <section className="experience-showcase__section experience-showcase__faq-section" aria-labelledby={`${prefix}-faq-title`}>

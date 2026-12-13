@@ -1,3 +1,4 @@
+import { availabilityLabel } from '../content/experienceAvailability';
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
@@ -130,6 +131,11 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
           <h1>{entry.title}</h1>
         </div>
         <p className="detail-header__summary">{entry.summary}</p>
+        {entry.kind === 'experience' && <div className="experience-availability" data-experience-availability>
+          <span className="experience-platform-badge">{availabilityLabel(entry)}</span>
+          {entry.presentation === 'interactive-demo' && <a className="button button--primary" href="#instructions-title">Play Here</a>}
+          {entry.presentation === 'editorial-mini-site' && <><a className="button button--primary" href={`#${entry.slug}-overview-title`}>Read Product Overview</a><p>Review the product workflow and platform notes below; this page is not an interactive app demo.</p></>}
+        </div>}
         {entry.kind === 'tool' && <p>For people working with {foldAsciiCase(entry.category)}, including educators, creators, and site owners. This free tool runs client-side in your browser: no signup or file upload is required.</p>}
         <div className="detail-header__metadata">
           {entry.kind === 'guide' && <span>By NoCharge</span>}
