@@ -33,10 +33,18 @@ const slugs = [
   'word-search',
   'word-tile-rush',
 ] as const;
+export interface SkillBenchmark {
+  metric: 'score' | 'milliseconds';
+  /** Silver through Obsidian. Scores ascend; successful completion times descend. */
+  thresholds: readonly [number, number, number, number];
+  mode?: string;
+  difficulty?: string;
+}
 export interface MasteryRule {
   metric: 'sessions' | 'wins';
   thresholds: readonly number[];
   labels: readonly string[];
+  skill?: readonly SkillBenchmark[];
 }
 export interface ProgressGame {
   id: number;
@@ -47,8 +55,38 @@ export interface ProgressGame {
 }
 export const DEFAULT_MASTERY: MasteryRule = {
   metric: 'sessions',
-  thresholds: [1, 5, 20, 75, 250],
+  thresholds: [1, 5, 15, 40, 100],
   labels: ['Bronze', 'Silver', 'Gold', 'Platinum', 'Obsidian'],
+};
+// Initial optional benchmarks, not competitive rankings. Never invent a score for
+// a game without one. Exact scopes prevent comparing differently sized boards.
+const skillBySlug: Partial<
+  Record<(typeof slugs)[number], readonly SkillBenchmark[]>
+> = {
+  'sum-sprint': [{ metric: 'score', thresholds: [12, 20, 30, 45] }],
+  'twenty-forty-eight': [
+    { metric: 'score', thresholds: [2000, 6000, 12000, 20000] },
+  ],
+  'pattern-pairs': [
+    { metric: 'milliseconds', thresholds: [180000, 120000, 90000, 60000] },
+  ],
+  'word-loom': ['practice', 'daily'].map((mode) => ({
+    metric: 'milliseconds',
+    mode,
+    thresholds: [240000, 150000, 90000, 45000],
+  })),
+  nonogram: [
+    {
+      metric: 'milliseconds',
+      mode: 'size-5',
+      thresholds: [180000, 120000, 75000, 45000],
+    },
+    {
+      metric: 'milliseconds',
+      mode: 'size-10',
+      thresholds: [600000, 420000, 300000, 180000],
+    },
+  ],
 };
 const shared = new Set([
   'last-token',
@@ -67,7 +105,9 @@ export const PROGRESS_GAMES: readonly ProgressGame[] = slugs.map(
     id,
     slug,
     shared: shared.has(slug),
-    mastery: DEFAULT_MASTERY,
+    mastery: skillBySlug[slug]
+      ? { ...DEFAULT_MASTERY, skill: skillBySlug[slug] }
+      : DEFAULT_MASTERY,
     family: shared.has(slug)
       ? slug === 'pass-the-picture'
         ? 'creative'

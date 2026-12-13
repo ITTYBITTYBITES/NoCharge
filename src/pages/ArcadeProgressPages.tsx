@@ -129,9 +129,13 @@ export function ArcadeTrophyPage() {
         <section>
           <h2>Game Mastery</h2>
           <p>
-            Session tiers: Bronze 1 · Silver 5 · Gold 20 · Platinum 75 ·
-            Obsidian 250. Only finished sessions count; starting again does not
-            finish a session.
+            Session tiers: Bronze 1 · Silver 5 · Gold 15 · Platinum 40 ·
+            Obsidian 100. Only finished sessions count; starting again does not
+            finish a session. Optional score/time targets below can also earn
+            higher tiers. Scores must be at least the target; successful solve
+            times must be at most the target. Slower play still earns completion
+            tiers. These are local personal marks, not verified competitive
+            results.
           </p>
           <ul>
             {PROGRESS_GAMES.map((g) => (
@@ -147,6 +151,21 @@ export function ArcadeTrophyPage() {
                   ` · Best score ${state.bests[g.id].score}`}
                 {state.bests[g.id]?.milliseconds !== undefined &&
                   ` · Best time ${(state.bests[g.id].milliseconds! / 1000).toFixed(1)} seconds`}
+                {g.mastery.skill?.map((benchmark, index) => (
+                  <p key={`target-${index}`}>
+                    <small>
+                      Skill targets ({benchmark.mode ?? 'default mode'}
+                      {benchmark.difficulty ? ` / ${benchmark.difficulty}` : ''}
+                      ):{' '}
+                      {benchmark.thresholds
+                        .map(
+                          (target, i) =>
+                            `${g.mastery.labels[i + 1]} ${benchmark.metric === 'score' ? `≥ ${target} points` : `≤ ${target / 1000}s`}`,
+                        )
+                        .join(' · ')}
+                    </small>
+                  </p>
+                ))}
                 {Object.entries(state.scopedBests ?? {})
                   .filter(([key]) => key.startsWith(`${g.id}:`))
                   .map(([key, best]) => (
