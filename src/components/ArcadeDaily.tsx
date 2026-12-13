@@ -14,14 +14,14 @@ export function ArcadeDaily({ expanded = false }: { expanded?: boolean }) {
   const spotlight = now ? DAILY_GAMES[spotlightIndex(dateKey(now, true))]! : null;
   const card = (game: typeof DAILY_GAMES[number]) => {
     const day = now ? dateKey(now, game.clock === 'UTC') : null;
-    return <article key={game.slug} className="daily-card">
+    return <article key={game.slug} className="daily-card surface-panel">
       <h3>{game.title}</h3>
       <p>{day ? <time dateTime={day}>{day}</time> : 'Date loads on this device'} · resets at {game.clock === 'UTC' ? '00:00 UTC' : 'local midnight'}.</p>
       <p role="status">{day && completed.includes(`${game.slug}:${day}`) ? 'Completed on this device' : 'No completion recorded on this device'}</p>
       <a className="button button--secondary" href={`/arcade/${game.slug}/${day ? `?daily=${day}` : ''}`}>Play {game.title}{day ? ` for ${day}` : ''}</a>
     </article>;
   };
-  return <section className="arcade-daily section-spacing" aria-labelledby="daily-title" data-arcade-daily>
+  return <section className="arcade-daily surface-panel section-spacing" aria-labelledby="daily-title" data-arcade-daily>
     <h2 id="daily-title">Today&apos;s {expanded ? 'Spotlight Challenge' : 'Daily Challenge'}</h2>
     <p>{now ? `Spotlight rotation: ${dateKey(now, true)} (UTC).` : 'Today’s date and local completion status load on your device.'} No account required.</p>
     {spotlight && card(spotlight)}

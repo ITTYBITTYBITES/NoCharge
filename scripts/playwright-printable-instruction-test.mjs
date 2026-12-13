@@ -40,8 +40,11 @@ try {
   }
  }
  await page.goto('http://localhost:4194/printables/');
- assert.ok(await page.getByRole('region',{name:'Math printables',exact:true}).isVisible());
- assert.ok(await page.getByRole('region',{name:'Reading & Language printables',exact:true}).isVisible());
+ const topics=page.getByRole('navigation',{name:'Printable topics',exact:true});
+ assert.ok(await topics.isVisible());
+ for(const slug of ['arithmetic-practice','reading-comprehension']) {
+  assert.ok(await topics.locator(`a[href="/printables/topics/${slug}/"]`).isVisible(), `${slug}: direct subject navigation`);
+ }
  for(const slug of ['printing-browser-sheets-on-letter-and-a4','paper-puzzles-without-a-screen']){
   await page.goto(`http://localhost:4194/guides/${slug}/`);
   assert.ok(await page.locator('a[href^="/printables/"]').count()>0);

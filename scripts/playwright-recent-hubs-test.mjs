@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict';
+import { mkdir } from 'node:fs/promises';
+import { chromium } from 'playwright';
+import { preview } from 'vite';
+import { visibleTextContrast } from './visible-text-contrast.mjs';
+const server = await preview({ logLevel: 'error', preview: { host: '0.0.0.0', port: 0 } });
+const origin = `http://localhost:${server.httpServer.address().port}`;
+const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
+const routes = ['/arcade/', '/arcade/daily/', '/arcade/trophies/', '/arcade/sync/', '/experiences/', '/guides/game-night-kit/', '/printables/', '/printables/topics/number-sense/', '/printables/topics/logic-grids/'];
+await mkdir('.nocharge-review/recent-hubs', { recursive: true });
+let visits = 0;
+try {
+  for (const width of [320, 1440]) for (const theme of ['light', 'dark']) for (const seasonal of ['standard', 'auto']) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: theme, reducedMotion: 'reduce' });
+    await context.route('**/*', route => new URL(route.request().url()).hostname === 'localhost' ? route.continue() : route.abort());
+    await context.addInitScript(({ theme, seasonal }) => {
+      localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
+      localStorage.setItem('nocharge-theme', theme);
+      localStorage.setItem('nocharge-seasonal-mode', seasonal);
+    }, { theme, seasonal });
+    const page = await context.newPage();
+    // Exercise Auto during a real event rather than only the neutral palette.
+    await page.clock.setFixedTime(new Date('2026-11-26T12:00:00Z'));
+    const errors = []; page.on('pageerror', error => errors.push(error.message));
+    for (const route of routes) {
+      await page.goto(origin + route);
+      await page.getByLabel('Color theme preference', { exact: true }).selectOption(theme);
+      assert.equal(await page.locator('html').getAttribute('data-theme'), theme);
+      assert.equal(await page.locator('html').getAttribute('data-event'), seasonal === 'auto' ? 'thanksgiving' : 'none');
+      assert.equal(await page.locator('h1').count(), 1, route);
+      assert.deepEqual(await page.evaluate(visibleTextContrast), [], `${route}: text contrast ${theme}/${seasonal}`);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${route}: ${width}/${theme}/${seasonal} overflow`);
+      if (route === '/printables/') {
+        assert.equal(await page.locator('.printable-featured-strip article').count(), 6);
+        assert.equal(await page.locator('.printable-topic-groups li a').count(), 60);
+        assert.equal(await page.locator('.printable-topic-index details, .printable-topic-index button').count(), 0);
+        assert.equal(await page.locator('[data-printables-hub] > .page-intro + .printables-featured').count(), 1);
+        const link = page.locator('.printable-featured-strip a').last(); await link.focus();
+        assert.ok(await link.evaluate(el => getComputedStyle(el).outlineStyle !== 'none'), 'visible keyboard focus');
+      }
+      if (route === '/arcade/trophies/') {
+        const active = page.locator('.filter-pills [aria-pressed="true"]'); await active.waitFor();
+        const before = await active.evaluate(el => getComputedStyle(el).backgroundColor);
+        const next = page.getByRole('button', { name: 'Unlocked', exact: true });
+        assert.notEqual(before, await next.evaluate(el => getComputedStyle(el).backgroundColor));
+        await next.click(); assert.equal(await next.getAttribute('aria-pressed'), 'true');
+      }
+      if (route === '/arcade/sync/') {
+        const field = page.locator('textarea.form-control').last();
+        await field.fill('invalid test snapshot');
+        assert.equal(await field.inputValue(), 'invalid test snapshot');
+        assert.equal(await field.evaluate(el => getComputedStyle(el).borderRadius), '12px');
+      }
+      if (route === '/printables/' || route === '/arcade/sync/' || route === '/experiences/') {
+        await page.screenshot({ path: `.nocharge-review/recent-hubs/${route.split('/').filter(Boolean).join('-')}-${width}-${theme}-${seasonal}.png`, fullPage: true });
+      }
+      visits++;
+    }
+    assert.deepEqual(errors, []); await context.close();
+  }
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage(); await page.goto(origin + '/printables/');
+  await page.locator('.printable-topic-groups a[href="/printables/topics/logic-grids/"]').click();
+  assert.ok(page.url().endsWith('/printables/topics/logic-grids/'));
+  await page.locator('.printable-sheet-card a').first().click();
+  assert.ok(await page.locator('[data-printable-sheet]').isVisible());
+  await context.close();
+  console.log(`PASS recent hubs: ${visits} route/viewport/theme visits, active Seasonal Auto, reduced motion, focus, filters, forms, no overflow/page errors, native hub → topic → sheet without JS.`);
+} finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }

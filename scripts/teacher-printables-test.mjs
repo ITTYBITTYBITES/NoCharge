@@ -11,7 +11,7 @@ try {
   assert.equal(teacherPrintables.length, 191);
   assert.equal(new Set(teacherPrintables.map(e => JSON.stringify(e.sheetData.prompts))).size, 191);
   assert.equal(new Set(teacherPrintables.map(e => e.title)).size, 191);
-  const topics = getPublishedPrintableTopics();
+  const topics = getPublishedPrintableTopics().filter(topic => topic.teacherFocused);
   assert.equal(topics.length, 10);
   assert.equal(topics.reduce((sum, t) => sum + t.entries.length, 0), 200);
   for (const topic of topics) {
@@ -24,7 +24,7 @@ try {
     assert.ok(html.includes(`data-printable-topic="${topic.slug}"`));
     for (const e of topic.entries) assert.ok(html.includes(`/printables/${e.slug}/`));
   }
-  assert.equal(site.getPageSEO('/printables/topics/kakuro/').robots, 'noindex,nofollow');
+  assert.equal(site.getPageSEO('/printables/topics/kakuro/').robots, 'index,follow');
   for (const entry of teacherPrintables) {
     assert.equal(entry.sheetData.prompts.length, 4);
     assert.equal(entry.sheetData.answers?.length ?? 0, entry.answerKeyAvailable ? 4 : 0);

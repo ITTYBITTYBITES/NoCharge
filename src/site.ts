@@ -619,11 +619,16 @@ export const publishedContentPages: PrerenderPage[] = getPublishedEntries(conten
 
 export const printableTopicPages: PrerenderPage[] = getPublishedPrintableTopics().map(topic => {
   const path = getPrintableTopicPath(topic.slug);
-  const title = `${topic.name}: 20 printable activities | NoCharge`;
-  const description = `Browse 20 ${topic.name.toLowerCase()} printable activities with clear instructions, writing space and separate answer guides where useful. Print on Letter or A4.`;
+  const title = `${topic.name}: ${topic.entries.length} printable ${topic.entries.length === 1 ? 'sheet' : 'sheets'} | NoCharge`;
+  const description = `Browse ${topic.entries.length} ${topic.name.toLowerCase()} printable ${topic.entries.length === 1 ? 'sheet' : 'sheets'} with clear instructions and answer guides where useful. Print on Letter or A4, with no account or upload.`;
   return { path, title, seo: pageSEO(path, title, description, true, {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: topic.name,
     url: new URL(path, SITE_URL).toString(), description, inLanguage: 'en',
+    breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Printables', item: new URL('/printables/', SITE_URL).toString() },
+      { '@type': 'ListItem', position: 2, name: getPrintableCategories().find(category => category.slug === topic.collection)!.name, item: new URL(`/printables/categories/${topic.collection}/`, SITE_URL).toString() },
+      { '@type': 'ListItem', position: 3, name: topic.name, item: new URL(path, SITE_URL).toString() },
+    ] },
     mainEntity: { '@type': 'ItemList', numberOfItems: topic.entries.length,
       itemListElement: topic.entries.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, url: new URL(getContentPath(entry), SITE_URL).toString(), name: entry.title })) },
   }) };

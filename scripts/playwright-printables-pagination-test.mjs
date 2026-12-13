@@ -31,13 +31,10 @@ try {
  await topic.getByRole('button',{name:'Next →',exact:true}).click();
  assert.equal(await topic.locator('.catalog-grid > *').count(),8);
  await page.goto(`${url}/printables/`);
- assert.equal(await page.locator('.printable-category-preview .catalog-grid > *').count(),18,'Hub has three previews per collection, not 254 full cards');
- await page.getByRole('button',{name:'Number Sense & Place Value (20)',exact:true}).click();
- const filter=page.locator('[data-printable-catalog="filter-number-sense"]');
- await filter.getByRole('status').filter({hasText:'Showing 1–12 of 20 sheets'}).waitFor();
- await filter.getByRole('button',{name:'Next →',exact:true}).click();
- await page.getByRole('button',{name:'Arithmetic Practice (20)',exact:true}).click();
- await page.locator('[data-printable-catalog="filter-arithmetic-practice"]').getByRole('status').filter({hasText:'Showing 1–12 of 20 sheets'}).waitFor();
+ assert.equal(await page.locator('.printable-featured-strip .printable-sheet-card').count(),6);
+ assert.equal(await page.locator('.printable-topic-groups li a').count(),60);
+ await page.locator('.printable-topic-groups a[href="/printables/topics/number-sense/"]').click();
+ await page.locator('[data-printable-catalog="number-sense"]').getByRole('status').filter({hasText:'Showing 1–12 of 20 sheets'}).waitFor();
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await page.goto(`${url}/printables/`);
  const all=page.locator('[data-printable-catalog="all-printables"]');

@@ -22,9 +22,9 @@ export function getAvailablePrintableTopics(collectionName?: string): AvailableP
     .sort((a, b) => compareForDisplay(a.name, b.name));
 }
 
-/** Only complete teacher batch topics get indexable hubs; all other planned leaves remain unrouted. */
+/** Publish only topics backed by real sheets; empty planned leaves stay unrouted. */
 export function getPublishedPrintableTopics(): AvailablePrintableTopic[] {
-  return getAvailablePrintableTopics().filter(topic => topic.teacherFocused && topic.entries.length === 20);
+  return getAvailablePrintableTopics();
 }
 export function getPrintableTopicPath(slug: string): string {
   return `/printables/topics/${slug}/`;

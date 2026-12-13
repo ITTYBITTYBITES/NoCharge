@@ -127,7 +127,7 @@ try {
   assert.equal(new Set(records.map(r=>r.slug)).size,64);assert.equal(new Set(records.map(r=>r.summary)).size,64);
   assert.equal(new Set(records.map(r=>r.leafId)).size,32);
   for(const id of new Set(records.map(r=>r.leafId)))assert.equal(records.filter(r=>r.leafId===id).length,2);
-  assert.equal(getAvailablePrintableTopics().length,60);assert.equal(getPublishedPrintableTopics().length,10);
+  assert.equal(getAvailablePrintableTopics().length,60);assert.equal(getPublishedPrintableTopics().length,60);
   for(const r of records) {
     const category=plan.categories.find(c=>c.id===r.leafId);assert.equal(category.teacherFocused,false);
     assert.ok(category.activities.some(a=>a.slug===r.slug&&a.status==='implemented'));
