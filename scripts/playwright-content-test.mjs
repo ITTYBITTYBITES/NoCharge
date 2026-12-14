@@ -621,6 +621,7 @@ try {
         await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).click();
         await page.locator('.detail-header h1').getByText('Barn Road Chronicles: Act 1', { exact: true }).waitFor({ state: 'visible' });
         assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, 'the BRC page contains no non-ad iframe and mounts its game natively');
+        await page.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true }).click();
         const barnRoadRoot = page.locator('.brc-native-root');
         await barnRoadRoot.locator('#game-viewport').waitFor({ state: 'visible' });
         await page.waitForLoadState('networkidle');

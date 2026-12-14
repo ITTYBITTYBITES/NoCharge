@@ -55,7 +55,8 @@ try{
  for(const viewport of [{width:390,height:844},{width:844,height:390},{width:1440,height:900}]){
   await context.clearCookies();await page.setViewportSize(viewport);
   await page.goto('http://localhost:4191/experiences/barn-road-chronicles/');
-  await page.locator('.brc-native-root #game-viewport').waitFor();
+  await page.locator('.brc-native-root #game-viewport').waitFor({ state: 'attached' });
+  assert.equal(await page.locator('.brc-native-root').isVisible(), false, 'BRC is gated until Play');
   const toggle=page.locator('.barn-road-game-stage [data-game-fullscreen-toggle]');await toggle.click();
   await page.waitForFunction(()=>document.querySelector('.barn-road-game-stage [data-game-fullscreen="fallback"]'));
   const root=page.locator('.brc-native-root');
