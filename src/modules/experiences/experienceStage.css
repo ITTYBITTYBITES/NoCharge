@@ -93,21 +93,19 @@
   }
 }
 
-/* A landscape phone hands the stage a short viewport. The desktop reservation
-   reserves room for a 90px leaderboard even though the phone creative is
-   320x50, so that reserve is a large share of the screen. Reserve the phone
-   height instead, keep the 40px play buffer and the unscaled creative, and
-   leave the rest to the board. */
+/* A landscape phone hands the stage a short viewport, and the banner rail is
+   the largest remaining consumer of it. Keep the 40px play buffer and the
+   unscaled creative and its label, but drop the 90px leaderboard reservation
+   so the rail is only as tall as the creative that is delivered. */
 @media (orientation: landscape) and (max-height: 620px) {
   .experience-stage[data-immersive="on"] .experience-stage__advertising { padding: 0 6px 2px; }
+  /* Size to the delivered creative instead of reserving a desktop slot: the
+     reservation (a 90px leaderboard allowance on top of the play buffer) is
+     the largest remaining consumer of a short landscape screen. */
   .experience-stage[data-immersive="on"] .experience-stage__advertising .ad-slot {
     padding: 4px 8px;
     gap: 2px;
-    min-height: var(--ad-slot-height-mobile);
-  }
-  .experience-stage[data-immersive="on"] .experience-stage__advertising .ad-slot__label {
-    font-size: 8px;
-    line-height: 1.1;
+    min-height: 0;
   }
 }
 
