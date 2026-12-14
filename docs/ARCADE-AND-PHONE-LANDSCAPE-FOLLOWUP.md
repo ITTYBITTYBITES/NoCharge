@@ -31,6 +31,12 @@ These changes are local to the working branch, not a production deployment.
 - Updated engine/seasonal/shop/smoke regression entry paths for the new gate. Existing original immersive suite passed again (24 visits and eight localized toolbars). Updated rotation/flip suite passed. Migrated engine suite passed: five card modes, undo/stock/atelier, sanctuary care/focus/settings/persistence, 320/390/1440 light/dark, banner isolation and SPA teardown. TypeScript, static smoke and home-discovery checks also passed.
 - Native-fullscreen banner checks use stubbed delivery: visible container/iframe geometry is verified, actual third-party creative fill is not. The user's screenshots are from production before these local branch changes; deployment has not been requested/performed for this follow-up.
 
+## Shattered Foil menu preview and audio lifecycle
+
+- The Shattered Foil menu is now visible before Play as a preview only. The shared stage keeps the surface `inert`, `aria-hidden` and free of pointer events while it is unlaunched, so the gate is still explicit: dragging, the menu hero button, keyboard and assistive tech cannot deal or resume a game, and no audio context is created. Yearglass Sanctuary and Barn Road Chronicles keep the fully hidden pre-Play surface.
+- Shattered Foil's synthesized Zen music and deal timer now follow the stage and the tab/window. Back replaces Exit, stops the scheduler, suspends the audio context, closes any open modal and returns to the menu while the mounted deal is preserved for Play. A hidden tab or an unfocused window pauses music and the timer; they resume only when the stage is active, the page is visible and the window is focused. Route unmount still closes the context.
+- Added a browser regression block for both phone and desktop widths: preview visibility and inertness, no audio before Play, one running context while playing, Back/exit suspension, blur/visibility suspension and resume, duplicate exit signals not restarting sound, and an identical card/deal list across Back → Play. The shared banner rotation suite now waits for the client-mounted gate before asserting Shattered-Foil-only preview visibility.
+
 ## Card readability
 
 - Increased native fullscreen-landscape card width caps about 12–15% for the rail and all tableau modes; retained responsive shrinking rather than expanding beyond the available board width.

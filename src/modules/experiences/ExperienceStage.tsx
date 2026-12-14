@@ -4,7 +4,7 @@ import { useT } from '../../i18n/useT';
 import './experienceStage.css';
 
 /** Presentation only: never remounts the game or owns its saves/audio/ad lifecycle. */
-export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ title: string; slug: string }>) {
+export function ExperienceStage({ title, slug, preview = false, children }: PropsWithChildren<{ title: string; slug: string; preview?: boolean }>) {
   const { t } = useT();
   const stage = useRef<HTMLDivElement>(null);
   const enter = useRef<HTMLButtonElement>(null);
@@ -25,6 +25,14 @@ export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ t
     document.addEventListener('fullscreenchange', changed);
     return () => { document.removeEventListener('fullscreenchange', changed); host?.removeEventListener('experience-request-immersive', legacy); };
   }, []);
+  useEffect(() => {
+    // Let a child engine pause audio and show its menu when the shared stage
+    // gates play. State stays mounted so Play can resume the same session.
+    window.dispatchEvent(new CustomEvent('nocharge:experience-stage-active', { detail: { slug, active } }));
+    return () => {
+      window.dispatchEvent(new CustomEvent('nocharge:experience-stage-active', { detail: { slug, active: false } }));
+    };
+  }, [active, slug]);
   useEffect(() => {
     if (!active || !stage.current) return;
     const host = stage.current;
@@ -111,7 +119,7 @@ export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ t
     }
     setHelp(false); setActive(false);
   };
-  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined} data-game-stage={slug === 'barn-road-chronicles' ? slug : undefined} data-game-fullscreen={slug === 'barn-road-chronicles' ? active ? 'fallback' : 'off' : undefined}>
+  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} data-preview={!active && preview ? 'true' : undefined} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined} data-game-stage={slug === 'barn-road-chronicles' ? slug : undefined} data-game-fullscreen={slug === 'barn-road-chronicles' ? active ? 'fallback' : 'off' : undefined}>
     <div className="experience-stage__toolbar">
       <strong>{title}</strong>
       <div className="experience-stage__actions">
@@ -132,7 +140,7 @@ export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ t
       <p>{t('experience.stage.instructions')}</p>
       <button className="button button--secondary" type="button" onClick={() => { setHelp(false); helpButton.current?.focus(); }}>{t('experience.stage.closeHelp')}</button>
     </div>}
-    <div className="experience-stage__surface" hidden={!active} ref={node => { if (node) node.inert = !active; }} aria-hidden={!active}>{children}</div>
+    <div className="experience-stage__surface" hidden={!active && !preview} data-preview={!active && preview ? 'true' : undefined} ref={node => { if (node) node.inert = !active; }} aria-hidden={!active}>{children}</div>
     {/* One persistent slot inside the native fullscreen target, never over play. */}
     <div className="experience-stage__advertising" data-experience-banner-strip>
       <AdSlot slotId="experience-detail-after-interaction" />

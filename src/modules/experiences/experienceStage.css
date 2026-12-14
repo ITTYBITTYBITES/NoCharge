@@ -96,5 +96,9 @@
 /* Explicit Play gate. Keep the session mounted for Back → Play, but never
    expose the live game to pointer, keyboard or assistive tech on the page. */
 .experience-stage__surface[hidden] { display: none !important; }
+/* Shattered Foil's menu is visible before Play as an inert preview only. */
+.experience-stage__surface[data-preview="true"],
+.experience-stage__surface[data-preview="true"] * { pointer-events: none !important; }
+.experience-stage__surface[data-preview="true"] { user-select: none; }
 .experience-stage[data-immersive="off"] .experience-stage__toolbar { padding: 20px; }
 .experience-stage[data-immersive="off"] .experience-stage__toolbar .button--primary { min-width: 120px; }
