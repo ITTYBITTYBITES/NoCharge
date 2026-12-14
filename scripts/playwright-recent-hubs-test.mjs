@@ -6,7 +6,7 @@ import { visibleTextContrast } from './visible-text-contrast.mjs';
 const server = await preview({ logLevel: 'error', preview: { host: '0.0.0.0', port: 0 } });
 const origin = `http://localhost:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
-const routes = ['/arcade/', '/arcade/daily/', '/arcade/trophies/', '/arcade/sync/', '/experiences/', '/guides/game-night-kit/', '/printables/', '/printables/topics/number-sense/', '/printables/topics/logic-grids/'];
+const routes = ['/', '/arcade/', '/arcade/daily/', '/arcade/trophies/', '/arcade/sync/', '/experiences/', '/guides/game-night-kit/', '/printables/', '/printables/topics/number-sense/', '/printables/topics/logic-grids/'];
 await mkdir('.nocharge-review/recent-hubs', { recursive: true });
 let visits = 0;
 try {
@@ -15,6 +15,7 @@ try {
     await context.route('**/*', route => new URL(route.request().url()).hostname === 'localhost' ? route.continue() : route.abort());
     await context.addInitScript(({ theme, seasonal }) => {
       localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
+      localStorage.setItem('nocharge-recent-play-v1', JSON.stringify({ version: 1, ids: ['arcade-pattern-pairs', 'arcade-tic-tac-toe', 'arcade-twenty-forty-eight'] }));
       localStorage.setItem('nocharge-theme', theme);
       localStorage.setItem('nocharge-seasonal-mode', seasonal);
     }, { theme, seasonal });
@@ -51,8 +52,17 @@ try {
         assert.equal(await field.inputValue(), 'invalid test snapshot');
         assert.equal(await field.evaluate(el => getComputedStyle(el).borderRadius), '12px');
       }
-      if (route === '/printables/' || route === '/arcade/sync/' || route === '/experiences/') {
-        await page.screenshot({ path: `.nocharge-review/recent-hubs/${route.split('/').filter(Boolean).join('-')}-${width}-${theme}-${seasonal}.png`, fullPage: true });
+      if (route === '/arcade/') {
+        assert.equal(await page.locator('.arcade-daily.surface-panel, .daily-card .surface-panel').count(), 0, 'no nested daily borders');
+        assert.equal(await page.locator('.home-recent__list li .button--secondary').count(), 3);
+        assert.equal(await page.locator('.arcade-new__grid > article .catalog-card__action').count(), 2, 'new-release actions inside their card');
+      }
+      if (route === '/arcade/daily/') {
+        assert.equal(await page.locator('.daily-card').count(), 2, 'each daily game appears once');
+        assert.equal(await page.locator('.daily-card__spotlight').count(), 1);
+      }
+      if (['/', '/arcade/', '/arcade/daily/', '/printables/', '/arcade/sync/', '/experiences/'].includes(route)) {
+        await page.screenshot({ path: `.nocharge-review/recent-hubs/${route.split('/').filter(Boolean).join('-') || 'home'}-${width}-${theme}-${seasonal}.png`, fullPage: true });
       }
       visits++;
     }

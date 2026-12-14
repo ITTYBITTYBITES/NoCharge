@@ -63,7 +63,7 @@ try {
       // Native fullscreen rejection must preserve a usable immersive session.
       await p.evaluate(() => { HTMLElement.prototype.requestFullscreen = () => Promise.reject(new Error('Unavailable in test')); });
       const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
-      if (await native.count()) { await native.click(); await stage.locator('[role="status"]').waitFor(); assert.equal(await stage.getAttribute('data-immersive'), 'on'); }
+      if (await native.count()) { await native.click(); await stage.locator('.experience-stage__notice[role="status"]').waitFor(); assert.equal(await stage.getAttribute('data-immersive'), 'on'); }
       await p.keyboard.press('Escape');
       await p.waitForTimeout(100);
       assert.equal(await stage.getAttribute('data-immersive'), 'off');

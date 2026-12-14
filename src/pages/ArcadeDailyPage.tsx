@@ -1,6 +1,6 @@
 import { PageIntro } from '../components/Primitives';
-import { Link } from 'react-router';
+import { ArcadeNavigation } from '../components/ArcadeNavigation';
 import { ArcadeDaily } from '../components/ArcadeDaily';
 export function ArcadeDailyPage() {
-  return <div className="page-container"><PageIntro eyebrow="Arcade / Daily" title="Daily Arcade Challenges" lead="Two verified daily puzzle modes. Pick today’s spotlight or either daily game below." status={false} /><nav className="local-navigation" aria-label="Arcade progress"><Link to="/arcade/trophies/">Local Trophy Case</Link> · <Link to="/arcade/sync/">Sync progress</Link></nav><ArcadeDaily expanded /></div>;
+  return <div className="page-container"><PageIntro sectionKind="arcade" eyebrow="Arcade / Daily" title="Daily Arcade Challenges" lead="Two verified daily puzzle modes. Choose either game below; today’s spotlight is marked." status={false} /><ArcadeNavigation current="daily" /><ArcadeDaily expanded /></div>;
 }

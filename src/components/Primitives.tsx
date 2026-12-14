@@ -5,6 +5,13 @@ import { AdaptiveIcon } from './AdaptiveIcon';
 import { ArrowIcon, DestinationGlyph, SparkIcon } from './Icons';
 import { useT } from '../i18n/useT';
 
+export type SectionKind = 'arcade' | 'apps' | 'tools' | 'guides' | 'printables' | 'discover' | 'shop';
+
+/** Same decorative glyph and tinted tile on homepage destinations and hub shelves. */
+export function SectionBadge({ kind }: { kind: SectionKind }) {
+  return <span className={`section-badge section-badge--${kind}`} aria-hidden="true"><DestinationGlyph kind={kind} /></span>;
+}
+
 export interface BreadcrumbItem {
   label: string;
   href?: string;
@@ -38,6 +45,7 @@ export function PageIntro({
   status = true,
   tone = 'default',
   iconId,
+  sectionKind,
 }: {
   eyebrow: string;
   title: string;
@@ -47,14 +55,15 @@ export function PageIntro({
   tone?: 'default' | 'compact';
   /** `null` reserves a structural placeholder for a section without an approved mapped icon. */
   iconId?: AssetIconId | null;
+  sectionKind?: SectionKind;
 }) {
   return (
     <header className={`page-intro page-intro--${tone}`}>
       {breadcrumb && <Breadcrumbs items={breadcrumb} />}
       <div className="page-intro__eyebrow"><span>{eyebrow}</span>{status && <StatusBadge />}</div>
-      <h1 className={iconId !== undefined ? 'page-intro__title' : undefined}>
-        {iconId !== undefined && <AdaptiveIcon iconId={iconId} size={44} />}
-        {iconId !== undefined ? <span>{title}</span> : title}
+      <h1 className={sectionKind || iconId !== undefined ? 'page-intro__title' : undefined}>
+        {sectionKind ? <SectionBadge kind={sectionKind} /> : iconId !== undefined && <AdaptiveIcon iconId={iconId} size={44} />}
+        {sectionKind || iconId !== undefined ? <span>{title}</span> : title}
       </h1>
       <p className="page-intro__lead">{lead}</p>
     </header>
@@ -67,16 +76,19 @@ export function SectionHeading({
   children,
   aside,
   id,
+  sectionKind,
 }: {
   eyebrow?: string;
   title: string;
   children?: ReactNode;
   aside?: ReactNode;
   id?: string;
+  sectionKind?: SectionKind;
 }) {
   return (
-    <div className="section-heading">
-      <div>
+    <div className={`section-heading${sectionKind ? ' section-heading--badged' : ''}`}>
+      {sectionKind && <SectionBadge kind={sectionKind} />}
+      <div className="section-heading__body">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h2 id={id}>{title}</h2>
         {children && <p className="section-heading__copy">{children}</p>}
@@ -165,7 +177,7 @@ export function DestinationRow({
   return (
     <Link to={href} className={`destination-row destination-row--${tint}`}>
       <span className="destination-row__number">{number}</span>
-      <span className="destination-row__icon"><DestinationGlyph kind={kind} /></span>
+      <SectionBadge kind={kind} />
       <span className="destination-row__body">
         <span className="destination-row__title">{title}<ArrowIcon /></span>
         <span className="destination-row__description">{description}</span>

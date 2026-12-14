@@ -186,7 +186,7 @@
       background-color: var(--bg-canvas);
       color: var(--text-parchment);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -204,7 +204,7 @@
       width: 100%;
       max-width: 420px;
       height: 840px;
-      max-height: 98vh;
+      max-height: 98dvh;
       background: var(--bg-workbench-vignette);
       border: 1.5px solid var(--copper-foil);
       border-radius: 32px;
@@ -1693,7 +1693,7 @@
 .shattered-foil-root { position: relative; isolation: isolate; width: 100%; height: min(850px, 90svh); min-height: 640px; overflow: auto; border-radius: 16px; }
 .shattered-foil-root .app-frame { min-height: 100%; height: 100%; width: 100%; }
 .shattered-foil-root .modal-overlay, .shattered-foil-root .preloader-screen, .shattered-foil-root .glass-toast { position: absolute; }
-.shattered-foil-root:fullscreen { height: 100dvh; width: 100vw; border-radius: 0; }
+.shattered-foil-root:fullscreen { height: 100dvh; width: 100dvw; border-radius: 0; }
 
 .shattered-foil-root { display: flex; }
 .shattered-foil-root [role="button"]:focus-visible, .shattered-foil-root button:focus-visible { outline: 3px solid var(--copper-foil-bright); outline-offset: 2px; }
@@ -1710,3 +1710,26 @@
 .shattered-foil-root .menu-header > div:first-child > div:first-child { background: var(--bg-workbench) !important; color: var(--text-parchment) !important; border: 1px solid var(--copper-foil); }
 .shattered-foil-root .shards-pill { background: var(--bg-workbench); color: var(--text-parchment); }
 .shattered-foil-root #menuShards, .shattered-foil-root #menuStars { color: var(--text-parchment) !important; }
+
+/* Flips use an inner transform so deck inspection cannot overwrite layout. */
+.shattered-foil-root .card-3d-wrapper.item-flip { pointer-events: auto; animation: none; transform: none; flex-shrink: 0; }
+.shattered-foil-root .hero-card-back { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 20px; border: 3.5px solid var(--copper-foil); border-radius: 16px; background: var(--card-bg); color: var(--text-parchment); text-align: center; font-size: 14px; }
+.shattered-foil-root .hero-section { touch-action: pan-y; }
+.shattered-foil-root .hero-section .item-flip-controls { flex-shrink: 0; width: 100%; }
+/* Menus can scroll in a short landscape viewport without losing the actions. */
+.shattered-foil-root #mainMenuView { overflow-y: auto; overscroll-behavior: contain; }
+.shattered-foil-root #mainMenuView > * { flex-shrink: 0; }
+.shattered-foil-root .hero-section { flex-shrink: 0; }
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 600px) {
+  .experience-stage[data-immersive="on"] .shattered-foil-root #mainMenuView { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .menu-header { grid-column: 1 / -1; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .hero-section { min-width: 0; padding: 4px 12px; margin: 0; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .brand-eyebrow,
+  .experience-stage[data-immersive="on"] .shattered-foil-root .brand-subtitle { display: none; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .brand-title { font-size: 18px; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .card-3d-wrapper { width: 96px; height: 138px; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .deck-badge { font-size: 7px; letter-spacing: 0; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .item-flip-controls { margin-block: 8px 0; gap: 4px; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .item-flip-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .hero-card-back { gap: 6px; padding: 8px; font-size: 11px; }
+}

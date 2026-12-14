@@ -165,40 +165,26 @@ async function inspectMappedIcon(page, theme, event, target) {
   routeChecks += 1;
 }
 
-async function inspectStructuralFallback(page, route, title) {
-  const fallback = page.locator('.page-intro__title > .adaptive-icon');
-  await fallback.waitFor({ state: 'visible' });
-  const state = await fallback.evaluate((element) => {
+async function inspectDestinationBadge(page, route, title) {
+  const badge = page.locator('.page-intro__title > .section-badge');
+  await badge.waitFor({ state: 'visible' });
+  const state = await badge.evaluate(element => {
     const style = getComputedStyle(element);
-    const bg = getComputedStyle(document.body).backgroundColor;
-    const colorProbe = document.createElement('span');
-    colorProbe.style.color = style.color;
-    document.body.append(colorProbe);
-    const foreground = getComputedStyle(colorProbe).color;
-    colorProbe.remove();
     return {
-      isFallback: element.getAttribute('data-icon-fallback'),
-      hasSvg: Boolean(element.querySelector('svg')),
-      hasImg: Boolean(element.querySelector('img')),
-      hasStructure: Boolean(element.querySelector('.adaptive-icon__fallback-mark')),
       hidden: element.getAttribute('aria-hidden'),
-      width: Math.round(element.getBoundingClientRect().width),
-      height: Math.round(element.getBoundingClientRect().height),
-      borderColor: style.borderTopColor,
-      foreground,
-      background: bg,
+      svg: element.querySelectorAll('svg').length,
+      images: element.querySelectorAll('img').length,
+      width: element.getBoundingClientRect().width,
+      height: element.getBoundingClientRect().height,
+      foreground: style.color, background: style.backgroundColor,
     };
   });
-  assert.equal(await page.locator('.page-intro__title').innerText(), title, `${route} keeps its visible section heading`);
-  assert.equal(state.isFallback, 'true', `${route} uses the structural fallback when no mapped icon exists`);
-  assert.equal(state.hasSvg, false, `${route} does not draw pending or rejected SVG artwork`);
-  assert.equal(state.hasImg, false, `${route} makes no image request`);
-  assert.equal(state.hasStructure, true, `${route} has the CSS structural marker`);
-  assert.equal(state.hidden, 'true', `${route} fallback is decorative next to its heading`);
-  assert.deepEqual([state.width, state.height], [44, 44], `${route} fallback dimensions are explicit`);
-  const borderContrast = contrastForColors(state.borderColor, state.background);
-  const markContrast = contrastForColors(state.foreground, state.background);
-  assert.ok(borderContrast >= 3 && markContrast >= 3, `${route} fallback remains high contrast (${borderContrast.toFixed(2)}:1 border; ${markContrast.toFixed(2)}:1 mark)`);
+  assert.equal(await page.locator('.page-intro__title').innerText(), title);
+  assert.equal(state.hidden, 'true', 'decorative beside a visible heading');
+  assert.equal(state.svg, 1, 'reuses the existing homepage destination glyph, not pending artwork');
+  assert.equal(state.images, 0, 'no image requests');
+  assert.deepEqual([state.width, state.height], [52, 52]);
+  assert.ok(contrastForColors(state.foreground, state.background) >= 3, `${route}: glyph contrast`);
   fallbackChecks += 1;
 }
 
@@ -270,14 +256,14 @@ try {
           await inspectMappedIcon(page, theme, 'halloween', target);
           await expectNoOverflow(page, `${theme}/halloween/${target.route}/${viewport.name}`, viewport.width);
         }
-        currentRoute = '/arcade/?previewEvent=halloween (fallback)';
+        currentRoute = '/arcade/?previewEvent=halloween (destination badge)';
         await page.goto(`${origin}/arcade/?previewEvent=halloween`, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction((selectedTheme) => document.documentElement.dataset.theme === selectedTheme && document.documentElement.dataset.event === 'halloween', theme);
-        await inspectStructuralFallback(page, '/arcade/', 'Arcade');
-        currentRoute = '/experiences/?previewEvent=halloween (fallback)';
+        await inspectDestinationBadge(page, '/arcade/', 'Arcade');
+        currentRoute = '/experiences/?previewEvent=halloween (destination badge)';
         await page.goto(`${origin}/experiences/?previewEvent=halloween`, { waitUntil: 'domcontentloaded' });
         await page.waitForFunction((selectedTheme) => document.documentElement.dataset.theme === selectedTheme && document.documentElement.dataset.event === 'halloween', theme);
-        await inspectStructuralFallback(page, '/experiences/', 'App Experiences');
+        await inspectDestinationBadge(page, '/experiences/', 'App Experiences');
       }
       await context.close();
     }
@@ -287,8 +273,8 @@ try {
   assert.deepEqual(consoleErrors, [], 'adaptive icon checks have no browser console errors');
   assert.deepEqual(failedRequests, [], 'adaptive icons make no failed or deferred image requests');
   assert.equal(routeChecks, 408, 'twelve mapped icon targets pass both themes and all 16 palettes on mobile, plus desktop checks in both themes');
-  assert.equal(fallbackChecks, 4, 'both unmapped section headings show the structural fallback in both themes');
-  console.log(`Adaptive asset Playwright checks passed (${routeChecks} mapped-icon route/theme/palette/viewport checks, ${contrastChecks} contrast comparisons, ${fallbackChecks} structural fallbacks; zero page, console, or request errors).`);
+  assert.equal(fallbackChecks, 4, 'both unmapped section headings reuse homepage destination badges in both themes');
+  console.log(`Adaptive asset Playwright checks passed (${routeChecks} mapped-icon route/theme/palette/viewport checks, ${contrastChecks} contrast comparisons, ${fallbackChecks} destination badges; zero page, console, or request errors).`);
 } finally {
   if (browser) await browser.close();
   await server.close();

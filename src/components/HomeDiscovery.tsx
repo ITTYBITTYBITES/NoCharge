@@ -47,17 +47,17 @@ export function RecentReturnLinks({ section }: { section: 'arcade' | 'experience
   const entries = section === 'arcade' ? getRecentlyPlayedArcadeEntries(ids) : getPublishedBySection('experiences').filter(entry => ids.includes(entry.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
   if (!entries.length) return null;
   return <section className="home-recent section-spacing" aria-labelledby="arcade-recent-title" data-recently-played={section}>
-    <SectionHeading id="arcade-recent-title" eyebrow="On this device" title={section === 'arcade' ? 'Recently Played Arcade' : 'Recently Opened Experiences'}
+    <SectionHeading id="arcade-recent-title" sectionKind={section === 'arcade' ? 'arcade' : 'apps'} eyebrow="On this device" title={section === 'arcade' ? 'Recently Played Arcade' : 'Recently Opened Experiences'}
       aside={entries.length ? <button type="button" className="button button--secondary" onClick={() => {
         const cleared = clearRecentPlay(undefined, section);
         if (cleared) setIds([]);
         setMessage(cleared ? 'cleared' : 'failed');
       }}>{t('home.recent.clear')}</button> : undefined}>
-      Quick return links only—not saved-state resume. Individual Experiences may offer their own local saves.
+      Quick return links only—not saved-state resume. {section === 'experiences' && 'Individual Experiences may offer their own local saves.'}
     </SectionHeading>
     {message && <p role="status">{t(`home.recent.${message}`)}</p>}
     <ul className="home-recent__list">{entries.map(entry => <li key={entry.id}>
-      <h3>{entry.title}</h3><Link to={getContentPath(entry)}>{t('home.recent.open', { title: entry.title })}</Link>
+      <h3>{entry.title}</h3><Link className="button button--secondary" to={getContentPath(entry)}>{t('home.recent.open', { title: entry.title })}</Link>
     </li>)}</ul>
   </section>;
 }

@@ -6,7 +6,7 @@
 .experience-stage__surface { min-width: 0; min-height: 0; }
 .experience-stage__help, .experience-stage__notice { margin: 0; padding: 12px; background: var(--paper-strong); color: var(--ink); }
 .experience-stage__help p { margin-top: 0; }
-.experience-stage[data-immersive="on"] { position: fixed; inset: 0; z-index: 100000; width: 100%; height: 100vh; height: 100dvh; border: 0; border-radius: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); isolation: isolate; overflow: hidden; }
+.experience-stage[data-immersive="on"] { position: fixed; inset: 0; z-index: 100000; width: 100dvw; height: var(--experience-viewport-height, 100dvh); touch-action: manipulation; border: 0; border-radius: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); isolation: isolate; overflow: hidden; }
 .experience-stage[data-immersive="on"] .experience-stage__toolbar { flex: 0 0 auto; }
 .experience-stage[data-immersive="on"] .experience-stage__toolbar > strong { display: none; }
 .experience-stage[data-immersive="on"] .experience-stage__surface { flex: 1 1 0; overflow: auto; overscroll-behavior: contain; }
@@ -60,5 +60,23 @@
    a centered gutter-safe rail so 390px phones can fit the unchanged 320px unit. */
 .experience-stage[data-immersive="off"] .experience-stage__advertising {
   position: relative; left: 50%; transform: translateX(-50%);
-  width: min(calc(100% + 64px), calc(100vw - 32px)); padding-inline: 0;
+  width: min(calc(100% + 64px), calc(100dvw - 32px)); padding-inline: 0;
 }
+
+/* Inspectable objects, never rule-governed playing cards or the whole stage. */
+.item-flip { perspective: 1000px; transform-origin: center; }
+.item-flip__inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform-origin: center; transition: transform 320ms ease; }
+.item-flip__face { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.item-flip__front { transform: translateZ(0.1px); }
+.item-flip__back { transform: rotateY(180deg) translateZ(0.1px); }
+.item-flip-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-block: 12px; color: var(--ink); font: 13px/1.4 system-ui, sans-serif; }
+.experience-stage .item-flip-controls button { min-height: 44px; padding: 8px 12px; background: var(--paper-strong); color: var(--ink); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font: inherit; cursor: pointer; }
+.experience-stage .item-flip-controls button[aria-pressed="true"] { background: var(--action-bg); color: var(--action-text); }
+.experience-stage .item-flip-controls button:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 3px; }
+.item-flip-swipe { flex-basis: 100%; max-width: 280px; padding: 12px; min-height: 44px; text-align: center; border: 1px dashed var(--border-strong); border-radius: var(--radius-sm); background: var(--paper-strong); color: var(--ink); touch-action: none; user-select: none; }
+.item-flip-status { flex-basis: 100%; text-align: center; color: var(--ink); background: var(--paper-strong); border-radius: var(--radius-sm); padding: 4px; }
+.item-flip--instant { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .item-flip__inner { transition: none; } }
+
+.experience-stage[data-immersive="on"] .experience-stage__toolbar { position: sticky; top: 0; z-index: 60; }
+.experience-stage:fullscreen { width: 100dvw; height: 100dvh; }

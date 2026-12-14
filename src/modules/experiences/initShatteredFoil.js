@@ -1,3 +1,4 @@
+import { createItemFlip } from './itemFlip';
 // Adapted from publisher source; see docs/EXPERIENCE-MIGRATION-AUDIT.md.
 export function initShatteredFoil(root, onPlay = () => {}) {
   let disposed = false;
@@ -2230,7 +2231,11 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       relayoutTimer = setTimeout(function () {
         relayoutTimer = null;
         var view = document.getElementById('gameplayView');
-        if (view && !view.classList.contains('view-hidden')) renderBoard();
+        if (view && !view.classList.contains('view-hidden')) {
+          // A rotation invalidates pointer coordinates, not the current deal.
+          if (dragCtx) finishDrag(null);
+          renderBoard();
+        }
       }, 120);
     }
 
@@ -2239,6 +2244,8 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     cleanup.push(() => stageObserver.disconnect());
     window.addEventListener('resize', relayoutBoardSoon);
     window.addEventListener('orientationchange', relayoutBoardSoon);
+    if (window.visualViewport) listen(window.visualViewport, 'resize', relayoutBoardSoon);
+    document.addEventListener('visibilitychange', relayoutBoardSoon);
 
     // ------------------------------------------------------------------
     // DRAG & DROP
@@ -2497,98 +2504,21 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     window.addEventListener('pointerup', onDragPointerUp, { passive: false });
     window.addEventListener('pointercancel', onDragPointerCancel);
 
-    // --- 10. 3D HERO CARD TILT CONTROLLER ---
+    // Inspect the menu's decorative card in either direction. Game cards retain
+    // their rule-governed face-up/face-down state and drag interactions.
     var heroSection = document.getElementById('heroSection');
     var card3d = document.getElementById('card3d');
-    var isInteracting = false;
-    var currentRotateX = 0, currentRotateY = 0;
-    var targetRotateX = 0, targetRotateY = 0;
-    var animFrameId = null;
-
-    function applyTilt(clientX, clientY) {
-      if (!heroSection) return;
-      var rect = heroSection.getBoundingClientRect();
-      var x = clientX - rect.left - rect.width / 2;
-      var y = clientY - rect.top - rect.height / 2;
-      targetRotateX = Math.max(-28, Math.min(28, -(y / (rect.height / 2)) * 26));
-      targetRotateY = Math.max(-28, Math.min(28, (x / (rect.width / 2)) * 26));
+    if (heroSection && card3d) {
+      card3d.classList.remove('floating-idle');
+      var heroFront = globalThis.document.createElement('div');
+      heroFront.className = 'hero-card-front';
+      while (card3d.firstChild) heroFront.append(card3d.firstChild);
+      var heroBack = globalThis.document.createElement('div');
+      heroBack.className = 'hero-card-back';
+      heroBack.innerHTML = '<span>Shattered Foil</span><strong>Reverse</strong><span>Glass atelier · deck preview</span>';
+      cleanup.push(createItemFlip({ item: card3d, front: heroFront, back: heroBack, controlsHost: heroSection, label: 'Deck preview' }));
     }
 
-    function smoothUpdate() {
-      if (isInteracting) {
-        currentRotateX += (targetRotateX - currentRotateX) * 0.22;
-        currentRotateY += (targetRotateY - currentRotateY) * 0.22;
-        if (card3d) card3d.style.transform = 'rotateX(' + currentRotateX.toFixed(2) + 'deg) rotateY(' + currentRotateY.toFixed(2) + 'deg) scale(1.06)';
-        animFrameId = requestAnimationFrame(smoothUpdate);
-      }
-    }
-
-    if (heroSection) {
-      heroSection.addEventListener('pointerdown', function(e) {
-        isInteracting = true;
-        if (card3d) card3d.classList.remove('floating-idle');
-        try { heroSection.setPointerCapture(e.pointerId); } catch(err) {}
-        applyTilt(e.clientX, e.clientY);
-        currentRotateX = targetRotateX;
-        currentRotateY = targetRotateY;
-        if (card3d) card3d.style.transform = 'rotateX(' + currentRotateX.toFixed(2) + 'deg) rotateY(' + currentRotateY.toFixed(2) + 'deg) scale(1.06)';
-        if (!animFrameId) animFrameId = requestAnimationFrame(smoothUpdate);
-      });
-
-      heroSection.addEventListener('pointermove', function(e) {
-        if (isInteracting || e.pointerType === 'mouse') {
-          if (!isInteracting) {
-            if (card3d) card3d.classList.remove('floating-idle');
-            isInteracting = true;
-            animFrameId = requestAnimationFrame(smoothUpdate);
-          }
-          applyTilt(e.clientX, e.clientY);
-        }
-      });
-
-      function resetTilt(e) {
-        if (isInteracting) {
-          isInteracting = false;
-          if (e && e.pointerId) {
-            try { heroSection.releasePointerCapture(e.pointerId); } catch(err) {}
-          }
-          if (animFrameId) {
-            cancelAnimationFrame(animFrameId);
-            animFrameId = null;
-          }
-          if (card3d) {
-            card3d.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
-            card3d.style.transform = '';
-            setTimeout(function() {
-              if (card3d) {
-                card3d.style.transition = '';
-                card3d.classList.add('floating-idle');
-              }
-            }, 500);
-          }
-        }
-      }
-
-      heroSection.addEventListener('pointerup', resetTilt);
-      heroSection.addEventListener('pointercancel', resetTilt);
-      heroSection.addEventListener('pointerleave', function(e) {
-        if (e.pointerType === 'mouse') resetTilt(e);
-      });
-    }
-
-    if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission !== 'function') {
-      window.addEventListener('deviceorientation', function(e) {
-        if (!isInteracting && e.gamma !== null && e.beta !== null) {
-          var tiltX = Math.max(-20, Math.min(20, (e.beta - 45) * 0.5));
-          var tiltY = Math.max(-20, Math.min(20, e.gamma * 0.6));
-          if (card3d) {
-            card3d.classList.remove('floating-idle');
-            card3d.style.transform = 'rotateX(' + tiltX.toFixed(2) + 'deg) rotateY(' + tiltY.toFixed(2) + 'deg)';
-          }
-        }
-      });
-    }
-  
     const handleAction = function(event) {
       let element = event.target instanceof Element ? event.target : null;
       while (element && root.contains(element)) {

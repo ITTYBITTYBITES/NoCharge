@@ -43,7 +43,8 @@ export function DiscoverPage() {
   return (
     <div className="page-container destination-page discover-page">
       <PageIntro
-        eyebrow="05 / Find something"
+        sectionKind="discover"
+        eyebrow="06 / Find something"
         title="Good things, ready to explore."
         lead="Browse lightweight Arcade browser games, richer App Experiences, practical tools, and guides. Arcade and App Experiences are separate sections; choose either to see only its entries and filters."
         breadcrumb={[{ label: 'Discover' }]}

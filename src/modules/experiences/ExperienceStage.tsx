@@ -74,6 +74,37 @@ export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ t
       enter.current?.focus({ preventScroll: true });
     };
   }, [active, slug]);
+  useEffect(() => {
+    if (!active) return;
+    const host = stage.current;
+    let frame = 0;
+    const measure = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        // Native fullscreen and pinch zoom use CSS dynamic viewport sizing.
+        // At normal scale, VisualViewport also tracks mobile keyboard/chrome.
+        const viewport = window.visualViewport;
+        if (host && viewport && viewport.scale === 1 && !document.fullscreenElement) {
+          host.style.setProperty('--experience-viewport-height', `${viewport.height}px`);
+        } else host?.style.removeProperty('--experience-viewport-height');
+      });
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('orientationchange', measure);
+    document.addEventListener('visibilitychange', measure);
+    document.addEventListener('fullscreenchange', measure);
+    window.visualViewport?.addEventListener('resize', measure);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('resize', measure);
+      window.removeEventListener('orientationchange', measure);
+      document.removeEventListener('visibilitychange', measure);
+      document.removeEventListener('fullscreenchange', measure);
+      window.visualViewport?.removeEventListener('resize', measure);
+      host?.style.removeProperty('--experience-viewport-height');
+    };
+  }, [active]);
   const leave = async () => {
     if (document.fullscreenElement === stage.current) {
       try { await document.exitFullscreen(); } catch { setNotice(true); return; }

@@ -1,3 +1,4 @@
+import { ArcadeNavigation } from '../components/ArcadeNavigation';
 import { PageIntro } from '../components/Primitives';
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router';
@@ -39,16 +40,10 @@ function useProgress() {
 function Intro({ sync = false }: { sync?: boolean }) {
   return (
     <div className="arcade-progress-intro">
-      <PageIntro eyebrow="Arcade / Local progress" title={sync ? 'Sync Arcade Progress' : 'Local Trophy Case'}
+      <PageIntro sectionKind="arcade" eyebrow="Arcade / Local progress" title={sync ? 'Sync Arcade Progress' : 'Local Trophy Case'}
         lead="Stored only in this browser. No account, public profile, money, credits or spending. Clearing browser storage removes progress; export a backup to keep it. Shared-device play belongs to this browser, not a person." status={false} />
       <p className="page-note">Progress metadata does not transfer game boards, saved games, App Experiences or Android progress.</p>
-      <nav className="local-navigation" aria-label="Arcade progress">
-        <Link to="/arcade/">Arcade</Link> ·{' '}
-        <Link to="/arcade/daily/">Daily challenges</Link> ·{' '}
-        <Link to={sync ? '/arcade/trophies/' : '/arcade/sync/'}>
-          {sync ? 'Trophy Case' : 'Sync & backup'}
-        </Link>
-      </nav>
+      <ArcadeNavigation current={sync ? 'sync' : 'trophies'} />
     </div>
   );
 }
