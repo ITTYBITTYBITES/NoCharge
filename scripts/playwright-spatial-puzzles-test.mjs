@@ -64,10 +64,11 @@ try{
   const shell=page.locator('.experience-stage');
   const toolbar=await shell.locator('.experience-stage__toolbar').boundingBox();
   const banner=await shell.locator('[data-experience-banner-strip]').boundingBox();
-  const expectedHeight=viewport.height<=500?360:viewport.height-toolbar.height-banner.height;
-  assert.ok(box.width>viewport.width-70&&Math.abs(box.height-expectedHeight)<=2,JSON.stringify({viewport,box,expectedHeight}));
+  const surface=await shell.locator('.experience-stage__surface').boundingBox();
+  assert.ok(Math.abs(box.width-surface.width)<=2&&Math.abs(box.height-surface.height)<=2,JSON.stringify({viewport,box,surface}));
   assert.ok(banner.y>=box.y+box.height-1, 'reserved banner rail never overlaps the game');
-  assert.ok(box.height>=358, `short landscape keeps a 360px surface within border rounding: ${JSON.stringify({box, expectedHeight})}`);
+  assert.ok(box.height>150, 'game retains usable scrollable space after toolbar and banner');
+  assert.ok(banner.y+banner.height<=viewport.height+1, 'banner stays visible, not below a fixed-height landscape game');
   assert.equal(await root.locator('#game-viewport').getAttribute('data-view'),'view-exterior');
   const name=root.locator('#player-name-modal');
   if(await name.getAttribute('aria-hidden')==='false')await root.locator('#btn-name-default').click();
