@@ -1,11 +1,18 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   return {
     base: env.VITE_BASE_PATH || '/',
-    plugins: [react()],
+    plugins: [react(), {
+      name: 'inline-deployment-recovery',
+      transformIndexHtml: {
+        order: 'pre',
+        handler: html => html.replace('/*__NOCHARGE_DEPLOYMENT_RECOVERY__*/', readFileSync(new URL('./scripts/deployment-recovery-browser.js', import.meta.url), 'utf8')),
+      },
+    }],
     server: {
       host: '0.0.0.0',
       allowedHosts: true,
