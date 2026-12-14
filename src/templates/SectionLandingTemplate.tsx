@@ -1,7 +1,6 @@
 import { ArcadeNavigation } from '../components/ArcadeNavigation';
 import { EXPERIENCE_AVAILABILITY, experienceAvailability } from '../content/experienceAvailability';
 import { ArcadeDaily } from '../components/ArcadeDaily';
-import { RecentReturnLinks } from '../components/HomeDiscovery';
 import { categoryLabel, categoryMatches, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
 import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
@@ -155,7 +154,6 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
 
       {section === 'arcade' && <ArcadeNavigation current="arcade" />}
 
-      {isExperiences && initialCategory === undefined && <RecentReturnLinks section="experiences" />}
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} />}
 

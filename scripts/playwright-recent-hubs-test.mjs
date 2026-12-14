@@ -52,6 +52,7 @@ try {
         assert.equal(await field.inputValue(), 'invalid test snapshot');
         assert.equal(await field.evaluate(el => getComputedStyle(el).borderRadius), '12px');
       }
+      if (route === '/experiences/') assert.equal(await page.locator('[data-recently-played]').count(), 0, 'no recent shelf on Experiences');
       if (route === '/arcade/') {
         assert.equal(await page.locator('.arcade-daily.surface-panel, .daily-card .surface-panel').count(), 0, 'no nested daily borders');
         assert.equal(await page.locator('.home-recent').count(), 0, 'no Recently played shelf on Arcade');

@@ -50,12 +50,11 @@ try {
     assert.match(await cards.first().innerText(),/Mancala/);
     await layout(dp,`new-directory-${width}`);await dc.close();
   }
-  // Experience opens and Arcade starts populate independent shelves.
+  // Neither landing page shows a recent shelf, even after actual entry/start.
   const c = await context(); const p = await c.newPage();
   await p.goto(`${origin}/experiences/coosjoint/`); await hydrated(p);
   await p.goto(`${origin}/experiences/`); await hydrated(p);
-  await p.locator('[data-recently-played="experiences"]').waitFor();
-  assert.match(await p.locator('[data-recently-played]').innerText(), /Coo/);
+  assert.equal(await p.locator('[data-recently-played]').count(), 0, 'Experiences has no recent shelf even with history');
   await p.goto(`${origin}/arcade/tic-tac-toe/`);
   await p.getByRole('button', { name: 'Start match', exact: true }).click();
   await p.goto(`${origin}/arcade/`); await hydrated(p);

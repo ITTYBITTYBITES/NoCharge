@@ -37,3 +37,7 @@ These changes are local to the working branch, not a production deployment.
 - Increased standard rank/suit labels from 16/14px to 17/15px, removed text shadows, and slightly tightened standard board gaps. Narrow Spider/FreeCell label sizes remain unchanged to avoid crowding.
 - Added opaque face backing beneath translucent suit gradients, preventing underlying card backs/ranks from ghosting through a face-up card. Theme colors, four-color suit preferences and gameplay are unchanged.
 - TypeScript and production build passed. Mobile native-fullscreen banner test passed with additional enlarged-card-width and all-seven-columns-fit assertions. Migrated gameplay suite passed on retry; its first run timed out on the unrelated Yearglass mute-persistence-after-reload assertion (no production or test changes were made for that retry). Added opaque-card regression assertion.
+
+## Final shelf preference
+
+Removed Recently played from the main Experiences page too. Neither Arcade nor Experiences renders the shelf, including with populated private history. Existing history storage and saves are not deleted or changed. Updated browser assertions for both hubs.
