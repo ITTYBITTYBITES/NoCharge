@@ -52,7 +52,7 @@
     "test:fast": "node scripts/run-verification.mjs --fast",
     "test:release": "node scripts/run-verification.mjs",
     "test:ci-contract": "node scripts/ci-contract-test.mjs",
-    "test:immersive-browser": "node scripts/playwright-experience-immersive-test.mjs",
+    "test:immersive-browser": "node scripts/playwright-experience-immersive-test.mjs && node scripts/playwright-experience-rotation-test.mjs",
     "test:coos-merch-browser": "node scripts/playwright-coos-merch-test.mjs",
     "test:website-resources-browser": "node scripts/playwright-website-resources-test.mjs",
     "test:logic-printables": "node scripts/logic-printables-test.mjs",

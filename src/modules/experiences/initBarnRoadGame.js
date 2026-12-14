@@ -1,3 +1,4 @@
+import { createItemFlip } from './itemFlip';
 export function initBarnRoadGame(rootEl, onPlay = () => {}) {
     /* Keep every game timer frozen across an optional rewarded break without mutating global window timers. */
     var runtimePaused = false;
@@ -147,6 +148,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
       var magEquipped = false;
       var magDragging = false;
       var magLocked = false;
+      var magPosition = null;
       var magSrc = null;
       var restoreTool = 'scrub';
       var restoreReady = false;
@@ -671,6 +673,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         var lh = lens.offsetHeight || 100;
         x = Math.max(0, Math.min(rect.width, x));
         y = Math.max(0, Math.min(rect.height, y));
+        magPosition = { x: x / (rect.width || 1), y: y / (rect.height || 1) };
         lens.style.left = (x - lw / 2) + 'px';
         lens.style.top  = (y - lh / 2) + 'px';
         lens.classList.add('active');
@@ -2246,8 +2249,25 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         window.addEventListener('pointercancel', function (e) { endDrag(e, true); }, { signal: lifecycleSignal });
 
         var stage = document.getElementById('postcard-stage');
+        var postcard = document.createElement('div');
+        postcard.className = 'postcard-item';
+        stage.before(postcard);
+        var flipControls = document.createElement('div');
+        flipControls.className = 'postcard-flip-controls';
+        postcard.after(flipControls);
+        var postcardBack = document.querySelector('.postcard-back');
+        var removeFlip = createItemFlip({
+          item: postcard, front: stage, back: postcardBack,
+          controlsHost: flipControls, label: '1958 Postcard', onChange: function (reversed) {
+            releaseLensLock();
+            document.querySelector('#postcard-panel .panel-kicker').textContent = reversed ? 'Back · A note from Uncle Silas' : 'Front · Pine Valley in high summer';
+          }
+        });
+        lifecycleSignal.addEventListener('abort', function () {
+          removeFlip(); postcard.replaceWith(stage, postcardBack); flipControls.remove();
+        });
         function onMagDown(e, src) {
-          if (magDragging) return;
+          if (magDragging || stage.closest('[data-flip-face="back"]')) return;
           if (!magEquipped) {
             if (hasItem('magnifying-glass')) equipMagnifier(true);
             else return;
@@ -2341,6 +2361,19 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
           img.addEventListener('load', function () { layoutScene(); });
           if (typeof img.decode === 'function') img.decode().then(function () { layoutScene(); }, function () {});
         });
+        if (typeof ResizeObserver === 'function') {
+          var postcardObserver = new ResizeObserver(function () {
+            sizeLensClone();
+            // Reproject the active lens in normalized postcard space.
+            var lens = document.getElementById('mag-lens');
+            if (magPosition && lens.classList.contains('active')) {
+              var bounds = document.getElementById('postcard-stage').getBoundingClientRect();
+              moveLens(bounds.left + magPosition.x * bounds.width, bounds.top + magPosition.y * bounds.height, false);
+            }
+          });
+          postcardObserver.observe(document.getElementById('postcard-stage'));
+          lifecycleSignal.addEventListener('abort', function () { postcardObserver.disconnect(); });
+        }
         var photo = document.getElementById('postcard-photo');
         if (photo) photo.addEventListener('load', sizeLensClone);
 

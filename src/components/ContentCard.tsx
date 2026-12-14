@@ -6,7 +6,7 @@ import { AdaptiveIcon } from './AdaptiveIcon';
 import { getContentPath, getSectionDefinition } from '../content/sections';
 import type { PublishedCatalogEntry } from '../content/schemas';
 
-export function ContentCard({ entry, compact = false }: { entry: PublishedCatalogEntry; compact?: boolean }) {
+export function ContentCard({ entry, compact = false, actionLabel }: { entry: PublishedCatalogEntry; compact?: boolean; actionLabel?: string }) {
   const section = getSectionDefinition(entry.section);
   return (
     <article
@@ -34,6 +34,7 @@ export function ContentCard({ entry, compact = false }: { entry: PublishedCatalo
         {entry.kind === 'experience' && <Link to={getContentPath(entry)}>{availabilityLabel(entry)} · {entry.title}</Link>}
         {entry.featured && <span className="catalog-card__featured">Featured</span>}
       </div>
+      {actionLabel && <Link className="button button--secondary catalog-card__action" to={getContentPath(entry)}>{actionLabel}</Link>}
     </article>
   );
 }

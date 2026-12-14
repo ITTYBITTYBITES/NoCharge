@@ -10,7 +10,7 @@ export function PrintablesHubPage() {
   const categories = getPrintableCategories();
   const featured = categories.map(category => category.entries.find(entry => entry.slug === 'pixel-sail-color-by-number') ?? category.entries.find(entry => entry.featured) ?? category.entries[0]);
   return <div className="page-container destination-page printables-hub" data-printables-hub>
-    <PageIntro eyebrow="05 / Make it tangible" title="Printables for a quieter kind of focus."
+    <PageIntro sectionKind="printables" eyebrow="05 / Make it tangible" title="Printables for a quieter kind of focus."
       lead="Puzzles, creative pages, practice sheets and useful logs. Open a sheet, choose US Letter or A4, then print or save as PDF in your browser. No account. No upload."
       breadcrumb={[{ label: 'Printables' }]} status={false} />
     <section className="printables-featured" aria-labelledby="printables-featured-title">
