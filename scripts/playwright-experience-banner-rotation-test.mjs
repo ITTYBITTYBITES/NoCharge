@@ -39,6 +39,43 @@ try {
       }
     }
     await page.setViewportSize({ width: 844, height: 390 });
+    if (slug === 'shattered-foil') {
+      // Short landscape with browser chrome: the board must fit the surface
+      // instead of clipping its own foundations rail and outer tableau column,
+      // and the banner rail may only take a small share of the height.
+      await page.waitForFunction(() => {
+        const stage = document.querySelector('.experience-stage');
+        return Math.abs(stage.getBoundingClientRect().height - visualViewport.height) < 2;
+      });
+      await stage.locator('#btnHeroAction').click();
+      await stage.locator('.game-card').first().waitFor();
+      const fit = await page.evaluate(() => {
+        const surface = document.querySelector('.experience-stage__surface');
+        const board = document.querySelector('.shattered-foil-root .board-area');
+        const tableau = document.querySelector('.shattered-foil-root .tableau-grid-row');
+        const top = document.querySelector('.shattered-foil-root .top-grid-row');
+        const rail = document.querySelector('[data-experience-banner-strip]');
+        const boardRect = board.getBoundingClientRect();
+        const columns = [...document.querySelectorAll('.shattered-foil-root .tableau-col')];
+        return {
+          viewportHeight: innerHeight,
+          surfaceOverflow: surface.scrollWidth - surface.clientWidth,
+          boardOverflow: board.scrollWidth - board.clientWidth,
+          tableauOverflow: tableau.scrollWidth - tableau.clientWidth,
+          outerColumnOverflow: Math.round(Math.max(...columns.map(column => column.getBoundingClientRect().right)) - boardRect.right),
+          topRowInsideBoard: top.getBoundingClientRect().bottom <= boardRect.bottom + 1,
+          railHeight: Math.round(rail.getBoundingClientRect().height),
+          cardWidth: Math.round(document.querySelector('.game-card').getBoundingClientRect().width),
+        };
+      });
+      assert.ok(fit.surfaceOverflow <= 1, 'compact landscape surface never scrolls horizontally');
+      assert.ok(fit.boardOverflow <= 1, 'compact landscape board never overflows its surface');
+      assert.ok(fit.tableauOverflow <= 1, 'all seven compact landscape columns fit');
+      assert.ok(fit.outerColumnOverflow <= 1, 'the outer tableau column is not clipped');
+      assert.ok(fit.topRowInsideBoard, 'the foundations rail stays inside the board');
+      assert.ok(fit.cardWidth >= 30, 'cards stay tappable in compact landscape');
+      assert.ok(fit.railHeight <= Math.round(fit.viewportHeight * 0.32), 'the banner rail keeps a minority of the height');
+    }
     const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
     if (await native.count()) {
       await native.click();
@@ -50,6 +87,7 @@ try {
         await card.waitFor();
         assert.ok((await card.boundingBox()).width >= 56, 'fullscreen landscape cards are enlarged');
         assert.ok(await stage.locator('.tableau-grid-row').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'all seven tableau columns fit');
+        assert.ok(await stage.locator('.shattered-foil-root .board-area').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'native fullscreen board never overflows horizontally');
       }
       const nativeBounds = await frame.boundingBox();
       assert.ok(nativeBounds.y >= 0 && nativeBounds.y + nativeBounds.height <= 391, 'banner visible in native fullscreen');

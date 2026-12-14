@@ -37,6 +37,14 @@ These changes are local to the working branch, not a production deployment.
 - Shattered Foil's synthesized Zen music and deal timer now follow the stage and the tab/window. Back replaces Exit, stops the scheduler, suspends the audio context, closes any open modal and returns to the menu while the mounted deal is preserved for Play. A hidden tab or an unfocused window pauses music and the timer; they resume only when the stage is active, the page is visible and the window is focused. Route unmount still closes the context.
 - Added a browser regression block for both phone and desktop widths: preview visibility and inertness, no audio before Play, one running context while playing, Back/exit suspension, blur/visibility suspension and resume, duplicate exit signals not restarting sound, and an identical card/deal list across Back → Play. The shared banner rotation suite now waits for the client-mounted gate before asserting Shattered-Foil-only preview visibility.
 
+## Short landscape: board fit and banner rail
+
+- A landscape phone (browser chrome visible, or native fullscreen) was handing Shattered Foil a short board. Card width was capped by width only, so each card grew to its 1:1.42 ratio, the foundations rail alone filled the board, and the tableau was clipped inside the frame. The board is now a size container: card width follows the board's height as well as its width, so the rail, at least two tableau rows and all seven columns stay visible. Spider (ten columns) and FreeCell (eight) get their own cap.
+- The measurements are container-relative (`cqw`/`cqh`) rather than viewport-relative, so the native-fullscreen landscape rail can no longer push its outer tableau column off the board edge, and the compact in-page landscape board keeps seven equal columns.
+- The experience banner rail in short landscape now reserves the phone creative height instead of the desktop leaderboard reservation. The 40px play buffer, the single persistent iframe, the unscaled creative and the unit contract (728x90 / 320x50) are unchanged. The in-game HUD is 36px and its action buttons 26px in that state to return height to the board.
+- Added browser assertions to the banner rotation suite at 844x390: surface, board and tableau never scroll horizontally, the outer tableau column is not clipped, the foundations rail stays inside the board, cards stay at least 30px wide and the banner rail takes at most 32% of the viewport height. Native fullscreen additionally asserts the board never overflows.
+- Portrait layouts, saves, pointer coordinates, the explicit Play gate and the 420px compact-landscape column are unchanged.
+
 ## Card readability
 
 - Increased native fullscreen-landscape card width caps about 12–15% for the rail and all tableau modes; retained responsive shrinking rather than expanding beyond the available board width.

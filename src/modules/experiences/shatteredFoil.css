@@ -1236,7 +1236,7 @@
 
       /* Foundations + waste + stock become a left rail. */
       .experience-stage:fullscreen .shattered-foil-root .top-grid-row {
-        grid-template-columns: repeat(2, minmax(0, 13.5vh));
+        grid-template-columns: repeat(2, minmax(0, min(13.5vh, 10cqw)));
         grid-auto-rows: min-content;
         align-content: start;
         justify-content: start;
@@ -1255,17 +1255,17 @@
 
       .experience-stage:fullscreen .shattered-foil-root .tableau-grid-row {
         flex: 1;
-        grid-template-columns: repeat(7, minmax(0, 15vh));
+        grid-template-columns: repeat(7, minmax(0, min(15vh, 8.2cqw)));
         justify-content: center;
         align-content: start;
       }
 
       .experience-stage:fullscreen .shattered-foil-root .tableau-grid-row.spider-grid {
-        grid-template-columns: repeat(10, minmax(0, 12vh));
+        grid-template-columns: repeat(10, minmax(0, min(12vh, 6cqw)));
       }
 
       .experience-stage:fullscreen .shattered-foil-root .tableau-grid-row.freecell-grid {
-        grid-template-columns: repeat(8, minmax(0, 13.5vh));
+        grid-template-columns: repeat(8, minmax(0, min(13.5vh, 9.6cqw)));
       }
 
       .experience-stage:fullscreen .shattered-foil-root .bottom-ad-space {
@@ -1743,3 +1743,54 @@
 /* A small width gain without widening the seven-column portrait board. */
 .shattered-foil-root .top-grid-row,
 .shattered-foil-root .tableau-grid-row:not(.spider-grid):not(.freecell-grid) { gap: 4px; }
+
+/* ---------------------------------------------------------------------------
+   SHORT LANDSCAPE: FIT THE BOARD AND THE BANNER RAIL
+
+   A phone held in landscape gives the game a wide window and a short board.
+   Cards were capped by width only, so each card grew to its 1:1.42 ratio and
+   the foundations rail alone filled the available height, hiding the tableau
+   and scrolling it inside the frame. The banner rail under the stage also
+   reserved its full desktop allowance on top of the 40px play buffer, taking
+   another large share of a ~450px viewport.
+
+   The board is now a size container, so card width follows the board's height
+   as well as its width. Seven columns can never overflow horizontally, the
+   foundations rail and at least two tableau rows stay visible, and the rail
+   keeps one unscaled creative plus a small buffer instead of a large reserve
+   (that part lives in experienceStage.css, next to the rail it changes).
+   Layout, saves and pointer coordinates are untouched.
+   ------------------------------------------------------------------------- */
+.experience-stage[data-immersive="on"] .shattered-foil-root .board-area {
+  container-type: size;
+  /* One variable per column count so ten-column Spider never overflows. */
+  --sf-card-w: clamp(30px, min(11cqw, 22cqh), 92px);
+  --sf-card-w-spider: clamp(20px, min(7.4cqw, 22cqh), 62px);
+  --sf-card-w-freecell: clamp(25px, min(9.2cqw, 22cqh), 78px);
+}
+
+@media (orientation: landscape) and (max-height: 620px) {
+  .experience-stage[data-immersive="on"] .shattered-foil-root .game-hud { height: 36px; padding: 3px 8px; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .hud-action-btn { width: 26px; height: 26px; font-size: 11px; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .hud-action-icons { gap: 3px; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .board-area { padding: 4px 6px 2px; }
+  /* Native fullscreen keeps its two-column foundations rail; only the compact
+     in-page landscape board switches to seven equal columns. */
+  .experience-stage[data-immersive="on"]:not(:fullscreen) .shattered-foil-root .top-grid-row,
+  .experience-stage[data-immersive="on"]:not(:fullscreen) .shattered-foil-root .tableau-grid-row:not(.spider-grid):not(.freecell-grid) {
+    grid-template-columns: repeat(7, minmax(0, var(--sf-card-w)));
+    justify-content: center;
+    gap: 3px;
+  }
+  .experience-stage[data-immersive="on"]:not(:fullscreen) .shattered-foil-root .tableau-grid-row.spider-grid {
+    grid-template-columns: repeat(10, minmax(0, var(--sf-card-w-spider)));
+    justify-content: center;
+    gap: 2px;
+  }
+  .experience-stage[data-immersive="on"]:not(:fullscreen) .shattered-foil-root .tableau-grid-row.freecell-grid {
+    grid-template-columns: repeat(8, minmax(0, var(--sf-card-w-freecell)));
+    justify-content: center;
+    gap: 3px;
+  }
+  .experience-stage[data-immersive="on"]:not(:fullscreen) .shattered-foil-root .top-grid-row { margin-bottom: 6px; }
+}
