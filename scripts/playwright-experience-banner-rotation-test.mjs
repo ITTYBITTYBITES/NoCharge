@@ -13,7 +13,7 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${origin}/experiences/${slug}/`);
     const stage = page.locator('.experience-stage');
-    assert.equal(await stage.locator('.experience-stage__surface').isVisible(), false, 'game is not exposed before Play');
+    assert.equal(await stage.locator('.experience-stage__surface').isVisible(), slug === 'shattered-foil', 'only Shattered Foil previews its menu before Play');
     assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.inert), 'unlaunched game cannot receive focus');
     await stage.getByRole('button', { name: 'Play', exact: true }).click();
     const frame = stage.locator('[data-ad-frame]');
@@ -53,7 +53,8 @@ try {
       await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
     }
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
-    assert.equal(await stage.locator('.experience-stage__surface').isVisible(), false, 'Back hides live game');
+    assert.equal(await stage.locator('.experience-stage__surface').isVisible(), slug === 'shattered-foil', 'Back returns Shattered Foil to its inert menu preview');
+    assert.equal(await stage.locator('.experience-stage__surface').evaluate(el => el.inert), true, 'Back always hides play controls from input');
     await stage.getByRole('button', { name: 'Play', exact: true }).click();
     assert.equal(await stage.locator('.experience-stage__surface').isVisible(), true, 'Play reopens session');
     assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.firstElementChild === window.__sessionSurface), 'Back and Play preserve mounted session');

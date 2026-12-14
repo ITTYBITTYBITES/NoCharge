@@ -18,7 +18,8 @@ try {
     for (const slug of ['shattered-foil', 'yearglass-sanctuary', 'barn-road-chronicles']) {
       await p.goto(`${origin}/experiences/${slug}/`);
       const stage = p.locator(`[data-experience-stage="${slug}"]`);
-      assert.equal(await stage.locator('.experience-stage__surface').isVisible(), false, 'game gated before Play');
+      assert.equal(await stage.locator('.experience-stage__surface').isVisible(), slug === 'shattered-foil', `${slug}: only Shattered Foil shows its inert menu preview`);
+      assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.inert), `${slug}: surface stays inert before Play`);
       await stage.getByRole('button', { name: 'Play', exact: true }).click();
       await stage.locator('.shattered-foil-root, .yearglass-host[data-yearglass-ready="true"], .brc-native-root #game-viewport').first().waitFor();
       if (slug === 'shattered-foil') await stage.locator('#btnHeroAction').click();
@@ -136,6 +137,77 @@ try {
     assert.ok(await stage.evaluate(node => node.scrollWidth <= node.clientWidth + 1), `${locale}: toolbar fits`);
     assert.deepEqual(await p.evaluate(visibleTextContrast), [], `${locale}: unchanged contrast probe`);
     await stage.locator('.experience-stage__actions button').first().click(); await c.close();
+  }
+
+  // Regression: Shattered Foil shows its menu as a non-interactive preview,
+  // never runs audio before Play/after Back, and stops when the tab is hidden.
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    const c = await browser.newContext({ viewport }); await stubAdsterraNetwork(c);
+    await c.addInitScript(() => {
+      window.__contexts = [];
+      const Native = window.AudioContext || window.webkitAudioContext;
+      const Tracked = class extends Native {
+        constructor(...args) { super(...args); window.__contexts.push(this); }
+      };
+      window.AudioContext = Tracked;
+      window.webkitAudioContext = Tracked;
+    });
+    const p = await c.newPage();
+    await p.goto(`${origin}/experiences/shattered-foil/`);
+    const stage = p.locator('.experience-stage');
+    const surface = stage.locator('.experience-stage__surface');
+    assert.equal(await surface.isVisible(), true, 'Shattered Foil main menu is visible before Play');
+    assert.equal(await stage.getAttribute('data-preview'), 'true');
+    assert.equal(await surface.getAttribute('aria-hidden'), 'true');
+    assert.equal(await surface.evaluate(el => el.inert), true, 'preview is inert');
+    assert.equal(await stage.locator('#mainMenuView').isVisible(), true);
+    assert.equal(await p.evaluate(() => window.__contexts.length), 0, 'preview creates no audio context');
+    await stage.locator('#btnHeroAction').evaluate(el => el.click());
+    assert.equal(await p.evaluate(() => window.__contexts.length), 0, 'programmatic preview activation is blocked');
+    assert.equal(await stage.locator('.game-card').count(), 0, 'preview cannot deal cards before Play');
+    assert.equal(await stage.getByRole('button', { name: 'Play', exact: true }).count(), 1);
+    await stage.getByRole('button', { name: 'Play', exact: true }).click();
+    await stage.locator('#btnHeroAction').click();
+    await stage.locator('.game-card').first().waitFor();
+    assert.equal(await stage.getAttribute('data-preview'), null);
+    assert.equal(await surface.evaluate(el => el.inert), false);
+    assert.equal(await p.evaluate(() => window.__contexts.length), 1, 'Play creates the audio context');
+    await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
+    // Moving focus to another window suspends; returning resumes an active game.
+    await p.evaluate(() => window.dispatchEvent(new Event('blur')));
+    await p.waitForFunction(() => window.__contexts[0]?.state === 'suspended');
+    await p.evaluate(() => { window.dispatchEvent(new Event('focus')); });
+    await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
+    await stage.getByRole('button', { name: 'Back', exact: true }).click();
+    assert.equal(await stage.getAttribute('data-immersive'), 'off');
+    assert.equal(await surface.isVisible(), true, 'menu preview returns after Back');
+    assert.equal(await stage.locator('#mainMenuView').isVisible(), true, 'Back returns to menu');
+    assert.equal(await stage.locator('#gameplayView').isVisible(), false);
+    assert.equal(await stage.getAttribute('data-preview'), 'true');
+    assert.equal(await surface.evaluate(el => el.inert), true);
+    await p.waitForFunction(() => window.__contexts[0]?.state === 'suspended');
+    const cardsAfterBack = await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id')));
+    await p.evaluate(() => { window.dispatchEvent(new CustomEvent('nocharge:experience-stage-active', { detail: { slug: 'shattered-foil', active: false } })); });
+    assert.equal(await p.evaluate(() => window.__contexts[0].state), 'suspended', 'duplicate exit signal does not restart audio');
+    await stage.getByRole('button', { name: 'Play', exact: true }).click();
+    assert.equal(await stage.getAttribute('data-immersive'), 'on');
+    await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
+    assert.equal(await stage.locator('#mainMenuView').isVisible(), true, 'Play resumes the existing session menu');
+    await stage.locator('#btnHeroAction').click();
+    await p.waitForFunction(() => window.__contexts[0].state === 'running');
+    assert.deepEqual(await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id'))), cardsAfterBack, 'Back → Play preserves the existing deal');
+    await p.evaluate(() => Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }));
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await p.waitForFunction(() => window.__contexts[0]?.state === 'suspended');
+    await p.evaluate(() => Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' }));
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
+    // A second hidden window simulation must not resume music while stage inactive.
+    await stage.getByRole('button', { name: 'Back', exact: true }).click();
+    await p.waitForFunction(() => window.__contexts[0]?.state === 'suspended');
+    await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('focus')); });
+    assert.equal(await p.evaluate(() => window.__contexts[0].state), 'suspended', 'inactive tab/window does not restart sound');
+    await c.close();
   }
   assert.deepEqual(errors, []);
   console.log(`Immersive Experience checks passed: ${visits} game/theme/viewport visits, eight localized toolbars, preserved engine/deal identity, resize, help, native/rejected fullscreen, single unscaled banner with play buffer, inert background and exit/route cleanup.`);

@@ -77,6 +77,9 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     var isZenMusicPlaying = false;
     var musicSchedulerTimer = null;
     var nextMeasureTime = 0;
+    var stageActive = root.closest('.experience-stage')?.getAttribute('data-immersive') === 'on';
+    var pausedForInactivity = false;
+    var windowFocused = true;
 
     var musicLoopMode = (function() {
       try { return localStorage.getItem('shattered_foil_music_mode') || 'auto'; } catch(e) { return 'auto'; }
@@ -285,6 +288,9 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     ];
 
     function getAudioContext() {
+      // The shared stage gates Play and backgrounds must be silent. Do not
+      // create or auto-resume an audio context in either state.
+      if (!stageActive || document.hidden) return null;
       if (!audioCtx) {
         var AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (AudioContextClass) {
@@ -339,6 +345,7 @@ export function initShatteredFoil(root, onPlay = () => {}) {
 
     // Unlock audio context on user gesture (does NOT start music on menu!)
     function unlockAudioOnFirstInteraction() {
+      if (!stageActive || document.hidden) return;
       var ctx = getAudioContext();
       if (ctx && ctx.state === 'suspended') {
         ctx.resume().catch(function() {});
@@ -543,14 +550,14 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       },
 
       start: function(silentToast) {
+        if (!stageActive || document.hidden) return;
         var ctx = getAudioContext();
-        if (ctx && ctx.state === 'suspended') {
+        if (!ctx) return;
+        if (ctx.state === 'suspended') {
           ctx.resume().catch(function() {});
         }
-        
+
         isZenMusicPlaying = true;
-        isZenMusicEnabled = true;
-        try { localStorage.setItem('shattered_foil_music_enabled', 'true'); } catch(e) {}
 
         if (musicGainNode && ctx) {
           var targetGain = getEffectiveMusicGain();
@@ -580,10 +587,10 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       stop: function(silentToast) {
         isZenMusicPlaying = false;
         clearInterval(musicSchedulerTimer);
+        musicSchedulerTimer = null;
 
-        var ctx = getAudioContext();
-        if (musicGainNode && ctx) {
-          musicGainNode.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.04);
+        if (musicGainNode && audioCtx) {
+          musicGainNode.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.04);
         }
 
         updateAudioUIState();
@@ -1410,6 +1417,10 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       startNewDeal(true);
     }
 
+    function startMusicIfAllowed() {
+      if (isZenMusicEnabled && stageActive && !document.hidden) ZenMusicEngine.start();
+    }
+
     function handleHeroButtonClick() {
       if (hasActiveGame && !isWon) {
         resumeActiveGame();
@@ -1449,9 +1460,7 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       updateHUD();
       dealSelectedGameMode(isDaily);
       recordStep("New " + (modeTitles[activeGameMode] || 'Klondike') + " Deal started", 0);
-      if (isZenMusicEnabled) {
-        ZenMusicEngine.start();
-      }
+      startMusicIfAllowed();
     }
 
     function resumeActiveGame() {
@@ -1464,9 +1473,7 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       startTimer();
       updateHUD();
       renderBoard();
-      if (isZenMusicEnabled) {
-        ZenMusicEngine.start();
-      }
+      startMusicIfAllowed();
     }
 
     function startTimer() {
@@ -1485,6 +1492,71 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       document.getElementById('mainMenuView').classList.remove('view-hidden');
       ZenMusicEngine.stop(true);
       updateMainMenuHeroButton();
+    }
+
+    function suspendAudio() {
+      clearInterval(musicSchedulerTimer);
+      musicSchedulerTimer = null;
+      if (audioCtx && audioCtx.state === 'running') {
+        audioCtx.suspend().catch(function() {});
+      }
+    }
+
+    function setStageActive(next) {
+      if (stageActive === next) return;
+      stageActive = next;
+      if (!next) {
+        pausedForInactivity = false;
+        root.querySelectorAll('.modal-overlay.open').forEach(function(modal) { closeModal(modal.id); });
+        if (hasActiveGame || !document.getElementById('gameplayView').classList.contains('view-hidden')) returnToMenu();
+        ZenMusicEngine.stop(true);
+        suspendAudio();
+      }
+    }
+
+    function handleStageActiveChange(event) {
+      var detail = event && event.detail;
+      if (!detail || detail.slug !== 'shattered-foil') return;
+      setStageActive(Boolean(detail.active));
+    }
+
+    function pauseForInactivity() {
+      if (!stageActive) return;
+      if (isZenMusicPlaying) pausedForInactivity = true;
+      ZenMusicEngine.stop(true);
+      clearInterval(timerInterval);
+      suspendAudio();
+    }
+
+    function resumeFromInactivity() {
+      if (!stageActive || document.hidden || !windowFocused) return;
+      if (pausedForInactivity) {
+        pausedForInactivity = false;
+        startMusicIfAllowed();
+      }
+      var gameplayView = document.getElementById('gameplayView');
+      if (hasActiveGame && !isWon && gameplayView && !gameplayView.classList.contains('view-hidden')) {
+        startTimer();
+      }
+      relayoutBoardSoon();
+    }
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        pauseForInactivity();
+        return;
+      }
+      resumeFromInactivity();
+    }
+
+    function handleWindowBlur() {
+      windowFocused = false;
+      pauseForInactivity();
+    }
+
+    function handleWindowFocus() {
+      windowFocused = true;
+      resumeFromInactivity();
     }
 
     function updateMainMenuHeroButton() {
@@ -2246,7 +2318,10 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     window.addEventListener('resize', relayoutBoardSoon);
     window.addEventListener('orientationchange', relayoutBoardSoon);
     if (window.visualViewport) listen(window.visualViewport, 'resize', relayoutBoardSoon);
-    document.addEventListener('visibilitychange', relayoutBoardSoon);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    listen(window, 'blur', handleWindowBlur);
+    listen(window, 'focus', handleWindowFocus);
+    listen(window, 'nocharge:experience-stage-active', handleStageActiveChange);
 
     // ------------------------------------------------------------------
     // DRAG & DROP
@@ -2521,6 +2596,8 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     }
 
     const handleAction = function(event) {
+      // The shared stage exposes this menu as an inert preview before Play.
+      if (!stageActive) return;
       let element = event.target instanceof Element ? event.target : null;
       while (element && root.contains(element)) {
         const deck = element.getAttribute('data-sf-deck');
