@@ -50,11 +50,11 @@
 .experience-stage__advertising:has(.ad-slot[data-ad-status="inactive"]) { display: none; }
 .experience-stage__advertising:has(.ad-slot[data-ad-status="active"]:not([data-ad-unit])) { height: 0; padding-block: 0; overflow: hidden; }
 /* Short landscape fallback: do not squeeze the board under chrome + banner.
-   Scroll the stage to reach the banner below a usable-height game instead of
-   pinning an advertisement across controls or scaling the creative. */
+   Reserve the banner rail and scroll only the game, never hide the banner
+   below a fixed-height game or scale the creative. */
 @media (max-height: 500px) {
-  .experience-stage[data-immersive="on"] { overflow-y: auto; overscroll-behavior: contain; }
-  .experience-stage[data-immersive="on"] .experience-stage__surface { flex: 0 0 auto; height: 360px; min-height: 360px; }
+  .experience-stage[data-immersive="on"] { overflow: hidden; }
+  .experience-stage[data-immersive="on"] .experience-stage__surface { flex: 1 1 0; min-height: 0; overflow: auto; }
 }
 /* The game may be inset within an editorial card. Give the normal-mode banner
    a centered gutter-safe rail so 390px phones can fit the unchanged 320px unit. */
@@ -80,3 +80,21 @@
 
 .experience-stage[data-immersive="on"] .experience-stage__toolbar { position: sticky; top: 0; z-index: 60; }
 .experience-stage:fullscreen { width: 100dvw; height: 100dvh; }
+
+/* Browser chrome leaves too little height for the wide phone arrangement.
+   Keep the compact layout until the user explicitly enters native fullscreen.
+   Never rotate/transform the DOM: saves, pointer coordinates and ads stay live. */
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  .experience-stage:not(:fullscreen) .experience-stage__surface {
+    width: min(100%, 420px); margin-inline: auto;
+  }
+  .experience-stage:not(:fullscreen) .shattered-foil-root .app-frame {
+    max-width: 420px;
+  }
+}
+
+/* Explicit Play gate. Keep the session mounted for Back → Play, but never
+   expose the live game to pointer, keyboard or assistive tech on the page. */
+.experience-stage__surface[hidden] { display: none !important; }
+.experience-stage[data-immersive="off"] .experience-stage__toolbar { padding: 20px; }
+.experience-stage[data-immersive="off"] .experience-stage__toolbar .button--primary { min-width: 120px; }

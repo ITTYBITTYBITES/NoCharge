@@ -17,7 +17,7 @@ try {
   await c.addInitScript(mode=>{localStorage.setItem('nocharge-theme',mode);localStorage.setItem('nocharge:consent',JSON.stringify({status:'declined',updatedAt:Date.now()}));},mode);
   const p=await c.newPage();
   for(const slug of ['shattered-foil','yearglass-sanctuary']){
-   await p.goto(`${origin}/experiences/${slug}/?previewEvent=halloween`);await p.locator('.interactive-module').waitFor();
+   await p.goto(`${origin}/experiences/${slug}/?previewEvent=halloween`);await p.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true }).click();await p.locator('.interactive-module').waitFor();
    const inspect=async(state)=>{const result=await p.evaluate(visibleTextContrast);if(result.length)failures.push({slug,mode,width,state,result});};
    if(slug==='shattered-foil'){
     for(const atmosphere of ['daylight','dark','sapphire','amethyst','obsidian']){
@@ -32,7 +32,7 @@ try {
   }
   for(const event of events)for(const slug of ['shattered-foil','yearglass-sanctuary']){
     await p.goto(`${origin}/experiences/${slug}/?previewEvent=${event.id}`);
-    await p.locator('.interactive-module').waitFor();
+    await p.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true }).click();await p.locator('.interactive-module').waitFor();
     await p.waitForFunction(({event,mode})=>document.documentElement.dataset.event===event&&document.documentElement.dataset.theme===mode,{event:event.id,mode});
     const result=await p.evaluate(visibleTextContrast);
     if(result.length)failures.push({slug,mode,width,state:'season/'+event.id,result});

@@ -15,6 +15,7 @@ try{
   const p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
   for(const slug of ['shattered-foil','yearglass-sanctuary']){
    await p.goto(`${origin}/experiences/${slug}/?theme=${theme}`);
+   await p.locator('.experience-stage').getByRole('button', {name:'Play',exact:true}).click();
    await p.locator('.interactive-module').waitFor();
    const decline=p.getByRole('button',{name:'Decline',exact:true});if(await decline.count())await decline.click();
    assert.equal(await p.locator('[data-ad-slot="experience-detail-after-interaction"]').count(),1);
@@ -24,6 +25,10 @@ try{
     const root=p.locator('.shattered-foil-root');
     await root.locator('button[data-sf-click]').filter({hasText:'Play Solitaire'}).click();
     assert.equal(await root.locator('.game-card').count(),28);
+    assert.ok(await root.locator('.game-card:not(.face-down)').first().evaluate(el => {
+      const color = getComputedStyle(el).backgroundColor;
+      return color !== 'transparent' && !color.endsWith(', 0)');
+    }), 'face-up cards have opaque backing, not ghosted cards below');
     const count=await root.locator('#stockCountBadge').innerText();await root.locator('#stockSlot').click();
     assert.notEqual(await root.locator('#stockCountBadge').innerText(),count);
     await root.locator('#btnUndo').click();
@@ -65,7 +70,7 @@ try{
     await host.getByRole('button',{name:/Settings/}).click();
     await host.getByRole('button',{name:'Mute',exact:true}).click();await host.getByRole('button',{name:'Unmute',exact:true}).waitFor();
     await host.locator('.yg-modal-close').click();
-    await p.reload();await p.getByRole('button',{name:'Enter your sanctuary',exact:true}).click();
+    await p.reload();await p.locator('.experience-stage').getByRole('button',{name:'Play',exact:true}).click();await p.getByRole('button',{name:'Enter your sanctuary',exact:true}).click();
     await host.getByRole('button',{name:/Settings/}).click();await host.getByRole('button',{name:'Unmute',exact:true}).waitFor();await host.locator('.yg-modal-close').click();
     await host.getByRole('button',{name:/Journal/}).click();
     await host.locator('#yg-journal-list').getByText('<img src=x onerror=alert(1)>',{exact:true}).waitFor();
@@ -77,6 +82,7 @@ try{
    const keys=await p.evaluate(()=>Object.keys(localStorage));
    assert.ok(!keys.includes('nocharge-arcade-v1')&&!keys.includes('nocharge:arcade-slice-v1'));
    // SPA departure must remove the entire scene and its modals, not append to body.
+   await p.locator('.experience-stage').getByRole('button',{name:'Back',exact:true}).click();
    await p.locator('a[href="/"]').first().click();await p.locator('#home-title').waitFor();
    assert.equal(await p.locator('.shattered-foil-root, .yearglass-host, #yg-bottom-drawer, .yg-modal-overlay').count(),0);
   }
@@ -90,6 +96,7 @@ try{
  });
  const fp=await fallback.newPage();fp.on('pageerror',e=>errors.push(e.message));
  await fp.goto(`${origin}/experiences/yearglass-sanctuary/`);
+ await fp.locator('.experience-stage').getByRole('button',{name:'Play',exact:true}).click();
  await fp.getByRole('button',{name:'Enter your sanctuary',exact:true}).click();
  await fp.locator('.yearglass-host').getByRole('button',{name:/Water Plant/}).click();
  await fp.locator('.yearglass-host').getByText(/100% Soil/).waitFor();

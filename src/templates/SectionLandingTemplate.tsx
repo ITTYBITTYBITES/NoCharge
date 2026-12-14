@@ -1,10 +1,8 @@
 import { ArcadeNavigation } from '../components/ArcadeNavigation';
 import { EXPERIENCE_AVAILABILITY, experienceAvailability } from '../content/experienceAvailability';
 import { ArcadeDaily } from '../components/ArcadeDaily';
-import { RecentReturnLinks } from '../components/HomeDiscovery';
 import { categoryLabel, categoryMatches, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
 import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
-import { NewArcadeGames } from '../components/NewArcadeGames';
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
 import { useEffect, useMemo, useState } from 'react';
 import { AdSlot } from '../components/AdSlot';
@@ -156,11 +154,10 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
 
       {section === 'arcade' && <ArcadeNavigation current="arcade" />}
 
-      {(section === 'arcade' || isExperiences) && initialCategory === undefined && <RecentReturnLinks section={isExperiences ? 'experiences' : 'arcade'} />}
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} />}
 
-      {section === 'arcade' && initialCategory === undefined && <><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p><NewArcadeGames /></>}
+      {section === 'arcade' && initialCategory === undefined && <><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p></>}
 
       {(section === 'guides' || section === 'printables') && <p><a href="/guides/game-night-kit/">Plan a family-friendly Game Night: print, set up, play and score →</a></p>}
       {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-categories-title">

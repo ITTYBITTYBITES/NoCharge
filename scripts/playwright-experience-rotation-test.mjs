@@ -19,8 +19,9 @@ try {
     for (const slug of ['barn-road-chronicles', 'shattered-foil']) {
       await page.setViewportSize(portrait); await page.goto(`${origin}/experiences/${slug}/`);
       const stage = page.locator(`[data-experience-stage="${slug}"]`);
+      await stage.getByRole('button', { name: 'Play', exact: true }).click();
       await stage.locator('.brc-native-root #game-viewport, #btnHeroAction').first().waitFor();
-      await stage.getByRole('button', { name: 'Enter Experience', exact: true }).click();
+
       if (slug === 'barn-road-chronicles') {
         await stage.locator('#btn-name-default').click(); await stage.locator('#btn-step-out.ready').click();
         await stage.getByRole('button', { name: 'Inspect Mailbox', exact: true }).click();
@@ -68,12 +69,20 @@ try {
         });
         assert.deepEqual(await page.evaluate(visibleTextContrast), [], 'flipped face text contrast');
         assert.equal(geometry.overlap, false, 'item and flip buttons never overlap');
-        assert.ok(geometry.inViewport, `${slug}: complete inspection item fits below exit toolbar`);
+        // Non-native landscape deliberately retains the compact, scrollable
+        // layout. The banner stays pinned; oversized inspection items scroll.
+        if (!geometry.inViewport) {
+          const done = controls.getByRole('button', { name: 'Flip left/right', exact: true });
+          await done.scrollIntoViewIfNeeded();
+          await done.click(); await done.click();
+          const exitBounds = await stage.getByRole('button', { name: 'Back', exact: true }).boundingBox();
+          assert.ok(exitBounds.y >= 0 && exitBounds.y + exitBounds.height <= landscape.height, 'exit remains reachable above scrollable content');
+        }
         await page.screenshot({ path: `.nocharge-review/rotation/${slug}-${width}-${axis}-${reducedMotion}-back.png` });
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         await controls.getByRole('button', { name, exact: true }).click();
         assert.equal(await item.getAttribute('data-flip-face'), 'front');
-        await stage.getByRole('button', { name: 'Exit Experience', exact: true }).scrollIntoViewIfNeeded();
+        await stage.getByRole('button', { name: 'Back', exact: true }).scrollIntoViewIfNeeded();
         await page.screenshot({ path: `.nocharge-review/rotation/${slug}-${width}-${axis}-${reducedMotion}.png`, fullPage: false });
         await page.setViewportSize(portrait);
       }
@@ -109,7 +118,7 @@ try {
         await stage.evaluate(el => { el.requestFullscreen = () => Promise.reject(new Error('denied')); });
         await native.click(); assert.equal(await stage.getAttribute('data-immersive'), 'on');
       }
-      await stage.getByRole('button', { name: 'Exit Experience', exact: true }).click();
+      await stage.getByRole('button', { name: 'Back', exact: true }).click();
       assert.equal(await stage.getAttribute('data-immersive'), 'off');
       assert.equal(await page.locator('html').evaluate(el => el.style.overflow), '');
     }

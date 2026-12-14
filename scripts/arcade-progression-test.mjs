@@ -121,6 +121,12 @@ try {
   });
   try {
     assert.equal(p.beginArcadeSession('not-a-game'), null);
+    for (const slug of ['barn-road-chronicles', 'shattered-foil', 'yearglass-sanctuary']) {
+      assert.equal(p.beginArcadeSession(slug), null, `Experience ${slug} cannot start an Arcade trophy session`);
+      assert.equal(p.recordArcadeSession({ gameId: slug, outcome: 'win', score: 999 }), false, `Experience ${slug} cannot earn Arcade XP or trophies`);
+    }
+    assert.equal(p.stats(p.readProgress()).sessions, 0);
+    assert.equal(p.xp(p.readProgress()), 0);
     const token = p.beginArcadeSession('word-loom');
     assert.ok(token);
     assert.equal(p.stats(p.readProgress()).sessions, 0);

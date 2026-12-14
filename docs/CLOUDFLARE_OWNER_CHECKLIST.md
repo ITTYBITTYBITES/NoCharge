@@ -56,3 +56,7 @@ Record the date, tester, affected Cloudflare rule names, and non-sensitive evide
 - [ ] Keep HTTPS and preferred-host normalization at the edge. HTML canonicals use `https://nocharge.net` with trailing slashes; verify HTTP/www normalization separately, without introducing a loop or modifying mail records.
 
 Historical fixture ledgers remain historical approval snapshots, not production deployment evidence. `node scripts/foundations-test.mjs` checks the current static redirect list against built canonical replacements and checks sitemap/metadata/discovery invariants.
+
+## Deployment freshness (blank-screen prevention)
+
+- [ ] Apply and verify the HTML-bypass / browser-revalidation / immutable-hashed-assets policy in [DEPLOYMENT-FRESHNESS.md](DEPLOYMENT-FRESHNESS.md). The tested cache-header integration reference is not deployed by GitHub Pages; existing Cloudflare Cache Rules must also stop serving stale HTML. Purge old HTML once when introducing the policy, then verify repeat navigation and recovery-query behavior. Preserve all existing CSP and embed exceptions.

@@ -1,0 +1,43 @@
+# Arcade and phone landscape follow-up
+
+## Changes
+
+- Removed Recently played and New in the Arcade from the Arcade landing page. Kept Daily, the Game Night Kit link, and the complete sorted/filterable directory. Homepage and Experiences behavior and private history storage are unchanged.
+- Restricted the special wide landscape layouts for Barn Road and Shattered Foil to the shared stage's native `:fullscreen` target. Coarse-pointer phones retain a compact, scrollable surface outside native fullscreen. This controls layout, not the operating system's orientation; there is no forced screen rotation or orientation lock. Unsupported/rejected fullscreen remains a compact usable fallback.
+- Kept the banner rail within the immersive viewport instead of placing it below a fixed 360px game in short landscape. Only game content scrolls; banner dimensions and the play buffer are preserved.
+- Kept the mobile 320x50 Experience creative on coarse-pointer devices through rotation rather than replacing a loaded mobile iframe with a leaderboard. Other slots and desktop creative selection are unchanged. The third-party network can still return no fill; this change does not promise live inventory.
+- Replaced Shattered Foil's trailing resize debounce with a coalesced next-animation-frame board layout, with teardown cancellation. Engine/deal/save identity stays intact. Browser/OS orientation animations are outside the page's control; no physical-device timing claim is made.
+
+## Local verification
+
+- Production build and TypeScript checks passed; sitemap: 801 indexable URLs.
+- Static smoke and home-discovery tests passed with shelf-removal assertions updated.
+- Original immersive browser suite passed: 24 game/theme/viewport visits, localized controls, engine/deal identity, native/rejected fullscreen, single unscaled banner and cleanup.
+- Rotation/flip suite passed: both Experiences, 320/390 widths, normal/reduced motion, two-axis buttons and touch swipes, same item/deal/save, native/rejected fullscreen. Compact non-native inspection content is intentionally scrollable, not forced into the short browser viewport; exit stays reachable.
+- New `playwright-experience-banner-rotation-test.mjs` passed for both Experiences: same 320x50 iframe before/after rotation, banner inside viewport, compact fallback and expanded native fullscreen. Ad delivery is stubbed, never live ad traffic. Included in `test:immersive-browser`.
+- Recent-hubs suite passed: 80 route/viewport/theme visits, seeded history, removed Arcade shelves, Seasonal Auto, contrast, focus and no horizontal overflow.
+
+## Remaining manual QA
+
+On Galaxy A36, check both Experiences with browser chrome visible, then native fullscreen: rotate both ways, confirm banner placement and back-to-portrait responsiveness, inspect/flip items, resume the existing deal/scene, and exit. Confirm actual network ad fill separately. Physical Android/Safari behavior has not been certified by these Chromium tests.
+
+These changes are local to the working branch, not a production deployment.
+
+## Follow-up: explicit Play / Back entry
+
+- All three local interactive Experiences (Yearglass Sanctuary, Shattered Foil, Barn Road Chronicles) now expose a Play gate on their own detail page rather than a directly playable inline surface. Back hides the game and returns focus to Play. The child session remains mounted, so Back → Play does not reset a deal or scene. The hidden surface is also inert and aria-hidden; this is a presentation/input gate, not deferred asset loading or engine suspension.
+- Updated the shared Play / Back labels in all eight UI locales. These routes remain App Experiences, separate from Arcade games.
+- Expanded the mobile banner regression to all three Experiences. It checks the actual iframe rectangle inside native fullscreen (not just DOM ancestry), unchanged iframe identity, non-fullscreen rotation, hidden/inert pre-Play surface, and Back → Play preserving the mounted session.
+- Updated engine/seasonal/shop/smoke regression entry paths for the new gate. Existing original immersive suite passed again (24 visits and eight localized toolbars). Updated rotation/flip suite passed. Migrated engine suite passed: five card modes, undo/stock/atelier, sanctuary care/focus/settings/persistence, 320/390/1440 light/dark, banner isolation and SPA teardown. TypeScript, static smoke and home-discovery checks also passed.
+- Native-fullscreen banner checks use stubbed delivery: visible container/iframe geometry is verified, actual third-party creative fill is not. The user's screenshots are from production before these local branch changes; deployment has not been requested/performed for this follow-up.
+
+## Card readability
+
+- Increased native fullscreen-landscape card width caps about 12–15% for the rail and all tableau modes; retained responsive shrinking rather than expanding beyond the available board width.
+- Increased standard rank/suit labels from 16/14px to 17/15px, removed text shadows, and slightly tightened standard board gaps. Narrow Spider/FreeCell label sizes remain unchanged to avoid crowding.
+- Added opaque face backing beneath translucent suit gradients, preventing underlying card backs/ranks from ghosting through a face-up card. Theme colors, four-color suit preferences and gameplay are unchanged.
+- TypeScript and production build passed. Mobile native-fullscreen banner test passed with additional enlarged-card-width and all-seven-columns-fit assertions. Migrated gameplay suite passed on retry; its first run timed out on the unrelated Yearglass mute-persistence-after-reload assertion (no production or test changes were made for that retry). Added opaque-card regression assertion.
+
+## Final shelf preference
+
+Removed Recently played from the main Experiences page too. Neither Arcade nor Experiences renders the shelf, including with populated private history. Existing history storage and saves are not deleted or changed. Updated browser assertions for both hubs.

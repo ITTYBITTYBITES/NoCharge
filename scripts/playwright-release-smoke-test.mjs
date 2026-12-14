@@ -28,7 +28,7 @@ try {
       assert.equal(response.status(), 200);
       await page.waitForFunction(theme => document.documentElement.dataset.theme === theme, theme);
       await page.locator('main h1').first().waitFor();
-      if (/^\/(?:arcade|tools|experiences)\//u.test(route)) await page.locator('.interactive-module').first().waitFor();
+      if (/^\/(?:arcade|tools|experiences)\//u.test(route)) await page.locator('.interactive-module').first().waitFor({ state: route.startsWith('/experiences/') ? 'attached' : 'visible' });
       if (event !== 'none') await page.waitForFunction(event => document.documentElement.dataset.event === event, event);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), `${route} ${width}: no overflow`);
       assert.deepEqual(await page.evaluate(visibleTextContrast), [], `${route} ${theme} ${width} ${event}: unchanged contrast threshold`);

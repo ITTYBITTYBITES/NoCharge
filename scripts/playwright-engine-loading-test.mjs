@@ -134,6 +134,8 @@ try {
     assert.equal(await page.locator('#root').getAttribute('data-prerendered-path'), route, `${route} receives its own static prerender marker`);
 
     if (expectedEngine) {
+      const play = page.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true });
+      if (await play.count()) await play.click();
       await page.locator('.interactive-viewport .interactive-module').waitFor({ state: 'visible' });
       assert.ok(requestedEngineChunks.has(expectedEngine.chunk), `${route} requests its own ${expectedEngine.section} engine chunk ${expectedEngine.chunk}`);
     }

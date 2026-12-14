@@ -135,7 +135,7 @@ export default function BarnRoadChronicles() {
       </div>
       </ExperienceStage>
       </div>
-      <p className="barn-road-game__runtime-note">
+      <p className="barn-road-game__runtime-note" data-arcade-trophies="excluded">
         Progress and the optional call sign are saved only in this browser. Audio can be muted in-game; the page’s Light/Dark preference also updates the game controls.
       </p>
     </div>

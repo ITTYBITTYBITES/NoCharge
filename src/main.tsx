@@ -78,8 +78,17 @@ async function mountApplication(): Promise<void> {
   createRoot(root).render(applicationTree());
 }
 
-void mountApplication().catch(() => {
-  // If a prerendered page chunk cannot be fetched, still mount the app through
-  // its route-level lazy fallback instead of leaving a permanently static shell.
-  createRoot(root).render(applicationTree());
+void mountApplication().catch(error => {
+  // Never erase a readable prerender to retry the same missing lazy chunk.
+  // The early, inline guard handles stale assets with a bounded fresh request.
+  window.dispatchEvent(new CustomEvent('nocharge:bootstrap-error', { detail: error }));
+  if (!root.querySelector('.site-shell')) {
+    const message = document.createElement('p');
+    message.setAttribute('role', 'alert');
+    message.textContent = 'NoCharge could not load this page. Please check your connection and reload.';
+    const retry = document.createElement('a');
+    retry.href = window.location.href;
+    retry.textContent = 'Reload page';
+    root.replaceChildren(message, retry);
+  }
 });
