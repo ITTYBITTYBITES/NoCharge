@@ -84,7 +84,10 @@ try {
       await page.waitForFunction(() => !!document.fullscreenElement);
       assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.clientWidth > 420), 'wide layout only in native fullscreen');
       if (slug === 'shattered-foil') {
-        await stage.locator('#btnHeroAction').click();
+        // The compact-landscape check above already dealt; only start a deal
+        // when the menu (and its hero button) is still the visible view.
+        if (await stage.locator('#gameplayView').isVisible()) await stage.locator('#gameplayView').waitFor();
+        else await stage.locator('#btnHeroAction').click();
         const card = stage.locator('.game-card').first();
         await card.waitFor();
         assert.ok((await card.boundingBox()).width >= 56, 'fullscreen landscape cards are enlarged');
