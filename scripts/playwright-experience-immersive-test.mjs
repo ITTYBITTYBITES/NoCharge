@@ -162,6 +162,12 @@ try {
     const surface = stage.locator('.experience-stage__surface');
     await surface.waitFor({ state: 'attached' });
     await stage.locator('#mainMenuView').waitFor({ state: 'visible' });
+    // Page.execute cannot toggle real tab visibility, so mirror both APIs.
+    const setHidden = hidden => p.evaluate(value => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => value ? 'hidden' : 'visible' });
+      Object.defineProperty(document, 'hidden', { configurable: true, get: () => value });
+      document.dispatchEvent(new Event('visibilitychange'));
+    }, hidden);
     // Play switches the shared stage back on; click the in-game action until
     // the gated engine accepts it rather than racing the stage effect.
     const enterGameplay = () => p.waitForFunction(() => {
@@ -210,16 +216,15 @@ try {
     await enterGameplay();
     await p.waitForFunction(() => window.__contexts[0].state === 'running');
     assert.deepEqual(await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id'))), cardsAfterBack, 'Back → Play preserves the existing deal');
-    await p.evaluate(() => Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }));
-    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await setHidden(true);
     await p.waitForFunction(() => window.__contexts[0]?.state === 'suspended');
-    await p.evaluate(() => Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' }));
-    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await setHidden(false);
     await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
     // A second hidden window simulation must not resume music while stage inactive.
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
     await p.waitForFunction(() => window.__contexts[0]?.state === 'suspended');
-    await p.evaluate(() => { document.dispatchEvent(new Event('visibilitychange')); window.dispatchEvent(new Event('focus')); });
+    await p.evaluate(() => { window.dispatchEvent(new Event('focus')); });
+    await p.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
     assert.equal(await p.evaluate(() => window.__contexts[0].state), 'suspended', 'inactive tab/window does not restart sound');
     await c.close();
   }
