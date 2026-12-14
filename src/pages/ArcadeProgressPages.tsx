@@ -42,7 +42,7 @@ function Intro({ sync = false }: { sync?: boolean }) {
     <div className="arcade-progress-intro">
       <PageIntro sectionKind="arcade" eyebrow="Arcade / Local progress" title={sync ? 'Sync Arcade Progress' : 'Local Trophy Case'}
         lead="Stored only in this browser. No account, public profile, money, credits or spending. Clearing browser storage removes progress; export a backup to keep it. Shared-device play belongs to this browser, not a person." status={false} />
-      <p className="page-note">Progress metadata does not transfer game boards, saved games, App Experiences or Android progress.</p>
+      <p className="page-note">Trophies, ranks, badges and XP are earned only in the 32 Arcade browser games. App Experiences keep their own local saves and rewards and do not count toward Arcade trophies. Progress metadata does not transfer game boards, saved games, App Experiences or Android progress.</p>
       <ArcadeNavigation current={sync ? 'sync' : 'trophies'} />
     </div>
   );

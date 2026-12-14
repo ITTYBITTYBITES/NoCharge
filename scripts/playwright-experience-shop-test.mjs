@@ -373,6 +373,9 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
     await page.locator('.arcade-runtime-provider[data-arcade-paused="false"]').waitFor({ state: 'attached' });
     await article.locator('.brc-native-root:not(.runtime-paused)').waitFor({ state: 'visible' });
 
+      assert.equal(await article.locator('[data-arcade-trophies="excluded"]').count(), 1, 'BRC explicitly excludes its local rewards from Arcade trophies');
+    const arcadeProgressKeys = await page.evaluate(() => Object.keys(localStorage).filter(key => /arcade-progress|arcade-daily/.test(key)));
+    assert.deepEqual(arcadeProgressKeys, [], 'playing an Experience neither creates nor updates Arcade trophies, XP or daily completion');
     const rewardCard = article.locator('.barn-road-game__reward');
     assert.equal((await rewardCard.locator('.barn-road-game__reward-label').innerText()).trim(), 'Need a Field Clue?', 'BRC presents polished player-facing clue copy');
     assert.ok((await rewardCard.locator('.barn-road-game__reward-copy').innerText()).includes('every scene is 100% solvable on your own'), 'production clue copy confirms every scene is solvable without ads');
