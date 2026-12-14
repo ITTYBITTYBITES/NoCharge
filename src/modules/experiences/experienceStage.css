@@ -93,6 +93,24 @@
   }
 }
 
+/* A landscape phone hands the stage a short viewport. The desktop reservation
+   reserves room for a 90px leaderboard even though the phone creative is
+   320x50, so that reserve is a large share of the screen. Reserve the phone
+   height instead, keep the 40px play buffer and the unscaled creative, and
+   leave the rest to the board. */
+@media (orientation: landscape) and (max-height: 620px) {
+  .experience-stage[data-immersive="on"] .experience-stage__advertising { padding: 0 6px 2px; }
+  .experience-stage[data-immersive="on"] .experience-stage__advertising .ad-slot {
+    padding: 4px 8px;
+    gap: 2px;
+    min-height: var(--ad-slot-height-mobile);
+  }
+  .experience-stage[data-immersive="on"] .experience-stage__advertising .ad-slot__label {
+    font-size: 8px;
+    line-height: 1.1;
+  }
+}
+
 /* Explicit Play gate. Keep the session mounted for Back → Play, but never
    expose the live game to pointer, keyboard or assistive tech on the page. */
 .experience-stage__surface[hidden] { display: none !important; }
