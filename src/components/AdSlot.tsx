@@ -38,8 +38,12 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
       // Keep a phone Experience's banner creative stable through rotation.
       // Switching 320px to a leaderboard recreates the iframe and loses the
       // already-loaded ad just when browser chrome is changing dimensions.
+      // A short landscape stage needs the same treatment on a fine pointer:
+      // a 90px leaderboard plus its label would take a third of the screen
+      // above the play buffer, and the rail is only ~100px tall there.
+      const compactLandscapeStage = window.matchMedia('(orientation: landscape) and (max-height: 620px)').matches;
       const stablePhoneBanner = slotId === 'experience-detail-after-interaction'
-        && window.matchMedia('(pointer: coarse)').matches;
+        && (window.matchMedia('(pointer: coarse)').matches || compactLandscapeStage);
       const nextUnit = resolveAdsterraUnit(layout, stablePhoneBanner ? Math.min(available, 320) : available);
       if (nextUnit === measuredUnit) return;
       measuredUnit = nextUnit;

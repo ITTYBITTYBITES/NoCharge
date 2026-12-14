@@ -67,6 +67,7 @@ try {
           railHeight: Math.round(rail.getBoundingClientRect().height),
           boardHeight: Math.round(boardRect.height),
           cardWidth: Math.round(document.querySelector('.game-card').getBoundingClientRect().width),
+          adUnit: [...document.querySelectorAll('[data-ad-slot]')].map(slot => slot.dataset.adUnit || null),
         };
       });
       assert.ok(fit.surfaceOverflow <= 1, 'compact landscape surface never scrolls horizontally');
@@ -75,7 +76,8 @@ try {
       assert.ok(fit.outerColumnOverflow <= 1, 'the outer tableau column is not clipped');
       assert.ok(fit.topRowInsideBoard, 'the foundations rail stays inside the board');
       assert.ok(fit.cardWidth >= 30, 'cards stay tappable in compact landscape');
-      assert.ok(fit.railHeight <= Math.round(fit.viewportHeight * 0.38), 'the banner rail keeps a minority of the height');
+      assert.ok(fit.railHeight <= Math.round(fit.viewportHeight * 0.32), 'the banner rail keeps a minority of the height');
+      assert.deepEqual(fit.adUnit, ['320x50'], 'the short landscape rail uses the phone creative');
       assert.ok(fit.boardHeight >= Math.round(fit.viewportHeight * 0.35), 'the board keeps most of the playable height');
     }
     const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
