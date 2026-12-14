@@ -18,8 +18,12 @@ try {
     for (const slug of ['shattered-foil', 'yearglass-sanctuary', 'barn-road-chronicles']) {
       await p.goto(`${origin}/experiences/${slug}/`);
       const stage = p.locator(`[data-experience-stage="${slug}"]`);
-      assert.equal(await stage.locator('.experience-stage__surface').isVisible(), slug === 'shattered-foil', `${slug}: only Shattered Foil shows its inert menu preview`);
-      assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.inert), `${slug}: surface stays inert before Play`);
+      // Experience shells mount client-side, so wait for the gate before measuring it.
+      const surface = stage.locator('.experience-stage__surface');
+      await surface.waitFor({ state: 'attached' });
+      if (slug === 'shattered-foil') await stage.locator('#mainMenuView').waitFor({ state: 'visible' });
+      assert.equal(await surface.isVisible(), slug === 'shattered-foil', `${slug}: only Shattered Foil shows its inert menu preview`);
+      assert.ok(await surface.evaluate(el => el.inert), `${slug}: surface stays inert before Play`);
       await stage.getByRole('button', { name: 'Play', exact: true }).click();
       await stage.locator('.shattered-foil-root, .yearglass-host[data-yearglass-ready="true"], .brc-native-root #game-viewport').first().waitFor();
       if (slug === 'shattered-foil') await stage.locator('#btnHeroAction').click();
@@ -156,6 +160,15 @@ try {
     await p.goto(`${origin}/experiences/shattered-foil/`);
     const stage = p.locator('.experience-stage');
     const surface = stage.locator('.experience-stage__surface');
+    await surface.waitFor({ state: 'attached' });
+    await stage.locator('#mainMenuView').waitFor({ state: 'visible' });
+    // Play switches the shared stage back on; click the in-game action until
+    // the gated engine accepts it rather than racing the stage effect.
+    const enterGameplay = () => p.waitForFunction(() => {
+      if (!document.querySelector('#gameplayView')?.classList.contains('view-hidden')) return true;
+      document.querySelector('#btnHeroAction')?.click();
+      return false;
+    }, null, { timeout: 15000 });
     assert.equal(await surface.isVisible(), true, 'Shattered Foil main menu is visible before Play');
     assert.equal(await stage.getAttribute('data-preview'), 'true');
     assert.equal(await surface.getAttribute('aria-hidden'), 'true');
@@ -167,7 +180,7 @@ try {
     assert.equal(await stage.locator('.game-card').count(), 0, 'preview cannot deal cards before Play');
     assert.equal(await stage.getByRole('button', { name: 'Play', exact: true }).count(), 1);
     await stage.getByRole('button', { name: 'Play', exact: true }).click();
-    await stage.locator('#btnHeroAction').click();
+    await enterGameplay();
     await stage.locator('.game-card').first().waitFor();
     assert.equal(await stage.getAttribute('data-preview'), null);
     assert.equal(await surface.evaluate(el => el.inert), false);
@@ -193,7 +206,7 @@ try {
     assert.equal(await stage.getAttribute('data-immersive'), 'on');
     await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
     assert.equal(await stage.locator('#mainMenuView').isVisible(), true, 'Play resumes the existing session menu');
-    await stage.locator('#btnHeroAction').click();
+    await enterGameplay();
     await p.waitForFunction(() => window.__contexts[0].state === 'running');
     assert.deepEqual(await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id'))), cardsAfterBack, 'Back → Play preserves the existing deal');
     await p.evaluate(() => Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'hidden' }));

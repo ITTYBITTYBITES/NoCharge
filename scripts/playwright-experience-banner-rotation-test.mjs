@@ -13,8 +13,12 @@ try {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${origin}/experiences/${slug}/`);
     const stage = page.locator('.experience-stage');
-    assert.equal(await stage.locator('.experience-stage__surface').isVisible(), slug === 'shattered-foil', 'only Shattered Foil previews its menu before Play');
-    assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.inert), 'unlaunched game cannot receive focus');
+    const surface = stage.locator('.experience-stage__surface');
+    // Experience shells mount client-side, so wait for the gate before measuring it.
+    await surface.waitFor({ state: 'attached' });
+    if (slug === 'shattered-foil') await stage.locator('#mainMenuView').waitFor({ state: 'visible' });
+    assert.equal(await surface.isVisible(), slug === 'shattered-foil', 'only Shattered Foil previews its menu before Play');
+    assert.ok(await surface.evaluate(el => el.inert), 'unlaunched game cannot receive focus');
     await stage.getByRole('button', { name: 'Play', exact: true }).click();
     const frame = stage.locator('[data-ad-frame]');
     await frame.waitFor();
@@ -53,10 +57,12 @@ try {
       await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
     }
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
-    assert.equal(await stage.locator('.experience-stage__surface').isVisible(), slug === 'shattered-foil', 'Back returns Shattered Foil to its inert menu preview');
-    assert.equal(await stage.locator('.experience-stage__surface').evaluate(el => el.inert), true, 'Back always hides play controls from input');
+    await page.waitForFunction(() => document.querySelector('.experience-stage')?.getAttribute('data-immersive') === 'off');
+    assert.equal(await surface.isVisible(), slug === 'shattered-foil', 'Back returns Shattered Foil to its inert menu preview');
+    assert.equal(await surface.evaluate(el => el.inert), true, 'Back always hides play controls from input');
     await stage.getByRole('button', { name: 'Play', exact: true }).click();
-    assert.equal(await stage.locator('.experience-stage__surface').isVisible(), true, 'Play reopens session');
+    await page.waitForFunction(() => document.querySelector('.experience-stage')?.getAttribute('data-immersive') === 'on');
+    assert.equal(await surface.isVisible(), true, 'Play reopens session');
     assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.firstElementChild === window.__sessionSurface), 'Back and Play preserve mounted session');
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
   }
