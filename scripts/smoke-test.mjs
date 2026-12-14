@@ -42,12 +42,7 @@ for (const [route, expectedTitle, indexable] of routes) {
 }
 
 const arcadeHub = await readFile(path.join(dist, 'arcade', 'index.html'), 'utf8');
-const newest = arcadeHub.match(/<section class="section-spacing arcade-new"[\s\S]*?<\/section>/u)?.[0];
-assert.ok(newest, 'new-release shelf is prerendered on the Arcade hub');
-for (const slug of ['mancala', 'slitherlink']) {
-  assert.ok(newest.includes(`href="/arcade/${slug}/"`), `new-release shelf links to canonical ${slug} route`);
-}
-assert.equal((newest.match(/data-entry-slug=/gu) ?? []).length, 2, 'new-release shelf contains exactly two games');
+assert.ok(!arcadeHub.includes('arcade-new'), 'new-release shelf removed from Arcade hub');
 assert.ok(!arcadeHub.includes('flagship-games') && !arcadeHub.includes('data-recently-played'), 'retired shelves are absent');
 
 const home = await readFile(path.join(dist, 'index.html'), 'utf8');

@@ -1199,7 +1199,7 @@
        cannot afford. Capping by viewport height keeps the fan readable.
        ------------------------------------------------------------------ */
     @media (orientation: landscape) and (max-height: 600px) {
-      .shattered-foil-root {
+      .experience-stage:fullscreen .shattered-foil-root {
         padding: 0;
         padding-top: env(safe-area-inset-top);
         padding-bottom: env(safe-area-inset-bottom);
@@ -1207,7 +1207,7 @@
         padding-right: env(safe-area-inset-right);
       }
 
-      .shattered-foil-root .app-frame {
+      .experience-stage:fullscreen .shattered-foil-root .app-frame {
         max-width: 100%;
         width: 100%;
         height: 100%;
@@ -1216,18 +1216,18 @@
         border-width: 0;
       }
 
-      .shattered-foil-root .game-hud {
+      .experience-stage:fullscreen .shattered-foil-root .game-hud {
         height: 38px;
         padding: 4px 10px;
       }
 
-      .shattered-foil-root .hud-action-btn {
+      .experience-stage:fullscreen .shattered-foil-root .hud-action-btn {
         width: 27px;
         height: 27px;
         font-size: 11px;
       }
 
-      .shattered-foil-root .board-area {
+      .experience-stage:fullscreen .shattered-foil-root .board-area {
         flex-direction: row;
         align-items: stretch;
         gap: 8px;
@@ -1235,8 +1235,8 @@
       }
 
       /* Foundations + waste + stock become a left rail. */
-      .shattered-foil-root .top-grid-row {
-        grid-template-columns: repeat(2, minmax(0, 12vh));
+      .experience-stage:fullscreen .shattered-foil-root .top-grid-row {
+        grid-template-columns: repeat(2, minmax(0, 13.5vh));
         grid-auto-rows: min-content;
         align-content: start;
         justify-content: start;
@@ -1245,39 +1245,39 @@
         gap: 5px;
       }
 
-      .shattered-foil-root.left-handed .board-area {
+      .experience-stage:fullscreen .shattered-foil-root.left-handed .board-area {
         flex-direction: row-reverse;
       }
 
-      .shattered-foil-root .top-grid-row .grid-spacer {
+      .experience-stage:fullscreen .shattered-foil-root .top-grid-row .grid-spacer {
         display: none;
       }
 
-      .shattered-foil-root .tableau-grid-row {
+      .experience-stage:fullscreen .shattered-foil-root .tableau-grid-row {
         flex: 1;
-        grid-template-columns: repeat(7, minmax(0, 13vh));
+        grid-template-columns: repeat(7, minmax(0, 15vh));
         justify-content: center;
         align-content: start;
       }
 
-      .shattered-foil-root .tableau-grid-row.spider-grid {
-        grid-template-columns: repeat(10, minmax(0, 10.5vh));
+      .experience-stage:fullscreen .shattered-foil-root .tableau-grid-row.spider-grid {
+        grid-template-columns: repeat(10, minmax(0, 12vh));
       }
 
-      .shattered-foil-root .tableau-grid-row.freecell-grid {
-        grid-template-columns: repeat(8, minmax(0, 12vh));
+      .experience-stage:fullscreen .shattered-foil-root .tableau-grid-row.freecell-grid {
+        grid-template-columns: repeat(8, minmax(0, 13.5vh));
       }
 
-      .shattered-foil-root .bottom-ad-space {
+      .experience-stage:fullscreen .shattered-foil-root .bottom-ad-space {
         height: 34px;
         padding: 1px 10px;
       }
 
-      .shattered-foil-root .ad-label {
+      .experience-stage:fullscreen .shattered-foil-root .ad-label {
         display: none;
       }
 
-      .shattered-foil-root .ad-placeholder {
+      .experience-stage:fullscreen .shattered-foil-root .ad-placeholder {
         height: 26px;
       }
     }
@@ -1721,15 +1721,25 @@
 .shattered-foil-root #mainMenuView > * { flex-shrink: 0; }
 .shattered-foil-root .hero-section { flex-shrink: 0; }
 @media (orientation: landscape) and (max-height: 500px) and (min-width: 600px) {
-  .experience-stage[data-immersive="on"] .shattered-foil-root #mainMenuView { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .menu-header { grid-column: 1 / -1; }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .hero-section { min-width: 0; padding: 4px 12px; margin: 0; }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .brand-eyebrow,
-  .experience-stage[data-immersive="on"] .shattered-foil-root .brand-subtitle { display: none; }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .brand-title { font-size: 18px; }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .card-3d-wrapper { width: 96px; height: 138px; }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .deck-badge { font-size: 7px; letter-spacing: 0; }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .item-flip-controls { margin-block: 8px 0; gap: 4px; }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .item-flip-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .experience-stage[data-immersive="on"] .shattered-foil-root .hero-card-back { gap: 6px; padding: 8px; font-size: 11px; }
+  .experience-stage:fullscreen .shattered-foil-root #mainMenuView { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+  .experience-stage:fullscreen .shattered-foil-root .menu-header { grid-column: 1 / -1; }
+  .experience-stage:fullscreen .shattered-foil-root .hero-section { min-width: 0; padding: 4px 12px; margin: 0; }
+  .experience-stage:fullscreen .shattered-foil-root .brand-eyebrow,
+  .experience-stage:fullscreen .shattered-foil-root .brand-subtitle { display: none; }
+  .experience-stage:fullscreen .shattered-foil-root .brand-title { font-size: 18px; }
+  .experience-stage:fullscreen .shattered-foil-root .card-3d-wrapper { width: 96px; height: 138px; }
+  .experience-stage:fullscreen .shattered-foil-root .deck-badge { font-size: 7px; letter-spacing: 0; }
+  .experience-stage:fullscreen .shattered-foil-root .item-flip-controls { margin-block: 8px 0; gap: 4px; }
+  .experience-stage:fullscreen .shattered-foil-root .item-flip-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .experience-stage:fullscreen .shattered-foil-root .hero-card-back { gap: 6px; padding: 8px; font-size: 11px; }
 }
+
+/* Readable playing faces: translucent suit tint sits over an opaque face,
+   never over the artwork/ranks of the card beneath it. */
+.shattered-foil-root .game-card:not(.face-down) { background-color: var(--card-face-bg); }
+.shattered-foil-root .card-corner { text-shadow: none; gap: 1px; }
+.shattered-foil-root .card-rank { font-size: 17px; }
+.shattered-foil-root .card-suit { font-size: 15px; }
+/* A small width gain without widening the seven-column portrait board. */
+.shattered-foil-root .top-grid-row,
+.shattered-foil-root .tableau-grid-row:not(.spider-grid):not(.freecell-grid) { gap: 4px; }

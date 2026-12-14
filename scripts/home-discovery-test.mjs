@@ -58,7 +58,7 @@ try {
   for (const entry of discovery.getHomeHighlights()) assert.ok(home.includes(`href="/experiences/${entry.slug}/"`));
   assert.ok(!home.includes('data-recently-played'), 'private history never enters prerendered HTML');
   const arcadeHtml = await readFile('dist/arcade/index.html', 'utf8');
-  assert.ok(arcadeHtml.includes('New in the Arcade'));
+  assert.ok(!arcadeHtml.includes('New in the Arcade'), 'new-release shelf removed from Arcade');
   for(const entry of latest.slice(0,2)) assert.ok(arcadeHtml.includes(`href="/arcade/${entry.slug}/"`));
   assert.ok(!arcadeHtml.includes('flagship-games'));
   assert.ok(!arcadeHtml.includes('data-recently-played'), 'Arcade private history is also absent from prerendered HTML');

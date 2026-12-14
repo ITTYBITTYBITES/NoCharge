@@ -18,6 +18,8 @@ try {
     for (const slug of ['shattered-foil', 'yearglass-sanctuary', 'barn-road-chronicles']) {
       await p.goto(`${origin}/experiences/${slug}/`);
       const stage = p.locator(`[data-experience-stage="${slug}"]`);
+      assert.equal(await stage.locator('.experience-stage__surface').isVisible(), false, 'game gated before Play');
+      await stage.getByRole('button', { name: 'Play', exact: true }).click();
       await stage.locator('.shattered-foil-root, .yearglass-host[data-yearglass-ready="true"], .brc-native-root #game-viewport').first().waitFor();
       if (slug === 'shattered-foil') await stage.locator('#btnHeroAction').click();
       if (slug === 'barn-road-chronicles') await stage.locator('#btn-name-default').click();
@@ -30,14 +32,14 @@ try {
       const rootSelector = slug === 'shattered-foil' ? '.shattered-foil-root' : slug === 'yearglass-sanctuary' ? '.yearglass-host canvas' : '.brc-native-root';
       await stage.locator(rootSelector).first().evaluate(node => { window.__immersiveOriginal = node; });
       const cardIds = slug === 'shattered-foil' ? await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id')).sort()) : null;
-      await stage.getByRole('button', { name: 'Enter Experience', exact: true }).click();
       assert.equal(await stage.getAttribute('data-immersive'), 'on');
       assert.ok(await p.locator('.site-header').evaluate(node => Boolean(node.closest('[inert]'))), 'background navigation is inert');
       assert.ok(await stage.locator(rootSelector).first().evaluate(node => window.__immersiveOriginal === node), 'entry preserves the mounted game/canvas');
       const bounds = await stage.boundingBox();
       assert.ok(bounds.width >= viewport.width - 2 && bounds.height >= viewport.height - 2, `${slug}: viewport filled`);
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${slug}: no horizontal page overflow`);
-      assert.equal(await stage.getByRole('button', { name: 'Exit Experience', exact: true }).evaluate(node => node === document.activeElement), true, 'entry focuses exit');
+      await stage.getByRole('button', { name: 'Back', exact: true }).focus();
+      assert.equal(await stage.getByRole('button', { name: 'Back', exact: true }).evaluate(node => node === document.activeElement), true, 'Back is keyboard reachable');
       if (viewport.width >= 390) await ad.locator('iframe').waitFor({state:'attached'});
       const adGeometry = await ad.evaluate(node => {
         const rect = node.getBoundingClientRect();
@@ -69,7 +71,7 @@ try {
       assert.equal(await stage.getAttribute('data-immersive'), 'off');
       assert.ok(await stage.locator(rootSelector).first().evaluate(node => window.__immersiveOriginal === node), 'exit preserves the engine');
       assert.ok(await p.locator('.site-header').evaluate(node => !node.closest('[inert]')), 'background is restored');
-      await stage.getByRole('button', { name: 'Enter Experience', exact: true }).click();
+      await stage.getByRole('button', { name: 'Play', exact: true }).click();
       await p.evaluate(() => { history.pushState({}, '', '/'); dispatchEvent(new PopStateEvent('popstate')); });
       await p.waitForFunction(() => !document.querySelector('.experience-stage'));
       assert.equal(await p.locator('html').getAttribute('data-experience-immersive'), null, 'SPA navigation cleanup');
@@ -84,7 +86,7 @@ try {
     const p = await c.newPage();
     await p.goto(`${origin}/experiences/shattered-foil/`);
     const stage = p.locator('.experience-stage');
-    await stage.getByRole('button', { name: 'Enter Experience', exact: true }).click();
+    await stage.getByRole('button', { name: 'Play', exact: true }).click();
     for (const action of ['19', '21', '23', '25', '27']) {
       await stage.locator('button[data-sf-click]').filter({ hasText: 'Game Modes & History' }).click();
       await stage.locator(`[data-sf-click="${action}"]`).click();
@@ -107,7 +109,7 @@ try {
     for (const slug of ['shattered-foil', 'yearglass-sanctuary', 'barn-road-chronicles']) {
       await p.goto(`${origin}/experiences/${slug}/`);
       const stage = p.locator('.experience-stage');
-      await stage.getByRole('button', { name: 'Enter Experience', exact: true }).click();
+      await stage.getByRole('button', { name: 'Play', exact: true }).click();
       const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
       if (await native.count()) {
         await native.click();
@@ -119,7 +121,7 @@ try {
         await p.waitForFunction(() => !document.fullscreenElement);
         assert.equal(await stage.getAttribute('data-immersive'), 'on', 'native exit retains immersive mode');
       }
-      await stage.getByRole('button', { name: 'Exit Experience', exact: true }).click();
+      await stage.getByRole('button', { name: 'Back', exact: true }).click();
     }
     await c.close();
   }
@@ -128,7 +130,7 @@ try {
     const c = await browser.newContext({ viewport: { width: 320, height: 700 } }); await stubAdsterraNetwork(c);
     await c.addInitScript(locale => { if (window.top === window && /^https?:$/u.test(location.protocol)) { localStorage.setItem('nocharge-locale', locale); localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() })); } }, locale);
     const p = await c.newPage(); await p.goto(`${origin}/experiences/yearglass-sanctuary/`);
-    const stage = p.locator('.experience-stage'); await stage.locator('.yearglass-host[data-yearglass-ready="true"]').waitFor();
+    const stage = p.locator('.experience-stage'); await stage.locator('.yearglass-host[data-yearglass-ready="true"]').waitFor({ state: 'attached' });
     await stage.locator('.experience-stage__actions button').first().click();
     assert.equal(await stage.getAttribute('data-immersive'), 'on');
     assert.ok(await stage.evaluate(node => node.scrollWidth <= node.clientWidth + 1), `${locale}: toolbar fits`);

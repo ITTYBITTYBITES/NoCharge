@@ -2048,7 +2048,7 @@
    its *layout* viewport at ~312px while the URL bar is expanded, so a bare
    `max-height` query would shrink a legitimate portrait stage. */
 @media (max-height: 560px) and (orientation: landscape) {
-  .brc-native-root {
+  .experience-stage:fullscreen .brc-native-root {
     height: min(100dvh - 12px, 100svh - 12px, 900px);
     min-height: 240px;
   }
@@ -2056,7 +2056,7 @@
 
 /* Landscape phones: the root must fit inside the viewport, never 1.44× it. */
 @media (max-height: 520px) and (min-aspect-ratio: 1/1) {
-  .brc-native-root {
+  .experience-stage:fullscreen .brc-native-root {
     height: min(100dvh - 12px, 100svh - 12px);
     min-height: 260px;
   }
@@ -2190,21 +2190,21 @@ html[data-game-fullscreen="fallback"]:has(.barn-road-game-stage [data-game-fulls
 .brc-native-root .postcard-item #postcard-photo { width: 100%; height: 100%; object-fit: contain; }
 .brc-native-root .postcard-item .postcard-back { margin: 0; display: flex; flex-direction: column; justify-content: center; padding: 16px; background: #211d17; color: #e6d7b8; overflow: auto; }
 @media (orientation: landscape) and (max-height: 500px) {
-  .experience-stage[data-immersive="on"] .brc-native-root .scrim { align-items: start; padding-top: 12px; }
-  .experience-stage[data-immersive="on"] .brc-native-root .glass-panel { max-height: calc(100dvh - 80px); }
-  .experience-stage[data-immersive="on"] .brc-native-root #postcard-panel { width: min(760px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 16px; }
-  .experience-stage[data-immersive="on"] .brc-native-root #postcard-title,
-  .experience-stage[data-immersive="on"] .brc-native-root #postcard-panel > .panel-kicker { grid-column: 1 / -1; }
-  .experience-stage[data-immersive="on"] .brc-native-root .postcard-item { grid-column: 1; grid-row: 3 / 6; }
-  .experience-stage[data-immersive="on"] .brc-native-root .postcard-flip-controls,
-  .experience-stage[data-immersive="on"] .brc-native-root #postcard-hint,
-  .experience-stage[data-immersive="on"] .brc-native-root #btn-done-inspect { grid-column: 2; }
-  .experience-stage[data-immersive="on"] .brc-native-root .item-flip-controls { margin: 0; }
+  .experience-stage:fullscreen .brc-native-root .scrim { align-items: start; padding-top: 12px; }
+  .experience-stage:fullscreen .brc-native-root .glass-panel { max-height: calc(100dvh - 80px); }
+  .experience-stage:fullscreen .brc-native-root #postcard-panel { width: min(760px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 16px; }
+  .experience-stage:fullscreen .brc-native-root #postcard-title,
+  .experience-stage:fullscreen .brc-native-root #postcard-panel > .panel-kicker { grid-column: 1 / -1; }
+  .experience-stage:fullscreen .brc-native-root .postcard-item { grid-column: 1; grid-row: 3 / 6; }
+  .experience-stage:fullscreen .brc-native-root .postcard-flip-controls,
+  .experience-stage:fullscreen .brc-native-root #postcard-hint,
+  .experience-stage:fullscreen .brc-native-root #btn-done-inspect { grid-column: 2; }
+  .experience-stage:fullscreen .brc-native-root .item-flip-controls { margin: 0; }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
-  .experience-stage[data-immersive="on"] .brc-native-root .postcard-item { height: clamp(110px, calc(100dvh - 180px), 240px); width: auto; max-width: 100%; justify-self: center; }
-  .experience-stage[data-immersive="on"] .brc-native-root .item-flip-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .experience-stage:fullscreen .brc-native-root .postcard-item { height: clamp(110px, calc(100dvh - 180px), 240px); width: auto; max-width: 100%; justify-self: center; }
+  .experience-stage:fullscreen .brc-native-root .item-flip-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 /* The site's light amber token is too dark on the physical postcard reverse. */
 .brc-native-root .postcard-item .postcard-back .from { color: inherit; }

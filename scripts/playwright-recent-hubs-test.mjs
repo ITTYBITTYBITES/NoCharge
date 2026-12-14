@@ -54,8 +54,8 @@ try {
       }
       if (route === '/arcade/') {
         assert.equal(await page.locator('.arcade-daily.surface-panel, .daily-card .surface-panel').count(), 0, 'no nested daily borders');
-        assert.equal(await page.locator('.home-recent__list li .button--secondary').count(), 3);
-        assert.equal(await page.locator('.arcade-new__grid > article .catalog-card__action').count(), 2, 'new-release actions inside their card');
+        assert.equal(await page.locator('.home-recent').count(), 0, 'no Recently played shelf on Arcade');
+        assert.equal(await page.locator('.arcade-new').count(), 0, 'no New in the Arcade shelf');
       }
       if (route === '/arcade/daily/') {
         assert.equal(await page.locator('.daily-card').count(), 2, 'each daily game appears once');

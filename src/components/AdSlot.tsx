@@ -35,7 +35,12 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
     let measuredUnit: AdsterraUnitId | null = null;
     const measure = () => {
       const available = slot.clientWidth - AD_SLOT_HORIZONTAL_PADDING_PX;
-      const nextUnit = resolveAdsterraUnit(layout, available);
+      // Keep a phone Experience's banner creative stable through rotation.
+      // Switching 320px to a leaderboard recreates the iframe and loses the
+      // already-loaded ad just when browser chrome is changing dimensions.
+      const stablePhoneBanner = slotId === 'experience-detail-after-interaction'
+        && window.matchMedia('(pointer: coarse)').matches;
+      const nextUnit = resolveAdsterraUnit(layout, stablePhoneBanner ? Math.min(available, 320) : available);
       if (nextUnit === measuredUnit) return;
       measuredUnit = nextUnit;
       setUnitId(nextUnit);
@@ -46,7 +51,7 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
     const observer = new ResizeObserver(measure);
     observer.observe(slot);
     return () => observer.disconnect();
-  }, [isActive, layout]);
+  }, [isActive, layout, slotId]);
 
   const unit = isActive && unitId ? getAdsterraUnit(unitId) : null;
   const labelId = `ad-slot-label-${slotId}`;

@@ -325,6 +325,7 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
   assert.equal(await article.locator('[data-app-legal-links], [data-app-legal-link], [data-h5-game-id], [data-h5-ad-slot]').count(), 0,
     'BRC has no Android-specific legal route or H5 ad placement');
   assert.equal(await article.locator('.experience-documentation h2').count() >= 5, true, 'BRC documents its local game and Act I');
+  await article.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true }).click();
   await article.locator('.brc-native-root').waitFor({ state: 'visible' });
   assert.equal(await article.locator('iframe:not([data-ad-frame])').count(), 0, 'BRC contains no non-ad iframe');
   assert.equal(await article.locator('.brc-native-root').count(), 1, 'BRC mounts the native game container directly');
@@ -571,6 +572,7 @@ try {
           } else if (interactiveExperienceSlugs.includes(slug)) {
             if (slug === 'barn-road-chronicles') await inspectLocalBarnRoad(page, mode, viewport, event, mode === 'light' && viewport.name === 'desktop-1440');
             else {
+              await page.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true }).click();
               await page.locator('.interactive-module').waitFor();
               assert.equal(await page.locator('.arcade-inline-banner-strip, [data-arcade-inline-banner-strip]').count(), 0, `${slug} does not reuse Arcade strips`);
               if (slug === 'yearglass-sanctuary') await page.getByRole('button', { name: 'Enter your sanctuary', exact: true }).click();

@@ -2227,8 +2227,8 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     // rotation needs a re-render to stay correctly spaced.
     var relayoutTimer = null;
     function relayoutBoardSoon() {
-      if (relayoutTimer) clearTimeout(relayoutTimer);
-      relayoutTimer = setTimeout(function () {
+      if (relayoutTimer) return;
+      relayoutTimer = requestAnimationFrame(function () {
         relayoutTimer = null;
         var view = document.getElementById('gameplayView');
         if (view && !view.classList.contains('view-hidden')) {
@@ -2236,9 +2236,10 @@ export function initShatteredFoil(root, onPlay = () => {}) {
           if (dragCtx) finishDrag(null);
           renderBoard();
         }
-      }, 120);
+      });
     }
 
+    cleanup.push(() => cancelAnimationFrame(relayoutTimer));
     const stageObserver = new ResizeObserver(relayoutBoardSoon);
     stageObserver.observe(root);
     cleanup.push(() => stageObserver.disconnect());

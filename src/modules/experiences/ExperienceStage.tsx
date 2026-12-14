@@ -132,7 +132,7 @@ export function ExperienceStage({ title, slug, children }: PropsWithChildren<{ t
       <p>{t('experience.stage.instructions')}</p>
       <button className="button button--secondary" type="button" onClick={() => { setHelp(false); helpButton.current?.focus(); }}>{t('experience.stage.closeHelp')}</button>
     </div>}
-    <div className="experience-stage__surface">{children}</div>
+    <div className="experience-stage__surface" hidden={!active} ref={node => { if (node) node.inert = !active; }} aria-hidden={!active}>{children}</div>
     {/* One persistent slot inside the native fullscreen target, never over play. */}
     <div className="experience-stage__advertising" data-experience-banner-strip>
       <AdSlot slotId="experience-detail-after-interaction" />

@@ -34,10 +34,8 @@ try {
     assert.equal(await dp.locator('.arcade-new').count(),0,'Homepage has no new-release shelf');
     await layout(dp,`home-${width}`);
     await dp.goto(`${origin}/arcade/`);await hydrated(dp);
-    const feature=dp.locator('.arcade-new');
-    assert.deepEqual(await feature.locator('[data-entry-slug]').evaluateAll(ns=>ns.map(n=>n.dataset.entrySlug)),['mancala','slitherlink']);
-    assert.equal(await dp.locator('.flagship-games,[data-recently-played]').count(),0);
-    await feature.getByRole('link',{name:'Play Mancala',exact:true}).click();
+    assert.equal(await dp.locator('.arcade-new, [data-recently-played]').count(), 0, 'Arcade shelves removed');
+    await dp.locator('.catalog-directory a[href="/arcade/mancala/"]').first().click();
     await dp.waitForURL(url=>url.pathname==='/arcade/mancala/');
     await dp.goto(`${origin}/arcade/`);await hydrated(dp);
     const sort=dp.getByRole('combobox',{name:'Sort entries',exact:true});
@@ -61,10 +59,10 @@ try {
   await p.goto(`${origin}/arcade/tic-tac-toe/`);
   await p.getByRole('button', { name: 'Start match', exact: true }).click();
   await p.goto(`${origin}/arcade/`); await hydrated(p);
-  await p.locator('[data-recently-played="arcade"]').waitFor();
+  assert.equal(await p.locator('[data-recently-played]').count(), 0, 'Arcade has no recent shelf even with history');
   assert.equal(await p.locator('[data-recently-played] a[href^="/experiences/"]').count(), 0);
   await p.reload(); await hydrated(p);
-  await p.locator('[data-recently-played="arcade"]').waitFor();
+  assert.equal(await p.locator('[data-recently-played]').count(), 0, 'Arcade has no recent shelf even with history');
   await c.close();
 
   // An Experience-only history must not produce an empty or misleading Arcade section.
@@ -89,11 +87,11 @@ try {
     assert.equal(await p.locator('[data-recently-played]').count(),0,'Homepage never shows private return links');
     assert.equal(await p.locator('[data-editorial-features] article').count(),3);
     await layout(p,`home/${locale}/${theme}/${width}`);
-    await p.goto(`${origin}/arcade/`); await p.locator('.arcade-new').waitFor();
+    await p.goto(`${origin}/arcade/`); await hydrated(p);
     await p.waitForFunction(locale => document.documentElement.lang === locale, locale);
-    await p.locator('[data-recently-played="arcade"]').waitFor();
+    assert.equal(await p.locator('[data-recently-played]').count(), 0, 'Arcade has no recent shelf even with history');
     assert.equal(await p.locator('[data-recently-played] a[href^="/experiences/"]').count(),0);
-    assert.equal(await p.locator('.arcade-new [data-entry-slug]').count(),2);
+    assert.equal(await p.locator('.arcade-new').count(),0);
     assert.ok((await p.locator('.arcade-new .catalog-card a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href')))).every(href=>href.startsWith('/arcade/')),'No Experience return links');
     await layout(p, `${locale}/${theme}/${width}`);
     await c.close();
@@ -113,7 +111,7 @@ try {
       await p.goto(`${origin}/?previewEvent=${event.id}`); await hydrated(p);
       assert.equal(await p.locator('[data-recently-played]').count(),0);
       await layout(p,`home/${theme}/${event.id}`);
-      await p.goto(`${origin}/arcade/?previewEvent=${event.id}`); await p.locator('.arcade-new').waitFor();
+      await p.goto(`${origin}/arcade/?previewEvent=${event.id}`); await hydrated(p);
       await p.waitForFunction(id => document.documentElement.dataset.event === id, event.id);
       await layout(p, `${theme}/${event.id}`);
     }

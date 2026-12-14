@@ -239,7 +239,7 @@ try {
               assert.equal(await page.locator('.interactive-module, .interactive-viewport, [data-demo]').count(), 0,
                 `${route} remains a static Android showcase/editorial page rather than a loaded demo`);
             } else {
-              await page.locator('.interactive-module').waitFor({ state: 'visible' });
+              await page.locator('.interactive-module').waitFor({ state: 'attached' });
               if (route === '/experiences/barn-road-chronicles/') {
                 const article = page.locator('article[data-experience-page="interactive-demo"]');
                 assert.equal(await article.getAttribute('data-h5-candidate-status'), 'deferred', 'BRC stays a deferred-only H5 Games Ads candidate');
@@ -247,7 +247,8 @@ try {
                 assert.equal(await article.locator('[data-ad-slot="experience-detail-after-interaction"]').count(), 1, 'BRC has one approved display banner');
                 assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, 'BRC mounts natively without any non-ad iframe');
                 const gameRoot = article.locator('.brc-native-root');
-                await gameRoot.locator('#game-viewport').waitFor({ state: 'visible' });
+                await gameRoot.locator('#game-viewport').waitFor({ state: 'attached' });
+                assert.equal(await gameRoot.isVisible(), false, 'BRC is gated behind Play');
                 assert.equal(await gameRoot.locator('.scene-view').count(), 5, 'the local BRC game has all five scenes in every seasonal theme');
                 assert.equal(await page.locator('html').getAttribute('data-theme'), mode, 'the selected light/dark theme reaches the native BRC mount');
               }
