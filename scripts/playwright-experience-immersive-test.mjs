@@ -204,8 +204,9 @@ try {
     assert.equal(await p.evaluate(() => window.__contexts[0].state), 'suspended', 'duplicate exit signal does not restart audio');
     await stage.getByRole('button', { name: 'Play', exact: true }).click();
     assert.equal(await stage.getAttribute('data-immersive'), 'on');
-    await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
     assert.equal(await stage.locator('#mainMenuView').isVisible(), true, 'Play resumes the existing session menu');
+    // The menu is silent by design; music returns with the resumed game.
+    assert.equal(await p.evaluate(() => window.__contexts[0].state), 'suspended', 'Play alone does not restart menu music');
     await enterGameplay();
     await p.waitForFunction(() => window.__contexts[0].state === 'running');
     assert.deepEqual(await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id'))), cardsAfterBack, 'Back → Play preserves the existing deal');
