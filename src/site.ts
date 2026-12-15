@@ -61,7 +61,7 @@ function pageSEO(
     description,
     robots: indexable ? 'index,follow' : 'noindex,follow',
     canonical: new URL(path, SITE_URL).toString(),
-    ...(structuredData ? { structuredData } : {}),
+    ...(structuredData ? { structuredData } : indexable ? { structuredData: { '@context': 'https://schema.org', '@type': 'CreativeWork', name: title, description, url: new URL(path, SITE_URL).toString() } } : {}),
   };
 }
 

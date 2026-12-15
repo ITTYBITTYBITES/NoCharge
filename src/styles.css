@@ -4062,3 +4062,11 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 /* One shelf cadence, including the transition into the full Arcade directory. */
 .section-landing--arcade > :is(.home-recent, .arcade-daily, .arcade-new, .catalog-directory),
 .arcade-navigation + .arcade-daily { margin-top: clamp(48px, 6vw, 80px); }
+
+/* Sharing is entirely local until an intent link is chosen. */
+.share-control { position: relative; margin-block: 12px; }
+.share-control__panel { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; padding: 12px; border: 1px solid var(--border-medium); border-radius: 12px; background: var(--paper-strong); color: var(--ink); }
+.share-control .button { min-height: 44px; }
+.share-control__url { display: flex; align-items: center; gap: 8px; flex-basis: 100%; min-width: 0; }
+.share-control__url input { min-width: 0; width: min(100%, 420px); padding: 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--border-medium); border-radius: 6px; }
+@media print { .share-control { display: none !important; } }

@@ -174,6 +174,32 @@ try {
     .replace('</head>', `${canonicalizeScript}</head>`);
   await writeFile(path.join(dist, '404.html'), notFoundHtml, 'utf8');
 
+  // Feeds are generated from the same published data and canonical SEO as the
+  // prerenderer. No runtime endpoint, tracking parameters, or user data involved.
+  const registry = await vite.ssrLoadModule('/src/content/registry.ts');
+  const topicModule = await vite.ssrLoadModule('/src/content/printableTopics.ts');
+  const entries = registry.getPublishedEntries(registry.contentRegistry);
+  const pages = site.prerenderPages.filter(page => page.seo.robots === 'index,follow' && page.seo.canonical);
+  const topics = topicModule.getPublishedPrintableTopics();
+  const image = `${ORIGIN}/og-nocharge.png`;
+  const catalog = [
+    ...entries.filter(entry => ['arcade', 'experiences', 'tools'].includes(entry.section)).map(entry => ({
+      type: entry.section, title: entry.title, description: entry.summary, category: entry.category,
+      url: new URL(registry.getContentPath(entry), ORIGIN).href, image,
+    })),
+    ...topics.map(topic => ({
+      type: 'printables', title: topic.name, category: topic.collection,
+      description: site.printableTopicPages.find(page => page.path === topicModule.getPrintableTopicPath(topic.slug)).seo.description,
+      url: new URL(topicModule.getPrintableTopicPath(topic.slug), ORIGIN).href, image,
+    })),
+  ];
+  const rss = (title, description, feedUrl, items) => `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>\n<title>${escapeHtml(title)}</title><link>${ORIGIN}/</link><description>${escapeHtml(description)}</description><atom:link href="${escapeHtml(feedUrl)}" rel="self" type="application/rss+xml" />\n${items.map(page => `<item><title>${escapeHtml(page.seo.title)}</title><link>${escapeHtml(page.seo.canonical)}</link><guid isPermaLink="true">${escapeHtml(page.seo.canonical)}</guid><description>${escapeHtml(page.seo.description)}</description></item>`).join('\n')}\n</channel></rss>\n`;
+  await mkdir(path.join(dist, 'feeds'), { recursive: true });
+  await mkdir(path.join(dist, 'printables'), { recursive: true });
+  await writeFile(path.join(dist, 'feed.xml'), rss('NoCharge', 'Games, experiences, tools, guides and printables.', `${ORIGIN}/feed.xml`, pages));
+  await writeFile(path.join(dist, 'printables/rss.xml'), rss('NoCharge Printables', 'Browser-ready printable activities and topics.', `${ORIGIN}/printables/rss.xml`, pages.filter(page => page.path.startsWith('/printables/'))));
+  await writeFile(path.join(dist, 'feeds/catalog.json'), JSON.stringify({ version: 1, title: 'NoCharge catalog', home_page_url: `${ORIGIN}/`, items: catalog }, null, 2) + '\n');
+
   // Generate the public LLM directory from the same published registry as the pages.
   const [{ getToolGroups }, { getPrintableCategories }, { getPublishedPrintableTopics, getPrintableTopicPath }] = await Promise.all([
     vite.ssrLoadModule('/src/content/toolDiscovery.ts'),

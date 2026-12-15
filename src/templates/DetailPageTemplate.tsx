@@ -1,3 +1,5 @@
+import { ShareControl } from '../components/ShareControl';
+import { getContentPath } from '../content/registry';
 import { availabilityLabel } from '../content/experienceAvailability';
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -143,6 +145,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
           <span>Updated <time dateTime={entry.updatedAt}>{updated.toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' })}</time></span>
           {entry.kind === 'guide' && <span>{Math.max(1, Math.ceil(wordCount(entry) / 210))} min read</span>}
         </div>
+        {(entry.kind === 'arcade' || entry.kind === 'experience' || entry.slug === 'game-night-kit') && <ShareControl title={entry.title} text={entry.summary} url={`https://nocharge.net${getContentPath(entry)}`} image="https://nocharge.net/og-nocharge.png" pinterest={entry.kind === 'experience'} />}
         <div className="detail-tags" aria-label="Content tags">
           {entry.tags.map((tag) => <span key={tag}>{tag}</span>)}
         </div>

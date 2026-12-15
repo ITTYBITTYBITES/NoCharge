@@ -1,3 +1,4 @@
+import { ShareControl } from '../components/ShareControl';
 import { Link, useParams } from 'react-router';
 import { PaginatedPrintables } from '../components/PaginatedPrintables';
 import { PageIntro } from '../components/Primitives';
@@ -17,6 +18,7 @@ export function PrintableTopicRoute() {
   return <div className="page-container destination-page printable-topic-page" data-printable-topic={topic.slug}>
     <PageIntro eyebrow={`Printables / ${category.name}`} title={topic.name} lead={getPrintableTopicDescription(topic)}
       breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: category.name, href: category.path }, { label: topic.name }]} status={false} />
+    <ShareControl title={topic.name} text={getPrintableTopicDescription(topic)} url={`https://nocharge.net${getPrintableTopicPath(topic.slug)}`} image="https://nocharge.net/og-nocharge.png" pinterest />
     <p className="printable-topic-count">{topic.entries.length} {topic.entries.length === 1 ? 'sheet' : 'sheets'} · US Letter and A4 · No account or upload</p>
     <aside className="printable-collection-note" aria-label="About these sheets">
       {topic.teacherFocused ? <p>Choose by the skill and prerequisites on each sheet, not an assumed grade level. No curriculum alignment is claimed; adapt to your learners. Full directions and readiness notes remain on the individual pages.</p> : <p>Open a sheet for full directions, setup and any materials needed. Print or save as PDF from your browser; your inputs stay on the page.</p>}
