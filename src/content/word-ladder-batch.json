@@ -115,22 +115,22 @@
     "slotId": "W03-08",
     "slug": "word-ladders-four-letter-three-step-chain",
     "title": "Word Ladders: Four-letter three-step chain",
-    "summary": "A 4-letter word ladder from COLD to WARD with 3 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "summary": "A 4-letter word ladder from WARM to CORD with 3 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
     "chain": [
-      "COLD",
-      "CORD",
-      "CARD",
-      "WARD"
+      "WARM",
+      "WORM",
+      "WORD",
+      "CORD"
     ],
     "clues": [
-      "Start: COLD — not warm.",
-      "Rung 2: a length of rope or string; change exactly one letter.",
-      "Rung 3: a stiff piece of paper used for a greeting; change exactly one letter.",
-      "Rung 4: a hospital division; change exactly one letter."
+      "Start: WARM — pleasantly heated.",
+      "Rung 2: a long, soft-bodied animal often found in soil; change exactly one letter.",
+      "Rung 3: a unit of language made from letters; change exactly one letter.",
+      "Rung 4: a length of rope or string; change exactly one letter."
     ],
     "changedPositions": [
-      3,
       2,
+      4,
       1
     ]
   },
