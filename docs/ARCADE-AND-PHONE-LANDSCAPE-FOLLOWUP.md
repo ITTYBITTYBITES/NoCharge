@@ -55,3 +55,9 @@ These changes are local to the working branch, not a production deployment.
 ## Final shelf preference
 
 Removed Recently played from the main Experiences page too. Neither Arcade nor Experiences renders the shelf, including with populated private history. Existing history storage and saves are not deleted or changed. Updated browser assertions for both hubs.
+
+## Full-width landscape board (no fullscreen needed)
+
+- The live Shattered Foil board in short landscape was confined to a centered 420px column until the user entered native fullscreen, which read as a small square of cards in a wide screen. That confinement now applies only to the inert menu preview (a portrait-shaped menu). The playing board uses the full landscape viewport width; the container-query card sizing from the previous follow-up keeps the foundations rail and tableau inside the short height, so the wide arrangement fits without fullscreen.
+- Raised the card height cap (22cqh to 28cqh) so the cards grow to fill the wider board instead of sitting as a small centered cluster. Spider and FreeCell caps were raised in step. Saves, pointer coordinates, the explicit Play gate, the 40px play buffer and the unscaled 320x50 creative are unchanged.
+- Updated the banner rotation suite: the compact-landscape block now asserts the live surface fills the landscape width, and the old "wide layout only in native fullscreen" / "compact fallback" width assertions were replaced with the full-width expectation. Native fullscreen still asserts enlarged cards and no board overflow.

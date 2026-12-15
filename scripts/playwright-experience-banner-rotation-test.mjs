@@ -35,7 +35,7 @@ try {
       const bounds = await frame.boundingBox();
       assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= viewport.height + 1, 'banner remains inside viewport');
       if (viewport.width > viewport.height) {
-        assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.clientWidth <= 420), 'compact fallback without native fullscreen');
+        assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.clientWidth > 420), 'wide landscape board without native fullscreen');
       }
     }
     await page.setViewportSize({ width: 844, height: 390 });
@@ -59,6 +59,8 @@ try {
         const columns = [...document.querySelectorAll('.shattered-foil-root .tableau-col')];
         return {
           viewportHeight: innerHeight,
+          viewportWidth: innerWidth,
+          surfaceWidth: surface.clientWidth,
           surfaceOverflow: surface.scrollWidth - surface.clientWidth,
           boardOverflow: board.scrollWidth - board.clientWidth,
           tableauOverflow: tableau.scrollWidth - tableau.clientWidth,
@@ -79,12 +81,13 @@ try {
       assert.ok(fit.railHeight <= Math.round(fit.viewportHeight * 0.32), 'the banner rail keeps a minority of the height');
       assert.deepEqual(fit.adUnit, ['320x50'], 'the short landscape rail uses the phone creative');
       assert.ok(fit.boardHeight >= Math.round(fit.viewportHeight * 0.35), 'the board keeps most of the playable height');
+      assert.ok(fit.surfaceWidth > 420, 'the live board uses the full landscape width without native fullscreen');
+      assert.ok(fit.surfaceWidth >= fit.viewportWidth - 48, 'the board fills the landscape viewport width');
     }
     const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
     if (await native.count()) {
       await native.click();
       await page.waitForFunction(() => !!document.fullscreenElement);
-      assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.clientWidth > 420), 'wide layout only in native fullscreen');
       if (slug === 'shattered-foil') {
         // The compact-landscape check above already dealt; only start a deal
         // when the menu (and its hero button) is still the visible view.
