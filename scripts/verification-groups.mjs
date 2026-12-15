@@ -18,6 +18,7 @@ export const verificationGroups = {
     'npm run test:arcade-fullscreen-browser',
   ],
   advertising: [
+    'npm run test:ad-cls-browser',
     'npm run test:website-resources-browser',
     'npm run test:coos-merch-browser',
     'npm run test:ads-placement-browser', 'npm run test:analytics-browser',

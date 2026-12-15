@@ -555,7 +555,7 @@ try {
         }
       } else if (entry.presentation === 'showcase') {
         const androidApp = Boolean(entry.googlePlayUrl);
-        assert.equal(application.operatingSystem, androidApp ? 'Android' : 'Web browser', `showcase schema reflects the verified app or browser-project platform: ${page.path}`);
+        assert.equal(application.operatingSystem, androidApp ? 'Android' : 'Any (Web Browser)', `showcase schema reflects the verified app or browser-project platform: ${page.path}`);
         assert.equal(application.url, `https://nocharge.net${page.path}`, `showcase schema aligns url with canonical experience route: ${page.path}`);
         const expectedSameAs = [
           entry.googlePlayUrl,
@@ -608,7 +608,7 @@ try {
         const externalHrefs = hrefs.filter((href) => href.startsWith('https://'));
         assert.deepEqual(externalHrefs, [entry.googlePlayUrl, entry.itchIoUrl, entry.facebookUrl].filter(Boolean), `static showcase renders only release and social destinations: ${page.path}`);
       } else if (['shattered-foil', 'yearglass-sanctuary'].includes(entry.slug)) {
-        assert.equal(application.operatingSystem, 'Web browser');
+        assert.equal(application.operatingSystem, 'Any (Web Browser)');
         assert.equal(application.publisher.name, 'ITTYBITTYBITES');
         assert.equal(application.sameAs, undefined, 'no fabricated project/store destinations');
         assert.ok(html.includes('data-experience-page="interactive-demo"') && html.includes('interactive-viewport'));
@@ -618,12 +618,12 @@ try {
         if (entry.slug === 'shattered-foil') assert.ok(graphNodes(structuredData, 'VideoGame').length);
       } else {
         assert.equal(entry.slug, 'barn-road-chronicles', `BRC is the published local interactive Experience: ${page.path}`);
-        assert.equal(application.operatingSystem, 'Web browser', `locally authored Experience schema describes browser delivery: ${page.path}`);
+        assert.equal(application.operatingSystem, 'Any (Web Browser)', `locally authored Experience schema describes browser delivery: ${page.path}`);
         assert.equal(application.url, `https://nocharge.net${page.path}`, `interactive Experience application URL matches its canonical route: ${page.path}`);
         assert.deepEqual(application.sameAs, [entry.itchIoUrl], `BRC schema retains only the verified optional itch.io listing: ${page.path}`);
         assert.equal(application.publisher.name, 'ITTYBITTYBITES', `BRC schema attributes the supplied game to its publisher: ${page.path}`);
         assert.ok(graphNodes(structuredData, 'VideoGame').some((game) => game['@id'] === application['@id']), `BRC also uses the VideoGame schema type: ${page.path}`);
-        assert.ok(!('isAccessibleForFree' in application), `BRC schema makes no unsupported price or free-access claim: ${page.path}`);
+        assert.equal(application.isAccessibleForFree, true, `local BRC is free to play: ${page.path}`);
         assert.ok(html.includes('data-experience-page="interactive-demo"') && html.includes('data-arcade-runtime-contract="nocharge-arcade-v1"'), `BRC has an interactive route wired to the existing safe game lifecycle: ${page.path}`);
         assert.ok(html.includes('data-h5-candidate="true"') && html.includes('data-h5-candidate-status="deferred"'), `BRC is marked as a deferred future candidate only: ${page.path}`);
         assert.ok(html.includes('interactive-viewport'), `local interactive Experience has a prerendered module shell: ${page.path}`);
@@ -840,12 +840,12 @@ try {
     const hub = htmlEntities(prerenderedHtml.get('/tools/'));
     assert.ok(hub.includes(`id="${group.id}"`), `category ${group.category} has a jump target`);
     assert.ok(homeHtml.includes(`/tools/#${group.id}`), `homepage links to ${group.category}`);
-    assert.ok(llmsTxt.includes(`### ${group.category}`), `LLM directory groups ${group.category}`);
+    assert.ok(llmsTxt.includes('## Tools'), 'LLM directory has a Tools section');
     for (const tool of group.entries) assert.ok(hub.includes(`href="/tools/${tool.slug}/"`), `category links to ${tool.slug}`);
   }
   for (const category of printableCategories) {
-    assert.ok(llmsTxt.includes(`https://nocharge.net${category.path}`), `LLM directory links to printable category ${category.name}`);
-    assert.ok(llmsTxt.includes(`### [${category.name}]`), `LLM directory groups printable category ${category.name}`);
+    assert.ok(llmsFullTxt.includes(`https://nocharge.net${category.path}`), `full directory links to printable category ${category.name}`);
+    assert.ok(llmsFullTxt.includes(`### [${category.name}]`), `full directory groups printable category ${category.name}`);
   }
   for (const entry of printableEntries) {
     const canonicalUrl = `https://nocharge.net/printables/${entry.slug}/`;
@@ -858,8 +858,6 @@ try {
     assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists supporting guide ${guide.slug}`);
   }
   const coosJointFacebookUrl = 'https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/';
-  assert.ok(llmsTxt.includes(`Facebook URL: ${coosJointFacebookUrl}`), 'llms.txt contains the exact crawlable Coo’s Joint Facebook page URL');
-  assert.ok(llmsTxt.includes('cooze joint') && llmsTxt.includes('coozejoint'), 'llms.txt records the Cooze Joint spelling variants');
   assert.ok(llmsFullTxt.includes(coosJointFacebookUrl) && llmsFullTxt.includes('cooze joint') && llmsFullTxt.includes('coozejoint'), 'llms-full.txt mirrors the current Facebook URL and spelling variants');
   const toolFaq = graphNodes(structuredDataByPath.get('/tools/'), 'FAQPage')[0];
   assert.ok(toolFaq?.mainEntity.length, 'tools hub includes a FAQ');

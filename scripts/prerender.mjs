@@ -201,24 +201,31 @@ try {
   await writeFile(path.join(dist, 'feeds/catalog.json'), JSON.stringify({ version: 1, title: 'NoCharge catalog', home_page_url: `${ORIGIN}/`, items: catalog }, null, 2) + '\n');
 
   // Generate the public LLM directory from the same published registry as the pages.
-  const [{ getToolGroups }, { getPrintableCategories }, { getPublishedPrintableTopics, getPrintableTopicPath }] = await Promise.all([
-    vite.ssrLoadModule('/src/content/toolDiscovery.ts'),
+  const [{ getPrintableCategories }, { getPublishedPrintableTopics, getPrintableTopicPath }] = await Promise.all([
     vite.ssrLoadModule('/src/content/printableDiscovery.ts'),
     vite.ssrLoadModule('/src/content/printableTopics.ts'),
   ]);
-  const llmsBase = await readFile(path.join(root, 'public/llms.txt'), 'utf8');
-  const toolDirectory = getToolGroups().map((group) =>
-    `### ${group.category}\n\n${group.description}\n\n${group.entries.map((tool) => `- [${tool.title}](https://nocharge.net/tools/${tool.slug}/): ${tool.summary}`).join('\n')}`
-  ).join('\n\n');
   const teacherDirectory = getPublishedPrintableTopics().map(topic => `- [${topic.name}](https://nocharge.net${getPrintableTopicPath(topic.slug)}): ${topic.entries.length} printable activities.`).join('\n');
+  const cleanLine = value => value.replace(/\s+/gu, ' ').trim().replace(/[\[\]]/gu, '');
+  const entryLines = section => entries.filter(entry => entry.section === section).map(entry =>
+    `- [${cleanLine(entry.title)}](${new URL(registry.getContentPath(entry), ORIGIN).href}): ${cleanLine(entry.summary)}`
+  ).join('\n');
+  const topicLines = topics.map(topic => `- [${cleanLine(topic.name)}](${new URL(topicModule.getPrintableTopicPath(topic.slug), ORIGIN).href}): ${topic.entries.length} printable ${topic.entries.length === 1 ? 'sheet' : 'sheets'}.`).join('\n');
   const printableDirectory = `## Teacher activity categories\n\n${teacherDirectory}\n\n` + getPrintableCategories().map((category) =>
     `### [${category.name}](https://nocharge.net${category.path})\n\n${category.entries.map((entry) => `- [${entry.title}](https://nocharge.net/printables/${entry.slug}/): ${entry.summary}`).join('\n')}`
   ).join('\n\n');
-  await writeFile(
-    path.join(dist, 'llms.txt'),
-    `${llmsBase.trimEnd()}\n\n## Browser Tools by Category\n\n${toolDirectory}\n\n## Printables by Category\n\n${printableDirectory}\n`,
-    'utf8',
-  );
+  const llms = [
+    '# NoCharge',
+    '> NoCharge is a free, account-free browser arcade, interactive experiences hub, client-side tools portal, and printable activity library. Some Experiences are product showcases rather than browser games.',
+    `## Arcade\n\n${entryLines('arcade')}`,
+    `## App Experiences\n\n${entryLines('experiences')}`,
+    `## Tools\n\n${entryLines('tools')}`,
+    `## Guides\n\n${entryLines('guides')}`,
+    `## Printables topics\n\n${topicLines}`,
+    `## Printable activities\n\n${entryLines('printables')}`,
+    '## More\n\n- [Full reference](https://nocharge.net/llms-full.txt): Extended product and platform details.\n- [Printables](https://nocharge.net/printables/): Browse printable activities.\n- [Privacy](https://nocharge.net/privacy/): Local storage, advertising and analytics information.',
+  ].join('\n\n') + '\n';
+  await writeFile(path.join(dist, 'llms.txt'), llms, 'utf8');
 
   const llmsFullBase = await readFile(path.join(root, 'public/llms-full.txt'), 'utf8');
   await writeFile(path.join(dist, 'llms-full.txt'), `${llmsFullBase.trimEnd()}\n\n## Published Printables by Category\n\n${printableDirectory}\n`, 'utf8');

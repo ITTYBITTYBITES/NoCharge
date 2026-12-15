@@ -83,7 +83,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   };
 
   const introLead = section === 'experiences'
-    ? 'Play Barn Road Chronicles: Act 1, Shattered Foil and Yearglass Sanctuary here. Explore Coo’s Joint: Coffee Idle and The 2-Second Witness for Android, plus ProfiVue and RideSide product overviews.'
+    ? 'Play Barn Road Chronicles: Act 1, Shattered Foil and Yearglass Sanctuary in your browser without an account; their saves stay local. Explore Android game showcases and product overviews separately.'
     : definition.description;
 
   const isExperiences = section === 'experiences';
