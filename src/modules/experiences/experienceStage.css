@@ -15,8 +15,16 @@
 .experience-stage[data-immersive="on"] .experience-stage__surface > .interactive-module { height: 100%; min-height: 0; margin: 0; padding: 0; }
 .experience-stage[data-immersive="on"] .yearglass-frame { height: 100%; min-height: 0; border-radius: 0; }
 .experience-stage[data-immersive="on"] .barn-road-game__frame-shell, .experience-stage[data-immersive="on"] .brc-native-root { height: 100%; min-height: 0; }
-.experience-stage[data-immersive="on"] .shattered-foil-root { width: 100%; height: 100%; min-height: 0; padding: 0; }
-.experience-stage[data-immersive="on"] .shattered-foil-root .app-frame { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; border: 0; box-shadow: none; }
+.experience-stage[data-immersive="on"] .shattered-foil-root { width: 100%; height: 100%; min-height: 0; padding: 0; overflow: hidden; }
+/* The menu's hero content is aligned to the start, never centered into the
+   overflow: a centered card taller than the surface bleeds upward over the
+   header and clips the subtitle at the toolbar edge. */
+.experience-stage[data-immersive="on"] .shattered-foil-root .hero-section { justify-content: flex-start; margin-top: 0; padding: 2px 16px 4px; }
+/* Keep the menu inside the fixed stage at every immersive size: the hero card
+   is sized so the menu fits the surface instead of clipping the subtitle or the
+   last action row under the toolbar and ad rail. */
+.experience-stage[data-immersive="on"] .shattered-foil-root .card-3d-wrapper { width: 128px; height: 184px; }
+.experience-stage[data-immersive="on"] .shattered-foil-root .app-frame { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; border: 0; box-shadow: none; overflow: hidden; }
 .experience-stage[data-immersive="on"] .shattered-foil-root .tableau-grid-row { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .experience-stage[data-immersive="on"] .shattered-foil-root .board-area { min-height: 0; }
 .experience-stage[data-immersive="on"] .shattered-foil-root #btnFullscreen { display: none; }
@@ -24,6 +32,15 @@
 @media (min-width: 700px) and (min-height: 601px) {
   .experience-stage[data-immersive="on"] .shattered-foil-root .board-area { width: min(100%, 1100px); margin-inline: auto; }
   .experience-stage[data-immersive="on"] .shattered-foil-root .top-grid-row { grid-template-columns: repeat(7, minmax(0, 90px)); justify-content: space-between; }
+  /* Keep the menu inside the fixed stage: the hero card is sized so the menu
+     stays on one screen rather than scrolling under the chrome. */
+  .experience-stage[data-immersive="on"] .shattered-foil-root .brand-subtitle { font-size: 10.5px; }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .brand-title { font-size: 21px; }
+}
+@media (max-width: 560px) {
+  /* Phones keep a compact hero card so the menu stays on one screen in the
+     immersive frame instead of clipping the subtitle or the last action row. */
+  .experience-stage[data-immersive="on"] .shattered-foil-root .card-3d-wrapper { width: 116px; height: 166px; }
 }
 @media (max-height: 500px) {
   .experience-stage[data-immersive="on"] .experience-stage__actions .button { min-height: 36px; padding: 5px 9px; }
@@ -60,6 +77,9 @@
   background-color: #fff !important;
   color: #20252b !important;
   border-color: #a0afbd !important;
+  /* Play is reconciled into Back on entry. Never animate from the dark Play
+     background while the new dark Back text is already visible. */
+  transition: none;
 }
 
 /* Pass 3: keep the existing Experience slot's unit selection and reservation.
@@ -98,7 +118,6 @@
 .item-flip--instant { transition: none !important; }
 @media (prefers-reduced-motion: reduce) { .item-flip__inner { transition: none; } }
 
-.experience-stage[data-immersive="on"] .experience-stage__toolbar { position: sticky; top: 0; z-index: 60; }
 .experience-stage:fullscreen { width: 100dvw; height: 100dvh; }
 
 /* The inert menu preview keeps a compact, centered column in short landscape
@@ -168,3 +187,18 @@
 .experience-stage__surface[data-preview="true"] * { pointer-events: none !important; }
 .experience-stage__surface[data-preview="true"] { user-select: none; }
 .experience-stage[data-immersive="off"] .experience-stage__toolbar { padding: 20px; }
+
+/* The immersive white-pill is the toolbar's contract, not a token: pin it here
+   at the end of the file so no author rule later in the cascade keeps a season
+   or site palette from turning the Back/Help chrome dark. */
+.experience-stage[data-immersive="on"] .experience-stage__toolbar .button,
+.experience-stage[data-immersive="on"] .experience-stage__help .button {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #20252b !important;
+  border-color: #a0afbd !important;
+  /* Play is reconciled into Back on entry. Never animate from the dark Play
+     background while the new dark Back text is already visible. */
+  transition: none;
+}
