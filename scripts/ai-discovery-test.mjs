@@ -21,7 +21,7 @@ try {
   const entries = registry.getPublishedEntries(registry.contentRegistry);
   for (const entry of entries) {
     const route = registry.getContentPath(entry);
-    assert.ok(links.includes(`https://nocharge.net${route}`), route);
+    if (entry.section !== 'printables') assert.ok(links.includes(`https://nocharge.net${route}`), route);
     if (!['arcade', 'tools', 'experiences', 'printables'].includes(entry.section)) continue;
     const html = await readFile(`dist${route}index.html`, 'utf8');
     const match = html.match(/<script id="structured-data" type="application\/ld\+json">([\s\S]*?)<\/script>/u);

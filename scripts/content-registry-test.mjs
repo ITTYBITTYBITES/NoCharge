@@ -849,7 +849,6 @@ try {
   }
   for (const entry of printableEntries) {
     const canonicalUrl = `https://nocharge.net/printables/${entry.slug}/`;
-    assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists printable ${entry.slug}`);
     assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists printable ${entry.slug}`);
   }
   for (const guide of registry.getPublishedBySection('guides').filter((entry) => entry.kind === 'guide' && entry.category === 'Printable guides')) {

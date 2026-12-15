@@ -222,7 +222,6 @@ try {
     `## Tools\n\n${entryLines('tools')}`,
     `## Guides\n\n${entryLines('guides')}`,
     `## Printables topics\n\n${topicLines}`,
-    `## Printable activities\n\n${entryLines('printables')}`,
     '## More\n\n- [Full reference](https://nocharge.net/llms-full.txt): Extended product and platform details.\n- [Printables](https://nocharge.net/printables/): Browse printable activities.\n- [Privacy](https://nocharge.net/privacy/): Local storage, advertising and analytics information.',
   ].join('\n\n') + '\n';
   await writeFile(path.join(dist, 'llms.txt'), llms, 'utf8');
