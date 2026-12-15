@@ -1177,10 +1177,10 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
         if (activity !== undefined && !isPaperActivity(activity)) issue('invalid-content', 'invalid authored paper activity layout.');
         if (logicGroups !== undefined && (!Array.isArray(logicGroups) || logicGroups.length !== 3
           || logicGroups.some(group => !group || !nonEmptyString(group.label) || !Array.isArray(group.members)
-            || ![3, 4].includes(group.members.length) || group.members.length !== logicGroups[0]?.members?.length
+            || ![3, 4, 5].includes(group.members.length) || group.members.length !== logicGroups[0]?.members?.length
             || group.members.some((member: unknown) => !nonEmptyString(member)) || new Set(group.members).size !== group.members.length)
           || new Set(logicGroups.map(group => group.label)).size !== 3)) {
-          issue('invalid-content', 'logic grids require three uniquely labeled groups of three or four distinct members.');
+          issue('invalid-content', 'logic grids require three uniquely labeled groups of three, four or five distinct members.');
         }
         if (passage !== undefined && !nonEmptyString(passage)) issue('invalid-content', 'worksheet passage must be non-empty.');
         if (example !== undefined && !nonEmptyString(example)) issue('invalid-content', 'worksheet example must be non-empty.');

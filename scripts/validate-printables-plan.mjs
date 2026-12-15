@@ -48,4 +48,4 @@ if (process.argv.includes('--write-docs')) {
   for (const e of plan.existingContentMap) md += `| ${e.canonicalPath} | ${e.targetCategoryId ?? 'Outside non-coloring rollout'} | ${e.decision} |\n`;
   writeFileSync(new URL('../docs/printables/ACTIVITY-BRIEFS.md', import.meta.url), md);
 }
-console.log('Printables plan valid: 6 collections, 60 leaves, 10 teacher leaves, 1200 slots, 62 reused + 1138 original slots (265 implemented); 63 legacy URLs preserved.');
+console.log(`Printables plan valid: 6 collections, 60 leaves, 1200 slots, 62 reused + 1138 original slots (${plan.implementedNewActivities} implemented); 63 legacy URLs preserved.`);

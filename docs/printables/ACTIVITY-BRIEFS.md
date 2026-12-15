@@ -748,100 +748,100 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-11 — Logic Grid Puzzles: Four parcels and destinations
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-parcels-and-destinations/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four parcels and destinations
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-12 — Logic Grid Puzzles: Four games and players
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-games-and-players/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four games and players
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-13 — Logic Grid Puzzles: Four workshops and times
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-workshops-and-times/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four workshops and times
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-14 — Logic Grid Puzzles: Four shops and opening order
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-shops-and-opening-order/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four shops and opening order
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-15 — Logic Grid Puzzles: Four boats and docks
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-boats-and-docks/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four boats and docks
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-16 — Logic Grid Puzzles: Five volunteers and jobs
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-volunteers-and-jobs/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five volunteers and jobs
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-17 — Logic Grid Puzzles: Five rooms and exhibits
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-rooms-and-exhibits/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five rooms and exhibits
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-18 — Logic Grid Puzzles: Five trains and platforms
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-trains-and-platforms/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five trains and platforms
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-19 — Logic Grid Puzzles: Five teams and colors named in text
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-teams-and-colors-named-in-text/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five teams and colors named in text
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-20 — Logic Grid Puzzles: Five visitors and arrival order
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-visitors-and-arrival-order/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five visitors and arrival order
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.

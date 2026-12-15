@@ -1089,11 +1089,11 @@
           "slug": "logic-grids-four-parcels-and-destinations",
           "canonicalPath": "/printables/logic-grids-four-parcels-and-destinations/",
           "action": "create-original",
-          "brief": "Four parcels and destinations",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-12",
@@ -1101,11 +1101,11 @@
           "slug": "logic-grids-four-games-and-players",
           "canonicalPath": "/printables/logic-grids-four-games-and-players/",
           "action": "create-original",
-          "brief": "Four games and players",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-13",
@@ -1113,11 +1113,11 @@
           "slug": "logic-grids-four-workshops-and-times",
           "canonicalPath": "/printables/logic-grids-four-workshops-and-times/",
           "action": "create-original",
-          "brief": "Four workshops and times",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-14",
@@ -1125,11 +1125,11 @@
           "slug": "logic-grids-four-shops-and-opening-order",
           "canonicalPath": "/printables/logic-grids-four-shops-and-opening-order/",
           "action": "create-original",
-          "brief": "Four shops and opening order",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-15",
@@ -1137,11 +1137,11 @@
           "slug": "logic-grids-four-boats-and-docks",
           "canonicalPath": "/printables/logic-grids-four-boats-and-docks/",
           "action": "create-original",
-          "brief": "Four boats and docks",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-16",
@@ -1149,11 +1149,11 @@
           "slug": "logic-grids-five-volunteers-and-jobs",
           "canonicalPath": "/printables/logic-grids-five-volunteers-and-jobs/",
           "action": "create-original",
-          "brief": "Five volunteers and jobs",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-17",
@@ -1161,11 +1161,11 @@
           "slug": "logic-grids-five-rooms-and-exhibits",
           "canonicalPath": "/printables/logic-grids-five-rooms-and-exhibits/",
           "action": "create-original",
-          "brief": "Five rooms and exhibits",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-18",
@@ -1173,11 +1173,11 @@
           "slug": "logic-grids-five-trains-and-platforms",
           "canonicalPath": "/printables/logic-grids-five-trains-and-platforms/",
           "action": "create-original",
-          "brief": "Five trains and platforms",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-19",
@@ -1185,11 +1185,11 @@
           "slug": "logic-grids-five-teams-and-colors-named-in-text",
           "canonicalPath": "/printables/logic-grids-five-teams-and-colors-named-in-text/",
           "action": "create-original",
-          "brief": "Five teams and colors named in text",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P04-20",
@@ -1197,11 +1197,11 @@
           "slug": "logic-grids-five-visitors-and-arrival-order",
           "canonicalPath": "/printables/logic-grids-five-visitors-and-arrival-order/",
           "action": "create-original",
-          "brief": "Five visitors and arrival order",
+          "brief": "Original logic-grid worksheet with a unique independently checked solution and a separate answer key.",
           "format": "deduction matrix",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -16795,6 +16795,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 191,
-  "remainingNewActivities": 947
+  "implementedNewActivities": 201,
+  "remainingNewActivities": 937
 }
