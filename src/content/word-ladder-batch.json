@@ -1,0 +1,238 @@
+[
+  {
+    "slotId": "W03-03",
+    "slug": "word-ladders-three-letter-four-step-chain",
+    "title": "Word Ladders: Three-letter four-step chain",
+    "summary": "A 3-letter word ladder from CAT to DIG with 4 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "CAT",
+      "COT",
+      "DOT",
+      "DOG",
+      "DIG"
+    ],
+    "clues": [
+      "Start: CAT — a small feline.",
+      "Rung 2: a narrow bed; change exactly one letter.",
+      "Rung 3: a small round mark; change exactly one letter.",
+      "Rung 4: a barking pet; change exactly one letter.",
+      "Rung 5: make a hole in the ground; change exactly one letter."
+    ],
+    "changedPositions": [
+      2,
+      1,
+      3,
+      2
+    ]
+  },
+  {
+    "slotId": "W03-04",
+    "slug": "word-ladders-three-letter-vowel-changes",
+    "title": "Word Ladders: Three-letter vowel changes",
+    "summary": "A 3-letter word ladder from PIN to PAN with 2 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "PIN",
+      "PEN",
+      "PAN"
+    ],
+    "clues": [
+      "Start: PIN — a small pointed fastener.",
+      "Rung 2: an ink writing tool; change exactly one letter.",
+      "Rung 3: a shallow cooking vessel; change exactly one letter."
+    ],
+    "changedPositions": [
+      2,
+      2
+    ]
+  },
+  {
+    "slotId": "W03-05",
+    "slug": "word-ladders-three-letter-consonant-changes",
+    "title": "Word Ladders: Three-letter consonant changes",
+    "summary": "A 3-letter word ladder from CAT to TAG with 3 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "CAT",
+      "BAT",
+      "BAG",
+      "TAG"
+    ],
+    "clues": [
+      "Start: CAT — a small feline.",
+      "Rung 2: a flying mammal; change exactly one letter.",
+      "Rung 3: a container with handles; change exactly one letter.",
+      "Rung 4: a label attached to an item; change exactly one letter."
+    ],
+    "changedPositions": [
+      1,
+      3,
+      1
+    ]
+  },
+  {
+    "slotId": "W03-06",
+    "slug": "word-ladders-three-letter-clue-supported-chain",
+    "title": "Word Ladders: Three-letter clue-supported chain",
+    "summary": "A 3-letter word ladder from SUN to FIN with 3 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "SUN",
+      "FUN",
+      "FAN",
+      "FIN"
+    ],
+    "clues": [
+      "Start: SUN — the star that lights Earth.",
+      "Rung 2: enjoyment; change exactly one letter.",
+      "Rung 3: a device that moves air; change exactly one letter.",
+      "Rung 4: a fish’s swimming appendage; change exactly one letter."
+    ],
+    "changedPositions": [
+      1,
+      2,
+      2
+    ]
+  },
+  {
+    "slotId": "W03-07",
+    "slug": "word-ladders-four-letter-two-step-chain",
+    "title": "Word Ladders: Four-letter two-step chain",
+    "summary": "A 4-letter word ladder from COLD to CARD with 2 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "COLD",
+      "CORD",
+      "CARD"
+    ],
+    "clues": [
+      "Start: COLD — not warm.",
+      "Rung 2: a length of rope or string; change exactly one letter.",
+      "Rung 3: a stiff piece of paper used for a greeting; change exactly one letter."
+    ],
+    "changedPositions": [
+      3,
+      2
+    ]
+  },
+  {
+    "slotId": "W03-08",
+    "slug": "word-ladders-four-letter-three-step-chain",
+    "title": "Word Ladders: Four-letter three-step chain",
+    "summary": "A 4-letter word ladder from COLD to WARD with 3 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "COLD",
+      "CORD",
+      "CARD",
+      "WARD"
+    ],
+    "clues": [
+      "Start: COLD — not warm.",
+      "Rung 2: a length of rope or string; change exactly one letter.",
+      "Rung 3: a stiff piece of paper used for a greeting; change exactly one letter.",
+      "Rung 4: a hospital division; change exactly one letter."
+    ],
+    "changedPositions": [
+      3,
+      2,
+      1
+    ]
+  },
+  {
+    "slotId": "W03-09",
+    "slug": "word-ladders-four-letter-four-step-chain",
+    "title": "Word Ladders: Four-letter four-step chain",
+    "summary": "A 4-letter word ladder from SAME to DICE with 4 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "SAME",
+      "LAME",
+      "LIME",
+      "LICE",
+      "DICE"
+    ],
+    "clues": [
+      "Start: SAME — identical.",
+      "Rung 2: unable to walk normally; change exactly one letter.",
+      "Rung 3: a green citrus fruit; change exactly one letter.",
+      "Rung 4: plural of louse; change exactly one letter.",
+      "Rung 5: small numbered cubes used in games; change exactly one letter."
+    ],
+    "changedPositions": [
+      1,
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "slotId": "W03-10",
+    "slug": "word-ladders-four-letter-five-step-chain",
+    "title": "Word Ladders: Four-letter five-step chain",
+    "summary": "A 4-letter word ladder from LEAD to FORM with 5 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "LEAD",
+      "LOAD",
+      "LOAF",
+      "LOAM",
+      "FOAM",
+      "FORM"
+    ],
+    "clues": [
+      "Start: LEAD — a metal with chemical symbol Pb.",
+      "Rung 2: a carried burden; change exactly one letter.",
+      "Rung 3: a baked unit of bread; change exactly one letter.",
+      "Rung 4: rich soil used for growing plants; change exactly one letter.",
+      "Rung 5: a mass of small bubbles; change exactly one letter.",
+      "Rung 6: a document with spaces to fill in; change exactly one letter."
+    ],
+    "changedPositions": [
+      2,
+      4,
+      4,
+      1,
+      3
+    ]
+  },
+  {
+    "slotId": "W03-11",
+    "slug": "word-ladders-four-letter-vowel-bridge",
+    "title": "Word Ladders: Four-letter vowel bridge",
+    "summary": "A 4-letter word ladder from TONE to CUBE with 3 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "TONE",
+      "TUNE",
+      "TUBE",
+      "CUBE"
+    ],
+    "clues": [
+      "Start: TONE — a musical sound of a particular pitch.",
+      "Rung 2: a melody; change exactly one letter.",
+      "Rung 3: a hollow cylinder; change exactly one letter.",
+      "Rung 4: a solid with six square faces; change exactly one letter."
+    ],
+    "changedPositions": [
+      2,
+      3,
+      1
+    ]
+  },
+  {
+    "slotId": "W03-12",
+    "slug": "word-ladders-four-letter-consonant-bridge",
+    "title": "Word Ladders: Four-letter consonant bridge",
+    "summary": "A 4-letter word ladder from HEAD to SEAT with 3 one-letter changes and meaning clues. Check the completed chain on a separate answer key.",
+    "chain": [
+      "HEAD",
+      "HEAL",
+      "SEAL",
+      "SEAT"
+    ],
+    "clues": [
+      "Start: HEAD — the part of the body above the neck.",
+      "Rung 2: recover from an injury; change exactly one letter.",
+      "Rung 3: a marine mammal with flippers; change exactly one letter.",
+      "Rung 4: a place to sit; change exactly one letter."
+    ],
+    "changedPositions": [
+      4,
+      1,
+      4
+    ]
+  }
+]

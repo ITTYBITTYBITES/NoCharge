@@ -2525,7 +2525,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-03 — Word Ladders: Three-letter four-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-four-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter four-step chain
@@ -2535,7 +2535,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-04 — Word Ladders: Three-letter vowel changes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-vowel-changes/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter vowel changes
@@ -2545,7 +2545,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-05 — Word Ladders: Three-letter consonant changes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-consonant-changes/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter consonant changes
@@ -2555,7 +2555,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-06 — Word Ladders: Three-letter clue-supported chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-clue-supported-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter clue-supported chain
@@ -2565,7 +2565,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-07 — Word Ladders: Four-letter two-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-two-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter two-step chain
@@ -2575,7 +2575,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-08 — Word Ladders: Four-letter three-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-three-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter three-step chain
@@ -2585,7 +2585,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-09 — Word Ladders: Four-letter four-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-four-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter four-step chain
@@ -2595,7 +2595,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-10 — Word Ladders: Four-letter five-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-five-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter five-step chain
@@ -2605,7 +2605,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-11 — Word Ladders: Four-letter vowel bridge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-vowel-bridge/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter vowel bridge
@@ -2615,7 +2615,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-12 — Word Ladders: Four-letter consonant bridge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-consonant-bridge/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter consonant bridge

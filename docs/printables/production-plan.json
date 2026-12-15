@@ -3394,7 +3394,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-04",
@@ -3406,7 +3406,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-05",
@@ -3418,7 +3418,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-06",
@@ -3430,7 +3430,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-07",
@@ -3442,7 +3442,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-08",
@@ -3454,7 +3454,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-09",
@@ -3466,7 +3466,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-10",
@@ -3478,7 +3478,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-11",
@@ -3490,7 +3490,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-12",
@@ -3502,7 +3502,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-13",
@@ -16795,6 +16795,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 201,
-  "remainingNewActivities": 937
+  "implementedNewActivities": 211,
+  "remainingNewActivities": 927
 }

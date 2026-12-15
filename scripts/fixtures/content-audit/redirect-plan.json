@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 412,
+    "publishedDetailRoutes": 422,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
       "guides": 12,
-      "printables": 338
+      "printables": 348
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -93,6 +93,16 @@
       "game-night-kit"
     ],
     "publishedPrintableSlugs": [
+      "word-ladders-three-letter-four-step-chain",
+      "word-ladders-three-letter-vowel-changes",
+      "word-ladders-three-letter-consonant-changes",
+      "word-ladders-three-letter-clue-supported-chain",
+      "word-ladders-four-letter-two-step-chain",
+      "word-ladders-four-letter-three-step-chain",
+      "word-ladders-four-letter-four-step-chain",
+      "word-ladders-four-letter-five-step-chain",
+      "word-ladders-four-letter-vowel-bridge",
+      "word-ladders-four-letter-consonant-bridge",
       "logic-grids-four-parcels-and-destinations",
       "logic-grids-four-games-and-players",
       "logic-grids-four-workshops-and-times",
@@ -441,8 +451,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 788,
-    "canonicalSitemapUrls": 762,
+    "prerenderedPages": 798,
+    "canonicalSitemapUrls": 772,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

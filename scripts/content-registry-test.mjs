@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 811, 'sitemap retains existing routes and adds all populated printable topics');
+  assert.equal(sitemapPaths.length, 821, 'sitemap retains existing routes and adds all populated printable topics');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
@@ -736,8 +736,8 @@ try {
   const printableDiscovery = await vite.ssrLoadModule('/src/content/printableDiscovery.ts');
   const printableCategories = printableDiscovery.getPrintableCategories();
   const printableEntries = registry.getPublishedBySection('printables');
-  assert.equal(printableEntries.length, 338, 'Existing sheets retained alongside 74 new activities');
-  const expectedPrintableCounts = { 'Art & Design': 22, 'Learning & Practice': 200, 'Planning & Logs': 28, 'Puzzles & Logic': 44, 'Tabletop & Game Night': 22, 'Words & Language': 22 };
+  assert.equal(printableEntries.length, 348, 'Existing sheets retained alongside 74 new activities');
+  const expectedPrintableCounts = { 'Art & Design': 22, 'Learning & Practice': 200, 'Planning & Logs': 28, 'Puzzles & Logic': 44, 'Tabletop & Game Night': 22, 'Words & Language': 32 };
   for (const category of printableCategories) assert.equal(category.entries.length, expectedPrintableCounts[category.name], `${category.name} matches the published printable inventory`);
   const printablesHubHtml = htmlEntities(prerenderedHtml.get('/printables/'));
   assert.equal(printableCategories.length, 6, 'six published category routes are derived from the printable registry');
