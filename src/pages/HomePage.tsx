@@ -76,7 +76,7 @@ export function HomePage() {
             <a className="button button--primary" href="#destinations">Explore the site <ArrowIcon /></a>
             <TextLink to="/about/">What is NoCharge?</TextLink>
           </div>
-          <div className="home-hero__note"><span className="note-line" />No account, download, or backend is needed for the starter tools, games, and printables.</div>
+          <div className="home-hero__note"><span className="note-line" />Play free browser games without an account or download. Supported saves stay in this browser; tools run locally and printable sheets are free.</div>
         </div>
         <HeroArtwork />
       </section>

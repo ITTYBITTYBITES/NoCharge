@@ -88,7 +88,6 @@
 .experience-stage[data-immersive="on"] .experience-stage__advertising { flex: 0 0 auto; background: var(--paper); }
 .experience-stage[data-immersive="on"] .experience-stage__advertising .ad-slot { margin-block: 40px 0; }
 .experience-stage__advertising:has(.ad-slot[data-ad-status="inactive"]) { display: none; }
-.experience-stage__advertising:has(.ad-slot[data-ad-status="active"]:not([data-ad-unit])) { height: 0; padding-block: 0; overflow: hidden; }
 /* Short landscape fallback: do not squeeze the board under chrome + banner.
    Reserve the banner rail and scroll only the game, never hide the banner
    below a fixed-height game or scale the creative. */
@@ -151,7 +150,7 @@
     margin-block: 0;
     padding: 4px 8px;
     gap: 2px;
-    min-height: 0;
+    min-height: 76px; /* 50px creative + label, gap, padding and border */
   }
 }
 

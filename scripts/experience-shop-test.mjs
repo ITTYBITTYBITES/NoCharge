@@ -295,9 +295,9 @@ try {
   assert.ok(barnRoadApplication && barnRoadVideoGame && barnRoadFaq, 'Barn Road Chronicles has WebApplication, VideoGame, and FAQ structured data for the local HTML5 build');
   assert.equal(barnRoadApplication.url, 'https://nocharge.net/experiences/barn-road-chronicles/', 'BRC schema points to its actual local playable route');
   assert.deepEqual(barnRoadApplication.sameAs, ['https://ittybittybites.itch.io/barn-road-chronicles-act-1/'], 'BRC structured data includes only the verified optional itch.io destination');
-  assert.equal(barnRoadApplication.operatingSystem, 'Web browser', 'BRC structured data describes browser delivery');
+  assert.equal(barnRoadApplication.operatingSystem, 'Any (Web Browser)', 'BRC structured data describes browser delivery');
   assert.equal(barnRoadApplication.publisher.name, 'ITTYBITTYBITES', 'BRC structured data identifies the game publisher');
-  assert.ok(!('offers' in barnRoadApplication) && !('aggregateRating' in barnRoadApplication) && !('isAccessibleForFree' in barnRoadApplication), 'BRC schema invents no pricing, rating, or free-access claim');
+  assert.ok(!('offers' in barnRoadApplication) && !('aggregateRating' in barnRoadApplication) && barnRoadApplication.isAccessibleForFree === true, 'BRC schema describes free browser play without inventing offers or ratings');
 
   const gameAssetPaths = [
     'assets/scenes/barn-gate.jpg', 'assets/scenes/outer-barn.jpg', 'assets/scenes/zen-chamber.jpg',
