@@ -35,7 +35,8 @@ try {
         assert.equal(pin.searchParams.get('url'), `https://nocharge.net${path}`);
       }
       await share.getByRole('button', { name: 'Copy Link' }).click();
-      assert.equal(await share.getByRole('button', { name: 'Copied' }).count(), 1);
+      await share.getByRole('button', { name: 'Copied', exact: true }).waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), `https://nocharge.net${path}`);
       await page.keyboard.press('Escape');
       assert.equal(await share.getByRole('button', { name: 'Share', exact: true }).getAttribute('aria-expanded'), 'false');
     }
