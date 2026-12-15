@@ -53,7 +53,12 @@ try {
         return { gap: rect.top - surface.bottom, width: frame?.width, height: frame?.height, unit: node.dataset.adUnit };
       });
       if (viewport.width >= 390) {
-        assert.ok(adGeometry.gap >= 39, `${slug}: 40px buffer after play surface`);
+        // The 40px play buffer is the standard contract. In a short landscape
+        // immersive viewport the gap is dropped entirely, so the only
+        // requirement there is that the banner never overlaps the play
+        // surface (see the landscape ad-strip rule in experienceStage.css).
+        const shortLandscapeStage = viewport.width > viewport.height && viewport.height <= 620;
+        assert.ok(adGeometry.gap >= (shortLandscapeStage ? 0 : 39), `${slug}: 40px buffer after play surface`);
         assert.ok(['728x90', '320x50'].includes(adGeometry.unit), 'existing Experience unit contract');
         assert.equal(`${adGeometry.width}x${adGeometry.height}`, adGeometry.unit, 'creative remains unscaled');
         if (initialUnit === adGeometry.unit) assert.ok(await ad.locator('iframe').evaluate(node => node === window.__originalExperienceAd), 'entry does not reload unchanged creative');

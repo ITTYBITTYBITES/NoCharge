@@ -119,12 +119,12 @@ export function ExperienceStage({ title, slug, preview = false, children }: Prop
     }
     setHelp(false); setActive(false);
   };
-  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} data-preview={!active && preview ? 'true' : undefined} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined} data-game-stage={slug === 'barn-road-chronicles' ? slug : undefined} data-game-fullscreen={slug === 'barn-road-chronicles' ? active ? 'fallback' : 'off' : undefined}>
+  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} data-preview={!active && preview ? 'true' : undefined} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined}>
     <div className="experience-stage__toolbar">
       <strong>{title}</strong>
       <div className="experience-stage__actions">
-        {!active ? <button ref={enter} data-game-fullscreen-toggle={slug === 'barn-road-chronicles' ? true : undefined} aria-pressed={false} type="button" className="button button--primary" onClick={() => { setNotice(false); setActive(true); }}>{t('experience.stage.enter')}</button>
-          : <button ref={exit} data-game-fullscreen-toggle={slug === 'barn-road-chronicles' ? true : undefined} aria-pressed={true} type="button" className="button button--secondary" onClick={() => void leave()}>{t('experience.stage.exit')}</button>}
+        {!active ? <button ref={enter} aria-pressed={false} type="button" className="button experience-stage__play-cta" onClick={() => { setNotice(false); setActive(true); }}>{t('experience.stage.enter')}</button>
+          : <button ref={exit} aria-pressed={true} type="button" className="button button--secondary" onClick={() => void leave()}>{t('experience.stage.exit')}</button>}
         {active && supported && <button type="button" className="button button--secondary" aria-pressed={native} onClick={async () => {
           try {
             if (document.fullscreenElement === stage.current) await document.exitFullscreen();
