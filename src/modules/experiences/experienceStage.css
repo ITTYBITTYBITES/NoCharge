@@ -81,14 +81,18 @@
 .experience-stage[data-immersive="on"] .experience-stage__toolbar { position: sticky; top: 0; z-index: 60; }
 .experience-stage:fullscreen { width: 100dvw; height: 100dvh; }
 
-/* Browser chrome leaves too little height for the wide phone arrangement.
-   Keep the compact layout until the user explicitly enters native fullscreen.
-   Never rotate/transform the DOM: saves, pointer coordinates and ads stay live. */
+/* The inert menu preview keeps a compact, centered column in short landscape
+   (it is a portrait-shaped menu). The live game, however, uses the full width
+   of the landscape viewport: confining it to 420px left a small square of
+   cards in a wide screen. The board's own container-query card sizing keeps
+   the foundations rail and tableau inside the short height, so the wide
+   arrangement fits without native fullscreen. Never rotate/transform the
+   DOM: saves, pointer coordinates and ads stay live. */
 @media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
-  .experience-stage:not(:fullscreen) .experience-stage__surface {
+  .experience-stage[data-immersive="off"]:not(:fullscreen) .experience-stage__surface {
     width: min(100%, 420px); margin-inline: auto;
   }
-  .experience-stage:not(:fullscreen) .shattered-foil-root .app-frame {
+  .experience-stage[data-immersive="off"]:not(:fullscreen) .shattered-foil-root .app-frame {
     max-width: 420px;
   }
 }

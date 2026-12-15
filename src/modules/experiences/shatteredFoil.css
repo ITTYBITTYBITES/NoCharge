@@ -1763,10 +1763,13 @@
    ------------------------------------------------------------------------- */
 .experience-stage[data-immersive="on"] .shattered-foil-root .board-area {
   container-type: size;
-  /* One variable per column count so ten-column Spider never overflows. */
-  --sf-card-w: clamp(30px, min(11cqw, 22cqh), 92px);
-  --sf-card-w-spider: clamp(20px, min(7.4cqw, 22cqh), 62px);
-  --sf-card-w-freecell: clamp(25px, min(9.2cqw, 22cqh), 78px);
+  /* One variable per column count so ten-column Spider never overflows. The
+     height cap tracks the board's height, so on the full-width landscape
+     board the cards grow to fill the width while the foundations rail and
+     the first tableau row stay inside the short board. */
+  --sf-card-w: clamp(30px, min(11cqw, 28cqh), 92px);
+  --sf-card-w-spider: clamp(20px, min(7.4cqw, 28cqh), 62px);
+  --sf-card-w-freecell: clamp(25px, min(9.2cqw, 28cqh), 78px);
 }
 
 @media (orientation: landscape) and (max-height: 620px) {
