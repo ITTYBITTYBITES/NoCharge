@@ -1227,6 +1227,25 @@
         font-size: 11px;
       }
 
+      /* The HUD row must never push the last icon past the frame edge in a
+         short landscape: the center pill yields space with an ellipsis, the
+         mode chip drops away, and the icon strip scrolls inside its own
+         right-hand box instead of overflowing the frame. */
+      .experience-stage[data-immersive="on"] .shattered-foil-root .game-hud { gap: 6px; }
+      .experience-stage[data-immersive="on"] .shattered-foil-root .hud-center-pill {
+        min-width: 0;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .experience-stage[data-immersive="on"] .shattered-foil-root .hud-mode-chip { display: none; }
+      .experience-stage[data-immersive="on"] .shattered-foil-root .hud-action-icons {
+        flex-shrink: 1;
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .experience-stage[data-immersive="on"] .shattered-foil-root .hud-action-icons::-webkit-scrollbar { display: none; }
+
       .experience-stage[data-immersive="on"] .shattered-foil-root .board-area {
         container-type: size;
         flex-direction: row;
