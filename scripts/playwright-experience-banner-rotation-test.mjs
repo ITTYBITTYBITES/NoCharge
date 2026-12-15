@@ -56,6 +56,8 @@ try {
         const top = document.querySelector('.shattered-foil-root .top-grid-row');
         const rail = document.querySelector('[data-experience-banner-strip]');
         const boardRect = board.getBoundingClientRect();
+        const hudIcons = document.querySelector('.shattered-foil-root .hud-action-icons');
+        const frame = document.querySelector('.shattered-foil-root .app-frame');
         const columns = [...document.querySelectorAll('.shattered-foil-root .tableau-col')];
         return {
           viewportHeight: innerHeight,
@@ -67,6 +69,8 @@ try {
           outerColumnOverflow: Math.round(Math.max(...columns.map(column => column.getBoundingClientRect().right)) - boardRect.right),
           topRowInsideBoard: top.getBoundingClientRect().bottom <= boardRect.bottom + 1,
           railHeight: Math.round(rail.getBoundingClientRect().height),
+          hudIconsRight: Math.round(hudIcons.getBoundingClientRect().right),
+          frameRight: Math.round(frame.getBoundingClientRect().right),
           boardHeight: Math.round(boardRect.height),
           cardWidth: Math.round(document.querySelector('.game-card').getBoundingClientRect().width),
           adUnit: [...document.querySelectorAll('[data-ad-slot]')].map(slot => slot.dataset.adUnit || null),
@@ -83,6 +87,7 @@ try {
       assert.ok(fit.boardHeight >= Math.round(fit.viewportHeight * 0.35), 'the board keeps most of the playable height');
       assert.ok(fit.surfaceWidth > 420, 'the live board uses the full landscape width without native fullscreen');
       assert.ok(fit.surfaceWidth >= fit.viewportWidth - 48, 'the board fills the landscape viewport width');
+      assert.ok(fit.hudIconsRight <= fit.frameRight + 1, 'the HUD icon strip stays inside the frame');
     }
     const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
     if (await native.count()) {
