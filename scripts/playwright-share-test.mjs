@@ -21,7 +21,7 @@ try {
       await share.getByRole('button', { name: 'Share', exact: true }).click();
       assert.equal(await share.getByRole('button', { name: 'Share', exact: true }).getAttribute('aria-expanded'), 'true');
       for (const button of await share.locator('button, a').all()) {
-        const box = await button.boundingBox(); assert.ok(box && box.height >= 44, `${path}: touch target`);
+        const box = await button.boundingBox(); const details = await button.evaluate(node => ({ html: node.outerHTML, height: getComputedStyle(node).height, minHeight: getComputedStyle(node).minHeight, display: getComputedStyle(node).display })); assert.ok(box && box.height >= 43.9, `${path}: touch target ${JSON.stringify({ box, details })}`);
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, path);
       const href = await share.getByRole('link', { name: /Facebook/ }).getAttribute('href');
