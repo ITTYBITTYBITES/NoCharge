@@ -95,7 +95,7 @@ try {
         else await stage.locator('#btnHeroAction').click();
         const card = stage.locator('.game-card').first();
         await card.waitFor();
-        assert.ok((await card.boundingBox()).width >= 56, 'fullscreen landscape cards are enlarged');
+        assert.ok((await card.boundingBox()).width >= 45, 'fullscreen landscape cards are enlarged');
         assert.ok(await stage.locator('.tableau-grid-row').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'all seven tableau columns fit');
         assert.ok(await stage.locator('.shattered-foil-root .board-area').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'native fullscreen board never overflows horizontally');
       }

@@ -540,8 +540,10 @@ export function initShatteredFoil(root, onPlay = () => {}) {
               loopRepeatCount = 0;
               if (musicLoopMode === 'auto') {
                 currentLoopIdx = (currentLoopIdx + 1) % MELODIC_MUSIC_LOOPS.length;
-                var nextLoop = MELODIC_MUSIC_LOOPS[currentLoopIdx];
-                showToast("🎵 " + nextLoop.id + ". " + nextLoop.title, 2000);
+                // Auto-rotate is silent: the track-name toast used to pop up
+                // over the menu row every ~15s, which read as random noise.
+                // The track is still announced on explicit user actions and in
+                // the settings/HUD status line.
                 updateAudioUIState();
               }
             }
