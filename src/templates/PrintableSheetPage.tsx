@@ -1,3 +1,4 @@
+import { ShareControl } from '../components/ShareControl';
 import { PrintableActivityLayout } from '../components/PrintableActivityLayout';
 import { PrintableClockModel } from '../components/PrintableClockModel';
 import { useEffect, useState } from 'react';
@@ -705,6 +706,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
           breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: entry.category, href: getPrintableCategoryPath(entry.category) }, ...(topic ? [{ label: topic.name, href: getPrintableTopicPath(topic.slug) }] : []), { label: entry.title }]}
           status={false}
         />
+        <ShareControl title={entry.title} text={entry.summary} url={`https://nocharge.net/printables/${entry.slug}/`} image="https://nocharge.net/og-nocharge.png" pinterest />
         <div className="printable-page__metadata"><span>Free browser printable</span><span aria-hidden="true">·</span><span>US Letter and A4</span><span aria-hidden="true">·</span><span>Portrait</span></div>
       </div>
 

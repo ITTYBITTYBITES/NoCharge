@@ -16,7 +16,7 @@
     "test:spatial-puzzles-browser": "node scripts/playwright-spatial-puzzles-test.mjs",
     "test:spatial-puzzles": "node scripts/spatial-puzzles-test.mjs",
     "test:calendar": "node scripts/holiday-calendar-test.mjs",
-    "test:content": "npm run test:arcade-batch-one && npm run test:empty-category-printables && npm run test:arcade-audit && npm run test:logic-printables && npm run test:home-discovery && npm run test:printables-search && npm run test:spatial-puzzles && npm run test:printables-plan && npm run test:teacher-printables && npm run test:game-night-kit && npm run test:arcade-daily && npm run test:arcade-progression && npm run test:discovery-catalog && node scripts/deployment-freshness-test.mjs && node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && node scripts/i18n-chrome-parity-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs && node scripts/locale-pinning-test.mjs && node scripts/coos-merch-test.mjs && node scripts/profivue-resources-test.mjs && npm run test:bundle",
+    "test:content": "npm run test:arcade-batch-one && npm run test:empty-category-printables && npm run test:arcade-audit && npm run test:logic-printables && npm run test:home-discovery && npm run test:printables-search && npm run test:spatial-puzzles && npm run test:printables-plan && npm run test:teacher-printables && npm run test:game-night-kit && npm run test:arcade-daily && npm run test:arcade-progression && npm run test:discovery-catalog && node scripts/deployment-freshness-test.mjs && node scripts/content-registry-test.mjs && node scripts/coos-theater-test.mjs && node scripts/i18n-chrome-parity-test.mjs && npm run test:ads-placement && npm run test:experience-shop && npm run test:edge-headers-unit && node scripts/route-timeout-test.mjs && node scripts/locale-pinning-test.mjs && node scripts/coos-merch-test.mjs && node scripts/profivue-resources-test.mjs && npm run test:bundle && python3 scripts/feed-metadata-test.py",
     "test:assets": "node scripts/asset-registry-test.mjs",
     "test:assets-browser": "node scripts/playwright-asset-test.mjs",
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",
@@ -36,7 +36,7 @@
     "test:printables-pagination-browser": "node scripts/playwright-printables-pagination-test.mjs",
     "test:printable-instruction-browser": "node scripts/playwright-printable-instruction-test.mjs",
     "test:printables-browser": "npm run test:control-readiness-browser && npm run test:printable-instruction-browser && npm run test:printables-pagination-browser && node scripts/playwright-printables-test.mjs && npm run test:teacher-printables-browser && npm run test:logic-printables-browser && npm run test:empty-category-printables-browser && npm run test:paper-contrast-browser",
-    "test:content-browser": "npm run test:arcade-progression-browser && npm run test:arcade-batch-one-browser && npm run test:arcade-audit-browser && npm run test:immersive-browser && node scripts/playwright-deployment-recovery-test.mjs && npm run test:home-discovery-browser && npm run test:spatial-puzzles-browser && node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:arcade-fullscreen-browser && npm run test:ads-placement-browser && npm run test:analytics-browser && npm run test:experience-shop-browser && npm run test:embed-support-browser && npm run test:printables-browser && npm run test:i18n-browser && npm run test:coos-merch-browser && npm run test:website-resources-browser",
+    "test:content-browser": "npm run test:arcade-progression-browser && npm run test:arcade-batch-one-browser && npm run test:arcade-audit-browser && npm run test:immersive-browser && node scripts/playwright-deployment-recovery-test.mjs && npm run test:home-discovery-browser && npm run test:spatial-puzzles-browser && node scripts/playwright-content-test.mjs && npm run test:engine-loading-browser && npm run test:arcade-fullscreen-browser && npm run test:ads-placement-browser && npm run test:analytics-browser && npm run test:experience-shop-browser && npm run test:embed-support-browser && npm run test:printables-browser && npm run test:i18n-browser && npm run test:coos-merch-browser && npm run test:website-resources-browser && npm run test:share-browser",
     "test:playwright": "node scripts/playwright-holiday-test.mjs",
     "test:recent-hubs-browser": "node scripts/playwright-recent-hubs-test.mjs",
     "test:theme-state-browser": "node scripts/playwright-theme-state-test.mjs",
@@ -72,7 +72,8 @@
     "test:arcade-daily-browser": "node scripts/playwright-arcade-daily-test.mjs",
     "test:game-night-kit": "node scripts/game-night-kit-test.mjs",
     "test:arcade-progression": "node scripts/arcade-progression-test.mjs && node scripts/arcade-pacing-test.mjs",
-    "test:arcade-progression-browser": "node scripts/playwright-arcade-progression-test.mjs"
+    "test:arcade-progression-browser": "node scripts/playwright-arcade-progression-test.mjs",
+    "test:share-browser": "node scripts/playwright-share-test.mjs"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
