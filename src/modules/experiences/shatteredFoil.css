@@ -1252,6 +1252,7 @@
         align-items: stretch;
         gap: 8px;
         padding: 6px 10px 5px;
+        min-height: 0;
       }
 
       /* Foundations + waste + stock become a left rail. Cards are sized in
@@ -1281,9 +1282,10 @@
 
       .experience-stage[data-immersive="on"] .shattered-foil-root .tableau-grid-row {
         flex: 1;
-        grid-template-columns: repeat(7, minmax(0, min(12vh, 8.2cqw)));
-        justify-content: center;
+        grid-template-columns: repeat(7, minmax(0, min(12.5vh, 9.4cqw)));
+        justify-content: space-between;
         align-content: start;
+        align-self: stretch;
         max-height: 100%;
         min-height: 0;
         overflow-y: auto;
@@ -1291,11 +1293,13 @@
       }
 
       .experience-stage[data-immersive="on"] .shattered-foil-root .tableau-grid-row.spider-grid {
-        grid-template-columns: repeat(10, minmax(0, min(9.5vh, 6cqw)));
+        grid-template-columns: repeat(10, minmax(0, min(9.5vh, 6.6cqw)));
+        justify-content: space-between;
       }
 
       .experience-stage[data-immersive="on"] .shattered-foil-root .tableau-grid-row.freecell-grid {
-        grid-template-columns: repeat(8, minmax(0, min(11.5vh, 9.6cqw)));
+        grid-template-columns: repeat(8, minmax(0, min(11.5vh, 10cqw)));
+        justify-content: space-between;
       }
 
       .experience-stage:fullscreen .shattered-foil-root .bottom-ad-space {
@@ -1782,9 +1786,10 @@
    the tableau takes the full remaining height, with cards capped in vh so a
    long column cannot overflow the short board (and the rail scrolls instead
    of clipping the waste/stock row off the bottom edge). The banner rail under
-   the stage keeps the 40px play buffer and the unscaled creative; it is sized
-   to the delivered creative instead of reserving a desktop leaderboard slot
-   (that part lives in experienceStage.css, next to the rail it changes).
+   the stage drops the non-landscape 40px play buffer inside this viewport;
+   it keeps the unscaled creative and its label, sized to the delivered
+   creative instead of reserving a desktop leaderboard slot (that part lives
+   in experienceStage.css, next to the rail it changes).
    Layout, saves and pointer coordinates are untouched.
    ------------------------------------------------------------------------- */
 @media (orientation: landscape) and (max-height: 620px) {

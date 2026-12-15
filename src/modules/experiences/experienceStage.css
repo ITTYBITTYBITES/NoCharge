@@ -9,7 +9,7 @@
 .experience-stage[data-immersive="on"] { position: fixed; inset: 0; z-index: 100000; width: 100dvw; height: var(--experience-viewport-height, 100dvh); touch-action: manipulation; border: 0; border-radius: 0; display: flex; flex-direction: column; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); isolation: isolate; overflow: hidden; }
 .experience-stage[data-immersive="on"] .experience-stage__toolbar { flex: 0 0 auto; }
 .experience-stage[data-immersive="on"] .experience-stage__toolbar > strong { display: none; }
-.experience-stage[data-immersive="on"] .experience-stage__surface { flex: 1 1 0; overflow: auto; overscroll-behavior: contain; }
+.experience-stage[data-immersive="on"] .experience-stage__surface { flex: 1 1 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .experience-stage[data-immersive="on"] .experience-source-note { display: none; }
 .experience-stage[data-immersive="on"] .experience-stage__help { max-height: 45%; overflow: auto; flex: 0 0 auto; }
 .experience-stage[data-immersive="on"] .experience-stage__surface > .interactive-module { height: 100%; min-height: 0; margin: 0; padding: 0; }
@@ -33,14 +33,34 @@
    do not expose the standalone-only orientation-lock switch as functional. */
 .experience-stage .shattered-foil-root .settings-row:has(#toggleLandscapeLock) { display: none; }
 /* Opaque shell chrome stays legible above animated canvases and translucent
-   Experience palettes, including hover/focus states in either site theme. */
+   Experience palettes, including hover/focus states in either site theme. The
+   shell is deliberately independent of site .button tokens: the toolbar owns
+   its light-on-dark treatment, so the opaque pill styling wins over the
+   site-wide secondary/primary button tokens in either site theme. */
 .experience-stage .experience-stage__toolbar,
 .experience-stage .experience-stage__help,
 .experience-stage .experience-stage__notice { background: #17212b; color: #fff; }
 .experience-stage .experience-stage__toolbar .button,
 .experience-stage .experience-stage__help .button,
 .experience-stage .experience-stage__toolbar .button:hover:not(:disabled),
-.experience-stage .experience-stage__help .button:hover:not(:disabled) { background: #fff; color: #20252b; border-color: #a0afbd; }
+.experience-stage .experience-stage__toolbar .button:focus-visible,
+.experience-stage .experience-stage__help .button:hover:not(:disabled),
+.experience-stage .experience-stage__help .button:focus-visible {
+  background: #fff;
+  background-color: #fff;
+  color: #20252b;
+  border-color: #a0afbd;
+}
+/* In immersive mode the toolbar is fixed over the live stage; keep its
+   buttons readable even when the game surface bleeds in from behind it.
+   The import order of the toolbar's white-pill treatment must never lose to
+   site tokens in either site theme, so the shell owns its opaque treatment. */
+.experience-stage[data-immersive="on"] .experience-stage__toolbar .button {
+  background: #fff !important;
+  background-color: #fff !important;
+  color: #20252b !important;
+  border-color: #a0afbd !important;
+}
 
 /* Pass 3: keep the existing Experience slot's unit selection and reservation.
    This separate strip does not change any Arcade inline-banner spacing. */
@@ -98,20 +118,47 @@
 }
 
 /* A landscape phone hands the stage a short viewport, and the banner rail is
-   the largest remaining consumer of it. Keep the 40px play buffer and the
-   unscaled creative and its label, but drop the 90px leaderboard reservation
-   so the rail is only as tall as the creative that is delivered. */
+   the largest remaining consumer of it. Drop the non-landscape 40px play
+   buffer (so the rail stays close to the board) and drop the 90px leaderboard
+   reservation, keeping the unscaled creative and its label. */
 @media (orientation: landscape) and (max-height: 620px) {
   .experience-stage[data-immersive="on"] .experience-stage__advertising { padding: 0 6px 2px; }
   /* Size to the delivered creative instead of reserving a desktop slot: the
      reservation (a 90px leaderboard allowance on top of the play buffer) is
-     the largest remaining consumer of a short landscape screen. */
+     the largest remaining consumer of a short landscape screen.
+     The non-landscape 40px gap above the strip is dropped too: it is the one
+     piece of white that sits between the frame and the advertisement. */
   .experience-stage[data-immersive="on"] .experience-stage__advertising .ad-slot {
+    margin-block: 0;
     padding: 4px 8px;
     gap: 2px;
     min-height: 0;
   }
 }
+
+/* Stage-specific treatment for the Play CTA: a dark stage-pill that never
+   borrows the site-wide .button--primary token (which is also used for the
+   big Play-Here links across the site). Keeps the stage's one primary action
+   visually distinct from the white Back/Full-screen/Help controls. */
+.experience-stage .experience-stage__toolbar .button.experience-stage__play-cta {
+  background: #0e1a26;
+  color: #fff;
+  border: 1px solid #0e1a26;
+  border-radius: 12px;
+  min-height: 38px;
+  padding: 0 18px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+.experience-stage .experience-stage__toolbar .button.experience-stage__play-cta:hover {
+  background: #26323f;
+  border-color: #26323f;
+}
+
+/* Play entry keeps Back the only way out; the in-game hero "Play Solitaire"
+   CTA would sit inert right below the toolbar Play button and read as a
+   second Play control, so it never renders in the inert preview state. */
+.experience-stage__surface[data-preview="true"] .btn-hero { display: none; }
 
 /* Explicit Play gate. Keep the session mounted for Back → Play, but never
    expose the live game to pointer, keyboard or assistive tech on the page. */
@@ -121,4 +168,3 @@
 .experience-stage__surface[data-preview="true"] * { pointer-events: none !important; }
 .experience-stage__surface[data-preview="true"] { user-select: none; }
 .experience-stage[data-immersive="off"] .experience-stage__toolbar { padding: 20px; }
-.experience-stage[data-immersive="off"] .experience-stage__toolbar .button--primary { min-width: 120px; }

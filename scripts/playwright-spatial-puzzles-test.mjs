@@ -57,8 +57,9 @@ try{
   await page.goto('http://localhost:4191/experiences/barn-road-chronicles/');
   await page.locator('.brc-native-root #game-viewport').waitFor({ state: 'attached' });
   assert.equal(await page.locator('.brc-native-root').isVisible(), false, 'BRC is gated until Play');
-  const toggle=page.locator('.barn-road-game-stage [data-game-fullscreen-toggle]');await toggle.click();
-  await page.waitForFunction(()=>document.querySelector('.barn-road-game-stage [data-game-fullscreen="fallback"]'));
+  const stage=page.locator('.barn-road-game-stage .experience-stage');
+  const toggle=stage.getByRole('button',{name:'Play',exact:true});await toggle.click();
+  await page.waitForFunction(()=>document.querySelector('.barn-road-game-stage .experience-stage')?.getAttribute('data-immersive')==='on');
   const root=page.locator('.brc-native-root');
   const box=await root.boundingBox();
   const shell=page.locator('.experience-stage');
@@ -93,8 +94,8 @@ try{
   }
   await page.screenshot({path:`.nocharge-review/spatial/brc-expanded-${viewport.width}.png`,fullPage:false});
   await page.keyboard.press('Escape');
-  await page.waitForFunction(()=>document.querySelector('.barn-road-game-stage [data-game-fullscreen-toggle]')?.getAttribute('aria-pressed')==='false');
-  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+  await page.waitForFunction(()=>document.querySelector('.barn-road-game-stage .experience-stage')?.getAttribute('data-immersive')==='off');
+  assert.equal(await stage.getByRole('button',{name:'Play',exact:true}).getAttribute('aria-pressed'),'false');
   assert.equal(await root.locator('#game-viewport').getAttribute('data-view'),'view-exterior');
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  }
