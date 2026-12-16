@@ -31,7 +31,7 @@ function extractPageViews(dataLayerEntries) {
 }
 
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
 
   // 1. Non-EEA/UK/CH visitor (US: America/New_York, en-US)
   {
@@ -56,7 +56,7 @@ try {
       document.addEventListener('securitypolicyviolation', (event) => window.__cspViolations.push(event.violatedDirective));
     });
 
-    await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+    await page.goto(`${origin}/?syntheticSecret=do-not-send#marker`, { waitUntil: 'networkidle' });
     await page.waitForFunction(() => document.querySelector('[data-analytics-toggle="true"]')?.getAttribute('data-analytics-state') === 'accepted');
     assert.equal(await page.locator('[data-consent-banner="true"]').count(), 0, 'US visitor does not see the consent banner on first load');
 
@@ -72,6 +72,13 @@ try {
     const initialViews = extractPageViews(initialDataLayer);
     assert.equal(initialViews.length, 1, 'initial load fires exactly one page_view event (no double counting)');
     assert.equal(initialViews[0].page_path, '/');
+    assert.equal(initialViews[0].page_location, `${origin}/`);
+    assert.equal(initialViews[0].page_referrer, '');
+    assert.ok(!JSON.stringify(initialDataLayer).includes('syntheticSecret'), 'GA commands exclude the initial query marker');
+    await page.evaluate(() => window.dispatchEvent(new ErrorEvent('error', { message: 'private error marker' })));
+    const siteError = (await page.evaluate(() => (window.dataLayer || []).map(args => Array.from(args)))).find(args => args[1] === 'site_error');
+    assert.equal(siteError?.[2].error_category, 'runtime');
+    assert.ok(!JSON.stringify(siteError).includes('private error marker'));
 
     // SPA route navigation must fire exactly one additional page_view with updated destination title
     await page.locator('.primary-nav a[href="/arcade/"]').click();
@@ -104,6 +111,10 @@ try {
     assert.equal(optedOut.disabled, true, 'footer opt-out sets ga-disable flag');
     assert.equal(optedOut.cookies.includes('_ga='), false, 'footer opt-out removes _ga cookies');
 
+    const eventsBeforeDeclinedError = await page.evaluate(() => window.dataLayer.length);
+    await page.evaluate(() => window.dispatchEvent(new ErrorEvent('error', { message: 'declined marker' })));
+    assert.equal(await page.evaluate(() => window.dataLayer.length), eventsBeforeDeclinedError, 'declined errors are not queued');
+
     // Subsequent SPA navigation while opted out must not emit page_view events
     await page.locator('.primary-nav a[href="/tools/"]').click();
     await page.waitForURL(`${origin}/tools/`);
@@ -122,6 +133,7 @@ try {
       localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() - ttl }));
     }, TTL_180_DAYS_MS);
     await page.reload({ waitUntil: 'networkidle' });
+    await page.locator('[data-consent-banner="true"]').waitFor({ state: 'visible' });
     assert.equal(await page.locator('[data-consent-banner="true"]').count(), 1, 'banner reappears once 180-day opt-out window expires');
     assert.equal(gaRequests.length, requestsBeforeReload, 'expired decline still keeps GA4 off until re-accepted');
 

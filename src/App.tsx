@@ -296,14 +296,14 @@ function AnalyticsPageTracker({
 
   useEffect(() => {
     if (!analyticsAccepted) return;
-    const pagePath = `${location.pathname}${location.search}`;
+    const pagePath = location.pathname;
     if (!hasNavigated.current) {
       trackPageView(pagePath, document.title);
       return;
     }
     if (resolvedSeoPath !== location.pathname || !pageSEO) return;
     trackPageView(pagePath, pageSEO.title);
-  }, [analyticsAccepted, location.pathname, location.search, pageSEO, resolvedSeoPath]);
+  }, [analyticsAccepted, location.pathname, pageSEO, resolvedSeoPath]);
 
   return null;
 }

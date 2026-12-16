@@ -14,6 +14,7 @@ try {
     for (const path of ['/arcade/word-loom/', '/experiences/shattered-foil/', '/arcade/daily/', '/guides/game-night-kit/', '/printables/topics/arithmetic-practice/', '/printables/game-night-scorecard/']) {
       const response = await page.goto(`http://localhost:4198${path}${mode === 'auto' ? '?previewEvent=halloween' : ''}`);
       assert.equal(response.status(), 200, path);
+      await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? '')); // Wait for React hydration before clicking the SSR button.
       const socialRequests = [];
       page.on('request', request => { if (/pinterest\.com|facebook\.com|twitter\.com|reddit\.com/.test(request.url())) socialRequests.push(request.url()); });
       const beforeScripts = await page.locator('script[src]').count();
@@ -45,6 +46,7 @@ try {
   const context = await browser.newContext();
   await context.addInitScript(() => { navigator.share = async data => { window.__shared = data; }; });
   const page = await context.newPage(); await page.goto('http://localhost:4198/arcade/word-loom/');
+  await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
   await page.locator('.share-control').getByRole('button', { name: 'Share' }).click();
   assert.equal(await page.evaluate(() => window.__shared.url), 'https://nocharge.net/arcade/word-loom/');
   await context.close();

@@ -1,0 +1,16 @@
+# GA4 diagnostics and release checklist
+
+The existing region-aware analytics preference controls page views and diagnostics. Declined events are discarded, not queued by our wrapper. No user-submitted reports are required. Custom events use only fixed event/category values, an allowlisted route/game, coarse viewport buckets, build ID and sanitized page fields; errors are capped at ten per page lifetime. No error messages, stacks, input, game state, save values, query strings or fragments are passed by this wrapper. The page error listener does not suppress browser errors. React's boundary reports rendering failures and offers a reload without clearing saves; it cannot catch bootstrap, event-handler or asynchronous errors itself.
+
+`game_start` and `game_complete` cover games using the shared Arcade progress runtime, not all experiences or every failure mode. Intermediate rounds and session continuations are not counted as fresh sessions; game endings are deduplicated. Counts are approximate: consent changes mid-game, blockers, offline clients, early startup failures and script load errors can affect them. Counts or a start-without-completion are **not proof** of a stuck game. Error categories also don't prove which component failed, and a single issue can be reported more than once.
+
+## Required property-owner actions before treating GA traffic as query-free
+
+The property settings are not accessible in this repository. In GA4 Admin, Data streams → web stream → Enhanced measurement:
+
+1. Disable **Page changes based on browser history events**. `send_page_view: false` only disables the config page view; enhanced measurement can independently send history page views. See [Google's page view documentation](https://developers.google.com/analytics/devguides/collection/ga4/views).
+2. Disable **Site search** (and any other enhanced/custom measurement that can collect URL parameters or dynamic user data); site search can send `search_term` automatically. Review all tag manager tags, custom definitions, audiences and integrations. See [enhanced measurement](https://support.google.com/analytics/answer/9216061?hl=en).
+3. Review the web stream's data redaction settings, but do not treat best-effort, key-based redaction as a substitute for the preceding controls: [Google data redaction](https://support.google.com/analytics/answer/13544947?hl=en).
+4. With consent both denied and accepted, inspect real browser network requests on initial URLs and SPA navigation containing synthetic query, fragment and referrer markers, including automatic events. Confirm no markers leave for Google, and verify no event is sent while declined. Confirm reacceptance and game start/completion/error behavior. The test stub checks queued commands, not Google's actual collection endpoint or property settings.
+
+Our configuration and manual page views strip query and fragment from page locations and suppress referrers. GA's own automatically collected fields, third-party network processing, dynamically generated page titles and independently configured tags remain separate privacy considerations. Until the owner completes the checklist and verifies network traffic, **do not claim the entire GA integration is query-free**. Retain the existing consent policy and display-ad reservations; analytics diagnostics do not change either.

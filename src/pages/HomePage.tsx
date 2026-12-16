@@ -1,3 +1,4 @@
+import { HomePrintables } from '../components/HomePrintables';
 import { PassPlaySpotlight } from '../components/PassPlaySpotlight';
 import { HomeHighlights } from '../components/HomeDiscovery';
 import { Link } from 'react-router';
@@ -113,6 +114,8 @@ export function HomePage() {
           <p>{group.entries.slice(0, 2).map((entry, index) => <span key={entry.id}>{index > 0 && ' · '}<Link to={`/tools/${entry.slug}/`}>{entry.title}</Link></span>)}</p>
         </div>)}</div>
       </section>
+
+      <HomePrintables />
 
       <section className="home-experiences section-spacing" aria-labelledby="home-experiences-title">
         <SectionHeading id="home-experiences-title" eyebrow="ITTYBITTYBITES Apps &amp; Games" title={`Explore all ${experienceEntries.length} app experiences.`} aside={<TextLink to="/experiences/">View Experiences directory</TextLink>}>

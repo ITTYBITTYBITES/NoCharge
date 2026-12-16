@@ -925,7 +925,7 @@ try {
         await dotsGate.waitFor({ state: 'visible' });
         const dotsSurface = page.locator('.pass-play-surface-wrap > div').first();
         assert.equal(await dotsSurface.evaluate(element => element.inert), true, 'handoff makes the game inert');
-        const nextEdge = dots.locator('button[aria-label="Draw vertical edge row 1, column 1"]');
+        const nextEdge = dots.locator('button[aria-label="Draw vertical edge row 1, column 1"]:visible');
         const beforeBlockedAction = await dots.locator('.phase4c-boxes').innerHTML();
         await nextEdge.evaluate(button => button.click());
         assert.equal(await dots.locator('.phase4c-boxes').innerHTML(), beforeBlockedAction, 'game ignores input before handoff is confirmed');

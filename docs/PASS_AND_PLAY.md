@@ -6,7 +6,7 @@ Pass & Play is local, turn-based play on a shared device. There are no accounts,
 
 After a completed move changes the active player, the default handoff screen blocks game input until the next player chooses **I'm ready · Continue**. It does not interrupt a retained turn, such as a Dots & Boxes box, a Checkers jump sequence or a Mancala extra turn. It is not an ad break. The board is visible beneath the translucent handoff by default; the **Cover the board during handoff** setting makes it opaque. This is a screen cover, not a guarantee of secrecy against someone watching the play or using browser tools. The currently published games have shared boards, not separate hidden player views.
 
-Two optional player names and the handoff and cover settings live in page memory only. They reset on leaving or reloading the page; names are never included in progression storage. Turn off **Pause between turns for handoff** for direct side-by-side turns. The handoff has an accessible dialog, focus containment, a ready button and Escape to continue; Enter and Space activate the focused ready button. Game state remains mounted during handoff.
+The compact Pass & Play bar shows whether handoff is on; open Settings to change it, cover the board, or enter names. Settings are collapsed by default. Two optional player names and the handoff and cover settings live in page memory only. They reset on leaving or reloading the page; names are never included in progression storage. Turn off **Pause between turns for handoff** for direct side-by-side turns. The handoff has an accessible dialog, focus containment, a ready button and Escape to continue; Enter and Space activate the focused ready button. Game state remains mounted during handoff.
 
 ## Orientation and fullscreen
 
