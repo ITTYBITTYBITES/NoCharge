@@ -839,7 +839,7 @@ try {
   for (const group of discovery.getToolGroups()) {
     const hub = htmlEntities(prerenderedHtml.get('/tools/'));
     assert.ok(hub.includes(`id="${group.id}"`), `category ${group.category} has a jump target`);
-    assert.ok(homeHtml.includes(`/tools/#${group.id}`), `homepage links to ${group.category}`);
+    assert.ok(homeHtml.includes(`/tools/?${new URLSearchParams({ category: group.category })}#directory-title`), `homepage links to the ${group.category} filter`);
     assert.ok(llmsTxt.includes('## Tools'), 'LLM directory has a Tools section');
     for (const tool of group.entries) assert.ok(hub.includes(`href="/tools/${tool.slug}/"`), `category links to ${tool.slug}`);
   }

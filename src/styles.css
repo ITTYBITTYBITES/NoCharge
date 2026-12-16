@@ -4247,3 +4247,14 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   .home-tool__body { padding: 15px; }
   .home-tool__body h3 { font-size: 16px; }
 }
+
+/* Category groups in the Tools directory retain their existing layout. */
+.tool-use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-block: 1.5rem; }
+.tool-use-grid > div { border: 1px solid var(--border, currentColor); border-radius: 1rem; padding: 1.25rem; }
+@media (max-width: 680px) {
+  .tool-use-grid { gap: 10px; }
+  .tool-use-grid > div { padding: 15px; }
+  .tool-use-grid h3 { margin: 0 0 7px; }
+  .tool-use-grid p { margin: 0; }
+  .tool-use-grid p + p { margin-top: 8px; }
+}
