@@ -7,3 +7,5 @@ interface ImportMetaEnv {
   readonly VITE_BASE_PATH?: string;
   readonly VITE_GA_ID?: string;
 }
+
+declare const __NOCHARGE_BUILD_ID__: string;

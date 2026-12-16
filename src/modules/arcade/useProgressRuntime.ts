@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router';
+import { trackDiagnostic } from '../../integrations/analytics';
 import { useArcadeGameRuntime as useExistingRuntime } from './ArcadeRuntimeProvider';
 import type { ArcadeGameRuntime } from '../../content/schemas';
 import {
@@ -26,6 +27,7 @@ export function useArcadeGameRuntime(
   optionsRef.current = options;
   const pending = useRef<ArcadeSessionResult>({});
   const token = useRef<ArcadeSessionToken | null>(null);
+  const completionReported = useRef(false);
   const actionsRef = useRef(actions);
   actionsRef.current = actions;
   const start = useCallback(() => {
@@ -35,6 +37,8 @@ export function useArcadeGameRuntime(
       clock.current = { started: performance.now(), pausedAt: 0, pausedMs: 0 };
       token.current = beginArcadeSession(slug);
       pending.current = {};
+      completionReported.current = false;
+      trackDiagnostic('game_start');
     }
   }, [slug]);
   const runtime = useExistingRuntime({
@@ -65,6 +69,7 @@ export function useArcadeGameRuntime(
     () => ({
       ...runtime,
       onGameOver: (event: Parameters<ArcadeGameRuntime['onGameOver']>[0]) => {
+        if (token.current && !completionReported.current) { completionReported.current = true; trackDiagnostic('game_complete'); }
         if (token.current)
           recordArcadeSession({
             session: token.current,
@@ -77,6 +82,7 @@ export function useArcadeGameRuntime(
         return runtime.onGameOver(event);
       },
       onRoundEnd: (event: Parameters<ArcadeGameRuntime['onRoundEnd']>[0]) => {
+        if (token.current && !options.intermediateRounds && !completionReported.current) { completionReported.current = true; trackDiagnostic('game_complete'); }
         if (token.current && !options.intermediateRounds)
           recordArcadeSession({
             session: token.current,

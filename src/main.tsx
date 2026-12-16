@@ -1,3 +1,5 @@
+import { DiagnosticErrorBoundary } from './components/DiagnosticErrorBoundary';
+import { installDiagnostics } from './integrations/diagnostics';
 import { InitialLocaleContext } from './i18n/useT';
 import { readStoredLocale, stripLocalePrefix } from './i18n/config';
 import { loadLocale } from './i18n/t';
@@ -32,7 +34,7 @@ function applicationTree(pageComponents?: PageComponents) {
           <SeasonalThemeProvider>
             <ConsentProvider>
               <BrowserRouter basename={import.meta.env.BASE_URL}>
-                <App pageComponents={pageComponents} />
+                <DiagnosticErrorBoundary><App pageComponents={pageComponents} /></DiagnosticErrorBoundary>
               </BrowserRouter>
             </ConsentProvider>
           </SeasonalThemeProvider>
@@ -77,6 +79,8 @@ async function mountApplication(): Promise<void> {
   }
   createRoot(root).render(applicationTree());
 }
+
+installDiagnostics();
 
 void mountApplication().catch(error => {
   // Never erase a readable prerender to retry the same missing lazy chunk.

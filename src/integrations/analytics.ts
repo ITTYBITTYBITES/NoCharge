@@ -1,3 +1,5 @@
+import { stripLocalePrefix } from '../i18n/config';
+
 /**
  * Consent-gated Google Analytics 4 (GA4) integration for NOCHARGE V2.
  * Completely decoupled from disabled AdSense / H5 Games Ads modules.
@@ -79,7 +81,8 @@ function ensureGaLoaded(measurementId: string = GA_MEASUREMENT_ID): void {
     window.gtag('config', measurementId, {
       send_page_view: false,
       anonymize_ip: true,
-      page_location: window.location.href.split('#')[0],
+      page_location: `${window.location.origin}${window.location.pathname}`,
+      page_referrer: '',
     });
   } else {
     window.gtag('consent', 'update', {
@@ -124,12 +127,14 @@ export function syncAnalyticsConsent(accepted: boolean, measurementId: string = 
 
 export function trackPageView(pagePath: string, pageTitle?: string): void {
   if (typeof window === 'undefined' || !consentAccepted || !gaInitialized) return;
-  const normalizedPath = pagePath || '/';
+  const normalizedPath = (pagePath || '/').split(/[?#]/, 1)[0] || '/';
   if (lastTrackedPath === normalizedPath) return;
   lastTrackedPath = normalizedPath;
+  window.gtag?.('set', { page_location: `${window.location.origin}${normalizedPath}`, page_referrer: '' });
   window.gtag?.('event', 'page_view', {
     page_path: normalizedPath,
-    page_location: window.location.href.split('#')[0],
+    page_location: `${window.location.origin}${normalizedPath}`,
+    page_referrer: '',
     page_title: pageTitle ?? document.title,
   });
 }
@@ -138,11 +143,45 @@ export function isAnalyticsActive(): boolean {
   return consentAccepted && gaInitialized;
 }
 
+/** Only fixed diagnostic fields reach GA; untrusted text, URLs and state are never accepted. */
+export type DiagnosticEvent = 'game_start' | 'game_complete' | 'game_error' | 'site_error';
+export type DiagnosticCategory = 'runtime' | 'promise' | 'render';
+const diagnosticGames = new Set(['pattern-pairs', 'sum-sprint', 'simon', 'lights-out', 'last-token', 'hangman', 'tic-tac-toe', 'four-in-a-row', 'twenty-forty-eight', 'word-loom', 'warehouse-push', 'pipe-connect', 'mancala', 'slitherlink', 'beacon-lattice', 'checkers', 'color-flip', 'dots-and-boxes', 'freecell', 'gomoku', 'klondike', 'memory-match', 'minesweeper', 'mini-sudoku', 'nine-mens-morris', 'nonogram', 'pass-the-picture', 'reversi', 'sudoku-9x9', 'tile-garden', 'word-search', 'word-tile-rush']);
+const diagnosticSections = new Set(['arcade', 'tools', 'experiences', 'printables', 'guides', 'articles', 'setup', 'discover', 'search']);
+export function diagnosticRoute(pathname: string): { route: string; gameId?: string } {
+  const parts = stripLocalePrefix(pathname).basePath.split('/').filter(Boolean);
+  if (parts[0] === 'arcade' && parts.length === 2 && diagnosticGames.has(parts[1])) return { route: 'arcade_game', gameId: parts[1] };
+  return { route: parts.length === 0 ? 'home' : diagnosticSections.has(parts[0]) ? parts[0] : 'other' };
+}
+function viewportBucket(value: number): string {
+  if (!Number.isFinite(value) || value <= 0) return 'unknown';
+  return value < 400 ? 'under_400' : value < 700 ? '400_699' : value < 1000 ? '700_999' : '1000_plus';
+}
+let diagnosticErrors = 0;
+export function trackDiagnostic(event: DiagnosticEvent, category?: DiagnosticCategory): void {
+  if (typeof window === 'undefined' || !isAnalyticsActive() || typeof window.gtag !== 'function') return;
+  if (!['game_start', 'game_complete', 'game_error', 'site_error'].includes(event)) return;
+  if ((event === 'game_error' || event === 'site_error') && diagnosticErrors >= 10) return;
+  const { route, gameId } = diagnosticRoute(window.location.pathname);
+  if ((event === 'game_start' || event === 'game_complete' || event === 'game_error') && !gameId) return;
+  if (event === 'game_error' || event === 'site_error') diagnosticErrors++;
+  const safePath = gameId ? `/arcade/${gameId}/` : route === 'home' ? '/' : route === 'other' ? '/' : `/${route}/`;
+  const payload: Record<string, string> = {
+    route, viewport_width: viewportBucket(window.innerWidth), viewport_height: viewportBucket(window.innerHeight),
+    build_id: __NOCHARGE_BUILD_ID__, page_path: safePath, page_location: `${window.location.origin}${safePath}`,
+    page_referrer: '', page_title: 'NoCharge',
+  };
+  if (gameId) payload.game_id = gameId;
+  if (category && ['runtime', 'promise', 'render'].includes(category)) payload.error_category = category;
+  try { window.gtag('event', event, payload); } catch { /* Diagnostics must never affect play. */ }
+}
+
 export function resetAnalyticsStateForTesting(): void {
   consentAccepted = false;
   gaInitialized = false;
   gaScriptInjected = false;
   lastTrackedPath = null;
+  diagnosticErrors = 0;
 }
 
 export function trackNoChargeEvent(event: NoChargeEvent): void {

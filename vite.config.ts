@@ -1,10 +1,17 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
+  let buildId = process.env.GITHUB_SHA ?? '';
+  if (!/^[a-f0-9]{7,40}$/i.test(buildId)) {
+    try { buildId = execFileSync('git', ['rev-parse', '--short=12', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { buildId = 'unknown'; }
+  }
+  if (!/^[a-f0-9]{7,40}$/i.test(buildId)) buildId = 'unknown';
   return {
+    define: { __NOCHARGE_BUILD_ID__: JSON.stringify(buildId.slice(0, 12)) },
     base: env.VITE_BASE_PATH || '/',
     plugins: [react(), {
       name: 'inline-deployment-recovery',

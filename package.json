@@ -26,7 +26,7 @@
     "test:arcade-fullscreen-browser": "node scripts/playwright-arcade-fullscreen-test.mjs && node scripts/playwright-pass-play-handoff-test.mjs",
     "test:embed-support": "node scripts/ad-placement-test.mjs",
     "test:embed-support-browser": "node scripts/playwright-embed-support-test.mjs",
-    "test:analytics": "node scripts/analytics-consent-test.mjs",
+    "test:analytics": "node scripts/analytics-consent-test.mjs && node scripts/analytics-diagnostics-test.mjs",
     "test:analytics-browser": "node scripts/playwright-analytics-test.mjs",
     "test:migrated-experiences": "node scripts/migrated-experiences-test.mjs",
     "test:experience-shop": "npm run test:migrated-experiences && node scripts/experience-shop-test.mjs",
