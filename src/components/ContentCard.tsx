@@ -1,3 +1,4 @@
+import { tagFilterHref } from '../content/directoryFilters';
 import { availabilityLabel } from '../content/experienceAvailability';
 import { categoryLabel, tagLabel, uniqueLabels } from '../content/discoveryTaxonomy';
 import { arcadePlayMode } from '../content/arcadeDiscovery';
@@ -30,7 +31,7 @@ export function ContentCard({ entry, compact = false, actionLabel }: { entry: Pu
       <p>{entry.summary}</p>
       <div className="catalog-card__bottom">
         <div className="catalog-card__tags" aria-label="Tags">
-          {uniqueLabels(entry.tags.slice(0, compact ? 2 : 3), tagLabel).map((tag) => <span key={tag}>{tag}</span>)}
+          {uniqueLabels(entry.tags.slice(0, compact ? 2 : 3), tagLabel).map((tag) => <Link key={tag} to={tagFilterHref(entry.section, tag)} aria-label={`Browse ${section.title} by ${tag}`}>{tag}</Link>)}
         </div>
         {entry.kind !== 'experience' && entry.featured && <span className="catalog-card__featured">Featured</span>}
       </div>

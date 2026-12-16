@@ -28,6 +28,8 @@ try {
       assert.equal(new Set(values).size, values.length);
       assert.ok((await tags.locator('optgroup').first().getAttribute('label')).length);
       await tags.selectOption('local records');
+      if (path === '/arcade/') await page.waitForFunction(() => document.querySelectorAll('.catalog-directory .catalog-card').length === 2);
+      else await page.waitForFunction(() => document.querySelectorAll('.discover-directory .catalog-card').length === 2);
       assert.equal(await page.locator('.catalog-directory .catalog-card').count(), path === '/arcade/' ? 2 : 0); // Discover uses its own results container.
       if (path === '/discover/') assert.equal(await page.locator('.catalog-card').count(), 2);
     }
@@ -37,11 +39,12 @@ try {
       assert.equal(await page.locator('.catalog-card').count(), count, slug + ': legacy or consolidated category matches');
     }
     await visit('/experiences/');
-    assert.equal(await page.getByRole('combobox', { name: 'Filter by tag', exact: true }).count(), 0);
+    assert.equal(await page.getByRole('combobox', { name: 'Filter by tag', exact: true }).count(), 1);
     const availability = page.getByRole('combobox', { name: 'Experience availability', exact: true });
     assert.equal(await availability.locator('option').count(), 4);
     for (const [value, count] of [['play', 3], ['android', 2], ['overview', 2], ['all', 7]]) {
       await availability.selectOption(value);
+      await page.waitForFunction(count => document.querySelectorAll('.catalog-directory .catalog-card').length === count, count);
       assert.equal(await page.locator('.catalog-directory .catalog-card').count(), count);
     }
     await visit('/tools/game-finder/');

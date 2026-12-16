@@ -1,3 +1,7 @@
+import { useDirectoryQuery } from '../hooks/useDirectoryQuery';
+import { resolveFacet } from '../content/directoryFilters';
+import { categoryLabel, categoryMatches, tagLabel, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
+import { DiscoveryTagOptions } from './DiscoveryTagOptions';
 import { PrintableSheetCard } from './PrintableSheetCard';
 import { filterPrintableEntries } from '../content/printableSearch';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -14,7 +18,13 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
   const [enhanced, setEnhanced] = useState(false);
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
-  const filtered = filterPrintableEntries(entries, query);
+  const isHub = catalogId === 'all-printables';
+  const { params, update } = useDirectoryQuery();
+  const categories = isHub ? uniqueLabels(entries.map(entry => entry.category), categoryLabel) : [];
+  const tags = isHub ? uniqueLabels(entries.flatMap(entry => [...entry.tags]), tagLabel) : [];
+  const category = isHub ? resolveFacet(params.get('category'), categories, 'category') : 'all';
+  const tag = isHub ? resolveFacet(params.get('tag'), tags, 'tag') : 'all';
+  const filtered = filterPrintableEntries(entries, query).filter(entry => categoryMatches(entry.category, category) && tagMatches(entry.tags, tag));
   const hasQuery = Boolean(query.trim());
   const gridId = useId();
   const container = useRef<HTMLDivElement>(null);
@@ -34,7 +44,7 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * PRINTABLE_PAGE_SIZE;
   const visible = enhanced ? filtered.slice(start, start + PRINTABLE_PAGE_SIZE) : filtered;
-  const showResults = !searchOnly || hasQuery;
+  const showResults = !searchOnly || hasQuery || category !== 'all' || tag !== 'all';
   const updateQuery = (value: string) => {
     setQuery(value); setPage(1);
     const hash = new URLSearchParams(window.location.hash.slice(1));
@@ -51,7 +61,11 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
     container.current?.focus({ preventScroll: true });
     container.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
   };
-  return <div className="paginated-printables" data-printable-catalog={catalogId} ref={container} tabIndex={-1}>
+  return <div id={isHub ? "printables-filter-results" : undefined} className="paginated-printables" data-printable-catalog={catalogId} ref={container} tabIndex={-1}>
+    {isHub && <div className="catalog-filters" aria-label="Filter printables">
+      <label><span>Category</span><select aria-label="Filter printables by category" value={category} onChange={event => { setPage(1); update({ category: event.target.value === 'all' ? null : event.target.value }); }}><option value="all">All categories</option>{categories.map(value => <option key={value} value={value}>{value}</option>)}</select></label>
+      <label><span>Tag</span><select aria-label="Filter printables by tag" value={tag} onChange={event => { setPage(1); update({ tag: event.target.value === 'all' ? null : event.target.value }); }}><option value="all">All tags</option><DiscoveryTagOptions tags={tags} /></select></label>
+    </div>}
     <div className="printable-search-controls">
       <label htmlFor={`${gridId}-search`}>{searchOnly ? 'Search all printables' : 'Search these printables'}</label>
       <div className="printable-search-row">
