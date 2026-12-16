@@ -1,7 +1,7 @@
 import type { ArcadeItem } from './schemas';
 const sharedControls = [
   'Tap a labeled board button directly on a phone or tablet. On desktop use the mouse, or Tab to focus a control and Enter or Space to activate it. No drag gesture, precision swipe or hover-only action is required.',
-  'The board remains visible as you play. There is no turn-ready dialog and no forced handoff confirmation. Read the live status for the current player or puzzle result; ordinary actions never open an advertisement break.',
+  'Read the live status for the current player or puzzle result; ordinary actions never open an advertisement break. In local two-player games, use the optional handoff settings to pause between turns and choose whether to cover the shared board.',
   'Restart begins a fresh attempt without reloading the page. Leaving the browser pauses input, and returning keeps the same board. Full screen uses the shared Arcade stage; Escape exits its fallback layout without restarting the game.',
 ];
 export const batchOneArcadeEntries: readonly ArcadeItem[] = [
@@ -10,12 +10,12 @@ export const batchOneArcadeEntries: readonly ArcadeItem[] = [
     publishedAt:'2026-12-09', updatedAt:'2026-12-09', summary:'Play two-player Kalah on a warm wooden board. Sow colorful stones, capture opposite pits and earn extra turns, with direct tap controls and automatic handoffs.',
     seo:{title:'Mancala — two-player Kalah | NoCharge Arcade',description:'Play local two-player Kalah with six pits per side, four stones per pit, automatic turn changes and touch-friendly controls. No account or remote opponent.'},
     moduleId:'mancala', moduleLoader:()=>import('../modules/arcade/Mancala'), runtimeContract:'nocharge-arcade-v1',h5Breakpoints:['game-over'],relatedSlugs:['touch-target-checker','focus-order-demo'],
-    instructions:'Share one device with another player. Choose a nonempty pit on your side to sow its stones. The next player can move immediately unless you earn an extra turn by finishing in your own store.', controls:sharedControls,
+    instructions:'Share one device with another player. Choose a nonempty pit on your side to sow its stones. When a turn changes, use the handoff screen if enabled; finishing in your own store earns an extra turn.', controls:sharedControls,
     documentation:{
       howToPlay:[
         'This is Kalah, a particular member of the mancala family, for exactly two people sharing one device. Each player begins with six small pits containing four stones apiece and an empty store. On wide boards Player 1 uses the lower row and right store; Player 2 uses the upper row and left store. On phones the board turns into two columns: Player 1 sows down the left toward the bottom store and Player 2 up the right toward the top store. There are forty-eight stones altogether.',
         'Tap any nonempty pit belonging to the active player. Its contents are lifted and distributed one at a time along the lower row toward the right, then along the upper row toward the left. Include your own store in this circuit, but skip the other player’s store. Large handfuls may travel around the board more than once.',
-        'Watch the current-player status after each completed move. Normally control transfers immediately to the other person, who can tap their next pit without accepting a handoff. If the final stone lands in your store you play again, unless the move ends the game. The final landing pit is highlighted as a reminder of the completed action.',
+        'Watch the current-player status after each completed move. Normally control transfers to the other person; when the handoff screen is enabled, they confirm readiness before choosing their next pit. If the final stone lands in your store you play again, unless the move ends the game. The final landing pit is highlighted as a reminder of the completed action.',
       ],
       controls:sharedControls,
       rulesAndScoring:[

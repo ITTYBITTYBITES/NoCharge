@@ -946,6 +946,9 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
     if (candidate.kind === 'arcade' && candidate.status === 'published') {
       const arcade = candidate as ArcadeItem;
       const documentation = arcade.documentation;
+      if (arcade.orientation !== undefined && arcade.orientation !== 'portrait' && arcade.orientation !== 'landscape') {
+        issue('invalid-content', 'Arcade orientation must be portrait or landscape.');
+      }
       if (arcade.runtimeContract !== 'nocharge-arcade-v1') {
         issue('invalid-content', 'published Arcade games require the nocharge-arcade-v1 runtime contract.');
       }

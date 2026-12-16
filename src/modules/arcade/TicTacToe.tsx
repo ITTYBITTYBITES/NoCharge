@@ -1,3 +1,4 @@
+import { usePassPlayHandoff } from './PassPlayHandoff';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useArcadeGameRuntime } from './useProgressRuntime';
@@ -42,6 +43,7 @@ function findBoardWinner(board: Cell[], size: BoardSize): Mark | null {
 }
 
 export default function TicTacToe() {
+  const handoff = usePassPlayHandoff();
   const [size, setSize] = useState<BoardSize>(3);
   const [board, setBoard] = useState<Cell[]>(() => emptyBoard(3));
   const [player, setPlayer] = useState<1 | 2>(1);
@@ -140,7 +142,7 @@ export default function TicTacToe() {
   };
 
   const playCell = (index: number) => {
-    if (!started || pausedRef.current || finished || board[index] !== null) return;
+    if (!started || pausedRef.current || handoff.blocked() || finished || board[index] !== null) return;
     const mark: Mark = player === 1 ? 'X' : 'O';
     const nextBoard = [...board];
     nextBoard[index] = mark;
@@ -193,6 +195,7 @@ export default function TicTacToe() {
     }
     const nextPlayer: 1 | 2 = player === 1 ? 2 : 1;
     setPlayer(nextPlayer);
+    handoff.request(nextPlayer);
     setStatus({ key: 'ttt.turn', vars: { player: nextPlayer, mark: nextPlayer === 1 ? 'X' : 'O' } });
   };
 
@@ -203,6 +206,7 @@ export default function TicTacToe() {
     setRound(nextRound);
     setStarter(nextStarter);
     setPlayer(nextStarter);
+    handoff.request(nextStarter);
     setBoard(emptyBoard(size));
     setFinished(false);
     setStatus({ key: 'ttt.turn', vars: { player: nextStarter, mark: nextStarter === 1 ? 'X' : 'O' } });

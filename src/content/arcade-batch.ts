@@ -78,16 +78,16 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
     runtimeContract: 'nocharge-arcade-v1',
     h5Breakpoints: ['game-over'],
     relatedSlugs: ['session-planner', 'touch-target-checker', 'a-local-first-workflow-for-browser-tools'],
-    instructions: 'Choose one of the starting piles, then alternate turns taking one, two, or three tokens. The player who takes the final token loses; the other player wins. The live turn status names the next player, who can choose a legal take immediately.',
+    instructions: 'Choose one of the starting piles, then alternate turns taking one, two, or three tokens. The player who takes the final token loses; the other player wins. The live turn status names the next player, who can choose a legal take after the handoff confirmation, if enabled.',
     controls: [
       'Choose a starting pile of 15, 21, or 27 tokens before the round begins. The pile size changes the strategy, not the number of tokens a player may take on one turn.',
       'Tap or click Take 1, Take 2, or Take 3, or focus a valid take button and press Enter or Space. Left/right or up/down arrows move among available choices; an option larger than the remaining pile is disabled.',
-      'After a move, the take buttons remain available and the live status immediately names the next player. A turn change is not a completed round or an ad break.',
+      'After a move, the live status names the next player. The optional handoff pauses input until they are ready; a turn change is not a completed round or an ad break.',
     ],
     documentation: {
       howToPlay: [
         'Last Token is played by two people sharing one screen. Select a starting pile, let Player 1 make the first choice, and then alternate turns. On each turn, remove one, two, or three tokens from the same pile; there are no separate rows or hidden token types.',
-        'After an accepted move, the game immediately names the next player and leaves legal take buttons enabled. The arriving player can read the remaining count and make a choice directly; there is no extra confirmation step.',
+        'After an accepted move, the game names the next player. With the handoff enabled, they confirm readiness before choosing; turn the handoff off for direct play.',
         'The round ends when a move removes the last token. That mover loses, so the other player is announced as the winner. Choose Play again to reset the pile and turn order; no earlier move or result changes the next round.',
       ],
       controls: [
@@ -185,7 +185,7 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
     instructions: 'Choose a three-by-three or four-by-four board and start a match. Players alternate placing X and O; connect three marks on the smaller board or four on the larger one. Each completed board counts toward a match capped at five boards.',
     controls: [
       'Choose board size before a match. Tap or click an empty square, or focus a square and press Enter or Space; arrow keys move focus across empty cells without placing a mark.',
-      'After each non-terminal move, the status names the next player immediately and the next open square is ready for direct input. A turn change is not an ad break.',
+      'After each non-terminal move, the status names the next player. The optional handoff pauses input until they are ready; a turn change is not an ad break.',
       'At a completed board, select Start board N to continue a non-final match. Restart match resets the score and turn order; visibility or focus loss pauses the board without changing any mark.',
     ],
     documentation: {
@@ -197,7 +197,7 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
       controls: [
         'Before the first board, use the 3 by 3 or 4 by 4 size buttons. The chosen size remains fixed throughout that match. Every playable square is a button with its row, column, and current mark in its accessible name.',
         'Tap or click an empty cell, or use Tab to focus a square and press Enter or Space to place a mark. The arrow keys move among available cells in the grid. Filled cells cannot be selected again, and the focus ring is separate from the X and O marks.',
-        'After each non-terminal move, the interface announces the next player and accepts the next board input immediately. At a completed board, the result and match score remain visible before the next board starts. Restart match clears all boards and returns the first move to Player 1.',
+        'After each non-terminal move, the interface announces the next player; with the handoff enabled, they confirm readiness before the next input. At a completed board, the result and match score remain visible before the next board starts. Restart match clears all boards and returns the first move to Player 1.',
       ],
       rulesAndScoring: [
         'A turn places exactly one mark in a previously empty cell. The three-by-three setting requires a line of three; the four-by-four setting requires a line of four. Lines may be horizontal, vertical, or diagonal, and only contiguous marks in a single direction count.',
@@ -207,7 +207,7 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
       tips: [
         'On the smaller board, inspect the center and corners early because those positions participate in more potential lines. On the larger board, look for a threat that can be extended in either direction before choosing an isolated square.',
         'Before placing a mark, scan for an immediate opponent line as well as your own possible line. A move can prevent a board loss even when it does not create a win on the current turn.',
-        'Use the live turn status to confirm whose move is next. The interface alternates turns and opening players, and every empty square is immediately available to the named player.',
+        'Use the live turn status to confirm whose move is next. The interface alternates turns and opening players, and the named player can select an empty square after confirming the optional handoff.',
       ],
       relatedIntro: 'The Focus Order Demo and Touch Target Size Checker examine two separate access patterns used by small board games. The local-first guide describes how browser-side interactions can remain self-contained.',
     },
@@ -249,7 +249,7 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
       controls: [
         'Seven large column buttons sit above the board. Their labels state the column number, and a button is disabled when its top cell is occupied because there is no space left below it. Touch, mouse, and pen input all use the same drop action.',
         'For keyboard play, move focus among open columns with the left and right arrow keys, then press Enter or Space to drop. A full column is skipped during arrow movement. The cells below are labeled by row and column so the resulting position can be reviewed without color alone.',
-        'After a legal move that does not end the round, the status identifies the next player and the board accepts that player’s next drop immediately. A player change is not a round completion and does not call the H5 adapter.',
+        'After a legal move that does not end the round, the status identifies the next player and the board accepts that player’s next drop after the optional handoff. A player change is not a round completion and does not call the H5 adapter.',
       ],
       rulesAndScoring: [
         'Each move places one disc in a non-full column, and the disc settles into the lowest available row. Players alternate after every drop. Choosing a full column has no effect because its button is unavailable.',

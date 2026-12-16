@@ -1,3 +1,4 @@
+import { PassPlaySpotlight } from '../components/PassPlaySpotlight';
 import { ArcadeNavigation } from '../components/ArcadeNavigation';
 import { EXPERIENCE_AVAILABILITY, experienceAvailability } from '../content/experienceAvailability';
 import { ArcadeDaily } from '../components/ArcadeDaily';
@@ -157,7 +158,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} />}
 
-      {section === 'arcade' && initialCategory === undefined && <><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p></>}
+      {section === 'arcade' && initialCategory === undefined && <><PassPlaySpotlight /><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p></>}
 
       {(section === 'guides' || section === 'printables') && <p><a href="/guides/game-night-kit/">Plan a family-friendly Game Night: print, set up, play and score →</a></p>}
       {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-categories-title">

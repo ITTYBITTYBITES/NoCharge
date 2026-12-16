@@ -1,3 +1,4 @@
+import { arcadePlayMode } from '../content/arcadeDiscovery';
 import { ShareControl } from '../components/ShareControl';
 import { getContentPath } from '../content/registry';
 import { availabilityLabel } from '../content/experienceAvailability';
@@ -202,7 +203,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                 data-h5-runtime-contract={entry.runtimeContract}
                 data-h5-breakpoint-hooks={entry.h5Breakpoints.join(' ')}
               >
-                <ArcadeGameStage gameId={entry.id} title={entry.title}>
+                <ArcadeGameStage gameId={entry.id} title={entry.title} orientation={entry.orientation} passAndPlay={arcadePlayMode(entry) === '2-Player Pass & Play'}>
                   <InteractiveModuleSlot
                     moduleId={entry.moduleId}
                     moduleLoader={entry.moduleLoader}

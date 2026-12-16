@@ -213,6 +213,8 @@ async function readPassAndPlayLayout(page, boardSelector) {
 }
 
 async function expectDirectPassAndPlayTurn(page, boardSelector, expectedStatus, before, label) {
+  const gate = page.getByRole('dialog', { name: /^Pass to /u });
+  if (await gate.isVisible()) await gate.getByRole('button', { name: /Continue/u }).click();
   const status = page.locator('.arcade-pass-and-play > .module-live-status');
   await page.waitForFunction((expected) => document.querySelector('.arcade-pass-and-play > .module-live-status')?.textContent?.trim() === expected, expectedStatus);
   assert.equal(await status.innerText(), expectedStatus, `${label} announces the active player immediately`);
@@ -767,6 +769,7 @@ try {
           && document.querySelector('.arcade-runtime-provider')?.getAttribute('data-h5-last-breakpoint') === 'round-end');
         assert.equal(await page.locator('[aria-label="Player 1 wins"]').innerText(), '1', 'Tic-Tac-Toe records a completed board win');
         await page.getByRole('button', { name: 'Start board 2' }).click();
+        await page.getByRole('dialog', { name: /^Pass to /u }).getByRole('button', { name: /Continue/u }).click();
         assert.equal(await page.locator('.arcade-tic-tac-toe .module-live-status').innerText(), "Player 2's Turn. Place your O.", 'the opening player alternates on the next board without a Ready gate');
         interactionChecks += 1;
 
@@ -916,7 +919,18 @@ try {
         await page.getByRole('button', { name: 'Draw horizontal edge row 1, column 1' }).click();
         await expectDirectPassAndPlayTurn(page, '.phase4c-boxes', "Player 2's Turn.", dotsLayout, 'Dots & Boxes');
         await verifyArcadePauseResume(page, 'Dots & Boxes', true);
+        dotsLayout = await readPassAndPlayLayout(page, '.phase4c-boxes');
         await page.getByRole('button', { name: 'Draw horizontal edge row 2, column 1' }).click();
+        const dotsGate = page.getByRole('dialog', { name: /^Pass to /u });
+        await dotsGate.waitFor({ state: 'visible' });
+        const dotsSurface = page.locator('.pass-play-surface-wrap > div').first();
+        assert.equal(await dotsSurface.evaluate(element => element.inert), true, 'handoff makes the game inert');
+        const nextEdge = dots.locator('button[aria-label="Draw vertical edge row 1, column 1"]');
+        const beforeBlockedAction = await dots.locator('.phase4c-boxes').innerHTML();
+        await nextEdge.evaluate(button => button.click());
+        assert.equal(await dots.locator('.phase4c-boxes').innerHTML(), beforeBlockedAction, 'game ignores input before handoff is confirmed');
+        await expectDirectPassAndPlayTurn(page, '.phase4c-boxes', "Player 1's Turn.", dotsLayout, 'Dots & Boxes second edge');
+        assert.equal(await dotsSurface.evaluate(element => element.inert), false, 'confirming the handoff restores game input');
         dotsLayout = await readPassAndPlayLayout(page, '.phase4c-boxes');
         await page.getByRole('button', { name: 'Draw vertical edge row 1, column 1' }).click();
         await expectDirectPassAndPlayTurn(page, '.phase4c-boxes', "Player 2's Turn.", dotsLayout, 'Dots & Boxes');

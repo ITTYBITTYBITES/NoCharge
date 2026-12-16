@@ -1,3 +1,4 @@
+import { PassPlayHandoff } from './PassPlayHandoff';
 import { useRef, type PropsWithChildren, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
 import { GameFullscreenButton, useGameFullscreen } from './GameFullscreen';
@@ -11,8 +12,10 @@ import { GameFullscreenButton, useGameFullscreen } from './GameFullscreen';
 export function ArcadeGameStage({
   gameId,
   title,
+  orientation = 'portrait',
+  passAndPlay = false,
   children,
-}: PropsWithChildren<{ gameId: string; title: string }>): ReactNode {
+}: PropsWithChildren<{ gameId: string; title: string; orientation?: 'portrait' | 'landscape'; passAndPlay?: boolean }>): ReactNode {
   const stageRef = useRef<HTMLDivElement>(null);
   const fullscreen = useGameFullscreen(stageRef);
   const { t } = useT();
@@ -22,6 +25,7 @@ export function ArcadeGameStage({
       ref={stageRef}
       className="arcade-game-stage"
       data-game-stage={gameId}
+      data-arcade-orientation={orientation}
       data-game-fullscreen={fullscreen.mode === 'idle' ? 'off' : fullscreen.mode}
       aria-label={t('arcade.stageLabel', { title })}
     >
@@ -35,7 +39,7 @@ export function ArcadeGameStage({
         </div>
       </div>
       <div className="arcade-game-stage__surface" data-game-surface>
-        {children}
+        {passAndPlay ? <PassPlayHandoff>{children}</PassPlayHandoff> : children}
       </div>
     </div>
   );
