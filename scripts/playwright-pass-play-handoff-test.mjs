@@ -30,10 +30,15 @@ try {
     for (const [slug, move] of Object.entries(moves)) {
       await page.goto(`${origin}/arcade/${slug}/${mode === 'auto' ? '?previewEvent=halloween' : ''}`);
       const game = page.locator('.arcade-pass-and-play'); await game.waitFor();
+      const toggle = page.getByRole('button', {name:'Settings', exact:true});
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+      await toggle.click();
+      assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
       const setting = page.getByLabel('Pause between turns for handoff');
       assert.equal(await setting.isChecked(), true, slug);
       await page.getByLabel('Player 2 name (optional)').fill('Ada');
       if (slug === 'tic-tac-toe') await page.getByLabel('Cover the board during handoff').check();
+      await toggle.click();
       await move(page);
       const dialog = page.getByRole('dialog', { name: 'Pass to Ada' }); await dialog.waitFor();
       assert.equal(await page.locator('.pass-play-surface-wrap > div').first().evaluate(el => el.inert), true);
@@ -50,7 +55,10 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${slug}: no page overflow`);
     }
     await page.goto(`${origin}/arcade/tic-tac-toe/`); await page.locator('.arcade-tic-tac-toe').waitFor();
+    await page.getByRole('button', {name:'Settings', exact:true}).click();
     await page.getByLabel('Pause between turns for handoff').uncheck();
+    assert.match(await page.locator('.pass-play-settings-bar').innerText(), /Handoff Off/);
+    await page.getByRole('button', {name:'Settings', exact:true}).click();
     await moves['tic-tac-toe'](page); await page.locator('.tic-tac-toe-cell').nth(1).click();
     assert.equal(await page.getByRole('dialog', {name:/^Pass to /u}).count(), 0, 'direct play bypasses dialog');
     await context.close();
@@ -73,5 +81,26 @@ try {
     }
     await context.close();
   }
-  console.log(`Pass & Play: ten games, handoff/keyboard/privacy/direct mode and ${entries.length} orientation routes checked.`);
+  // The pile and Take controls must remain together above the reserved ad strip.
+  for (const width of [360, 375, 390, 412]) {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true });
+    await stubAdsterraNetwork(context);
+    const page = await context.newPage();
+    await page.goto(`${origin}/arcade/last-token/`);
+    const game = page.locator('.arcade-last-token'); await game.waitFor();
+    await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
+    await page.getByRole('button', { name: '27 tokens', exact: true }).click();
+    await page.getByRole('button', { name: 'Start round' }).click();
+    const pile = game.locator('.last-token-pile');
+    const actions = game.locator('.last-token-actions');
+    await pile.evaluate(node => node.scrollIntoView({ block: 'center' }));
+    const normal = await page.evaluate(() => ({ pile: document.querySelector('.last-token-pile').getBoundingClientRect().toJSON(), actions: document.querySelector('.last-token-actions').getBoundingClientRect().toJSON(), height: innerHeight }));
+    assert.ok(normal.pile.top >= 0 && normal.actions.bottom <= normal.height, `Last Token normal ${width}: pile and action buttons share a viewport`);
+    await page.locator('[data-game-fullscreen-toggle]').click();
+    const bounds = await page.evaluate(() => ({ pile: document.querySelector('.last-token-pile').getBoundingClientRect().toJSON(), actions: document.querySelector('.last-token-actions').getBoundingClientRect().toJSON(), stage: document.querySelector('.arcade-game-stage').getBoundingClientRect().toJSON(), strip: document.querySelector('.arcade-inline-banner-strip').getBoundingClientRect().toJSON() }));
+    assert.ok(bounds.pile.top >= bounds.stage.top && bounds.actions.bottom <= bounds.stage.bottom, `Last Token expanded ${width}: pile and actions fit above stage bottom ${JSON.stringify(bounds)}`);
+    if (bounds.strip.height) assert.ok(bounds.actions.bottom <= bounds.strip.top, `Last Token expanded ${width}: actions clear ad strip`);
+    await context.close();
+  }
+  console.log(`Pass & Play: ten games, handoff/keyboard/privacy/direct mode and ${entries.length} orientation routes checked; Last Token viewport fit checked at 360–412px.`);
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }

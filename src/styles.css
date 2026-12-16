@@ -4086,7 +4086,12 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .pass-play-spotlight ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
 .pass-play-spotlight li a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-medium); border-radius: 999px; }
 .pass-play-spotlight li a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
-.pass-play-settings { margin: 0 0 12px; padding: 12px; border: 1px solid var(--border-medium); border-radius: 12px; }
+.pass-play-settings-wrap { margin: 0 0 10px; }
+.pass-play-settings-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; border: 1px solid var(--border-medium); border-radius: 12px; background: var(--paper-strong); }
+.pass-play-settings-bar p { margin: 0; color: var(--text-secondary); font-size: 12px; font-weight: 750; }
+.pass-play-settings-toggle { min-height: 44px; padding: 0 12px; }
+.pass-play-settings[hidden] { display: none; }
+.pass-play-settings { margin: 8px 0 0; padding: 12px; border: 1px solid var(--border-medium); border-radius: 12px; }
 .pass-play-settings legend { font-weight: 700; }
 .pass-play-settings label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
 .pass-play-settings__names { display: flex; flex-wrap: wrap; gap: 8px 16px; }
@@ -4145,4 +4150,23 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   .tool-use-grid h3 { margin: 0 0 7px; }
   .tool-use-grid p { margin: 0; }
   .tool-use-grid p + p { margin-top: 8px; }
+}
+
+
+/* Compact the visible play area without removing controls or the ad reservation. */
+@media (max-width: 680px) {
+  .arcade-game-stage[data-game-fullscreen="fallback"]:has(.arcade-pass-and-play) { gap: 5px; padding: max(5px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)); }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .pass-play-settings-wrap { margin-bottom: 5px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play { padding: 10px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play .module-scoreboard { gap: 5px; margin-bottom: 5px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play .module-scoreboard > div { padding: 6px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play .module-scoreboard output { font-size: 15px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play > .module-live-status { min-height: 36px; margin: 4px 0 6px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-pile-options { margin: 4px 0 6px; gap: 5px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-pile { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 6px auto; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-pile li { min-width: 0; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-actions { gap: 6px; margin-top: 6px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-actions .button { min-height: 44px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-game-controls { margin-bottom: 6px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-game-surface { gap: 7px; }
 }

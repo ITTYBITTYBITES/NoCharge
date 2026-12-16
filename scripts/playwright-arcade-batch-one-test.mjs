@@ -22,7 +22,9 @@ try{
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${slug}/${viewport.width}: page overflow`);
    assert.deepEqual(await page.evaluate(visibleTextContrast),[],`${slug}/${mode}: contrast`);
    if(slug==='mancala'){
+    await page.getByRole('button', {name:'Settings', exact:true}).click();
     await page.getByLabel('Pause between turns for handoff').uncheck();
+    await page.getByRole('button', {name:'Settings', exact:true}).click();
     let s=e.mancalaStart();const play=async i=>{await game.getByRole('button',{name:new RegExp(`^Player ${i<6?1:2} pit ${i<6?i+1:i-6},`)}).click();s=e.mancalaMove(s,i);assert.match(await game.getByRole('status').innerText(),new RegExp(s.complete?'wins|Draw':`Player ${s.turn} to move`));};
     await play(2);assert.equal(s.turn,1);await play(0);assert.equal(s.turn,2);
     for(let t=0;t<500&&!s.complete;t++){const i=s.pits.findIndex((n,i)=>n&&(s.turn===1?i<6:i>6&&i<13));await play(i);}
