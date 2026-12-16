@@ -54,6 +54,15 @@ try {
   const home = await readFile('dist/index.html', 'utf8');
   assert.ok(!home.includes('New in the Arcade'), 'new-release shelf moved off homepage');
 
+  assert.ok(home.includes('data-home-printables'), 'homepage contains dedicated static printables showcase');
+  for (const slug of ['count-and-compare-small-collections', 'acorn-4x4-sudoku', 'logic-grids-three-friends-and-three-snacks']) {
+    const sheet = registry.getPublishedBySection('printables').find(entry => entry.slug === slug);
+    assert.ok(sheet?.sheetData && sheet.paperSizes.includes('letter') && sheet.paperSizes.includes('a4'), `${slug} is a real published sheet for both sizes`);
+    assert.ok(home.includes(`data-printable-slug="${slug}"`) && home.includes(`href="/printables/${slug}/"`));
+  }
+  assert.ok(home.includes('US Letter / A4') && home.includes('Explore all Printables'));
+  assert.ok(home.includes('Count: ● ● ● ● ●'), 'preview includes an authored worksheet prompt');
+  assert.ok(home.includes('home-printable__sudoku') && home.includes('home-printable__logic'));
   assert.ok(home.includes('data-editorial-features'));
   for (const entry of discovery.getHomeHighlights()) assert.ok(home.includes(`href="/experiences/${entry.slug}/"`));
   assert.ok(!home.includes('data-recently-played'), 'private history never enters prerendered HTML');

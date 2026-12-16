@@ -20,6 +20,7 @@ export function ContentCard({ entry, compact = false, actionLabel }: { entry: Pu
         <span aria-hidden="true">·</span>
         <span>{categoryLabel(entry.category)}</span>
         {entry.kind === 'experience' && <span className="experience-platform-badge">{availabilityLabel(entry)}</span>}
+        {entry.kind === 'experience' && entry.featured && <span className="catalog-card__featured">Featured</span>}
         {entry.kind === 'arcade' && <><span aria-hidden="true">·</span><span>{arcadePlayMode(entry)}</span></>}
       </div>
       <h3><Link className="catalog-card__title-link" to={getContentPath(entry)}>
@@ -31,10 +32,9 @@ export function ContentCard({ entry, compact = false, actionLabel }: { entry: Pu
         <div className="catalog-card__tags" aria-label="Tags">
           {uniqueLabels(entry.tags.slice(0, compact ? 2 : 3), tagLabel).map((tag) => <span key={tag}>{tag}</span>)}
         </div>
-        {entry.kind === 'experience' && <Link to={getContentPath(entry)}>{availabilityLabel(entry)} · {entry.title}</Link>}
-        {entry.featured && <span className="catalog-card__featured">Featured</span>}
+        {entry.kind !== 'experience' && entry.featured && <span className="catalog-card__featured">Featured</span>}
       </div>
-      {actionLabel && <Link className="button button--secondary catalog-card__action" to={getContentPath(entry)}>{actionLabel}</Link>}
+      {(actionLabel || entry.kind === 'experience') && <Link className="button button--secondary catalog-card__action" to={getContentPath(entry)} aria-label={entry.kind === 'experience' && !actionLabel ? `View ${entry.title}` : undefined}>{actionLabel || 'View experience'}</Link>}
     </article>
   );
 }

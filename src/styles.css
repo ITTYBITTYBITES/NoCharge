@@ -880,7 +880,7 @@ svg { display: block; }
 .catalog-checkbox { display: flex !important; min-height: 43px; align-items: center; gap: 8px !important; padding: 0 6px; white-space: nowrap; }
 .catalog-checkbox input { width: 17px; height: 17px; accent-color: var(--focus-color); }
 .catalog-results-count { margin: 10px 0 17px; color: var(--text-muted); font-size: 11px; }
-.catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.catalog-grid { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .catalog-card { display: flex; min-width: 0; flex-direction: column; padding: 22px; border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); transition: transform var(--ease), border-color var(--ease), background var(--ease); }
 .catalog-card:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--surface-hover); }
 .catalog-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--text-muted); font-size: 10px; font-weight: 750; letter-spacing: .035em; }
@@ -890,7 +890,7 @@ svg { display: block; }
 .catalog-card__title-link { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .catalog-card__title-link > span:last-child { min-width: 0; }
 .catalog-card__icon { flex: 0 0 auto; }
-.catalog-card > p { flex: 1; margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.catalog-card > p { margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .catalog-card__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
 .catalog-card__tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .catalog-card__tags span, .detail-tags span { padding: 4px 8px; border: 1px solid var(--border-soft); border-radius: 99px; color: var(--text-secondary); font-size: 9px; line-height: 1.3; }
@@ -1463,6 +1463,8 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:n
   .home-search-form__field button { padding-inline: 11px; font-size: 11px; }
   .catalog-grid { grid-template-columns: 1fr; gap: 10px; }
   .catalog-card { padding: 19px; }
+  .catalog-card--compact { padding: 17px; }
+  .catalog-card--compact h3 { font-size: 17px; }
   .catalog-filters, .catalog-filters--discover { grid-template-columns: 1fr 1fr; gap: 9px; padding: 13px; }
   .catalog-checkbox { grid-column: 1 / -1; min-height: 35px; }
   .catalog-count { min-height: 30px; }
@@ -4098,3 +4100,49 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .pass-play-handoff__panel button { min-height: 48px; }
 
 .pass-play-handoff--private { background: #102019; }
+
+
+/* Homepage paper previews use authored sheet content; they are excerpts, not print surfaces. */
+.home-printables__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 14px; }
+.home-printable { min-width: 0; overflow: hidden; border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); }
+.home-printable__preview { display: grid; height: 225px; place-items: start center; overflow: hidden; padding: 22px 22px 0; background: var(--surface-inset); }
+.home-printable__paper { box-sizing: border-box; width: min(100%, 225px); height: 260px; padding: 21px 19px; border: 1px solid #c7c7c7; background: #fff; color: #222; box-shadow: 0 4px 15px #0002; font-family: Arial, sans-serif; }
+.home-printable__paper-kicker { color: #444; font-size: 8px; font-weight: 700; letter-spacing: .08em; }
+.home-printable__paper-title { margin-top: 9px; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.home-printable__paper-rule { margin: 9px 0; border-top: 1px solid #555; }
+.home-printable__prompts { padding-left: 16px; margin: 12px 0 0; font-size: 10px; line-height: 1.45; }
+.home-printable__prompts li { margin-bottom: 9px; }
+.home-printable__prompts li span { display: block; height: 9px; border-bottom: 1px solid #777; }
+.home-printable__sudoku { display: grid; grid-template-columns: repeat(4, 1fr); width: 132px; margin: 12px auto; border: 2px solid #222; }
+.home-printable__sudoku span { display: grid; height: 29px; place-items: center; border: .5px solid #555; color: #222; font-size: 15px; }
+.home-printable__clue { margin: 10px 0; color: #222; font-size: 9px; line-height: 1.4; }
+.home-printable__logic { border-collapse: collapse; margin: 8px auto; color: #222; font-size: 7px; }
+.home-printable__logic th, .home-printable__logic td { min-width: 24px; height: 22px; padding: 2px; border: 1px solid #777; text-align: center; }
+.home-printable__body { padding: 20px; }
+.home-printable__meta { margin: 0; color: var(--text-secondary); font-size: 10px; font-weight: 750; }
+.home-printable__body h3 { margin: 10px 0 0; font-size: 19px; line-height: 1.2; letter-spacing: -.035em; }
+.home-printable__body h3 a:hover { color: var(--text-accent); }
+.home-printable__description { margin: 9px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
+.home-printable__link { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--text-accent); font-size: 12px; font-weight: 750; }
+.home-printable__link svg { width: 14px; height: 14px; }
+.home-printables__cta { margin-top: 20px; }
+@media (max-width: 680px) {
+  .home-printables__grid { grid-template-columns: 1fr; gap: 10px; }
+  .home-printable { display: grid; grid-template-columns: minmax(100px, 38%) minmax(0, 1fr); }
+  .home-printable__preview { height: 185px; padding: 14px 10px 0; }
+  .home-printable__paper { width: 170px; max-width: 100%; height: 220px; padding: 14px 10px; }
+  .home-printable__paper-title { font-size: 10px; }
+  .home-printable__paper-kicker { font-size: 6px; }
+  .home-printable__prompts { font-size: 8px; }
+  .home-printable__sudoku { width: 100%; max-width: 100px; }
+  .home-printable__sudoku span { height: 21px; font-size: 11px; }
+  .home-printable__logic { font-size: 6px; }
+  .home-printable__logic th, .home-printable__logic td { min-width: 0; height: 16px; padding: 1px; }
+  .home-printable__body { padding: 15px; }
+  .home-printable__body h3 { font-size: 16px; }
+  .tool-use-grid { gap: 10px; }
+  .tool-use-grid > div { padding: 15px; }
+  .tool-use-grid h3 { margin: 0 0 7px; }
+  .tool-use-grid p { margin: 0; }
+  .tool-use-grid p + p { margin-top: 8px; }
+}
