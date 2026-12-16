@@ -31,7 +31,7 @@ function extractPageViews(dataLayerEntries) {
 }
 
 try {
-  browser = await chromium.launch({ headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
 
   // 1. Non-EEA/UK/CH visitor (US: America/New_York, en-US)
   {
@@ -133,6 +133,7 @@ try {
       localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() - ttl }));
     }, TTL_180_DAYS_MS);
     await page.reload({ waitUntil: 'networkidle' });
+    await page.locator('[data-consent-banner="true"]').waitFor({ state: 'visible' });
     assert.equal(await page.locator('[data-consent-banner="true"]').count(), 1, 'banner reappears once 180-day opt-out window expires');
     assert.equal(gaRequests.length, requestsBeforeReload, 'expired decline still keeps GA4 off until re-accepted');
 

@@ -102,5 +102,35 @@ try {
     if (bounds.strip.height) assert.ok(bounds.actions.bottom <= bounds.strip.top, `Last Token expanded ${width}: actions clear ad strip`);
     await context.close();
   }
-  console.log(`Pass & Play: ten games, handoff/keyboard/privacy/direct mode and ${entries.length} orientation routes checked; Last Token viewport fit checked at 360–412px.`);
+  // Exercise a reserved banner even when the test viewport is too narrow to
+  // select a live ad unit. This is a geometry fixture, not a creative test.
+  for (const width of [360, 375, 390, 412]) {
+    const context = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true });
+    await stubAdsterraNetwork(context);
+    const page = await context.newPage();
+    for (const [slug, board] of [['tic-tac-toe', '.tic-tac-toe-grid'], ['mancala', '.mancala-table']]) {
+      await page.goto(`${origin}/arcade/${slug}/`);
+      await page.locator(board).waitFor();
+      await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
+      if (slug === 'tic-tac-toe') await page.getByRole('button', { name: 'Start match' }).click();
+      await page.locator('[data-game-fullscreen-toggle]').click();
+      await page.evaluate(() => {
+        const slot = document.querySelector('.arcade-inline-banner-strip .ad-slot');
+        slot.dataset.adStatus = 'active'; slot.dataset.adUnit = '320x50';
+      });
+      const bounds = await page.evaluate(board => {
+        const rect = selector => document.querySelector(selector).getBoundingClientRect().toJSON();
+        return { board: rect(board), stage: rect('.arcade-game-stage'), strip: rect('.arcade-inline-banner-strip') };
+      }, board);
+      assert.ok(bounds.strip.height > 0, `${slug}/${width}: reserved ad fixture is visible`);
+      assert.ok(bounds.board.top >= bounds.stage.top && bounds.board.bottom <= bounds.stage.bottom, `${slug}/${width}: board above reserved ad: ${JSON.stringify(bounds)}`);
+      if (slug === 'mancala') {
+        assert.ok(await page.locator('.mancala-pit').first().evaluate(el => el.getBoundingClientRect().height >= 44), 'Mancala pits retain 44px height');
+        await page.locator('.mancala-rules summary').click();
+        assert.equal(await page.locator('.mancala-rules').evaluate(el => el.open), true, 'rules remain accessible');
+      }
+    }
+    await context.close();
+  }
+  console.log(`Pass & Play: ten games, handoff/keyboard/privacy/direct mode and ${entries.length} orientation routes checked; Last Token, Tic-Tac-Toe and Mancala viewport fit checked at 360–412px.`);
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }

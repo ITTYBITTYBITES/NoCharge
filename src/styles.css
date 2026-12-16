@@ -4170,3 +4170,11 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-game-controls { margin-bottom: 6px; }
   .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-game-surface { gap: 7px; }
 }
+
+/* Keep the Tic-Tac-Toe board above the reserved expanded-stage banner. */
+@media (max-width: 680px) {
+  .arcade-game-stage[data-game-fullscreen="fallback"] .tic-tac-toe-grid { max-width: 360px; }
+}
+.mancala-rules summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; }
+.mancala-rules summary::before { content: '▸'; margin-right: 8px; }
+.mancala-rules[open] summary::before { content: '▾'; }
