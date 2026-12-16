@@ -1,3 +1,4 @@
+import { usePassPlayHandoff } from './PassPlayHandoff';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useArcadeGameRuntime } from './useProgressRuntime';
@@ -30,6 +31,9 @@ function hasFour(board: Cell[], row: number, column: number, mark: Mark): boolea
 }
 
 export default function FourInARow() {
+  const handoff = usePassPlayHandoff();
+  const nextStarter = useRef<1 | 2>(1);
+  const currentStarter = useRef<1 | 2>(1);
   const [board, setBoard] = useState<Cell[]>(() => emptyBoard());
   const [player, setPlayer] = useState<1 | 2>(1);
   const [moves, setMoves] = useState(0);
@@ -44,7 +48,8 @@ export default function FourInARow() {
 
   const reset = useCallback(() => {
     setBoard(emptyBoard());
-    setPlayer(1);
+    currentStarter.current = nextStarter.current;
+    setPlayer(currentStarter.current);
     setMoves(0);
     setStarted(false);
     setWinner(null);
@@ -57,7 +62,7 @@ export default function FourInARow() {
   const start = useCallback(() => {
     reset();
     setStarted(true);
-    setMessage("Player 1's Turn. Choose a column.");
+    setMessage(`Player ${currentStarter.current}'s Turn. Choose a column.`);
   }, [reset]);
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); }, []);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); }, []);
@@ -72,7 +77,7 @@ export default function FourInARow() {
   }, [pendingBreak, runtime]);
 
   const drop = (column: number) => {
-    if (!started || pausedRef.current || winner || column < 0 || column >= COLUMNS) return;
+    if (!started || pausedRef.current || handoff.blocked() || winner || column < 0 || column >= COLUMNS) return;
     let row = ROWS - 1;
     while (row >= 0 && board[row * COLUMNS + column] !== null) row -= 1;
     if (row < 0) return;
@@ -85,12 +90,14 @@ export default function FourInARow() {
     setMoves(nextMoves);
 
     if (hasFour(nextBoard, row, column, mark)) {
+      nextStarter.current = currentStarter.current === 1 ? 2 : 1;
       setWinner(player);
       setMessage(`Player ${player} connects four and wins the round.`);
       setPendingBreak({ outcome: 'win', round: 1 });
       return;
     }
     if (nextMoves === ROWS * COLUMNS) {
+      nextStarter.current = currentStarter.current === 1 ? 2 : 1;
       setWinner('draw');
       setMessage('The board is full. The round is a draw.');
       setPendingBreak({ outcome: 'draw', round: 1 });
@@ -99,6 +106,7 @@ export default function FourInARow() {
 
     const nextPlayer: 1 | 2 = player === 1 ? 2 : 1;
     setPlayer(nextPlayer);
+    handoff.request(nextPlayer);
     setMessage(`Player ${nextPlayer}'s Turn. Choose a column.`);
   };
 

@@ -213,6 +213,8 @@ async function readPassAndPlayLayout(page, boardSelector) {
 }
 
 async function expectDirectPassAndPlayTurn(page, boardSelector, expectedStatus, before, label) {
+  const gate = page.getByRole('dialog', { name: /^Pass to /u });
+  if (await gate.isVisible()) await gate.getByRole('button', { name: /Continue/u }).click();
   const status = page.locator('.arcade-pass-and-play > .module-live-status');
   await page.waitForFunction((expected) => document.querySelector('.arcade-pass-and-play > .module-live-status')?.textContent?.trim() === expected, expectedStatus);
   assert.equal(await status.innerText(), expectedStatus, `${label} announces the active player immediately`);
@@ -767,6 +769,7 @@ try {
           && document.querySelector('.arcade-runtime-provider')?.getAttribute('data-h5-last-breakpoint') === 'round-end');
         assert.equal(await page.locator('[aria-label="Player 1 wins"]').innerText(), '1', 'Tic-Tac-Toe records a completed board win');
         await page.getByRole('button', { name: 'Start board 2' }).click();
+        await page.getByRole('dialog', { name: /^Pass to /u }).getByRole('button', { name: /Continue/u }).click();
         assert.equal(await page.locator('.arcade-tic-tac-toe .module-live-status').innerText(), "Player 2's Turn. Place your O.", 'the opening player alternates on the next board without a Ready gate');
         interactionChecks += 1;
 

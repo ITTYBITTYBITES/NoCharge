@@ -1,3 +1,4 @@
+import { usePassPlayHandoff } from './PassPlayHandoff';
 import { completeDaily, dateKey, requestedDay } from '../../lib/arcadeDaily';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent } from 'react';
@@ -55,6 +56,7 @@ const contrastRatio = (foreground: string, background: string) => {
 const textColorForFill = (hex: string) => contrastRatio('#111111', hex) >= contrastRatio('#fffefa', hex) ? '#111111' : '#fffefa';
 
 export function Phase4CGame({ game }: { game: Phase4cGameId }) {
+  const handoff = usePassPlayHandoff();
   const audio = useLocalArcadeAudio();
   const [nonogramTool, setNonogramTool] = useState<1 | 2>(1);
   const revisionRef = useRef(0);
@@ -70,6 +72,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   const [dotsRow, setDotsRow] = useState(0);
   const [dotsColumn, setDotsColumn] = useState(0);
   const [reversiTarget, setReversiTarget] = useState(19);
+  const [showReversiMoves, setShowReversiMoves] = useState(true);
   const [gardenTarget, setGardenTarget] = useState(0);
   const [wordSearchTarget, setWordSearchTarget] = useState(0);
   const [started, setStarted] = useState(false);
@@ -139,9 +142,16 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   const act = useCallback((action: Phase4cAction) => {
     const setupAction = action.type === 'mode' || action.type === 'size';
     const current = game === 'nonogram' ? nonogramModelRef.current ?? model : model;
-    if (pausedRef.current || current.complete || (!started && !setupAction)) return;
+    if (pausedRef.current || handoff.blocked() || current.complete || (!started && !setupAction)) return;
     const result = phase4cTransition(game, current, action);
     if (result.state !== current) {
+      if (PASS_AND_PLAY_GAMES.has(game) && !result.state.complete) {
+        if (game === 'pass-the-picture' && action.type === 'stroke' && result.state.passes !== current.passes) handoff.request(result.state.passes % 2 === 0 ? 1 : 2, `Artist ${result.state.passes + 1}`);
+        else if (game !== 'pass-the-picture' && result.state.turn !== current.turn) {
+          const turn = result.state.turn;
+          handoff.request(turn === 1 || turn === 'X' || turn === 'r' ? 1 : 2);
+        }
+      }
       revisionRef.current += 1;
       if (game === 'nonogram') { nonogramModelRef.current = result.state; chosenPuzzle.current = result.state.puzzleId; }
       setModel(result.state);
@@ -162,7 +172,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     if (result.breakpoint && result.outcome) {
       setPendingBreak({ outcome: result.outcome, round: Number(model.round ?? 1), breakpoint: result.breakpoint });
     }
-  }, [game, model, started, audio.play]);
+  }, [game, model, started, audio.play, handoff]);
   const actRef = useRef(act);
   actRef.current = act;
 
@@ -550,13 +560,14 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
         return <>
           <p className="phase4c-hint">Place a disc to bracket one or more opponent lines. Every bracketed line flips; the game ends when neither player can move.</p>
           <div className="phase4c-scoreline"><span>Player 1 discs: {model.board.filter((cell: number) => cell === 1).length}</span><strong>Player {model.turn} · {legal.size} legal moves</strong><span>Player 2 discs: {model.board.filter((cell: number) => cell === 2).length}</span></div>
+          <label className="phase4c-check"><input type="checkbox" checked={showReversiMoves} onChange={event => setShowReversiMoves(event.target.checked)} /> Show legal-move markers</label>
           <div className="phase4c-coordinate-controls" role="group" aria-label="Touch-friendly Reversi square selection">
             <label>Row<select aria-label="Reversi row" value={Math.floor(reversiTarget / 8) + 1} disabled={disabled} onChange={(event) => setReversiTarget((Number(event.target.value) - 1) * 8 + reversiTarget % 8)}>{Array.from({ length: 8 }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label>
             <label>Column<select aria-label="Reversi column" value={reversiTarget % 8 + 1} disabled={disabled} onChange={(event) => setReversiTarget(Math.floor(reversiTarget / 8) * 8 + Number(event.target.value) - 1)}>{Array.from({ length: 8 }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label>
             <button className="button button--primary" type="button" disabled={disabled} onClick={() => act({ type: 'cell', index: reversiTarget })}>Place at selected square</button>
           </div>
           <div className="phase4c-grid phase4c-grid--8 reversi-board" role="grid" aria-label="Reversi eight by eight board">
-            {model.board.map((disc: number, index: number) => <button key={index} className={`phase4c-cell phase4c-cell--reversi${legal.has(index) ? ' is-legal' : ''}`} type="button" aria-label={`Row ${Math.floor(index / 8) + 1}, column ${index % 8 + 1}, ${disc ? `Player ${disc} disc` : legal.has(index) ? 'legal move' : 'empty'}`} disabled={disabled || (disc !== 0 || !legal.has(index))} onClick={() => act({ type: 'cell', index })}>{disc ? disc === 1 ? '●' : '○' : legal.has(index) ? '·' : ''}</button>)}
+            {model.board.map((disc: number, index: number) => <button key={index} className={`phase4c-cell phase4c-cell--reversi${showReversiMoves && legal.has(index) ? ' is-legal' : ''}`} type="button" aria-label={`Row ${Math.floor(index / 8) + 1}, column ${index % 8 + 1}, ${disc ? `Player ${disc} disc` : legal.has(index) ? 'legal move' : 'empty'}`} disabled={disabled || (disc !== 0 || !legal.has(index))} onClick={() => act({ type: 'cell', index })}>{disc ? disc === 1 ? '●' : '○' : showReversiMoves && legal.has(index) ? '·' : ''}</button>)}
           </div>
         </>;
       }

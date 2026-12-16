@@ -4070,3 +4070,31 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .share-control__url { display: flex; align-items: center; gap: 8px; flex-basis: 100%; min-width: 0; }
 .share-control__url input { min-width: 0; width: min(100%, 420px); padding: 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--border-medium); border-radius: 6px; }
 @media print { .share-control { display: none !important; } }
+
+/* Portrait-first content layout, without forcing OS rotation or hiding play. */
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  .arcade-game-stage[data-arcade-orientation="portrait"] .arcade-game-stage__surface {
+    width: min(100%, 600px);
+    margin-inline: auto;
+  }
+}
+.pass-play-spotlight { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); }
+.pass-play-spotlight h2 { margin: 0; }
+.pass-play-spotlight > p:not(.eyebrow) { color: var(--text-secondary); }
+.pass-play-spotlight ul { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 16px 0 0; list-style: none; }
+.pass-play-spotlight li a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-medium); border-radius: 999px; }
+.pass-play-spotlight li a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
+.pass-play-settings { margin: 0 0 12px; padding: 12px; border: 1px solid var(--border-medium); border-radius: 12px; }
+.pass-play-settings legend { font-weight: 700; }
+.pass-play-settings label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.pass-play-settings__names { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.pass-play-settings__names label { flex: 1 1 220px; align-items: stretch; flex-direction: column; gap: 4px; }
+.pass-play-settings__names input { min-height: 44px; min-width: 0; padding: 8px; color: var(--ink); background: var(--paper-strong); border: 1px solid var(--border-medium); border-radius: 8px; }
+.pass-play-settings p { margin: 8px 0 0; font-size: 12px; }
+.pass-play-surface-wrap { position: relative; }
+.pass-play-handoff { position: absolute; inset: 0; z-index: 20; background: rgb(9 19 15 / 55%); padding: 16px; }
+.pass-play-handoff__panel { position: sticky; top: 12px; display: grid; justify-items: start; gap: 12px; padding: 20px; border: 1px solid #91a99a; border-radius: 16px; background: #f8fbf5; color: #17251d; }
+.pass-play-handoff__panel h2, .pass-play-handoff__panel p { margin: 0; color: #17251d; }
+.pass-play-handoff__panel button { min-height: 48px; }
+
+.pass-play-handoff--private { background: #102019; }

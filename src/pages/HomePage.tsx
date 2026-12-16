@@ -1,3 +1,4 @@
+import { PassPlaySpotlight } from '../components/PassPlaySpotlight';
 import { HomeHighlights } from '../components/HomeDiscovery';
 import { Link } from 'react-router';
 import { ContentCard } from '../components/ContentCard';
@@ -91,6 +92,8 @@ export function HomePage() {
           {destinations.map((destination) => <DestinationRow key={destination.href} {...destination} />)}
         </div>
       </section>
+
+      <PassPlaySpotlight />
 
       <section className="home-featured section-spacing" aria-labelledby="home-featured-title">
         <SectionHeading id="home-featured-title" eyebrow="One from every section" title="A good place to begin." aside={<TextLink to="/discover/">Browse all {libraryCount} entries</TextLink>}>

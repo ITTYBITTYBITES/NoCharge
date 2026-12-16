@@ -1,3 +1,4 @@
+import { usePassPlayHandoff } from './PassPlayHandoff';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useArcadeGameRuntime } from './useProgressRuntime';
@@ -10,6 +11,7 @@ type PileSize = (typeof STARTING_PILES)[number];
 type BreakEvent = { outcome: 'win'; round: number };
 
 export default function LastToken() {
+  const handoff = usePassPlayHandoff();
   const [pileSize, setPileSize] = useState<PileSize>(21);
   const [pile, setPile] = useState(21);
   const [player, setPlayer] = useState<1 | 2>(1);
@@ -66,7 +68,7 @@ export default function LastToken() {
   };
 
   const take = (amount: number) => {
-    if (!started || pausedRef.current || winner || amount > pile) return;
+    if (!started || pausedRef.current || handoff.blocked() || winner || amount > pile) return;
     const remaining = pile - amount;
     setPile(remaining);
     audio.play(280 + amount * 85);
@@ -79,6 +81,7 @@ export default function LastToken() {
     }
     const nextPlayer: 1 | 2 = player === 1 ? 2 : 1;
     setPlayer(nextPlayer);
+    handoff.request(nextPlayer);
     setStatus({ key: 'lt.turn', vars: { player: nextPlayer } });
   };
 

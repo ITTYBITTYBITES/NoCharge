@@ -119,6 +119,8 @@ export interface ArcadeDocumentation {
 }
 
 export interface ArcadeItem extends CatalogEntryBase<'arcade', 'arcade'> {
+  /** Layout preference; omitted means portrait. This does not lock device rotation. */
+  orientation?: 'portrait' | 'landscape';
   moduleId:
     | 'mancala' | 'slitherlink' | 'warehouse-push' | 'pipe-connect'
     | 'pattern-pairs' | 'sum-sprint' | 'simon'
