@@ -748,100 +748,100 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 #### P04-11 — Logic Grid Puzzles: Four parcels and destinations
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-parcels-and-destinations/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four parcels and destinations
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-12 — Logic Grid Puzzles: Four games and players
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-games-and-players/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four games and players
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-13 — Logic Grid Puzzles: Four workshops and times
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-workshops-and-times/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four workshops and times
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-14 — Logic Grid Puzzles: Four shops and opening order
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-shops-and-opening-order/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four shops and opening order
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-15 — Logic Grid Puzzles: Four boats and docks
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-four-boats-and-docks/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Four boats and docks
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-16 — Logic Grid Puzzles: Five volunteers and jobs
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-volunteers-and-jobs/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five volunteers and jobs
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-17 — Logic Grid Puzzles: Five rooms and exhibits
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-rooms-and-exhibits/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five rooms and exhibits
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-18 — Logic Grid Puzzles: Five trains and platforms
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-trains-and-platforms/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five trains and platforms
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-19 — Logic Grid Puzzles: Five teams and colors named in text
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-teams-and-colors-named-in-text/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five teams and colors named in text
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P04-20 — Logic Grid Puzzles: Five visitors and arrival order
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/logic-grids-five-visitors-and-arrival-order/`.
 - **Audience:** puzzle-solvers, adult-learners, libraries.
-- **Task:** Five visitors and arrival order
+- **Task:** Original logic-grid worksheet with a unique independently checked solution and a separate answer key.
 - **Format/instructions contract:** deduction matrix. Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
@@ -2525,7 +2525,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-03 — Word Ladders: Three-letter four-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-four-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter four-step chain
@@ -2535,7 +2535,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-04 — Word Ladders: Three-letter vowel changes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-vowel-changes/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter vowel changes
@@ -2545,7 +2545,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-05 — Word Ladders: Three-letter consonant changes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-consonant-changes/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter consonant changes
@@ -2555,7 +2555,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-06 — Word Ladders: Three-letter clue-supported chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-three-letter-clue-supported-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Three-letter clue-supported chain
@@ -2565,7 +2565,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-07 — Word Ladders: Four-letter two-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-two-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter two-step chain
@@ -2575,7 +2575,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-08 — Word Ladders: Four-letter three-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-three-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter three-step chain
@@ -2585,7 +2585,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-09 — Word Ladders: Four-letter four-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-four-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter four-step chain
@@ -2595,7 +2595,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-10 — Word Ladders: Four-letter five-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-five-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter five-step chain
@@ -2605,7 +2605,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-11 — Word Ladders: Four-letter vowel bridge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-vowel-bridge/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter vowel bridge
@@ -2615,7 +2615,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-12 — Word Ladders: Four-letter consonant bridge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-consonant-bridge/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter consonant bridge

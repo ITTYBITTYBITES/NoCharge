@@ -18,14 +18,14 @@ try {
   const { validateContentRegistry } = await vite.ssrLoadModule('/src/content/registry.ts');
   const { getAvailablePrintableTopics, getPublishedPrintableTopics } = await vite.ssrLoadModule('/src/content/printableTopics.ts');
   const site = await vite.ssrLoadModule('/src/site.ts');
-  assert.equal(data.length, 10);
-  assert.equal(logicPrintables.length, 10);
-  assert.equal(new Set(data.map(p => p.slug)).size, 10);
+  assert.equal(data.length, 20);
+  assert.equal(logicPrintables.length, 20);
+  assert.equal(new Set(data.map(p => p.slug)).size, 20);
   for (const p of data) {
     assert.equal(p.groups.length, 3);
     assert.equal(new Set(p.groups.flat()).size, p.groups.flat().length);
     const all = candidates(p);
-    assert.equal(all.length, p.groups[0].length === 3 ? 36 : 576);
+    assert.equal(all.length, p.groups[0].length === 3 ? 36 : p.groups[0].length === 4 ? 576 : 14400);
     for (const [g, i, h, j, paired] of p.clues) {
       assert.ok(Number.isInteger(g) && g >= 0 && g < 3);
       assert.ok(Number.isInteger(h) && h > g && h < 3);
@@ -52,12 +52,12 @@ try {
     assert.ok(html.includes('hidden="" class="printable-answer-key"'));
     assert.equal(site.getPageSEO(path).robots, 'index,follow');
   }
-  assert.equal(getAvailablePrintableTopics().find(t => t.id === 'P04').entries.length, 10);
+  assert.equal(getAvailablePrintableTopics().find(t => t.id === 'P04').entries.length, 20);
   assert.equal(getPublishedPrintableTopics().length, 60, 'All populated topic hubs are routed');
   assert.equal(site.getPageSEO('/printables/topics/logic-grids/').robots, 'index,follow');
   for (const groups of [[], [{label: 'Only one', members:['A','B','C']}], data[0].groups.map(members => ({label:'Duplicate',members})), data[0].groups.map((members,i) => ({label:String(i), members:i ? members : ['A','A','B']}))]) {
     const bad = { ...logicPrintables[0], sheetData: { ...logicPrintables[0].sheetData, logicGroups: groups } };
     assert.ok(validateContentRegistry([bad]).some(issue => issue.message.includes('logic grids require')));
   }
-  console.log('Logic printables: 10 unique-solution instances, all clues necessary, exact printed clues/keys, semantic matrices, SSR/SEO, partial-topic and malformed-data gates passed.');
+  console.log('Logic printables: 20 unique-solution instances, all clues necessary, exact printed clues/keys, semantic matrices, SSR/SEO, partial-topic and malformed-data gates passed.');
 } finally { await vite.close(); }

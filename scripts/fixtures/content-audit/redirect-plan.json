@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 402,
+    "publishedDetailRoutes": 422,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
       "guides": 12,
-      "printables": 328
+      "printables": 348
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -93,6 +93,26 @@
       "game-night-kit"
     ],
     "publishedPrintableSlugs": [
+      "word-ladders-three-letter-four-step-chain",
+      "word-ladders-three-letter-vowel-changes",
+      "word-ladders-three-letter-consonant-changes",
+      "word-ladders-three-letter-clue-supported-chain",
+      "word-ladders-four-letter-two-step-chain",
+      "word-ladders-four-letter-three-step-chain",
+      "word-ladders-four-letter-four-step-chain",
+      "word-ladders-four-letter-five-step-chain",
+      "word-ladders-four-letter-vowel-bridge",
+      "word-ladders-four-letter-consonant-bridge",
+      "logic-grids-four-parcels-and-destinations",
+      "logic-grids-four-games-and-players",
+      "logic-grids-four-workshops-and-times",
+      "logic-grids-four-shops-and-opening-order",
+      "logic-grids-four-boats-and-docks",
+      "logic-grids-five-volunteers-and-jobs",
+      "logic-grids-five-rooms-and-exhibits",
+      "logic-grids-five-trains-and-platforms",
+      "logic-grids-five-teams-and-colors-named-in-text",
+      "logic-grids-five-visitors-and-arrival-order",
       "acorn-4x4-sudoku",
       "birch-4x4-sudoku",
       "cedar-4x4-sudoku",
@@ -431,8 +451,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 778,
-    "canonicalSitemapUrls": 752,
+    "prerenderedPages": 798,
+    "canonicalSitemapUrls": 772,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

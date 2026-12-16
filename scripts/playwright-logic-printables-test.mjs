@@ -61,5 +61,5 @@ try {
   assert.equal(await staticPage.locator('.printable-authored-prompts > li').count(), puzzles[0].clues.length);
   await noJS.close();
   assert.deepEqual(errors, []);
-  console.log(`Logic browser: 10 puzzles at 320/768/1440, ${pdfCount} Letter/A4 PDFs with exact page sizes/counts, answer toggle, print control, no-JS and no page errors passed.`);
+  console.log(`Logic browser: ${puzzles.length} puzzles at 320/768/1440, ${pdfCount} Letter/A4 PDFs with exact page sizes/counts, answer toggle, print control, no-JS and no page errors passed.`);
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }
