@@ -919,7 +919,18 @@ try {
         await page.getByRole('button', { name: 'Draw horizontal edge row 1, column 1' }).click();
         await expectDirectPassAndPlayTurn(page, '.phase4c-boxes', "Player 2's Turn.", dotsLayout, 'Dots & Boxes');
         await verifyArcadePauseResume(page, 'Dots & Boxes', true);
+        dotsLayout = await readPassAndPlayLayout(page, '.phase4c-boxes');
         await page.getByRole('button', { name: 'Draw horizontal edge row 2, column 1' }).click();
+        const dotsGate = page.getByRole('dialog', { name: /^Pass to /u });
+        await dotsGate.waitFor({ state: 'visible' });
+        const dotsSurface = page.locator('.pass-play-surface-wrap > div').first();
+        assert.equal(await dotsSurface.evaluate(element => element.inert), true, 'handoff makes the game inert');
+        const nextEdge = dots.locator('button[aria-label="Draw vertical edge row 1, column 1"]');
+        const beforeBlockedAction = await dots.locator('.phase4c-boxes').innerHTML();
+        await nextEdge.evaluate(button => button.click());
+        assert.equal(await dots.locator('.phase4c-boxes').innerHTML(), beforeBlockedAction, 'game ignores input before handoff is confirmed');
+        await expectDirectPassAndPlayTurn(page, '.phase4c-boxes', "Player 1's Turn.", dotsLayout, 'Dots & Boxes second edge');
+        assert.equal(await dotsSurface.evaluate(element => element.inert), false, 'confirming the handoff restores game input');
         dotsLayout = await readPassAndPlayLayout(page, '.phase4c-boxes');
         await page.getByRole('button', { name: 'Draw vertical edge row 1, column 1' }).click();
         await expectDirectPassAndPlayTurn(page, '.phase4c-boxes', "Player 2's Turn.", dotsLayout, 'Dots & Boxes');
