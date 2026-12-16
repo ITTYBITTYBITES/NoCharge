@@ -4178,3 +4178,46 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .mancala-rules summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; }
 .mancala-rules summary::before { content: '▸'; margin-right: 8px; }
 .mancala-rules[open] summary::before { content: '▾'; }
+
+/* Compact board exists alongside the original, larger edge-list interface. */
+.phase4c-compact-boxes { display: none; }
+@media (max-width: 680px) {
+  .arcade-pass-and-play.phase4c-game { padding: 10px; }
+  .arcade-pass-and-play.phase4c-game .module-scoreboard { gap: 5px; margin-bottom: 5px; }
+  .arcade-pass-and-play.phase4c-game .module-scoreboard > div { padding: 5px; }
+  .arcade-pass-and-play.phase4c-game .module-scoreboard output { font-size: 14px; }
+  .arcade-pass-and-play.phase4c-game > .module-live-status { min-height: 30px; margin: 4px 0; }
+  .arcade-pass-and-play .phase4c-game-controls { gap: 5px; margin-bottom: 4px; }
+  .arcade-pass-and-play .phase4c-game-surface { display: flex; flex-direction: column; gap: 4px; }
+  .arcade-pass-and-play .phase4c-game-surface > .phase4c-hint { order: 20; }
+  .arcade-pass-and-play .phase4c-scoreline { gap: 3px 8px; }
+  .arcade-pass-and-play .phase4c-coordinate-controls { gap: 4px; }
+  .arcade-pass-and-play .phase4c-coordinate-controls .button { flex: 1 1 135px; }
+  .arcade-pass-and-play :is(.checkers-board, .reversi-board, .gomoku-board, .phase4c-morris-board, .phase4c-drawing-surface) { width: min(100%, 190px); margin: 4px auto; }
+  .arcade-pass-and-play :is(.checkers-board, .reversi-board) .phase4c-cell { min-height: 0; }
+  .arcade-pass-and-play .phase4c-morris-board { width: min(calc(100% - 36px), 190px); margin: 17px auto; }
+  .arcade-pass-and-play .phase4c-boxes { width: min(100%, 190px); }
+  .arcade-pass-and-play .phase4c-boxes-list, .arcade-pass-and-play .phase4c-box-owner-grid { display: none; }
+  .arcade-pass-and-play .phase4c-compact-boxes { display: grid; width: min(100%, 190px); aspect-ratio: 1; margin: 4px auto; grid-template-columns: repeat(4, 10px 1fr) 10px; grid-template-rows: repeat(4, 10px 1fr) 10px; }
+  .compact-box-dot { align-self: center; justify-self: center; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+  .compact-box-owner { display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+  .compact-box-owner.is-player-1 { background: #bd513d; color: white; }
+  .compact-box-owner.is-player-2 { background: #18786e; color: white; }
+  .compact-box-edge { min-width: 0; min-height: 0; padding: 0; border: 0; border-radius: 4px; background: var(--border-medium); cursor: pointer; }
+  .compact-box-edge.is-horizontal { height: 8px; align-self: center; }
+  .compact-box-edge.is-vertical { width: 8px; justify-self: center; }
+  .phase4c-game .compact-box-edge.is-drawn:disabled { background: var(--ink); }
+  .compact-box-edge:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
+  .phase4c-pass-the-picture .phase4c-piece-row { flex-wrap: nowrap; gap: 3px; }
+  .phase4c-pass-the-picture .phase4c-piece-row .button { flex: 1 1 0; min-width: 0; padding-inline: 2px; font-size: 10px; }
+  .phase4c-pass-the-picture .phase4c-action-row { gap: 4px; }
+  .phase4c-pass-the-picture .phase4c-action-row .button { flex: 1 1 45%; min-width: 0; padding-inline: 4px; }
+}
+@media (max-width: 680px) {
+  /* Enlarge the compact edge hit regions while the coordinate controls retain
+     full 44px targets for precise selection and assistive input. */
+  .compact-box-edge { position: relative; }
+  .compact-box-edge::after { content: ''; position: absolute; }
+  .compact-box-edge.is-horizontal::after { inset: -14px 0; }
+  .compact-box-edge.is-vertical::after { inset: 0 -14px; }
+}

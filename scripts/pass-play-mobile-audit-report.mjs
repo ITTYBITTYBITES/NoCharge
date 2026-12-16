@@ -1,7 +1,7 @@
 // Exploratory geometry report, not a passing gate. The forced ad attributes
 // reserve the existing CSS strip but do not serve or verify a real creative.
 import { chromium } from 'playwright';
-import { preview } from 'vite';
+import { preview, createServer } from 'vite';
 import { writeFile } from 'node:fs/promises';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
@@ -11,13 +11,13 @@ const boards = {
   'four-in-a-row': ['.four-in-a-row-controls', '.four-in-a-row-board'],
   mancala: ['.mancala-table'],
   checkers: ['.checkers-board', '.phase4c-coordinate-controls'],
-  'dots-and-boxes': ['.phase4c-boxes', '.phase4c-box-owner-grid', '.phase4c-coordinate-controls'],
+  'dots-and-boxes': ['.phase4c-compact-boxes', '.phase4c-coordinate-controls'],
   gomoku: ['.gomoku-board', '.phase4c-coordinate-controls'],
   'nine-mens-morris': ['.phase4c-morris-board', '.phase4c-coordinate-controls'],
   'pass-the-picture': ['.phase4c-drawing-surface', '.phase4c-action-row'],
   reversi: ['.reversi-board', '.phase4c-coordinate-controls'],
 };
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+const server = process.env.AUDIT_DEV ? await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' }).then(async server => { await server.listen(); return server; }) : await preview({ preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
 const results = [];

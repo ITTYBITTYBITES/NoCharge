@@ -330,13 +330,31 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
             <label>Edge column<select aria-label="Dots and Boxes column" value={dotsColumn + 1} disabled={disabled} onChange={(event) => setDotsColumn(Number(event.target.value) - 1)}>{Array.from({ length: dotsOrientation === 'h' ? 4 : 5 }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label>
             <button className="button button--primary" type="button" disabled={disabled} onClick={() => act({ type: 'edge', orientation: dotsOrientation, row: dotsRow, column: dotsColumn })}>Draw selected edge</button>
           </div>
-          <div className="phase4c-boxes" role="group" aria-label="Dots and Boxes horizontal edges; each line button draws one edge">
+          <div className="phase4c-boxes" role="group" aria-label="Dots and Boxes edge controls">
+          <div className="phase4c-compact-boxes" role="group" aria-label="Dots and Boxes compact board">
+            {Array.from({ length: 81 }, (_, cell) => {
+              const row = Math.floor(cell / 9), column = cell % 9;
+              if (row % 2 === 0 && column % 2 === 0) return <span className="compact-box-dot" aria-hidden="true" key={cell} />;
+              if (row % 2 && column % 2) {
+                const index = Math.floor(row / 2) * 4 + Math.floor(column / 2);
+                const owner = model.boxes[index];
+                return <span key={cell} className={`compact-box-owner${owner ? ` is-player-${owner}` : ''}`} aria-label={`Box ${index + 1}, ${owner ? `Player ${owner}` : 'unclaimed'}`}>{owner ? `P${owner}` : ''}</span>;
+              }
+              const horizontal = row % 2 === 0;
+              const edgeRow = Math.floor(row / 2), edgeColumn = Math.floor(column / 2);
+              const index = horizontal ? edgeRow * 4 + edgeColumn : edgeRow * 5 + edgeColumn;
+              const drawn = horizontal ? model.horizontal[index] : model.vertical[index];
+              return <button key={cell} className={`compact-box-edge${horizontal ? ' is-horizontal' : ' is-vertical'}${drawn ? ' is-drawn' : ''}`} type="button" aria-label={`Draw ${horizontal ? 'horizontal' : 'vertical'} edge row ${edgeRow + 1}, column ${edgeColumn + 1}`} disabled={disabled || drawn} onClick={() => act({ type: 'edge', orientation: horizontal ? 'h' : 'v', row: edgeRow, column: edgeColumn })} />;
+            })}
+          </div>
+          <div className="phase4c-boxes-list" role="group" aria-label="Dots and Boxes horizontal edges; each line button draws one edge">
             <h3>Horizontal edges</h3><div className="phase4c-edge-grid">
               {model.horizontal.map((drawn: boolean, index: number) => <button key={`h${index}`} className={`phase4c-edge${drawn ? ' is-drawn' : ''}`} type="button" aria-label={`Draw horizontal edge row ${Math.floor(index / 4) + 1}, column ${index % 4 + 1}`} disabled={disabled || drawn} onClick={() => act({ type: 'edge', orientation: 'h', row: Math.floor(index / 4), column: index % 4 })}>{drawn ? '━━━━' : '┄┄┄┄'}</button>)}
             </div>
             <h3>Vertical edges</h3><div className="phase4c-edge-grid">
               {model.vertical.map((drawn: boolean, index: number) => <button key={`v${index}`} className={`phase4c-edge${drawn ? ' is-drawn' : ''}`} type="button" aria-label={`Draw vertical edge row ${Math.floor(index / 5) + 1}, column ${index % 5 + 1}`} disabled={disabled || drawn} onClick={() => act({ type: 'edge', orientation: 'v', row: Math.floor(index / 5), column: index % 5 })}>{drawn ? '┃' : '┆'}</button>)}
             </div>
+          </div>
           </div>
           <div className="phase4c-box-owner-grid" role="grid" aria-label="Claimed boxes">
             {model.boxes.map((owner: number, index: number) => <span key={index} aria-label={`Box ${index + 1}, ${owner ? `Player ${owner}` : 'unclaimed'}`} className={owner ? `is-player-${owner}` : ''}>{owner ? `P${owner}` : '□'}</span>)}
