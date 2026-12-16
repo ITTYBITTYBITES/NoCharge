@@ -567,9 +567,11 @@ try {
         await arcadeDirectoryCards.first().waitFor({ state: 'visible' });
         assert.equal(await arcadeDirectoryCards.count(), 32, 'the Arcade directory retains thirty games and adds Mancala and Slitherlink, separate from two new-release cards');
         await page.locator('select[aria-label="Filter by category"]').selectOption({ label: 'Puzzle' });
+        await page.waitForFunction(() => document.querySelectorAll('.catalog-directory .catalog-card').length === 3);
         assert.equal(await arcadeDirectoryCards.count(), 3, 'Puzzle filter returns Pattern Pairs, Lights Out, and Twenty Forty-Eight');
         assert.ok((await arcadeDirectoryCards.locator('h3').allInnerTexts()).some((title) => title.includes('Lights Out')), 'category filter includes a rebuilt logic game');
         await page.locator('select[aria-label="Filter by category"]').selectOption('all');
+        await page.waitForFunction(() => document.querySelectorAll('.catalog-directory .catalog-card').length === 32);
         assert.equal(await arcadeDirectoryCards.count(), 32, 'resetting the category filter restores all published Arcade directory entries');
         interactionChecks += 1;
 
@@ -586,8 +588,10 @@ try {
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
         assert.equal(await page.locator('.catalog-card').count(), catalogCount, 'Discover includes all published registry records');
         await page.locator('select[aria-label="Filter by section"]').selectOption('tools');
+        await page.waitForFunction(count => document.querySelectorAll('.discover-directory .catalog-card').length === count, toolCount);
         assert.equal(await page.locator('.catalog-card').count(), toolCount, 'Discover section filter returns all published tools');
         await page.locator('select[aria-label="Discover category"]').selectOption({ label: 'Writing' });
+        await page.waitForFunction(() => document.querySelectorAll('.discover-directory .catalog-card').length === 1);
         assert.equal(await page.locator('.catalog-card').count(), 1, 'Discover category filter narrows the current section');
         assert.ok((await page.locator('.catalog-card h3').innerText()).includes('Word Counter'), 'filtered Discover result is the matching tool');
         interactionChecks += 1;

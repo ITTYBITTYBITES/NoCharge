@@ -263,17 +263,20 @@ function scrollInstantlyToHash(hash: string): () => void {
 function RouteScrollManager() {
   const location = useLocation();
   const navigationType = useNavigationType();
-  const previousLocationKey = useRef(location.key);
+  const previousLocation = useRef({ key: location.key, pathname: location.pathname, hash: location.hash });
 
   useIsomorphicLayoutEffect(() => {
-    if (previousLocationKey.current === location.key) return;
-    previousLocationKey.current = location.key;
+    const previous = previousLocation.current;
+    if (previous.key === location.key) return;
+    previousLocation.current = { key: location.key, pathname: location.pathname, hash: location.hash };
 
+    // Filter-only navigation should not move the directory away from its controls.
+    if (previous.pathname === location.pathname && previous.hash === location.hash) return;
     // Leave POP navigation to the browser's native scroll restoration.
     if (navigationType === 'POP') return;
     if (location.hash) return scrollInstantlyToHash(location.hash);
     scrollInstantlyToTop();
-  }, [location.key, location.hash, navigationType]);
+  }, [location.key, location.pathname, location.hash, navigationType]);
 
   return null;
 }

@@ -32,7 +32,7 @@ try {
     assert.ok(await experienceCards.count() > 0);
     for (const card of await experienceCards.all()) {
       assert.equal(await card.locator('.experience-platform-badge').count(), 1);
-      assert.equal(await card.locator('.catalog-card__bottom a').count(), 0);
+      assert.equal(await card.locator('.catalog-card__bottom a:not(.catalog-card__tags a)').count(), 0);
       assert.equal(await card.locator('.catalog-card__action').count(), 1);
       assert.equal(await card.locator('h3').count(), 1);
       if (width <= 412) assert.equal(await card.evaluate(el => getComputedStyle(el).paddingTop), '17px');

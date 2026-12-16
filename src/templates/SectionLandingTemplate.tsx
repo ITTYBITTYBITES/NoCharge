@@ -2,10 +2,13 @@ import { PassPlaySpotlight } from '../components/PassPlaySpotlight';
 import { ArcadeNavigation } from '../components/ArcadeNavigation';
 import { EXPERIENCE_AVAILABILITY, experienceAvailability } from '../content/experienceAvailability';
 import { ArcadeDaily } from '../components/ArcadeDaily';
-import { categoryLabel, categoryMatches, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
+import { categoryLabel, categoryMatches, tagLabel, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
 import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
+import { useDirectoryQuery } from '../hooks/useDirectoryQuery';
+import { resolveFacet } from '../content/directoryFilters';
+import { arcadePlayMode } from '../content/arcadeDiscovery';
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { AdSlot } from '../components/AdSlot';
 import type { AdSlotId } from '../integrations/advertising';
 import { ContentCard } from '../components/ContentCard';
@@ -45,14 +48,19 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   const directoryAdSlot = directoryAdSlots[section];
   const categories = uniqueLabels(entries.map(entry => entry.category), categoryLabel);
   const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay);
-  const [category, setCategory] = useState(initialCategory ? categoryLabel(initialCategory) : 'all');
-  const [tag, setTag] = useState('all');
-  const [availability, setAvailability] = useState('all');
-  const [sort, setSort] = useState<SortOrder>(section === 'arcade' ? 'newest' : 'featured');
-
-  useEffect(() => {
-    if (initialCategory !== undefined) setCategory(categoryLabel(initialCategory));
-  }, [initialCategory]);
+  const { params, update } = useDirectoryQuery();
+  const defaultCategory = initialCategory ? categoryLabel(initialCategory) : 'all';
+  const resolvedCategory = resolveFacet(params.get('category'), categories, 'category');
+  const category = params.has('category') ? resolvedCategory : defaultCategory;
+  const tag = resolveFacet(params.get('tag'), uniqueLabels(tags, tagLabel), 'tag');
+  const availability = EXPERIENCE_AVAILABILITY.some(option => option.id === params.get('availability')) ? params.get('availability')! : 'all';
+  const mode = section === 'arcade' && ['pass-and-play', 'single-player'].includes(params.get('mode') ?? '') ? params.get('mode')! : 'all';
+  const defaultSort: SortOrder = section === 'arcade' ? 'newest' : 'featured';
+  const sort = (['featured', 'newest', 'title'].includes(params.get('sort') ?? '') ? params.get('sort') : defaultSort) as SortOrder;
+  const setCategory = (value: string) => update({ category: value === 'all' && initialCategory === undefined ? null : value });
+  const setTag = (value: string) => update({ tag: value === 'all' ? null : value });
+  const setAvailability = (value: string) => update({ availability: value === 'all' ? null : value });
+  const setSort = (value: SortOrder) => update({ sort: value === defaultSort ? null : value });
 
   const studioFilter: StudioCategoryFilter = category === 'Games & Interactive Releases'
     ? 'games'
@@ -68,20 +76,16 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
   const visibleEntries = useMemo(() => entries
     .filter((entry) => categoryMatches(entry.category, category))
     .filter((entry) => tagMatches(entry.tags, tag))
+    .filter(entry => mode === 'all' || (arcadePlayMode(entry) === '2-Player Pass & Play') === (mode === 'pass-and-play'))
     .filter(entry => availability === 'all' || entry.kind !== 'experience' || experienceAvailability(entry) === availability)
     .sort((left, right) => {
       if (sort === 'featured' && left.featured !== right.featured) return left.featured ? -1 : 1;
       if (sort === 'newest' && section === 'arcade') return compareArcadeNewest(left, right);
       if (sort === 'newest' && left.updatedAt !== right.updatedAt) return compareUpdatedAt(right.updatedAt, left.updatedAt);
       return compareForDisplay(left.title, right.title);
-    }), [entries, category, tag, sort, section, availability]);
+    }), [entries, category, tag, sort, section, availability, mode]);
 
-  const resetFilters = () => {
-    setCategory('all');
-    setTag('all');
-    setAvailability('all');
-    setSort(section === 'arcade' ? 'newest' : 'featured');
-  };
+  const resetFilters = () => update({ category: initialCategory ? 'all' : null, tag: null, availability: null, mode: null, sort: null });
 
   const introLead = section === 'experiences'
     ? 'Play Barn Road Chronicles: Act 1, Shattered Foil and Yearglass Sanctuary in your browser without an account; their saves stay local. Explore Android game showcases and product overviews separately.'
@@ -156,7 +160,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
       {section === 'arcade' && <ArcadeNavigation current="arcade" />}
 
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
-      {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} />}
+      {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} tag={tag} />}
 
       {section === 'arcade' && initialCategory === undefined && <><PassPlaySpotlight /><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p></>}
 
@@ -204,6 +208,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
               ? <>Choose a category or tag: single player, timed, untimed, single session or local records. Pass &amp; Play means sharing one device. Local records keep best scores or completion marks, not a saved board. Try <a href="/arcade/pattern-pairs/">Pattern Pairs</a> for untimed solo play, <a href="/arcade/sum-sprint/">Sum Sprint</a> for a one-minute round, or <a href="/arcade/last-token/">Last Token</a> for two. <a href="/search/">Search all games and tools</a> by title or keyword.</>
               : 'Filter by category or tag, then choose how you want the directory ordered. Only published entries appear here.'}
         </SectionHeading>
+        <noscript>Filtering requires JavaScript; all published links remain available below.</noscript>
         <div className="catalog-filters" aria-label={t('filters.groupLabel', { label: definition.title })}>
           <label>
             <span>{t('filters.category')}</span>
@@ -212,12 +217,13 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
               {categories.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </label>
-          {isExperiences ? <label><span>Availability</span>
+          {section === 'arcade' && <label><span>Play mode</span><select aria-label="Play mode" value={mode} onChange={event => update({ mode: event.target.value === 'all' ? null : event.target.value })}><option value="all">All modes</option><option value="single-player">Single player</option><option value="pass-and-play">Pass &amp; Play</option></select></label>}
+          {isExperiences && <label><span>Availability</span>
             <select aria-label="Experience availability" value={availability} onChange={event => setAvailability(event.target.value)}>
               <option value="all">All Experiences</option>
               {EXPERIENCE_AVAILABILITY.map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
             </select>
-          </label> : <>
+          </label>}
           <label>
             <span>{t('filters.tag')}</span>
             <select aria-label={t('filters.byTag')} value={tag} onChange={(event) => setTag(event.target.value)}>
@@ -225,7 +231,6 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
               <DiscoveryTagOptions tags={tags} />
             </select>
           </label>
-          </>}
           <label>
             <span>{t('filters.sort')}</span>
             <select aria-label={t('filters.sortEntries')} value={sort} onChange={(event) => setSort(event.target.value as SortOrder)}>

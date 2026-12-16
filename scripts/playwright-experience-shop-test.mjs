@@ -92,7 +92,7 @@ async function inspectBarnRoadDirectory(page, mode, viewport, event) {
   const card = page.locator('.catalog-grid .catalog-card').filter({ has: page.locator('a[href="/experiences/barn-road-chronicles/"]') });
   assert.equal(await card.count(), 1, `Barn Road Chronicles has one local directory card (${mode}/${viewport.name}/${event})`);
   const result = await card.evaluate((element) => {
-    const textContrast = [...element.querySelectorAll('.catalog-card__meta span, h3, p, .catalog-card__tags span')].flatMap((item) => {
+    const textContrast = [...element.querySelectorAll('.catalog-card__meta span, h3, p, .catalog-card__tags a')].flatMap((item) => {
       const text = (item.innerText ?? item.textContent ?? '').trim();
       if (!text || !item.getClientRects().length) return [];
       let background = '';
@@ -120,7 +120,7 @@ async function inspectBarnRoadDirectory(page, mode, viewport, event) {
   });
   assert.equal(result.category, 'Games & Interactive Releases', `Barn Road Chronicles is categorized with games and interactive releases (${mode}/${event})`);
   assert.equal(result.href, '/experiences/barn-road-chronicles/', `the directory card points only to the local BRC route (${mode}/${event})`);
-  assert.deepEqual([...new Set(result.links)], ['/experiences/barn-road-chronicles/'], `the BRC card does not publish an unverified external product destination (${mode}/${event})`);
+  assert.ok(result.links.every(href => href === '/experiences/barn-road-chronicles/' || href.startsWith('/experiences/?tag=')), `the BRC card contains only its local route and local filter links (${mode}/${event})`);
   assert.ok(result.title.includes('Barn Road Chronicles: Act 1'), `the BRC title remains readable in the directory (${mode}/${event})`);
   assert.equal(result.hasImages, false, `the Experience card has no unregistered or remote artwork (${mode}/${event})`);
   assert.equal(result.theme, mode, `the BRC directory card is checked in ${mode} theme`);
@@ -464,7 +464,7 @@ try {
         'all four ITTYBITTYBITES app cards render in Experiences');
       assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, 'Shop and store links are absent from the Experiences shell');
       assert.equal(await page.locator('.primary-nav a[href="/experiences/"]').count(), 1, 'Experiences navigation remains available');
-      assert.equal(await page.locator('.catalog-filters select').count(), 3, 'existing Experience filters remain available');
+      assert.equal(await page.locator('.catalog-filters select').count(), 4, 'Experience filters include category, availability, tag and sort');
       assert.equal(await page.locator('.catalog-grid .catalog-card').count(), 7, 'the local BRC game, two static release showcases, and two editorial overviews remain searchable');
       assert.equal(await page.locator('a[href="https://store.nocharge.net"]').count(), 0, 'the Experiences directory has no NoCharge store destination or commerce CTA');
       assert.equal(await page.locator('main a[href^="https://play.google.com"], main a[download], main [data-nocharge-store-link]').count(), 0, 'the Experiences directory does not promote downloads, app-store installs, or NoCharge commerce');

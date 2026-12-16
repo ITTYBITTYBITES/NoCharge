@@ -1,4 +1,5 @@
 import { getPublishedBySection } from '../content/registry';
+import { tagMatches } from '../content/discoveryTaxonomy';
 import { experienceAvailability } from '../content/experienceAvailability';
 import { Link } from 'react-router';
 import { SectionHeading } from './Primitives';
@@ -18,12 +19,12 @@ const filterToCategory: Record<Exclude<StudioCategoryFilter, 'all'>, ExperienceP
 };
 
 export function ExperienceProductDirectory({
-  activeFilter = 'all', availability = 'all',
+  activeFilter = 'all', availability = 'all', tag = 'all',
 }: {
-  activeFilter?: StudioCategoryFilter; availability?: string;
+  activeFilter?: StudioCategoryFilter; availability?: string; tag?: string;
 }) {
   const entries = getPublishedBySection('experiences');
-  const eligible = (slug: string) => availability === 'all' || entries.some(entry => entry.kind === 'experience' && entry.slug === slug && experienceAvailability(entry) === availability);
+  const eligible = (slug: string) => entries.some(entry => entry.kind === 'experience' && entry.slug === slug && (availability === 'all' || experienceAvailability(entry) === availability) && tagMatches(entry.tags, tag));
   const products = getPublishedExperienceProducts().filter(product => eligible(product.slug));
   const brcTheme = getExperienceTheme('barn-road-chronicles');
   const visibleCategories = activeFilter === 'all'

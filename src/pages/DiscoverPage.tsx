@@ -1,6 +1,8 @@
 import { categoryMatches, tagMatches } from '../content/discoveryTaxonomy';
 import { DiscoveryTagOptions } from '../components/DiscoveryTagOptions';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
+import { useDirectoryQuery } from '../hooks/useDirectoryQuery';
+import { resolveFacet } from '../content/directoryFilters';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
@@ -15,12 +17,13 @@ import { useT } from '../i18n/useT';
 export function DiscoverPage() {
   const entries = getPublishedEntries();
   const sectionFacets = getFacets();
-  const [section, setSection] = useState('all');
+  const { params, update } = useDirectoryQuery();
+  const section = sectionFacets.sections.some(item => item.id === params.get('section')) ? params.get('section')! : 'all';
   const sectionEntries = entries.filter(entry => section === 'all' || entry.section === section);
   const facets = getFacets(undefined, section === 'all' ? undefined : section as ContentSection);
-  const [category, setCategory] = useState('all');
-  const [tag, setTag] = useState('all');
-  const [featuredOnly, setFeaturedOnly] = useState(false);
+  const category = resolveFacet(params.get('category'), facets.categories, 'category');
+  const tag = resolveFacet(params.get('tag'), facets.tags, 'tag');
+  const featuredOnly = params.get('featured') === '1';
   const { t, tn } = useT();
 
   const visibleEntries = useMemo(() => entries
@@ -33,12 +36,7 @@ export function DiscoverPage() {
       || compareForDisplay(left.title, right.title)),
   [entries, section, category, tag, featuredOnly]);
 
-  const clearFilters = () => {
-    setSection('all');
-    setCategory('all');
-    setTag('all');
-    setFeaturedOnly(false);
-  };
+  const clearFilters = () => update({ section: null, category: null, tag: null, featured: null });
 
   return (
     <div className="page-container destination-page discover-page">
@@ -54,30 +52,31 @@ export function DiscoverPage() {
         <SectionHeading id="discover-library-title" eyebrow="The published library" title="Find a useful next click." aside={<span className="catalog-count">{tn('catalog.count.entries', sectionEntries.length)}</span>}>
           Every card links to its public detail page. Draft and archived records are not included in these results or filters.
         </SectionHeading>
+        <noscript>Filtering requires JavaScript; all published links remain available below.</noscript>
         <div className="catalog-filters catalog-filters--discover" aria-label={t('filters.discoverGroup')}>
           <label>
             <span>{t('filters.section')}</span>
-            <select aria-label={t('filters.bySection')} value={section} onChange={(event) => { setSection(event.target.value); setCategory('all'); setTag('all'); }}>
+            <select aria-label={t('filters.bySection')} value={section} onChange={(event) => update({ section: event.target.value === 'all' ? null : event.target.value, category: null, tag: null })}>
               <option value="all">{t('filters.allSections')}</option>
               {sectionFacets.sections.map((item) => <option key={item.id} value={item.id}>{item.label} ({item.count})</option>)}
             </select>
           </label>
           <label>
             <span>{t('filters.category')}</span>
-            <select aria-label={t('filters.discoverCategory')} value={category} onChange={(event) => setCategory(event.target.value)}>
+            <select aria-label={t('filters.discoverCategory')} value={category} onChange={(event) => update({ category: event.target.value === 'all' ? null : event.target.value })}>
               <option value="all">{t('filters.allCategories')}</option>
               {facets.categories.map((value) => <option key={value} value={value}>{value}</option>)}
             </select>
           </label>
           <label>
             <span>{t('filters.tag')}</span>
-            <select aria-label={t('filters.discoverTag')} value={tag} onChange={(event) => setTag(event.target.value)}>
+            <select aria-label={t('filters.discoverTag')} value={tag} onChange={(event) => update({ tag: event.target.value === 'all' ? null : event.target.value })}>
               <option value="all">{t('filters.allTags')}</option>
               <DiscoveryTagOptions tags={facets.tags} />
             </select>
           </label>
           <label className="catalog-checkbox">
-            <input type="checkbox" checked={featuredOnly} onChange={(event) => setFeaturedOnly(event.target.checked)} />
+            <input type="checkbox" checked={featuredOnly} onChange={(event) => update({ featured: event.target.checked ? '1' : null })} />
             <span>{t('filters.featuredOnly')}</span>
           </label>
         </div>
