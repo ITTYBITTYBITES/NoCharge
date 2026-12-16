@@ -24,7 +24,17 @@ try {
       if (slug === 'shattered-foil') await stage.locator('#mainMenuView').waitFor({ state: 'visible' });
       assert.equal(await surface.isVisible(), slug === 'shattered-foil', `${slug}: only Shattered Foil shows its inert menu preview`);
       assert.ok(await surface.evaluate(el => el.inert), `${slug}: surface stays inert before Play`);
+      if (slug === 'yearglass-sanctuary') {
+        const header = p.locator('.detail-header');
+        assert.equal(await header.getByRole('link', { name: 'Play Here', exact: true }).count(), 1);
+        assert.equal(await header.locator('.experience-platform-badge').count(), 0, 'no duplicate Play Here badge');
+        const preview = stage.locator('[data-yearglass-preview]');
+        assert.ok(await preview.isVisible(), 'Yearglass shows an illustrated preview before Play');
+        assert.equal(await preview.locator('button, a').count(), 0, 'preview introduces no extra Play control');
+        assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'preview fits viewport');
+      }
       await stage.getByRole('button', { name: 'Play', exact: true }).click();
+      if (slug === 'yearglass-sanctuary') assert.equal(await stage.locator('[data-yearglass-preview]').count(), 0, 'preview gives way to play');
       await stage.locator('.shattered-foil-root, .yearglass-host[data-yearglass-ready="true"], .brc-native-root #game-viewport').first().waitFor();
       if (slug === 'shattered-foil') await stage.locator('#btnHeroAction').click();
       if (slug === 'barn-road-chronicles') await stage.locator('#btn-name-default').click();
@@ -132,6 +142,7 @@ try {
         assert.equal(await stage.getAttribute('data-immersive'), 'on', 'native exit retains immersive mode');
       }
       await stage.getByRole('button', { name: 'Back', exact: true }).click();
+      if (slug === 'yearglass-sanctuary') assert.ok(await stage.locator('[data-yearglass-preview]').isVisible(), 'preview returns on Back');
     }
     await c.close();
   }

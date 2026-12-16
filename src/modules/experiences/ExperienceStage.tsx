@@ -1,10 +1,10 @@
 import { AdSlot } from '../../components/AdSlot';
-import { useEffect, useRef, useState, type PropsWithChildren } from 'react';
+import { useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
 import './experienceStage.css';
 
 /** Presentation only: never remounts the game or owns its saves/audio/ad lifecycle. */
-export function ExperienceStage({ title, slug, preview = false, children }: PropsWithChildren<{ title: string; slug: string; preview?: boolean }>) {
+export function ExperienceStage({ title, slug, preview = false, previewCard, children }: PropsWithChildren<{ title: string; slug: string; preview?: boolean; previewCard?: ReactNode }>) {
   const { t } = useT();
   const stage = useRef<HTMLDivElement>(null);
   const enter = useRef<HTMLButtonElement>(null);
@@ -140,6 +140,7 @@ export function ExperienceStage({ title, slug, preview = false, children }: Prop
       <p>{t('experience.stage.instructions')}</p>
       <button className="button button--secondary" type="button" onClick={() => { setHelp(false); helpButton.current?.focus(); }}>{t('experience.stage.closeHelp')}</button>
     </div>}
+    {!active && previewCard}
     <div className="experience-stage__surface" hidden={!active && !preview} data-preview={!active && preview ? 'true' : undefined} ref={node => { if (node) node.inert = !active; }} aria-hidden={!active}>{children}</div>
     {/* One persistent slot inside the native fullscreen target, never over play. */}
     <div className="experience-stage__advertising" data-experience-banner-strip>
