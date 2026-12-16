@@ -44,9 +44,12 @@ try {
     assert.equal(await cards.count(),32);
     assert.deepEqual((await cards.evaluateAll(ns=>ns.map(n=>n.dataset.entrySlug))).slice(0,2),['mancala','slitherlink']);
     await sort.selectOption('title');
+    await dp.waitForFunction(() => document.querySelector('.catalog-directory [data-entry-slug]')?.getAttribute('data-entry-slug') === 'beacon-lattice');
     assert.match(await cards.first().innerText(),/Beacon Lattice/);
     await sort.selectOption('newest');
+    await dp.waitForFunction(() => document.querySelector('.catalog-directory [data-entry-slug]')?.getAttribute('data-entry-slug') === 'mancala');
     await dp.getByRole('combobox',{name:'Filter by category',exact:true}).selectOption({label:'Pass & Play strategy'});
+    await dp.waitForFunction(() => document.querySelectorAll('.catalog-directory [data-entry-slug]').length === 9);
     assert.match(await cards.first().innerText(),/Mancala/);
     await layout(dp,`new-directory-${width}`);await dc.close();
   }
