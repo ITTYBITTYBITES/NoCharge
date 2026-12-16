@@ -134,7 +134,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
         </div>
         <p className="detail-header__summary">{entry.summary}</p>
         {entry.kind === 'experience' && <div className="experience-availability" data-experience-availability>
-          <span className="experience-platform-badge">{availabilityLabel(entry)}</span>
+          {entry.presentation !== 'interactive-demo' && <span className="experience-platform-badge">{availabilityLabel(entry)}</span>}
           {entry.presentation === 'interactive-demo' && <a className="button button--primary" href="#instructions-title">Play Here</a>}
           {entry.presentation === 'editorial-mini-site' && <><a className="button button--primary" href={`#${entry.slug}-overview-title`}>Read Product Overview</a><p>Review the product workflow and platform notes below; this page is not an interactive app demo.</p></>}
         </div>}

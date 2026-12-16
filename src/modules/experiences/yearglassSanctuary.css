@@ -9,3 +9,17 @@
 .yearglass-error { position: absolute; inset: 1rem; z-index: 10002; padding: 1rem; background: white; color: #111; }
 .yearglass-host .yg-modal-overlay { padding: 1rem !important; }
 .yearglass-host .yg-modal-card { max-height: 95%; overflow: auto; }
+
+/* A static illustration, not an interactive or live-game preview. */
+.yearglass-preview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; overflow: hidden; background: #182923; color: #f5f3e8; }
+.yearglass-preview__art { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.yearglass-preview__copy { padding: 24px; }
+.yearglass-preview__copy h2 { margin: 0 0 10px; color: #fff9e9; font-size: clamp(1.3rem, 2.5vw, 2rem); }
+.yearglass-preview__copy p { margin: 0 0 10px; line-height: 1.5; }
+.yearglass-preview__copy .yearglass-preview__eyebrow { color: #d3e6c7; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+.yearglass-preview__copy .yearglass-preview__hint { color: #d3e6c7; font-size: .8rem; margin-bottom: 0; }
+@media (max-width: 600px) {
+  .yearglass-preview { grid-template-columns: 1fr; }
+  .yearglass-preview__art { height: auto; min-height: 0; max-height: 220px; }
+  .yearglass-preview__copy { padding: 18px 20px 22px; }
+}
