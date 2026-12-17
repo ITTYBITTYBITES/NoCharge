@@ -50,11 +50,15 @@ async function assertReservedAd(page, slotId, theme, width) {
   assert.equal(await slot.count(), 1, `${theme.name}/${width} retains one ${slotId} ad slot`);
   const state = await slot.evaluate(node => {
     const style = getComputedStyle(node);
+    const following = node.nextElementSibling;
+    const followingTop = () => following?.getBoundingClientRect().top ?? null;
     const before = node.getBoundingClientRect().height;
+    const followingBefore = followingTop();
     const frame = node.querySelector('iframe');
     const unit = node.getAttribute('data-ad-unit');
     frame?.remove(); node.removeAttribute('data-ad-unit');
     const empty = node.getBoundingClientRect().height;
+    const followingEmpty = followingTop();
     if (unit) node.setAttribute('data-ad-unit', unit);
     if (frame) node.append(frame);
     return {
@@ -63,11 +67,15 @@ async function assertReservedAd(page, slotId, theme, width) {
       before,
       empty,
       restored: node.getBoundingClientRect().height,
+      followingBefore,
+      followingEmpty,
+      followingRestored: followingTop(),
       frameCount: node.querySelectorAll('iframe').length,
     };
   });
   assert.ok(state.minHeight > 0 && state.empty >= state.minHeight, `${theme.name}/${width} ${slotId} reserves its empty layout box: ${JSON.stringify(state)}`);
   assert.ok(Math.abs(state.before - state.empty) < 1 && Math.abs(state.restored - state.empty) < 1, `${theme.name}/${width} ${slotId} keeps the same height around a creative: ${JSON.stringify(state)}`);
+  if (state.followingBefore !== null) assert.ok(Math.abs(state.followingBefore - state.followingEmpty) < 1 && Math.abs(state.followingRestored - state.followingEmpty) < 1, `${theme.name}/${width} ${slotId} does not shift following content when a creative mounts: ${JSON.stringify(state)}`);
 }
 
 async function assertHomeShowcases(page, theme, width) {
@@ -155,13 +163,112 @@ async function assertToolsDirectory(page, theme, width, exerciseTagNavigation) {
     assert.match(await card.locator('h3 a').getAttribute('href'), /^\/tools\//u);
   }
 
+  const topAd = page.locator('[data-ad-slot="tools-hub-top"]');
+  await assertReservedAd(page, 'tools-hub-top', theme, width);
+  const adPosition = await topAd.evaluate(node => {
+    const box = node.getBoundingClientRect();
+    const intro = document.querySelector('.page-intro').getBoundingClientRect();
+    const featuredBox = document.querySelector('[data-tools-featured]').getBoundingClientRect();
+    const quickJumpsBox = document.querySelector('[data-tools-quick-jumps]').getBoundingClientRect();
+    const filtersBox = document.querySelector('.catalog-directory .catalog-filters').getBoundingClientRect();
+    return {
+      top: box.top,
+      bottom: box.bottom,
+      height: box.height,
+      minHeight: parseFloat(getComputedStyle(node).minHeight),
+      introBottom: intro.bottom,
+      introGap: box.top - intro.bottom,
+      featuredTop: featuredBox.top,
+      featuredGap: featuredBox.top - box.bottom,
+      quickJumpsTop: quickJumpsBox.top,
+      filtersTop: filtersBox.top,
+      viewport: innerHeight,
+    };
+  });
+  assert.ok(adPosition.introGap >= 16, `${theme.name}/${width} upper ad is clearly separated from intro copy: ${JSON.stringify(adPosition)}`);
+  assert.ok(adPosition.bottom <= adPosition.viewport + 1, `${theme.name}/${width} upper ad is visible within the initial viewport: ${JSON.stringify(adPosition)}`);
+  assert.ok(adPosition.featuredGap >= 16, `${theme.name}/${width} upper ad stays clear of featured clickable cards: ${JSON.stringify(adPosition)}`);
+  assert.ok(adPosition.quickJumpsTop >= adPosition.bottom + 16 && adPosition.filtersTop >= adPosition.bottom + 16,
+    `${theme.name}/${width} upper ad stays clear of category navigation and filters: ${JSON.stringify(adPosition)}`);
+  assert.ok(adPosition.height >= adPosition.minHeight && adPosition.minHeight >= (width > 680 ? 136 : 96), `${theme.name}/${width} upper ad keeps its reserved height: ${JSON.stringify(adPosition)}`);
+
+  const order = await page.evaluate(() => {
+    const follows = (first, next) => {
+      const a = document.querySelector(first); const b = document.querySelector(next);
+      return Boolean(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+    };
+    return {
+      introBeforeAd: follows('.page-intro', '[data-ad-slot="tools-hub-top"]'),
+      adBeforeFeatured: follows('[data-ad-slot="tools-hub-top"]', '[data-tools-featured]'),
+      featuredBeforeQuickJumps: follows('[data-tools-featured]', '[data-tools-quick-jumps]'),
+      quickJumpsBeforeDirectory: follows('[data-tools-quick-jumps]', '.catalog-directory'),
+      directoryBeforeEmbedGuide: follows('.catalog-directory', '[data-tool-embed-showcase]'),
+      directoryBeforeFaq: follows('.catalog-directory', '[data-tool-hub-faq]'),
+      embedGuideBeforeFaq: follows('[data-tool-embed-showcase]', '[data-tool-hub-faq]'),
+    };
+  });
+  assert.deepEqual(order, {
+    introBeforeAd: true, adBeforeFeatured: true, featuredBeforeQuickJumps: true,
+    quickJumpsBeforeDirectory: true, directoryBeforeEmbedGuide: true,
+    directoryBeforeFaq: true, embedGuideBeforeFaq: true,
+  }, `${theme.name}/${width} puts the directory before long embed/FAQ copy`);
+
+  const quickJumps = page.locator('[data-tools-quick-jumps] a');
+  assert.ok(await quickJumps.count() >= 8, `${theme.name}/${width} keeps compact category quick-jumps`);
+  assert.equal(await page.locator('.tool-category-group').count(), 0, `${theme.name}/${width} removes duplicated static category lists`);
+  for (const link of await quickJumps.all()) {
+    const target = new URL(await link.getAttribute('href'), origin);
+    assert.equal(target.pathname, '/tools/');
+    assert.ok(target.searchParams.get('category'), 'category quick-jumps keep the URL-backed category filter');
+    assert.equal(target.hash, '#directory-title');
+  }
+
+  const audienceCards = page.locator('[data-tool-embed-showcase] .tool-use-grid > div');
+  assert.equal(await audienceCards.count(), 3, `${theme.name}/${width} retains all three embed audiences`);
+  for (const audience of await audienceCards.all()) {
+    const style = await audience.evaluate(node => ({
+      borderWidth: getComputedStyle(node).borderTopWidth,
+      radius: getComputedStyle(node).borderRadius,
+      background: getComputedStyle(node).backgroundColor,
+      color: getComputedStyle(node).color,
+      shadow: getComputedStyle(node).boxShadow,
+      headingColor: getComputedStyle(node.querySelector('h3')).color,
+      copyColor: getComputedStyle(node.querySelector('p')).color,
+    }));
+    assert.equal(style.borderWidth, '0px', 'embed audience cards use borderless styling');
+    assert.equal(style.background, 'rgb(255, 255, 255)', 'embed audience cards are white in every theme');
+    assert.equal(style.color, 'rgb(32, 37, 43)', 'white embed audience cards use dark readable text');
+    assert.equal(style.headingColor, 'rgb(32, 37, 43)', 'white embed audience headings retain dark contrast');
+    assert.equal(style.copyColor, 'rgb(32, 37, 43)', 'white embed audience copy retains dark contrast');
+    assert.notEqual(style.shadow, 'none', 'embed audience cards keep the soft card elevation');
+  }
+
+  const cards = page.locator('.catalog-directory .catalog-grid > .catalog-card[data-section="tools"]');
+  assert.equal(await cards.count(), 23, `${theme.name}/${width} shows all 23 tool cards before filtering`);
+  if (exerciseTagNavigation) {
+    const firstJump = quickJumps.first();
+    const expected = new URL(await firstJump.getAttribute('href'), origin);
+    await firstJump.click();
+    await page.waitForFunction(({ category }) => new URL(location.href).searchParams.get('category') === category
+      && new URL(location.href).hash === '#directory-title', { category: expected.searchParams.get('category') });
+    await page.waitForFunction(category => document.querySelector('.catalog-directory .catalog-filters select')?.value === category, expected.searchParams.get('category'));
+    assert.equal(await page.locator('[data-tools-quick-jumps] a[aria-current="page"]').count(), 1, 'selected category is reflected in the compact quick-jumps');
+  }
   const categorySelect = page.locator('.catalog-directory .catalog-filters select').nth(0);
   await categorySelect.waitFor({ state: 'visible' });
   const category = await categorySelect.locator('option').nth(1).getAttribute('value');
   assert.ok(category, 'the tools directory has category filter options');
   await categorySelect.selectOption(category);
   await page.waitForFunction(expected => new URL(location.href).searchParams.get('category') === expected, category);
-  const cards = page.locator('.catalog-directory .catalog-grid > .catalog-card[data-section="tools"]');
+  if (exerciseTagNavigation) {
+    const sortSelect = page.locator('.catalog-directory .catalog-filters select').nth(2);
+    await sortSelect.selectOption('title');
+    await page.waitForFunction(() => new URL(location.href).searchParams.get('sort') === 'title');
+    assert.equal(new URL(page.url()).hash, '#directory-title', 'changing sort preserves the directory anchor');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => new URL(location.href).searchParams.get('sort') === 'title'
+      && document.querySelectorAll('.catalog-directory .catalog-filters select')[2]?.value === 'title');
+  }
   await cards.first().waitFor({ state: 'visible' });
   assert.ok(await cards.count() > 0, `${theme.name}/${width} category filter returns tool cards`);
   const card = cards.first();
@@ -180,7 +287,6 @@ async function assertToolsDirectory(page, theme, width, exerciseTagNavigation) {
     await page.waitForFunction(({ tag }) => new URL(location.href).searchParams.get('tag') === tag, { tag: expected.searchParams.get('tag') });
     assert.equal(new URL(page.url()).hash, '#directory-title');
   }
-  await assertReservedAd(page, 'tools-hub-footer', theme, width);
 }
 
 try {
@@ -188,7 +294,7 @@ try {
     ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
 
   for (const theme of themes) for (const width of viewports) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: 'light', locale: 'en-US', timezoneId: 'UTC' });
+    const context = await browser.newContext({ viewport: { width, height: width > 412 ? 900 : 700 }, colorScheme: 'light', locale: 'en-US', timezoneId: 'UTC' });
     context.setDefaultTimeout(12_000);
     context.setDefaultNavigationTimeout(20_000);
     await stubAdsterraNetwork(context);

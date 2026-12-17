@@ -1262,7 +1262,8 @@ svg { display: block; }
 .ad-slot[data-ad-status="inactive"] { visibility: hidden; border-color: transparent; background: transparent; color: transparent; }
 .ad-slot[data-ad-status="preview"] { visibility: visible; }
 .ad-slot--home-footer { margin-top: 64px; }
-.ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer, .ad-slot--tools-hub-footer,
+.ad-slot--tools-hub-top { margin-block: 24px; }
+.ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer,
 .ad-slot--guides-hub-footer, .ad-slot--discover-footer,
 .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 40px; }
 .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
@@ -1436,7 +1437,8 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:n
   .ad-slot { min-height: var(--ad-slot-height-mobile); padding: 6px 12px; }
   html[data-game-fullscreen="fallback"] { --arcade-expanded-strip-h: calc(106px + 18px + env(safe-area-inset-bottom, 0px)); }
   .ad-slot--home-footer { margin-top: 48px; }
-  .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer, .ad-slot--tools-hub-footer,
+  .ad-slot--tools-hub-top { margin-block: 20px; }
+  .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer,
   .ad-slot--guides-hub-footer, .ad-slot--discover-footer,
   .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 32px; }
   .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
@@ -3863,12 +3865,12 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:n
   .tool-embed-page .interactive-module { padding-inline: 8px; }
 }
 
-/* Tool discovery: category anchors remain visible on both narrow and wide screens. */
-.tool-category-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; }
-.tool-category-nav a { border: 1px solid currentColor; border-radius: 999px; padding: .45rem .85rem; }
-.tool-category-group { margin-block: 2.5rem; scroll-margin-top: 6rem; }
-.tool-category-group > p { margin-bottom: 1rem; }
-.tool-discovery li { margin-block: .65rem; }
+/* Compact category quick-jumps link directly to the URL-backed directory filter. */
+.tool-category-nav { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 18px; }
+.tool-category-nav a { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 13px; border: 1px solid var(--border-soft); border-radius: 999px; background: var(--paper-strong); color: var(--text-secondary); font-size: 11px; font-weight: 750; text-decoration: none; transition: border-color var(--ease), background var(--ease), color var(--ease); }
+.tool-category-nav a:hover, .tool-category-nav a[aria-current="page"] { border-color: var(--border-medium); background: var(--surface-inset); color: var(--ink); }
+.tool-category-nav a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 2px; }
+.tool-embed-showcase li { margin-block: .65rem; }
 .new-tool { display: grid; gap: 1rem; min-width: 0; }
 .new-tool label { display: grid; gap: .35rem; max-width: 36rem; }
 .new-tool input:not([type=checkbox]), .new-tool select, .new-tool textarea { width: 100%; max-width: 100%; }
@@ -4284,9 +4286,9 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   .home-tool__body h3 { font-size: 16px; }
 }
 
-/* Category groups in the Tools directory retain their existing layout. */
+/* Borderless white audience cards for the post-directory embed showcase. */
 .tool-use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-block: 1.5rem; }
-.tool-use-grid > div { border: 1px solid var(--border, currentColor); border-radius: 1rem; padding: 1.25rem; }
+.tool-use-grid > div { border: 0; border-radius: var(--radius-md); padding: 1.25rem; background: #fff; color: #20252b; box-shadow: 0 3px 16px #00000014; }
 @media (max-width: 680px) {
   .tool-use-grid { gap: 10px; }
   .tool-use-grid > div { padding: 15px; }

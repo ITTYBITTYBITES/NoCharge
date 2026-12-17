@@ -210,6 +210,7 @@ export type AdPageType =
 
 export type AdSlotZone =
   | 'page-footer'
+  | 'directory-top'
   | 'directory-footer'
   | 'arcade-companion-banner'
   | 'gameplay-stage-footer'
@@ -281,7 +282,7 @@ export const AD_SLOT_LAYOUTS = {
   'home-footer': adSlotLayout('home', 'page-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'arcade-hub-footer': adSlotLayout('arcade-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'experiences-hub-footer': adSlotLayout('experiences-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
-  'tools-hub-footer': adSlotLayout('tools-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'tools-hub-top': adSlotLayout('tools-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'guides-hub-footer': adSlotLayout('guides-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'discover-footer': adSlotLayout('discover', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'arcade-detail-companion': adSlotLayout('arcade-detail', 'arcade-companion-banner', 'game-companion', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),

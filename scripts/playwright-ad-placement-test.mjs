@@ -19,11 +19,13 @@ const placements = [
   { route: '/', slotId: 'home-footer' },
   { route: '/arcade/', slotId: 'arcade-hub-footer' },
   { route: '/experiences/', slotId: 'experiences-hub-footer' },
-  { route: '/tools/', slotId: 'tools-hub-footer' },
+  { route: '/tools/', slotId: 'tools-hub-top' },
   { route: '/guides/', slotId: 'guides-hub-footer' },
   { route: '/discover/', slotId: 'discover-footer' },
+  { route: '/arcade/pattern-pairs/', slotId: 'arcade-gameplay-leaderboard' },
   { route: '/arcade/pattern-pairs/', slotId: 'arcade-detail-companion' },
   { route: '/arcade/simon/', slotId: 'arcade-detail-companion' },
+  { route: '/experiences/barn-road-chronicles/', slotId: 'experience-detail-after-interaction' },
   { route: '/tools/word-counter/', slotId: 'tools-detail-post-documentation' },
   { route: '/guides/a-local-first-workflow-for-browser-tools/', slotId: 'guides-detail-mid-editorial' },
   { route: '/printables/', slotId: 'printables-hub-footer' },
@@ -45,9 +47,10 @@ const approvedLayoutUnits = {
   'home-footer': ['728x90', '320x50'],
   'arcade-hub-footer': ['728x90', '320x50'],
   'experiences-hub-footer': ['728x90', '320x50'],
-  'tools-hub-footer': ['728x90', '320x50'],
+  'tools-hub-top': ['728x90', '320x50'],
   'guides-hub-footer': ['728x90', '320x50'],
   'discover-footer': ['728x90', '320x50'],
+  'arcade-gameplay-leaderboard': ['728x90', '468x60', '320x50'],
   'arcade-detail-companion': ['728x90', '320x50'],
   'experience-detail-after-interaction': ['728x90', '320x50'],
   'tools-detail-post-documentation': ['728x90', '300x250'],
@@ -110,6 +113,7 @@ let arcadeSafetyChecks = 0;
 let toolSeparationChecks = 0;
 let paletteChecks = 0;
 const arcadeSeparationMeasurements = [];
+const adVisibilityMeasurements = [];
 
 function urlWithEvent(route, eventId) {
   const url = new URL(route, origin);
@@ -164,6 +168,7 @@ async function checkAdFrameContract(page, slot, slotId, route, viewport) {
       slotStatus: element.getAttribute('data-ad-status'),
       unit: element.getAttribute('data-ad-unit'),
       topNavigationDenied: frame.getAttribute('data-ad-frame-top-navigation'),
+      tabIndex: frame.getAttribute('tabindex'),
       labelText: element.querySelector('.ad-slot__label')?.textContent?.trim() ?? '',
       labelVisible: getComputedStyle(element.querySelector('.ad-slot__label')).visibility,
       slotClientWidth: element.clientWidth,
@@ -177,6 +182,7 @@ async function checkAdFrameContract(page, slot, slotId, route, viewport) {
   assert.ok(!state.sandbox.includes('allow-top-navigation'), `${route} ${slotId} never grants allow-top-navigation`);
   assert.equal(state.slotAttribute, state.sandbox, `${route} ${slotId} exposes the same sandbox value for verification`);
   assert.equal(state.topNavigationDenied, 'denied', `${route} ${slotId} records that top navigation is denied`);
+  assert.equal(state.tabIndex, '-1', `${route} ${slotId} creative cannot steal keyboard focus`);
   assert.equal(state.loading, 'lazy', `${route} ${slotId} ad frame is lazy-loaded`);
   assert.equal(state.referrerPolicy, 'no-referrer-when-downgrade', `${route} ${slotId} ad frame uses the reviewed referrer policy`);
   assert.equal(state.provider, 'adsterra', `${route} ${slotId} names Adsterra as the provider`);
@@ -280,6 +286,9 @@ async function checkSlotVisual(page, slotId, label, width) {
       left: rect.left,
       right: rect.right,
       top: rect.top,
+      documentTop: rect.top + window.scrollY,
+      viewportHeight: window.innerHeight,
+      pageHeight: document.documentElement.scrollHeight,
       width: rect.width,
       height: rect.height,
       slotScrollWidth: element.scrollWidth,
@@ -502,6 +511,22 @@ try {
         await waitForAdFrame(page, placement.slotId, { load: true });
         await checkActiveSlotDom(page, placement.slotId, placement.route, zone, pageType);
         const visual = await checkSlotVisual(page, placement.slotId, `${mode}/${viewport.name}/${placement.route}`, viewport.width);
+        adVisibilityMeasurements.push({
+          route: placement.route,
+          slotId: placement.slotId,
+          theme: mode,
+          viewport: viewport.name,
+          documentTopPx: Number(visual.documentTop.toFixed(1)),
+          slotHeightPx: Number(visual.height.toFixed(1)),
+          documentBottomPx: Number((visual.documentTop + visual.height).toFixed(1)),
+          viewportHeight: visual.viewportHeight,
+          pageHeight: visual.pageHeight,
+          aboveFold: visual.documentTop + visual.height <= visual.viewportHeight + 1,
+        });
+        if (placement.slotId === 'tools-hub-top') {
+          assert.ok(visual.top >= -1 && visual.top + visual.height <= visual.viewportHeight + 1,
+            `/tools/ upper slot is visible within the first viewport (${mode}/${viewport.name}): ${JSON.stringify(visual)}`);
+        }
         assert.ok(visual.contrastRatio >= 4.5, `${placement.route} ad label keeps WCAG AA contrast`);
         await checkAdFrameContract(page, slot, placement.slotId, placement.route, viewport);
         await checkAdIframesOnPage(page, placement.route);
@@ -633,6 +658,7 @@ try {
   const gaDecoupledRequests = [];
   await stubGa4Network(gaContext, (url) => gaDecoupledRequests.push(url));
   await stubAdsterraNetwork(gaContext);
+  await gaContext.addInitScript(() => localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'accepted', updatedAt: Date.now() })));
   gaContext.setDefaultTimeout(12_000);
     gaContext.setDefaultNavigationTimeout(20_000);
     const gaPage = await gaContext.newPage();
@@ -640,8 +666,10 @@ try {
   gaPage.on('request', (request) => {
     if (requestIsBlockedAd(request.url())) gaAdRequests.push(request.url());
   });
-  await gaPage.goto(urlWithEvent('/', 'halloween'), { waitUntil: 'networkidle' });
-  assert.ok(gaDecoupledRequests.some((url) => url.includes('G-GYQ8TEM6DS')), 'GA4 G-GYQ8TEM6DS loads for opted-in/US visitors');
+  const gaScriptResponse = gaPage.waitForResponse(response => response.url().includes('googletagmanager.com/gtag/js?id=G-GYQ8TEM6DS'));
+  await gaPage.goto(urlWithEvent('/', 'halloween'), { waitUntil: 'domcontentloaded' });
+  await gaScriptResponse;
+  assert.ok(gaDecoupledRequests.some((url) => url.includes('G-GYQ8TEM6DS')), 'GA4 G-GYQ8TEM6DS loads for explicitly opted-in/US visitors');
   assert.deepEqual(gaAdRequests, [], 'AdSense and H5 ad endpoints remain strictly blocked even when GA4 is active');
   await waitForAdFrame(gaPage, 'home-footer');
   assert.equal(await gaPage.locator('[data-ad-slot="home-footer"]').getAttribute('data-ad-status'), 'active', 'the Adsterra slot is active alongside GA4');
@@ -665,6 +693,19 @@ try {
   await gaContext.close();
   assert.ok(arcadeSeparationMeasurements.length > 0, 'Arcade spacing was measured on every published game route');
   const minimumArcadeSeparationPx = Math.min(...arcadeSeparationMeasurements.map(({ separationPx }) => separationPx));
+  const placementVisibilitySummary = placements.map(({ route, slotId }) => {
+    const samples = adVisibilityMeasurements.filter(item => item.route === route && item.slotId === slotId);
+    return {
+      route,
+      slotId,
+      minDocumentTopPx: Number(Math.min(...samples.map(item => item.documentTopPx)).toFixed(1)),
+      maxDocumentTopPx: Number(Math.max(...samples.map(item => item.documentTopPx)).toFixed(1)),
+      aboveFoldChecks: samples.filter(item => item.aboveFold).length,
+      totalChecks: samples.length,
+      belowFoldViewports: samples.filter(item => !item.aboveFold).map(item => `${item.theme}/${item.viewport}`),
+    };
+  });
+  const belowFoldPlacements = placementVisibilitySummary.filter(item => item.aboveFoldChecks < item.totalChecks);
 
   await mkdir(reportDirectory, { recursive: true });
   const report = {
@@ -675,6 +716,9 @@ try {
     events: events.map(({ id }) => id),
     viewports,
     approvedPlacements: placements,
+    adVisibilityMeasurements,
+    placementVisibilitySummary,
+    belowFoldPlacements,
     arcadeDetailRoutes: arcadeDetails,
     toolDetailRoutes: toolDetails,
     checks: {
@@ -716,7 +760,9 @@ try {
     `**Generated:** ${report.generatedAt}  `,
     `**Browser:** ${report.browser}`, '',
     '## Coverage', '',
-    `- Approved Adsterra zones verified: ${placementChecks} visits across ${placements.length} zone types, Light/Dark, and 1440px/390px.`,
+    `- Approved Adsterra placements verified: ${placementChecks} route-slot visits across ${new Set(placements.map(item => item.slotId)).size} unique slot layouts, Light/Dark, and 1440px/390px.`,
+    `- Above-the-fold audit: /tools/ upper slot visible in ${adVisibilityMeasurements.filter(item => item.slotId === 'tools-hub-top' && item.aboveFold).length}/${adVisibilityMeasurements.filter(item => item.slotId === 'tools-hub-top').length} theme/viewport checks.`,
+    `- Placements below the first viewport at one or more test sizes: ${belowFoldPlacements.map(item => `${item.route} (${item.slotId}, ${item.minDocumentTopPx}–${item.maxDocumentTopPx}px)`).join('; ') || 'none'}; these offsets are measured from the top of each page before scrolling. Full per-theme data is in browser-results.json.`,
     `- Arcade game safety spacing: ${arcadeSafetyChecks} route checks; minimum measured gap ${minimumArcadeSeparationPx}px (required: 160px).`,
     `- Tool documentation/control separation: ${toolSeparationChecks} route checks; at least 24px after the documentation/FAQ and from the nearest interactive control.`,
     `- Seasonal label contrast/overflow: ${paletteChecks} checks (16 palettes × Light/Dark × 1440px/390px); normal text meets 4.5:1.`,
@@ -736,7 +782,7 @@ try {
     '',
   ].join('\n');
   await writeFile(path.join(reportDirectory, 'browser-results.md'), markdown);
-  console.log(`Ad placement browser checks passed: ${placementChecks} Adsterra zone visits, ${adFrameChecks} sandboxed-frame checks, ${sandboxEnforcementChecks} hostile top-navigation attempts blocked, ${adsterraRequests.length} stubbed bauval.org requests, ${arcadeSafetyChecks} Arcade spacing checks (minimum ${minimumArcadeSeparationPx}px; required 160px), ${toolSeparationChecks} Tool separation checks, ${paletteChecks} event contrast/overflow checks, ${responsiveChecks} responsive overflow checks, and ${supersededNavigationAborts.length} requests canceled by a later page navigation.`);
+  console.log(`Ad placement browser checks passed: ${placementChecks} route-slot visits across ${new Set(placements.map(item => item.slotId)).size} unique slot layouts, ${adFrameChecks} sandboxed-frame checks, ${sandboxEnforcementChecks} hostile top-navigation attempts blocked, ${adsterraRequests.length} stubbed bauval.org requests, ${arcadeSafetyChecks} Arcade spacing checks (minimum ${minimumArcadeSeparationPx}px; required 160px), ${toolSeparationChecks} Tool separation checks, ${paletteChecks} event contrast/overflow checks, ${responsiveChecks} responsive overflow checks, and ${supersededNavigationAborts.length} requests canceled by a later page navigation.`);
   console.log(`Report: ${path.join(reportDirectory, 'browser-results.md')}`);
 } finally {
   await browser?.close();

@@ -27,7 +27,6 @@ type SortOrder = 'featured' | 'newest' | 'title';
 const directoryAdSlots: Partial<Record<ContentSection, AdSlotId>> = {
   arcade: 'arcade-hub-footer',
   experiences: 'experiences-hub-footer',
-  tools: 'tools-hub-footer',
   guides: 'guides-hub-footer',
 };
 
@@ -157,7 +156,15 @@ export function SectionLandingTemplate({ section, initialCategory, afterIntro }:
         />
       )}
 
+      {section === 'tools' && initialCategory === undefined && <AdSlot slotId="tools-hub-top" />}
       {afterIntro}
+      {section === 'tools' && <nav aria-label="Jump to a tool category" className="tool-category-nav" data-tools-quick-jumps>
+        {getToolGroups().map((group) => <a
+          key={group.id}
+          href={`/tools/?${new URLSearchParams({ category: group.category }).toString()}#directory-title`}
+          aria-current={category === group.category ? 'page' : undefined}
+        >{group.category}</a>)}
+      </nav>}
       {section === 'arcade' && <ArcadeNavigation current="arcade" />}
 
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
@@ -166,35 +173,6 @@ export function SectionLandingTemplate({ section, initialCategory, afterIntro }:
       {section === 'arcade' && initialCategory === undefined && <><PassPlaySpotlight /><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p></>}
 
       {(section === 'guides' || section === 'printables') && <p><a href="/guides/game-night-kit/">Plan a family-friendly Game Night: print, set up, play and score →</a></p>}
-      {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-categories-title">
-        <SectionHeading id="tool-categories-title" eyebrow="Find the right tool" title="Explore tools by category">Choose a task, then open a tool to use it or copy its embed code.</SectionHeading>
-        <nav aria-label="Jump to a tool category" className="tool-category-nav">{getToolGroups().map((group) => <a key={group.id} href={`#${group.id}`}>{group.category}</a>)}</nav>
-        {getToolGroups().map((group) => <section className="tool-category-group" id={group.id} key={group.id}>
-          <h3>{group.category}</h3><p>{group.description}</p>
-          <ul>{group.entries.map((entry) => <li key={entry.id}><a href={`/tools/${entry.slug}/`}>{entry.title}</a> — {entry.summary}</li>)}</ul>
-        </section>)}
-      </section>}
-
-      {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-embed-showcase">
-        <SectionHeading id="tool-embed-showcase" eyebrow="Made to share" title="Built to use free — or embed ad-free anywhere">Copy an iframe from any tool page. The embedded view keeps the utility and a Powered by NoCharge link, without ads or site navigation.</SectionHeading>
-        <div className="tool-use-grid">
-          <div><h3>Educators &amp; classrooms</h3><p>Add interactive utilities to Google Sites, Canvas or other LMS pages, and class blogs. Students need no accounts or installs, and there are no third-party ads inside the frame. Check your institution’s embedding settings.</p></div>
-          <div><h3>Bloggers &amp; resource curators</h3><p>Make an article or resource roundup interactive with one iframe snippet. Paste it into a WordPress Custom HTML block or a supported Webflow, Ghost, or Squarespace code block, without a heavy plugin.</p></div>
-          <div><h3>Creators, musicians &amp; indie site owners</h3><p>Add browser-local utilities to a portfolio, personal site, or a Notion or wiki page that supports embeds. The responsive frame includes a Powered by NoCharge attribution.</p></div>
-        </div>
-        <h3>Platform quick-start</h3>
-        <ol>
-          <li>Open a tool and copy its iframe snippet under “Embed this tool”.</li>
-          <li><strong>WordPress:</strong> add a Custom HTML block and paste the snippet. <strong>Google Sites:</strong> choose Insert → Embed → Embed code and paste it.</li>
-          <li><strong>Webflow / Squarespace:</strong> add an HTML embed or code block and paste the snippet. <strong>Standard HTML:</strong> paste it into the page body.</li>
-          <li>Preview and publish. Width is 100% of its container; start at 640px high and increase as needed. Some platforms or account plans restrict custom iframe code.</li>
-        </ol>
-      </section>}
-      {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-hub-faq-title">
-        <h2 id="tool-hub-faq-title">Questions about free embeddable tools</h2>
-        {toolHubFaq.map((item) => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
-        <p><a href="/privacy/">Read the privacy policy</a></p>
-      </section>}
 
       <section className="catalog-directory" aria-labelledby="directory-title">
         <SectionHeading
@@ -255,6 +233,27 @@ export function SectionLandingTemplate({ section, initialCategory, afterIntro }:
           </div>
         )}
       </section>
+
+      {section === 'tools' && <section className="tool-discovery tool-embed-showcase section-spacing" aria-labelledby="tool-embed-showcase" data-tool-embed-showcase>
+        <SectionHeading id="tool-embed-showcase" eyebrow="Made to share" title="Built to use free — or embed ad-free anywhere">Copy an iframe from any tool page. The embedded view keeps the utility and a Powered by NoCharge link, without ads or site navigation.</SectionHeading>
+        <div className="tool-use-grid">
+          <div><h3>Educators &amp; classrooms</h3><p>Add interactive utilities to Google Sites, Canvas or other LMS pages, and class blogs. Students need no accounts or installs, and there are no third-party ads inside the frame. Check your institution’s embedding settings.</p></div>
+          <div><h3>Bloggers &amp; resource curators</h3><p>Make an article or resource roundup interactive with one iframe snippet. Paste it into a WordPress Custom HTML block or a supported Webflow, Ghost, or Squarespace code block, without a heavy plugin.</p></div>
+          <div><h3>Creators, musicians &amp; indie site owners</h3><p>Add browser-local utilities to a portfolio, personal site, or a Notion or wiki page that supports embeds. The responsive frame includes a Powered by NoCharge attribution.</p></div>
+        </div>
+        <h3>Platform quick-start</h3>
+        <ol>
+          <li>Open a tool and copy its iframe snippet under “Embed this tool”.</li>
+          <li><strong>WordPress:</strong> add a Custom HTML block and paste the snippet. <strong>Google Sites:</strong> choose Insert → Embed → Embed code and paste it.</li>
+          <li><strong>Webflow / Squarespace:</strong> add an HTML embed or code block and paste the snippet. <strong>Standard HTML:</strong> paste it into the page body.</li>
+          <li>Preview and publish. Width is 100% of its container; start at 640px high and increase as needed. Some platforms or account plans restrict custom iframe code.</li>
+        </ol>
+      </section>}
+      {section === 'tools' && <section className="tool-discovery section-spacing" aria-labelledby="tool-hub-faq-title" data-tool-hub-faq>
+        <h2 id="tool-hub-faq-title">Questions about free embeddable tools</h2>
+        {toolHubFaq.map((item) => <div key={item.question}><h3>{item.question}</h3><p>{item.answer}</p></div>)}
+        <p><a href="/privacy/">Read the privacy policy</a></p>
+      </section>}
       {initialCategory === undefined && directoryAdSlot && <AdSlot slotId={directoryAdSlot} />}
     </div>
   );

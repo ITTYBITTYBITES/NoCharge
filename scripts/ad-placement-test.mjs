@@ -26,7 +26,7 @@ function expectedSlotIds(route) {
   if (['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/'].includes(route)) return [];
   if (route === '/arcade/') return ['arcade-hub-footer'];
   if (route === '/experiences/') return ['experiences-hub-footer'];
-  if (route === '/tools/') return ['tools-hub-footer'];
+  if (route === '/tools/') return ['tools-hub-top'];
   if (route === '/guides/') return ['guides-hub-footer'];
   if (route === '/printables/') return ['printables-hub-footer'];
   if (route.startsWith('/printables/categories/')) return ['printables-category-footer'];
@@ -529,6 +529,18 @@ try {
     assert.equal(matchesIn(embedHtml, /<iframe\b/giu), 0, `${embedPath} has no iframe or nested advertisement`);
     assert.ok(!embedHtml.includes('site-header') && !embedHtml.includes('site-footer') && !embedHtml.includes('tool-documentation'), `${embedPath} omits site chrome and documentation`);
   }
+
+  const toolsHub = routeHtml.get('/tools/');
+  assert.ok(toolsHub?.includes('data-ad-slot="tools-hub-top"'), 'Tools hub uses one reserved directory-top slot');
+  assert.equal(matchesIn(toolsHub, /data-ad-slot=/giu), 1, 'Tools hub keeps one display slot after moving the former footer placement');
+  assert.equal(matchesIn(toolsHub, /class="tool-category-group"/giu), 0, 'Tools hub no longer prerenders duplicate static category lists');
+  const toolsIntroAt = toolsHub.indexOf('class="page-intro');
+  const toolsAdAt = toolsHub.indexOf('data-ad-slot="tools-hub-top"');
+  const toolsDirectoryAt = toolsHub.indexOf('class="catalog-directory"');
+  const toolsEmbedAt = toolsHub.indexOf('data-tool-embed-showcase');
+  const toolsFaqAt = toolsHub.indexOf('data-tool-hub-faq');
+  assert.ok(toolsIntroAt < toolsAdAt && toolsAdAt < toolsDirectoryAt && toolsDirectoryAt < toolsEmbedAt && toolsDirectoryAt < toolsFaqAt,
+    'Tools hub places its reserved upper slot before the interactive directory and embed help after it');
 
   const toolDetail = routeHtml.get('/tools/word-counter/');
   assert.ok(toolDetail, 'representative Tool detail route is prerendered');
