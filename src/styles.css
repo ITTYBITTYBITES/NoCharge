@@ -107,6 +107,8 @@ svg { display: block; }
 
 /* Decorative berry/evergreen marks: same shape as .eyebrow-star, no text duty. */
 .holiday-mark { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--event-berry, #8e2f3f); color: #fff; font-size: 12px; line-height: 1; vertical-align: -3px; }
+/* Dark mode swirls the berry to a light tint, so the decorative glyph flips to ink. */
+:root[data-theme="dark"] .holiday-mark { color: #20252b; }
 
 .holiday-rail { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--holiday-line, var(--border-soft)); border-radius: var(--radius-md); background: var(--holiday-surface, var(--paper-strong)); }
 .holiday-rail__head { max-width: 62ch; }

@@ -51,7 +51,7 @@ Body text on every one of those surfaces is ≥ 12.5:1 in both modes. The berry 
 
 - Home hero: three `radial-gradient` layers (two snow tones, one berry twinkle), `seasonal-snow-drift 24s linear infinite`, `pointer-events: none`, no DOM and no layout change.
 - `prefers-reduced-motion: reduce` sets `animation: none`; print removes the layer (`content: none`) and hides every seasonal surface (`display: none !important`), exactly like `.ad-slot`.
-- Decorative `✳` / `❄` marks reuse the `.eyebrow-star` shape (`aria-hidden="true"`, no text duty).
+- Decorative `✳` / `❄` marks reuse the `.eyebrow-star` shape (`aria-hidden="true"`, no text duty); the `--event-berry` chip flips its glyph to ink in Dark so the mark stays legible on the light tint.
 
 ### Holiday content
 
