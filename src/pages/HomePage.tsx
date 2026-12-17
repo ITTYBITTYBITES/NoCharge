@@ -1,4 +1,5 @@
 import { HomePrintables } from '../components/HomePrintables';
+import { HomeTools } from '../components/HomeTools';
 import { PassPlaySpotlight } from '../components/PassPlaySpotlight';
 import { HomeHighlights } from '../components/HomeDiscovery';
 import { Link } from 'react-router';
@@ -7,7 +8,6 @@ import { AdSlot } from '../components/AdSlot';
 import { BrandMark } from '../components/Brand';
 import { ArrowIcon, SearchIcon } from '../components/Icons';
 import { DestinationRow, SectionHeading, StatusBadge, TextLink } from '../components/Primitives';
-import { getToolGroups } from '../content/toolDiscovery';
 import { CONTENT_SECTIONS } from '../content/sections';
 import { getFeaturedEntries, getFacets, getPublishedBySection, getPublishedEntries } from '../content/registry';
 
@@ -105,15 +105,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="tool-discovery section-spacing" aria-labelledby="home-tools-title">
-        <SectionHeading id="home-tools-title" eyebrow="Make it useful" title="Interactive browser tools &amp; embeddable widgets" aside={<TextLink to="/tools/">Explore all tools</TextLink>}>
-          Find a tool for a lesson, article, creative project, or everyday task. Use it free in your browser or embed its ad-free view on your site.
-        </SectionHeading>
-        <div className="tool-use-grid">{getToolGroups().map((group) => <div key={group.id}>
-          <h3><a href={`/tools/#${group.id}`}>{group.category}</a></h3><p>{group.description}</p>
-          <p>{group.entries.slice(0, 2).map((entry, index) => <span key={entry.id}>{index > 0 && ' · '}<Link to={`/tools/${entry.slug}/`}>{entry.title}</Link></span>)}</p>
-        </div>)}</div>
-      </section>
+      <HomeTools />
 
       <HomePrintables />
 

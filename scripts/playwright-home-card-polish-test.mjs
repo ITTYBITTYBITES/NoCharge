@@ -9,7 +9,7 @@ const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
 let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
-  for (const mode of ['light', 'dark', 'auto']) for (const width of [320, 375, 412, 1440]) {
+  for (const mode of ['light', 'dark', 'auto']) for (const width of [320, 360, 375, 390, 412, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'en-US' });
     await stubAdsterraNetwork(context);
     await context.addInitScript(mode => {
@@ -37,10 +37,19 @@ try {
       assert.equal(await card.locator('h3').count(), 1);
       if (width <= 412) assert.equal(await card.evaluate(el => getComputedStyle(el).paddingTop), '17px');
     }
-    if (width <= 412) {
-      const tool = page.locator('.tool-use-grid > div').first();
-      assert.equal(await tool.evaluate(el => getComputedStyle(el).paddingTop), '15px');
-      assert.ok(await tool.evaluate(el => { const last = el.lastElementChild.getBoundingClientRect(); return el.getBoundingClientRect().bottom - last.bottom <= 17; }), 'tool card ends close to its last line');
+    const tools = page.locator('[data-home-tools]');
+    assert.equal(await tools.locator('article').count(), 4);
+    assert.equal(await tools.getByRole('link', { name: 'Explore all tools' }).getAttribute('href'), '/tools/');
+    for (const card of await tools.locator('article').all()) {
+      assert.equal(await card.locator('.home-tool__preview').count(), 1);
+      assert.match(await card.locator('h3 a').getAttribute('href'), /^\/tools\//);
+      assert.equal(await card.locator('a a').count(), 0);
+    }
+    const categories = tools.locator('.home-tools__categories a');
+    assert.ok(await categories.count() >= 4);
+    for (const link of await categories.all()) {
+      assert.match(await link.getAttribute('href'), /^\/tools\/\?category=/);
+      assert.ok((await link.boundingBox()).height >= 44);
     }
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `${mode}/${width} overflow`);
     assert.deepEqual(await page.evaluate(visibleTextContrast), [], `${mode}/${width} contrast`);
@@ -54,6 +63,14 @@ try {
       return { before, empty, after: node.getBoundingClientRect().height };
     });
     assert.ok(reservation.empty > 0 && Math.abs(reservation.before - reservation.empty) < 1 && Math.abs(reservation.after - reservation.empty) < 1, `${mode}/${width} ad reservation`);
+    if (mode === 'light' && width === 1440) {
+      for (const label of ['Accessibility', 'Audio', 'Creator tools', 'Developer utilities']) {
+        await page.goto(origin + '/');
+        await page.locator('[data-home-tools] .home-tools__categories').getByRole('link', { name: label, exact: true }).click();
+        await page.waitForFunction(expected => document.querySelector('.catalog-filters select')?.value === expected, label);
+        assert.ok(await page.locator('.catalog-directory .catalog-card').count() > 0, `${label} has results`);
+      }
+    }
     await context.close();
   }
   console.log('Home printable previews, cards, theme contrast and ad reservations passed at 320–412 and 1440px.');
