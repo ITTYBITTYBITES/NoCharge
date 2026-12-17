@@ -24,7 +24,7 @@ export const verificationGroups = {
     'npm run test:ads-placement-browser', 'npm run test:analytics-browser',
     'npm run test:experience-shop-browser', 'npm run test:embed-support-browser',
   ],
-  printables: ['npm run test:printables-browser'],
+  printables: ['npm run test:directory-previews-browser', 'npm run test:printables-browser'],
   localization: ['npm run test:i18n-browser'],
   edge: ['npm run test:edge-headers'],
   holiday: ['npm run test:playwright'],

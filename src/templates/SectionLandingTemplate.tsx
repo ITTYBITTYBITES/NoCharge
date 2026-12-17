@@ -8,7 +8,7 @@ import { useDirectoryQuery } from '../hooks/useDirectoryQuery';
 import { resolveFacet } from '../content/directoryFilters';
 import { arcadePlayMode } from '../content/arcadeDiscovery';
 import { compareArcadeNewest } from '../content/arcadeDiscovery';
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { AdSlot } from '../components/AdSlot';
 import type { AdSlotId } from '../integrations/advertising';
 import { ContentCard } from '../components/ContentCard';
@@ -41,7 +41,7 @@ const studioFilterOptions: readonly {
   { id: 'productivity', label: 'Practical Utilities', catalogCategory: 'Practical Utilities' }
 ];
 
-export function SectionLandingTemplate({ section, initialCategory }: { section: ContentSection; initialCategory?: string }) {
+export function SectionLandingTemplate({ section, initialCategory, afterIntro }: { section: ContentSection; initialCategory?: string; afterIntro?: ReactNode }) {
   const definition = getSectionDefinition(section);
   const { t, tn } = useT();
   const entries = getPublishedBySection(section);
@@ -157,6 +157,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
         />
       )}
 
+      {afterIntro}
       {section === 'arcade' && <ArcadeNavigation current="arcade" />}
 
       {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
@@ -243,7 +244,7 @@ export function SectionLandingTemplate({ section, initialCategory }: { section: 
         <p className="catalog-results-count" aria-live="polite">{tn('catalog.results.showingEntries', entries.length, { visible: visibleEntries.length, total: entries.length })}</p>
         {visibleEntries.length > 0 ? (
           <div className="catalog-grid">
-            {visibleEntries.map((entry) => <ContentCard key={entry.id} entry={entry} />)}
+            {visibleEntries.map((entry) => <ContentCard key={entry.id} entry={entry} compact={section === 'tools'} tagLimit={section === 'tools' ? 3 : undefined} />)}
           </div>
         ) : (
           <div className="catalog-empty-state">
