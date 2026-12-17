@@ -21,28 +21,36 @@ function htmlPathForRoute(route) {
   return parts.length ? path.join(dist, ...parts, 'index.html') : path.join(dist, 'index.html');
 }
 
-function expectedSlotIds(route) {
+function expectedSlotIds(route, guideSectionCount = 0) {
   if (route === '/') return ['home-footer'];
   if (['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/'].includes(route)) return [];
   if (route === '/arcade/') return ['arcade-hub-footer'];
   if (route === '/experiences/') return ['experiences-hub-footer'];
   if (route === '/tools/') return ['tools-hub-top'];
-  if (route === '/guides/') return ['guides-hub-footer'];
-  if (route === '/printables/') return ['printables-hub-footer'];
+  if (route === '/guides/') return ['guides-hub-top', 'guides-hub-footer'];
+  if (route === '/articles/') return [];
+  if (route === '/printables/') return ['printables-hub-top', 'printables-hub-footer'];
   if (route.startsWith('/printables/categories/')) return ['printables-category-footer'];
   if (route === '/discover/') return ['discover-footer'];
   const parts = route.split('/').filter(Boolean);
-  // Order matters: the gameplay banner sits directly below the stage, the
-  // companion banner below that.
-  if (parts.length === 2 && parts[0] === 'arcade') return ['arcade-gameplay-leaderboard', 'arcade-detail-companion'];
-  if (parts.length === 2 && parts[0] === 'printables') return ['printables-detail-header', 'printables-detail-below-sheet'];
+  // One banner per game page: the gameplay strip below the stage. A second
+  // "companion" slot stacked underneath it duplicated the same creative.
+  if (parts.length === 2 && parts[0] === 'arcade') return ['arcade-gameplay-leaderboard'];
+  if (parts.length === 2 && parts[0] === 'printables') return ['printables-detail-below-sheet', 'printables-detail-related-footer'];
   if (parts.length === 2 && parts[0] === 'experiences') {
     return ['shattered-foil', 'yearglass-sanctuary', 'profivue', 'rideside', 'barn-road-chronicles', 'coosjoint', 'twosecondwitness'].includes(parts[1])
       ? []
       : ['experience-detail-after-interaction'];
   }
-  if (parts.length === 2 && parts[0] === 'tools') return ['tools-detail-post-documentation'];
-  if (parts.length === 2 && parts[0] === 'guides') return ['guides-detail-mid-editorial'];
+  if (parts.length === 2 && parts[0] === 'tools') return ['tools-detail-mid-documentation', 'tools-detail-post-documentation'];
+  // Article pages mount their banners after hydration into reserved anchors, so
+  // no <aside> ad slot is present in prerendered HTML.
+  if (parts.length === 2 && parts[0] === 'articles') return [];
+  if (parts.length === 2 && parts[0] === 'guides') {
+    return guideSectionCount >= 6
+      ? ['guides-detail-mid-editorial', 'guides-detail-late-editorial']
+      : ['guides-detail-mid-editorial'];
+  }
   return [];
 }
 
@@ -182,11 +190,17 @@ try {
   assert.equal(advertising.resolveAdsterraUnit(homeLayout, 340), 'mobile-leaderboard-320x50', 'a phone-width container selects the 320×50 leaderboard');
   assert.equal(advertising.resolveAdsterraUnit(editorialLayout, 700), 'rectangle-300x250', 'an editorial column just under 728px selects the 300×250 rectangle');
   assert.equal(advertising.resolveAdsterraUnit(editorialLayout, 290), null, 'a container narrower than every approved unit stays empty instead of cropping a creative');
-  const printableBannerLayout = advertising.AD_SLOT_LAYOUTS['printables-detail-header'];
+  const printablesHubTopLayout = advertising.AD_SLOT_LAYOUTS['printables-hub-top'];
   assert.deepEqual(
-    [1000, 600, 340, 290].map((width) => advertising.resolveAdsterraUnit(printableBannerLayout, width)),
-    ['leaderboard-728x90', 'banner-468x60', 'mobile-leaderboard-320x50', null],
-    'printable header slots resolve all three existing banner tiers and stay empty below 320px rather than cropping',
+    [1000, 600, 340, 290].map((width) => advertising.resolveAdsterraUnit(printablesHubTopLayout, width)),
+    ['leaderboard-728x90', 'mobile-leaderboard-320x50', 'mobile-leaderboard-320x50', null],
+    'the Printables upper banner uses only the approved 728×90 and 320×50 tiers and stays empty below 320px rather than cropping',
+  );
+  const printableDetailLayout = advertising.AD_SLOT_LAYOUTS['printables-detail-related-footer'];
+  assert.deepEqual(
+    [1000, 600, 290].map((width) => advertising.resolveAdsterraUnit(printableDetailLayout, width)),
+    ['leaderboard-728x90', 'rectangle-300x250', null],
+    'the printable detail related-footer slot resolves the approved 300×250 rectangle when the leaderboard no longer fits',
   );
   const printableLowerLayout = advertising.AD_SLOT_LAYOUTS['printables-detail-below-sheet'];
   assert.deepEqual(
@@ -194,6 +208,27 @@ try {
     ['leaderboard-728x90', 'rectangle-300x250', null],
     'the below-sheet placement resolves to the approved 300×250 rectangle when the leaderboard no longer fits',
   );
+
+  // Guides, the Articles hub, and in-article banners reuse the compact ladder
+  // so a 360px phone still gets the 320x50 creative instead of an empty box.
+  const articleInline = advertising.AD_SLOT_LAYOUTS['articles-detail-inline'];
+  assert.equal(articleInline.pageType, 'articles-detail', 'the in-article banner belongs to article detail pages');
+  assert.equal(articleInline.zone, 'mid-editorial', 'the in-article banner sits between reading sections');
+  assert.deepEqual(
+    [1100, 600, 322, 288].map((width) => advertising.resolveAdsterraUnit(articleInline, width)),
+    ['leaderboard-728x90', 'banner-468x60', 'mobile-leaderboard-320x50', null],
+    'the in-article banner steps 728x90 → 468x60 → 320x50 and stays empty below 320px',
+  );
+  const guidesHubTopLayout = advertising.AD_SLOT_LAYOUTS['guides-hub-top'];
+  assert.equal(guidesHubTopLayout.zone, 'directory-top', 'the Guides hub banner sits above the directory');
+  assert.deepEqual(
+    [1100, 360].map((width) => advertising.resolveAdsterraUnit(guidesHubTopLayout, width)),
+    ['leaderboard-728x90', 'mobile-leaderboard-320x50'],
+    'the Guides hub banner uses the leaderboard on desktop and the 320x50 unit on phones',
+  );
+  assert.equal(advertising.AD_SLOT_LAYOUTS['articles-hub-top'].pageType, 'articles-hub', 'the Articles hub banner is scoped to its hub');
+  assert.equal(advertising.resolveAdsterraUnit(advertising.AD_SLOT_LAYOUTS['articles-hub-top'], 322), 'mobile-leaderboard-320x50',
+    'the Articles hub banner still fits a 360px phone');
 
   // The gameplay slot is the only three-tier layout: 728 → 468 → 320 → empty.
   const gameplay = advertising.AD_SLOT_LAYOUTS['arcade-gameplay-leaderboard'];
@@ -320,9 +355,15 @@ try {
   for (const [route, file] of htmlPaths) routeHtml.set(route, await readFile(file, 'utf8'));
   routeHtml.set('/__404__/', await readFile(path.join(dist, '404.html'), 'utf8'));
 
+  const guides = await vite.ssrLoadModule('/src/content/registry.ts');
+  const guideSectionCounts = new Map(guides.getPublishedBySection('guides').map((entry) => [
+    `/guides/${entry.slug}/`,
+    entry.kind === 'guide' ? entry.sections.length : 0,
+  ]));
+
   let slotCount = 0;
   for (const [route, html] of routeHtml) {
-    const expected = route === '/__404__/' ? [] : expectedSlotIds(route);
+    const expected = route === '/__404__/' ? [] : expectedSlotIds(route, guideSectionCounts.get(route) ?? 0);
     const tags = [...html.matchAll(/<aside\b[^>]*\bdata-ad-slot="([^"]+)"[^>]*>/giu)].map((match) => match[0]);
     const actual = tags.map((tag) => attribute(tag, 'data-ad-slot'));
     assert.deepEqual(actual, expected, `${route} renders exactly its approved ad slots and no others`);
@@ -427,6 +468,12 @@ try {
     assert.equal(hasGameplaySlot, isArcadeDetail, `${route} ${isArcadeDetail ? 'carries' : 'never carries'} the gameplay banner`);
   }
   assert.ok(gameplaySlotsOnArcade.length >= 25, 'every published arcade detail route renders the gameplay banner');
+  for (const route of gameplaySlotsOnArcade) {
+    const html = routeHtml.get(route);
+    const bannerCount = (html.match(/data-ad-slot="arcade-gameplay-leaderboard"/gu) ?? []).length;
+    assert.equal(bannerCount, 1, `${route} renders exactly one arcade banner instead of stacking duplicates`);
+    assert.ok(!html.includes('data-ad-slot="arcade-detail-companion"'), `${route} no longer mounts the retired companion banner`);
+  }
   for (const excluded of ['/experiences/barn-road-chronicles/', '/experiences/coosjoint/', '/experiences/profivue/',
     '/experiences/rideside/', '/experiences/twosecondwitness/', '/experiences/']) {
     const html = routeHtml.get(excluded);
@@ -447,6 +494,70 @@ try {
     assert.ok(stageCloseAt > -1 && !betweenStageAndSlot.slice(stageCloseAt).includes('data-ad-slot='),
       `${route} keeps the gameplay banner outside the fullscreen stage subtree`);
   }
+
+  // ---- Articles and Guides in-content placements --------------------------
+  // Guides get one or two banners strictly between finished prose sections.
+  const guideDetailRoutes = [...routeHtml.keys()].filter((route) => /^\/guides\/[^/]+\/$/u.test(route));
+  assert.ok(guideDetailRoutes.length >= 10, 'the guide detail corpus is prerendered');
+  let lateGuideSlots = 0;
+  for (const route of guideDetailRoutes) {
+    const html = routeHtml.get(route);
+    const positions = [...html.matchAll(/data-ad-slot="(guides-detail-[a-z-]+)"/gu)]
+      .map((match) => ({ id: match[1], at: match.index ?? 0, sectionsBefore: (html.slice(0, match.index ?? 0).match(/<section\b/gu) ?? []).length }));
+    assert.equal(positions[0]?.id, 'guides-detail-mid-editorial', `${route} opens with the mid-article banner`);
+    const beforeMid = html.slice(Math.max(0, positions[0].at - 4000), positions[0].at);
+    assert.ok(beforeMid.lastIndexOf('</section>') > beforeMid.lastIndexOf('<section'),
+      `${route} mid banner follows a completed section`);
+    assert.ok(html.slice(positions[0].at, positions[0].at + 1200).includes('<section'),
+      `${route} mid banner precedes the next section heading`);
+    if (positions.length === 2) {
+      lateGuideSlots += 1;
+      assert.equal(positions[1].id, 'guides-detail-late-editorial', `${route} second banner uses the late placement`);
+      const beforeLate = html.slice(Math.max(0, positions[1].at - 4000), positions[1].at);
+      assert.ok(beforeLate.lastIndexOf('</section>') > beforeLate.lastIndexOf('<section'),
+        `${route} late banner follows a completed section`);
+      assert.ok(positions[1].sectionsBefore - positions[0].sectionsBefore >= 2,
+        `${route} separates its two in-content banners by at least two sections`);
+    } else {
+      assert.equal(positions.length, 1, `${route} never stacks more than two in-content banners`);
+    }
+  }
+  assert.ok(lateGuideSlots >= 8, 'long guides receive the second, well-spaced in-content banner');
+
+  // The Guides hub gets one upper banner between the intro and the directory.
+  const guidesHub = routeHtml.get('/guides/');
+  const guidesHubTop = guidesHub.indexOf('data-ad-slot="guides-hub-top"');
+  const guidesDirectory = guidesHub.indexOf('class="catalog-directory"');
+  assert.ok(guidesHubTop > -1 && guidesDirectory > guidesHubTop, '/guides/ places its upper banner before the browse controls');
+  assert.ok(guidesHub.indexOf('class="page-title"') < guidesHubTop, '/guides/ keeps its heading above the upper banner');
+  assert.ok(guidesHub.indexOf('data-ad-slot="guides-hub-footer"') > guidesDirectory, '/guides/ keeps its footer banner after the directory');
+
+  // Article banners live in reserved anchors inside the authored prose, never
+  // inside a callout, checklist, table, or the closing navigation.
+  const articleRoutes = [...routeHtml.keys()].filter((route) => /^\/articles\/[^/]+\/$/u.test(route));
+  assert.ok(articleRoutes.length >= 20, 'the article corpus is prerendered');
+  let articleAnchors = 0;
+  for (const route of articleRoutes) {
+    const html = routeHtml.get(route);
+    const proseStart = html.search(/<div[^>]*class="[^"]*\barticle-prose\b/iu);
+    const proseEnd = html.indexOf('</article>', proseStart);
+    const anchors = [...html.matchAll(/<div class="article-ad-anchor" data-article-ad-anchor="([^"]+)"><\/div>/gu)]
+      .map((match) => ({ id: match[1], at: match.index ?? 0 }));
+    assert.ok(anchors.length <= 2, `${route} reserves at most two in-content article banners`);
+    for (const anchor of anchors) {
+      articleAnchors += 1;
+      assert.ok(['articles-detail-inline', 'articles-detail-late-inline'].includes(anchor.id), `${route} article anchor names an approved slot`);
+      assert.ok(anchor.at > proseStart && anchor.at < proseEnd, `${route} article anchor sits inside the reading column`);
+      assert.ok(html.slice(anchor.at - 1, anchor.at + 400).includes('<h2'), `${route} article anchor sits directly between sections`);
+      assert.ok(!html.slice(Math.max(0, anchor.at - 80), anchor.at).includes('<blockquote'), `${route} article anchor never lands inside a callout`);
+    }
+  }
+
+  const articlesHub = routeHtml.get('/articles/');
+  const hubAnchor = articlesHub.indexOf('data-article-ad-anchor="articles-hub-top"');
+  assert.ok(hubAnchor > articlesHub.indexOf('</header>') - 1 && hubAnchor < articlesHub.indexOf('<section'),
+    '/articles/ places its upper banner directly after the hero and before the browse sections');
+  assert.ok(articleAnchors >= 20, 'article pages reserve in-content banners across the corpus');
 
   // Print and fullscreen styling must exist and keep ads out of both.
   const appCss = [...(await readdir(path.join(dist, 'assets'))).filter((file) => /^index-.*\.css$/u.test(file))];
@@ -501,13 +612,13 @@ try {
   assert.ok(arcadeDetail.includes('data-h5-runtime-contract="nocharge-arcade-v1"'), 'Arcade detail exposes the typed lifecycle contract');
   assert.ok(arcadeDetail.includes('data-h5-breakpoint-hooks="game-over"'), 'Pattern Pairs exposes only its natural terminal boundary');
   assert.ok(arcadeDetail.includes('data-h5-adapter-status="inactive"'), 'Arcade detail H5 adapter remains explicitly inactive');
-  assert.ok(arcadeDetail.indexOf('class="interactive-viewport"') < arcadeDetail.indexOf('data-ad-slot="arcade-detail-companion"'), 'Arcade companion slot follows the entire game surface');
-  assert.ok(arcadeDetail.indexOf('class="detail-instructions"') < arcadeDetail.indexOf('data-ad-slot="arcade-detail-companion"'), 'Arcade slot never precedes the game instructions or Play controls');
+  assert.ok(arcadeDetail.indexOf('class="interactive-viewport"') < arcadeDetail.indexOf('data-ad-slot="arcade-gameplay-leaderboard"'), 'Arcade banner follows the entire game surface');
+  assert.ok(arcadeDetail.indexOf('class="detail-instructions"') < arcadeDetail.indexOf('data-ad-slot="arcade-gameplay-leaderboard"'), 'Arcade banner never precedes the game instructions or Play controls');
   const simonDetail = routeHtml.get('/arcade/simon/');
   assert.ok(simonDetail, 'the published Simon reference pilot is prerendered');
   assert.ok(simonDetail.includes('data-h5-breakpoint-hooks="round-end game-over"'), 'Simon exposes only completed-round and terminal-game callbacks');
   assert.ok(simonDetail.includes('data-h5-adapter-status="inactive"'), 'Simon remains connected only to the dormant H5 adapter');
-  assert.ok(simonDetail.indexOf('class="interactive-viewport"') < simonDetail.indexOf('data-ad-slot="arcade-detail-companion"'), 'Simon companion slot follows its complete playable surface');
+  assert.ok(simonDetail.indexOf('class="interactive-viewport"') < simonDetail.indexOf('data-ad-slot="arcade-gameplay-leaderboard"'), 'Simon banner follows its complete playable surface');
   for (const heading of ['How to Play', 'Controls', 'Rules &amp; Scoring', 'Tips', 'Related Guides &amp; Tools']) {
     assert.ok(simonDetail.includes(heading), `Simon ${heading} section is prerendered`);
   }
@@ -521,7 +632,8 @@ try {
     assert.ok(embedHtml && normalHtml, `${toolPage.path} and its dedicated embed document are prerendered`);
     assert.ok(normalHtml.includes('data-tool-embed-instructions') && normalHtml.includes('Copy iframe code'), `${toolPage.path} exposes copyable iframe instructions`);
     assert.ok(normalHtml.includes(`https://nocharge.net/tools/${slug}/embed/`), `${toolPage.path} snippet points to its dedicated embed path`);
-    assert.ok(normalHtml.includes('data-ad-slot="tools-detail-post-documentation"'), `${toolPage.path} keeps its normal-page documentation ad slot`);
+    assert.ok(normalHtml.includes('data-ad-slot="tools-detail-mid-documentation"'), `${toolPage.path} keeps its mid-documentation ad slot`);
+    assert.ok(normalHtml.includes('data-ad-slot="tools-detail-post-documentation"'), `${toolPage.path} keeps its post-documentation ad slot`);
     assert.ok(embedHtml.includes('data-tool-embed-view') && embedHtml.includes(`data-tool-slug="${slug}"`), `${embedPath} identifies the requested embedded tool`);
     assert.ok(embedHtml.includes(`href="https://nocharge.net/tools/${slug}/"`) && embedHtml.includes('Powered by NoCharge'), `${embedPath} has the canonical attribution link`);
     assert.equal(matchesIn(embedHtml, /data-ad-slot=/giu), 0, `${embedPath} renders no AdSlot`);
@@ -542,8 +654,26 @@ try {
   assert.ok(toolsIntroAt < toolsAdAt && toolsAdAt < toolsDirectoryAt && toolsDirectoryAt < toolsEmbedAt && toolsDirectoryAt < toolsFaqAt,
     'Tools hub places its reserved upper slot before the interactive directory and embed help after it');
 
+  const printableHub = routeHtml.get('/printables/');
+  assert.ok(printableHub?.includes('data-ad-slot="printables-hub-top"'), 'Printables hub has an upper reserved banner slot');
+  assert.ok(printableHub?.includes('data-ad-slot="printables-hub-footer"'), 'Printables hub retains its directory-footer slot');
+  assert.equal(matchesIn(printableHub, /data-ad-slot=/giu), 2, 'Printables hub has exactly one upper banner and its existing footer slot');
+  const printableIntroAt = printableHub.indexOf('class="page-intro');
+  const printablesTopAdAt = printableHub.indexOf('data-ad-slot="printables-hub-top"');
+  const printablesFeaturedAt = printableHub.indexOf('class="printables-featured"');
+  const printablesFooterAt = printableHub.indexOf('data-ad-slot="printables-hub-footer"');
+  assert.ok(printableIntroAt < printablesTopAdAt && printablesTopAdAt < printablesFeaturedAt && printablesFeaturedAt < printablesFooterAt,
+    'Printables hub places the upper banner after its intro and before the featured sheets, with its footer preserved');
+
   const toolDetail = routeHtml.get('/tools/word-counter/');
   assert.ok(toolDetail, 'representative Tool detail route is prerendered');
+  const toolHowAt = toolDetail.indexOf('id="tool-how-it-works"');
+  const toolMidAdAt = toolDetail.indexOf('data-ad-slot="tools-detail-mid-documentation"');
+  const toolWorkedExampleAt = toolDetail.indexOf('id="tool-worked-example"');
+  const toolFaqAt = toolDetail.indexOf('id="tool-common-pitfalls-faq"');
+  const toolFooterAdAt = toolDetail.indexOf('data-ad-slot="tools-detail-post-documentation"');
+  assert.ok(toolHowAt < toolMidAdAt && toolMidAdAt < toolWorkedExampleAt && toolWorkedExampleAt < toolFaqAt && toolFaqAt < toolFooterAdAt,
+    'Tool detail ads sit between the how-it-works/worked-example sections and after the documentation/FAQ');
   assert.ok(toolDetail.indexOf('class="tool-documentation"') < toolDetail.indexOf('data-ad-slot="tools-detail-post-documentation"'), 'Tool slot follows documentation and FAQs');
   const guideDetail = routeHtml.get('/guides/a-local-first-workflow-for-browser-tools/');
   assert.ok(guideDetail, 'representative Guide detail route is prerendered');
@@ -556,8 +686,6 @@ try {
     const slotAt = html.indexOf('data-ad-slot="guides-detail-mid-editorial"');
     assert.ok(bodyStart >= 0 && slotAt > bodyStart, `${guide.path} places its ad inside the editorial body`);
   }
-  const printableHub = routeHtml.get('/printables/');
-  assert.ok(printableHub?.includes('data-ad-slot="printables-hub-footer"'), 'Printables hub has a responsive directory-footer slot');
   const printableCategories = site.printableCategoryPages;
   assert.ok(printableCategories.length > 0, 'printable category routes are derived from the published registry');
   for (const category of printableCategories) {
@@ -567,15 +695,21 @@ try {
   assert.ok(printableDetails.length > 10, 'the expanded printable set is present in the published route list');
   for (const printable of printableDetails) {
     const html = routeHtml.get(printable.path);
-    const headerAt = html.indexOf('data-ad-slot="printables-detail-header"');
+    const slotIds = [...html.matchAll(/data-ad-slot="([^"]+)"/giu)].map(([, slotId]) => slotId);
+    assert.deepEqual(slotIds, ['printables-detail-below-sheet', 'printables-detail-related-footer'], `${printable.path} has two well-separated detail placements`);
+    const controlsAt = html.indexOf('class="printable-page-tools"');
     const sheetAt = html.indexOf('data-printable-sheet=');
     const sheetFooterAt = html.indexOf('class="printable-sheet__footer"');
     const sheetEndAt = html.indexOf('</section>', sheetFooterAt);
     const lowerAt = html.indexOf('data-ad-slot="printables-detail-below-sheet"');
-    const relatedAt = html.indexOf('class="printable-page__after"');
-    assert.ok(headerAt > html.indexOf('class="printable-page__intro"') && headerAt < html.indexOf('class="printable-page-tools"'), `${printable.path} has a header placement outside the sheet`);
-    assert.ok(sheetAt < sheetFooterAt && sheetFooterAt < sheetEndAt && sheetEndAt < lowerAt && lowerAt < relatedAt,
-      `${printable.path} places its second ad below the sheet and above related content`);
+    const afterAt = html.indexOf('class="printable-page__after"');
+    const relatedAt = html.indexOf('class="printable-page__related"');
+    const relatedFooterAt = html.indexOf('data-ad-slot="printables-detail-related-footer"');
+    const backAt = html.indexOf('class="printable-page__back"');
+    assert.ok(controlsAt < sheetAt && sheetAt < sheetFooterAt && sheetFooterAt < sheetEndAt && sheetEndAt < lowerAt && lowerAt < afterAt,
+      `${printable.path} places the first detail ad below the complete sheet, away from print controls`);
+    assert.ok(afterAt < relatedAt && relatedAt < relatedFooterAt && relatedFooterAt < backAt,
+      `${printable.path} places the second detail ad after related content and before the back link`);
   }
 
   console.log(`Ad placement static checks passed (${slotCount} active Adsterra slots across ${site.prerenderPages.length} prerender routes; ${Object.keys(advertising.ADSTERRA_UNITS).length} approved units; sandboxed frames without top-level navigation; zero AdSense/DoubleClick references; GA4 decoupled and consent-gated; H5 no-op lifecycle verified).`);

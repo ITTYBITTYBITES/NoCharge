@@ -3,6 +3,7 @@ import { emptyCategoryPrintables } from './empty-category-printables';
 import { logicPrintables } from './logic-printables';
 import { teacherPrintables } from './teacher-printables';
 import { expandedPrintables } from './printable-expansion';
+import { mazePrintables } from './maze-batch';
 import type { PrintableItem } from './schemas';
 
 const PUBLISHED_ON = '2026-12-08';
@@ -13,6 +14,7 @@ export const printableEntries: readonly PrintableItem[] = [
   ...emptyCategoryPrintables,
   ...logicPrintables,
   ...expandedPrintables,
+  ...mazePrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',
@@ -95,6 +97,7 @@ export const printableEntries: readonly PrintableItem[] = [
     section: 'printables',
     kind: 'printable',
     category: 'Puzzles & Logic',
+    leafId: 'P03',
     tags: ['maze', 'path puzzle', 'logic', 'printable', 'screen-free'],
     featured: false,
     publishedAt: PUBLISHED_ON,

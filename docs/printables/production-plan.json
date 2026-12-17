@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchDate": "2026-12-09",
-  "status": "teacher-batch-and-empty-category-starters-implemented-remainder-backlog",
+  "status": "teacher-batch-empty-category-starters-and-maze-batch-implemented-remainder-backlog",
   "targetLeafCategories": 60,
   "targetActivitiesPerLeaf": 20,
   "targetActivities": 1200,
@@ -694,7 +694,7 @@
       "keywordHypothesis": "free printable mazes",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P03-01",
@@ -706,7 +706,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P03-02",
@@ -718,7 +718,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-03",
@@ -730,7 +730,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-04",
@@ -742,7 +742,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-05",
@@ -754,7 +754,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-06",
@@ -766,7 +766,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-07",
@@ -778,7 +778,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-08",
@@ -790,7 +790,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-09",
@@ -802,7 +802,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-10",
@@ -814,7 +814,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-11",
@@ -826,7 +826,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-12",
@@ -838,7 +838,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-13",
@@ -850,7 +850,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-14",
@@ -862,7 +862,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-15",
@@ -874,7 +874,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-16",
@@ -886,7 +886,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-17",
@@ -898,7 +898,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-18",
@@ -910,7 +910,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-19",
@@ -922,7 +922,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P03-20",
@@ -934,7 +934,7 @@
           "format": "path grid",
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -16682,7 +16682,7 @@
       "canonicalPath": "/printables/garden-path-maze/",
       "targetCategoryId": "P03",
       "decision": "retain-and-review",
-      "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
+      "reason": "Preserve the canonical URL; review the existing maze grid, answer route, instructions and separate solution key against P03 before assigning the taxonomy."
     },
     {
       "slug": "space-word-search",
@@ -16795,6 +16795,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 211,
-  "remainingNewActivities": 927
+  "implementedNewActivities": 304,
+  "remainingNewActivities": 834
 }

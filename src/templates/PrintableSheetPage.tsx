@@ -9,6 +9,7 @@ import { PageIntro, SectionHeading } from '../components/Primitives';
 import { getRelatedEntries } from '../content/registry';
 import { getPublishedPrintableTopics, getPrintableTopicPath } from '../content/printableTopics';
 import { getPrintableCategoryPath } from '../content/printableDiscovery';
+import { gardenPathMazeRows as mazeRows, gardenPathMazeSolutionPath as mazeSolutionPath } from '../content/garden-path-maze';
 import { foldAsciiCase } from '../lib/localePinning';
 import type { PrintableItem, PrintablePaperSize, PublishedPrintableItem } from '../content/schemas';
 
@@ -68,32 +69,6 @@ const pixelPalette = [
   { number: '2', name: 'Golden sail', color: '#e4ba55' },
   { number: '3', name: 'Blue water', color: '#7997a5' },
   { number: '4', name: 'Mast and hull', color: '#45524e' },
-] as const;
-const mazeRows = [
-  '###############',
-  'S...#.........#',
-  '###.#.#######.#',
-  '#.#.#...#...#.#',
-  '#.#.###.#.###.#',
-  '#.#.....#.#...#',
-  '#.#######.#.###',
-  '#.......#...#.#',
-  '#.#######.###.#',
-  '#.........#...#',
-  '#.###########.#',
-  '#.#.........#.#',
-  '#.###.#####.#.#',
-  '#.....#.......E',
-  '###############',
-] as const;
-const mazeSolutionPath = [
-  [1, 1], [1, 2], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7],
-  [4, 7], [3, 7], [3, 6], [3, 5], [2, 5], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10],
-  [1, 11], [1, 12], [1, 13], [2, 13], [3, 13], [4, 13], [5, 13], [5, 12], [5, 11], [6, 11],
-  [7, 11], [7, 10], [7, 9], [8, 9], [9, 9], [9, 8], [9, 7], [9, 6], [9, 5], [9, 4], [9, 3],
-  [9, 2], [9, 1], [10, 1], [11, 1], [12, 1], [13, 1], [13, 2], [13, 3], [13, 4], [13, 5],
-  [12, 5], [11, 5], [11, 6], [11, 7], [11, 8], [11, 9], [11, 10], [11, 11], [12, 11], [13, 11],
-  [13, 12], [13, 13],
 ] as const;
 const cipherMessage = 'VPDOO FOXHV OHDG WR ELJ LGHDV';
 const cipherSolution = 'SMALL CLUES LEAD TO BIG IDEAS';
@@ -653,6 +628,7 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
       </section>
       {answers && <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-label="Answer key">
         <h3>Answer key</h3>
+        {activity?.type === 'maze' && <PrintableActivityLayout activity={activity} solution />}
         <ol>{answers.map((answer, index) => <li key={index}>{answer}</li>)}</ol>
       </section>}
     </>;
@@ -710,8 +686,6 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
         <div className="printable-page__metadata"><span>Free browser printable</span><span aria-hidden="true">·</span><span>US Letter and A4</span><span aria-hidden="true">·</span><span>Portrait</span></div>
       </div>
 
-      <AdSlot slotId="printables-detail-header" />
-
       <div className="printable-page-tools" data-print-controls role="group" aria-label="Printable page controls">
         <label className="printable-paper-select">
           <span>Paper size</span>
@@ -763,6 +737,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
             {related.map((relatedEntry) => <ContentCard key={relatedEntry.id} entry={relatedEntry} compact />)}
           </div>
         </section>
+        <AdSlot slotId="printables-detail-related-footer" />
         <p className="printable-page__back"><Link to={getPrintableCategoryPath(entry.category)}>← More {foldAsciiCase(entry.category)} sheets</Link><span aria-hidden="true"> · </span><Link to="/printables/">All printables</Link></p>
       </div>
     </article>

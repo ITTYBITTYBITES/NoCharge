@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,200 target slots: 62 existing-review slots and 1,138 new briefs. The teacher batch is implemented; the 74 empty-category starter slots are implemented; remaining non-teacher slots are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,200 target slots: 62 existing-review slots and 1,138 original activities. 304 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–20 are original mazes with verified answer paths. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -442,7 +442,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-01 — Garden Path Mini Maze
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/garden-path-maze/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Review and retain the existing Garden Path Mini Maze activity; do not regenerate or rename it.
@@ -452,7 +452,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-02 — Mazes: Wide-corridor first maze
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-wide-corridor-first-maze/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Wide-corridor first maze
@@ -462,7 +462,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-03 — Mazes: Few-turn starter route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-few-turn-starter-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Few-turn starter route
@@ -472,7 +472,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-04 — Mazes: Rectangular garden route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-rectangular-garden-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Rectangular garden route
@@ -482,7 +482,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-05 — Mazes: Circular ring route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-circular-ring-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Circular ring route
@@ -492,7 +492,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-06 — Mazes: Spiral branch route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-spiral-branch-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Spiral branch route
@@ -502,7 +502,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-07 — Mazes: Hex-cell route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-hex-cell-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Hex-cell route
@@ -512,7 +512,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-08 — Mazes: Two-entrance choice maze
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-two-entrance-choice-maze/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Two-entrance choice maze
@@ -522,7 +522,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-09 — Mazes: Waypoint collection maze
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-waypoint-collection-maze/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Waypoint collection maze
@@ -532,7 +532,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-10 — Mazes: Ordered landmark route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-ordered-landmark-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Ordered landmark route
@@ -542,7 +542,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-11 — Mazes: Avoid-the-marked-cells route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-avoid-the-marked-cells-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Avoid-the-marked-cells route
@@ -552,7 +552,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-12 — Mazes: Bridge-and-tunnel route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-bridge-and-tunnel-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Bridge-and-tunnel route
@@ -562,7 +562,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-13 — Mazes: One-way arrow route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-one-way-arrow-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** One-way arrow route
@@ -572,7 +572,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-14 — Mazes: Key-before-gate route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-key-before-gate-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Key-before-gate route
@@ -582,7 +582,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-15 — Mazes: Alternating-symbol route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-alternating-symbol-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Alternating-symbol route
@@ -592,7 +592,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-16 — Mazes: Mirror-pair route comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-mirror-pair-route-comparison/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Mirror-pair route comparison
@@ -602,7 +602,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-17 — Mazes: Three-stage checkpoint route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-three-stage-checkpoint-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Three-stage checkpoint route
@@ -612,7 +612,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-18 — Mazes: Dead-end-heavy route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-dead-end-heavy-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Dead-end-heavy route
@@ -622,7 +622,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-19 — Mazes: Sparse-corridor long route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-sparse-corridor-long-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Sparse-corridor long route
@@ -632,7 +632,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 #### P03-20 — Mazes: Grid-coordinate route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/mazes-grid-coordinate-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Grid-coordinate route

@@ -13,6 +13,7 @@ export function PrintablesHubPage() {
     <PageIntro sectionKind="printables" eyebrow="05 / Make it tangible" title="Printables for a quieter kind of focus."
       lead="Free print-ready puzzles, creative pages, practice sheets and logs. Choose US Letter or A4, then print or save as PDF in your browser. No account or upload."
       breadcrumb={[{ label: 'Printables' }]} status={false} />
+    <AdSlot slotId="printables-hub-top" />
     <section className="printables-featured" aria-labelledby="printables-featured-title">
       <SectionHeading id="printables-featured-title" eyebrow="Ready when you are" title="A Few Good Pages">
         Six starting points, one from each collection. Open any sheet in one tap.

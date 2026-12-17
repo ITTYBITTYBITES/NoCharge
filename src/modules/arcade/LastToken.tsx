@@ -30,6 +30,7 @@ export default function LastToken() {
   const reset = useCallback(() => {
     setPile(pileSize);
     setPlayer(1);
+    handoff.setPlayer(1);
     setWinner(null);
     setStarted(false);
     setStatus({ key: 'lt.ready' });
@@ -37,7 +38,7 @@ export default function LastToken() {
     reported.current = false;
     pausedRef.current = false;
     setPaused(false);
-  }, [pileSize]);
+  }, [pileSize, handoff.setPlayer]);
   const start = useCallback(() => {
     reset();
     setStarted(true);
@@ -60,6 +61,7 @@ export default function LastToken() {
     setPileSize(nextSize);
     setPile(nextSize);
     setPlayer(1);
+    handoff.setPlayer(1);
     setWinner(null);
     setStarted(false);
     setPendingBreak(null);

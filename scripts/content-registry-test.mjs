@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 821, 'sitemap retains existing routes and adds all populated printable topics');
+  assert.equal(sitemapPaths.length, 840, 'sitemap retains existing routes and adds all populated printable topics and nineteen P03 mazes');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
@@ -736,8 +736,8 @@ try {
   const printableDiscovery = await vite.ssrLoadModule('/src/content/printableDiscovery.ts');
   const printableCategories = printableDiscovery.getPrintableCategories();
   const printableEntries = registry.getPublishedBySection('printables');
-  assert.equal(printableEntries.length, 348, 'Existing sheets retained alongside 74 new activities');
-  const expectedPrintableCounts = { 'Art & Design': 22, 'Learning & Practice': 200, 'Planning & Logs': 28, 'Puzzles & Logic': 44, 'Tabletop & Game Night': 22, 'Words & Language': 32 };
+  assert.equal(printableEntries.length, 367, 'Existing sheets retained alongside 74 starter, 20 logic-grid, and 19 maze additions');
+  const expectedPrintableCounts = { 'Art & Design': 22, 'Learning & Practice': 200, 'Planning & Logs': 28, 'Puzzles & Logic': 63, 'Tabletop & Game Night': 22, 'Words & Language': 32 };
   for (const category of printableCategories) assert.equal(category.entries.length, expectedPrintableCounts[category.name], `${category.name} matches the published printable inventory`);
   const printablesHubHtml = htmlEntities(prerenderedHtml.get('/printables/'));
   assert.equal(printableCategories.length, 6, 'six published category routes are derived from the printable registry');
@@ -770,18 +770,20 @@ try {
     assert.ok(printableHtml.includes(entry.instructions), `${route} renders the full authored directions on the sheet`);
     assert.ok(printableHtml.includes('https://nocharge.net/printables/'), `${route} carries the subtle NoCharge attribution`);
     const slotIds = [...printableHtml.matchAll(/data-ad-slot="([^"]+)"/gu)].map(([, slotId]) => slotId);
-    assert.deepEqual(slotIds, ['printables-detail-header', 'printables-detail-below-sheet'], `${route} has exactly two approved responsive ad placements`);
-    const introIndex = printableHtml.indexOf('class="printable-page__intro"');
-    const headerAdIndex = printableHtml.indexOf('data-ad-slot="printables-detail-header"');
+    assert.deepEqual(slotIds, ['printables-detail-below-sheet', 'printables-detail-related-footer'], `${route} has exactly two approved responsive ad placements`);
     const controlsIndex = printableHtml.indexOf('class="printable-page-tools"');
     const sheetIndex = printableHtml.indexOf('data-printable-sheet=');
     const sheetFooterIndex = printableHtml.indexOf('class="printable-sheet__footer"');
     const sheetEndIndex = printableHtml.indexOf('</section>', sheetFooterIndex);
     const belowSheetAdIndex = printableHtml.indexOf('data-ad-slot="printables-detail-below-sheet"');
     const relatedIndex = printableHtml.indexOf('class="printable-page__after"');
-    assert.ok(introIndex < headerAdIndex && headerAdIndex < controlsIndex, `${route} header ad is between the page intro and controls`);
-    assert.ok(sheetIndex < sheetFooterIndex && sheetFooterIndex < sheetEndIndex && sheetEndIndex < belowSheetAdIndex && belowSheetAdIndex < relatedIndex,
-      `${route} lower ad is outside the sheet and before related content`);
+    const relatedSectionIndex = printableHtml.indexOf('class="printable-page__related"');
+    const relatedFooterAdIndex = printableHtml.indexOf('data-ad-slot="printables-detail-related-footer"');
+    const backIndex = printableHtml.indexOf('class="printable-page__back"');
+    assert.ok(controlsIndex < sheetIndex && sheetIndex < sheetFooterIndex && sheetFooterIndex < sheetEndIndex && sheetEndIndex < belowSheetAdIndex && belowSheetAdIndex < relatedIndex,
+      `${route} first detail ad is below the complete sheet, away from print controls`);
+    assert.ok(relatedIndex < relatedSectionIndex && relatedSectionIndex < relatedFooterAdIndex && relatedFooterAdIndex < backIndex,
+      `${route} second detail ad follows the related-content section and precedes the back link`);
     assert.ok(site.indexablePaths.includes(route) && sitemapPaths.includes(route), `${route} is canonical and appears in the sitemap`);
     const creativeWork = graphNodes(structuredDataByPath.get(route), 'CreativeWork')[0];
     assert.ok(creativeWork, `${route} has CreativeWork structured data`);

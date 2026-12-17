@@ -14,14 +14,21 @@ const guideRoutes = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/gu)]
   .filter((route) => /^\/guides\/[^/]+\/$/u.test(route));
 const viewports = [
   { name: 'desktop', width: 1440, height: 900 },
-  { name: 'mobile', width: 390, height: 844 },
-  { name: 'narrow', width: 320, height: 700 },
+  { name: 'mobile-360', width: 360, height: 844 },
+  { name: 'mobile-412', width: 412, height: 844 },
 ];
 const contentLoader = await createServer({ server: { middlewareMode: true }, optimizeDeps: { noDiscovery: true }, logLevel: 'error' });
 let expandedSheets;
+let gardenPathMazeSolutionPath;
 try {
   const { expandedPrintables } = await contentLoader.ssrLoadModule('/src/content/printable-expansion.ts');
-  expandedSheets = expandedPrintables.map((entry) => ({ path: `/printables/${entry.slug}/`, title: entry.title, answerKey: entry.answerKeyAvailable }));
+  const { gardenPathMazeSolutionPath: originalGardenPath } = await contentLoader.ssrLoadModule('/src/content/garden-path-maze.ts');
+  gardenPathMazeSolutionPath = originalGardenPath;
+  const { mazePrintables } = await contentLoader.ssrLoadModule('/src/content/maze-batch.ts');
+  expandedSheets = [
+    ...expandedPrintables.map((entry) => ({ path: `/printables/${entry.slug}/`, title: entry.title, answerKey: entry.answerKeyAvailable })),
+    ...mazePrintables.map((entry) => ({ path: `/printables/${entry.slug}/`, title: entry.title, answerKey: entry.answerKeyAvailable, activity: entry.sheetData?.activity })),
+  ];
 } finally {
   await contentLoader.close();
 }
@@ -91,7 +98,7 @@ async function expectNoHorizontalOverflow(page, viewportName) {
     body: document.body.scrollWidth,
     width: window.innerWidth,
   }));
-  const expectedWidth = viewportName === 'mobile' ? 390 : viewportName === 'narrow' ? 320 : 1440;
+  const expectedWidth = viewportName === 'mobile-360' ? 360 : viewportName === 'mobile-412' ? 412 : 1440;
   assert.equal(state.width, expectedWidth, `${viewportName} viewport is correct`);
   assert.ok(state.html <= state.client + 1 && state.body <= state.client + 1,
     `${viewportName} has no horizontal overflow (${JSON.stringify(state)})`);
@@ -177,13 +184,13 @@ try {
     for (const directory of directories) {
       await openRoute(page, directory.path, directory.title);
       await expectNoHorizontalOverflow(page, viewport.name);
-      const expectedDirectorySlot = directory.path === '/printables/'
-        ? 'printables-hub-footer'
-        : 'printables-category-footer';
+      const expectedDirectorySlots = directory.path === '/printables/'
+        ? ['printables-hub-top', 'printables-hub-footer']
+        : ['printables-category-footer'];
       assert.deepEqual(
         await page.locator('[data-ad-slot]').evaluateAll((slots) => slots.map((slot) => slot.getAttribute('data-ad-slot'))),
-        [expectedDirectorySlot],
-        `${directory.path} has exactly its approved directory ad slot`,
+        expectedDirectorySlots,
+        `${directory.path} has exactly its approved directory ad slots`,
       );
       if (directory.path === '/printables/') {
         assert.ok(await page.getByRole('navigation', { name: 'Printable topics', exact: true }).isVisible(), 'Printables hub exposes a labeled category navigation');
@@ -200,23 +207,54 @@ try {
         const root = document.querySelector('.printable-page');
         const children = [...(root?.children ?? [])];
         const indexOf = (selector) => children.findIndex((child) => child.matches(selector));
+        const lower = document.querySelector('[data-ad-slot="printables-detail-below-sheet"]');
+        const relatedAd = document.querySelector('[data-ad-slot="printables-detail-related-footer"]');
+        const sheet = document.querySelector('[data-printable-sheet]');
+        const controls = document.querySelector('.printable-page-tools');
+        const related = document.querySelector('.printable-page__related');
+        const back = document.querySelector('.printable-page__back');
+        const box = (element) => {
+          const rect = element.getBoundingClientRect();
+          return { left: rect.left, top: rect.top, right: rect.right, bottom: rect.bottom };
+        };
+        const distance = (a, b) => Math.hypot(Math.max(0, a.left - b.right, b.left - a.right), Math.max(0, a.top - b.bottom, b.top - a.bottom));
+        const follows = (first, next) => Boolean(first && next && (first.compareDocumentPosition(next) & Node.DOCUMENT_POSITION_FOLLOWING));
+        const sheetBox = box(sheet); const lowerBox = box(lower); const controlsBox = box(controls);
+        const relatedBox = box(related); const relatedAdBox = box(relatedAd); const backBox = box(back);
         return {
           ids: [...document.querySelectorAll('[data-ad-slot]')].map((slot) => slot.getAttribute('data-ad-slot')),
-          intro: indexOf('.printable-page__intro'),
-          header: indexOf('[data-ad-slot="printables-detail-header"]'),
           controls: indexOf('.printable-page-tools'),
           sheet: indexOf('[data-printable-sheet]'),
           belowSheet: indexOf('[data-ad-slot="printables-detail-below-sheet"]'),
-          related: indexOf('.printable-page__after'),
-          headerInsideSheet: Boolean(document.querySelector('[data-printable-sheet]')?.contains(document.querySelector('[data-ad-slot="printables-detail-header"]'))),
-          belowInsideSheet: Boolean(document.querySelector('[data-printable-sheet]')?.contains(document.querySelector('[data-ad-slot="printables-detail-below-sheet"]'))),
+          after: indexOf('.printable-page__after'),
+          belowInsideSheet: sheet.contains(lower),
+          relatedAdInsideSheet: sheet.contains(relatedAd),
+          relatedAdInsideAfter: document.querySelector('.printable-page__after').contains(relatedAd),
+          relatedAdAfterRelated: follows(related, relatedAd),
+          relatedAdBeforeBack: follows(relatedAd, back),
+          sheetToLowerGap: lowerBox.top - sheetBox.bottom,
+          relatedToAdGap: relatedAdBox.top - relatedBox.bottom,
+          adToBackGap: backBox.top - relatedAdBox.bottom,
+          controlsToLowerDistance: distance(controlsBox, lowerBox),
+          controlsToRelatedDistance: distance(controlsBox, relatedAdBox),
+          lowerOverlapsControls: distance(controlsBox, lowerBox) === 0,
+          relatedOverlapsControls: distance(controlsBox, relatedAdBox) === 0,
         };
       });
-      assert.deepEqual(placement.ids, ['printables-detail-header', 'printables-detail-below-sheet'], `${sheetInfo.title} has two printable ad placements`);
-      assert.ok(placement.intro < placement.header && placement.header < placement.controls, `${sheetInfo.title} header ad is between page intro and print controls`);
-      assert.ok(placement.sheet < placement.belowSheet && placement.belowSheet < placement.related, `${sheetInfo.title} second ad is below the sheet and above related content`);
-      assert.equal(placement.headerInsideSheet, false, `${sheetInfo.title} header ad is outside the printable sheet`);
-      assert.equal(placement.belowInsideSheet, false, `${sheetInfo.title} lower ad is outside the printable sheet`);
+      assert.deepEqual(placement.ids, ['printables-detail-below-sheet', 'printables-detail-related-footer'], `${sheetInfo.title} has two printable ad placements`);
+      assert.ok(placement.controls < placement.sheet && placement.sheet < placement.belowSheet && placement.belowSheet < placement.after,
+        `${sheetInfo.title} first ad is after the complete sheet, not beside its primary controls`);
+      assert.equal(placement.belowInsideSheet, false, `${sheetInfo.title} below-sheet ad is outside the printable sheet`);
+      assert.equal(placement.relatedAdInsideSheet, false, `${sheetInfo.title} related-footer ad is outside the printable sheet`);
+      assert.equal(placement.relatedAdInsideAfter, true, `${sheetInfo.title} related-footer ad is between major after-sheet sections`);
+      assert.equal(placement.relatedAdAfterRelated, true, `${sheetInfo.title} related-footer ad follows related content`);
+      assert.equal(placement.relatedAdBeforeBack, true, `${sheetInfo.title} related-footer ad precedes the back link`);
+      assert.ok(placement.sheetToLowerGap >= 24, `${sheetInfo.title} below-sheet ad is separated from the whole paper sheet (${placement.sheetToLowerGap}px)`);
+      assert.ok(placement.relatedToAdGap >= 24 && placement.adToBackGap >= 16,
+        `${sheetInfo.title} related-footer ad is separated from related content and back navigation (${placement.relatedToAdGap}px / ${placement.adToBackGap}px)`);
+      assert.ok(placement.controlsToLowerDistance >= 24 && placement.controlsToRelatedDistance >= 24
+        && !placement.lowerOverlapsControls && !placement.relatedOverlapsControls,
+        `${sheetInfo.title} detail ads stay clear of primary print/download controls`);
       assert.equal(await page.locator('[data-printable-sheet]').count(), 1, `${sheetInfo.title} has one clearly identified sheet`);
       assert.equal(await page.getByRole('group', { name: 'Printable page controls' }).count(), 1, `${sheetInfo.title} controls are grouped and named`);
       const accessibilityState = await page.evaluate(() => {
@@ -250,9 +288,30 @@ try {
         const toggle = page.getByRole('button', { name: 'Show answer key' });
         assert.equal(await toggle.getAttribute('aria-expanded'), 'false', `${sheetInfo.title} starts with a collapsed answer key`);
         assert.equal(await answerKey.isVisible(), false, `${sheetInfo.title} does not expose a hidden answer key on screen`);
+        if (sheetInfo.activity?.type === 'maze') {
+          const unsolvedBoards = page.locator('[data-printable-sheet] .paper-maze[data-maze-solution="false"]');
+          assert.equal(await unsolvedBoards.count(), sheetInfo.activity.companion ? 2 : 1, `${sheetInfo.title} shows its fixed board orientation and expected number of unsolved mazes`);
+          assert.equal(await page.locator('[data-printable-sheet] .paper-maze[data-maze-solution="false"] .is-solution-path').count(), 0,
+            `${sheetInfo.title} keeps the answer route off the puzzle surface`);
+        } else if (sheetInfo.path === '/printables/garden-path-maze/') {
+          assert.equal(await page.locator('[data-printable-sheet] .printable-maze-grid:not(.printable-maze-grid--answer) .printable-maze-cell').count(), 225,
+            'P03-01 retains its complete 15×15 original grid');
+          assert.equal(await page.locator('[data-printable-sheet] .printable-maze-grid:not(.printable-maze-grid--answer) .printable-maze-cell.is-solution-path').count(), 0,
+            'P03-01 keeps its separate solution hidden');
+        }
         await toggle.click();
         assert.equal(await page.getByRole('button', { name: 'Hide answer key' }).getAttribute('aria-expanded'), 'true', `${sheetInfo.title} announces its expanded answer key`);
         assert.equal(await answerKey.isVisible(), true, `${sheetInfo.title} reveals its answer key on request`);
+        if (sheetInfo.activity?.type === 'maze') {
+          const solvedBoards = page.locator('#printable-answer-key .paper-maze[data-maze-solution="true"]');
+          assert.equal(await solvedBoards.count(), sheetInfo.activity.companion ? 2 : 1, `${sheetInfo.title} shows the verified solution without changing the puzzle board`);
+          const expectedPathCells = sheetInfo.activity.route.length + (sheetInfo.activity.companion?.route.length ?? 0);
+          assert.equal(await page.locator('#printable-answer-key .paper-maze .is-solution-path').count(), expectedPathCells,
+            `${sheetInfo.title} answer key highlights exactly the validated route cells`);
+        } else if (sheetInfo.path === '/printables/garden-path-maze/') {
+          assert.equal(await page.locator('#printable-answer-key .printable-maze-cell.is-solution-path').count(), gardenPathMazeSolutionPath.length,
+            'P03-01 answer key highlights exactly the reviewed original route');
+        }
         await page.getByRole('button', { name: 'Hide answer key' }).click();
         assert.equal(await answerKey.isVisible(), false, `${sheetInfo.title} can hide its answer key again`);
         interactionChecks += 1;

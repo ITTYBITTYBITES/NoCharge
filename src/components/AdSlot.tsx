@@ -11,12 +11,6 @@ import {
 } from '../integrations/advertising';
 import type { AdSlotId, AdsterraUnitId } from '../integrations/advertising';
 
-/**
- * Gap kept between the measured container and the creative so a narrow column
- * is never cropped and its padding never produces horizontal overflow.
- */
-const AD_SLOT_HORIZONTAL_PADDING_PX = 32;
-
 export function AdSlot({ slotId }: { slotId: AdSlotId }) {
   const layout = AD_SLOT_LAYOUTS[slotId];
   const status = getAdSlotStatus();
@@ -34,7 +28,14 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
     if (!slot || typeof ResizeObserver === 'undefined') return;
     let measuredUnit: AdsterraUnitId | null = null;
     const measure = () => {
-      const available = slot.clientWidth - AD_SLOT_HORIZONTAL_PADDING_PX;
+      // Measure the real inner box instead of assuming a gutter: phones drop the
+      // horizontal padding so the only mobile unit (320x50) still fits a 360px
+      // screen, while desktop keeps its 16px inset. Reading the computed padding
+      // keeps one source of truth for both the fit decision and the CSS.
+      const styles = getComputedStyle(slot);
+      const horizontalPadding = (Number.parseFloat(styles.paddingLeft) || 0)
+        + (Number.parseFloat(styles.paddingRight) || 0);
+      const available = slot.clientWidth - horizontalPadding;
       // Keep a phone Experience's banner creative stable through rotation.
       // Switching 320px to a leaderboard recreates the iframe and loses the
       // already-loaded ad just when browser chrome is changing dimensions.
@@ -64,8 +65,8 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
     <aside
       ref={slotRef}
       className={`ad-slot ad-slot--${layout.sizeClass} ad-slot--${slotId}`}
-      role={unit ? 'group' : undefined}
-      aria-labelledby={unit ? labelId : undefined}
+      role="group"
+      aria-labelledby={labelId}
       data-ad-slot={slotId}
       data-ad-zone={layout.zone}
       data-ad-page-type={layout.pageType}

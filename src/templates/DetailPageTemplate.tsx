@@ -26,6 +26,17 @@ function anchorFor(heading: string): string {
   return foldAsciiCase(heading.normalize('NFD').replace(/\p{Diacritic}/gu, '')).replace(/[^a-z0-9]+/gu, '-').replace(/^-|-$/gu, '');
 }
 
+/**
+ * Two in-content breaks for long guides, both between finished sections. The
+ * late break only appears when at least two sections separate it from the mid
+ * break, so short guides never stack banners.
+ */
+function guideAdBreakIndexes(sectionCount: number): { mid: number; late: number | null } {
+  const mid = Math.floor(sectionCount / 2) - 1;
+  const late = Math.floor((sectionCount * 4) / 5) - 1;
+  return { mid, late: sectionCount >= 6 && late >= mid + 2 ? late : null };
+}
+
 function wordCount(entry: Extract<PublishedCatalogEntry, { kind: 'guide' }>): number {
   return entry.sections.flatMap((section) => [...section.paragraphs, ...(section.steps ?? [])])
     .join(' ')
@@ -72,6 +83,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
   const updated = new Date(`${entry.updatedAt}T12:00:00Z`);
   const isArcadeGame = entry.kind === 'arcade';
   const experienceTheme = entry.kind === 'experience' ? getExperienceTheme(entry.slug) : undefined;
+  const guideAdBreaks = entry.kind === 'guide' ? guideAdBreakIndexes(entry.sections.length) : { mid: -1, late: null };
 
   useEffect(() => {
     if (!isArcadeGame) return;
@@ -168,7 +180,8 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                   {sectionItem.table && <div className="guide-table-wrap"><table><caption>{sectionItem.table.caption}</caption><thead><tr>{sectionItem.table.headers.map((header) => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{sectionItem.table.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => cellIndex === 0 ? <th scope="row" key={cellIndex}>{cell}</th> : <td key={cellIndex}>{cell}</td>)}</tr>)}</tbody></table></div>}
                   {sectionItem.steps && <ol>{sectionItem.steps.map((step, stepIndex) => <li key={`${sectionItem.heading}-step-${stepIndex}`}>{step}</li>)}</ol>}
                 </section>
-                {index === Math.floor(entry.sections.length / 2) - 1 && <AdSlot slotId="guides-detail-mid-editorial" />}
+                {index === guideAdBreaks.mid && <AdSlot slotId="guides-detail-mid-editorial" />}
+                {index === guideAdBreaks.late && <AdSlot slotId="guides-detail-late-editorial" />}
               </Fragment>
             ))}
           </div>
@@ -211,14 +224,14 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                     arcadeRuntime={{ contentId: entry.id, allowedBreakpoints: entry.h5Breakpoints }}
                   />
                 </ArcadeGameStage>
-                {/* Below the stage, outside the fullscreen target, above the
-                    guide. The wrapper is pinned to the bottom strip only while
-                    the expanded (theater) stage is active, keeping the on-page
-                    inline banner visible and outside the play surface. */}
+                {/* One banner per game page. In normal reading it sits below
+                    the stage with a clear tap buffer; while the expanded
+                    (theater) stage is active this same wrapper becomes the
+                    pinned bottom strip, so no second creative is ever stacked
+                    underneath it. */}
                 <div className="arcade-inline-banner-strip" data-arcade-inline-banner-strip>
                   <AdSlot slotId="arcade-gameplay-leaderboard" />
                 </div>
-                <AdSlot slotId="arcade-detail-companion" />
               </div>
               <div className="arcade-documentation" aria-label={`${entry.title} complete game guide`}>
                 <section id="arcade-how-to-play" aria-labelledby="arcade-how-to-play-title">
@@ -312,6 +325,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                     <h2 id="tool-how-it-works">How It Works</h2>
                     {entry.howItWorks.map((paragraph, index) => <p key={`how-${index}`}>{paragraph}</p>)}
                   </section>
+                  <AdSlot slotId="tools-detail-mid-documentation" />
                   <section aria-labelledby="tool-worked-example">
                     <h2 id="tool-worked-example">Worked Example</h2>
                     <p>{entry.workedExample.scenario}</p>

@@ -1,13 +1,25 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router';
 import type { ArticleContent } from '../content/articleContent';
 import { loadArticle } from '../content/articleContent';
+import { ArticleAdPortals } from '../components/ArticleAdPortals';
+import { injectInlineAdAnchors } from '../lib/articleAdSlots';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ArticlePage({ article }: { article: ArticleContent }) {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const html = useMemo(
+    () => injectInlineAdAnchors(article.articleHtml, ['articles-detail-inline', 'articles-detail-late-inline']),
+    [article.articleHtml],
+  );
   return (
     <div className="editorial-article-route" data-article-page={article.slug}>
-      <div className="editorial-article-route__content" dangerouslySetInnerHTML={{ __html: article.articleHtml }} />
+      <div
+        ref={setContainer}
+        className="editorial-article-route__content"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      <ArticleAdPortals container={container} revision={article.slug} />
     </div>
   );
 }
