@@ -258,7 +258,19 @@ try {
 
           const state = await page.evaluate(() => {
             const rootElement = document.documentElement;
-            const style = getComputedStyle(rootElement);
+            // Custom properties come back as the authored hex token, while the
+            // default-palette assertions below compare computed rgb(). Resolve each
+            // token through a probe element so both sides use the same format.
+            const resolve = (token, property) => {
+              const probe = document.createElement('span');
+              probe.style.setProperty(property, `var(${token})`);
+              probe.style.position = 'absolute';
+              probe.style.visibility = 'hidden';
+              document.body.appendChild(probe);
+              const value = getComputedStyle(probe).getPropertyValue(property).trim();
+              probe.remove();
+              return value;
+            };
             const htmlWidth = rootElement.scrollWidth;
             const bodyWidth = document.body?.scrollWidth ?? 0;
             return {
@@ -269,10 +281,10 @@ try {
               clientWidth: rootElement.clientWidth,
               scrollWidth: Math.max(htmlWidth, bodyWidth),
               tokens: {
-                accent: style.getPropertyValue('--event-accent').trim(),
-                surface: style.getPropertyValue('--event-surface').trim(),
-                border: style.getPropertyValue('--event-border').trim(),
-                text: style.getPropertyValue('--event-text').trim(),
+                accent: resolve('--event-accent', 'color'),
+                surface: resolve('--event-surface', 'background-color'),
+                border: resolve('--event-border', 'border-top-color'),
+                text: resolve('--event-text', 'color'),
               },
             };
           });
