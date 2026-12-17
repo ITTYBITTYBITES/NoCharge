@@ -1,4 +1,5 @@
 import { PassPlaySpotlight } from '../components/PassPlaySpotlight';
+import { HolidayGuidesCard } from '../components/HolidayHighlights';
 import { ArcadeNavigation } from '../components/ArcadeNavigation';
 import { EXPERIENCE_AVAILABILITY, experienceAvailability } from '../content/experienceAvailability';
 import { ArcadeDaily } from '../components/ArcadeDaily';
@@ -172,6 +173,8 @@ export function SectionLandingTemplate({ section, initialCategory, afterIntro }:
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} tag={tag} />}
 
       {section === 'arcade' && initialCategory === undefined && <><PassPlaySpotlight /><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p></>}
+
+      {section === 'guides' && <HolidayGuidesCard />}
 
       {(section === 'guides' || section === 'printables') && <p><a href="/guides/game-night-kit/">Plan a family-friendly Game Night: print, set up, play and score →</a></p>}
 

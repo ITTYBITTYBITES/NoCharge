@@ -51,27 +51,47 @@ svg { display: block; }
 :root[data-event]:not([data-event="none"]) .seasonal-control__mark { background: var(--event-accent); }
 
 /*
- * Christmas / winter-season accent (prototype).
- * A quiet snow layer lives only on the decorative home hero: no new DOM, no
- * JavaScript, no layout change, and nothing inside a game, tool, or printable.
- * The drifting motion is opt-out via prefers-reduced-motion and the whole layer
- * is removed from print. Event-specific palettes still come from
- * src/theme/event-palettes.css; this is the one added flourish.
+ * Christmas / winter-season layer.
+ * Three surfaces carry the season: the decorative home hero (snow), the home
+ * rail and the two hub cards. All of it is CSS over existing markup — no new
+ * DOM after hydration, no JavaScript loop, no layout change on reveal, and
+ * nothing inside a game, tool, printable sheet or fullscreen stage. The
+ * pre-paint head bootstrap writes `data-event` before styles paint, so the
+ * seasonal surfaces are already in their final state on the first frame.
+ * Event palettes come from src/theme/event-palettes.css.
  */
+:root[data-event="christmas-day"],
+:root[data-event="winter-holiday-season"],
+:root[data-event="holiday-season"] {
+  --holiday-surface: var(--event-surface);
+  --holiday-line: var(--event-border);
+  --holiday-ink: var(--event-accent);
+}
+
+/* The season is the only reason these surfaces exist: hidden by default, shown
+   by the palette data the bootstrap already resolved, so nothing shifts. */
+[data-holiday-surface] { display: none; }
+:root[data-event="christmas-day"] [data-holiday-surface],
+:root[data-event="winter-holiday-season"] [data-holiday-surface],
+:root[data-event="holiday-season"] [data-holiday-surface] { display: block; }
+
 :root[data-event="christmas-day"] .home-hero__visual,
-:root[data-event="winter-holiday-season"] .home-hero__visual { background: var(--event-surface); }
+:root[data-event="winter-holiday-season"] .home-hero__visual,
+:root[data-event="holiday-season"] .home-hero__visual { background: var(--event-surface); }
 :root[data-event="christmas-day"] .home-hero__visual::after,
-:root[data-event="winter-holiday-season"] .home-hero__visual::after {
+:root[data-event="winter-holiday-season"] .home-hero__visual::after,
+:root[data-event="holiday-season"] .home-hero__visual::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
   border-radius: inherit;
+  /* Exactly three gradient layers: two snow tones and one berry twinkle. */
   background-image:
     radial-gradient(circle at 14% 16%, rgba(255, 255, 255, .92) 1.5px, transparent 2.2px),
     radial-gradient(circle at 62% 38%, rgba(255, 255, 255, .78) 1.2px, transparent 1.9px),
-    radial-gradient(circle at 38% 74%, rgba(36, 95, 63, .35) 1.4px, transparent 2.1px);
+    radial-gradient(circle at 38% 74%, rgba(190, 96, 110, .42) 1.4px, transparent 2.1px);
   background-size: 72px 72px, 104px 104px, 132px 132px;
   opacity: .7;
   animation: seasonal-snow-drift 24s linear infinite;
@@ -81,11 +101,37 @@ svg { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root[data-event="christmas-day"] .home-hero__visual::after,
-  :root[data-event="winter-holiday-season"] .home-hero__visual::after { animation: none; }
+  :root[data-event="winter-holiday-season"] .home-hero__visual::after,
+  :root[data-event="holiday-season"] .home-hero__visual::after { animation: none; }
 }
+
+/* Decorative berry/evergreen marks: same shape as .eyebrow-star, no text duty. */
+.holiday-mark { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--event-berry, #8e2f3f); color: #fff; font-size: 12px; line-height: 1; vertical-align: -3px; }
+
+.holiday-rail { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--holiday-line, var(--border-soft)); border-radius: var(--radius-md); background: var(--holiday-surface, var(--paper-strong)); }
+.holiday-rail__head { max-width: 62ch; }
+.holiday-rail h2 { margin: 6px 0 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.15; }
+.holiday-rail__head > p:not(.eyebrow) { margin: 10px 0 0; color: var(--text-secondary); }
+.holiday-rail__groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 18px 24px; padding: 0; margin: 22px 0 0; list-style: none; }
+.holiday-rail__group { min-width: 0; }
+.holiday-rail__label { display: flex; align-items: center; margin: 0 0 8px; color: var(--holiday-ink, var(--ink)); font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.holiday-rail__links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.holiday-rail__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 13px; border: 1px solid var(--holiday-line, var(--border-medium)); border-radius: 999px; background: var(--paper-strong); color: var(--ink); font-weight: 700; }
+.holiday-rail__links a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
+.holiday-rail__more { margin: 18px 0 0; }
+
+.holiday-card { padding: clamp(18px, 2.4vw, 26px); border: 1px solid var(--holiday-line, var(--border-soft)); border-radius: var(--radius-md); background: var(--holiday-surface, var(--paper-strong)); }
+.holiday-card h2 { margin: 6px 0 0; font-size: clamp(21px, 2.4vw, 27px); line-height: 1.2; }
+.holiday-card > p:not(.eyebrow) { margin: 10px 0 0; color: var(--text-secondary); }
+.holiday-card__action { margin: 14px 0 0; }
+.holiday-card--printables { margin-block: 24px; }
+
 @media print {
   :root[data-event="christmas-day"] .home-hero__visual::after,
-  :root[data-event="winter-holiday-season"] .home-hero__visual::after { content: none; }
+  :root[data-event="winter-holiday-season"] .home-hero__visual::after,
+  :root[data-event="holiday-season"] .home-hero__visual::after { content: none; }
+  /* Seasonal surfaces never print, same as .ad-slot. */
+  [data-holiday-surface] { display: none !important; }
 }
 .search-trigger {  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 15px; border: 1px solid var(--line-dark); border-radius: 99px; background: transparent; cursor: pointer; font-size: 13px; font-weight: 700; transition: background var(--ease), border-color var(--ease); }
 .search-trigger svg { width: 17px; height: 17px; }

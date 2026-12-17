@@ -18,6 +18,7 @@ import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
 import { toolHubFaq } from './content/toolDiscovery';
 import { getPrintableCategories } from './content/printableDiscovery';
+import { getHolidayCollectionEntries, HOLIDAY_COLLECTION_PATH } from './content/holidayCollection';
 import { foldAsciiCase } from './lib/localePinning';
 import { theaterFaq, theaterSeries } from './content/coosJointTheater';
 import { setupArticleCatalog } from './content/setupContent';
@@ -202,6 +203,35 @@ export const sitePages = [
         ],
       },
     ),
+  },
+  {
+    path: HOLIDAY_COLLECTION_PATH,
+    title: 'Winter & holiday printables',
+    seo: (() => {
+      const entries = getHolidayCollectionEntries();
+      const description = `A December collection of ${entries.length} published printable mazes, sudokus, writing prompts, journals and a scorecard. Print on US Letter or A4 from your browser, with no account or upload.`;
+      return pageSEO(HOLIDAY_COLLECTION_PATH, 'Winter & holiday printables | NoCharge', description, true, {
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        '@id': `${SITE_URL}${HOLIDAY_COLLECTION_PATH}#collection`,
+        name: 'Winter & holiday printables',
+        url: new URL(HOLIDAY_COLLECTION_PATH, SITE_URL).toString(),
+        description,
+        inLanguage: 'en',
+        isPartOf: { '@id': `${SITE_URL}/printables/#directory` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: entries.length,
+          itemListOrder: 'https://schema.org/ItemListUnordered',
+          itemListElement: entries.map((entry, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: new URL(getContentPath(entry), SITE_URL).toString(),
+            name: entry.title,
+          })),
+        },
+      });
+    })(),
   },
   ...sectionPages,
   {

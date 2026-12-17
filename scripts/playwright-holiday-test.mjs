@@ -64,7 +64,7 @@ const homeHtml = await readFile(path.join(dist, 'index.html'), 'utf8');
 const calendarMatch = homeHtml.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/);
 assert.ok(calendarMatch, 'prerendered HTML includes the holiday registry for the pre-paint resolver');
 const events = JSON.parse(calendarMatch[1]);
-assert.equal(events.length, 16, 'all requested fixed and floating holidays plus the winter range are present');
+assert.equal(events.length, 17, 'all requested fixed and floating holidays plus both December ranges are present');
 const sitemapHtml = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 const publishedSitemapRoutes = [...sitemapHtml.matchAll(/<loc>([^<]+)<\/loc>/gu)]
   .map(([, url]) => new URL(url).pathname);
@@ -126,6 +126,7 @@ const previewDatesByEvent = {
   'memorial-day': '2026-05-25',
   'labor-day': '2026-09-07',
   thanksgiving: '2026-11-26',
+  'holiday-season': '2026-12-05',
   'winter-holiday-season': '2026-12-20',
 };
 assert.deepEqual(Object.keys(previewDatesByEvent).sort(), events.map(({ id }) => id).sort(), 'each event has a date-preview probe');

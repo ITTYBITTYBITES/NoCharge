@@ -2,6 +2,7 @@ import { HomePrintables } from '../components/HomePrintables';
 import { HomeTools } from '../components/HomeTools';
 import { PassPlaySpotlight } from '../components/PassPlaySpotlight';
 import { HomeHighlights } from '../components/HomeDiscovery';
+import { HolidayHomeRail } from '../components/HolidayHighlights';
 import { Link } from 'react-router';
 import { ContentCard } from '../components/ContentCard';
 import { AdSlot } from '../components/AdSlot';
@@ -84,6 +85,8 @@ export function HomePage() {
       </section>
 
       <HomeHighlights />
+
+      <HolidayHomeRail />
 
       <section className="home-destinations section-spacing" id="destinations" aria-labelledby="destinations-title">
         <SectionHeading id="destinations-title" eyebrow="Six ways in" title="One place, plenty to explore." aside={<span className="section-index">01 <i>/</i> {String(destinations.length).padStart(2, '0')}</span>}>

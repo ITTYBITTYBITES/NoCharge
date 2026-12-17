@@ -82,6 +82,31 @@ equal(resolveHolidayEvent(makeDate(2026, 12, 24))?.id, 'winter-holiday-season', 
 equal(resolveHolidayEvent(makeDate(2026, 12, 25))?.id, 'christmas-day', 'one-day event beats overlapping range');
 equal(resolveHolidayEvent(makeDate(2026, 12, 26))?.id, 'winter-holiday-season', 'winter range covers December 26');
 
+const decemberSeason = findHolidayEvent('holiday-season');
+truthy(decemberSeason, 'the December season range is registered');
+const decemberWindow = getHolidayWindow(decemberSeason, 2026);
+equal(decemberWindow.start.getMonth(), 11, 'December season starts in December');
+equal(decemberWindow.start.getDate(), 1, 'December season starts on December 1');
+equal(decemberWindow.end.getMonth(), 0, 'December season ends in the following January');
+equal(decemberWindow.end.getDate(), 1, 'December season ends on January 1');
+for (const [month, day] of [[12, 1], [12, 5], [12, 19]] as const) {
+  equal(resolveHolidayEvent(makeDate(2026, month, day))?.id, 'holiday-season', `December season covers ${month}/${day}`);
+}
+equal(resolveHolidayEvent(makeDate(2026, 11, 30))?.id ?? null, null, 'December season does not start before December 1');
+equal(resolveHolidayEvent(makeDate(2026, 12, 20))?.id, 'winter-holiday-season', 'the peak winter window outranks the long December range');
+equal(resolveHolidayEvent(makeDate(2026, 12, 25))?.id, 'christmas-day', 'Christmas Day outranks both December ranges');
+equal(resolveHolidayEvent(makeDate(2026, 12, 31))?.id, 'new-years-eve', "New Year's Eve outranks the December range");
+equal(resolveHolidayEvent(makeDate(2027, 1, 1))?.id, 'new-years-day', "New Year's Day outranks the December range across the year boundary");
+truthy(
+  getMatchingHolidayEvents(makeDate(2027, 1, 1)).some(({ event }) => event.id === 'holiday-season'),
+  'the December range still matches January 1 even when New Year wins the resolution',
+);
+equal(resolveHolidayEvent(makeDate(2027, 1, 2))?.id, 'new-years-day', 'the New Year week still outranks the December range on January 2');
+equal(resolveHolidayEvent(makeDate(2027, 1, 3))?.id ?? null, null, 'the December range is finished after January 2');
+equal(resolveSeasonalSelection({ date: makeDate(2026, 12, 5), preference: 'standard' }).event, null, 'Standard opts out of the December range');
+equal(resolveSeasonalSelection({ date: makeDate(2026, 12, 5), preference: 'standard', previewEvent: 'holiday-season' }).event?.id, 'holiday-season', 'an explicit preview still shows the December range under Standard');
+equal(resolveSeasonalSelection({ date: makeDate(2026, 12, 5), preference: 'auto', previewDate: '2026-12-05' }).event?.id, 'holiday-season', 'date previews resolve the December range');
+
 equal(resolveHolidayEvent(makeDate(2025, 12, 28))?.id, 'new-years-day', 'New Year week handles prior-calendar-year days');
 equal(resolveHolidayEvent(makeDate(2026, 1, 3))?.id, 'new-years-day', 'New Year Sunday-start week includes its last day');
 equal(resolveHolidayEvent(makeDate(2027, 1, 2))?.id, 'new-years-day', 'New Year week handles next calendar year');
@@ -192,12 +217,13 @@ const expectedWindowTypes: Readonly<Record<string, HolidayWindowType>> = {
   'memorial-day': 'week',
   'labor-day': 'week',
   thanksgiving: 'day',
+  'holiday-season': 'range',
   'winter-holiday-season': 'range',
 };
-equal(holidayCalendar.length, 16, 'all requested event dates plus winter range are registered');
+equal(holidayCalendar.length, 17, 'all requested event dates plus the December season windows are registered');
 for (const event of holidayCalendar) {
   equal(event.windowType, expectedWindowTypes[event.id], `${event.id} configured window type`);
   truthy(event.name && event.label && Number.isFinite(event.priority), `${event.id} metadata is complete`);
 }
 
-console.log('Holiday calendar tests passed (16 registered events, windows, dates, priorities, previews, and fallback).');
+console.log(`Holiday calendar tests passed (${holidayCalendar.length} registered events, windows, dates, priorities, previews, and fallback).`);

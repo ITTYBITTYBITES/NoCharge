@@ -23,6 +23,7 @@ async function serverPageComponentsFor(routeId: PageRouteId, pathname: string): 
     case 'printablesHub': return { printablesHub: (await import('./pages/PrintablesHubPage')).PrintablesHubPage };
     case 'printablesTopic': return { printablesTopic: (await import('./pages/PrintableTopicRoute')).PrintableTopicRoute };
     case 'printablesCategory': return { printablesCategory: (await import('./pages/PrintableCategoryRoute')).PrintableCategoryRoute };
+    case 'printablesHoliday': return { printablesHoliday: (await import('./pages/PrintableHolidayPage')).PrintableHolidayPage };
     case 'printableDetail': return { printableDetail: (await import('./pages/PrintablePageRoute')).PrintablePageRoute };
     case 'discover': return { discover: (await import('./pages/DiscoverPage')).DiscoverPage };
     case 'shop': return { shop: (await import('./pages/ShopPage')).ShopPage };

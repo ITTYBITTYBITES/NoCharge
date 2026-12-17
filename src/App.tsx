@@ -24,6 +24,7 @@ export type PageRouteId =
   | 'printablesHub'
   | 'printablesTopic'
   | 'printablesCategory'
+  | 'printablesHoliday'
   | 'printableDetail'
   | 'discover'
   | 'shop'
@@ -68,6 +69,7 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
   printablesHub: () => import('./pages/PrintablesHubPage').then(({ PrintablesHubPage }) => ({ default: PrintablesHubPage })),
   printablesTopic: () => import('./pages/PrintableTopicRoute').then(({ PrintableTopicRoute }) => ({ default: PrintableTopicRoute })),
   printablesCategory: () => import('./pages/PrintableCategoryRoute').then(({ PrintableCategoryRoute }) => ({ default: PrintableCategoryRoute })),
+  printablesHoliday: () => import('./pages/PrintableHolidayPage').then(({ PrintableHolidayPage }) => ({ default: PrintableHolidayPage })),
   printableDetail: () => import('./pages/PrintablePageRoute').then(({ PrintablePageRoute }) => ({ default: PrintablePageRoute })),
   discover: () => import('./pages/DiscoverPage').then(({ DiscoverPage }) => ({ default: DiscoverPage })),
   shop: () => import('./pages/ShopPage').then(({ ShopPage }) => ({ default: ShopPage })),
@@ -107,6 +109,7 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   printablesHub: lazy(pageLoaders.printablesHub),
   printablesTopic: lazy(pageLoaders.printablesTopic),
   printablesCategory: lazy(pageLoaders.printablesCategory),
+  printablesHoliday: lazy(pageLoaders.printablesHoliday),
   printableDetail: lazy(pageLoaders.printableDetail),
   discover: lazy(pageLoaders.discover),
   shop: lazy(pageLoaders.shop),
@@ -150,6 +153,7 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (route === '/printables/') return 'printablesHub';
   if (/^\/printables\/topics\/[^/]+\/$/u.test(route)) return 'printablesTopic';
   if (/^\/printables\/categories\/[^/]+\/$/u.test(route)) return 'printablesCategory';
+  if (route === '/printables/holiday/') return 'printablesHoliday';
   if (/^\/printables\/[^/]+\/$/u.test(route)) return 'printableDetail';
   if (route === '/arcade/trophies/') return 'arcadeTrophies';
   if (route === '/arcade/sync/') return 'arcadeSync';
@@ -362,6 +366,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/printables/" element={page('printablesHub')} />
       <Route path="/printables/topics/:slug/" element={page('printablesTopic')} />
       <Route path="/printables/categories/:slug/" element={page('printablesCategory')} />
+      <Route path="/printables/holiday/" element={page('printablesHoliday')} />
       <Route path="/printables/:slug/" element={page('printableDetail')} />
       <Route path="/discover/" element={page('discover')} />
       <Route path="/coos-joint-shop/" element={page('coosShop')} />

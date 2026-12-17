@@ -36,6 +36,8 @@ function expectedSlotIds(route, guideSectionCount = 0) {
   // One banner per game page: the gameplay strip below the stage. A second
   // "companion" slot stacked underneath it duplicated the same creative.
   if (parts.length === 2 && parts[0] === 'arcade') return ['arcade-gameplay-leaderboard'];
+  // The curated December collection is a category-style listing, not a sheet.
+  if (route === '/printables/holiday/') return ['printables-category-footer'];
   if (parts.length === 2 && parts[0] === 'printables') return ['printables-detail-below-sheet', 'printables-detail-related-footer'];
   if (parts.length === 2 && parts[0] === 'experiences') {
     return ['shattered-foil', 'yearglass-sanctuary', 'profivue', 'rideside', 'barn-road-chronicles', 'coosjoint', 'twosecondwitness'].includes(parts[1])
