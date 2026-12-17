@@ -18,7 +18,7 @@ export function PrintablesHubPage() {
         Six starting points, one from each collection. Open any sheet in one tap.
       </SectionHeading>
       <div className="printable-featured-strip" role="region" aria-label="Featured printable sheets" tabIndex={0}>
-        {featured.map(entry => <PrintableSheetCard key={entry.id} entry={entry} />)}
+        {featured.map(entry => <PrintableSheetCard key={entry.id} entry={entry} showPreview />)}
       </div>
       <p className="label-note">On a small screen, swipe or tab through the featured pages.</p>
     </section>

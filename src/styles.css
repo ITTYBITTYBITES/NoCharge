@@ -4116,7 +4116,7 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .home-printable__prompts { padding-left: 16px; margin: 12px 0 0; font-size: 10px; line-height: 1.45; }
 .home-printable__prompts li { margin-bottom: 9px; }
 .home-printable__prompts li span { display: block; height: 9px; border-bottom: 1px solid #777; }
-.home-printable__sudoku { display: grid; grid-template-columns: repeat(4, 1fr); width: 132px; margin: 12px auto; border: 2px solid #222; }
+.home-printable__sudoku { display: grid; grid-template-columns: repeat(var(--preview-columns, 4), 1fr); width: 132px; margin: 12px auto; border: 2px solid #222; }
 .home-printable__sudoku span { display: grid; height: 29px; place-items: center; border: .5px solid #555; color: #222; font-size: 15px; }
 .home-printable__clue { margin: 10px 0; color: #222; font-size: 9px; line-height: 1.4; }
 .home-printable__logic { border-collapse: collapse; margin: 8px auto; color: #222; font-size: 7px; }
@@ -4144,6 +4144,42 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   .home-printable__body { padding: 15px; }
   .home-printable__body h3 { font-size: 16px; }
 }
+
+/* Directory previews reuse the authored paper snippet without shipping images.
+   Keep the cards split on narrow screens so titles, paper formats and sibling
+   filters stay visible without turning each result into a tall poster. */
+.printable-sheet-card--preview { display: grid; grid-template-columns: minmax(84px, 32%) minmax(0, 1fr); align-items: start; gap: 14px; padding: 14px; }
+.printable-sheet-card__body { min-width: 0; }
+.printable-sheet-card__paper-meta { margin: 0 0 7px; }
+.printable-sheet-card__body > p:not(.home-printable__meta) { margin: 8px 0 0; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.printable-sheet-card--preview .home-printable__preview { height: 166px; min-height: 166px; padding: 8px 5px 0; }
+.printable-sheet-card--preview .home-printable__paper { width: 100%; height: 190px; padding: 12px 8px; }
+.printable-sheet-card--preview .home-printable__paper-kicker { font-size: 5px; }
+.printable-sheet-card--preview .home-printable__paper-title { display: -webkit-box; overflow: hidden; margin-top: 6px; font-size: 8px; line-height: 1.2; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.printable-sheet-card--preview .home-printable__paper-rule { margin: 6px 0; }
+.printable-sheet-card--preview .home-printable__prompts { padding-left: 11px; margin: 6px 0 0; font-size: 6px; line-height: 1.2; }
+.printable-sheet-card--preview .home-printable__prompts li { margin-bottom: 5px; }
+.printable-sheet-card--preview .home-printable__prompts li span { height: 5px; }
+.printable-sheet-card--preview .home-printable__sudoku { width: 100%; max-width: 82px; margin: 6px auto; }
+.printable-sheet-card--preview .home-printable__sudoku span { height: 17px; font-size: 9px; }
+.printable-sheet-card--preview .home-printable__clue { margin: 5px 0; font-size: 6px; line-height: 1.25; }
+.printable-sheet-card--preview .home-printable__logic { margin: 5px auto; font-size: 5px; line-height: 1.1; }
+.printable-sheet-card--preview .home-printable__logic th,
+.printable-sheet-card--preview .home-printable__logic td { min-width: 0; height: 12px; padding: 1px; }
+.printable-sheet-card--preview .catalog-card__bottom { margin-top: 9px; }
+.printable-sheet-card--preview .catalog-card__tags { gap: 4px; }
+@media (max-width: 680px) {
+  .printable-sheet-card--preview { grid-template-columns: minmax(76px, 32%) minmax(0, 1fr); gap: 10px; padding: 12px; }
+}
+
+/* Compact, purpose-matched previews on the tools directory; detail pages and
+   the homepage continue to use the same lightweight preview snippets. */
+.tools-featured { margin-top: 16px; }
+.tools-featured .section-heading { margin-bottom: 18px; }
+.tools-featured a:focus-visible { outline: 3px solid var(--text-accent); outline-offset: 3px; }
+.home-tool__writing > strong { display: block; margin: 8px 0 3px; font-size: 24px; line-height: 1.1; }
+.home-tool__writing > strong span { font-size: 10px; }
+.home-tool__writing > span { display: block; font-size: 10px; }
 
 
 /* Compact the visible play area without removing controls or the ad reservation. */

@@ -7,7 +7,7 @@ import { AdaptiveIcon } from './AdaptiveIcon';
 import { getContentPath, getSectionDefinition } from '../content/sections';
 import type { PublishedCatalogEntry } from '../content/schemas';
 
-export function ContentCard({ entry, compact = false, actionLabel }: { entry: PublishedCatalogEntry; compact?: boolean; actionLabel?: string }) {
+export function ContentCard({ entry, compact = false, actionLabel, tagLimit = compact ? 2 : 3 }: { entry: PublishedCatalogEntry; compact?: boolean; actionLabel?: string; tagLimit?: number }) {
   const section = getSectionDefinition(entry.section);
   return (
     <article
@@ -31,7 +31,7 @@ export function ContentCard({ entry, compact = false, actionLabel }: { entry: Pu
       <p>{entry.summary}</p>
       <div className="catalog-card__bottom">
         <div className="catalog-card__tags" aria-label="Tags">
-          {uniqueLabels(entry.tags.slice(0, compact ? 2 : 3), tagLabel).map((tag) => <Link key={tag} to={tagFilterHref(entry.section, tag)} aria-label={`Browse ${section.title} by ${tag}`}>{tag}</Link>)}
+          {uniqueLabels(entry.tags.slice(0, tagLimit), tagLabel).map((tag) => <Link key={tag} to={tagFilterHref(entry.section, tag)} aria-label={`Browse ${section.title} by ${tag}`}>{tag}</Link>)}
         </div>
         {entry.kind !== 'experience' && entry.featured && <span className="catalog-card__featured">Featured</span>}
       </div>

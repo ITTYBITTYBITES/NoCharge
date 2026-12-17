@@ -23,7 +23,8 @@ try {
       assert.ok(readFileSync(`dist/printables/${entry.slug}/index.html`, 'utf8').includes('data-printable-sheet'));
     }
   }
-  assert.equal((hub.match(/class="catalog-card printable-sheet-card"/gu) ?? []).length, 6);
+  const featuredHtml = hub.slice(hub.indexOf('<section class="printables-featured"'), hub.indexOf('<section class="section-spacing"'));
+  assert.equal((featuredHtml.match(/<article class="catalog-card printable-sheet-card(?: printable-sheet-card--preview)?"/gu) ?? []).length, 6);
   assert.ok(hub.includes('/printables/pixel-sail-color-by-number/'), 'unassigned legacy sheet remains discoverable');
   console.log('PASS all 60 topic routes: native hub/sheet links, static content, canonical, sitemap, breadcrumbs and six featured sheets.');
 } finally { await loader.close(); }
