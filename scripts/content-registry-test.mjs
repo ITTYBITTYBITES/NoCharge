@@ -836,12 +836,14 @@ try {
     assert.ok(llmsTxt.includes(`https://nocharge.net/tools/${tool.slug}/`), `LLM directory contains ${tool.slug}`);
   }
   const discovery = await vite.ssrLoadModule('/src/content/toolDiscovery.ts');
+  const toolsHubHtml = htmlEntities(prerenderedHtml.get('/tools/'));
+  assert.ok(toolsHubHtml.includes('data-tools-quick-jumps="true"'), 'Tools hub prerenders its compact category navigation');
   for (const group of discovery.getToolGroups()) {
-    const hub = htmlEntities(prerenderedHtml.get('/tools/'));
-    assert.ok(hub.includes(`id="${group.id}"`), `category ${group.category} has a jump target`);
-    assert.ok(homeHtml.includes(`/tools/?${new URLSearchParams({ category: group.category })}#directory-title`), `homepage links to the ${group.category} filter`);
+    const filterUrl = `/tools/?${new URLSearchParams({ category: group.category })}#directory-title`;
+    assert.ok(toolsHubHtml.includes(`<a href="${filterUrl}">${group.category}</a>`), `category ${group.category} links to its URL-backed directory filter`);
+    assert.ok(homeHtml.includes(filterUrl), `homepage links to the ${group.category} filter`);
     assert.ok(llmsTxt.includes('## Tools'), 'LLM directory has a Tools section');
-    for (const tool of group.entries) assert.ok(hub.includes(`href="/tools/${tool.slug}/"`), `category links to ${tool.slug}`);
+    for (const tool of group.entries) assert.ok(toolsHubHtml.includes(`href="/tools/${tool.slug}/"`), `category links to ${tool.slug}`);
   }
   for (const category of printableCategories) {
     assert.ok(llmsFullTxt.includes(`https://nocharge.net${category.path}`), `full directory links to printable category ${category.name}`);
