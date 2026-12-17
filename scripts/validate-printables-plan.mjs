@@ -33,9 +33,12 @@ for (const entry of plan.existingContentMap) {
 }
 assert.equal(activities.filter(a => a.action === 'retain-and-review').length, 62);
 assert.equal(activities.filter(a => a.action === 'create-original').length, 1138);
+const implementedNewActivities = activities.filter(a => a.action === 'create-original' && a.status === 'implemented').length;
+assert.equal(plan.implementedNewActivities, implementedNewActivities, 'the plan summary matches its implemented original activities');
+assert.equal(plan.remainingNewActivities, 1138 - implementedNewActivities, 'the plan summary matches its remaining original activity briefs');
 assert.equal(plan.existingContentMap.filter(e => !e.targetCategoryId)[0].slug, 'pixel-sail-color-by-number');
 if (process.argv.includes('--write-docs')) {
-  let md = '# Activity brief directory\n\nGenerated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.\n\n1,200 target slots: 62 existing-review slots and 1,138 new briefs. The teacher batch is implemented; the 74 empty-category starter slots are implemented; remaining non-teacher slots are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.\n\n## Research references\n\n';
+  let md = `# Activity brief directory\n\nGenerated from \`production-plan.json\` with \`node scripts/validate-printables-plan.mjs --write-docs\`.\n\n1,200 target slots: 62 existing-review slots and 1,138 original activities. ${implementedNewActivities} new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–20 are original mazes with verified answer paths. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.\n\n## Research references\n\n`;
   for (const s of plan.sources) md += `- **${s.id}** [${s.title}](${s.url}) — ${s.observation}\n`;
   for (const collection of plan.collections) {
     md += `\n## ${collection.name}\n\n`;

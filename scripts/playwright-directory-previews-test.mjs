@@ -107,6 +107,46 @@ async function assertPrintableDirectory(page, theme, width, exerciseTagNavigatio
     assert.equal(await card.locator('[data-sheet-preview="catalog"] .home-printable__paper').count(), 1);
   }
 
+  const topAd = page.locator('[data-ad-slot="printables-hub-top"]');
+  await assertReservedAd(page, 'printables-hub-top', theme, width);
+  const adPosition = await topAd.evaluate(node => {
+    const box = node.getBoundingClientRect();
+    const intro = document.querySelector('.page-intro').getBoundingClientRect();
+    const featuredBox = document.querySelector('.printables-featured').getBoundingClientRect();
+    const filtersBox = document.querySelector('.paginated-printables .catalog-filters').getBoundingClientRect();
+    return {
+      top: box.top,
+      bottom: box.bottom,
+      height: box.height,
+      minHeight: parseFloat(getComputedStyle(node).minHeight),
+      introGap: box.top - intro.bottom,
+      featuredGap: featuredBox.top - box.bottom,
+      filtersTop: filtersBox.top,
+      viewport: innerHeight,
+    };
+  });
+  assert.ok(adPosition.introGap >= 16, `${theme.name}/${width} upper Printables ad is separated from the intro: ${JSON.stringify(adPosition)}`);
+  assert.ok(adPosition.top >= -1 && adPosition.bottom <= adPosition.viewport + 1,
+    `${theme.name}/${width} upper Printables ad is within the first viewport: ${JSON.stringify(adPosition)}`);
+  assert.ok(adPosition.featuredGap >= 16, `${theme.name}/${width} upper Printables ad stays clear of featured clickable sheets: ${JSON.stringify(adPosition)}`);
+  assert.ok(adPosition.filtersTop >= adPosition.bottom + 16, `${theme.name}/${width} upper Printables ad stays clear of result filters: ${JSON.stringify(adPosition)}`);
+  assert.ok(adPosition.height >= adPosition.minHeight && adPosition.minHeight >= (width > 680 ? 136 : 96),
+    `${theme.name}/${width} upper Printables ad keeps reserved responsive height: ${JSON.stringify(adPosition)}`);
+  const order = await page.evaluate(() => {
+    const follows = (first, next) => {
+      const a = document.querySelector(first); const b = document.querySelector(next);
+      return Boolean(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING));
+    };
+    return {
+      introBeforeTopAd: follows('.page-intro', '[data-ad-slot="printables-hub-top"]'),
+      topAdBeforeFeatured: follows('[data-ad-slot="printables-hub-top"]', '.printables-featured'),
+      featuredBeforeResults: follows('.printables-featured', '.paginated-printables'),
+      resultsBeforeFooter: follows('.paginated-printables', '[data-ad-slot="printables-hub-footer"]'),
+    };
+  });
+  assert.deepEqual(order, { introBeforeTopAd: true, topAdBeforeFeatured: true, featuredBeforeResults: true, resultsBeforeFooter: true },
+    `${theme.name}/${width} keeps the upper banner before browseable printables and the existing footer after results`);
+
   const categorySelect = page.locator('.paginated-printables .catalog-filters select').nth(0);
   await categorySelect.waitFor({ state: 'visible' });
   const category = await categorySelect.locator('option').nth(1).getAttribute('value');

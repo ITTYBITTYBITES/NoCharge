@@ -28,11 +28,17 @@ approved unit that fits: the 728×90 leaderboard when the container is at least
 mobile leaderboard in full-width mobile zones. A container narrower than every
 approved unit stays empty instead of cropping a creative.
 
+The fit decision reads the slot's **computed** horizontal padding rather than a
+hard-coded gutter. Desktop keeps its 16px inset; at ≤ 680px the inset drops to 0
+so the 320×50 unit still fits the 322px of inner width a 360px phone provides.
+That is why 360px phones now show the mobile creative instead of an empty
+reserved box.
+
 One slot is three-tier. `arcade-gameplay-leaderboard` declares `wideUnit`,
 `mediumUnit` **and** an optional `narrowUnit`; `resolveAdsterraUnit()` walks all
 three by measured width:
 
-| Container width (after the slot's 32px padding) | Unit selected |
+| Container width (after the slot's own horizontal padding) | Unit selected |
 | --- | --- |
 | ≥ 728 px | `728×90` leaderboard |
 | ≥ 468 px | `468×60` banner |
@@ -69,28 +75,42 @@ push, or auto-interstitial unit is approved anywhere on the site.
   reserved heights, unit selection, prerendered slot markup, and the prohibition
   on writing Adsterra markup into the host document or shipping AdSense.
 - `npm run test:ads-placement-browser` — Playwright visits every approved zone at
-  1440px and 390px in Light and Dark with `scripts/adsterra-route-stub.mjs`
+  1440px, 360px, and 412px in Light and Dark with `scripts/adsterra-route-stub.mjs`
   stubbing `bauval.org` and the creative hosts, asserts every frame's sandbox,
-  refuses a hostile top-navigation attempt, and keeps game/tool geometry clear.
+  refuses a hostile top-navigation attempt, keeps game/tool geometry clear, keeps
+  the article reserved anchors stable, and holds the Arcade banner unchanged for
+  120 seconds to prove no hidden creative rotation exists.
 - Free play is unchanged: H5 rewarded video stays inactive, and no ad frame is
   mounted inside a playable game surface.
 
 ## Printable directories, sheets, and guides
 
-- `/printables/` uses `printables-hub-footer` and every `/printables/categories/<slug>/` route uses `printables-category-footer`, each placed after its directory content.
-- Printable detail routes use `printables-detail-header` between the page intro and print controls. It selects the existing 728×90 leaderboard, 468×60 banner, or 320×50 mobile leaderboard according to container width.
-- `printables-detail-below-sheet` is outside the sheet, after the paper surface and before related content. It uses the existing 728×90 leaderboard at wide sizes and the approved 300×250 rectangle when the leaderboard no longer fits; narrow containers remain uncropped and empty.
-- The two printable-support guides keep the same `guides-detail-mid-editorial` section-boundary placement used by every other Guide detail. No ad is placed inside a printable sheet.
+- `/printables/` uses `printables-hub-top` (after the intro, before the featured sheets) and `printables-hub-footer`; every `/printables/categories/<slug>/` route uses `printables-category-footer` after its directory content.
+- Printable detail routes use `printables-detail-below-sheet` outside the sheet and `printables-detail-related-footer` between the related cards and the back links. Both use the 728×90 leaderboard at wide sizes and the approved 300×250 rectangle when the leaderboard no longer fits; narrow containers remain uncropped and empty. The old pre-controls header slot was removed so no banner sits between the intro and the print controls.
+- The two printable-support guides keep the same `guides-detail-mid-editorial` section-boundary placement used by every other Guide detail, plus `guides-detail-late-editorial` on long guides. No ad is placed inside a printable sheet.
 - On every printable and Guide route, print CSS sets ad slots to `display:none` and resets their minimum height, height, margins, padding, and border. Letter and A4 output therefore has no ad creative and no reserved blank gap, including when an answer key is requested. Browser/PDF regression coverage lives in `scripts/playwright-printables-test.mjs` and the static route matrix in `scripts/ad-placement-test.mjs`.
 - These placements reuse only the four existing verified keys in `ADSTERRA_UNITS`; the 468×60 record remains `05341facdbdd1fd01334371a4430eb5b`.
+
+## Articles and Guides
+
+- `/guides/` adds `guides-hub-top` between the intro and the browse controls, and keeps `guides-hub-footer` after the directory. Both use the 728×90 → 320×50 ladder, and the upper banner is verified inside the first viewport at 360px, 412px, and 1440px.
+- Guide detail pages place `guides-detail-mid-editorial` after a finished section, plus `guides-detail-late-editorial` only when at least two sections separate it from the mid banner. No ad is inserted before the first section or after the last one.
+- `/articles/` renders `articles-hub-top` directly after the hero header and before the browse sections.
+- Article detail pages author their prose as one HTML blob, so `src/lib/articleAdSlots.ts` inserts deterministic, height-reserved placeholders (`.article-ad-anchor`) at one or two top-level `<h2>` boundaries, skipping nested headings inside callouts, checklists, and the closing CTA/related panels. `ArticleAdPortals` mounts the real `AdSlot` into those anchors after hydration; the reserved height is in the server-rendered markup, so the creative never shifts the reading column. Slots are `articles-detail-inline` and `articles-detail-late-inline` (728×90 → 468×60 → 320×50).
+- Article and Guide print CSS removes the anchors along with every ad slot, so a printed article has no blank reserved block.
 
 ## Gameplay banner and full-screen
 
 ### Placement
 
-`arcade-gameplay-leaderboard` renders on `/arcade/<slug>/` **only**, directly
-below the playable stage and above the game guide, and keeps
-`arcade-detail-companion` below it.
+`arcade-gameplay-leaderboard` is the **only** banner on `/arcade/<slug>/`. It
+renders directly below the playable stage and above the game guide. The retired
+`arcade-detail-companion` slot used to render a second, identically sized
+leaderboard directly beneath it, so a game page showed the same creative twice
+in a row; it is removed.
+
+Spacing is one measured gap: the layout grid adds 24px and the slot's own
+24px non-ad margin brings the banner 48px below the stage.
 
 - The `<aside>` itself is never `position: fixed` or `sticky` during page
   reading, so it can never track the viewport over a board or under a thumb.

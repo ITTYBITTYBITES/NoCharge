@@ -6,7 +6,7 @@ export default function Mancala() {
   const handoff = usePassPlayHandoff();
   const [ready,setReady]=useState(false);useEffect(()=>setReady(true),[]);
   const [board, setBoard] = useState(mancalaStart);
-  const reset = useCallback(() => setBoard(mancalaStart()), []);
+  const reset = useCallback(() => { setBoard(mancalaStart()); handoff.setPlayer(1); }, [handoff.setPlayer]);
   const game = useSpatialPuzzleRuntime(board.complete, reset, board.pits[6] === board.pits[13] ? 'draw' : 'win');
   const result = board.pits[6] === board.pits[13] ? 'Draw' : `Player ${board.pits[6] > board.pits[13] ? 1 : 2} wins`;
   const pit = (i: number) => <button key={i} type="button" className={`mancala-pit${board.last === i ? ' is-last' : ''}`} aria-label={`Player ${i < 6 ? 1 : 2} pit ${i < 6 ? i + 1 : i - 6}, ${board.pits[i]} stones`} disabled={!ready || game.paused || board.complete || !board.pits[i] || (board.turn === 1 ? i > 6 : i < 7)} onClick={() => { if (game.pausedRef.current || handoff.blocked()) return; game.begin(); const next = mancalaMove(board, i); if (!next.complete && next.turn !== board.turn) handoff.request(next.turn); setBoard(next); }}><span className="mancala-stones" aria-hidden="true">{Array.from({length:Math.min(board.pits[i],12)},(_,j)=><i key={j} style={{'--stone':j} as React.CSSProperties}/>)}</span><strong>{board.pits[i]}</strong></button>;

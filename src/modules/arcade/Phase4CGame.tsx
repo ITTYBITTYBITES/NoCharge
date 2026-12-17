@@ -97,6 +97,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     nonogramModelRef.current = fresh;
     strokeRef.current = null;
     setModel(fresh);
+    handoff.setPlayer(1);
     setBeaconAnchor(0);
     setCheckersTarget(40);
     setDotsOrientation('h');
@@ -113,7 +114,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     setDraftPoints(null);
     drawingPointsRef.current = null;
     setStatus({ key: 'p4c.ready', vars: { game: TITLES[game] } });
-  }, [game]);
+  }, [game, handoff.setPlayer]);
   const init = useCallback(() => {
     if (game === 'nonogram') {
       dailyDay.current = requestedDay();
@@ -123,10 +124,11 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   }, [reset, game]);
   const start = useCallback(() => {
     setStarted(true);
+    if (PASS_AND_PLAY_GAMES.has(game)) handoff.setPlayer(1);
     setStatus(PASS_AND_PLAY_GAMES.has(game)
       ? { key: startingTurnKey(game) }
       : { key: 'p4c.started', vars: { game: TITLES[game] } });
-  }, [game]);
+  }, [game, handoff.setPlayer]);
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); audio.pause(); }, [audio.pause]);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); audio.resume(); }, [audio.resume]);
   const destroy = useCallback(() => {

@@ -157,6 +157,7 @@ export function SectionLandingTemplate({ section, initialCategory, afterIntro }:
       )}
 
       {section === 'tools' && initialCategory === undefined && <AdSlot slotId="tools-hub-top" />}
+      {section === 'guides' && initialCategory === undefined && <AdSlot slotId="guides-hub-top" />}
       {afterIntro}
       {section === 'tools' && <nav aria-label="Jump to a tool category" className="tool-category-nav" data-tools-quick-jumps>
         {getToolGroups().map((group) => <a

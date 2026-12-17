@@ -95,11 +95,13 @@
   .experience-stage[data-immersive="on"] { overflow: hidden; }
   .experience-stage[data-immersive="on"] .experience-stage__surface { flex: 1 1 0; min-height: 0; overflow: auto; }
 }
-/* The game may be inset within an editorial card. Give the normal-mode banner
-   a centered gutter-safe rail so 390px phones can fit the unchanged 320px unit. */
+/* The game may be inset within an editorial card. The normal-mode rail keeps
+   the stage's own width instead of bleeding past it: a 360px phone provides
+   322px of inner width, and the 320x50 unit fits once the mobile slot drops its
+   horizontal padding. The old +64px bleed made the rail 2px wider than the
+   viewport at 360px and pushed a horizontal scrollbar onto the page. */
 .experience-stage[data-immersive="off"] .experience-stage__advertising {
-  position: relative; left: 50%; transform: translateX(-50%);
-  width: min(calc(100% + 64px), calc(100dvw - 32px)); padding-inline: 0;
+  width: 100%; padding-inline: 0;
 }
 
 /* Inspectable objects, never rule-governed playing cards or the whole stage. */

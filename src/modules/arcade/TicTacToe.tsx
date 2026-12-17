@@ -66,6 +66,7 @@ export default function TicTacToe() {
   const resetMatch = useCallback(() => {
     setBoard(emptyBoard(size));
     setPlayer(1);
+    handoff.setPlayer(1);
     setStarter(1);
     setRound(1);
     setWins([0, 0]);
@@ -78,7 +79,7 @@ export default function TicTacToe() {
     reported.current.clear();
     pausedRef.current = false;
     setPaused(false);
-  }, [size]);
+  }, [size, handoff.setPlayer]);
   const start = useCallback(() => {
     resetMatch();
     setStarted(true);
@@ -107,6 +108,7 @@ export default function TicTacToe() {
     setSize(nextSize);
     setBoard(emptyBoard(nextSize));
     setPlayer(1);
+    handoff.setPlayer(1);
     setStarter(1);
     setRound(1);
     setWins([0, 0]);

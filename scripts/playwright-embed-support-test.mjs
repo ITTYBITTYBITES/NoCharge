@@ -31,7 +31,8 @@ const origin = `http://127.0.0.1:${address.port}`;
 let browser;
 let checked = 0;
 try {
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true,
+    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
   for (const viewport of viewports) {
     const context = await browser.newContext({ viewport, reducedMotion: 'reduce' });
     await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin });
@@ -154,6 +155,7 @@ try {
     await instructions.getByRole('button', { name: 'Copy iframe code' }).click();
     await page.getByText('Embed snippet copied to clipboard.').waitFor({ state: 'visible' });
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), snippet, 'copy action writes the exact iframe markup to the clipboard');
+    assert.equal(await page.locator('[data-ad-slot="tools-detail-mid-documentation"]').count(), 1, 'normal page has the mid-documentation ad slot');
     assert.equal(await page.locator('[data-ad-slot="tools-detail-post-documentation"]').count(), 1, 'normal page retains the post-documentation ad slot');
     assert.deepEqual(pageErrors, [], `${viewport.name} has no browser-side errors`);
     await context.close();

@@ -281,6 +281,7 @@ Also required: **`overscroll-behavior: none` must not be added to the page** and
 1. Approve the `468×60` unit creation (and its key), or restrict gameplay to the existing `728×90` + `320×50` pair (simplest, leaves 667–843 px with an undersized creative)?
 2. At ≤ 360 px: empty reserved slot, or a non-standard `250×50`?
 3. Should the existing `arcade-detail-companion` stay in addition to the new gameplay slot (two banners on one page) or be replaced by it?
+   **Resolved:** replaced. Both slots resolved the same 728×90 key and rendered back to back, so game pages now carry the gameplay banner only (`arcade-detail-companion` is removed from the registry).
 4. Is fullscreen planned? If yes, §5.2 risk 1 must be settled **before** the slot ships.
 
 ### 5.4 Fullscreen contract to adopt (when fullscreen is built)

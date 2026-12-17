@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 422,
+    "publishedDetailRoutes": 441,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
       "guides": 12,
-      "printables": 348
+      "printables": 367
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -356,6 +356,25 @@
       "flower-garden-nonogram",
       "mini-4x4-sudoku",
       "garden-path-maze",
+      "mazes-alternating-symbol-route",
+      "mazes-avoid-the-marked-cells-route",
+      "mazes-bridge-and-tunnel-route",
+      "mazes-circular-ring-route",
+      "mazes-dead-end-heavy-route",
+      "mazes-few-turn-starter-route",
+      "mazes-grid-coordinate-route",
+      "mazes-hex-cell-route",
+      "mazes-key-before-gate-route",
+      "mazes-mirror-pair-route-comparison",
+      "mazes-one-way-arrow-route",
+      "mazes-ordered-landmark-route",
+      "mazes-rectangular-garden-route",
+      "mazes-sparse-corridor-long-route",
+      "mazes-spiral-branch-route",
+      "mazes-three-stage-checkpoint-route",
+      "mazes-two-entrance-choice-maze",
+      "mazes-waypoint-collection-maze",
+      "mazes-wide-corridor-first-maze",
       "space-word-search",
       "caesar-cipher-cryptogram",
       "pixel-sail-color-by-number",
@@ -451,8 +470,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 798,
-    "canonicalSitemapUrls": 772,
+    "prerenderedPages": 817,
+    "canonicalSitemapUrls": 791,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

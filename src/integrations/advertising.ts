@@ -199,6 +199,7 @@ export type AdPageType =
   | 'experiences-hub'
   | 'tools-hub'
   | 'guides-hub'
+  | 'articles-hub'
   | 'printables-hub'
   | 'printables-category'
   | 'printables-detail'
@@ -206,19 +207,19 @@ export type AdPageType =
   | 'arcade-detail'
   | 'experience-detail'
   | 'tools-detail'
-  | 'guides-detail';
+  | 'guides-detail'
+  | 'articles-detail';
 
 export type AdSlotZone =
   | 'page-footer'
   | 'directory-top'
   | 'directory-footer'
-  | 'arcade-companion-banner'
   | 'gameplay-stage-footer'
   | 'experience-after-interaction'
   | 'post-documentation-footer'
   | 'mid-editorial'
-  | 'printable-header'
-  | 'below-printable-sheet';
+  | 'below-printable-sheet'
+  | 'related-footer';
 
 export interface AdSlotLayout {
   pageType: AdPageType;
@@ -275,7 +276,7 @@ function adSlotLayout(
 
 /**
  * Reserved dimensions and banner units for every approved placement.
- * Desktop QA target is 1440px; mobile QA target is 390px. Editorial slots use
+ * QA covers desktop at 1440px and phones at 360px/412px. Editorial slots use
  * the medium rectangle once the 728px leaderboard no longer fits.
  */
 export const AD_SLOT_LAYOUTS = {
@@ -283,19 +284,28 @@ export const AD_SLOT_LAYOUTS = {
   'arcade-hub-footer': adSlotLayout('arcade-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'experiences-hub-footer': adSlotLayout('experiences-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'tools-hub-top': adSlotLayout('tools-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'articles-hub-top': adSlotLayout('articles-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'printables-hub-top': adSlotLayout('printables-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'guides-hub-top': adSlotLayout('guides-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'guides-hub-footer': adSlotLayout('guides-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'discover-footer': adSlotLayout('discover', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
-  'arcade-detail-companion': adSlotLayout('arcade-detail', 'arcade-companion-banner', 'game-companion', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   // Directly below the playable stage and above the guide. Width tiers:
   // >= 728 leaderboard, >= 468 banner, >= 320 mobile leaderboard, else empty
   // (reserved, never cropped) — which is the <= 360px phone case.
   'arcade-gameplay-leaderboard': adSlotLayout('arcade-detail', 'gameplay-stage-footer', 'game-companion', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'experience-detail-after-interaction': adSlotLayout('experience-detail', 'experience-after-interaction', 'game-companion', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'tools-detail-mid-documentation': adSlotLayout('tools-detail', 'mid-editorial', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'tools-detail-post-documentation': adSlotLayout('tools-detail', 'post-documentation-footer', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
   'guides-detail-mid-editorial': adSlotLayout('guides-detail', 'mid-editorial', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
+  'guides-detail-late-editorial': adSlotLayout('guides-detail', 'mid-editorial', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
+  // Article pages are long-form reading. The inline unit is the compact
+  // 728→468→320 ladder so a phone still gets one creative and the reading
+  // column never reserves a 300x250 block.
+  'articles-detail-inline': adSlotLayout('articles-detail', 'mid-editorial', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'articles-detail-late-inline': adSlotLayout('articles-detail', 'mid-editorial', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'printables-hub-footer': adSlotLayout('printables-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'printables-category-footer': adSlotLayout('printables-category', 'directory-footer', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
-  'printables-detail-header': adSlotLayout('printables-detail', 'printable-header', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'printables-detail-related-footer': adSlotLayout('printables-detail', 'related-footer', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
   'printables-detail-below-sheet': adSlotLayout('printables-detail', 'below-printable-sheet', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
 } as const satisfies Record<string, AdSlotLayout>;
 

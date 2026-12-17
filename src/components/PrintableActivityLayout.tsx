@@ -1,7 +1,99 @@
-import type { PaperActivity } from '../content/paperActivities';
+import type { CSSProperties } from 'react';
+import type { MazeActivity, MazeBoard, MazeCheckpoint, PaperActivity } from '../content/paperActivities';
+
+function positionKey([row, column]: readonly number[]) { return `${row},${column}`; }
+function samePosition(a: readonly number[], b: readonly number[]) { return a[0] === b[0] && a[1] === b[1]; }
+function arrowFor(from: readonly number[], to: readonly number[]) {
+  const row = to[0] - from[0], column = to[1] - from[1];
+  if (row < 0) return '↑';
+  if (row > 0) return '↓';
+  if (column < 0) return '←';
+  return '→';
+}
+
+function MazeBoardView({ activity, board, label, primary, solution }: {
+  activity: MazeActivity; board: MazeBoard; label: string; primary: boolean; solution: boolean;
+}) {
+  const width = board.grid[0].length;
+  const height = board.grid.length;
+  const route = new Set(board.route.map(positionKey));
+  const entrances = primary ? activity.entrances ?? [{ position: activity.start, label: 'S' }] : [{ position: board.start, label: 'S' }];
+  const checkpoints: readonly MazeCheckpoint[] = primary ? activity.checkpoints ?? [] : [];
+  const isForbidden = (position: readonly number[]) => primary && (activity.forbidden ?? []).some(p => samePosition(p, position));
+  const style = { '--maze-columns': width, '--maze-rows': height, gridTemplateColumns: `repeat(${width}, minmax(0, 1fr))` } as CSSProperties;
+  const columns = Array.from({ length: width }, (_, index) => String.fromCharCode(65 + index));
+  const axisStyle = { '--maze-columns': width, gridTemplateColumns: `repeat(${width}, minmax(0, 1fr))` } as CSSProperties;
+  return <figure className="paper-maze-board">
+    <figcaption>{label}</figcaption>
+    <div className={`paper-maze-frame${primary && activity.coordinates ? ' paper-maze-frame--coordinates' : ''}`}>
+      {primary && activity.coordinates && <>
+        <div className="paper-maze-axis paper-maze-axis--columns" style={axisStyle} aria-hidden="true">{columns.map(column => <span key={column}>{column}</span>)}</div>
+        <div className="paper-maze-axis paper-maze-axis--rows" aria-hidden="true">{board.grid.map((_, row) => <span key={row}>{row + 1}</span>)}</div>
+      </>}
+      <div
+        className={`paper-maze paper-maze--${board.topology}${primary && activity.shape === 'circle' ? ' paper-maze--circle' : ''}${solution ? ' paper-maze--answer' : ''}`}
+        style={style}
+        role="img"
+        aria-label={`${label}: printable ${board.topology} maze from ${positionKey(board.start)} to ${positionKey(board.finish)}${solution ? ', verified route highlighted' : ''}`}
+        data-maze-grid={primary ? 'primary' : 'comparison'}
+        data-maze-solution={solution ? 'true' : 'false'}
+      >
+        {board.grid.flatMap((row, rowIndex) => [...row].map((cell, columnIndex) => {
+          const position = [rowIndex, columnIndex] as const;
+          const key = positionKey(position);
+          const entrance = entrances.find(item => samePosition(item.position, position));
+          const checkpoint = checkpoints.find(item => samePosition(item.position, position));
+          const arrow = primary ? (activity.oneWay ?? []).find(item => samePosition(item.from, position)) : undefined;
+          const marker = samePosition(position, board.start) ? entrance?.label ?? 'S'
+            : samePosition(position, board.finish) ? 'G'
+              : primary && activity.keyGate && samePosition(position, activity.keyGate.key) ? 'K'
+                : primary && activity.keyGate && samePosition(position, activity.keyGate.gate) ? 'D'
+                  : entrance?.label
+                    ?? (arrow ? arrowFor(arrow.from, arrow.to) : undefined)
+                    ?? (checkpoint?.symbol || checkpoint?.label)
+                    ?? (isForbidden(position) ? '×' : '');
+          return <span key={key} className={[
+            'paper-maze-cell',
+            cell === '#' ? 'is-wall' : cell === '~' ? 'is-void' : 'is-corridor',
+            samePosition(position, board.start) ? 'is-start' : '',
+            samePosition(position, board.finish) ? 'is-finish' : '',
+            entrance ? 'has-entrance' : '',
+            checkpoint ? 'has-checkpoint' : '',
+            isForbidden(position) ? 'is-forbidden' : '',
+            arrow ? 'has-one-way-arrow' : '',
+            primary && activity.keyGate && samePosition(position, activity.keyGate.key) ? 'has-key' : '',
+            primary && activity.keyGate && samePosition(position, activity.keyGate.gate) ? 'has-gate' : '',
+            solution && route.has(key) ? 'is-solution-path' : '',
+          ].filter(Boolean).join(' ')} aria-hidden="true">{cell === '~' ? '' : marker}</span>;
+        }))}
+      </div>
+    </div>
+  </figure>;
+}
+
+function MazeActivityLayout({ activity, solution = false }: { activity: MazeActivity; solution?: boolean }) {
+  if (activity.companion) return <div className="paper-maze-pair">
+    <MazeBoardView activity={activity} board={activity} label="Route A" primary solution={solution} />
+    <MazeBoardView activity={activity} board={activity.companion} label="Route B · mirrored maze" primary={false} solution={solution} />
+  </div>;
+  return <>
+    <MazeBoardView activity={activity} board={activity} label={activity.topology === 'hex' ? 'Hex-cell maze' : 'Maze'} primary solution={solution} />
+    <div className="paper-maze-legend" aria-label="Maze symbol key">
+      <span><b>S</b> Start</span><span><b>G</b> Goal</span>
+      {activity.entrances && activity.entrances.length > 1 && <span><b>A / B</b> Entrances</span>}
+      {activity.checkpoints?.map(checkpoint => <span key={checkpoint.label}><b>{checkpoint.symbol || checkpoint.label}</b> {checkpoint.label}</span>)}
+      {activity.forbidden && <span><b>×</b> Do not enter</span>}
+      {activity.oneWay && <span><b>→</b> Follow the arrow</span>}
+      {activity.keyGate && <><span><b>K</b> Key</span><span><b>D</b> Door</span></>}
+      {activity.topology === 'hex' && <span>Move to an edge-sharing hex cell</span>}
+      {activity.coordinates && <span>Columns A onward; rows 1 onward</span>}
+    </div>
+  </>;
+}
 
 /** Static pencil surfaces. No input state, network access, or generated puzzles. */
-export function PrintableActivityLayout({ activity: a }: { activity: PaperActivity }) {
+export function PrintableActivityLayout({ activity: a, solution = false }: { activity: PaperActivity; solution?: boolean }) {
+  if (a.type === 'maze') return <MazeActivityLayout activity={a} solution={solution} />;
   if (a.type === 'form') return <div className="paper-form">{a.sections.map(section => <table key={section.heading} className="paper-table"><caption>{section.heading}</caption><thead><tr>{section.columns.map(c => <th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{Array.from({ length: section.rows }, (_, r) => <tr key={r}>{section.columns.map((c, i) => i === 0 && section.labels ? <th scope="row" key={c}>{section.labels[r]}</th> : <td key={c}> </td>)}</tr>)}</tbody></table>)}</div>;
   if (a.type === 'panels') return <div className="paper-panels" style={{ gridTemplateColumns: `repeat(${a.columns}, minmax(0, 1fr))` }}>{a.captions.map((caption, i) => <div className="paper-panel" key={caption}><strong>{i + 1}. {caption}</strong><div className="paper-panel__drawing" /><p>Action / dialogue / notes:</p><div className="printable-response-line" /></div>)}</div>;
   if (a.type === 'round-robin') return <div className="paper-form"><table className="paper-table"><caption>Match schedule — record results using your chosen rules</caption><thead><tr><th scope="col">Round</th><th scope="col">Match</th><th scope="col">Result</th><th scope="col">Resting</th></tr></thead><tbody>{a.rounds.flatMap((round, i) => round.map(([x, y], j) => <tr key={`${i}-${j}`}><th scope="row">{i + 1}</th><td>{x} vs {y}</td><td> </td><td>{a.participants.filter(p => !round.flat().includes(p)).join(', ') || 'None'}</td></tr>))}</tbody></table><p>Agreement before play: game, scoring, time limit, tie rule</p><div className="printable-response-line" /></div>;

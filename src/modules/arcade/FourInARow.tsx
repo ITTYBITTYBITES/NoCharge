@@ -50,6 +50,7 @@ export default function FourInARow() {
     setBoard(emptyBoard());
     currentStarter.current = nextStarter.current;
     setPlayer(currentStarter.current);
+    handoff.setPlayer(currentStarter.current);
     setMoves(0);
     setStarted(false);
     setWinner(null);
@@ -58,7 +59,7 @@ export default function FourInARow() {
     reported.current = false;
     pausedRef.current = false;
     setPaused(false);
-  }, []);
+  }, [handoff.setPlayer]);
   const start = useCallback(() => {
     reset();
     setStarted(true);

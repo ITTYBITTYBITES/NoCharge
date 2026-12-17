@@ -49,6 +49,44 @@ svg { display: block; }
 :root[data-event]:not([data-event="none"]) .site-header { border-bottom-color: var(--event-border); }
 :root[data-event]:not([data-event="none"]) .seasonal-control { border-color: var(--event-border); background: var(--event-surface); color: var(--event-text); }
 :root[data-event]:not([data-event="none"]) .seasonal-control__mark { background: var(--event-accent); }
+
+/*
+ * Christmas / winter-season accent (prototype).
+ * A quiet snow layer lives only on the decorative home hero: no new DOM, no
+ * JavaScript, no layout change, and nothing inside a game, tool, or printable.
+ * The drifting motion is opt-out via prefers-reduced-motion and the whole layer
+ * is removed from print. Event-specific palettes still come from
+ * src/theme/event-palettes.css; this is the one added flourish.
+ */
+:root[data-event="christmas-day"] .home-hero__visual,
+:root[data-event="winter-holiday-season"] .home-hero__visual { background: var(--event-surface); }
+:root[data-event="christmas-day"] .home-hero__visual::after,
+:root[data-event="winter-holiday-season"] .home-hero__visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle at 14% 16%, rgba(255, 255, 255, .92) 1.5px, transparent 2.2px),
+    radial-gradient(circle at 62% 38%, rgba(255, 255, 255, .78) 1.2px, transparent 1.9px),
+    radial-gradient(circle at 38% 74%, rgba(36, 95, 63, .35) 1.4px, transparent 2.1px);
+  background-size: 72px 72px, 104px 104px, 132px 132px;
+  opacity: .7;
+  animation: seasonal-snow-drift 24s linear infinite;
+}
+@keyframes seasonal-snow-drift {
+  to { background-position: -72px 72px, 104px 104px, -132px 132px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-event="christmas-day"] .home-hero__visual::after,
+  :root[data-event="winter-holiday-season"] .home-hero__visual::after { animation: none; }
+}
+@media print {
+  :root[data-event="christmas-day"] .home-hero__visual::after,
+  :root[data-event="winter-holiday-season"] .home-hero__visual::after { content: none; }
+}
 .search-trigger {  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 0 15px; border: 1px solid var(--line-dark); border-radius: 99px; background: transparent; cursor: pointer; font-size: 13px; font-weight: 700; transition: background var(--ease), border-color var(--ease); }
 .search-trigger svg { width: 17px; height: 17px; }
 .search-trigger:hover { background: var(--paper-strong); border-color: var(--border-hover); }
@@ -1259,21 +1297,27 @@ svg { display: block; }
 }
 .ad-slot__label { color: inherit; font-size: 10px; line-height: 1.4; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .ad-slot__frame { display: block; border: 0; background: transparent; }
+/* Authored article HTML cannot hold JSX, so these placeholders reserve the
+   creative's space in the server-rendered markup and receive the real slot
+   after hydration. Reserving here is what keeps the article CLS at zero. */
+.article-ad-anchor { display: block; min-height: calc(var(--ad-slot-height-desktop, 136px) + 2px); margin-block: 28px; }
+.article-ad-anchor > .ad-slot { margin: 0; }
 .ad-slot[data-ad-status="inactive"] { visibility: hidden; border-color: transparent; background: transparent; color: transparent; }
 .ad-slot[data-ad-status="preview"] { visibility: visible; }
 .ad-slot--home-footer { margin-top: 64px; }
-.ad-slot--tools-hub-top { margin-block: 24px; }
+.ad-slot--tools-hub-top, .ad-slot--printables-hub-top,
+.ad-slot--guides-hub-top, .ad-slot--articles-hub-top { margin-block: 24px; }
 .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer,
 .ad-slot--guides-hub-footer, .ad-slot--discover-footer,
 .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 40px; }
+.ad-slot--tools-detail-mid-documentation { margin: 0; }
 .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
-.ad-slot--guides-detail-mid-editorial { margin-block: 24px; }
+.ad-slot--guides-detail-mid-editorial,
+.ad-slot--guides-detail-late-editorial { margin-block: 24px; }
 .ad-slot--experience-detail-after-interaction { margin-top: 48px; }
-.ad-slot--printables-detail-header { margin: 0 0 12px; }
 .ad-slot--printables-detail-below-sheet { margin-top: 32px; }
-.arcade-game-ad-layout { display: grid; min-width: 0; gap: 160px; }
-.arcade-game-ad-layout .ad-slot { margin: 0; }
-.arcade-game-ad-layout > .arcade-game-stage:not(.arcade-game-stage--fullscreen) + .arcade-inline-banner-strip { margin-top: -120px; }
+.ad-slot--printables-detail-related-footer { margin-top: 28px; }
+.arcade-game-ad-layout { display: grid; min-width: 0; gap: 24px; }
 
 /* --- Arcade stage: fullscreen host chrome --------------------------------- */
 .arcade-game-stage { min-width: 0; display: grid; gap: 10px; }
@@ -1383,6 +1427,7 @@ html[data-game-fullscreen="fallback"] {
    expanded stage is active the wrapper becomes the fixed bottom strip: the
    banner remains visible, pinned below the play surface, never over it. */
 .arcade-inline-banner-strip { min-width: 0; }
+html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip .ad-slot { margin: 0; }
 html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip {
   position: fixed;
   z-index: 9001;
@@ -1425,6 +1470,7 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:n
 /* Print: no advertising and no playable chrome in a printed page. */
 @media print {
   .ad-slot,
+  .article-ad-anchor,
   [data-ad-slot],
   .tool-embed-instructions,
   .arcade-game-stage__chrome,
@@ -1434,19 +1480,24 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:n
 }
 
 @media (max-width: 680px) {
-  .ad-slot { min-height: var(--ad-slot-height-mobile); padding: 6px 12px; }
+  .article-ad-anchor { min-height: calc(var(--ad-slot-height-mobile, 106px) + 2px); margin-block: 24px; }
+  /* Phones drop the horizontal inset so the 320x50 unit still fits a 360px
+     screen (322px of inner width). The framed surface keeps its border and its
+     reserved height, so nothing shifts or crops. */
+  .ad-slot { min-height: var(--ad-slot-height-mobile); padding: 6px 0; }
   html[data-game-fullscreen="fallback"] { --arcade-expanded-strip-h: calc(106px + 18px + env(safe-area-inset-bottom, 0px)); }
   .ad-slot--home-footer { margin-top: 48px; }
-  .ad-slot--tools-hub-top { margin-block: 20px; }
+  .ad-slot--tools-hub-top, .ad-slot--printables-hub-top,
+  .ad-slot--guides-hub-top, .ad-slot--articles-hub-top { margin-block: 20px; }
   .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer,
   .ad-slot--guides-hub-footer, .ad-slot--discover-footer,
   .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 32px; }
   .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
-  .ad-slot--guides-detail-mid-editorial { margin-block: 20px; }
+  .ad-slot--guides-detail-mid-editorial,
+  .ad-slot--guides-detail-late-editorial { margin-block: 20px; }
   .ad-slot--experience-detail-after-interaction { margin-top: 40px; }
-  .ad-slot--printables-detail-header { margin-bottom: 10px; }
   .ad-slot--printables-detail-below-sheet { margin-top: 26px; }
-  .arcade-game-ad-layout { gap: 160px; }
+  .ad-slot--printables-detail-related-footer { margin-top: 24px; }
 }
 
 @media (max-width: 930px) {
@@ -4087,13 +4138,19 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .pass-play-spotlight li a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-medium); border-radius: 999px; }
 .pass-play-spotlight li a:focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; }
 .pass-play-settings-wrap { margin: 0 0 10px; }
-.pass-play-settings-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 8px 4px 12px; border: 1px solid var(--border-medium); border-radius: 12px; background: var(--paper-strong); }
-.pass-play-settings-bar p { margin: 0; color: var(--text-secondary); font-size: 12px; font-weight: 750; }
-.pass-play-settings-toggle { min-height: 44px; padding: 0 12px; }
+.pass-play-settings-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; padding: 5px 7px 5px 10px; border: 1px solid var(--border-medium); border-radius: 12px; background: var(--paper-strong); }
+.pass-play-settings-bar__identity { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; min-width: 0; }
+.pass-play-settings-bar__mode { margin: 0; color: var(--text-secondary); font-size: 12px; font-weight: 750; }
+.pass-play-turn-indicator { display: inline-flex; max-width: 100%; align-items: center; justify-content: center; min-height: 30px; padding: 4px 9px; border: 1px solid var(--border-medium); border-radius: 999px; background: var(--surface-inset); color: var(--ink); font-size: 11px; font-weight: 850; line-height: 1.25; text-align: center; transform-origin: center; }
+.pass-play-turn-indicator[data-flipped="true"] { transform: rotate(180deg); }
+.pass-play-settings-bar__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
+.pass-play-across-table-toggle, .pass-play-settings-toggle { min-height: 40px; padding: 0 10px; font-size: 11px; }
+.pass-play-across-table-toggle[aria-pressed="true"] { border-color: var(--focus-color); background: var(--surface-inset); color: var(--ink); }
 .pass-play-settings[hidden] { display: none; }
 .pass-play-settings { margin: 8px 0 0; padding: 12px; border: 1px solid var(--border-medium); border-radius: 12px; }
 .pass-play-settings legend { font-weight: 700; }
 .pass-play-settings label { display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.pass-play-settings__explanation { margin: 3px 0 5px; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
 .pass-play-settings__names { display: flex; flex-wrap: wrap; gap: 8px 16px; }
 .pass-play-settings__names label { flex: 1 1 220px; align-items: stretch; flex-direction: column; gap: 4px; }
 .pass-play-settings__names input { min-height: 44px; min-width: 0; padding: 8px; color: var(--ink); background: var(--paper-strong); border: 1px solid var(--border-medium); border-radius: 8px; }
@@ -4295,4 +4352,50 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   .tool-use-grid h3 { margin: 0 0 7px; }
   .tool-use-grid p { margin: 0; }
   .tool-use-grid p + p { margin-top: 8px; }
+}
+
+/* In expanded pass-and-play, make the play surface lead and keep the turn
+   controls as compact chrome. These rules never transform the board or hits. */
+@media (max-width: 680px) {
+  .arcade-game-stage[data-game-fullscreen="fallback"]:has(.arcade-pass-and-play) { gap: 4px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-game-stage__surface { width: 100%; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .pass-play-settings-wrap { margin-bottom: 4px; }
+  /* Expanded play is a fixed-height surface: keep the bar on one row so the
+     board keeps its tap targets. The mode caption stays available to assistive
+     technology but yields its visual line to the turn indicator. */
+  .arcade-game-stage[data-game-fullscreen="fallback"] .pass-play-settings-bar { flex-wrap: nowrap; gap: 4px 6px; padding: 3px 5px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .pass-play-settings-bar__identity { gap: 3px 6px; flex-wrap: nowrap; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .pass-play-settings-bar__mode { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .pass-play-settings-bar__actions { gap: 4px; flex-wrap: nowrap; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .pass-play-across-table-toggle,
+  .arcade-game-stage[data-game-fullscreen="fallback"] .pass-play-settings-toggle { min-height: 36px; padding-inline: 7px; white-space: nowrap; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play { padding: 7px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play .module-scoreboard { gap: 4px; margin-bottom: 4px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play .module-scoreboard > div { padding: 5px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play .module-scoreboard output { font-size: 14px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play > .module-live-status { min-height: 28px; margin: 3px 0 4px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-game-surface { gap: 5px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-game-controls { gap: 4px; margin-bottom: 4px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-game-controls .button { min-height: 38px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-scoreline { gap: 3px 7px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-coordinate-controls { gap: 4px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .phase4c-coordinate-controls .button { min-height: 40px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play :is(.checkers-board, .reversi-board, .gomoku-board, .phase4c-morris-board, .phase4c-drawing-surface) {
+    width: min(calc(100% - 16px), clamp(170px, calc(100svh - 580px), 360px));
+    max-width: 360px;
+    margin: 3px auto;
+  }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play .phase4c-morris-board {
+    width: min(calc(100% - 36px), clamp(170px, calc(100svh - 580px), 360px));
+    margin-block: 12px;
+  }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play :is(.phase4c-boxes, .phase4c-compact-boxes) {
+    width: min(calc(100% - 16px), clamp(170px, calc(100svh - 580px), 360px));
+    max-width: 360px;
+    margin: 3px auto;
+  }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .arcade-pass-and-play .phase4c-compact-boxes { aspect-ratio: 1; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-pile-options { margin: 3px 0 4px; gap: 4px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-pile { gap: 4px; margin: 4px auto; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-actions { gap: 5px; margin-top: 4px; }
 }
