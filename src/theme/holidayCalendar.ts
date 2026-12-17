@@ -201,6 +201,16 @@ export const holidayCalendar = [
     dateRule: { type: 'nth-weekday', month: 11, weekday: 4, occurrence: 4 },
   },
   {
+    id: 'holiday-season',
+    name: 'Holiday Season',
+    label: 'Holiday Season',
+    badge: 'Holiday Season',
+    greeting: 'A quiet month for slow evenings.',
+    windowType: 'range',
+    priority: 5,
+    dateRule: { type: 'range', start: { month: 12, day: 1 }, end: { month: 1, day: 1 } },
+  },
+  {
     id: 'winter-holiday-season',
     name: 'Winter Holiday Season',
     label: 'Winter Season',

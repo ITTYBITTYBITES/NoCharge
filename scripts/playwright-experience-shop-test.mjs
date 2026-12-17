@@ -28,7 +28,7 @@ const experiencesHtml = await readFile(path.join(dist, 'experiences', 'index.htm
 const calendarMatch = experiencesHtml.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/u);
 assert.ok(calendarMatch, 'production shell embeds the seasonal event registry');
 const events = JSON.parse(calendarMatch[1]);
-assert.equal(events.length, 16, 'all sixteen seasonal palettes are registered');
+assert.equal(events.length, 17, 'all seventeen seasonal palettes are registered');
 const eventIds = events.map(({ id }) => id);
 
 const server = await preview({
@@ -597,14 +597,14 @@ try {
     }
   }
 
-  assert.equal(experiencePaletteChecks, 4 * 16 * 2 * 2 + interactiveExperienceSlugs.length * 2 * 2, 'four static Experiences cover all 16 palettes and all three local engines cover both themes and viewports');
-  assert.equal(miniSitePaletteChecks, 2 * 16 * 2 * 2, 'both editorial mini-sites receive contrast audits in both themes, both widths, and all 16 palettes');
-  assert.equal(miniSiteImageChecks, 5 * 16 * 2 * 2, 'all five local mini-site images load in every required palette/theme/viewport state');
+  assert.equal(experiencePaletteChecks, 4 * events.length * 2 * 2 + interactiveExperienceSlugs.length * 2 * 2, `four static Experiences cover all ${events.length} palettes and all three local engines cover both themes and viewports`);
+  assert.equal(miniSitePaletteChecks, 2 * events.length * 2 * 2, `both editorial mini-sites receive contrast audits in both themes, both widths, and all ${events.length} palettes`);
+  assert.equal(miniSiteImageChecks, 5 * events.length * 2 * 2, 'all five local mini-site images load in every required palette/theme/viewport state');
   assert.ok(miniSiteContrastChecks >= miniSitePaletteChecks * 35, 'static mini-site text clears 4.5:1 in every required state');
-  assert.equal(staticShowcaseChecks, 2 * 16 * 2 * 2, 'both static Android release showcases are audited in both themes, both widths, and all 16 palettes');
+  assert.equal(staticShowcaseChecks, 2 * events.length * 2 * 2, `both static Android release showcases are audited in both themes, both widths, and all ${events.length} palettes`);
   assert.ok(staticShowcaseContrastChecks >= staticShowcaseChecks * 12, 'static showcase text clears 4.5:1 in every required state');
   assert.equal(brcInteractiveChecks, 2 * 2, 'the BRC interactive route and local game frame render in both themes and viewports');
-  assert.equal(trailerClickChecks, 2 * 16 * 2 * 2, 'both official trailers create their external iframe only after an explicit Play click');
+  assert.equal(trailerClickChecks, 2 * events.length * 2 * 2, 'both official trailers create their external iframe only after an explicit Play click');
   assert.equal(brcDirectoryChecks, 2 * 2, 'the Barn Road Chronicles directory card is checked at both widths in both themes');
   assert.ok(brcDirectoryContrastChecks >= brcDirectoryChecks * 5, 'Barn Road Chronicles directory copy is contrast-audited for every theme and width');
   assert.deepEqual(externalRequests, [], 'Experience and Shop pages do not automatically request external product sites');

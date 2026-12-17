@@ -5,6 +5,7 @@ import { PrintableSheetCard } from '../components/PrintableSheetCard';
 import { AdSlot } from '../components/AdSlot';
 import { PageIntro, SectionHeading } from '../components/Primitives';
 import { getPrintableCategories } from '../content/printableDiscovery';
+import { HolidayPrintablesCard } from '../components/HolidayHighlights';
 
 export function PrintablesHubPage() {
   const categories = getPrintableCategories();
@@ -23,6 +24,7 @@ export function PrintablesHubPage() {
       </div>
       <p className="label-note">On a small screen, swipe or tab through the featured pages.</p>
     </section>
+    <HolidayPrintablesCard />
     <section className="section-spacing" aria-label="Search printable sheets">
       <PaginatedPrintables entries={categories.flatMap(category => category.entries)} catalogId="all-printables" searchOnly concise />
     </section>

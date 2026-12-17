@@ -10,7 +10,9 @@ import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stu
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
 const toolCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/tools\/[^/]+\/<\/loc>/gu)].length;
-const catalogCount = [...sitemap.replace(/<loc>https:\/\/nocharge.net\/arcade\/(?:daily|trophies|sync)\/<\/loc>/gu, '').matchAll(/<loc>https:\/\/nocharge\.net\/(?:arcade|experiences|tools|guides|printables)\/[^/]+\/<\/loc>/gu)].length;
+// Detail records only: the arcade utility pages and the curated printable
+// collection are standalone pages, not published catalog entries.
+const catalogCount = [...sitemap.replace(/<loc>https:\/\/nocharge.net\/(?:arcade\/(?:daily|trophies|sync)|printables\/holiday)\/<\/loc>/gu, '').matchAll(/<loc>https:\/\/nocharge\.net\/(?:arcade|experiences|tools|guides|printables)\/[^/]+\/<\/loc>/gu)].length;
 const reportDirectory = path.join(root, '.nocharge-review', 'content-phase4c');
 const viewports = [
   { name: 'desktop-1440', width: 1440, height: 1000 },
@@ -1447,7 +1449,7 @@ try {
     `- Filter/search/module interaction checks: ${interactionChecks}`,
     `- Pass-and-play status-height, board-position, and zero-CLS assertions: ${passAndPlayLayoutChecks}; direct-turn scenarios cover all nine open-information multiplayer games in every theme/viewport combination.`,
     '- Content pages and interactive modules were checked with Light and Dark preferences plus the active Halloween event palette at both requested viewports.',
-    '- The broader calendar/theme browser suite separately exercises all 16 event rules, date previews, saved preferences, color modes, responsive overflow, and visible-text contrast.',
+    '- The broader calendar/theme browser suite separately exercises every event rule, date previews, saved preferences, color modes, responsive overflow, and visible-text contrast.',
     '',
   ].join('\n');
   await writeFile(path.join(reportDirectory, 'browser-results.md'), markdown);

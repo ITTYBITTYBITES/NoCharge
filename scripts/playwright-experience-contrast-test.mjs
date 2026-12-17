@@ -41,5 +41,5 @@ try {
  }
  if(failures.length)console.log(JSON.stringify(failures.map(f=>({...f,result:f.result.map(({text,ratio,className,tag,foreground})=>({text,ratio,className,tag,foreground}))})),null,2));
  assert.deepEqual(failures,[]);
- console.log('Experience contrast regression passed: unchanged full-site 4.5:1 probe, both routes, light/dark, two widths all five Shattered Foil atmospheres and all 16 seasonal palettes.');
+ console.log('Experience contrast regression passed: unchanged full-site 4.5:1 probe, both routes, light/dark, two widths all five Shattered Foil atmospheres and every seasonal palette.');
 }finally{await b.close();if(server)await new Promise(r=>server.httpServer.close(r));}

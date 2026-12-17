@@ -3,6 +3,9 @@
   --event-surface: #f4f5ef;
   --event-border: #c8d2bf;
   --event-text: #20252b;
+  /* Decorative only: the single berry note in the winter palette. Never used
+     for body copy, so it only has to read as a mark, not as text. */
+  --event-berry: #8e2f3f;
 }
 
 :root[data-theme="dark"] {
@@ -10,6 +13,7 @@
   --event-surface: #22281f;
   --event-border: #46533b;
   --event-text: #e0e0e0;
+  --event-berry: #f0a3b0;
 }
 
 /* Fixed-date events — light palette */
@@ -56,10 +60,11 @@
   --event-text: #20252b;
 }
 :root[data-theme="light"][data-event="christmas-day"] {
-  --event-accent: #245f3f;
-  --event-surface: #eff7f1;
-  --event-border: #a2c5aa;
+  --event-accent: #1c4a30;
+  --event-surface: #fdf6e6;
+  --event-border: #a8c3a4;
   --event-text: #20252b;
+  --event-berry: #9c2f3d;
 }
 :root[data-theme="light"][data-event="new-years-eve"] {
   --event-accent: #634987;
@@ -106,10 +111,28 @@
   --event-text: #20252b;
 }
 :root[data-theme="light"][data-event="winter-holiday-season"] {
-  --event-accent: #365d89;
-  --event-surface: #eef5fc;
-  --event-border: #9eb9d9;
+  --event-accent: #22523a;
+  --event-surface: #f7f2e4;
+  --event-border: #b2c8ae;
   --event-text: #20252b;
+  --event-berry: #8e2f3f;
+}
+
+/* December 1 - January 1: the long, low-priority season. The one-day holiday
+   and the Dec 20-26 peak keep their own windows and win by specificity. */
+:root[data-theme="light"][data-event="holiday-season"] {
+  --event-accent: #2c5b40;
+  --event-surface: #fbf6ea;
+  --event-border: #bdd0bd;
+  --event-text: #20252b;
+  --event-berry: #8a3344;
+}
+:root[data-theme="dark"][data-event="holiday-season"] {
+  --event-accent: #a6d5b4;
+  --event-surface: #1b2620;
+  --event-border: #3f5c49;
+  --event-text: #e6e6e6;
+  --event-berry: #f0a3b0;
 }
 
 /* Fixed-date events — dark palette */
@@ -156,10 +179,11 @@
   --event-text: #e0e0e0;
 }
 :root[data-theme="dark"][data-event="christmas-day"] {
-  --event-accent: #7dd39b;
-  --event-surface: #1d2921;
-  --event-border: #436e50;
-  --event-text: #e0e0e0;
+  --event-accent: #8ad7a8;
+  --event-surface: #16231b;
+  --event-border: #37553f;
+  --event-text: #e6e6e6;
+  --event-berry: #f6a6b2;
 }
 :root[data-theme="dark"][data-event="new-years-eve"] {
   --event-accent: #c7a1ee;
@@ -206,8 +230,9 @@
   --event-text: #e0e0e0;
 }
 :root[data-theme="dark"][data-event="winter-holiday-season"] {
-  --event-accent: #a2c5ef;
-  --event-surface: #202733;
-  --event-border: #4e627a;
-  --event-text: #e0e0e0;
+  --event-accent: #93cba6;
+  --event-surface: #18241d;
+  --event-border: #3a5643;
+  --event-text: #e6e6e6;
+  --event-berry: #f4a3ae;
 }
