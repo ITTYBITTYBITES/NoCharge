@@ -28,7 +28,7 @@ const experiencesHtml = await readFile(path.join(dist, 'experiences', 'index.htm
 const calendarMatch = experiencesHtml.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/u);
 assert.ok(calendarMatch, 'production shell embeds the seasonal event registry');
 const events = JSON.parse(calendarMatch[1]);
-assert.equal(events.length, 16, 'all sixteen seasonal palettes are registered');
+assert.equal(events.length, 17, 'all seventeen seasonal palettes are registered');
 const eventIds = events.map(({ id }) => id);
 
 const server = await preview({

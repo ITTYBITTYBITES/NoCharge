@@ -90,7 +90,7 @@ const indexHtml = await readFile(path.join(dist, 'index.html'), 'utf8');
 const calendarMatch = indexHtml.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/);
 assert.ok(calendarMatch, 'production HTML embeds the event registry for seasonal previews');
 const events = JSON.parse(calendarMatch[1]);
-assert.equal(events.length, 16, 'all 16 seasonal palettes are available for ad-theme QA');
+assert.equal(events.length, 17, 'all 17 seasonal palettes are available for ad-theme QA');
 const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 const sitemapRoutes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(([, url]) => new URL(url).pathname);
 const arcadeDetails = sitemapRoutes.filter((route) => !['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/'].includes(route) && /^\/arcade\/[^/]+\/$/u.test(route));
@@ -630,7 +630,7 @@ try {
         }
       }
 
-      // All 16 event palettes are tested on the visible footer slot in both
+      // All 17 event palettes are tested on the visible footer slot in both
       // Light and Dark modes. A 360px phone leaves the 320x50 creative empty
       // by design (reserved, never cropped), so the label is the surface under
       // test there; the 412px phone proves the creative still mounts.
@@ -649,7 +649,7 @@ try {
           const style = getComputedStyle(hero, '::after');
           return { content: style.content, animation: style.animationName };
         });
-        const christmasAccent = ['christmas-day', 'winter-holiday-season'].includes(event.id);
+        const christmasAccent = ['christmas-day', 'winter-holiday-season', 'holiday-season'].includes(event.id);
         assert.equal(Boolean(seasonalAccent && seasonalAccent.content !== 'none' && seasonalAccent.content !== ''),
           christmasAccent, `${event.id} ${christmasAccent ? 'shows' : 'does not show'} the winter hero accent`);
         if (christmasAccent) {

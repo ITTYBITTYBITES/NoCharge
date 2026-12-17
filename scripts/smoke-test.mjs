@@ -53,7 +53,7 @@ assert.ok(home.includes('id="home-title"'), 'home is pre-rendered');
 const holidayRegistryMatch = home.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/);
 assert.ok(holidayRegistryMatch, 'pre-paint holiday resolver has its event registry');
 const holidayRegistry = JSON.parse(holidayRegistryMatch[1]);
-assert.equal(holidayRegistry.length, 16, 'all requested event dates and the winter range are registered');
+assert.equal(holidayRegistry.length, 17, 'all requested event dates and the December season ranges are registered');
 const eventPalettes = await readFile(path.join(root, 'src/theme/event-palettes.css'), 'utf8');
 for (const event of holidayRegistry) {
   assert.ok(eventPalettes.includes(`:root[data-theme="light"][data-event="${event.id}"]`), `light palette is scoped for ${event.id}`);

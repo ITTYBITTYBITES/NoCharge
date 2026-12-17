@@ -35,7 +35,7 @@ const overflowFailures = [];
 const paletteSamples = new Map();
 let routeChecks = 0;
 // Names the route/event/viewport a failure came from: a bare assertion stack is
-// not enough to tell which of ~350 routes x 16 events x 2 viewports broke.
+// not enough to tell which of ~350 routes x 17 events x 2 viewports broke.
 let lastProgress = { route: null, event: null, mode: null, viewport: null };
 let modeViewportEventChecks = 0;
 let datePreviewChecks = 0;

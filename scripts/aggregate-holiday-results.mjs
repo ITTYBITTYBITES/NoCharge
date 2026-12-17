@@ -27,7 +27,7 @@ const homeHtml = await readFile(path.join(dist, 'index.html'), 'utf8');
 const calendarMatch = homeHtml.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/u);
 assert.ok(calendarMatch, 'the production home page includes the holiday registry');
 const events = JSON.parse(calendarMatch[1]);
-assert.equal(events.length, 16, 'the production holiday registry contains 16 palettes');
+assert.equal(events.length, 17, 'the production holiday registry contains 17 palettes');
 const sitemapHtml = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
 const sitemapRoutes = [...sitemapHtml.matchAll(/<loc>([^<]+)<\/loc>/gu)].map(([, url]) => new URL(url).pathname);
 const baseRoutes = [

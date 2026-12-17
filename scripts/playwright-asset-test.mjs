@@ -60,7 +60,7 @@ const html = await readFile(path.join(root, 'dist', 'index.html'), 'utf8');
 const eventRegistryMatch = html.match(/<script id="nocharge-holiday-calendar" type="application\/json">([^<]+)<\/script>/u);
 assert.ok(eventRegistryMatch, 'prerendered home page provides the canonical 16-palette seasonal registry');
 const events = JSON.parse(eventRegistryMatch[1]);
-assert.equal(events.length, 16, 'all sixteen supported seasonal palettes are in the browser matrix');
+assert.equal(events.length, 17, 'all seventeen supported seasonal palettes are in the browser matrix');
 
 const server = await preview({
   configFile: path.join(root, 'vite.config.ts'),
