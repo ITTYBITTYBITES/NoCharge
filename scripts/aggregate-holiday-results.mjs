@@ -62,7 +62,7 @@ for (let index = 1; index <= batchCount; index += 1) {
   assert.equal(report.result, 'PASS', `${stem} passed independently`);
   assert.equal(report.checks?.routeChecks, expectedRoutes.length * events.length * 2 * 2, `${stem} executed every route × palette × theme × viewport check`);
   assert.equal(report.checks?.eventThemeViewportCombinations, events.length * 2 * 2, `${stem} checked all event/theme/viewport combinations`);
-  assert.equal(report.checks?.datePreviewChecks, events.length * 2 * 2, `${stem} checked all 16 date previews across both modes and viewports`);
+  assert.equal(report.checks?.datePreviewChecks, events.length * 2 * 2, `${stem} checked every date preview across both modes and viewports`);
   assert.deepEqual(report.events.map(({ id }) => id).sort(), events.map(({ id }) => id).sort(), `${stem} uses the production event registry`);
   assert.deepEqual(report.themes, ['light', 'dark'], `${stem} covers light and dark modes`);
   assert.deepEqual(report.viewports.map(({ name, width, height }) => [name, width, height]), [
@@ -100,7 +100,7 @@ const checks = {
   visibleTextContrastFailures: sumCheck('visibleTextContrastFailures'),
   minimumContrastRatio: 4.5,
 };
-assert.equal(checks.routeChecks, routeVisitCount, 'aggregate route visits equal 335 standard routes × 16 palettes × two modes × two viewports');
+assert.equal(checks.routeChecks, routeVisitCount, `aggregate route visits equal ${allRoutes.length} standard routes × ${events.length} palettes × two modes × two viewports`);
 if (checks.pageErrors || checks.consoleErrors || checks.requestErrors || checks.horizontalOverflowFailures || checks.visibleTextContrastFailures) {
   failures.push({ message: 'At least one aggregate browser, request, overflow, or contrast check failed.' });
 }
@@ -196,7 +196,7 @@ const markdown = [
   '',
   '## Result details',
   '',
-  `The full machine-readable result is <code>${outputStem}.json</code>. ${report.result === 'PASS' ? 'All requested Playwright matrix checks passed across all 335 standard routes and 16 seasonal palettes.' : 'See its failures array and the per-batch reports for diagnostics.'}`,
+  `The full machine-readable result is <code>${outputStem}.json</code>. ${report.result === 'PASS' ? 'All requested Playwright matrix checks passed across every standard route and seasonal palette.' : 'See its failures array and the per-batch reports for diagnostics.'}`,
 ].join('\n');
 await writeFile(path.join(reportDirectory, `${outputStem}.md`), markdown);
 

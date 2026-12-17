@@ -943,7 +943,7 @@ try {
     `- Placements below the first viewport at one or more test sizes: ${belowFoldPlacements.map(item => `${item.route} (${item.slotId}, ${item.minDocumentTopPx}–${item.maxDocumentTopPx}px)`).join('; ') || 'none'}; these offsets are measured from the top of each page before scrolling. Full per-theme data is in browser-results.json.`,
     `- Arcade game page banner: one placement per game route, ${arcadeSafetyChecks} spacing checks; minimum measured gap ${minimumArcadeSeparationPx}px below the play surface (required: 24px).`,
     `- Tool detail ad spacing: ${toolSeparationChecks} slot checks; at least 24px from the active widget controls and section boundaries, including both sides of the mid-documentation placement.`,
-    `- Seasonal label contrast/overflow: ${paletteChecks} checks (16 palettes × Light/Dark × 1440px/360px/412px); normal text meets 4.5:1.`,
+    `- Seasonal label contrast/overflow: ${paletteChecks} checks (every palette × Light/Dark × 1440px/360px/412px); normal text meets 4.5:1.`,
     `- Horizontal overflow checks: ${responsiveChecks}; failures: 0.`,
     `- Sandboxed ad frame checks: ${adFrameChecks}; hostile top-navigation attempts blocked: ${sandboxEnforcementChecks}.`,
     `- Adsterra delivery requests (stubbed): ${adsterraRequests.length} to https://bauval.org; unapproved hosts: ${unapprovedHostRequests.length}.`,

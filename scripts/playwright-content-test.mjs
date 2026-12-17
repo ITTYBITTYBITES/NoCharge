@@ -1447,7 +1447,7 @@ try {
     `- Filter/search/module interaction checks: ${interactionChecks}`,
     `- Pass-and-play status-height, board-position, and zero-CLS assertions: ${passAndPlayLayoutChecks}; direct-turn scenarios cover all nine open-information multiplayer games in every theme/viewport combination.`,
     '- Content pages and interactive modules were checked with Light and Dark preferences plus the active Halloween event palette at both requested viewports.',
-    '- The broader calendar/theme browser suite separately exercises all 16 event rules, date previews, saved preferences, color modes, responsive overflow, and visible-text contrast.',
+    '- The broader calendar/theme browser suite separately exercises every event rule, date previews, saved preferences, color modes, responsive overflow, and visible-text contrast.',
     '',
   ].join('\n');
   await writeFile(path.join(reportDirectory, 'browser-results.md'), markdown);
