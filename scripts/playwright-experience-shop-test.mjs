@@ -604,7 +604,7 @@ try {
   assert.equal(staticShowcaseChecks, 2 * events.length * 2 * 2, `both static Android release showcases are audited in both themes, both widths, and all ${events.length} palettes`);
   assert.ok(staticShowcaseContrastChecks >= staticShowcaseChecks * 12, 'static showcase text clears 4.5:1 in every required state');
   assert.equal(brcInteractiveChecks, 2 * 2, 'the BRC interactive route and local game frame render in both themes and viewports');
-  assert.equal(trailerClickChecks, 2 * 16 * 2 * 2, 'both official trailers create their external iframe only after an explicit Play click');
+  assert.equal(trailerClickChecks, 2 * events.length * 2 * 2, 'both official trailers create their external iframe only after an explicit Play click');
   assert.equal(brcDirectoryChecks, 2 * 2, 'the Barn Road Chronicles directory card is checked at both widths in both themes');
   assert.ok(brcDirectoryContrastChecks >= brcDirectoryChecks * 5, 'Barn Road Chronicles directory copy is contrast-audited for every theme and width');
   assert.deepEqual(externalRequests, [], 'Experience and Shop pages do not automatically request external product sites');
