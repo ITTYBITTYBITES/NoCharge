@@ -20,7 +20,7 @@ export const printableGuides: readonly GuideArticle[] = [
       title: 'Print browser worksheets on US Letter or A4 | NoCharge Guides',
       description: 'Choose Letter or A4, preview a browser worksheet, puzzle, pixel-art page, or game-night board, and save a clean PDF with readable margins.',
     },
-    relatedSlugs: ['times-on-the-hour', 'half-hour-clock-reasoning', 'two-digit-addition-with-regrouping', 'the-missing-library-book-reading-questions', 'moonlit-6x6-sudoku', 'space-word-search', 'weekly-reading-log', 'pixel-sail-color-by-number', 'dots-and-boxes-pass-and-play', 'game-level-design-grid', 'classroom-workshop-timeboxing'],
+    relatedSlugs: ['times-on-the-hour', 'half-hour-clock-reasoning', 'two-digit-addition-with-regrouping', 'the-missing-library-book-reading-questions', 'moonlit-6x6-sudoku', 'space-word-search', 'weekly-reading-log', 'pixel-sail-color-by-number', 'dots-and-boxes-pass-and-play', 'game-level-design-grid', 'classroom-workshop-timeboxing', 'snowflake-4x4-sudoku', 'gingerbread-4x4-sudoku', 'ornament-4x4-sudoku', 'candlelight-4x4-sudoku'],
     sections: [
       {
         heading: 'Prepare a math worksheet with its model and separate answer page',
@@ -79,6 +79,15 @@ export const printableGuides: readonly GuideArticle[] = [
         ],
       },
       {
+        heading: 'Print winter and holiday sheets the same way',
+        paragraphs: [
+          'The winter and holiday collection gathers existing published sheets for quiet evenings: mazes, four-by-four and six-by-six Sudoku, writing prompts, journals, and a game-night scorecard. These are ordinary paper activities, so the same steps apply: choose US Letter or A4, preview the page, and print or save a PDF. The printed sheet itself carries no seasonal decoration; the theme appears only on the collection page, which can be used at any time of year.',
+        ],
+        links: [
+          { label: 'Browse the winter and holiday sheets', path: '/printables/holiday/' },
+        ],
+      },
+      {
         heading: 'A repeatable print checklist',
         paragraphs: [
           'A short routine is usually enough to avoid the most common browser-print surprises. The page-size selector describes the sheet, while the browser dialog describes the printer or PDF destination. Matching those two settings and checking one preview is more dependable than changing random scale values after a clipped page appears.',
@@ -110,7 +119,7 @@ export const printableGuides: readonly GuideArticle[] = [
       title: 'A calm way to solve paper puzzles without a screen | NoCharge Guides',
       description: 'Explore flexible pencil strategies for mini Sudoku, mazes, cryptograms, color-by-number art, two-player paper games, practice sheets, and scorecards.',
     },
-    relatedSlugs: ['addition-within-ten', 'division-with-remainders', 'a-small-original-poem-reading-questions', 'checking-a-water-claim-reading-questions', 'moonlit-6x6-sudoku', 'flower-garden-nonogram', 'space-word-search', 'multiplication-mosaic', 'mini-4x4-sudoku', 'garden-path-maze', 'caesar-cipher-cryptogram', 'pixel-sail-color-by-number', 'dots-and-boxes-pass-and-play', 'fleet-grid-battleship', 'ultimate-tic-tac-toe-board', 'two-player-hangman', 'game-night-scorecard'],
+    relatedSlugs: ['addition-within-ten', 'division-with-remainders', 'a-small-original-poem-reading-questions', 'checking-a-water-claim-reading-questions', 'moonlit-6x6-sudoku', 'flower-garden-nonogram', 'space-word-search', 'multiplication-mosaic', 'mini-4x4-sudoku', 'garden-path-maze', 'caesar-cipher-cryptogram', 'pixel-sail-color-by-number', 'dots-and-boxes-pass-and-play', 'fleet-grid-battleship', 'ultimate-tic-tac-toe-board', 'two-player-hangman', 'game-night-scorecard', 'snowflake-4x4-sudoku', 'gingerbread-4x4-sudoku', 'ornament-4x4-sudoku', 'candlelight-4x4-sudoku', 'mazes-sleigh-bell-route'],
     sections: [
       {
         heading: 'Choose between calculation practice and reading discussion',
@@ -127,11 +136,16 @@ export const printableGuides: readonly GuideArticle[] = [
           'Read the directions before starting and choose a page whose vocabulary and visual density are comfortable. If the print is too small, adjust the browser’s print scale carefully or use a larger copy. A puzzle should not become a race unless a group deliberately agrees to that format, and a timed score should never be treated as a measure of someone’s ability or effort.',
           'For a group, say whether people should work alone, pair up, compare strategies, or ask for a hint. Clarifying the activity can prevent a worksheet from feeling like a test. A quiet reading log or a short reflection can also be a useful printable when a puzzle is not the best fit for the day.',
         ],
+        links: [
+          { label: 'Browse the winter and holiday sheets', path: '/printables/holiday/' },
+          { label: 'Print the Sleigh Bell Route maze', path: '/printables/mazes-sleigh-bell-route/' },
+        ],
       },
       {
         heading: 'Keep Sudoku notes reversible',
         paragraphs: [
           'Sudoku uses one copy of each symbol in every row, column, and region. In a compact 6×6 sheet, the symbols are 1 through 6 and each rectangular region contains two rows by three columns. Start with a row or column that already has several givens, then list only candidates that do not repeat in that unit or region.',
+          'The winter and holiday collection includes four four-by-four Sudoku sheets: Snowflake, Gingerbread, Ornament, and Candlelight. Each has seven or eight starting digits in a smaller grid than the six-by-six example, so every row and box needs fewer candidate notes. Try one of them first, then compare how much pencil work a six-by-six grid adds before choosing a bigger puzzle for the same sitting.',
           'Use a light pencil for candidate notes, placing them small enough to distinguish from a final answer. When a digit is confirmed, erase candidates that conflict with it. If the puzzle seems stuck, pause and check one unit at a time rather than guessing into several cells; a wrong entry can create a chain of confusing notes even when the original clues are clear.',
           'An answer key can help verify the completed grid, but it does not explain every deduction. If an entry disagrees with the key, return to the affected row, column, and box and identify the first contradiction. Treat the key as a check, not proof that a particular solving route is the only reasonable one.',
         ],

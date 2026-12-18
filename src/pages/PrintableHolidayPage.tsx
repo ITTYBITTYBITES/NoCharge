@@ -33,6 +33,7 @@ export function PrintableHolidayPage() {
         </SectionHeading>
         <PaginatedPrintables entries={entries} catalogId="holiday-collection" concise />
       </section>
+      <p className="printable-category-back">Guides: <Link to="/guides/printing-browser-sheets-on-letter-and-a4/">Print browser sheets on Letter or A4</Link> · <Link to="/guides/paper-puzzles-without-a-screen/">Solve paper puzzles without a screen</Link></p>
       <p className="printable-category-back"><Link to="/printables/">← All printables</Link></p>
       <AdSlot slotId="printables-category-footer" />
     </div>
