@@ -23,6 +23,17 @@ const HOLIDAY_COLLECTION_SLUGS = [
   'reflection-journals-one-useful-lesson-reflection',
   'rainy-window-cipher',
   'game-night-scorecard',
+  /* Christmas-themed maze batch (P03-21 to P03-30). */
+  'mazes-sleigh-bell-route',
+  'mazes-candy-cane-lane-maze',
+  'mazes-gingerbread-path-maze',
+  'mazes-snowflake-star-route',
+  'mazes-ornament-hallway-maze',
+  'mazes-reindeer-trail-maze',
+  'mazes-holly-wreath-route',
+  'mazes-chimney-tunnel-maze',
+  'mazes-stocking-stuffer-maze',
+  'mazes-mistletoe-corner-route',
 ] as const;
 
 export function getHolidayCollectionEntries(): readonly PublishedPrintableItem[] {

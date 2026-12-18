@@ -105,27 +105,27 @@ try {
   const { getPublishedPrintableTopics } = await server.ssrLoadModule('/src/content/printableTopics.ts');
   const site = await server.ssrLoadModule('/src/site.ts');
 
-  assert.equal(batch.length, 19, 'P03-02–20 contains exactly nineteen original maze sheets');
-  assert.equal(mazePrintables.length, 19, 'all P03-02–20 records are registered as printable items');
-  assert.equal(new Set(batch.map(record => record.slotId)).size, 19, 'maze slot IDs are unique');
-  assert.equal(new Set(batch.map(record => record.slug)).size, 19, 'maze slugs are unique');
-  assert.equal(new Set(batch.map(record => record.title)).size, 19, 'maze titles are unique');
+  assert.equal(batch.length, 29, 'P03-02–30 contains exactly twenty-nine original maze sheets');
+  assert.equal(mazePrintables.length, 29, 'all P03-02–30 records are registered as printable items');
+  assert.equal(new Set(batch.map(record => record.slotId)).size, 29, 'maze slot IDs are unique');
+  assert.equal(new Set(batch.map(record => record.slug)).size, 29, 'maze slugs are unique');
+  assert.equal(new Set(batch.map(record => record.title)).size, 29, 'maze titles are unique');
   assert.deepEqual(validateContentRegistry(contentRegistry), [], 'complete content registry has no publication errors');
 
   const p03 = plan.categories.find(category => category.id === 'P03');
   assert.ok(p03, 'production plan retains the Mazes leaf');
-  assert.equal(p03.activities.length, 20, 'P03 has its retained sheet plus nineteen new slots');
+  assert.equal(p03.activities.length, 30, 'P03 has its retained sheet plus twenty-nine new slots');
   assert.equal(p03.activities[0].id, 'P03-01');
   assert.equal(p03.activities[0].slug, 'garden-path-maze');
   assert.equal(p03.activities[0].status, 'existing-live-reviewed', 'P03-01 remains the original reviewed sheet');
   assert.deepEqual(p03.activities.slice(1).map(activity => activity.id), batch.map(record => record.slotId));
   assert.ok(p03.activities.slice(1).every(activity => activity.status === 'implemented'), 'every new P03 slot is marked implemented only after its path check');
-  assert.equal(plan.implementedNewActivities, 304);
+  assert.equal(plan.implementedNewActivities, 314);
   assert.equal(plan.remainingNewActivities, 834);
 
   const p03Topic = getPublishedPrintableTopics().find(topic => topic.id === 'P03');
   assert.ok(p03Topic, 'the P03 topic is present in the published topic browser');
-  assert.equal(p03Topic.entries.length, 20, 'Mazes topic contains P03-01 and P03-02–20');
+  assert.equal(p03Topic.entries.length, 30, 'Mazes topic contains P03-01 and P03-02–30');
   assert.ok(site.prerenderPaths.includes('/printables/topics/mazes/'), 'the populated Mazes topic route is prerendered');
   assert.ok(site.indexablePaths.includes('/printables/topics/mazes/'), 'the Mazes topic route is indexable');
 
@@ -216,7 +216,7 @@ try {
   assert.equal(gardenPathMazeSolutionPath.at(-1).join(','), finishCells[0].join(','));
   assert.ok(gardenEntry.instructions.includes('greenhouse') && gardenEntry.answerKeyAvailable, 'P03-01 keeps its original directions and separate solution key');
 
-  console.log('Maze printables passed: P03-01 reviewed; nineteen P03 routes checked for edges, bounds, connectivity, special rules, answer counts and canonical topic/detail routes.');
+  console.log('Maze printables passed: P03-01 reviewed; twenty-nine P03 routes checked for edges, bounds, connectivity, special rules, answer counts and canonical topic/detail routes.');
 } finally {
   await server.close();
 }

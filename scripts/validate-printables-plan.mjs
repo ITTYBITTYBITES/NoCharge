@@ -8,13 +8,17 @@ assert.equal(plan.categories.filter(c => c.teacherFocused).length, 10);
 unique(plan.categories.map(c => c.id), 'category IDs');
 unique(plan.categories.map(c => c.slug), 'category slugs');
 const activities = plan.categories.flatMap(c => c.activities);
-assert.equal(activities.length, 1200);
+// P03 (Mazes) carries ten additional seasonal-batch slots; every other leaf keeps 20.
+const slotTarget = (category) => category.targetActivities ?? 20;
+assert.equal(plan.categories.find(c => c.id === 'P03').targetActivities, 30, 'Mazes is the only leaf allowed more than 20 slots');
+assert.equal(plan.categories.filter(c => c.targetActivities !== undefined).length, 1, 'only the Mazes leaf overrides the per-leaf slot target');
+assert.equal(activities.length, 1210);
 unique(activities.map(a => a.id), 'activity IDs');
 unique(activities.map(a => a.canonicalPath), 'activity paths');
 const sources = new Set(plan.sources.map(s => s.id));
 for (const collection of plan.collections) assert.equal(plan.categories.filter(c => c.collection === collection.id).length, 10);
 for (const category of plan.categories) {
-  assert.equal(category.activities.length, 20);
+  assert.equal(category.activities.length, slotTarget(category));
   assert.ok(plan.collections.some(c => c.id === category.collection));
   assert.ok(category.evidence.every(id => sources.has(id)));
   assert.equal(category.publicationState, category.teacherFocused ? 'implemented' : category.activities.some(a => a.status === 'implemented') ? 'partial-not-routed' : 'planned-not-routed');
@@ -32,13 +36,13 @@ for (const entry of plan.existingContentMap) {
   if (entry.targetCategoryId) assert.ok(plan.categories.find(c => c.id === entry.targetCategoryId).activities.includes(slots[0]));
 }
 assert.equal(activities.filter(a => a.action === 'retain-and-review').length, 62);
-assert.equal(activities.filter(a => a.action === 'create-original').length, 1138);
+assert.equal(activities.filter(a => a.action === 'create-original').length, 1148);
 const implementedNewActivities = activities.filter(a => a.action === 'create-original' && a.status === 'implemented').length;
 assert.equal(plan.implementedNewActivities, implementedNewActivities, 'the plan summary matches its implemented original activities');
-assert.equal(plan.remainingNewActivities, 1138 - implementedNewActivities, 'the plan summary matches its remaining original activity briefs');
+assert.equal(plan.remainingNewActivities, 1148 - implementedNewActivities, 'the plan summary matches its remaining original activity briefs');
 assert.equal(plan.existingContentMap.filter(e => !e.targetCategoryId)[0].slug, 'pixel-sail-color-by-number');
 if (process.argv.includes('--write-docs')) {
-  let md = `# Activity brief directory\n\nGenerated from \`production-plan.json\` with \`node scripts/validate-printables-plan.mjs --write-docs\`.\n\n1,200 target slots: 62 existing-review slots and 1,138 original activities. ${implementedNewActivities} new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–20 are original mazes with verified answer paths. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.\n\n## Research references\n\n`;
+  let md = `# Activity brief directory\n\nGenerated from \`production-plan.json\` with \`node scripts/validate-printables-plan.mjs --write-docs\`.\n\n1,210 target slots: 62 existing-review slots and 1,148 original activities. ${implementedNewActivities} new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.\n\n## Research references\n\n`;
   for (const s of plan.sources) md += `- **${s.id}** [${s.title}](${s.url}) — ${s.observation}\n`;
   for (const collection of plan.collections) {
     md += `\n## ${collection.name}\n\n`;
@@ -51,4 +55,4 @@ if (process.argv.includes('--write-docs')) {
   for (const e of plan.existingContentMap) md += `| ${e.canonicalPath} | ${e.targetCategoryId ?? 'Outside non-coloring rollout'} | ${e.decision} |\n`;
   writeFileSync(new URL('../docs/printables/ACTIVITY-BRIEFS.md', import.meta.url), md);
 }
-console.log(`Printables plan valid: 6 collections, 60 leaves, 1200 slots, 62 reused + 1138 original slots (${plan.implementedNewActivities} implemented); 63 legacy URLs preserved.`);
+console.log(`Printables plan valid: 6 collections, 60 leaves, 1210 slots, 62 reused + 1148 original slots (${plan.implementedNewActivities} implemented); 63 legacy URLs preserved.`);

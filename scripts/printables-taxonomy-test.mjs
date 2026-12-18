@@ -9,7 +9,7 @@ try {
   const { getPrintableCategories } = await server.ssrLoadModule('/src/content/printableDiscovery.ts');
   assert.deepEqual(plannedPrintableLeaves, plan.categories.map(({ id, collection, slug, name, audiences, teacherFocused }) => ({ id, collection, slug, name, audiences, teacherFocused })));
   const published = getPublishedBySection('printables');
-  assert.equal(published.length, 367, 'Teacher batch, empty-category activities, logic-grid expansion and P03 maze batch');
+  assert.equal(published.length, 377, 'Teacher batch, empty-category activities, logic-grid expansion and P03 maze batch (29 maze slots)');
   assert.equal(getPrintableCategories().length, 6, 'Legacy discovery must remain intact');
   for (const entry of published.filter(entry => !entry.leafId)) {
     const mapping = plan.existingContentMap.find(e => e.slug === entry.slug);
@@ -21,12 +21,12 @@ try {
   }
   const { getAvailablePrintableTopics, getPublishedPrintableTopics } = await server.ssrLoadModule('/src/content/printableTopics.ts');
   const topics = getAvailablePrintableTopics();
-  assert.equal(topics.flatMap(topic => topic.entries).length, 366);
+  assert.equal(topics.flatMap(topic => topic.entries).length, 376);
   assert.equal(getPublishedPrintableTopics().length, 60);
   assert.ok(getPublishedPrintableTopics().filter(topic => topic.teacherFocused).every(topic => topic.entries.length === 20));
   assert.equal(topics.length, 60, 'All planned non-coloring topics now have published activities');
   assert.ok(topics.every(topic => topic.entries.length > 0));
-  assert.equal(new Set(topics.flatMap(topic => topic.entries.map(entry => entry.id))).size, 366);
+  assert.equal(new Set(topics.flatMap(topic => topic.entries.map(entry => entry.id))).size, 376);
   assert.equal(getAvailablePrintableTopics('Nonexistent collection').length, 0);
   for (const category of getPrintableCategories()) {
     assert.ok(getAvailablePrintableTopics(category.name).every(topic => topic.entries.every(entry => entry.category === category.name)));

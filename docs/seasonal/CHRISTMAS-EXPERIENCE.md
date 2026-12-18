@@ -60,7 +60,7 @@ Body text on every one of those surfaces is ≥ 12.5:1 in both modes. The berry 
 | Home rail | `HolidayHomeRail` on `/` | "Quiet things to do on a slow December evening": a maze and a sudoku sheet, three 2-Player Pass & Play games, the visual countdown timer plus a creative-writing prompt, and a link to the collection. |
 | Guides card | `HolidayGuidesCard` on `/guides/` | "Plan a screen-light holiday afternoon", reusing the Game Night Kit's print → set up → play → score order. |
 | Printables teaser | `HolidayPrintablesCard` on `/printables/` | Points at the curated collection. |
-| Collection page | `/printables/holiday/` | Twelve **existing** published sheets (three mazes, three sudokus, two writing prompts, two journals, a cipher, a scorecard). Indexable, canonical, in the sitemap and RSS. |
+| Collection page | `/printables/holiday/` | Twenty-two published sheets: twelve **existing** sheets (three mazes, three sudokus, two writing prompts, two journals, a cipher, a scorecard) plus the ten Christmas-themed mazes P03-21–30. Indexable, canonical, in the sitemap and RSS. |
 
 All of it is built from the same registry the rest of the site uses; there are no new art assets, no new printables, and no generated files.
 
