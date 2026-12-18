@@ -567,10 +567,10 @@ console.log('Content registry tests passed (publication gates, unique word count
 
 // Every added sheet has distinct content, validated answers, and the shared print contract.
 const authoredSheets = publishedPrintables.filter((entry) => entry.kind === 'printable' && entry.sheetData);
-equal(authoredSheets.length, 362, 'existing authored sheets plus ten logic grids and twenty-nine P03 maze activities');
+equal(authoredSheets.length, 364, 'existing authored sheets plus ten logic grids, twenty-nine P03 maze activities, and two migrated sudoku sheets');
 const newSudokuLayouts = authoredSheets.flatMap((entry) => entry.kind === 'printable' && entry.sheetType === 'mini-sudoku' && entry.sheetData?.grid
   ? [entry.sheetData.grid.flat().map((cell) => cell ? '1' : '0').join('')] : []);
-equal(new Set(newSudokuLayouts).size, 8, 'new Sudoku sheets have distinct clue layouts, not only renamed digits');
+equal(new Set(newSudokuLayouts).size, 9, 'Sudoku sheets (eight new plus migrated mini-4x4) have distinct clue layouts, not only renamed digits');
 equal(new Set(getPublishedEntries().map((entry) => entry.title.toLowerCase())).size, getPublishedEntries().length,
   'published titles are unique across categories');
 for (const entry of authoredSheets) {
