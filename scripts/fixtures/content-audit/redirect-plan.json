@@ -11,12 +11,12 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 455,
+    "publishedDetailRoutes": 457,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
-      "guides": 12,
+      "guides": 14,
       "printables": 381
     },
     "publishedArcadeSlugs": [
@@ -90,7 +90,9 @@
       "shattered-foil-modes-controls-and-local-settings",
       "yearglass-sanctuary-care-journal-and-browser-saves",
       "barn-road-chronicles-controls-saves-and-first-session",
-      "game-night-kit"
+      "game-night-kit",
+      "mazes-for-a-quiet-evening",
+      "mini-4x4-sudoku-with-kids-and-classrooms"
     ],
     "publishedPrintableSlugs": [
       "word-ladders-three-letter-four-step-chain",
@@ -484,8 +486,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 832,
-    "canonicalSitemapUrls": 806,
+    "prerenderedPages": 834,
+    "canonicalSitemapUrls": 808,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

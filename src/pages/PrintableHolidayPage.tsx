@@ -33,7 +33,7 @@ export function PrintableHolidayPage() {
         </SectionHeading>
         <PaginatedPrintables entries={entries} catalogId="holiday-collection" concise />
       </section>
-      <p className="printable-category-back">Guides: <Link to="/guides/printing-browser-sheets-on-letter-and-a4/">Print browser sheets on Letter or A4</Link> · <Link to="/guides/paper-puzzles-without-a-screen/">Solve paper puzzles without a screen</Link></p>
+      <p className="printable-category-back">Guides: <Link to="/guides/printing-browser-sheets-on-letter-and-a4/">Print browser sheets on Letter or A4</Link> · <Link to="/guides/paper-puzzles-without-a-screen/">Solve paper puzzles without a screen</Link> · <Link to="/guides/mazes-for-a-quiet-evening/">Mazes for a quiet evening</Link> · <Link to="/guides/mini-4x4-sudoku-with-kids-and-classrooms/">4×4 mini Sudoku with kids or a classroom</Link></p>
       <p className="printable-category-back"><Link to="/printables/">← All printables</Link></p>
       <AdSlot slotId="printables-category-footer" />
     </div>

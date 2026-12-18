@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 855, 'sitemap retains existing routes and adds the winter printable collection, the ten Christmas mazes, and four Christmas sudoku sheets');
+  assert.equal(sitemapPaths.length, 857, 'sitemap retains existing routes and adds the winter printable collection, the ten Christmas mazes, four Christmas sudoku sheets, and two evergreen guides');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];

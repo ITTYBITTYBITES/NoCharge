@@ -193,4 +193,175 @@ export const printableGuides: readonly GuideArticle[] = [
       },
     ],
   },
+  {
+    id: 'guide-mazes-quiet-evening',
+    slug: 'mazes-for-a-quiet-evening',
+    status: 'published',
+    title: 'Mazes for a quiet evening: route choice, pacing, and when to open the answer key',
+    summary: 'A steady approach to paper mazes: choosing a route that fits the solver, tracing without a race, marking dead ends, and opening the answer key at the right moment.',
+    section: 'guides',
+    kind: 'guide',
+    category: 'Printable guides',
+    tags: ['printables', 'mazes', 'screen-free', 'pacing', 'answer keys'],
+    featured: false,
+    publishedAt: PUBLISHED_ON,
+    updatedAt: PUBLISHED_ON,
+    seo: {
+      title: 'Mazes for a quiet evening: route choice, pacing and answer keys | NoCharge Guides',
+      description: 'How to choose a paper maze, pace the trace without a race, mark dead ends, and reveal the answer key only when it helps. Practical and year-round.',
+    },
+    relatedSlugs: ['mazes-sleigh-bell-route', 'mazes-candy-cane-lane-maze', 'garden-path-maze', 'paper-puzzles-without-a-screen', 'printing-browser-sheets-on-letter-and-a4'],
+    sections: [
+      {
+        heading: 'Choose a route before you choose a maze',
+        paragraphs: [
+          'A maze is a route problem drawn as a picture. Before you hand a sheet to anyone, decide what the trace is meant to practice: patience with dead ends, careful counting of turns, or the calm pleasure of finding a way through a tight space. Those goals point to different sheets. A small garden layout with a short route suits a first attempt, while a longer lane with several branches gives a more demanding trace for someone who already enjoys following paths with a pencil.',
+          'The NoCharge maze pages state a start and a finish, and their rules ask you to move one adjoining corridor cell at a time while staying inside the outer wall. Read those rules aloud before starting. Most frustration in a maze comes from a misunderstanding about where the route may go, not from the difficulty of the route itself. A solver who knows that the start is on one edge and the goal is on the opposite edge can plan a sweep instead of wandering.',
+          'For a mixed group, offer two sheets of different length. Let the first finisher choose the second route, and avoid putting the longest maze in front of the person who is least certain about the task. Choice lowers pressure and makes the activity feel like an invitation rather than a test.',
+        ],
+      },
+      {
+        heading: 'Pace the trace, not the clock',
+        paragraphs: [
+          'A maze rewards steady, unhurried attention. Trace one corridor at a time with a pencil tip, and resist the urge to scan the whole page and jump straight to the goal. Jumping feels efficient, but it often skips the dead ends that would have taught the solver something about the shape of the layout. Slow tracing also makes it easier to notice when a corridor that looked open actually closes at a wall.',
+          'Use short intervals if the group needs structure. Two or three minutes of tracing followed by a pause to compare progress keeps attention on the page without turning the puzzle into a race. Call the pause a checkpoint, not a finish line, so nobody feels that a slower trace has lost. If someone finishes early, ask them to explain one dead end they avoided rather than starting a new maze at once.',
+          'Avoid scoring moves or announcing times unless everyone has agreed in advance that the activity is a timed challenge. Many mazes have a single valid route, and counting its corridor moves can be a worthwhile arithmetic task, but counting is not the same as racing. Keep the conversation on strategy: which turn surprised you, where the route first doubled back, and how a careful solver might recognize a closed branch earlier next time.',
+        ],
+      },
+      {
+        heading: 'Mark dead ends without erasing the lesson',
+        paragraphs: [
+          'Two kinds of marks keep a maze readable. A light tick at the mouth of a dead end tells you not to return there. A continuous pencil line shows the route you believe in. Keep the tick and the line in different strengths so a later reader can tell a discarded branch from the final path. Erasing a dead end completely removes the evidence of the thinking that found the correct corridor.',
+          'When a solver backtracks, encourage them to stop at the junction, look once more, and choose a new branch on purpose. Backtracking is part of the skill, not a failure of it. A maze that has been traced several times can become hard to read, so consider a fresh copy for a second attempt rather than darkening the first one.',
+          'Pencil is usually enough. Ink can suit a teacher’s checking copy, but a learner’s working sheet should stay erasable. Avoid thick highlighters on thin printed walls, because they can hide the corridor edges and make the route harder to follow.',
+        ],
+      },
+      {
+        heading: 'Open the answer key at the right moment',
+        paragraphs: [
+          'The answer key is a check, not the start of the lesson. Decide in advance when it will be revealed: after a complete attempt, after a fixed amount of time, or when a solver asks for help in writing. Keep the answer page separate from the learner copy so that a glance at the next page does not replace the trace. On NoCharge maze pages the key stays hidden unless you choose to show it, and it appears as its own section.',
+          'A printed key usually shows one valid route. A maze can admit more than one solution when a layout has alternative corridors, so treat a different route as a discussion point rather than an automatic mistake. Ask the solver to walk their path, check each step against the walls, and find the first point where it stops being legal. That check teaches more than comparing two drawings by eye.',
+          'If a solver is stuck, a useful hint names a region rather than a path. Suggest starting from the goal and working backward, or ask which side of the page has fewer open corridors. Reveal the key only if the hint did not help and the solver agrees that seeing the route would be useful.',
+        ],
+      },
+      {
+        heading: 'Adjust the sheet for younger and older solvers',
+        paragraphs: [
+          'Younger solvers benefit from larger mazes with fewer branches, a clear start marker, and a companion who can point out when a pencil line has crossed a wall. Older solvers can take on a longer lane and then explain their strategy. The same sheet can serve both, depending on how you frame the task and how much help you offer at the start.',
+          'Maze tasks combine spatial reasoning, careful reading of rules, and steady hand control. If handwriting or fine motor control is hard, let the solver trace with a thicker pencil, a fingertip on a laminated copy, or a spoken route description. A digital alternative can also suit some learners, as long as the paper version remains available for people who prefer it.',
+          'Discussion questions extend a maze beyond the trace. Ask which dead end looked most tempting, what made it appealing, and how the solver would explain the route to someone who has not seen the page. These prompts turn a short puzzle into a few minutes of structured talk without requiring a score.',
+        ],
+      },
+      {
+        heading: 'End a session on a good note',
+        paragraphs: [
+          'A maze session ends best when the solver can name one thing they did well, even if the route took longer than expected. Ask which corridor was the most useful dead end, or which mark on the page best shows their thinking. Those answers keep attention on the process and make the next sheet feel like a continuation rather than a second chance.',
+          'If someone leaves a maze unfinished, that is a reasonable outcome. Put the sheet aside, note where the route stopped making sense, and offer a shorter layout next time. A gentle close, with no comparison to other solvers, leaves the activity open for a return visit on another quiet evening.',
+        ],
+      },
+      {
+        heading: 'Print the set and keep it organized',
+        paragraphs: [
+          'Use the browser print guide to choose US Letter or A4 and preview the page before printing. Mazes depend on thin walls and open corridors, so check that no wall is cut by the margin and that the start and finish labels are visible. One test copy catches most problems before you print a full set.',
+          'Keep the answer pages in a separate folder or behind the learner copies. Label each sheet with its route name so the group can choose quickly. If a set will be reused, store completed copies carefully, and consider printing fresh blanks for each session rather than sharing a single marked copy.',
+        ],
+        links: [
+          { label: 'Browse the winter and holiday sheets', path: '/printables/holiday/' },
+          { label: 'Try the Sleigh Bell Route maze', path: '/printables/mazes-sleigh-bell-route/' },
+          { label: 'Try the Candy Cane Lane maze', path: '/printables/mazes-candy-cane-lane-maze/' },
+          { label: 'Try the Garden Path mini maze', path: '/printables/garden-path-maze/' },
+          { label: 'Print browser sheets on Letter or A4', path: '/guides/printing-browser-sheets-on-letter-and-a4/' },
+        ],
+      },
+    ],
+  },
+  {
+    id: 'guide-mini-sudoku-kids-classrooms',
+    slug: 'mini-4x4-sudoku-with-kids-and-classrooms',
+    status: 'published',
+    title: '4×4 mini Sudoku with kids or a classroom: running a set, clues, and checking',
+    summary: 'How to run a set of four-by-four Sudoku sheets with children or a class: the purpose of the set, starting clues, erasable pencil notes, checking against the key, and when a helper tool fits.',
+    section: 'guides',
+    kind: 'guide',
+    category: 'Printable guides',
+    tags: ['printables', 'sudoku', 'classroom', 'pencil notes', 'answer keys'],
+    featured: false,
+    publishedAt: PUBLISHED_ON,
+    updatedAt: PUBLISHED_ON,
+    seo: {
+      title: '4×4 mini Sudoku with kids or a classroom | NoCharge Guides',
+      description: 'Run a set of 4×4 Sudoku sheets with children or a class: rules, starting clues, erasable pencil notes, answer-key checks, and when a sudoku helper fits.',
+    },
+    relatedSlugs: ['snowflake-4x4-sudoku', 'gingerbread-4x4-sudoku', 'ornament-4x4-sudoku', 'candlelight-4x4-sudoku', 'mini-4x4-sudoku', 'sudoku-helper', 'paper-puzzles-without-a-screen'],
+    sections: [
+      {
+        heading: 'Decide what the set is for',
+        paragraphs: [
+          'A set of four-by-four Sudoku sheets works well as a short warm-up, a practice station, or a first encounter with logic on paper. Before printing, decide which purpose you are serving. A warm-up needs one sheet and a few minutes. A station needs enough copies for rotation and a clear place to record finished work. A first encounter needs time to explain the rules slowly, with an adult or a confident classmate nearby.',
+          'The four-by-four layout is a good starting size. Each row, column, and two-by-two box must contain the digits one through four exactly once. Because there are only four digits, a learner can check a unit quickly, which makes it easier to see when a mistake has been made. The smaller grid also means that a single wrong entry shows up sooner than it would on a larger board.',
+        ],
+      },
+      {
+        heading: 'Introduce the rules with an idea, not a finished grid',
+        paragraphs: [
+          'Begin by reading one row aloud and asking which digits are already present. Then point to a box and ask which digits it still needs. This pair of questions introduces the three rules at once without requiring anyone to solve a full sheet. Keep the explanation short and concrete, and let the learner touch or point to the cells while you talk.',
+          'Avoid starting with a complete example that shows every answer. A finished grid can be useful at the end for checking, but in the first lesson it removes the reasoning the learner needs to practice. Describe a deduction in words instead: a row with three digits already filled leaves only one candidate for its last cell, and that single fact often unlocks a neighboring box.',
+        ],
+      },
+      {
+        heading: 'Starting clues and where to look first',
+        paragraphs: [
+          'The four-by-four sheets in this set give seven or eight starting digits. A learner should first scan for the unit with the most clues, because it has the fewest blank cells and the fewest possible entries. That region is often the least risky place to begin, since a deduction there depends on the most information on the page.',
+          'Ask the learner to say which unit they chose and why. A good answer names the count of clues and the digits present, not only a preference. This habit prevents guessing and builds the vocabulary of row, column, and box that the rest of the set requires.',
+          'When a sheet seems stuck, move to a different unit and return later. Sudoku often becomes easier after one cell is filled, because the new digit removes candidates from its row, column, and box at the same time. Encourage the learner to notice that effect rather than treating every blank cell as a separate problem.',
+        ],
+      },
+      {
+        heading: 'Use pencil notes that can be erased',
+        paragraphs: [
+          'Candidate notes are small pencil digits written in a blank cell to show what it could still hold. Keep them tiny, in one corner of the cell, so that a confirmed digit can be written in the centre without confusion. A learner who uses notes is recording reasoning rather than guessing, and the notes make it easier for a teacher to see where the thinking went wrong.',
+          'When a digit is confirmed, erase the matching candidates from the other cells in the same row, column, and box. This step is the most common source of errors, so model it slowly at least once. Erasable pencil matters here, because a pen discourages the revisions that good solving depends on.',
+          'Notes are optional, and some learners prefer to solve without them. Offer both approaches. A learner who solves cleanly in their head should not be forced to fill the margin, and a learner who needs notes should not be told that their method is a weakness.',
+        ],
+      },
+      {
+        heading: 'Check the answer key without losing the lesson',
+        paragraphs: [
+          'The answer key is designed for checking after an attempt. Decide in advance whether it is revealed at the end of the sheet, at a fixed time, or on request. Keep it on a separate page so the learner can compare their grid without seeing the whole solution while the sheet is still in progress.',
+          'When a digit disagrees with the key, do not simply correct it. Return to its row, column, and box and look for the first contradiction. That contradiction marks the place where the reasoning went wrong. Asking for that point teaches more than a corrected grid, and it keeps the learner in charge of the solution.',
+          'Treat the answer key as one valid completion. The four-by-four sheets have a unique solution, but a learner’s working may take a different order of deductions. Praise a clear route, even when the final digit appears in a different cell first.',
+        ],
+      },
+      {
+        heading: 'When a sudoku helper fits, and when it does not',
+        paragraphs: [
+          'The NoCharge Sudoku Pencil-Mark Helper accepts 6×6 and 9×9 grids, with two-by-three and three-by-three boxes. It does not take the four-by-four sheets in this guide, so do not enter a 4×4 grid into it. For six-by-six printable sheets, the helper can show the candidates excluded from one selected cell, which is useful when a learner wants to see what a note would rule out before committing to it.',
+          'Use the helper as an explanation tool rather than an answer machine. Its status lists the digits excluded from a cell’s row, column, and box, and that list can prompt a conversation about why a candidate was ruled out. Its optional reveal is labeled as a spoiler, so keep it off during a learning session unless the goal is to inspect a completed grid.',
+          'For the four-by-four sheets, the paper answer key, a pencil, and a short conversation are enough. Save the helper for larger grids, once a learner knows the rules and wants to check candidate notes more carefully.',
+        ],
+      },
+      {
+        heading: 'A short classroom routine',
+        paragraphs: [
+          'A repeatable routine keeps a set calm and predictable. Use the same five steps for every sheet, so the group spends its energy on the logic rather than on the procedure. The routine works equally well for two children at a kitchen table and for a classroom station with several rotations.',
+        ],
+        steps: [
+          'Read the rules aloud and name one row, column, and box together.',
+          'Choose a sheet and identify the unit with the most starting digits.',
+          'Write small candidate notes only where they help.',
+          'Erase matching candidates after each confirmed digit.',
+          'Compare with the answer key, then discuss the first contradiction if one appears.',
+        ],
+        links: [
+          { label: 'Print the Snowflake 4×4 Sudoku', path: '/printables/snowflake-4x4-sudoku/' },
+          { label: 'Print the Gingerbread 4×4 Sudoku', path: '/printables/gingerbread-4x4-sudoku/' },
+          { label: 'Print the Ornament 4×4 Sudoku', path: '/printables/ornament-4x4-sudoku/' },
+          { label: 'Print the Candlelight 4×4 Sudoku', path: '/printables/candlelight-4x4-sudoku/' },
+          { label: 'Print the Pocket 4×4 Mini Sudoku', path: '/printables/mini-4x4-sudoku/' },
+          { label: 'Open the Sudoku Pencil-Mark Helper (6×6 and 9×9)', path: '/tools/sudoku-helper/' },
+          { label: 'Browse the winter and holiday sheets', path: '/printables/holiday/' },
+        ],
+      },
+    ],
+  },
 ];
