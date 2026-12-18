@@ -34,6 +34,11 @@ const HOLIDAY_COLLECTION_SLUGS = [
   'mazes-chimney-tunnel-maze',
   'mazes-stocking-stuffer-maze',
   'mazes-mistletoe-corner-route',
+  /* Christmas-themed sudoku sheets (planned P01-11 to P01-14). */
+  'snowflake-4x4-sudoku',
+  'gingerbread-4x4-sudoku',
+  'ornament-4x4-sudoku',
+  'candlelight-4x4-sudoku',
 ] as const;
 
 export function getHolidayCollectionEntries(): readonly PublishedPrintableItem[] {

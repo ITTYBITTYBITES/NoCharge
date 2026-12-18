@@ -179,7 +179,7 @@ const { getHolidayCollectionEntries } = await import('../src/content/holidayColl
   }
 });
 const curated = getHolidayCollectionEntries();
-assert.equal(curated.length, 22, 'twenty-two published sheets are curated for December (twelve existing plus ten Christmas mazes)');
+assert.equal(curated.length, 26, 'twenty-six published sheets are curated for December (twelve existing, ten Christmas mazes, and four Christmas sudoku sheets)');
 for (const entry of curated) {
   const route = `/printables/${entry.slug}/`;
   assert.ok(collection.includes(`href="${route}"`), `the collection lists ${route}`);

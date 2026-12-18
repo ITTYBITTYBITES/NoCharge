@@ -160,7 +160,7 @@
       "keywordHypothesis": "free printable sudoku",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "P01-01",
@@ -284,51 +284,51 @@
         },
         {
           "id": "P01-11",
-          "title": "Sudoku: First 4x4 row completion",
-          "slug": "sudoku-first-4x4-row-completion",
-          "canonicalPath": "/printables/sudoku-first-4x4-row-completion/",
+          "title": "Snowflake 4×4 Sudoku",
+          "slug": "snowflake-4x4-sudoku",
+          "canonicalPath": "/printables/snowflake-4x4-sudoku/",
           "action": "create-original",
-          "brief": "First 4x4 row completion",
+          "brief": "Winter snowflake 4x4 Sudoku: fill each row, column, and box with 1–4 once.",
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-12",
-          "title": "Sudoku: 4x4 box-first deductions",
-          "slug": "sudoku-4x4-box-first-deductions",
-          "canonicalPath": "/printables/sudoku-4x4-box-first-deductions/",
+          "title": "Gingerbread 4×4 Sudoku",
+          "slug": "gingerbread-4x4-sudoku",
+          "canonicalPath": "/printables/gingerbread-4x4-sudoku/",
           "action": "create-original",
-          "brief": "4x4 box-first deductions",
+          "brief": "Gingerbread 4x4 Sudoku: a holiday box-first pencil puzzle with seven starting digits.",
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-13",
-          "title": "Sudoku: 4x4 column-first deductions",
-          "slug": "sudoku-4x4-column-first-deductions",
-          "canonicalPath": "/printables/sudoku-4x4-column-first-deductions/",
+          "title": "Ornament 4×4 Sudoku",
+          "slug": "ornament-4x4-sudoku",
+          "canonicalPath": "/printables/ornament-4x4-sudoku/",
           "action": "create-original",
-          "brief": "4x4 column-first deductions",
+          "brief": "Ornament 4x4 Sudoku: a holiday column-first pencil puzzle with eight starting digits.",
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-14",
-          "title": "Sudoku: 4x4 paired missing digits",
-          "slug": "sudoku-4x4-paired-missing-digits",
-          "canonicalPath": "/printables/sudoku-4x4-paired-missing-digits/",
+          "title": "Candlelight 4×4 Sudoku",
+          "slug": "candlelight-4x4-sudoku",
+          "canonicalPath": "/printables/candlelight-4x4-sudoku/",
           "action": "create-original",
-          "brief": "4x4 paired missing digits",
+          "brief": "Candlelight 4x4 Sudoku: a holiday paired-digit pencil puzzle with seven starting digits.",
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-15",
@@ -16916,6 +16916,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 314,
-  "remainingNewActivities": 834
+  "implementedNewActivities": 318,
+  "remainingNewActivities": 830
 }

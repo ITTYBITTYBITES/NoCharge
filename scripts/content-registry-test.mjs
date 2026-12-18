@@ -235,7 +235,7 @@ try {
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 851, 'sitemap retains existing routes and adds the winter printable collection and the ten Christmas mazes');
+  assert.equal(sitemapPaths.length, 855, 'sitemap retains existing routes and adds the winter printable collection, the ten Christmas mazes, and four Christmas sudoku sheets');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
@@ -736,8 +736,8 @@ try {
   const printableDiscovery = await vite.ssrLoadModule('/src/content/printableDiscovery.ts');
   const printableCategories = printableDiscovery.getPrintableCategories();
   const printableEntries = registry.getPublishedBySection('printables');
-  assert.equal(printableEntries.length, 377, 'Existing sheets retained alongside 74 starter, 20 logic-grid, and 29 maze additions');
-  const expectedPrintableCounts = { 'Art & Design': 22, 'Learning & Practice': 200, 'Planning & Logs': 28, 'Puzzles & Logic': 73, 'Tabletop & Game Night': 22, 'Words & Language': 32 };
+  assert.equal(printableEntries.length, 381, 'Existing sheets retained alongside 74 starter, 20 logic-grid, 29 maze, and 4 Christmas sudoku additions');
+  const expectedPrintableCounts = { 'Art & Design': 22, 'Learning & Practice': 200, 'Planning & Logs': 28, 'Puzzles & Logic': 77, 'Tabletop & Game Night': 22, 'Words & Language': 32 };
   for (const category of printableCategories) assert.equal(category.entries.length, expectedPrintableCounts[category.name], `${category.name} matches the published printable inventory`);
   const printablesHubHtml = htmlEntities(prerenderedHtml.get('/printables/'));
   assert.equal(printableCategories.length, 6, 'six published category routes are derived from the printable registry');
