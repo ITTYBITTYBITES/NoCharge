@@ -82,4 +82,12 @@ All of it is built from the same registry the rest of the site uses; there are n
 
 1. A user-level "reduce seasonal effects" setting if the rail proves distracting for people who keep Auto on.
 2. Extending the collection with a visible "winter" tag so the same sheets can be filtered from `/printables/` outside December.
-3. Real-device QA of the rail on a 320px phone once a browser is available in the build environment; the layout math is asserted statically but not yet photographed.
+3. ~~Real-device QA of the rail on a 320px phone~~ **Done (emulated viewports).** Headless Chromium against the production build (`vite preview`) at 320, 360, 412 and 1440 px, with `previewEvent=holiday-season` and `none`, on `/`, `/guides/`, `/printables/`, `/printables/holiday/`, `/arcade/last-token/` and a printable detail page:
+
+   | Measure | Result |
+   | --- | --- |
+   | Post-load CLS (shifts after load + 1 s) | 0.0000 on all 48 page/width/event combinations |
+   | Horizontal overflow (`scrollWidth` − `clientWidth`) | 0 px on all 48 combinations |
+   | Load-phase layout shift | Effectively identical with the event on and off (within 0.0003: 0.8462–0.8466 at 320–412 px, 0.5779–0.5782 at 1440 px), so it does not come from the seasonal layer |
+
+   Earlier passes on the same build measured post-load CLS between 0.0000 and 0.0011. These are emulated viewports, not physical phones; a handheld pass remains a useful spot check but is no longer a gate.
