@@ -82,12 +82,14 @@ All of it is built from the same registry the rest of the site uses; there are n
 
 1. A user-level "reduce seasonal effects" setting if the rail proves distracting for people who keep Auto on.
 2. Extending the collection with a visible "winter" tag so the same sheets can be filtered from `/printables/` outside December.
-3. ~~Real-device QA of the rail on a 320px phone~~ **Done (emulated viewports).** Headless Chromium against the production build (`vite preview`) at 320, 360, 412 and 1440 px, with `previewEvent=holiday-season` and `none`, on `/`, `/guides/`, `/printables/`, `/printables/holiday/`, `/arcade/last-token/` and a printable detail page:
+3. ~~Real-device QA of the rail on a 320px phone~~ **Done (emulated viewports).** Headless Chromium against the prerendered production build (`npm run build`, served by `vite preview`) at 320, 360, 412 and 1440 px, with `previewEvent=holiday-season` and `none`, on `/`, `/guides/`, `/printables/`, `/printables/holiday/`, `/arcade/last-token/` and a printable detail page:
 
    | Measure | Result |
    | --- | --- |
-   | Post-load CLS (shifts after load + 1 s) | 0.0000 on all 48 page/width/event combinations |
+   | Layout shift over the whole load (48 page/width/event combinations) | ≤ 0.0007 at every width; 0.0000 at 320 and 412 px |
+   | Post-load CLS (shifts after load + 1 s) | ≤ 0.0006 |
    | Horizontal overflow (`scrollWidth` − `clientWidth`) | 0 px on all 48 combinations |
-   | Load-phase layout shift | Effectively identical with the event on and off (within 0.0003: 0.8462–0.8466 at 320–412 px, 0.5779–0.5782 at 1440 px), so it does not come from the seasonal layer |
 
-   Earlier passes on the same build measured post-load CLS between 0.0000 and 0.0011. These are emulated viewports, not physical phones; a handheld pass remains a useful spot check but is no longer a gate.
+   The only shifts above 0.0002 are a ~15px nudge of the header actions at 1440 px, which also occurs with the event off. A holiday-on pass at 1440 px measures about 0.0002 above the event-off pass. These are emulated viewports, not physical phones; a handheld pass remains a useful spot check but is no longer a gate.
+
+   An earlier draft of this note reported a load-phase shift of about 0.85 (mobile) and 0.58 (desktop). That came from a build without prerendering, where the homepage mounted client-side and its footer collapsed about a second after load. The production build prerenders every route, so it does not occur there.
