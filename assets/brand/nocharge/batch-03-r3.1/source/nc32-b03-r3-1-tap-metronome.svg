@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="nc32-b03-title nc32-b03-desc">
+  <title id="nc32-b03-title">Tap Tempo &amp; Subdivision Metronome tool icon</title>
+  <desc id="nc32-b03-desc">A metronome body with an accent pendulum. Transparent 24 by 24 vector; neutral details inherit currentColor and the accent uses --nocharge-icon-accent, matching the adaptive NoCharge R3.1 section-icon treatment.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20.5 10.6 4h2.8L15 20.5z"/><path d="M12 16 15.1 8" stroke="var(--nocharge-icon-accent, #0f7d47)"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/><path d="M7 20.5h10"/></g>
+</svg>

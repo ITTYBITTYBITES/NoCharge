@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="nc27-b03-title nc27-b03-desc">
+  <title id="nc27-b03-title">Keyboard Focus Order Demo tool icon</title>
+  <desc id="nc27-b03-desc">A dashed visit path between two points with an accent focus ring. Transparent 24 by 24 vector; neutral details inherit currentColor and the accent uses --nocharge-icon-accent, matching the adaptive NoCharge R3.1 section-icon treatment.</desc>
+  <g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 17.5C9 9 15 16 18.5 6.5" stroke-dasharray="2 2.2"/><rect x="8.5" y="8.5" width="7" height="7" rx="2" stroke="var(--nocharge-icon-accent, #0f7d47)"/><circle cx="5.5" cy="17.5" r="1.8" fill="currentColor" stroke="none"/><circle cx="18.5" cy="6.5" r="1.8" fill="currentColor" stroke="none"/></g>
+</svg>
