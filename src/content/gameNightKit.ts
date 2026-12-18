@@ -21,6 +21,7 @@ export const gameNightKit: GuideArticle = {
         { label: 'Print a four-player bracket', path: '/printables/tournament-brackets-four-player-single-elimination/' },
         { label: 'Print an eight-player bracket', path: '/printables/tournament-brackets-eight-player-single-elimination/' },
         { label: 'Print the Game Night Scorecard', path: '/printables/game-night-scorecard/' },
+        { label: 'Browse winter game-night sheets', path: '/printables/holiday/' },
         { label: 'Print Dots & Boxes', path: '/printables/dots-and-boxes-pass-and-play/' },
         { label: 'Print an alignment board', path: '/printables/ultimate-tic-tac-toe-board/' },
         { label: 'Print a letter-guessing sheet', path: '/printables/two-player-hangman/' },
