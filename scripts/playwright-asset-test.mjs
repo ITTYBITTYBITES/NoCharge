@@ -285,7 +285,7 @@ try {
   assert.deepEqual(pageErrors, [], 'adaptive icon checks have no uncaught browser errors');
   assert.deepEqual(consoleErrors, [], 'adaptive icon checks have no browser console errors');
   assert.deepEqual(failedRequests, [], 'adaptive icons make no failed or deferred image requests');
-  assert.equal(routeChecks, 24 * events.length + 24, `twelve mapped icon targets pass both themes and all ${events.length} palettes on mobile, plus desktop checks in both themes`);
+  assert.equal(routeChecks, surfaces.length * 2 * (events.length + 1), `all ${surfaces.length} mapped icon targets pass both themes and all ${events.length} palettes on mobile, plus desktop checks in both themes`);
   assert.equal(fallbackChecks, 4, 'both unmapped section headings reuse homepage destination badges in both themes');
   console.log(`Adaptive asset Playwright checks passed (${routeChecks} mapped-icon route/theme/palette/viewport checks, ${contrastChecks} contrast comparisons, ${fallbackChecks} destination badges; zero page, console, or request errors).`);
 } finally {
