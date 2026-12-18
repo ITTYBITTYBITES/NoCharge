@@ -39,6 +39,18 @@ export const printableEntries: readonly PrintableItem[] = [
     orientation: 'portrait',
     answerKeyAvailable: true,
     instructions: 'Fill each row, column, and two-by-three box with the digits 1 through 6 exactly once. Use the optional answer key only after you have finished or want to check your work.',
+    sheetData: {
+      prompts: ['Every row, column, and outlined two-by-three box uses 1–6 once each.', 'Start with any row, column, or box that has the fewest empty cells.'],
+      grid: [
+        ['1', '', '3', '', '', '6'],
+        ['', '5', '', '1', '', '3'],
+        ['2', '', '', '5', '6', ''],
+        ['', '6', '1', '', '3', ''],
+        ['3', '4', '', '6', '', '2'],
+        ['6', '', '2', '', '4', '5'],
+      ],
+      answers: ['1 2 3 4 5 6 / 4 5 6 1 2 3 / 2 3 4 5 6 1 / 5 6 1 2 3 4 / 3 4 5 6 1 2 / 6 1 2 3 4 5'],
+    },
   },
   {
     id: 'printable-flower-garden-nonogram',
@@ -87,6 +99,16 @@ export const printableEntries: readonly PrintableItem[] = [
     orientation: 'portrait',
     answerKeyAvailable: true,
     instructions: 'Place the digits 1 through 4 so that each row, column, and two-by-two box contains each digit exactly once. The seven starting clues are enough for one complete solution; keep the answer key closed until you want to check.',
+    sheetData: {
+      prompts: ['Place 1 through 4 so each row, column, and two-by-two box has every digit once.', 'Use pencil notes freely; check the answer key only after you finish.'],
+      grid: [
+        ['1', '2', '', ''],
+        ['3', '4', '', ''],
+        ['', '', '4', '3'],
+        ['', '', '2', ''],
+      ],
+      answers: ['1 2 3 4 / 3 4 1 2 / 2 1 4 3 / 4 3 2 1'],
+    },
   },
   {
     id: 'printable-garden-path-maze',

@@ -883,6 +883,29 @@ function collectPublicText(entry: CatalogEntry): string[] {
   return text.filter((value): value is string => typeof value === 'string');
 }
 
+/** Sudoku printables must ship a complete, valid answer key whose digits match every given. */
+export function sudokuPuzzleIssue(printable: PrintableItem): string | undefined {
+  const grid = printable.sheetData?.grid;
+  const answers = printable.sheetData?.answers;
+  if (!grid || !answers?.length) return 'sudoku printables require an authored grid and answer key.';
+  const size = grid.length;
+  const [boxRows, boxCols] = size === 4 ? [2, 2] : size === 6 ? [2, 3] : [0, 0];
+  if (!boxRows) return 'sudoku grids must be 4×4 or 6×6.';
+  if (grid.some(row => row.length !== size)) return 'sudoku grids must be square.';
+  const solution = answers.join(' / ').split(' / ').map(row => row.trim().split(/\s+/));
+  const digits = Array.from({ length: size }, (_, i) => String(i + 1)).join();
+  const isFull = (cells: string[]) => cells.length === size && [...cells].sort().join() === digits;
+  if (solution.length !== size || solution.some(row => !isFull(row))) return 'sudoku answer key must be a complete grid of digits 1 to N.';
+  const columns = Array.from({ length: size }, (_, c) => solution.map(row => row[c]));
+  if (columns.some(column => !isFull(column))) return 'sudoku answer key columns must each contain every digit once.';
+  for (let r = 0; r < size; r += boxRows) for (let c = 0; c < size; c += boxCols) {
+    const box = solution.slice(r, r + boxRows).flatMap(row => row.slice(c, c + boxCols));
+    if (!isFull(box)) return 'sudoku answer key boxes must each contain every digit once.';
+  }
+  if (grid.some((row, r) => row.some((value, c) => value !== '' && value !== solution[r][c]))) return 'sudoku givens must match the answer key.';
+  return undefined;
+}
+
 function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
   const issues: RegistryIssue[] = [];
   const candidate = entry !== null && typeof entry === 'object'
@@ -1175,6 +1198,10 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
       if (printable.orientation !== 'portrait') issue('invalid-content', 'published printables require a supported portrait layout.');
       if (printable.sheetType === 'worksheet' && !printable.sheetData) issue('invalid-content', 'worksheets require authored data.');
       if (printable.leafId !== undefined && !plannedPrintableLeaves.some(leaf => leaf.id === printable.leafId)) issue('invalid-content', 'unknown published printable leaf ID.');
+      if (printable.sheetType === 'sudoku' || printable.sheetType === 'mini-sudoku') {
+        const puzzleIssue = sudokuPuzzleIssue(printable);
+        if (puzzleIssue) issue('invalid-content', puzzleIssue);
+      }
       if (printable.sheetData) {
         const { prompts, grid, answers, passage, example, responseLines, vocabulary, clockModel, fractionModel, logicGroups, activity } = printable.sheetData;
         if (activity !== undefined && !isPaperActivity(activity)) issue('invalid-content', 'invalid authored paper activity layout.');

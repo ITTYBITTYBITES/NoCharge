@@ -13,22 +13,6 @@ import { gardenPathMazeRows as mazeRows, gardenPathMazeSolutionPath as mazeSolut
 import { foldAsciiCase } from '../lib/localePinning';
 import type { PrintableItem, PrintablePaperSize, PublishedPrintableItem } from '../content/schemas';
 
-const sudoku6 = [
-  ['1', '', '3', '', '', '6'],
-  ['', '5', '', '1', '', '3'],
-  ['2', '', '', '5', '6', ''],
-  ['', '6', '1', '', '3', ''],
-  ['3', '4', '', '6', '', '2'],
-  ['6', '', '2', '', '4', '5'],
-] as const;
-const sudoku6Solution = [
-  ['1', '2', '3', '4', '5', '6'],
-  ['4', '5', '6', '1', '2', '3'],
-  ['2', '3', '4', '5', '6', '1'],
-  ['5', '6', '1', '2', '3', '4'],
-  ['3', '4', '5', '6', '1', '2'],
-  ['6', '1', '2', '3', '4', '5'],
-] as const;
 const nonogramRows = ['01010', '01110', '11111', '01110', '00100'] as const;
 const wordSearchRows = [
   'STARBSJA',
@@ -42,18 +26,6 @@ const wordSearchRows = [
 ] as const;
 const wordSearchWords = ['STAR', 'MOON', 'ORBIT', 'COMET'] as const;
 const multiplicationProblems = [[7, 8], [6, 9], [12, 4], [8, 8], [9, 7], [11, 5], [6, 12], [3, 9], [4, 8], [7, 6], [12, 7], [9, 9]] as const;
-const miniSudoku = [
-  ['1', '2', '', ''],
-  ['3', '4', '', ''],
-  ['', '', '4', '3'],
-  ['', '', '2', ''],
-] as const;
-const miniSudokuSolution = [
-  ['1', '2', '3', '4'],
-  ['3', '4', '1', '2'],
-  ['2', '1', '4', '3'],
-  ['4', '3', '2', '1'],
-] as const;
 const pixelSailRows = [
   '11111111',
   '11141111',
@@ -86,38 +58,6 @@ function answerGrid(rows: readonly (readonly string[])[], label: string) {
         ))}</tbody>
       </table>
     </div>
-  );
-}
-
-function SudokuSheet({ showAnswerKey }: { showAnswerKey: boolean }) {
-  return (
-    <>
-      <section className="printable-activity" aria-labelledby="sudoku-puzzle-title">
-        <h3 id="sudoku-puzzle-title">Fill the six-by-six grid</h3>
-        <p>Every row, column, and outlined two-by-three box uses 1–6 once each.</p>
-        <div className="printable-answer-grid-wrap">
-          <table className="printable-grid printable-sudoku-grid" role="grid" aria-label="Moonlit 6 by 6 Sudoku puzzle">
-            <tbody>{sudoku6.map((row, rowIndex) => (
-              <tr key={rowIndex}>{row.map((value, columnIndex) => (
-                <td
-                  key={columnIndex}
-                  className={`${columnIndex === 2 ? 'is-box-right ' : ''}${rowIndex === 1 || rowIndex === 3 ? 'is-box-bottom' : ''}`.trim()}
-                  aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}${value ? `, given ${value}` : ', blank'}`}
-                >
-                  {value || <span className="printable-write-in-space" aria-hidden="true" />}
-                </td>
-              ))}</tr>
-            ))}</tbody>
-          </table>
-        </div>
-        <p className="printable-small-note">Pencil marks are welcome. Start with any row, column, or box that has the fewest empty cells.</p>
-      </section>
-      <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-labelledby="sudoku-answer-title">
-        <h3 id="sudoku-answer-title">Answer key</h3>
-        <p>Check each row, column, and two-by-three box against the completed grid.</p>
-        {answerGrid(sudoku6Solution, 'Completed 6 by 6 Sudoku answer key')}
-      </section>
-    </>
   );
 }
 
@@ -274,38 +214,6 @@ function ReadingLogSheet() {
       <div className="printable-reading-reflection"><strong>At the end of the week</strong><p>What would you like to remember, ask, or read next?</p><span className="printable-writing-line" aria-label="Reflection line one" /><span className="printable-writing-line" aria-label="Reflection line two" /></div>
       <p className="printable-small-note">Use this page in whatever way works for you; it is a personal reminder, not a graded record.</p>
     </section>
-  );
-}
-
-function MiniSudokuSheet({ showAnswerKey }: { showAnswerKey: boolean }) {
-  return (
-    <>
-      <section className="printable-activity" aria-labelledby="mini-sudoku-title">
-        <h3 id="mini-sudoku-title">Fill the four-by-four grid</h3>
-        <p>Each row, column, and outlined two-by-two box uses 1–4 once each.</p>
-        <div className="printable-answer-grid-wrap">
-          <table className="printable-grid printable-mini-sudoku-grid" aria-label="Pocket 4 by 4 mini Sudoku puzzle">
-            <tbody>{miniSudoku.map((row, rowIndex) => (
-              <tr key={rowIndex}>{row.map((value, columnIndex) => (
-                <td
-                  key={columnIndex}
-                  className={`${columnIndex === 1 ? 'is-mini-box-right ' : ''}${rowIndex === 1 ? 'is-mini-box-bottom' : ''}`.trim()}
-                  aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}${value ? `, given ${value}` : ', blank'}`}
-                >
-                  {value || <span className="printable-write-in-space" aria-hidden="true" />}
-                </td>
-              ))}</tr>
-            ))}</tbody>
-          </table>
-        </div>
-        <p className="printable-small-note">Write small candidate notes lightly, then erase them when a digit is certain.</p>
-      </section>
-      <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-labelledby="mini-sudoku-answer-title">
-        <h3 id="mini-sudoku-answer-title">Mini Sudoku answer key</h3>
-        <p>Compare the finished grid one row, column, and two-by-two box at a time.</p>
-        {answerGrid(miniSudokuSolution, 'Completed 4 by 4 mini Sudoku answer key')}
-      </section>
-    </>
   );
 }
 
@@ -617,7 +525,21 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
           {Array.from({ length: fractionModel.denominator }, (_, i) => <rect key={i} x={5 + i * 350 / fractionModel.denominator} y="5" width={350 / fractionModel.denominator} height="50" fill={i < fractionModel.numerator ? '#555' : 'white'} stroke="black" strokeWidth="2" />)}
         </svg><figcaption>{fractionModel.explanation}</figcaption></figure>}
         {clockModel && <PrintableClockModel {...clockModel} />}
-        {grid && <div className={entry.sheetType === 'mini-sudoku' ? 'printable-authored-sudoku' : undefined}>{answerGrid(grid, `${entry.title} working grid`)}</div>}
+        {grid && (entry.sheetType === 'sudoku'
+          ? <div className="printable-answer-grid-wrap"><table className="printable-grid printable-sudoku-grid" role="grid" aria-label={`${entry.title} puzzle`}>
+            <tbody>{grid.map((row, rowIndex) => (
+              <tr key={rowIndex}>{row.map((value, columnIndex) => (
+                <td
+                  key={columnIndex}
+                  className={`${columnIndex % 3 === 2 ? 'is-box-right ' : ''}${rowIndex % 2 === 1 ? 'is-box-bottom' : ''}`.trim()}
+                  aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}${value ? `, given ${value}` : ', blank'}`}
+                >
+                  {value || <span className="printable-write-in-space" aria-hidden="true" />}
+                </td>
+              ))}</tr>
+            ))}</tbody>
+          </table></div>
+          : <div className={entry.sheetType === 'mini-sudoku' ? 'printable-authored-sudoku' : undefined}>{answerGrid(grid, `${entry.title} working grid`)}</div>)}
         <ol className="printable-authored-prompts">{prompts.map((prompt) => <li key={prompt}><p>{prompt}</p>{Array.from({ length: logicGroups || activity ? 0 : responseLines }, (_, index) => <div className="printable-response-line" aria-hidden="true" key={index} />)}</li>)}</ol>
         {activity && <PrintableActivityLayout activity={activity} />}
         {logicGroups && <div className="printable-logic-matrices">{[[0, 1], [0, 2], [1, 2]].map(([a, b]) => <table className="printable-logic-matrix" key={`${a}-${b}`}>
@@ -635,12 +557,11 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   }
   switch (entry.sheetType) {
     case 'worksheet': return null; // Publication validation requires authored worksheet data.
-    case 'sudoku': return <SudokuSheet showAnswerKey={showAnswerKey} />;
+    case 'sudoku': case 'mini-sudoku': return null; // Publication validation requires authored grids.
     case 'nonogram': return <NonogramSheet showAnswerKey={showAnswerKey} />;
     case 'word-search': return <WordSearchSheet found={foundWords} onFoundChange={onWordFoundChange} showAnswerKey={showAnswerKey} />;
     case 'math-practice': return <MultiplicationSheet showAnswerKey={showAnswerKey} />;
     case 'reading-log': return <ReadingLogSheet />;
-    case 'mini-sudoku': return <MiniSudokuSheet showAnswerKey={showAnswerKey} />;
     case 'maze': return <MazeSheet showAnswerKey={showAnswerKey} />;
     case 'color-by-number': return <ColorByNumberSheet showAnswerKey={showAnswerKey} />;
     case 'level-design': return <LevelDesignSheet />;
