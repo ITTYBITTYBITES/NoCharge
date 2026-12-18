@@ -179,7 +179,7 @@ const { getHolidayCollectionEntries } = await import('../src/content/holidayColl
   }
 });
 const curated = getHolidayCollectionEntries();
-assert.equal(curated.length, 12, 'twelve published sheets are curated for December');
+assert.equal(curated.length, 22, 'twenty-two published sheets are curated for December (twelve existing plus ten Christmas mazes)');
 for (const entry of curated) {
   const route = `/printables/${entry.slug}/`;
   assert.ok(collection.includes(`href="${route}"`), `the collection lists ${route}`);
@@ -199,4 +199,4 @@ for (const [, value] of holidayCss.matchAll(/width:\s*(\d+)px/gu)) {
 assert.equal(/position:\s*fixed/u.test(holidayCss), false, 'seasonal surfaces never create a fixed overlay');
 assert.equal(/100vw/u.test(holidayCss), false, 'seasonal surfaces never size against 100vw (scrollbar-safe)');
 
-console.log(`Holiday season checks passed: 17 events, December 1 - January 1 range, ${seasonalEvents.length * 2} palette combinations (${paletteChecks.join('; ')}), three-layer 24s hero snow with reduced-motion and print opt-outs, and a 12-sheet curated collection.`);
+console.log(`Holiday season checks passed: 17 events, December 1 - January 1 range, ${seasonalEvents.length * 2} palette combinations (${paletteChecks.join('; ')}), three-layer 24s hero snow with reduced-motion and print opt-outs, and a 22-sheet curated collection.`);

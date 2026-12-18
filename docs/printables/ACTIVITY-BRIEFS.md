@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,200 target slots: 62 existing-review slots and 1,138 original activities. 304 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–20 are original mazes with verified answer paths. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 314 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -636,6 +636,106 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 - **Canonical path:** `/printables/mazes-grid-coordinate-route/`.
 - **Audience:** families, puzzle-solvers, libraries.
 - **Task:** Grid-coordinate route
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-21 — Mazes: Sleigh bell route
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-sleigh-bell-route/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** sleigh bell route
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-22 — Mazes: Candy cane lane maze
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-candy-cane-lane-maze/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** candy cane lane maze
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-23 — Mazes: Gingerbread path maze
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-gingerbread-path-maze/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** gingerbread path maze
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-24 — Mazes: Snowflake star route
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-snowflake-star-route/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** snowflake star route
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-25 — Mazes: Ornament hallway maze
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-ornament-hallway-maze/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** ornament hallway maze
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-26 — Mazes: Reindeer trail maze
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-reindeer-trail-maze/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** reindeer trail maze
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-27 — Mazes: Holly wreath route
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-holly-wreath-route/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** holly wreath route
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-28 — Mazes: Chimney tunnel maze
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-chimney-tunnel-maze/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** chimney tunnel maze
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-29 — Mazes: Stocking stuffer maze
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-stocking-stuffer-maze/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** stocking stuffer maze
+- **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
+- **Answer guide:** verified-path.
+- **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+
+#### P03-30 — Mazes: Mistletoe corner route
+
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/mazes-mistletoe-corner-route/`.
+- **Audience:** families, puzzle-solvers, libraries.
+- **Task:** mistletoe corner route
 - **Format/instructions contract:** path grid. Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
 - **Answer guide:** verified-path.
 - **Acceptance:** Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed. All production and print gates in IA-AND-WIREFRAMES.md also apply.

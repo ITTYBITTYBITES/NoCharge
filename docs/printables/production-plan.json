@@ -4,13 +4,13 @@
   "status": "teacher-batch-empty-category-starters-and-maze-batch-implemented-remainder-backlog",
   "targetLeafCategories": 60,
   "targetActivitiesPerLeaf": 20,
-  "targetActivities": 1200,
+  "targetActivities": 1210,
   "teacherFocusedCategories": 10,
   "teacherFocusedTargetActivities": 200,
   "existingPublishedAtAudit": 63,
   "existingWithinTarget": 62,
   "existingOutsideTarget": 1,
-  "newActivitiesRequired": 1138,
+  "newActivitiesRequired": 1148,
   "collections": [
     {
       "id": "puzzles-logic",
@@ -935,8 +935,129 @@
           "answerPolicy": "verified-path",
           "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
           "status": "implemented"
+        },
+        {
+          "id": "P03-21",
+          "title": "Mazes: Sleigh bell route",
+          "slug": "mazes-sleigh-bell-route",
+          "canonicalPath": "/printables/mazes-sleigh-bell-route/",
+          "action": "create-original",
+          "brief": "sleigh bell route",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-22",
+          "title": "Mazes: Candy cane lane maze",
+          "slug": "mazes-candy-cane-lane-maze",
+          "canonicalPath": "/printables/mazes-candy-cane-lane-maze/",
+          "action": "create-original",
+          "brief": "candy cane lane maze",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-23",
+          "title": "Mazes: Gingerbread path maze",
+          "slug": "mazes-gingerbread-path-maze",
+          "canonicalPath": "/printables/mazes-gingerbread-path-maze/",
+          "action": "create-original",
+          "brief": "gingerbread path maze",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-24",
+          "title": "Mazes: Snowflake star route",
+          "slug": "mazes-snowflake-star-route",
+          "canonicalPath": "/printables/mazes-snowflake-star-route/",
+          "action": "create-original",
+          "brief": "snowflake star route",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-25",
+          "title": "Mazes: Ornament hallway maze",
+          "slug": "mazes-ornament-hallway-maze",
+          "canonicalPath": "/printables/mazes-ornament-hallway-maze/",
+          "action": "create-original",
+          "brief": "ornament hallway maze",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-26",
+          "title": "Mazes: Reindeer trail maze",
+          "slug": "mazes-reindeer-trail-maze",
+          "canonicalPath": "/printables/mazes-reindeer-trail-maze/",
+          "action": "create-original",
+          "brief": "reindeer trail maze",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-27",
+          "title": "Mazes: Holly wreath route",
+          "slug": "mazes-holly-wreath-route",
+          "canonicalPath": "/printables/mazes-holly-wreath-route/",
+          "action": "create-original",
+          "brief": "holly wreath route",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-28",
+          "title": "Mazes: Chimney tunnel maze",
+          "slug": "mazes-chimney-tunnel-maze",
+          "canonicalPath": "/printables/mazes-chimney-tunnel-maze/",
+          "action": "create-original",
+          "brief": "chimney tunnel maze",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-29",
+          "title": "Mazes: Stocking stuffer maze",
+          "slug": "mazes-stocking-stuffer-maze",
+          "canonicalPath": "/printables/mazes-stocking-stuffer-maze/",
+          "action": "create-original",
+          "brief": "stocking stuffer maze",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
+        },
+        {
+          "id": "P03-30",
+          "title": "Mazes: Mistletoe corner route",
+          "slug": "mazes-mistletoe-corner-route",
+          "canonicalPath": "/printables/mazes-mistletoe-corner-route/",
+          "action": "create-original",
+          "brief": "mistletoe corner route",
+          "format": "path grid",
+          "answerPolicy": "verified-path",
+          "acceptance": "Validate all edges, boundaries, start, finish and waypoint rules; provide a demonstrably valid answer route. Count solutions if uniqueness is claimed.",
+          "status": "implemented"
         }
-      ]
+      ],
+      "targetActivities": 30
     },
     {
       "id": "P04",
@@ -16795,6 +16916,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 304,
+  "implementedNewActivities": 314,
   "remainingNewActivities": 834
 }

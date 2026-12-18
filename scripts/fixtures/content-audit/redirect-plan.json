@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 441,
+    "publishedDetailRoutes": 451,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
       "guides": 12,
-      "printables": 367
+      "printables": 377
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -375,6 +375,16 @@
       "mazes-two-entrance-choice-maze",
       "mazes-waypoint-collection-maze",
       "mazes-wide-corridor-first-maze",
+      "mazes-candy-cane-lane-maze",
+      "mazes-chimney-tunnel-maze",
+      "mazes-gingerbread-path-maze",
+      "mazes-holly-wreath-route",
+      "mazes-mistletoe-corner-route",
+      "mazes-ornament-hallway-maze",
+      "mazes-reindeer-trail-maze",
+      "mazes-sleigh-bell-route",
+      "mazes-snowflake-star-route",
+      "mazes-stocking-stuffer-maze",
       "space-word-search",
       "caesar-cipher-cryptogram",
       "pixel-sail-color-by-number",
@@ -470,8 +480,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 818,
-    "canonicalSitemapUrls": 792,
+    "prerenderedPages": 828,
+    "canonicalSitemapUrls": 802,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,
