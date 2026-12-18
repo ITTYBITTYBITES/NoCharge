@@ -98,6 +98,8 @@
 
 - [Print browser worksheets on US Letter or A4](https://nocharge.net/guides/printing-browser-sheets-on-letter-and-a4/): choosing paper size, checking print preview, and preserving readable margins.
 - [A calm way to solve paper puzzles without a screen](https://nocharge.net/guides/paper-puzzles-without-a-screen/): pencil strategies for Sudoku, nonograms, word searches, practice pages, and a flexible reading log.
+- [Mazes for a quiet evening](https://nocharge.net/guides/mazes-for-a-quiet-evening/): route choice, pacing, dead-end marks, and when to open the answer key.
+- [4×4 mini Sudoku with kids or a classroom](https://nocharge.net/guides/mini-4x4-sudoku-with-kids-and-classrooms/): running a set, starting clues, erasable pencil notes, and answer-key checks.
 
 ## Locally hosted Experiences
 
