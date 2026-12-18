@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 451,
+    "publishedDetailRoutes": 455,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
       "guides": 12,
-      "printables": 377
+      "printables": 381
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -469,7 +469,11 @@
       "cooperative-paper-games-shared-route-building-challenge",
       "cooperative-paper-games-team-symbol-code-explanation",
       "game-design-templates-one-page-game-concept-brief",
-      "game-design-templates-player-goal-and-end-condition-map"
+      "game-design-templates-player-goal-and-end-condition-map",
+      "snowflake-4x4-sudoku",
+      "gingerbread-4x4-sudoku",
+      "ornament-4x4-sudoku",
+      "candlelight-4x4-sudoku"
     ],
     "publishedExperienceSlugs": [
       "barn-road-chronicles",
@@ -480,8 +484,8 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 828,
-    "canonicalSitemapUrls": 802,
+    "prerenderedPages": 832,
+    "canonicalSitemapUrls": 806,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,

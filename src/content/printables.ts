@@ -5,6 +5,7 @@ import { teacherPrintables } from './teacher-printables';
 import { expandedPrintables } from './printable-expansion';
 import { mazePrintables } from './maze-batch';
 import type { PrintableItem } from './schemas';
+import { holidaySudokuPrintables } from './holiday-sudoku';
 
 const PUBLISHED_ON = '2026-12-08';
 
@@ -15,6 +16,7 @@ export const printableEntries: readonly PrintableItem[] = [
   ...logicPrintables,
   ...expandedPrintables,
   ...mazePrintables,
+  ...holidaySudokuPrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',

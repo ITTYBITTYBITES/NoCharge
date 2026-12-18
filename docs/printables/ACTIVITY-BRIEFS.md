@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 314 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 318 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -128,42 +128,42 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### P01-11 — Sudoku: First 4x4 row completion
+#### P01-11 — Snowflake 4×4 Sudoku
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/sudoku-first-4x4-row-completion/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/snowflake-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
-- **Task:** First 4x4 row completion
+- **Task:** Winter snowflake 4x4 Sudoku: fill each row, column, and box with 1–4 once.
 - **Format/instructions contract:** number grid. Provide independently solved Sudoku with explicit region dimensions, real difficulty review, and a separate completed grid.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### P01-12 — Sudoku: 4x4 box-first deductions
+#### P01-12 — Gingerbread 4×4 Sudoku
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/sudoku-4x4-box-first-deductions/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/gingerbread-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
-- **Task:** 4x4 box-first deductions
+- **Task:** Gingerbread 4x4 Sudoku: a holiday box-first pencil puzzle with seven starting digits.
 - **Format/instructions contract:** number grid. Provide independently solved Sudoku with explicit region dimensions, real difficulty review, and a separate completed grid.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### P01-13 — Sudoku: 4x4 column-first deductions
+#### P01-13 — Ornament 4×4 Sudoku
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/sudoku-4x4-column-first-deductions/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/ornament-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
-- **Task:** 4x4 column-first deductions
+- **Task:** Ornament 4x4 Sudoku: a holiday column-first pencil puzzle with eight starting digits.
 - **Format/instructions contract:** number grid. Provide independently solved Sudoku with explicit region dimensions, real difficulty review, and a separate completed grid.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### P01-14 — Sudoku: 4x4 paired missing digits
+#### P01-14 — Candlelight 4×4 Sudoku
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/sudoku-4x4-paired-missing-digits/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/candlelight-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
-- **Task:** 4x4 paired missing digits
+- **Task:** Candlelight 4x4 Sudoku: a holiday paired-digit pencil puzzle with seven starting digits.
 - **Format/instructions contract:** number grid. Provide independently solved Sudoku with explicit region dimensions, real difficulty review, and a separate completed grid.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
