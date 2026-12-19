@@ -645,7 +645,9 @@ try {
         await page.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true }).click();
         const barnRoadRoot = page.locator('.brc-native-root');
         await barnRoadRoot.locator('#game-viewport').waitFor({ state: 'visible' });
-        await page.waitForLoadState('networkidle');
+        // Wait for the game's own images (all eager, none lazy) rather than the whole network going quiet.
+        assert.ok(await barnRoadRoot.locator('img[src]').count() > 0, 'the native game stage renders its scene images');
+        await page.waitForFunction(() => [...document.querySelectorAll('.brc-native-root img[src]')].every((img) => img.complete), null, { timeout: 30_000 });
         assert.equal(await barnRoadRoot.locator('.scene-view').count(), 5, 'the search result opens the native local BRC game with all five scenes');
         assert.equal(await page.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the native local game does not trigger a false shell-window blur pause');
         assert.equal(await page.locator('.brc-native-root.runtime-paused').count(), 0, 'the local game is not covered by a false pause overlay on initial load');

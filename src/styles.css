@@ -38,13 +38,13 @@ svg { display: block; }
 .theme-control:hover { border-color: var(--border-hover); background: var(--paper-strong); }
 .theme-control:focus-within { outline: 3px solid var(--focus-color); outline-offset: 3px; }
 .theme-control__icon { width: 17px; height: 17px; flex: 0 0 auto; }
-.theme-control__value { font-size: 12px; font-weight: 700; }
+.theme-control__value { display: inline-block; width: 50px; overflow: hidden; font-size: 12px; font-weight: 700; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
 .theme-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .seasonal-control { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; width: 116px; min-width: 116px; min-height: 44px; padding: 0 10px; overflow: hidden; border: 1px solid var(--line-dark); border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; transition: background var(--ease), border-color var(--ease); }
 .seasonal-control:hover { border-color: var(--border-hover); background: var(--paper-strong); }
 .seasonal-control:focus-within { outline: 3px solid var(--focus-color); outline-offset: 3px; }
 .seasonal-control__mark { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--text-muted); }
-.seasonal-control__value { min-width: 0; overflow: hidden; color: inherit; font-size: 11px; font-weight: 750; text-overflow: ellipsis; white-space: nowrap; }
+.seasonal-control__value { width: 79px; min-width: 0; overflow: hidden; color: inherit; font-size: 11px; font-weight: 750; text-align: left; text-overflow: ellipsis; white-space: nowrap; }
 .seasonal-control select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 :root[data-event]:not([data-event="none"]) .site-header { border-bottom-color: var(--event-border); }
 :root[data-event]:not([data-event="none"]) .seasonal-control { border-color: var(--event-border); background: var(--event-surface); color: var(--event-text); }
