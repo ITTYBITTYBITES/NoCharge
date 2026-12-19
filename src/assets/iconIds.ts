@@ -20,6 +20,19 @@ export const ASSET_ICON_IDS = [
   'touch-target-tool',
   'storage-inspector-tool',
   'zoom-visualizer-tool',
+  'word-counter-tool',
+  'json-workbench-tool',
+  'contrast-checker-tool',
+  'nonogram-clue-tool',
+  'solitaire-comparator-tool',
+  'sudoku-helper-tool',
+  'focus-order-tool',
+  'word-scoring-tool',
+  'visual-timer-tool',
+  'tournament-bracket-tool',
+  'dice-roller-tool',
+  'tap-metronome-tool',
+  'screen-calculator-tool',
 ] as const;
 
 export type AssetIconId = (typeof ASSET_ICON_IDS)[number];

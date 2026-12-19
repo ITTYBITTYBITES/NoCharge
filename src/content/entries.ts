@@ -4,6 +4,7 @@ export const toolEntries: readonly ToolItem[] = [
   {
     id: 'tool-word-counter',
     slug: 'word-counter',
+    assetIconId: 'word-counter-tool',
     status: 'published',
     title: 'Word Counter',
     summary: 'Measure words, characters, punctuation-ended sentences, and a rough reading time while you write. The browser does the counting in this page; your text is not submitted or saved.',
@@ -67,6 +68,7 @@ export const toolEntries: readonly ToolItem[] = [
   {
     id: 'tool-json-workbench',
     slug: 'json-workbench',
+    assetIconId: 'json-workbench-tool',
     status: 'published',
     title: 'JSON Workbench',
     summary: 'Parse a JSON value in the browser, then produce readable or compact JSON with separate actions and a visible parser message when the input is invalid.',
@@ -131,6 +133,7 @@ export const toolEntries: readonly ToolItem[] = [
   {
     id: 'tool-contrast-checker',
     slug: 'contrast-checker',
+    assetIconId: 'contrast-checker-tool',
     status: 'published',
     title: 'Contrast Checker',
     summary: 'Calculate a WCAG 2.x contrast ratio for two opaque six-digit sRGB colors, then compare the result with text thresholds without treating a ratio as a full accessibility audit.',

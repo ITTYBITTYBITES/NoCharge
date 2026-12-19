@@ -18,6 +18,19 @@ import ReducedMotionToolSvg from '../../assets/brand/nocharge/batch-02-r3.1/opti
 import TouchTargetToolSvg from '../../assets/brand/nocharge/batch-02-r3.1/optimized/nc18-b02-r3-1-touch-target-checker-min.svg?raw';
 import StorageInspectorToolSvg from '../../assets/brand/nocharge/batch-02-r3.1/optimized/nc19-b02-r3-1-storage-inspector-min.svg?raw';
 import ZoomVisualizerToolSvg from '../../assets/brand/nocharge/batch-02-r3.1/optimized/nc20-b02-r3-1-zoom-visualizer-min.svg?raw';
+import WordCounterSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc21-b03-r3-1-word-counter-min.svg?raw';
+import JSONWorkbenchSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc22-b03-r3-1-json-workbench-min.svg?raw';
+import ContrastCheckerSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc23-b03-r3-1-contrast-checker-min.svg?raw';
+import NonogramClueCalculatorSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc24-b03-r3-1-nonogram-clue-calculator-min.svg?raw';
+import SolitaireRulesComparatorSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc25-b03-r3-1-solitaire-comparator-min.svg?raw';
+import SudokuPencilMarkHelperSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc26-b03-r3-1-sudoku-helper-min.svg?raw';
+import KeyboardFocusOrderDemoSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc27-b03-r3-1-focus-order-demo-min.svg?raw';
+import WordScoringFormulaExplorerSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc28-b03-r3-1-word-scoring-min.svg?raw';
+import VisualCountdownIntervalChimeTimerSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc29-b03-r3-1-visual-timer-min.svg?raw';
+import TeamTournamentBracketGeneratorSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc30-b03-r3-1-tournament-bracket-min.svg?raw';
+import TabletopDiceProbabilityRollerSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc31-b03-r3-1-dice-roller-min.svg?raw';
+import TapTempoSubdivisionMetronomeSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc32-b03-r3-1-tap-metronome-min.svg?raw';
+import AspectRatioResolutionPPICalculatorSvg from '../../assets/brand/nocharge/batch-03-r3.1/optimized/nc33-b03-r3-1-screen-calculator-min.svg?raw';
 import { isAssetIconId } from './iconIds';
 import type { AssetIconId } from './iconIds';
 
@@ -194,6 +207,97 @@ export const approvedAssetIcons: Readonly<Record<AssetIconId, AdaptiveSvgAsset>>
     'brand/nocharge/batch-02-r3.1/source/nc20-b02-r3-1-zoom-visualizer.svg',
     'brand/nocharge/batch-02-r3.1/optimized/nc20-b02-r3-1-zoom-visualizer-min.svg',
     ZoomVisualizerToolSvg,
+  ),
+  'word-counter-tool': asset(
+    'word-counter-tool',
+    'NC21-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc21-b03-r3-1-word-counter.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc21-b03-r3-1-word-counter-min.svg',
+    WordCounterSvg,
+  ),
+  'json-workbench-tool': asset(
+    'json-workbench-tool',
+    'NC22-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc22-b03-r3-1-json-workbench.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc22-b03-r3-1-json-workbench-min.svg',
+    JSONWorkbenchSvg,
+  ),
+  'contrast-checker-tool': asset(
+    'contrast-checker-tool',
+    'NC23-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc23-b03-r3-1-contrast-checker.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc23-b03-r3-1-contrast-checker-min.svg',
+    ContrastCheckerSvg,
+  ),
+  'nonogram-clue-tool': asset(
+    'nonogram-clue-tool',
+    'NC24-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc24-b03-r3-1-nonogram-clue-calculator.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc24-b03-r3-1-nonogram-clue-calculator-min.svg',
+    NonogramClueCalculatorSvg,
+  ),
+  'solitaire-comparator-tool': asset(
+    'solitaire-comparator-tool',
+    'NC25-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc25-b03-r3-1-solitaire-comparator.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc25-b03-r3-1-solitaire-comparator-min.svg',
+    SolitaireRulesComparatorSvg,
+  ),
+  'sudoku-helper-tool': asset(
+    'sudoku-helper-tool',
+    'NC26-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc26-b03-r3-1-sudoku-helper.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc26-b03-r3-1-sudoku-helper-min.svg',
+    SudokuPencilMarkHelperSvg,
+  ),
+  'focus-order-tool': asset(
+    'focus-order-tool',
+    'NC27-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc27-b03-r3-1-focus-order-demo.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc27-b03-r3-1-focus-order-demo-min.svg',
+    KeyboardFocusOrderDemoSvg,
+  ),
+  'word-scoring-tool': asset(
+    'word-scoring-tool',
+    'NC28-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc28-b03-r3-1-word-scoring.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc28-b03-r3-1-word-scoring-min.svg',
+    WordScoringFormulaExplorerSvg,
+  ),
+  'visual-timer-tool': asset(
+    'visual-timer-tool',
+    'NC29-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc29-b03-r3-1-visual-timer.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc29-b03-r3-1-visual-timer-min.svg',
+    VisualCountdownIntervalChimeTimerSvg,
+  ),
+  'tournament-bracket-tool': asset(
+    'tournament-bracket-tool',
+    'NC30-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc30-b03-r3-1-tournament-bracket.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc30-b03-r3-1-tournament-bracket-min.svg',
+    TeamTournamentBracketGeneratorSvg,
+  ),
+  'dice-roller-tool': asset(
+    'dice-roller-tool',
+    'NC31-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc31-b03-r3-1-dice-roller.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc31-b03-r3-1-dice-roller-min.svg',
+    TabletopDiceProbabilityRollerSvg,
+  ),
+  'tap-metronome-tool': asset(
+    'tap-metronome-tool',
+    'NC32-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc32-b03-r3-1-tap-metronome.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc32-b03-r3-1-tap-metronome-min.svg',
+    TapTempoSubdivisionMetronomeSvg,
+  ),
+  'screen-calculator-tool': asset(
+    'screen-calculator-tool',
+    'NC33-B03-R3.1',
+    'brand/nocharge/batch-03-r3.1/source/nc33-b03-r3-1-screen-calculator.svg',
+    'brand/nocharge/batch-03-r3.1/optimized/nc33-b03-r3-1-screen-calculator-min.svg',
+    AspectRatioResolutionPPICalculatorSvg,
   ),
 };
 

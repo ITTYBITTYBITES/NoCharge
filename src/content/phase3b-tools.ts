@@ -541,6 +541,7 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   }),
   makeTool({
     slug: 'nonogram-clue-calculator',
+    assetIconId: 'nonogram-clue-tool',
     title: 'Nonogram Clue Calculator',
     summary: 'Enumerate every placement of one nonogram line’s positive run clues, show cells forced across all valid arrangements, and cap only the displayed list.',
     category: 'Puzzle math',
@@ -589,6 +590,7 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   }),
   makeTool({
     slug: 'solitaire-comparator',
+    assetIconId: 'solitaire-comparator-tool',
     title: 'Solitaire Rules Comparator',
     summary: 'Compare common Klondike, FreeCell, and Spider rules by deck, tableau, stock, goal, and planning style without simulating a deal or ranking difficulty.',
     category: 'Rules reference',
@@ -637,6 +639,7 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   }),
   makeTool({
     slug: 'sudoku-helper',
+    assetIconId: 'sudoku-helper-tool',
     title: 'Sudoku Pencil-Mark Helper',
     summary: 'Enter a 6×6 or 9×9 grid to see candidates for one selected cell, with a separately labeled spoiler search for one consistent completion.',
     category: 'Puzzle helper',
@@ -685,6 +688,7 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   }),
   makeTool({
     slug: 'focus-order-demo',
+    assetIconId: 'focus-order-tool',
     title: 'Keyboard Focus Order Demo',
     summary: 'Tab through nine native sample buttons in reading order, observe visible focus, and learn why a logical sequence is only one part of an accessibility review.',
     category: 'Accessibility',
@@ -733,6 +737,7 @@ export const phase3bToolEntries: readonly ToolItem[] = [
   }),
   makeTool({
     slug: 'word-scoring',
+    assetIconId: 'word-scoring-tool',
     title: 'Word Scoring Formula Explorer',
     summary: 'Compare linear and quadratic points-per-length models with a separate game’s ten-times-square rule, without checking words or changing a V2 game score.',
     category: 'Learning',

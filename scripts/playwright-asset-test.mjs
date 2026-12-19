@@ -25,6 +25,19 @@ const surfaces = [
   { route: '/tools/touch-target-checker/', assetId: 'NC18-B02-R3.1', iconId: 'touch-target-tool', selector: '.detail-header__title-icon', size: 52 },
   { route: '/tools/storage-inspector/', assetId: 'NC19-B02-R3.1', iconId: 'storage-inspector-tool', selector: '.detail-header__title-icon', size: 52 },
   { route: '/tools/zoom-visualizer/', assetId: 'NC20-B02-R3.1', iconId: 'zoom-visualizer-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/word-counter/', assetId: 'NC21-B03-R3.1', iconId: 'word-counter-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/json-workbench/', assetId: 'NC22-B03-R3.1', iconId: 'json-workbench-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/contrast-checker/', assetId: 'NC23-B03-R3.1', iconId: 'contrast-checker-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/nonogram-clue-calculator/', assetId: 'NC24-B03-R3.1', iconId: 'nonogram-clue-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/solitaire-comparator/', assetId: 'NC25-B03-R3.1', iconId: 'solitaire-comparator-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/sudoku-helper/', assetId: 'NC26-B03-R3.1', iconId: 'sudoku-helper-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/focus-order-demo/', assetId: 'NC27-B03-R3.1', iconId: 'focus-order-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/word-scoring/', assetId: 'NC28-B03-R3.1', iconId: 'word-scoring-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/visual-timer/', assetId: 'NC29-B03-R3.1', iconId: 'visual-timer-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/tournament-bracket/', assetId: 'NC30-B03-R3.1', iconId: 'tournament-bracket-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/dice-roller/', assetId: 'NC31-B03-R3.1', iconId: 'dice-roller-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/tap-metronome/', assetId: 'NC32-B03-R3.1', iconId: 'tap-metronome-tool', selector: '.detail-header__title-icon', size: 52 },
+  { route: '/tools/screen-calculator/', assetId: 'NC33-B03-R3.1', iconId: 'screen-calculator-tool', selector: '.detail-header__title-icon', size: 52 },
 ];
 // Icon markup is prerendered, but tool engines and their CSS are lazy-loaded
 // after hydration. Do not leave a route while its own module is still loading.
@@ -272,7 +285,7 @@ try {
   assert.deepEqual(pageErrors, [], 'adaptive icon checks have no uncaught browser errors');
   assert.deepEqual(consoleErrors, [], 'adaptive icon checks have no browser console errors');
   assert.deepEqual(failedRequests, [], 'adaptive icons make no failed or deferred image requests');
-  assert.equal(routeChecks, 24 * events.length + 24, `twelve mapped icon targets pass both themes and all ${events.length} palettes on mobile, plus desktop checks in both themes`);
+  assert.equal(routeChecks, surfaces.length * 2 * (events.length + 1), `all ${surfaces.length} mapped icon targets pass both themes and all ${events.length} palettes on mobile, plus desktop checks in both themes`);
   assert.equal(fallbackChecks, 4, 'both unmapped section headings reuse homepage destination badges in both themes');
   console.log(`Adaptive asset Playwright checks passed (${routeChecks} mapped-icon route/theme/palette/viewport checks, ${contrastChecks} contrast comparisons, ${fallbackChecks} destination badges; zero page, console, or request errors).`);
 } finally {

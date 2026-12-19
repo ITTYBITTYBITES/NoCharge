@@ -925,7 +925,7 @@ try {
   }
 
   const iconTools = registry.getPublishedBySection('tools').filter((entry) => typeof entry.assetIconId === 'string');
-  assert.equal(iconTools.length, 10, 'ten published Phase 3B tools receive explicitly mapped Batch 02 artwork');
+  assert.equal(iconTools.length, 23, 'all twenty-three published tools receive explicitly mapped tool artwork (Batch 02 and Batch 03)');
   for (const entry of iconTools) {
     const asset = assetRegistry.approvedAssetIcons[entry.assetIconId];
     const detailHtml = prerenderedHtml.get(`/tools/${entry.slug}/`);

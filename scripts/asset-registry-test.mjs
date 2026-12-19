@@ -55,12 +55,15 @@ const manifest = parseCsv(await readFile(manifestPath, 'utf8'));
 const byManifestId = new Map(manifest.map((row) => [row.asset_id, row]));
 const r31Rows = manifest.filter((row) => /^NC\d{2}-R3\.1$/u.test(row.asset_id));
 const batch02Rows = manifest.filter((row) => /^NC\d{2}-B02-R3\.1$/u.test(row.asset_id));
+const batch03Rows = manifest.filter((row) => /^NC\d{2}-B03-R3\.1$/u.test(row.asset_id));
 assert.equal(r31Rows.length, 10, 'manifest contains exactly ten Batch 01 R3.1 source proposals');
 assert.equal(new Set(r31Rows.map((row) => row.asset_id)).size, 10, 'Batch 01 R3.1 manifest IDs are unique');
 for (const row of r31Rows) assert.equal(row.approval_status, approvalRecord, `${row.asset_id} records the user's scoped approval`);
 assert.equal(batch02Rows.length, 10, 'manifest contains exactly ten Batch 02 source assets');
+assert.equal(batch03Rows.length, 13, 'manifest contains exactly thirteen Batch 03 source assets');
+assert.equal(new Set(batch03Rows.map((row) => row.asset_id)).size, 13, 'Batch 03 manifest IDs are unique');
 assert.equal(new Set(batch02Rows.map((row) => row.asset_id)).size, 10, 'Batch 02 manifest IDs are unique');
-for (const row of batch02Rows) {
+for (const row of [...batch02Rows, ...batch03Rows]) {
   assert.match(row.approval_status, /Authorized for this manifest-listed active non-game V2 tool target/u, `${row.asset_id} records its scoped tool-only authorization`);
   assert.match(row.website_integration_status, /Integrated via AdaptiveIcon on the published V2 tool card and detail heading/u, `${row.asset_id} documents the rendered tool-card and detail targets`);
 }
@@ -98,10 +101,10 @@ try {
   const { coosJointCafeVignette } = experienceIdentityModule;
   const { twoSecondWitnessAssets } = witnessIdentityModule;
   const { applicationIdentityAssets } = applicationIdentityModule;
-  assert.equal(ASSET_ICON_IDS.length, 20, 'typed allowlist has ten Batch 01 and ten Batch 02 R3.1 IDs');
-  assert.equal(Object.keys(approvedAssetIcons).length, 20, 'central resolver exposes exactly twenty registered assets');
+  assert.equal(ASSET_ICON_IDS.length, 33, 'typed allowlist has ten Batch 01, ten Batch 02, and thirteen Batch 03 R3.1 IDs');
+  assert.equal(Object.keys(approvedAssetIcons).length, 33, 'central resolver exposes exactly thirty-three registered assets');
 
-  const expectedRows = new Set([...r31Rows, ...batch02Rows].map((row) => row.asset_id));
+  const expectedRows = new Set([...r31Rows, ...batch02Rows, ...batch03Rows].map((row) => row.asset_id));
   const resolvedRows = new Set();
   for (const iconId of ASSET_ICON_IDS) {
     const asset = approvedAssetIcons[iconId];
@@ -142,9 +145,11 @@ try {
     .map((match) => match[1]);
   const batch01Imports = importedAssets.filter((specifier) => specifier.includes('/batch-01-'));
   const batch02Imports = importedAssets.filter((specifier) => specifier.includes('/batch-02-'));
+const batch03Imports = importedAssets.filter((specifier) => specifier.includes('/batch-03-'));
   assert.equal(batch01Imports.length, 10, 'the resolver retains all ten approved Batch 01 R3.1 derivatives');
   assert.equal(batch02Imports.length, 10, 'the resolver imports exactly ten Batch 02 derivatives');
-  assert.ok(importedAssets.every((specifier) => /^\.\.\/\.\.\/assets\/brand\/nocharge\/batch-0[12]-r3\.1\/optimized\/[^/]+\.svg\?raw$/u.test(specifier)),
+assert.equal(batch03Imports.length, 13, 'the resolver imports exactly thirteen Batch 03 derivatives');
+  assert.ok(importedAssets.every((specifier) => /^\.\.\/\.\.\/assets\/brand\/nocharge\/batch-0[123]-r3\.1\/optimized\/[^/]+\.svg\?raw$/u.test(specifier)),
     'the resolver imports only approved optimized R3.1 derivatives, with no rejected, pending, public, or arbitrary paths');
 
   const activeSlots = CONTENT_SECTIONS.filter((section) => typeof section.assetIconId === 'string')
@@ -167,13 +172,26 @@ try {
     ['touch-target-checker', 'touch-target-tool'],
     ['storage-inspector', 'storage-inspector-tool'],
     ['zoom-visualizer', 'zoom-visualizer-tool'],
+    ['word-counter', 'word-counter-tool'],
+    ['json-workbench', 'json-workbench-tool'],
+    ['contrast-checker', 'contrast-checker-tool'],
+    ['nonogram-clue-calculator', 'nonogram-clue-tool'],
+    ['solitaire-comparator', 'solitaire-comparator-tool'],
+    ['sudoku-helper', 'sudoku-helper-tool'],
+    ['focus-order-demo', 'focus-order-tool'],
+    ['word-scoring', 'word-scoring-tool'],
+    ['visual-timer', 'visual-timer-tool'],
+    ['tournament-bracket', 'tournament-bracket-tool'],
+    ['dice-roller', 'dice-roller-tool'],
+    ['tap-metronome', 'tap-metronome-tool'],
+    ['screen-calculator', 'screen-calculator-tool'],
   ];
   const assignedToolIcons = contentRegistry
     .filter((entry) => entry.kind === 'tool' && typeof entry.assetIconId === 'string')
     .map((entry) => [entry.slug, entry.assetIconId])
     .sort(([a], [b]) => a.localeCompare(b, 'en'));
-  assert.deepEqual(assignedToolIcons, [...expectedToolIcons].sort(([a], [b]) => a.localeCompare(b, 'en')), 'only the ten mapped Phase 3B tools receive Batch 02 icons in their manifest-backed card/detail slots');
-  assert.ok(contentRegistry.filter((entry) => entry.kind === 'arcade').every((entry) => !entry.assetIconId), 'no Arcade game receives a Batch 02 entry icon');
+  assert.deepEqual(assignedToolIcons, [...expectedToolIcons].sort(([a], [b]) => a.localeCompare(b, 'en')), 'only the twenty-three published tools receive their manifest-backed tool icons in card and detail slots');
+  assert.ok(contentRegistry.filter((entry) => entry.kind === 'arcade').every((entry) => !entry.assetIconId), 'no Arcade game receives a tool entry icon');
   for (const [slug, iconId] of expectedToolIcons) {
     const asset = approvedAssetIcons[iconId];
     const row = byManifestId.get(asset.manifestAssetId);
@@ -442,7 +460,7 @@ try {
   assert.match(miniSiteSource, /decoding="async"/u, 'static listing images decode asynchronously');
   assert.doesNotMatch(experienceRegistrySource, /ProfiVuePreview|RideSidePreview|profivue-preview|rideside-preview/u, 'no ProfiVue or RideSide preview engine remains in the published registry');
 
-  console.log('Manifest/asset checks passed (20 shared approved icons, isolated Coo’s Joint/W2 provenance assets, archived BRC artwork excluded from runtime, and five publisher-supplied ProfiVue/RideSide source/optimized pairs).');
+  console.log('Manifest/asset checks passed (33 shared approved icons, isolated Coo’s Joint/W2 provenance assets, archived BRC artwork excluded from runtime, and five publisher-supplied ProfiVue/RideSide source/optimized pairs).');
 } finally {
   await vite.close();
 }

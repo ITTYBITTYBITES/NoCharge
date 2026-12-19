@@ -22,6 +22,9 @@ assets/
   brand/nocharge/batch-02-r3.1/  10 new adaptive inline tool-entry icons; generated and integrated under Phase 3B instruction
     source/       10 clean-room 24x24 SVGs mapped only to active non-game V2 tool entries
     optimized/    10 losslessly minified inline-SVG derivatives
+  brand/nocharge/batch-03-r3.1/  13 new adaptive inline tool-entry icons for the remaining published tools; generated under the PR A user request
+    source/       13 clean-room 24x24 SVGs mapped only to active non-game V2 tool entries
+    optimized/    13 losslessly minified inline-SVG derivatives
   homepage-sections/             reserved
   arcade/game-categories/        reserved
   app-experiences/               reserved

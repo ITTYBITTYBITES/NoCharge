@@ -75,6 +75,19 @@ const routes = [
   { path: '/tools/touch-target-checker/', selector: '.detail-header h1', text: 'Touch Target Size Checker', assetId: 'NC18-B02-R3.1', iconId: 'touch-target-tool' },
   { path: '/tools/storage-inspector/', selector: '.detail-header h1', text: 'Local Storage Key Inspector', assetId: 'NC19-B02-R3.1', iconId: 'storage-inspector-tool' },
   { path: '/tools/zoom-visualizer/', selector: '.detail-header h1', text: 'Zoom Viewport Visualizer', assetId: 'NC20-B02-R3.1', iconId: 'zoom-visualizer-tool' },
+  { path: '/tools/word-counter/', selector: '.detail-header h1', text: 'Word Counter', assetId: 'NC21-B03-R3.1', iconId: 'word-counter-tool' },
+  { path: '/tools/json-workbench/', selector: '.detail-header h1', text: 'JSON Workbench', assetId: 'NC22-B03-R3.1', iconId: 'json-workbench-tool' },
+  { path: '/tools/contrast-checker/', selector: '.detail-header h1', text: 'Contrast Checker', assetId: 'NC23-B03-R3.1', iconId: 'contrast-checker-tool' },
+  { path: '/tools/nonogram-clue-calculator/', selector: '.detail-header h1', text: 'Nonogram Clue Calculator', assetId: 'NC24-B03-R3.1', iconId: 'nonogram-clue-tool' },
+  { path: '/tools/solitaire-comparator/', selector: '.detail-header h1', text: 'Solitaire Rules Comparator', assetId: 'NC25-B03-R3.1', iconId: 'solitaire-comparator-tool' },
+  { path: '/tools/sudoku-helper/', selector: '.detail-header h1', text: 'Sudoku Pencil-Mark Helper', assetId: 'NC26-B03-R3.1', iconId: 'sudoku-helper-tool' },
+  { path: '/tools/focus-order-demo/', selector: '.detail-header h1', text: 'Keyboard Focus Order Demo', assetId: 'NC27-B03-R3.1', iconId: 'focus-order-tool' },
+  { path: '/tools/word-scoring/', selector: '.detail-header h1', text: 'Word Scoring Formula Explorer', assetId: 'NC28-B03-R3.1', iconId: 'word-scoring-tool' },
+  { path: '/tools/visual-timer/', selector: '.detail-header h1', text: 'Visual Countdown & Interval Chime Timer', assetId: 'NC29-B03-R3.1', iconId: 'visual-timer-tool' },
+  { path: '/tools/tournament-bracket/', selector: '.detail-header h1', text: 'Team & Tournament Bracket Generator', assetId: 'NC30-B03-R3.1', iconId: 'tournament-bracket-tool' },
+  { path: '/tools/dice-roller/', selector: '.detail-header h1', text: 'Tabletop Dice & Probability Roller', assetId: 'NC31-B03-R3.1', iconId: 'dice-roller-tool' },
+  { path: '/tools/tap-metronome/', selector: '.detail-header h1', text: 'Tap Tempo & Subdivision Metronome', assetId: 'NC32-B03-R3.1', iconId: 'tap-metronome-tool' },
+  { path: '/tools/screen-calculator/', selector: '.detail-header h1', text: 'Aspect Ratio, Resolution & PPI Calculator', assetId: 'NC33-B03-R3.1', iconId: 'screen-calculator-tool' },
   { path: '/tools/nonogram-clue-calculator/', selector: '.detail-header h1', text: 'Nonogram Clue Calculator' },
   { path: '/tools/solitaire-comparator/', selector: '.detail-header h1', text: 'Solitaire Rules Comparator' },
   { path: '/tools/sudoku-helper/', selector: '.detail-header h1', text: 'Sudoku Pencil-Mark Helper' },
@@ -545,7 +558,7 @@ try {
           }
         }
         if (route.path === '/tools/') {
-          assert.equal(await page.locator('.catalog-card__icon[data-render-mode="inline-svg"]').count(), 10, 'the Tools directory renders all ten authorized Batch 02 card icons');
+          assert.equal(await page.locator('.catalog-card__icon[data-render-mode="inline-svg"]').count(), 23, 'the Tools directory renders all twenty-three authorized tool card icons');
         }
         if (route.path === '/guides/a-practical-guide-to-interface-contrast/') {
           assert.ok(await page.locator('.guide-article-body > section').count() >= 4, 'published guide renders its complete article sections');
@@ -1419,7 +1432,7 @@ try {
       'Sudoku candidate navigation, conflict detection, and spoiler completion',
       'Focus Order forward and reverse keyboard movement',
       'Word Scoring linear, quadratic, and separate 10n² rule comparison',
-      'Batch 02 icons in published tool cards and detail headings',
+      'Batch 02 and Batch 03 icons in published tool cards and detail headings',
     ],
   };
   await writeFile(path.join(reportDirectory, 'browser-results.json'), `${JSON.stringify(report, null, 2)}\n`);
