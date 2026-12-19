@@ -547,7 +547,10 @@ try {
           }
         }
         if (route.path.startsWith('/tools/') && route.path !== '/tools/') {
-          for (const heading of ['How It Works', 'Worked Example', 'Common Pitfalls / FAQ', 'Related Guides & Tools']) {
+          const relatedHeading = route.path === '/tools/sudoku-helper/'
+            ? 'Related Printables, Guides & Tools'
+            : 'Related Guides & Tools';
+          for (const heading of ['How It Works', 'Worked Example', 'Common Pitfalls / FAQ', relatedHeading]) {
             await page.getByRole('heading', { name: heading, exact: true }).waitFor({ state: 'visible' });
           }
           if (route.iconId) {
