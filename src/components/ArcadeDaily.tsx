@@ -25,9 +25,9 @@ export function ArcadeDaily({ expanded = false }: { expanded?: boolean }) {
   return <section className="arcade-daily section-spacing" aria-labelledby="daily-title" data-arcade-daily>
     <SectionHeading id="daily-title" sectionKind="arcade" eyebrow={expanded ? 'Daily play' : 'A fresh round'} title={expanded ? 'All daily challenges' : "Today's Daily Challenge"}
       aside={!expanded ? <a className="button button--secondary" href="/arcade/daily/">Daily Challenge hub</a> : undefined}>
-      {now ? `Spotlight rotation: ${dateKey(now, true)} (UTC).` : 'Today’s date and local completion status load on your device.'} No account required.
+      <span className="daily-copy-stack" data-loaded={now ? "true" : "false"}><span className="daily-copy-stack__item daily-copy-stack__pending" aria-hidden={now ? "true" : undefined}>Today’s date and local completion status load on your device. No account required.</span><span className="daily-copy-stack__item daily-copy-stack__loaded" aria-hidden={now ? undefined : "true"}>{now ? `Spotlight rotation: ${dateKey(now, true)} (UTC).` : ""} No account required.</span></span>
     </SectionHeading>
-    <div className="daily-grid">{expanded ? DAILY_GAMES.map(card) : spotlight && card(spotlight)}</div>
+    <div className={expanded ? "daily-grid" : "daily-grid daily-grid--compact"}>{expanded ? DAILY_GAMES.map(card) : spotlight ? card(spotlight) : <article className="daily-card daily-card--pending surface-panel" aria-hidden="true" />}</div>
     {expanded && <div className="daily-notes">
       <p>Word Loom uses a local-calendar word seed. Nonogram rotates through a finite, bundled puzzle library using the UTC date; boards repeat. Dated links select the same challenge for that date. Practice modes remain available on the game pages.</p>
       <p>Completion badges are saved only in this browser after an unassisted solve—not after opening a game. They are not saved boards, synced progress, or public results. Blocked or cleared storage can remove badges. An active round keeps its starting date across midnight.</p>

@@ -4146,6 +4146,16 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .arcade-navigation .button { white-space: normal; text-align: center; }
 .arcade-daily .section-heading, .home-recent .section-heading { margin-bottom: 24px; }
 .daily-grid { align-items: stretch; }
+/* Reserve the compact card height before hydration so /arcade/ does not shift when the spotlight card mounts. Values match the rendered card height at each width band (measured 320-1600px). */
+.daily-copy-stack { display: grid; }
+.daily-copy-stack__item { grid-area: 1 / 1; }
+.daily-copy-stack__loaded { visibility: hidden; }
+.daily-copy-stack[data-loaded="true"] .daily-copy-stack__loaded { visibility: visible; }
+.daily-copy-stack[data-loaded="true"] .daily-copy-stack__pending { visibility: hidden; }
+.daily-grid--compact { min-height: 244px; }
+@media (max-width: 899px) { .daily-grid--compact { min-height: 227px; } }
+@media (max-width: 599px) { .daily-grid--compact { min-height: 217px; } }
+@media (max-width: 359px) { .daily-grid--compact { min-height: 262px; } }
 .daily-card__heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; width: 100%; }
 .daily-card h3 { margin: 0; font-size: clamp(21px, 2.5vw, 28px); letter-spacing: -.035em; }
 .daily-card p { color: var(--text-secondary); font-size: 14px; line-height: 1.6; }
