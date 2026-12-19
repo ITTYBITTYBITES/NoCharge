@@ -17,7 +17,7 @@ const original = [
   'node scripts/ci-contract-test.mjs', 'npm run build', 'npm run test:calendar', 'npm run test:ambient-mixer',
   'npm run test:vertical-slice', 'npm run test:analytics', 'npm run test:ambient-mixer-browser',
   'node scripts/smoke-test.mjs', 'npm run test:content', 'npm run test:assets',
-  'npm run test:assets-browser', 'npm run test:content-browser', 'npm run test:edge-headers', 'npm run test:playwright',
+  'npm run test:assets-browser', 'npm run test:content-browser', 'npm run test:edge-headers', 'npm run test:playwright', 'npm run test:arcade-preview-browser',
 ];
 const full = Object.entries(verificationGroups).filter(([name]) => name !== 'smoke').flatMap(([, commands]) => commands);
 assert.deepEqual(full.flatMap(command => expand(command)).sort(), original.flatMap(command => expand(command)).sort(), 'parallel groups retain every original release check including nested browser suites');
