@@ -78,7 +78,7 @@ function EmbedInstructions({ slug, title }: { slug: string; title: string }) {
 
 export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedCatalogEntry; embed?: boolean }) {
   const section = getSectionDefinition(entry.section);
-  const related = getRelatedEntries(entry, 3);
+  const related = getRelatedEntries(entry, entry.kind === 'tool' && entry.slug === 'sudoku-helper' ? 5 : 3);
   const published = new Date(`${entry.publishedAt}T12:00:00Z`);
   const updated = new Date(`${entry.updatedAt}T12:00:00Z`);
   const isArcadeGame = entry.kind === 'arcade';
@@ -373,13 +373,15 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
             <div>
               <p className="eyebrow">Keep exploring</p>
               <h2 id="related-content-title">
-                {entry.kind === 'guide' && related.some((candidate) => candidate.kind === 'experience')
-                  ? 'Related Experiences, Guides & Tools'
-                  : entry.kind === 'arcade' || entry.kind === 'tool' || entry.kind === 'guide'
-                  ? 'Related Guides & Tools'
-                  : entry.kind === 'experience' && entry.presentation === 'editorial-mini-site'
-                    ? 'Companion Guides & Tools'
-                    : entry.kind === 'experience' ? 'Related Guides, Experiences & Tools' : 'Related published entries'}
+                {related.some((candidate) => candidate.kind === 'printable')
+                  ? 'Related Printables, Guides & Tools'
+                  : entry.kind === 'guide' && related.some((candidate) => candidate.kind === 'experience')
+                    ? 'Related Experiences, Guides & Tools'
+                    : entry.kind === 'arcade' || entry.kind === 'tool' || entry.kind === 'guide'
+                      ? 'Related Guides & Tools'
+                      : entry.kind === 'experience' && entry.presentation === 'editorial-mini-site'
+                        ? 'Companion Guides & Tools'
+                        : entry.kind === 'experience' ? 'Related Guides, Experiences & Tools' : 'Related published entries'}
               </h2>
             </div>
             <Link to={section.path}>Browse {section.title} <span aria-hidden="true">→</span></Link>

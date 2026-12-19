@@ -177,8 +177,8 @@ for (const entry of publishedPrintables) {
     `${entry.slug} supports both required portrait paper sizes`);
   truthy(entry.instructions.length >= 80 && entry.relatedSlugs.length > 0, `${entry.slug} has substantive directions and related resources`);
   const relatedEntries = entry.relatedSlugs.map((slug) => getPublishedEntries().find((candidate) => candidate.slug === slug));
-  truthy(relatedEntries.every((target) => target?.kind === 'arcade' || target?.kind === 'tool' || target?.kind === 'guide'),
-    `${entry.slug} resolves its related Arcade, tool, or guide links`);
+  truthy(relatedEntries.every((target) => target?.kind === 'arcade' || target?.kind === 'tool' || target?.kind === 'guide' || target?.kind === 'printable'),
+    `${entry.slug} resolves its related Arcade, tool, guide, or printable links`);
 }
 const printableRelatedKinds = new Set(publishedPrintables.flatMap((entry) => entry.kind === 'printable'
   ? entry.relatedSlugs.flatMap((slug) => {
@@ -186,9 +186,20 @@ const printableRelatedKinds = new Set(publishedPrintables.flatMap((entry) => ent
     return target ? [target.kind] : [];
   })
   : []));
-for (const relatedKind of ['arcade', 'tool', 'guide'] as const) {
-  truthy(printableRelatedKinds.has(relatedKind), `printables cross-link to published browser games, tools, and guides (${relatedKind})`);
+for (const relatedKind of ['arcade', 'tool', 'guide', 'printable'] as const) {
+  truthy(printableRelatedKinds.has(relatedKind), `printables cross-link to published browser games, tools, guides, and sheets (${relatedKind})`);
 }
+const christmasSudokuSlugs = ['snowflake-4x4-sudoku', 'gingerbread-4x4-sudoku', 'ornament-4x4-sudoku', 'candlelight-4x4-sudoku'];
+for (const slug of christmasSudokuSlugs) {
+  const sheet = publishedPrintables.find((entry) => entry.kind === 'printable' && entry.slug === slug);
+  truthy(sheet?.kind === 'printable' && sheet.relatedSlugs.includes('mini-4x4-sudoku'), `${slug} links to the Pocket 4×4 Mini Sudoku printable`);
+  truthy(sheet?.kind === 'printable' && sheet.relatedSlugs.includes('sudoku-helper'), `${slug} keeps its Sudoku Helper link`);
+  truthy(sheet?.kind === 'printable' && !sheet.relatedSlugs.includes('mini-sudoku'), `${slug} avoids the ambiguous 6×6 Arcade Mini Sudoku link`);
+}
+const sudokuHelper = getPublishedBySection('tools').find((entry) => entry.slug === 'sudoku-helper');
+truthy(sudokuHelper?.kind === 'tool' && sudokuHelper.relatedSlugs.includes('mini-4x4-sudoku')
+  && sudokuHelper.relatedSlugs.includes('mini-4x4-sudoku-with-kids-and-classrooms'),
+'Sudoku Helper links to the 4×4 printable and its classroom guide');
 const printableSheetTypes = new Set(publishedPrintables.flatMap((entry) => entry.kind === 'printable' ? [entry.sheetType] : []));
 const requiredPrintableTypes: PrintableSheetType[] = ['color-by-number', 'maze', 'level-design', 'dots-and-boxes', 'battleship', 'ultimate-tic-tac-toe', 'hangman', 'scorecard', 'mini-sudoku', 'cryptogram'];
 for (const requiredType of requiredPrintableTypes) {

@@ -653,7 +653,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
       <div className="printable-page__after" data-print-controls>
         <p className="printable-page__note">These sheets are built from local HTML and vector artwork. The selected paper size, checked words, and answer-key preference stay in this page; writing on a printed copy never travels back to NoCharge.</p>
         <section className="printable-page__related" aria-labelledby="printable-related-title">
-          <SectionHeading id="printable-related-title" eyebrow="Keep exploring" title="Related games, tools, and guides." />
+          <SectionHeading id="printable-related-title" eyebrow="Keep exploring" title="Related printables, games, tools, and guides." />
           <div className="catalog-grid catalog-grid--related">
             {related.map((relatedEntry) => <ContentCard key={relatedEntry.id} entry={relatedEntry} compact />)}
           </div>
