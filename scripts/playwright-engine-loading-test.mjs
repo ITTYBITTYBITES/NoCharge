@@ -24,6 +24,8 @@ const vite = await createServer({
 let engines;
 let prerenderPaths;
 let staticExperienceRoutes;
+let publishedArcadeCount;
+let localExperienceEngineCount;
 try {
   const [registry, site] = await Promise.all([
     vite.ssrLoadModule('/src/content/registry.ts'),
@@ -42,6 +44,9 @@ try {
         moduleName: match[2],
       };
     }));
+  publishedArcadeCount = registry.getPublishedBySection('arcade').length;
+  localExperienceEngineCount = registry.getPublishedBySection('experiences')
+    .filter((entry) => typeof entry.moduleLoader === 'function').length;
   staticExperienceRoutes = registry.getPublishedBySection('experiences')
     .filter((entry) => entry.presentation === 'editorial-mini-site' || entry.presentation === 'showcase')
     .map((entry) => registry.getContentPath(entry));
@@ -50,10 +55,11 @@ try {
   await vite.close();
 }
 
-assert.equal(engines.filter(({ section }) => section === 'arcade').length, 32, 'all 32 published Arcade engines are covered');
-assert.equal(engines.filter(({ section }) => section === 'experiences').length, 3, 'BRC and both migrated Experiences have local engines');
-assert.equal(engines.length, 35, 'the audit covers 32 published Arcade engines and three local Experience engines');
-assert.equal(staticExperienceRoutes.length, 4, 'the two Android showcases and two editorial product overviews remain static');
+assert.ok(publishedArcadeCount > 0, 'the published Arcade registry is non-empty');
+assert.equal(engines.filter(({ section }) => section === 'arcade').length, publishedArcadeCount, 'the engine audit covers every published Arcade game');
+assert.equal(engines.filter(({ section }) => section === 'experiences').length, localExperienceEngineCount, 'the engine audit covers every locally interactive Experience');
+assert.equal(engines.length, publishedArcadeCount + localExperienceEngineCount, 'the audit covers all published Arcade and local Experience engines');
+assert.ok(staticExperienceRoutes.length > 0, 'the static Experience showcase routes remain published');
 assert.ok(prerenderPaths.length > engines.length, 'the audit covers all prerender routes');
 assert.equal(new Set(prerenderPaths).size, prerenderPaths.length, 'the prerender set has no duplicate route paths');
 

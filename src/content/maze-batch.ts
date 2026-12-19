@@ -30,7 +30,11 @@ export const mazePrintables: readonly PrintableItem[] = (records as unknown as r
   publishedAt: '2026-12-17',
   updatedAt: '2026-12-17',
   seo: { title: `${record.title} printable maze | NoCharge Printables`, description: record.summary },
-  relatedSlugs: ['paper-puzzles-without-a-screen', 'printing-browser-sheets-on-letter-and-a4'],
+  relatedSlugs: [
+    'paper-puzzles-without-a-screen',
+    'printing-browser-sheets-on-letter-and-a4',
+    ...(record.slug === 'mazes-sleigh-bell-route' ? ['winter-holiday-printable-activities'] : []),
+  ],
   sheetType: 'maze',
   paperSizes: ['letter', 'a4'],
   orientation: 'portrait',

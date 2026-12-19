@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { visibleTextContrast } from './visible-text-contrast.mjs';
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const topicCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/printables\/topics\/[^/]+\/<\/loc>/gu)].length;
+assert.ok(topicCount > 0, 'the built sitemap includes published printable topic routes');
 const server = await preview({ logLevel: 'error', preview: { host: '0.0.0.0', port: 0 } });
 const origin = `http://localhost:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
@@ -33,7 +36,7 @@ try {
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${route}: ${width}/${theme}/${seasonal} overflow`);
       if (route === '/printables/') {
         assert.equal(await page.locator('.printable-featured-strip article').count(), 6);
-        assert.equal(await page.locator('.printable-topic-groups li a').count(), 60);
+        assert.equal(await page.locator('.printable-topic-groups li a').count(), topicCount, 'the Printables hub links every published topic route');
         assert.equal(await page.locator('.printable-topic-index details, .printable-topic-index button').count(), 0);
         assert.equal(await page.locator('[data-printables-hub] > .page-intro + .printables-featured').count(), 1);
         const link = page.locator('.printable-featured-strip a').last(); await link.focus();

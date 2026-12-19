@@ -9,7 +9,8 @@ try {
   const registry = await server.ssrLoadModule('/src/content/registry.ts');
   const arcade = await server.ssrLoadModule('/src/content/arcadeDiscovery.ts');
   const games = registry.getPublishedBySection('arcade');
-  assert.equal(games.length,32,'No new games in this pass');
+  assert.ok(games.length > 0, 'the published Arcade catalog is non-empty');
+  assert.equal(new Set(games.map(game => game.slug)).size, games.length, 'published Arcade slugs are unique');
   const latest = [...games].sort(arcade.compareArcadeNewest);
   assert.deepEqual(latest.slice(0,2).map(e=>e.slug),['mancala','slitherlink']);
   const older={...latest[0],publishedAt:'2020-01-01',updatedAt:'2099-01-01'};

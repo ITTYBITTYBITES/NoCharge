@@ -364,4 +364,94 @@ export const printableGuides: readonly GuideArticle[] = [
       },
     ],
   },
+  {
+    id: 'guide-winter-holiday-printable-activities',
+    slug: 'winter-holiday-printable-activities',
+    status: 'published',
+    title: 'Winter and holiday printables for flexible, screen-free activity',
+    summary: 'Choose seasonal mazes, mini Sudoku, and open-ended paper activities, then prepare readable Letter or A4 copies for a relaxed table or classroom.',
+    section: 'guides',
+    kind: 'guide',
+    category: 'Printable guides',
+    tags: ['printables', 'winter', 'holiday', 'screen-free', 'paper activities'],
+    featured: false,
+    publishedAt: PUBLISHED_ON,
+    updatedAt: PUBLISHED_ON,
+    seo: {
+      title: 'Winter and holiday printables for flexible, screen-free activity | NoCharge Guides',
+      description: 'A practical, year-round guide to choosing seasonal mazes, four-by-four Sudoku, and open-ended paper activities, with accessible print and group ideas.',
+    },
+    relatedSlugs: [
+      'snowflake-4x4-sudoku',
+      'gingerbread-4x4-sudoku',
+      'ornament-4x4-sudoku',
+      'candlelight-4x4-sudoku',
+      'mazes-sleigh-bell-route',
+      'mini-4x4-sudoku',
+      'sudoku-helper',
+    ],
+    sections: [
+      {
+        heading: 'Build a small menu of paper activities',
+        paragraphs: [
+          'A useful printable round-up is less about collecting every page and more about making a few clear choices. A quiet table might need one maze, one small number puzzle, and an open-ended page for drawing or writing. A classroom station may need several copies of one activity, with a second option ready for anyone who prefers a different kind of thinking. Keeping the menu compact makes the instructions easier to explain and the materials simpler to organize.',
+          'The winter and holiday collection brings together published sheets rather than creating a temporary set of routes. It includes pencil mazes and four-by-four Sudoku alongside writing prompts, journals, and a scorecard. Those formats support different moods: a solver can follow a marked route, reason through a grid, leave an imaginative response, or record a shared game. Choose by the activity people want to do, not by a requirement to finish a bundle.',
+        ],
+      },
+      {
+        heading: 'Choose a maze or an open-ended page',
+        paragraphs: [
+          'A maze offers a definite path to trace, which can suit someone who likes visible progress and a clear goal. Read the start and finish directions first, then follow adjoining open corridors without crossing a wall. A light pencil line is easy to correct if a branch turns into a dead end. When several people share a table, invite them to describe a route choice instead of comparing how quickly they finish.',
+          'Open-ended sheets provide another kind of structure. A journal or writing prompt leaves room for a personal answer, while a scorecard supports a game the group has already chosen. These pages do not have a single correct response, so explain that before handing them out. The collection can be used for independent work, a paired activity, or a quiet pause between other plans; none of the sheets needs to become a contest.',
+        ],
+        links: [
+          { label: 'Browse the winter and holiday printable collection', path: '/printables/holiday/' },
+          { label: 'Try the Sleigh Bell Route paper maze', path: '/printables/mazes-sleigh-bell-route/' },
+        ],
+      },
+      {
+        heading: 'Use mini Sudoku to practice one rule at a time',
+        paragraphs: [
+          'A four-by-four Sudoku keeps the symbol set small while preserving the familiar logic: each row, column, and outlined two-by-two box uses one of each digit from one through four. Start by looking for a unit with several givens, then say which digits are already present. A pencil candidate is only a possibility, not a commitment; write it lightly and erase it when another clue rules it out.',
+          'The themed sheets share the same underlying grid rules, so a person can choose a visual style without needing to learn a new puzzle mechanic. The Pocket 4×4 Mini Sudoku is another option when a plain starter page is preferable. Keep any answer key hidden during the attempt and use it afterward to find the first conflicting entry, rather than copying a completed grid as the method.',
+        ],
+        links: [
+          { label: 'Print the Snowflake 4×4 Sudoku', path: '/printables/snowflake-4x4-sudoku/' },
+          { label: 'Print the Gingerbread 4×4 Sudoku', path: '/printables/gingerbread-4x4-sudoku/' },
+          { label: 'Print the Ornament 4×4 Sudoku', path: '/printables/ornament-4x4-sudoku/' },
+          { label: 'Print the Candlelight 4×4 Sudoku', path: '/printables/candlelight-4x4-sudoku/' },
+          { label: 'Print the Pocket 4×4 Mini Sudoku', path: '/printables/mini-4x4-sudoku/' },
+          { label: 'Open the Sudoku Helper for 6×6 or 9×9 notes', path: '/tools/sudoku-helper/' },
+        ],
+      },
+      {
+        heading: 'Make the table comfortable for different solvers',
+        paragraphs: [
+          'Offer choice in page size, print scale, writing tools, and the amount of help available. A person who finds dense grids tiring may prefer a maze with wider paths or an open-ended journal. Someone who enjoys deduction may want a Sudoku and a soft pencil for notes. Large print, stronger contrast, extra working paper, or a spoken explanation can make an activity easier to approach without changing its central idea.',
+          'Keep the pace flexible. There is no need to set a deadline, announce a winner, or require everyone to finish the same sheet. A pause can be part of the activity, and leaving a puzzle unfinished is an acceptable stopping point. For a group, agree whether people will work alone, take turns reading instructions, or ask one another for hints. Clear expectations reduce pressure and make it easier to join in.',
+        ],
+      },
+      {
+        heading: 'Prepare a shared activity without turning it into a test',
+        paragraphs: [
+          'Before people begin, name the goal in plain language: trace one legal maze route, try a few Sudoku deductions, or add a response to a writing page. Explain what counts as a hint and where the answer key is kept. If the activity is for a class or family table, participants can compare strategies after working separately, or solve together by taking turns suggesting the next step.',
+          'Focus discussion on choices rather than speed or ranking. Ask which clue helped, where a route closed, or what kind of support made the page easier to use. A person can pass on a question or choose another sheet. These simple options let the printable serve as an invitation instead of a measure of ability, and they work whether the group has a brief opening or a longer block of free time.',
+        ],
+      },
+      {
+        heading: 'Print copies that stay readable',
+        paragraphs: [
+          'Select the paper size that matches the paper loaded in the printer, then inspect the browser preview before printing a stack. US Letter and A4 have slightly different proportions; the matching setting helps preserve margins and the intended page layout. Check that maze walls, Sudoku boxes, directions, and answer-key boundaries remain visible. If a line is clipped or a grid feels cramped, adjust the print scale or margins and preview again.',
+          'Most activities work well with ordinary paper and pencil. For a shared table, print learner copies first and keep any answer pages separate until they are requested. A spare copy can help someone who wants a fresh grid after making many marks. The sheets are composed in the browser, and the print workflow is also where a visitor chooses to save a PDF locally; completed paper notes are not sent back through the page.',
+        ],
+      },
+      {
+        heading: 'Keep the collection useful beyond one occasion',
+        paragraphs: [
+          'A winter or holiday motif can make a page feel familiar, but the activity itself can be reused in many settings. A maze still practices route tracing during a quiet break; a small Sudoku remains a number puzzle at a learning station; and an open-ended journal can support a reflection whenever a group has something to record. Keep the descriptions with the sheets so a later reader can choose a page without relying on a calendar or a one-time event.',
+          'Store blank copies separately from completed examples and answer keys. If an activity is used with a group, note which formats were comfortable and which instructions needed clarification. The next choice can be based on that feedback: another maze, a different Sudoku grid, or a page that invites writing rather than a single solution. A small, adaptable collection is easier to maintain than a fixed program and remains useful as the people and setting change.',
+        ],
+      },
+    ],
+  },
 ];

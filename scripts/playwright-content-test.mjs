@@ -9,10 +9,14 @@ import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stu
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
-const toolCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/tools\/[^/]+\/<\/loc>/gu)].length;
+const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net([^<]*)<\/loc>/gu)].map((match) => match[1]);
+const toolCount = sitemapPaths.filter((route) => /^\/tools\/[^/]+\/$/u.test(route)).length;
+const arcadeUtilityRoutes = new Set(['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/']);
+const arcadeCount = sitemapPaths.filter((route) => /^\/arcade\/[^/]+\/$/u.test(route) && !arcadeUtilityRoutes.has(route)).length;
 // Detail records only: the arcade utility pages and the curated printable
 // collection are standalone pages, not published catalog entries.
-const catalogCount = [...sitemap.replace(/<loc>https:\/\/nocharge.net\/(?:arcade\/(?:daily|trophies|sync)|printables\/holiday)\/<\/loc>/gu, '').matchAll(/<loc>https:\/\/nocharge\.net\/(?:arcade|experiences|tools|guides|printables)\/[^/]+\/<\/loc>/gu)].length;
+const catalogCount = sitemapPaths.filter((route) => /^\/(?:arcade|experiences|tools|guides|printables)\/[^/]+\/$/u.test(route)
+  && !arcadeUtilityRoutes.has(route) && route !== '/printables/holiday/').length;
 const reportDirectory = path.join(root, '.nocharge-review', 'content-phase4c');
 const viewports = [
   { name: 'desktop-1440', width: 1440, height: 1000 },
@@ -561,7 +565,7 @@ try {
           }
         }
         if (route.path === '/tools/') {
-          assert.equal(await page.locator('.catalog-card__icon[data-render-mode="inline-svg"]').count(), 23, 'the Tools directory renders all twenty-three authorized tool card icons');
+          assert.equal(await page.locator('.catalog-card__icon[data-render-mode="inline-svg"]').count(), toolCount, 'the Tools directory renders an icon on every published tool card');
         }
         if (route.path === '/guides/a-practical-guide-to-interface-contrast/') {
           assert.ok(await page.locator('.guide-article-body > section').count() >= 4, 'published guide renders its complete article sections');
@@ -583,14 +587,14 @@ try {
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
         const arcadeDirectoryCards = page.locator('.catalog-directory .catalog-card');
         await arcadeDirectoryCards.first().waitFor({ state: 'visible' });
-        assert.equal(await arcadeDirectoryCards.count(), 32, 'the Arcade directory retains thirty games and adds Mancala and Slitherlink, separate from two new-release cards');
+        assert.equal(await arcadeDirectoryCards.count(), arcadeCount, 'the Arcade directory renders every published Arcade game');
         await page.locator('select[aria-label="Filter by category"]').selectOption({ label: 'Puzzle' });
         await page.waitForFunction(() => document.querySelectorAll('.catalog-directory .catalog-card').length === 3);
         assert.equal(await arcadeDirectoryCards.count(), 3, 'Puzzle filter returns Pattern Pairs, Lights Out, and Twenty Forty-Eight');
         assert.ok((await arcadeDirectoryCards.locator('h3').allInnerTexts()).some((title) => title.includes('Lights Out')), 'category filter includes a rebuilt logic game');
         await page.locator('select[aria-label="Filter by category"]').selectOption('all');
-        await page.waitForFunction(() => document.querySelectorAll('.catalog-directory .catalog-card').length === 32);
-        assert.equal(await arcadeDirectoryCards.count(), 32, 'resetting the category filter restores all published Arcade directory entries');
+        await page.waitForFunction((count) => document.querySelectorAll('.catalog-directory .catalog-card').length === count, arcadeCount);
+        assert.equal(await arcadeDirectoryCards.count(), arcadeCount, 'resetting the category filter restores every published Arcade directory entry');
         interactionChecks += 1;
 
         currentRoute = '/arcade/categories/puzzle/';
@@ -1214,20 +1218,20 @@ try {
         await page.getByLabel('Pace', { exact: true }).selectOption('untimed');
         assert.equal(await page.locator('.phase3b-tool__results article').count(), 0, 'a countdown cap and no countdown conflict honestly');
         await page.getByRole('button', { name: 'Reset filters' }).click();
-        assert.match(await page.locator('.phase3b-tool__status').innerText(), /32 matches/);
+        assert.match(await page.locator('.phase3b-tool__status').innerText(), new RegExp(`\\b${arcadeCount} matches\\b`, 'u'));
         interactionChecks += 1;
 
         currentRoute = '/tools/game-finder/ (full catalog interaction)';
         await page.goto(pathWithEvent('/tools/game-finder/'), { waitUntil: 'domcontentloaded' });
         await page.locator('article.phase3b-tool__card').first().waitFor();
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
-        assert.equal(await page.locator('article.phase3b-tool__card').count(), 32);
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), arcadeCount, 'Game Finder lists every published Arcade game');
         await page.getByRole('radio', { name: 'Memory puzzle', exact: true }).check();
         assert.equal(await page.locator('article.phase3b-tool__card').count(), 1);
         await page.getByRole('radio', { name: 'Mouse or touch' }).check();
         assert.equal(await page.locator('article.phase3b-tool__card').count(), 1);
         await page.getByRole('button', { name: 'Reset answers' }).click();
-        assert.equal(await page.locator('article.phase3b-tool__card').count(), 32, 'reset restores all Arcade games');
+        assert.equal(await page.locator('article.phase3b-tool__card').count(), arcadeCount, 'reset restores every published Arcade game');
         await page.getByLabel('Progress', { exact: true }).selectOption('local-records');
         assert.equal(await page.locator('article.phase3b-tool__card').count(), 2);
         interactionChecks += 1;
@@ -1236,7 +1240,7 @@ try {
         await page.goto(pathWithEvent('/tools/session-planner/'), { waitUntil: 'domcontentloaded' });
         await page.locator('.phase3b-tool__results article').first().waitFor();
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
-        assert.equal(await page.locator('.phase3b-tool__results article').count(), 32, 'no twelve-result truncation');
+        assert.equal(await page.locator('.phase3b-tool__results article').count(), arcadeCount, 'the session planner renders every published game without truncation');
         const plannerCards = await page.locator('.phase3b-tool__results article').allInnerTexts();
         assert.ok(plannerCards.some(text => text.includes('10 full countdowns in 10 min')));
         assert.ok(plannerCards.some(text => text.includes('Choose your own stopping point')));

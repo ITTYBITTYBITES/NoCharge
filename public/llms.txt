@@ -20,11 +20,12 @@
 - [Arcade](https://nocharge.net/arcade/): Browser puzzle, word, board, and memory games playable locally.
 - [Tools](https://nocharge.net/tools/): Local-first browser utilities.
 - [Guides](https://nocharge.net/guides/): Original guides on local-first browser workflows, accessible interface contrast, and printing or solving paper activities.
-- [Printables](https://nocharge.net/printables/): Fifteen browser-composed US Letter/A4 sheets across six categories: number and logic puzzles, word ciphers, pixel coloring, maze and level design, two-player board games, multiplayer scorecards, practice, and reading logs. Hidden answer keys stay out of print unless requested and then begin on a separate page; the sheets link to related Arcade games, Tools, and Guides.
+- [Printables](https://nocharge.net/printables/): Browser-composed US Letter/A4 sheets across six categories: number and logic puzzles, word ciphers, pixel coloring, maze and level design, two-player board games, multiplayer scorecards, practice, and reading logs. Hidden answer keys stay out of print unless requested and then begin on a separate page; the sheets link to related Arcade games, Tools, and Guides.
 - [Print browser worksheets on US Letter or A4](https://nocharge.net/guides/printing-browser-sheets-on-letter-and-a4/): Page-size selection, print-preview checks, and readable margins.
 - [A calm way to solve paper puzzles without a screen](https://nocharge.net/guides/paper-puzzles-without-a-screen/): Flexible pencil strategies for logic puzzles, word searches, practice sheets, and logs.
 - [Mazes for a quiet evening](https://nocharge.net/guides/mazes-for-a-quiet-evening/): Route choice, pacing, dead-end marks, and when to open the answer key.
 - [4×4 mini Sudoku with kids or a classroom](https://nocharge.net/guides/mini-4x4-sudoku-with-kids-and-classrooms/): Running a set, starting clues, erasable pencil notes, and answer-key checks.
+- [Winter and holiday printables for flexible, screen-free activity](https://nocharge.net/guides/winter-holiday-printable-activities/): Choose evergreen seasonal mazes, mini Sudoku, and open-ended paper activities, then prepare readable Letter or A4 copies.
 - [Discover](https://nocharge.net/discover/): Filterable index of published catalog entries.
 - [Articles](https://nocharge.net/articles/): Editorial articles directory.
 - [Quiet Setup](https://nocharge.net/setup/): Quiet workspace and puzzle setup reading library.
@@ -39,6 +40,7 @@
 - [Reseller profit: a cost checklist, margin vs ROI, and a worked example](https://nocharge.net/guides/reseller-profit-fees-margin-and-sourcing-checklist/): Build a resale estimate from explicit costs, distinguish margin from return on item cost, and compare a sourcing ceiling with a break-even price using fictional fees.
 - [A practical guide to checking interface contrast](https://nocharge.net/guides/a-practical-guide-to-interface-contrast/): A repeatable workflow for checking text contrast in real components, themes, states, and layered backgrounds, with clear limits on what a ratio can prove.
 - [A local-first workflow for browser tools](https://nocharge.net/guides/a-local-first-workflow-for-browser-tools/): Choose browser utilities with clear data boundaries, limit what you enter, inspect the output, and finish with an intentional cleanup step.
+- [A practical game-night kit](https://nocharge.net/guides/game-night-kit/): Set up a low-pressure shared activity with clear roles, optional scoring, and accessible ways to participate.
 
 ## Optional Full Context
 

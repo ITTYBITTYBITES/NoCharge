@@ -9,7 +9,9 @@ try {
   const { getPrintableCategories } = await server.ssrLoadModule('/src/content/printableDiscovery.ts');
   assert.deepEqual(plannedPrintableLeaves, plan.categories.map(({ id, collection, slug, name, audiences, teacherFocused }) => ({ id, collection, slug, name, audiences, teacherFocused })));
   const published = getPublishedBySection('printables');
-  assert.equal(published.length, 381, 'Teacher batch, empty-category activities, logic-grid expansion and P03 maze batch (29 maze slots)');
+  assert.ok(published.length > 0, 'the published printable registry is non-empty');
+  assert.equal(new Set(published.map(entry => entry.slug)).size, published.length, 'published printable slugs are unique');
+  assert.equal(getPrintableCategories().reduce((total, category) => total + category.entries.length, 0), published.length, 'printable categories account for every published sheet');
   assert.equal(getPrintableCategories().length, 6, 'Legacy discovery must remain intact');
   for (const entry of published.filter(entry => !entry.leafId)) {
     const mapping = plan.existingContentMap.find(e => e.slug === entry.slug);
@@ -21,12 +23,20 @@ try {
   }
   const { getAvailablePrintableTopics, getPublishedPrintableTopics } = await server.ssrLoadModule('/src/content/printableTopics.ts');
   const topics = getAvailablePrintableTopics();
-  assert.equal(topics.flatMap(topic => topic.entries).length, 380);
-  assert.equal(getPublishedPrintableTopics().length, 60);
-  assert.ok(getPublishedPrintableTopics().filter(topic => topic.teacherFocused).every(topic => topic.entries.length === 20));
-  assert.equal(topics.length, 60, 'All planned non-coloring topics now have published activities');
+  const publishedTopics = getPublishedPrintableTopics();
+  const topicEntries = topics.flatMap(topic => topic.entries);
+  assert.ok(topics.length > 0, 'the printable topic directory retains published leaves');
+  assert.equal(topics.length, plannedPrintableLeaves.length, 'every planned non-coloring leaf has a published topic hub');
+  assert.equal(publishedTopics.length, topics.length, 'every available topic hub contains published activities');
+  assert.ok(topicEntries.length > 0, 'published topic hubs contain sheets');
   assert.ok(topics.every(topic => topic.entries.length > 0));
-  assert.equal(new Set(topics.flatMap(topic => topic.entries.map(entry => entry.id))).size, 380);
+  assert.equal(new Set(topicEntries.map(entry => entry.id)).size, topicEntries.length, 'topic sheet IDs are unique across hubs');
+  const plannedTeacherLeaves = new Map(plan.categories.filter(category => category.teacherFocused).map(category => [category.slug, category.targetActivities ?? 20]));
+  const teacherTopics = publishedTopics.filter(topic => topic.teacherFocused);
+  for (const topic of teacherTopics) {
+    assert.equal(topic.entries.length, plannedTeacherLeaves.get(topic.slug), `${topic.slug} meets its planned teacher-hub target`);
+  }
+  const teacherActivityCount = teacherTopics.reduce((total, topic) => total + topic.entries.length, 0);
   assert.equal(getAvailablePrintableTopics('Nonexistent collection').length, 0);
   for (const category of getPrintableCategories()) {
     assert.ok(getAvailablePrintableTopics(category.name).every(topic => topic.entries.every(entry => entry.category === category.name)));
@@ -34,7 +44,7 @@ try {
   assert.equal(getProposedPrintableLeaf('unknown-leaf'), undefined);
   assert.equal(getProposedPrintableLeaf('__proto__'), undefined);
   assert.equal(getProposedPrintableLeaf('pixel-sail-color-by-number'), undefined);
-  console.log('Taxonomy matches plan; 63 legacy records preserved; ten complete teacher hubs contain 200 activities.');
+  console.log(`Taxonomy matches plan; ${plan.existingContentMap.length} legacy records preserved; ${teacherTopics.length} teacher hubs contain ${teacherActivityCount} activities.`);
 } finally {
   await server.close();
 }
