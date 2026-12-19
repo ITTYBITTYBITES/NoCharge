@@ -95,7 +95,7 @@ export const printableEntries: readonly PrintableItem[] = [
       title: 'Pocket 4×4 Mini Sudoku printable | NoCharge Printables',
       description: 'Print a beginner-friendly 4×4 mini Sudoku with two-by-two boxes, Letter and A4 layouts, and a separately printed optional solution.',
     },
-    relatedSlugs: ['mini-sudoku', 'sudoku-helper', 'paper-puzzles-without-a-screen'],
+    relatedSlugs: ['mini-sudoku', 'sudoku-helper', 'paper-puzzles-without-a-screen', 'winter-holiday-printable-activities'],
     sheetType: 'mini-sudoku',
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',

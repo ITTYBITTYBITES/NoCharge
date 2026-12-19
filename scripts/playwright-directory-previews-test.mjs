@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -7,6 +8,9 @@ import { preview } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
+const toolCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net\/tools\/[^/]+\/<\/loc>/gu)].length;
+assert.ok(toolCount > 0, 'the built sitemap includes published tool routes');
 const server = await preview({
   configFile: path.join(root, 'vite.config.ts'), root, logLevel: 'error',
   preview: { host: '127.0.0.1', port: 0 },
@@ -284,7 +288,7 @@ async function assertToolsDirectory(page, theme, width, exerciseTagNavigation) {
   }
 
   const cards = page.locator('.catalog-directory .catalog-grid > .catalog-card[data-section="tools"]');
-  assert.equal(await cards.count(), 23, `${theme.name}/${width} shows all 23 tool cards before filtering`);
+    assert.equal(await cards.count(), toolCount, `${theme.name}/${width} shows every published tool card before filtering`);
   if (exerciseTagNavigation) {
     const firstJump = quickJumps.first();
     const expected = new URL(await firstJump.getAttribute('href'), origin);

@@ -5,8 +5,12 @@ const loader = await createServer({ server: { middlewareMode: true }, optimizeDe
 try {
   const { getPublishedPrintableTopics, getPrintableTopicPath } = await loader.ssrLoadModule('/src/content/printableTopics.ts');
   const { getPageSEO } = await loader.ssrLoadModule('/src/site.ts');
+  const plan = JSON.parse(readFileSync('docs/printables/production-plan.json', 'utf8'));
   const topics = getPublishedPrintableTopics();
-  assert.equal(topics.length, 60);
+  assert.ok(topics.length > 0, 'the published topic directory is non-empty');
+  assert.equal(topics.length, plan.categories.length, 'every planned printable leaf has a published topic route');
+  assert.deepEqual([...topics.map(topic => topic.slug)].sort(), plan.categories.map(category => category.slug).sort());
+  assert.equal(new Set(topics.map(topic => topic.slug)).size, topics.length, 'printable topic slugs are unique');
   const hub = readFileSync('dist/printables/index.html', 'utf8');
   const sitemap = readFileSync('dist/sitemap.xml', 'utf8');
   for (const topic of topics) {
@@ -26,5 +30,5 @@ try {
   const featuredHtml = hub.slice(hub.indexOf('<section class="printables-featured"'), hub.indexOf('<section class="section-spacing"'));
   assert.equal((featuredHtml.match(/<article class="catalog-card printable-sheet-card(?: printable-sheet-card--preview)?"/gu) ?? []).length, 6);
   assert.ok(hub.includes('/printables/pixel-sail-color-by-number/'), 'unassigned legacy sheet remains discoverable');
-  console.log('PASS all 60 topic routes: native hub/sheet links, static content, canonical, sitemap, breadcrumbs and six featured sheets.');
+  console.log(`PASS all ${topics.length} topic routes: native hub/sheet links, static content, canonical, sitemap, breadcrumbs and six featured sheets.`);
 } finally { await loader.close(); }

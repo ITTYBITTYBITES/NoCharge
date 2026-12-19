@@ -648,7 +648,7 @@ export const phase3bToolEntries: readonly ToolItem[] = [
       title: 'Sudoku Helper — inspect cell candidates without auto-filling | NoCharge Tools',
       description: 'Enter a 6×6 or 9×9 grid, inspect row/column/box candidates, and optionally reveal one completion without a uniqueness claim.',
     },
-    relatedSlugs: ['nonogram-clue-calculator', 'solitaire-comparator', 'a-local-first-workflow-for-browser-tools', 'mini-4x4-sudoku', 'mini-4x4-sudoku-with-kids-and-classrooms'],
+    relatedSlugs: ['nonogram-clue-calculator', 'solitaire-comparator', 'a-local-first-workflow-for-browser-tools', 'mini-4x4-sudoku', 'mini-4x4-sudoku-with-kids-and-classrooms', 'winter-holiday-printable-activities'],
     moduleId: 'sudoku-helper',
     moduleLoader: () => import('../modules/tools/SudokuHelper'),
     instructions: 'Choose a grid size, focus a cell, and enter digits from one through the selected size. The status lists candidates excluded from the same row, column, and box. Arrow keys move around the board; Backspace clears a cell. Reveal one solution is an explicit spoiler and attempts a consistent completion without claiming uniqueness.',

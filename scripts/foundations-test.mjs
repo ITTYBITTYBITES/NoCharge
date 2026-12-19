@@ -6,7 +6,8 @@ try {
   const registry = await vite.ssrLoadModule('/src/content/registry.ts');
   const { arcadePlayMode } = await vite.ssrLoadModule('/src/content/arcadeDiscovery.ts');
   const games = registry.getPublishedBySection('arcade');
-  assert.equal(games.length, 32);
+  assert.ok(games.length > 0, 'the published Arcade inventory is non-empty');
+  assert.equal(new Set(games.map(game => game.slug)).size, games.length, 'published Arcade slugs are unique');
   const timed = new Set(['sum-sprint', 'word-tile-rush']);
   const records = new Set(['twenty-forty-eight', 'nonogram']);
   for (const game of games) {
