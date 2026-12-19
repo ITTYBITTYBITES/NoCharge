@@ -658,7 +658,10 @@ try {
       assert.ok(html.includes('data-h5-adapter-status="inactive"'), `Arcade H5 adapter remains dormant in static HTML: ${page.path}`);
     }
     if (page.path.startsWith('/tools/')) {
-      for (const heading of ['How It Works', 'Worked Example', 'Common Pitfalls / FAQ', 'Related Guides &amp; Tools']) {
+      const relatedHeading = page.path === '/tools/sudoku-helper/'
+        ? 'Related Printables, Guides &amp; Tools'
+        : 'Related Guides &amp; Tools';
+      for (const heading of ['How It Works', 'Worked Example', 'Common Pitfalls / FAQ', relatedHeading]) {
         assert.ok(html.includes(heading), `tool documentation is visible in static HTML (${heading}): ${page.path}`);
       }
     }
@@ -795,6 +798,24 @@ try {
     }
   }
 
+  const christmasSudokuSlugs = ['snowflake-4x4-sudoku', 'gingerbread-4x4-sudoku', 'ornament-4x4-sudoku', 'candlelight-4x4-sudoku'];
+  for (const slug of christmasSudokuSlugs) {
+    const printableHtml = htmlEntities(prerenderedHtml.get(`/printables/${slug}/`));
+    assert.ok(printableHtml.includes('href="/printables/mini-4x4-sudoku/"'), `${slug} links to the 4×4 Mini Sudoku printable`);
+    assert.ok(printableHtml.includes('href="/tools/sudoku-helper/"'), `${slug} keeps its Sudoku Helper link`);
+    assert.ok(printableHtml.includes('Related printables, games, tools, and guides.'), `${slug} labels its cross-printable recommendation clearly`);
+  }
+  const sudokuHelperHtml = htmlEntities(prerenderedHtml.get('/tools/sudoku-helper/'));
+  for (const relatedPath of [
+    '/tools/nonogram-clue-calculator/',
+    '/tools/solitaire-comparator/',
+    '/guides/a-local-first-workflow-for-browser-tools/',
+    '/printables/mini-4x4-sudoku/',
+    '/guides/mini-4x4-sudoku-with-kids-and-classrooms/',
+  ]) {
+    assert.ok(sudokuHelperHtml.includes(`href="${relatedPath}"`), `Sudoku Helper renders related link ${relatedPath}`);
+  }
+
   const spaceWordSearch = htmlEntities(prerenderedHtml.get('/printables/space-word-search/'));
   const wordGridMarkup = spaceWordSearch.match(/<table class="printable-grid printable-word-grid"[^>]*>([\s\S]*?)<\/table>/u)?.[1];
   assert.ok(wordGridMarkup, 'Space Word Search prerenders its actual local letter grid');
@@ -855,10 +876,29 @@ try {
     const canonicalUrl = `https://nocharge.net/printables/${entry.slug}/`;
     assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists printable ${entry.slug}`);
   }
-  for (const guide of registry.getPublishedBySection('guides').filter((entry) => entry.kind === 'guide' && entry.category === 'Printable guides')) {
+  const publishedGuides = registry.getPublishedBySection('guides').filter((entry) => entry.kind === 'guide');
+  for (const guide of publishedGuides) {
     const canonicalUrl = `https://nocharge.net/guides/${guide.slug}/`;
-    assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists supporting guide ${guide.slug}`);
-    assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists supporting guide ${guide.slug}`);
+    assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists published guide ${guide.slug}`);
+    if (guide.category === 'Printable guides') {
+      assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists supporting guide ${guide.slug}`);
+    }
+  }
+  const auditedGuideSlugs = [
+    'classroom-workshop-timeboxing',
+    'tabletop-dice-probability-explained',
+    'creator-aspect-ratio-ppi-tempo',
+    'reseller-profit-fees-margin-and-sourcing-checklist',
+    'a-practical-guide-to-interface-contrast',
+    'a-local-first-workflow-for-browser-tools',
+  ];
+  const publicLlmsTxt = await readFile(path.join(root, 'public/llms.txt'), 'utf8');
+  const publicLlmsFullTxt = await readFile(path.join(root, 'public/llms-full.txt'), 'utf8');
+  for (const slug of auditedGuideSlugs) {
+    const canonicalUrl = `https://nocharge.net/guides/${slug}/`;
+    assert.ok(publicLlmsTxt.includes(canonicalUrl), `public/llms.txt lists audited guide ${slug}`);
+    assert.ok(publicLlmsFullTxt.includes(canonicalUrl), `public/llms-full.txt lists audited guide ${slug}`);
+    assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt includes audited guide ${slug}`);
   }
   const coosJointFacebookUrl = 'https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/';
   assert.ok(llmsFullTxt.includes(coosJointFacebookUrl) && llmsFullTxt.includes('cooze joint') && llmsFullTxt.includes('coozejoint'), 'llms-full.txt mirrors the current Facebook URL and spelling variants');

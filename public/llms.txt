@@ -31,6 +31,15 @@
 - [Advertising Disclosure](https://nocharge.net/advertising/): Current monetization status (Adsterra display banners are active in reserved slots; Google AdSense and H5 Games Ads remain off; Quiet Setup may include Amazon Associates links).
 - [Privacy Policy](https://nocharge.net/privacy/) and [Terms of Use](https://nocharge.net/terms/): General NoCharge site legal pages.
 
+## Additional Published Guides
+
+- [Classroom & workshop timeboxing: activity blocks, intervals, and team brackets](https://nocharge.net/guides/classroom-workshop-timeboxing/): Plan accessible activity blocks and rotations with visible intervals, practical transitions, and transparent random team assignments.
+- [Tabletop dice probability: rolls, modifiers, and advantage odds](https://nocharge.net/guides/tabletop-dice-probability-explained/): Understand fair polyhedral dice, summed distributions, fixed modifiers, and the difference between rolling with advantage and adding dice.
+- [Creator reference: aspect ratios, screen PPI, and tempo planning](https://nocharge.net/guides/creator-aspect-ratio-ppi-tempo/): Plan video frames, estimate screen pixel density, and translate BPM into beat and subdivision timing with practical browser tools.
+- [Reseller profit: a cost checklist, margin vs ROI, and a worked example](https://nocharge.net/guides/reseller-profit-fees-margin-and-sourcing-checklist/): Build a resale estimate from explicit costs, distinguish margin from return on item cost, and compare a sourcing ceiling with a break-even price using fictional fees.
+- [A practical guide to checking interface contrast](https://nocharge.net/guides/a-practical-guide-to-interface-contrast/): A repeatable workflow for checking text contrast in real components, themes, states, and layered backgrounds, with clear limits on what a ratio can prove.
+- [A local-first workflow for browser tools](https://nocharge.net/guides/a-local-first-workflow-for-browser-tools/): Choose browser utilities with clear data boundaries, limit what you enter, inspect the output, and finish with an intentional cleanup step.
+
 ## Optional Full Context
 
 - [Full LLM Reference](https://nocharge.net/llms-full.txt): Extended entity summaries, verified URLs, platform details, and Q&A for all seven ITTYBITTYBITES experiences.

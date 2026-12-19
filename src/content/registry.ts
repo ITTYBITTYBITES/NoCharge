@@ -1295,10 +1295,11 @@ export function validateContentRegistry(entries: readonly CatalogEntry[]): Regis
       if (entry.status === 'published' && (entry.kind === 'tool' || entry.kind === 'guide' || entry.kind === 'arcade' || entry.kind === 'printable')) {
         const supportedRelatedKind = target.kind === 'tool'
           || target.kind === 'guide'
+          || entry.kind === 'tool' && target.kind === 'printable'
           || entry.kind === 'guide' && (target.kind === 'printable' || target.kind === 'experience')
-          || entry.kind === 'printable' && target.kind === 'arcade';
+          || entry.kind === 'printable' && (target.kind === 'arcade' || target.kind === 'printable');
         if (!supportedRelatedKind) {
-          const allowed = entry.kind === 'printable' ? 'published Arcade games, tools, or guides' : entry.kind === 'guide' ? 'published tools, guides, printables, or Experiences' : 'published tools or guides';
+          const allowed = entry.kind === 'printable' ? 'published Arcade games, tools, guides, or printables' : entry.kind === 'guide' ? 'published tools, guides, printables, or Experiences' : entry.kind === 'tool' ? 'published tools, guides, or printables' : 'published tools or guides';
           issues.push({ code: 'invalid-related-link', message: `published ${entry.kind} “${entry.slug}” may relate only to ${allowed}.`, entryId: entry.id, slug: entry.slug });
         }
       }
