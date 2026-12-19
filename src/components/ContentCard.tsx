@@ -4,6 +4,7 @@ import { categoryLabel, tagLabel, uniqueLabels } from '../content/discoveryTaxon
 import { arcadePlayMode } from '../content/arcadeDiscovery';
 import { Link } from 'react-router';
 import { AdaptiveIcon } from './AdaptiveIcon';
+import { ArcadeGamePreview } from './ArcadeGamePreview';
 import { getContentPath, getSectionDefinition } from '../content/sections';
 import type { PublishedCatalogEntry } from '../content/schemas';
 
@@ -16,6 +17,7 @@ export function ContentCard({ entry, compact = false, actionLabel, tagLimit = co
       data-category={entry.category}
       data-entry-slug={entry.slug}
     >
+      {entry.kind === 'arcade' && <ArcadeGamePreview slug={entry.slug} />}
       <div className="catalog-card__meta">
         <span>{section.title}</span>
         <span aria-hidden="true">·</span>

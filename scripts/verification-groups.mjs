@@ -10,6 +10,7 @@ export const verificationGroups = {
     'npm run test:share-browser',
     'npm run test:arcade-batch-one-browser',
     'npm run test:arcade-progression-browser',
+    'npm run test:arcade-preview-browser',
     'npm run test:arcade-audit-browser',
     'npm run test:immersive-browser', 'node scripts/playwright-deployment-recovery-test.mjs',
     'npm run test:ambient-mixer-browser', 'npm run test:assets-browser',
