@@ -714,7 +714,7 @@ try {
   assert.equal(organization.name, 'NoCharge', 'organization name matches the visible site brand');
   assert.equal(organization.url, 'https://nocharge.net/', 'organization identity resolves to the canonical homepage');
   assert.equal(website.publisher['@id'], organization['@id'], 'WebSite publisher is linked to the NoCharge organization entity');
-  assert.ok(homeHtml.includes('NoCharge brings together small browser games, product and game showcases, practical local-first tools, useful guides, and print-ready pages.'), 'homepage visibly explains the NoCharge entity and its scope');
+  assert.ok(homeHtml.includes('Free browser games, local-first tools, practical guides, printables, and app showcases.'), 'homepage visibly explains the NoCharge entity and its scope');
   for (const exp of registry.getPublishedBySection('experiences')) {
     assert.ok(homeHtml.includes(`href="/experiences/${exp.slug}/"`), `homepage links directly to experience ${exp.slug}`);
   }

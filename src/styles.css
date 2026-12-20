@@ -767,7 +767,9 @@ svg { display: block; }
   .hero-planet--blue { width: 27px; height: 27px; }
   .hero-word { padding: 7px 9px; font-size: 8px; }
   .hero-visual-caption { font-size: 6px; }
+  .home-hero .home-search-form__field button { min-height: 44px; }
   .section-spacing { margin-top: 72px; }
+  .home-page > .section-spacing { margin-top: 48px; }
   .section-heading { display: block; margin-bottom: 22px; }
   .section-heading h2 { font-size: 34px; }
   .section-heading__copy { font-size: 13px; }
@@ -4246,6 +4248,7 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .home-printable__body h3 a:hover { color: var(--text-accent); }
 .home-printable__description { margin: 9px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.6; }
 .home-printable__link { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--text-accent); font-size: 12px; font-weight: 750; }
+.home-page .home-printable__link { min-height: 44px; }
 .home-printable__link svg { width: 14px; height: 14px; }
 .home-printables__cta { margin-top: 20px; }
 @media (max-width: 680px) {

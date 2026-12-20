@@ -66,7 +66,7 @@ export function HomePage() {
         <div className="home-hero__copy">
           <p className="eyebrow"><span className="eyebrow-star" aria-hidden="true">✳</span> A new place for the curious</p>
           <h1 id="home-title">Play, explore,<br /><span>get things done.</span></h1>
-          <p className="home-hero__lead">NoCharge brings together small browser games, product and game showcases, practical local-first tools, useful guides, and print-ready pages. Pick a quick activity or search the published library.</p>
+          <p className="home-hero__lead">Free browser games, local-first tools, practical guides, printables, and app showcases.</p>
           <form className="home-search-form" action="/search/" method="get" role="search">
             <label htmlFor="home-site-search">Search {libraryCount} published entries</label>
             <div className="home-search-form__field">
@@ -79,7 +79,7 @@ export function HomePage() {
             <a className="button button--primary" href="#destinations">Explore the site <ArrowIcon /></a>
             <TextLink to="/about/">What is NoCharge?</TextLink>
           </div>
-          <div className="home-hero__note"><span className="note-line" />Play free browser games without an account or download. Supported saves stay in this browser; tools run locally and printable sheets are free.</div>
+          <div className="home-hero__note"><span className="note-line" />Browser games need no account or download; supported saves stay in this browser. Tools run locally.</div>
         </div>
         <HeroArtwork />
       </section>
