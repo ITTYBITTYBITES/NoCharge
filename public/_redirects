@@ -1,5 +1,6 @@
-# Exact permanent migrations. Cloudflare Pages / compatible static hosts.
-# Separately managed edge rules must import these if this file is not consumed.
+# Exact permanent migrations for Cloudflare Pages / compatible static hosts.
+# GitHub Pages copies this file as a static asset but does not execute its rules.
+# The current production deployment needs separately managed edge rules imported and verified.
 /daily/ https://nocharge.net/arcade/word-loom/ 301
 /daily https://nocharge.net/arcade/word-loom/ 301
 /games/beacon-lattice/ https://nocharge.net/arcade/beacon-lattice/ 301

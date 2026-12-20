@@ -6,6 +6,7 @@ import { createServer } from 'vite';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
+const NOCHARGE_FACEBOOK_URL = 'https://www.facebook.com/nochargenet/';
 const vite = await createServer({
   configFile: path.join(root, 'vite.config.ts'),
   root,
@@ -333,8 +334,10 @@ try {
     const html = prerenderedHtml.get(article.path);
     assert.ok(html?.includes(`data-article-page="${article.slug}"`), `Article detail is prerendered with its slug: ${article.path}`);
     assert.ok(site.indexablePaths.includes(article.path) && sitemapPaths.includes(article.path), `Article detail is canonical and indexable: ${article.path}`);
-    const externalArticleAnchors = [...(html ?? '').matchAll(/<a\b[^>]*href="https?:\/\/[^"]+"/giu)];
-    assert.equal(externalArticleAnchors.length, 0, `Article detail has no unapproved third-party outbound anchors: ${article.path}`);
+    const externalArticleHrefs = [...(html ?? '').matchAll(/<a\b[^>]*href="(https?:\/\/[^"]+)"/giu)].map(([, href]) => htmlEntities(href));
+    const facebookFooterLinks = externalArticleHrefs.filter((href) => href === NOCHARGE_FACEBOOK_URL);
+    assert.equal(facebookFooterLinks.length, 1, `Article detail renders only the approved NoCharge Facebook footer link: ${article.path}`);
+    assert.deepEqual(externalArticleHrefs.filter((href) => href !== NOCHARGE_FACEBOOK_URL), [], `Article detail has no unapproved third-party outbound anchors: ${article.path}`);
   }
   const nonAmazonSetupHtml = prerenderedHtml.get('/setup/a-low-noise-desk-setup/');
   assert.ok(nonAmazonSetupHtml?.includes('class="setup-article"'), 'the representative non-Amazon Setup detail is rendered');
@@ -427,7 +430,7 @@ try {
     assert.ok(!/\bdata-[a-z0-9-]*-merchants(?:=|\s|>)/iu.test(JSON.stringify(sourceArticle)), `Quiet Setup source contains no retired merchant metadata: ${setupEntry.path}`);
     assert.ok(!/\bdata-[a-z0-9-]*-merchants(?:=|\s|>)/iu.test(renderedArticle), `Quiet Setup HTML contains no retired merchant metadata: ${setupEntry.path}`);
     const externalSetupAnchors = [...renderedArticle.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"/giu)];
-    assert.ok(externalSetupAnchors.every(([, href]) => /^https:\/\/(?:www\.)?amazon\.com\//iu.test(htmlEntities(href))), `Quiet Setup external links are Amazon-only after retirement cleanup: ${setupEntry.path}`);
+    assert.ok(externalSetupAnchors.every(([, href]) => htmlEntities(href) === NOCHARGE_FACEBOOK_URL || /^https:\/\/(?:www\.)?amazon\.com\//iu.test(htmlEntities(href))), `Quiet Setup external links are approved Facebook or Amazon destinations after retirement cleanup: ${setupEntry.path}`);
   }
 
   assert.ok(contactHtml && privacyHtml && termsHtml, 'the site-wide Contact, Privacy, and Terms pages remain prerendered');
@@ -713,6 +716,8 @@ try {
   assert.ok(organization && website && homeHtml, 'homepage exposes explicit organization and website entities');
   assert.equal(organization.name, 'NoCharge', 'organization name matches the visible site brand');
   assert.equal(organization.url, 'https://nocharge.net/', 'organization identity resolves to the canonical homepage');
+  assert.deepEqual(organization.sameAs, ['https://www.facebook.com/nochargenet/'], 'Organization sameAs contains the verified NoCharge Facebook Page');
+  assert.deepEqual(website.sameAs, ['https://www.facebook.com/nochargenet/'], 'WebSite sameAs contains the verified NoCharge Facebook Page');
   assert.equal(website.publisher['@id'], organization['@id'], 'WebSite publisher is linked to the NoCharge organization entity');
   assert.ok(homeHtml.includes('Free browser games, local-first tools, practical guides, printables, and app showcases.'), 'homepage visibly explains the NoCharge entity and its scope');
   for (const exp of registry.getPublishedBySection('experiences')) {

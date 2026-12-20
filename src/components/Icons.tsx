@@ -6,6 +6,10 @@ export function ArrowIcon(props: IconProps) {
   return <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
+export function FacebookIcon(props: IconProps) {
+  return <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}><path d="M13.4 21v-8.2h2.8l.4-3.2h-3.2V7.6c0-.9.3-1.5 1.6-1.5h1.7V3.2c-.3 0-1.4-.2-2.8-.2-2.8 0-4.6 1.7-4.6 4.8v1.8H6.5v3.2h2.8V21h4.1Z" /></svg>;
+}
+
 export function SearchIcon(props: IconProps) {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" strokeWidth="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>;
 }

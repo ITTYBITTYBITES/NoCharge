@@ -17,6 +17,68 @@ const viewports = [
 ];
 let browser;
 
+async function assertHomeRail(page, { selector, itemSelector, count, label, width }) {
+  const track = page.locator(selector);
+  const layout = await track.evaluate(node => {
+    const style = getComputedStyle(node);
+    return { display: style.display, overflowX: style.overflowX, snapType: style.scrollSnapType, minWidth: style.minWidth, contain: style.contain };
+  });
+  const cards = track.locator(itemSelector);
+  assert.equal(await cards.count(), count, `${width} ${label} keeps all ${count} cards`);
+  if (width <= 680) {
+    assert.equal(layout.display, 'flex', `${width} ${label} uses a mobile rail`);
+    assert.equal(layout.overflowX, 'auto', `${width} ${label} rail is horizontally scrollable`);
+    assert.equal(layout.snapType, 'x mandatory', `${width} ${label} rail uses mandatory horizontal snap`);
+    assert.equal(layout.minWidth, '0px', `${width} ${label} rail can shrink inside its container`);
+    assert.equal(layout.contain, 'paint', `${width} ${label} rail bounds paint`);
+    for (const card of await cards.all()) {
+      const style = await card.evaluate(node => {
+        const computed = getComputedStyle(node);
+        return { minWidth: computed.minWidth, flexBasis: computed.flexBasis, snapAlign: computed.scrollSnapAlign };
+      });
+      assert.deepEqual(style, { minWidth: '0px', flexBasis: 'calc(84% + 13.5px)', snapAlign: 'start' }, `${width} ${label} slide can shrink and snaps into place`);
+    }
+    await track.evaluate(node => { node.scrollLeft = 0; });
+    const peek = await track.evaluate((node, cardSelector) => {
+      const [first, second] = node.querySelectorAll(cardSelector);
+      const trackRect = node.getBoundingClientRect();
+      const firstRect = first.getBoundingClientRect();
+      const secondRect = second.getBoundingClientRect();
+      return {
+        visible: Math.min(trackRect.right, secondRect.right) - Math.max(trackRect.left, secondRect.left),
+        firstWidth: firstRect.width,
+        trackWidth: node.clientWidth,
+      };
+    }, itemSelector);
+    const cardWidthRatio = peek.firstWidth / peek.trackWidth;
+    assert.ok(cardWidthRatio >= 0.84 && cardWidthRatio <= 0.88, `${width} ${label} slides occupy 84–88% of the rail: ${JSON.stringify(peek)}`);
+    assert.ok(peek.visible >= 24 && peek.visible < peek.firstWidth * 0.2, `${width} ${label} shows a clean next-card peek: ${JSON.stringify(peek)}`);
+  } else {
+    assert.equal(layout.display, 'grid', `${width} ${label} keeps the desktop grid`);
+    const columns = await track.evaluate(node => getComputedStyle(node).gridTemplateColumns.trim().split(/\s+/u).length);
+    assert.equal(columns, 3, `${width} ${label} keeps its three-column desktop layout`);
+  }
+}
+
+async function assertHomepageCardRails(page, width) {
+  await assertHomeRail(page, { selector: '.home-experiences__grid', itemSelector: '.catalog-card', count: 7, label: 'Experiences', width });
+  await assertHomeRail(page, { selector: '[data-home-printables] .home-printables__grid', itemSelector: '.home-printable', count: 3, label: 'Printables', width });
+  const intro = await page.locator('.home-experiences .section-heading__copy').innerText();
+  const featuredTitles = await page.locator('[data-editorial-features] h3 a').allTextContents();
+  for (const title of featuredTitles) assert.ok(!intro.includes(title), `lower Experiences intro does not repeat HomeHighlights title “${title}”`);
+  if (width <= 680) {
+    for (const card of await page.locator('.home-experiences .catalog-card').all()) {
+      assert.equal(await card.locator('.catalog-card__meta > span:nth-child(1)').evaluate(node => getComputedStyle(node).display), 'none', `${width} Experiences card omits the repeated section label`);
+      assert.equal(await card.locator('.catalog-card__meta > span:nth-child(2)').evaluate(node => getComputedStyle(node).display), 'none', `${width} Experiences card omits the decorative metadata divider`);
+      assert.equal(await card.locator('.catalog-card__meta > span:nth-child(3)').isVisible(), true, `${width} Experiences card keeps its category label`);
+      assert.equal(await card.locator('.experience-platform-badge').isVisible(), true, `${width} Experiences card keeps its availability/status label`);
+      const featured = card.locator('.catalog-card__featured');
+      if (await featured.count()) assert.equal(await featured.evaluate(node => getComputedStyle(node).display), 'none', `${width} Experiences card hides secondary featured metadata`);
+      assert.equal(await card.locator('.catalog-card__bottom').evaluate(node => getComputedStyle(node).display), 'none', `${width} Experiences card hides secondary tag clutter`);
+    }
+  }
+}
+
 async function assertHomeToolsTrack(page, width) {
   const track = page.locator('[data-home-tools] .home-tools__grid');
   const layout = await track.evaluate(node => {
@@ -144,7 +206,10 @@ try {
       assert.match(await card.locator('h3 a').getAttribute('href'), /^\/tools\//);
       assert.equal(await card.locator('a a').count(), 0);
     }
-    if (mode === 'light') await assertHomeToolsTrack(page, width);
+    if (mode === 'light') {
+      await assertHomeToolsTrack(page, width);
+      await assertHomepageCardRails(page, width);
+    }
     const categories = tools.locator('.home-tools__categories a');
     assert.ok(await categories.count() >= 4);
     for (const link of await categories.all()) {
@@ -194,5 +259,5 @@ try {
     }
     await context.close();
   }
-  console.log('Home polish passed at 320, 360, 375, 390, 412, 1280, and 1440px: mobile HomeTools snap rail and keyboard focus, zero overflow, CLS 0.0000, 44px actions, contrast, and reserved ads.');
+  console.log('Home polish passed at 320, 360, 375, 390, 412, 1280, and 1440px: mobile HomeTools/Experiences/Printables rails, desktop grids, zero overflow, CLS 0.0000, 44px actions, contrast, and reserved ads.');
 } finally { await browser?.close(); await new Promise(resolve => server.httpServer.close(resolve)); }
