@@ -4411,7 +4411,8 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
     max-width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    margin-inline: -8px;
+    contain: paint;
+    margin-inline: 0;
     padding: 8px 8px 12px;
     scroll-padding-inline: 8px;
     scroll-snap-type: x mandatory;
@@ -4420,7 +4421,7 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
     scrollbar-width: none;
   }
   .home-tools .home-tools__grid::-webkit-scrollbar { display: none; }
-  .home-tools .home-tool { flex: 0 0 86%; min-width: 0; scroll-snap-align: start; }
+  .home-tools .home-tool { flex: 0 0 calc(84% + 13.5px); min-width: 0; scroll-snap-align: start; }
   .home-tool { grid-template-columns: minmax(100px, 38%) minmax(0, 1fr); }
   .home-tool__preview { min-height: 160px; padding: 10px; }
   .home-tool__snippet { padding: 10px; }

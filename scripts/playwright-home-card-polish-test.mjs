@@ -35,7 +35,7 @@ async function assertHomeToolsTrack(page, width) {
         const computed = getComputedStyle(node);
         return { minWidth: computed.minWidth, flexBasis: computed.flexBasis, snapAlign: computed.scrollSnapAlign };
       });
-      assert.deepEqual(style, { minWidth: '0px', flexBasis: '86%', snapAlign: 'start' }, `${width} HomeTools card can shrink and snaps into place`);
+      assert.deepEqual(style, { minWidth: '0px', flexBasis: 'calc(84% + 13.5px)', snapAlign: 'start' }, `${width} HomeTools card can shrink and snaps into place`);
     }
     await track.evaluate(node => { node.scrollLeft = 0; });
     const peek = await track.evaluate(node => {
@@ -43,8 +43,14 @@ async function assertHomeToolsTrack(page, width) {
       const trackRect = node.getBoundingClientRect();
       const firstRect = first.getBoundingClientRect();
       const secondRect = second.getBoundingClientRect();
-      return { visible: Math.min(trackRect.right, secondRect.right) - Math.max(trackRect.left, secondRect.left), firstWidth: firstRect.width };
+      return {
+        visible: Math.min(trackRect.right, secondRect.right) - Math.max(trackRect.left, secondRect.left),
+        firstWidth: firstRect.width,
+        trackWidth: node.clientWidth,
+      };
     });
+    const cardWidthRatio = peek.firstWidth / peek.trackWidth;
+    assert.ok(cardWidthRatio >= 0.84 && cardWidthRatio <= 0.88, `${width} HomeTools cards occupy 84–88% of the track: ${JSON.stringify(peek)}`);
     assert.ok(peek.visible >= 24 && peek.visible < peek.firstWidth * 0.2, `${width} HomeTools shows a clean next-card peek: ${JSON.stringify(peek)}`);
 
     const links = track.locator('.home-tool a');
