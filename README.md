@@ -44,7 +44,7 @@ The production build writes `dist/index.html`, route-specific `dist/<route>/inde
 
 ## Content templates and publishing gate
 
-`src/templates/` contains the reusable templates: catalog detail pages (`DetailPageTemplate.tsx`, `ContentTemplates.tsx`), printable sheets (`PrintableSheetPage.tsx`), section landings, and experience showcases/mini-sites. Published Arcade, Experience, Tool, Guide, and Printable records are typed (`src/content/schemas.ts`) and publication-gated in `src/content/registry.ts`; only published, validated records produce public detail routes and sitemap entries. Editorial articles and Quiet Setup guides live in `src/content/articles/` and `src/content/setup/` and are rendered as trusted content HTML. ITTYBITTYBITES external app websites use their separate product directory (`src/content/experienceProducts.ts`) and do not alter those content records.
+`src/templates/` contains the reusable templates: catalog detail pages (`DetailPageTemplate.tsx`), printable sheets (`PrintableSheetPage.tsx`), section landings, and experience showcases/mini-sites. Published Arcade, Experience, Tool, Guide, and Printable records are typed (`src/content/schemas.ts`) and publication-gated in `src/content/registry.ts`; only published, validated records produce public detail routes and sitemap entries. Editorial articles and Quiet Setup guides live in `src/content/articles/` and `src/content/setup/` and are rendered as trusted content HTML. ITTYBITTYBITES external app websites use their separate product directory (`src/content/experienceProducts.ts`) and do not alter those content records.
 
 ## Printables
 
