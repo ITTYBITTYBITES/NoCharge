@@ -4068,11 +4068,6 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
  .store-two {grid-row:1;}.store-one {grid-row:3;}
 }
 
-.arcade-new__grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px; }
-.arcade-new__grid > div { min-width:0; }
-.arcade-new__grid .catalog-card { margin-bottom: 0; }
-@media(max-width:600px){.arcade-new__grid {grid-template-columns:1fr;}}
-
 .arcade-daily { overflow-wrap: anywhere; }
 .daily-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; }
 .daily-card { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
@@ -4172,14 +4167,13 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 }
 
 .catalog-card__action { align-self: flex-start; margin-top: 18px; white-space: normal; text-align: start; }
-.arcade-new__grid .catalog-card__bottom { margin-bottom: 0; }
 @media (max-width: 420px) {
   .page-intro__title:has(> .section-badge) { display: block; }
   .page-intro__title > .section-badge { margin-bottom: 14px; }
   .page-intro__title:has(> .section-badge) > span:last-child { display: block; }
 }
 /* One shelf cadence, including the transition into the full Arcade directory. */
-.section-landing--arcade > :is(.home-recent, .arcade-daily, .arcade-new, .catalog-directory),
+.section-landing--arcade > :is(.home-recent, .arcade-daily, .catalog-directory),
 .arcade-navigation + .arcade-daily { margin-top: clamp(48px, 6vw, 80px); }
 
 /* Sharing is entirely local until an intent link is chosen. */
