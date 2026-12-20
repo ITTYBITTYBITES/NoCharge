@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { visibleTextContrast } from './visible-text-contrast.mjs';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { stubGa4Network } from './ga4-route-stub.mjs';
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const arcadeUtilityRoutes = new Set(['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/']);
+const arcadeCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net([^<]*)<\/loc>/gu)]
+  .map((match) => match[1])
+  .filter((route) => /^\/arcade\/[^/]+\/$/u.test(route) && !arcadeUtilityRoutes.has(route)).length;
+assert.ok(arcadeCount > 0, 'the built sitemap includes published Arcade game routes');
 const server = await preview({
   preview: { host: '127.0.0.1', port: 0 },
   logLevel: 'error',
@@ -35,7 +42,7 @@ try {
     await page
       .getByRole('button', { name: 'Game Mastery', exact: true })
       .click();
-    assert.equal(await page.locator('section li').count(), 32);
+    assert.equal(await page.locator('section li').count(), arcadeCount, 'Trophy Case covers every published Arcade game');
     await page.goto(origin + '/arcade/sync/');
     await page.getByRole('button', { name: 'Create sync link & QR' }).click();
     await page.getByAltText('Private Arcade progress sync QR code').waitFor();
@@ -291,7 +298,7 @@ try {
   await blocked.close();
   assert.deepEqual(errors, []);
   console.log(
-    'PASS Trophy Case 32 games, real QR/link, preview without writes, keyboard confirmation, hash cancel, invalid schema, reduced-motion 320/1440 reflow, no browser errors; real Simon/Sum Sprint reporting, seasonal contrast and blocked-storage restart',
+    `PASS Trophy Case ${arcadeCount} games, real QR/link, preview without writes, keyboard confirmation, hash cancel, invalid schema, reduced-motion 320/1440 reflow, no browser errors; real Simon/Sum Sprint reporting, seasonal contrast and blocked-storage restart`,
   );
 } finally {
   await browser.close();

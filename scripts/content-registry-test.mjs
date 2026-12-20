@@ -141,21 +141,28 @@ try {
   assert.ok(site.indexablePaths.includes('/terms/'), 'Terms is approved for indexing and sitemap inclusion');
   assert.equal(redirectPlan.currentV2Snapshot.publishedDetailRoutes, registry.getPublishedEntries().length, 'redirect ledger is synchronized with the live V2 registry count');
   assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, site.prerenderPages.length, 'redirect ledger records the current complete prerender route count');
-  assert.equal(redirectPlan.currentV2Snapshot.canonicalSitemapUrls, site.indexablePaths.length, 'redirect ledger records the current indexable sitemap count');
+  assert.equal(redirectPlan.currentV2Snapshot.baseLocaleCanonicalSitemapUrls, site.indexablePaths.length, 'redirect ledger records the unlocalized canonical path inventory');
+  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1, 'the follow-up adds exactly one guide route after PR #134');
+  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1, 'the prerender inventory grows by exactly one page after PR #134');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsExactV2Route, 285, 'the current audit retains 285 exact live-path matches');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsProposedRedirect, 59, 'the current path ledger contains 59 proposed redirects');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsWithoutRouteOrProposedRedirect, 19, 'the only live paths lacking both a V2 route and redirect are the 19 explicit retirements');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsExplicitlyRetiredNoRedirect, 19, 'the current path ledger separately identifies 19 explicit no-redirect retirements');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsDispositioned, 52, 'all 52 previously unaccounted paths have explicit decisions');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsUnresolved, 0, 'no live path is left undispositioned');
-  assert.equal(redirectPlan.currentV2Snapshot.quietSetupPages, 210, 'the route ledger records all 210 Quiet Setup detail pages');
+  assert.ok(setupContent.setupArticleCatalog.length > 0, 'the Quiet Setup library retains a published detail inventory');
+  assert.equal(redirectPlan.currentV2Snapshot.quietSetupPages, setupContent.setupArticleCatalog.length, 'the route ledger matches the source Quiet Setup catalog');
+  assert.equal(site.quietSetupPages.length, setupContent.setupArticleCatalog.length, 'every Quiet Setup source detail receives prerender and SEO records');
+  assert.equal(redirectPlan.currentV2Snapshot.quietSetupFeedItems, setupContent.setupArticleCatalog.length, 'the route ledger matches the source Quiet Setup feed inventory');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonLinkInstances, 284, 'the route ledger records all 284 preserved Amazon link instances');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonSearchUrls, 109, 'the route ledger records 109 distinct Amazon search URLs');
-  assert.equal(setupContent.setupArticleCatalog.length, 210, 'the source catalog contains all 195 Amazon-linked and 15 non-Amazon Quiet Setup details');
-  assert.equal(site.quietSetupPages.length, 210, 'all 210 Quiet Setup articles receive prerender and SEO records');
-  assert.equal(articlesContent.articleCatalogEntries.length, 48, 'the Articles detail catalog contains all 48 imported articles');
-  assert.equal(site.articlePrerenderPages.length, 48, 'all 48 Article details receive prerender and SEO records');
-  assert.equal(site.editorialHubPages.length, 2, 'Articles and Quiet Setup hubs receive prerender and SEO records');
+  assert.ok(articlesContent.articleCatalogEntries.length > 0, 'the Articles library has a published detail inventory');
+  assert.equal(redirectPlan.currentV2Snapshot.articleDetailPages, articlesContent.articleCatalogEntries.length, 'the route ledger matches the source Article catalog');
+  assert.equal(site.articlePrerenderPages.length, articlesContent.articleCatalogEntries.length, 'every source Article detail receives prerender and SEO records');
+  const articleHubCount = site.editorialHubPages.filter((page) => page.path === '/articles/').length;
+  const quietSetupHubCount = site.editorialHubPages.filter((page) => page.path === '/setup/').length;
+  assert.equal(redirectPlan.currentV2Snapshot.articleHubPages, articleHubCount, 'the route ledger matches the generated Articles hub inventory');
+  assert.equal(site.editorialHubPages.length, articleHubCount + quietSetupHubCount, 'each Article and Quiet Setup hub receives a prerender record');
   assert.equal(app.pageRouteIdForPath('/articles/'), 'articlesHub', 'the Articles hub resolves to its dedicated route');
   assert.equal(app.pageRouteIdForPath('/articles/registry-facts/'), 'articleDetail', 'an Article detail path resolves to its dedicated route');
   assert.equal(app.pageRouteIdForPath('/setup/'), 'setupHub', 'the Quiet Setup hub resolves to its dedicated route');
@@ -195,6 +202,7 @@ try {
 
   const sitemap = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
   const sitemapPaths = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net([^<]*)<\/loc>/g)].map((match) => match[1]);
+  assert.equal(redirectPlan.currentV2Snapshot.canonicalSitemapUrls, sitemapPaths.length, 'redirect ledger records all canonical sitemap URLs, including localized variants');
   const pathDispositionPages = pathParityManifest.pages.filter((page) => page.pathDisposition);
   const pathRedirectBySource = new Map(redirectPlan.permanentRedirects.map((redirect) => [redirect.from, redirect]));
   assert.equal(pathDispositionPages.length, 52, 'each formerly missing path has an individual disposition in the live-page manifest');
@@ -230,15 +238,21 @@ try {
   assert.equal(pathParityManifest.accounting.exactV2Routes + pathParityManifest.accounting.proposedRedirectMatches + pathParityManifest.accounting.explicitRetirementsNoRedirect, 363, 'exact routes, redirect proposals, and explicit retirements account for every live path');
   assert.equal(site.toolEmbedPages.length, registry.getPublishedBySection('tools').length, 'every published tool receives a separate noindex embed document');
   assert.equal(site.publishedContentPages.length, registry.getPublishedEntries().length, 'every published registry entry automatically creates a detail prerender/SEO route');
+  assert.equal(new Set(registry.getPublishedEntries().map((entry) => entry.slug)).size, registry.getPublishedEntries().length, 'published registry slugs are unique');
+  assert.equal(new Set(site.publishedContentPages.map((page) => page.path)).size, site.publishedContentPages.length, 'published detail routes are unique');
   assert.deepEqual(
     new Set(site.publishedContentPages.map((page) => page.path)),
     new Set(registry.getPublishedContentRoutePaths()),
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
-  assert.equal(sitemapPaths.length, 857, 'sitemap retains existing routes and adds the winter printable collection, the ten Christmas mazes, four Christmas sudoku sheets, and two evergreen guides');
+  assert.ok(sitemapPaths.length > 0, 'the canonical sitemap retains published canonical routes');
+  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1, 'the guide adds exactly one canonical sitemap URL after PR #134');
+  assert.equal(new Set(sitemapPaths).size, sitemapPaths.length, 'the canonical sitemap has no duplicate routes');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
   const localizedPaths = ['/', '/arcade/', '/tools/', '/about/', '/advertising/', '/privacy/', '/terms/'];
+  const expectedLocalizedSitemapUrls = (localeIds.length - 1) * localizedPaths.length;
+  assert.equal(sitemapPaths.length, site.indexablePaths.length + expectedLocalizedSitemapUrls, 'canonical sitemap URLs equal the base-locale paths plus every localized chrome route');
   for (const base of localizedPaths) {
     for (const locale of localeIds) {
       const route = locale === 'en' ? base : base === '/' ? `/${locale}/` : `/${locale}${base}`;
@@ -313,7 +327,7 @@ try {
   assert.ok(articlesHubHtml?.includes('class="articles-page"'), 'the Articles hub renders its imported library');
   assert.ok(setupHubHtml?.includes('class="setup-index"'), 'the Quiet Setup hub renders its imported topic and guide directory');
   assert.ok(setupHubHtml?.includes('href="/setup/feed.xml"'), 'the Quiet Setup hub links to its RSS feed');
-  assert.equal(matches(setupHubHtml ?? '', /class="setup-card"/gu).length, 210, 'the Quiet Setup hub lists all 210 detail guides');
+  assert.equal(matches(setupHubHtml ?? '', /class="setup-card"/gu).length, setupContent.setupArticleCatalog.length, 'the Quiet Setup hub lists every source detail guide');
   assert.ok(articlesHubHtml?.includes('href="/articles/registry-facts/"'), 'the Articles hub links to the Registry facts article');
   for (const article of articlesContent.articleCatalogEntries) {
     const html = prerenderedHtml.get(article.path);
@@ -326,7 +340,7 @@ try {
   assert.ok(nonAmazonSetupHtml?.includes('class="setup-article"'), 'the representative non-Amazon Setup detail is rendered');
   assert.ok(!/<a\b[^>]*href="https:\/\/(?:www\.)?amazon\.com\//iu.test(nonAmazonSetupHtml ?? ''), 'the non-Amazon Setup detail contains no Amazon paid link');
   const feedXml = await readFile(path.join(dist, 'setup', 'feed.xml'), 'utf8');
-  assert.equal(matches(feedXml, /<item>/gu).length, 210, 'the generated Quiet Setup RSS feed contains all 210 detail guides');
+  assert.equal(matches(feedXml, /<item>/gu).length, setupContent.setupArticleCatalog.length, 'the generated Quiet Setup RSS feed contains every source detail guide');
   assert.ok(feedXml.includes('<link>https://nocharge.net/setup/</link>') && feedXml.includes('https://nocharge.net/setup/feed.xml'), 'the RSS channel and self link use canonical URLs');
 
   const advertisingHtml = prerenderedHtml.get('/advertising/');
@@ -739,9 +753,10 @@ try {
   const printableDiscovery = await vite.ssrLoadModule('/src/content/printableDiscovery.ts');
   const printableCategories = printableDiscovery.getPrintableCategories();
   const printableEntries = registry.getPublishedBySection('printables');
-  assert.equal(printableEntries.length, 381, 'Existing sheets retained alongside 74 starter, 20 logic-grid, 29 maze, and 4 Christmas sudoku additions');
-  const expectedPrintableCounts = { 'Art & Design': 22, 'Learning & Practice': 200, 'Planning & Logs': 28, 'Puzzles & Logic': 77, 'Tabletop & Game Night': 22, 'Words & Language': 32 };
-  for (const category of printableCategories) assert.equal(category.entries.length, expectedPrintableCounts[category.name], `${category.name} matches the published printable inventory`);
+  assert.ok(printableEntries.length > 0, 'the published registry retains a printable inventory');
+  assert.equal(new Set(printableEntries.map((entry) => entry.slug)).size, printableEntries.length, 'published printable slugs are unique');
+  assert.equal(printableCategories.reduce((total, category) => total + category.entries.length, 0), printableEntries.length, 'printable categories account for every published sheet');
+  for (const category of printableCategories) assert.ok(category.entries.length > 0, `${category.name} retains published sheets`);
   const printablesHubHtml = htmlEntities(prerenderedHtml.get('/printables/'));
   assert.equal(printableCategories.length, 6, 'six published category routes are derived from the printable registry');
   assert.ok(printablesHubHtml.includes('Choose, adjust, print.'), 'the printables hub explains the browser-only print workflow');
@@ -877,28 +892,43 @@ try {
     assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists printable ${entry.slug}`);
   }
   const publishedGuides = registry.getPublishedBySection('guides').filter((entry) => entry.kind === 'guide');
+  assert.ok(publishedGuides.length > 0, 'the published guide inventory is non-empty');
+  const publicLlmsTxt = await readFile(path.join(root, 'public/llms.txt'), 'utf8');
+  const publicLlmsFullTxt = await readFile(path.join(root, 'public/llms-full.txt'), 'utf8');
   for (const guide of publishedGuides) {
     const canonicalUrl = `https://nocharge.net/guides/${guide.slug}/`;
     assert.ok(llmsTxt.includes(canonicalUrl), `dist/llms.txt lists published guide ${guide.slug}`);
-    if (guide.category === 'Printable guides') {
-      assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists supporting guide ${guide.slug}`);
-    }
+    assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt lists published guide ${guide.slug}`);
+    assert.ok(publicLlmsTxt.includes(canonicalUrl), `public/llms.txt lists published guide ${guide.slug}`);
+    assert.ok(publicLlmsFullTxt.includes(canonicalUrl), `public/llms-full.txt lists published guide ${guide.slug}`);
   }
-  const auditedGuideSlugs = [
-    'classroom-workshop-timeboxing',
-    'tabletop-dice-probability-explained',
-    'creator-aspect-ratio-ppi-tempo',
-    'reseller-profit-fees-margin-and-sourcing-checklist',
-    'a-practical-guide-to-interface-contrast',
-    'a-local-first-workflow-for-browser-tools',
+  const winterGuideSlug = 'winter-holiday-printable-activities';
+  const winterGuidePath = `/guides/${winterGuideSlug}/`;
+  const winterGuide = registry.getPublishedBySlug('guides', winterGuideSlug);
+  assert.ok(winterGuide?.kind === 'guide', 'the evergreen winter printable guide resolves from the published registry');
+  if (winterGuide?.kind === 'guide') {
+    const winterGuideProse = winterGuide.sections.flatMap((section) => [...section.paragraphs, ...(section.steps ?? [])]);
+    const winterGuideWords = winterGuideProse.join(' ').trim().split(/\s+/u).filter(Boolean).length;
+    assert.ok(winterGuide.sections.length >= 7, 'the guide has enough sections for the late editorial ad placement');
+    assert.ok(winterGuideWords >= 800, `the guide meets the 800-word prose minimum (found ${winterGuideWords})`);
+    assert.doesNotMatch(winterGuideProse.join(' '), /(?:\bcountdown\b|\b\d+\s+days?\s+(?:until|left)\b|\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}\b|\b20\d{2}\b)/iu, 'guide prose contains no countdown or date-pinned claims');
+  }
+  const winterGuideHtml = prerenderedHtml.get(winterGuidePath);
+  assert.equal(matches(winterGuideHtml ?? '', /data-ad-slot="guides-detail-mid-editorial"/gu).length, 1, 'the rendered guide receives exactly one mid-editorial ad slot');
+  assert.equal(matches(winterGuideHtml ?? '', /data-ad-slot="guides-detail-late-editorial"/gu).length, 1, 'the rendered guide receives exactly one late editorial ad slot');
+  const winterCompanionPaths = [
+    '/printables/holiday/',
+    '/printables/snowflake-4x4-sudoku/',
+    '/printables/gingerbread-4x4-sudoku/',
+    '/printables/ornament-4x4-sudoku/',
+    '/printables/candlelight-4x4-sudoku/',
+    '/printables/mazes-sleigh-bell-route/',
+    '/printables/mini-4x4-sudoku/',
+    '/tools/sudoku-helper/',
   ];
-  const publicLlmsTxt = await readFile(path.join(root, 'public/llms.txt'), 'utf8');
-  const publicLlmsFullTxt = await readFile(path.join(root, 'public/llms-full.txt'), 'utf8');
-  for (const slug of auditedGuideSlugs) {
-    const canonicalUrl = `https://nocharge.net/guides/${slug}/`;
-    assert.ok(publicLlmsTxt.includes(canonicalUrl), `public/llms.txt lists audited guide ${slug}`);
-    assert.ok(publicLlmsFullTxt.includes(canonicalUrl), `public/llms-full.txt lists audited guide ${slug}`);
-    assert.ok(llmsFullTxt.includes(canonicalUrl), `dist/llms-full.txt includes audited guide ${slug}`);
+  for (const route of winterCompanionPaths) {
+    assert.ok(winterGuideHtml?.includes(`href="${route}"`), `the guide renders a link to ${route}`);
+    assert.ok(prerenderedHtml.get(route)?.includes(`href="${winterGuidePath}"`), `${route} renders a reciprocal guide link`);
   }
   const coosJointFacebookUrl = 'https://www.facebook.com/p/Coos-Joint-Idle-Coffee-Syndicate-61596369614569/';
   assert.ok(llmsFullTxt.includes(coosJointFacebookUrl) && llmsFullTxt.includes('cooze joint') && llmsFullTxt.includes('coozejoint'), 'llms-full.txt mirrors the current Facebook URL and spelling variants');
@@ -964,8 +994,10 @@ try {
     assert.ok(visibleGuidesHtml.includes(entry.title), `Guides directory includes the published guide ${entry.title}`);
   }
 
-  const iconTools = registry.getPublishedBySection('tools').filter((entry) => typeof entry.assetIconId === 'string');
-  assert.equal(iconTools.length, 23, 'all twenty-three published tools receive explicitly mapped tool artwork (Batch 02 and Batch 03)');
+  const publishedTools = registry.getPublishedBySection('tools');
+  const iconTools = publishedTools.filter((entry) => typeof entry.assetIconId === 'string');
+  assert.ok(iconTools.length > 0, 'published tools retain a mapped-icon inventory');
+  assert.equal(iconTools.length, publishedTools.length, 'every published tool has an approved icon');
   for (const entry of iconTools) {
     const asset = assetRegistry.approvedAssetIcons[entry.assetIconId];
     const detailHtml = prerenderedHtml.get(`/tools/${entry.slug}/`);

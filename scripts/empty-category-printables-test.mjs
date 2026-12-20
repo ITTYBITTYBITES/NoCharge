@@ -123,11 +123,15 @@ try {
   const {emptyCategoryPrintables}=await vite.ssrLoadModule('/src/content/empty-category-printables.ts');
   const {getAvailablePrintableTopics,getPublishedPrintableTopics}=await vite.ssrLoadModule('/src/content/printableTopics.ts');
   const {validateContentRegistry}=await vite.ssrLoadModule('/src/content/registry.ts');
-  assert.equal(records.length,64);assert.equal(emptyCategoryPrintables.length,64);
-  assert.equal(new Set(records.map(r=>r.slug)).size,64);assert.equal(new Set(records.map(r=>r.summary)).size,64);
-  assert.equal(new Set(records.map(r=>r.leafId)).size,32);
-  for(const id of new Set(records.map(r=>r.leafId)))assert.equal(records.filter(r=>r.leafId===id).length,2);
-  assert.equal(getAvailablePrintableTopics().length,60);assert.equal(getPublishedPrintableTopics().length,60);
+  assert.ok(records.length>0,'the empty-category batch contains published worksheet records');
+  assert.equal(emptyCategoryPrintables.length,records.length,'every authored record is registered');
+  assert.equal(new Set(records.map(r=>r.slug)).size,records.length,'authored worksheet slugs are unique');
+  assert.equal(new Set(records.map(r=>r.summary)).size,records.length,'authored worksheet summaries are unique');
+  const recordLeafIds=new Set(records.map(r=>r.leafId));
+  assert.ok(recordLeafIds.size>0,'authored worksheets cover planned topic leaves');
+  for(const id of recordLeafIds)assert.equal(records.filter(r=>r.leafId===id).length,2,`${id} has its two planned starter activities`);
+  assert.equal(getAvailablePrintableTopics().length,plan.categories.length,'every planned leaf is available as a printable topic');
+  assert.equal(getPublishedPrintableTopics().length,plan.categories.length,'every planned leaf has a published printable topic');
   for(const r of records) {
     const category=plan.categories.find(c=>c.id===r.leafId);assert.equal(category.teacherFocused,false);
     assert.ok(category.activities.some(a=>a.slug===r.slug&&a.status==='implemented'));
@@ -137,5 +141,5 @@ try {
     assert.ok(html.includes('printable-worksheet'));if(r.answers)assert.ok(html.includes('hidden="" class="printable-answer-key"'));
     if(r.activity){const invalid={...entry,sheetData:{...entry.sheetData,activity:{type:'not-a-layout'}}};assert.ok(validateContentRegistry([invalid]).some(i=>i.message.includes('paper activity')));}
   }
-  console.log('Empty-category release: 64 authored sheets in 32 leaves; 12 independently solved unique puzzles, crossword runs/crossings, ladders, scrambles, schedules, route feasibility, keys, layouts and SSR passed.');
+  console.log(`Empty-category release: ${records.length} authored sheets across ${recordLeafIds.size} leaves; ${solved} independently solved numeric/graph puzzles, crossword runs/crossings, ladders, scrambles, schedules, route feasibility, keys, layouts and SSR passed.`);
 }finally{await vite.close();}

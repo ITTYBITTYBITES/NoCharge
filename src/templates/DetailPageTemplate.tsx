@@ -78,7 +78,7 @@ function EmbedInstructions({ slug, title }: { slug: string; title: string }) {
 
 export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedCatalogEntry; embed?: boolean }) {
   const section = getSectionDefinition(entry.section);
-  const related = getRelatedEntries(entry, entry.kind === 'tool' && entry.slug === 'sudoku-helper' ? 5 : 3);
+  const related = getRelatedEntries(entry, entry.kind === 'tool' && entry.slug === 'sudoku-helper' ? 6 : 3);
   const published = new Date(`${entry.publishedAt}T12:00:00Z`);
   const updated = new Date(`${entry.updatedAt}T12:00:00Z`);
   const isArcadeGame = entry.kind === 'arcade';

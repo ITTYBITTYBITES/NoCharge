@@ -6,6 +6,13 @@ import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { stubGa4Network } from './ga4-route-stub.mjs';
 import { visibleTextContrast } from './visible-text-contrast.mjs';
 
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const arcadeUtilityRoutes = new Set(['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/']);
+const arcadeCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net([^<]*)<\/loc>/gu)]
+  .map((match) => match[1])
+  .filter((route) => /^\/arcade\/[^/]+\/$/u.test(route) && !arcadeUtilityRoutes.has(route)).length;
+assert.ok(arcadeCount > 0, 'the built sitemap includes published Arcade routes');
+
 const key = 'nocharge-recent-play-v1';
 const seed = ['experience-yearglass-sanctuary', 'experience-shattered-foil', 'experience-barn-road-chronicles', 'arcade-pattern-pairs', 'arcade-tic-tac-toe', 'arcade-twenty-forty-eight'];
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
@@ -41,7 +48,7 @@ try {
     const sort=dp.getByRole('combobox',{name:'Sort entries',exact:true});
     assert.equal(await sort.inputValue(),'newest');
     const cards=dp.locator('.catalog-directory [data-entry-slug]');
-    assert.equal(await cards.count(),32);
+    assert.equal(await cards.count(), arcadeCount, 'Arcade directory count matches published sitemap details');
     assert.deepEqual((await cards.evaluateAll(ns=>ns.map(n=>n.dataset.entrySlug))).slice(0,2),['mancala','slitherlink']);
     await sort.selectOption('title');
     await dp.waitForFunction(() => document.querySelector('.catalog-directory [data-entry-slug]')?.getAttribute('data-entry-slug') === 'beacon-lattice');

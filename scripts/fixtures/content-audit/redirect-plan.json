@@ -11,12 +11,12 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 457,
+    "publishedDetailRoutes": 458,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
-      "guides": 14,
+      "guides": 15,
       "printables": 381
     },
     "publishedArcadeSlugs": [
@@ -92,7 +92,8 @@
       "barn-road-chronicles-controls-saves-and-first-session",
       "game-night-kit",
       "mazes-for-a-quiet-evening",
-      "mini-4x4-sudoku-with-kids-and-classrooms"
+      "mini-4x4-sudoku-with-kids-and-classrooms",
+      "winter-holiday-printable-activities"
     ],
     "publishedPrintableSlugs": [
       "word-ladders-three-letter-four-step-chain",
@@ -486,8 +487,9 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 834,
-    "canonicalSitemapUrls": 808,
+    "prerenderedPages": 835,
+    "baseLocaleCanonicalSitemapUrls": 809,
+    "canonicalSitemapUrls": 858,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 284,
     "quietSetupAmazonSearchUrls": 109,
@@ -1730,5 +1732,10 @@
       "No Cloudflare rules, redirects, DNS, or deployment changes were made in this task.",
       "No catch-all redirect is approved."
     ]
+  },
+  "postPr134Baseline": {
+    "publishedDetailRoutes": 457,
+    "prerenderedPages": 834,
+    "sitemapUrls": 857
   }
 }

@@ -5,6 +5,12 @@ import { preview } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { stubGa4Network } from './ga4-route-stub.mjs';
 const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
+const sitemap = await readFile('dist/sitemap.xml', 'utf8');
+const arcadeUtilityRoutes = new Set(['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/']);
+const arcadeCount = [...sitemap.matchAll(/<loc>https:\/\/nocharge\.net([^<]*)<\/loc>/gu)]
+  .map((match) => match[1])
+  .filter((route) => /^\/arcade\/[^/]+\/$/u.test(route) && !arcadeUtilityRoutes.has(route)).length;
+assert.ok(arcadeCount > 0, 'the built sitemap includes published Arcade game routes');
 const lastTokenFile = manifest['src/modules/arcade/LastToken.tsx'].file;
 const server = await preview({ preview: { host: '0.0.0.0', port: 0 } });
 const origin = `http://localhost:${server.httpServer.address().port}`;
@@ -18,7 +24,7 @@ try {
   const requests = [];
   page.on('request', request => requests.push(request.url()));
   await page.goto(`${origin}/arcade/`, { waitUntil: 'networkidle' });
-  assert.equal(await page.locator('.catalog-directory [data-entry-slug]').count(), 32);
+  assert.equal(await page.locator('.catalog-directory [data-entry-slug]').count(), arcadeCount, 'the Arcade directory renders every published game');
   assert.ok(!requests.some(url => url.endsWith(lastTokenFile)), 'directory does not fetch a game engine');
   let release;
   const gate = new Promise(resolve => { release = resolve; });
