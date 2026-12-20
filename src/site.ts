@@ -187,10 +187,12 @@ export const sitePages = [
       {
         '@context': 'https://schema.org',
         '@graph': [
+          // TODO: <PENDING_CANONICAL_URL> — Add a verified NoCharge Facebook Page to Organization.sameAs only after owner confirmation.
           {
             ...organizationReference(),
             description: SITE_DESCRIPTION,
           },
+          // TODO: <PENDING_CANONICAL_URL> — Add a verified NoCharge Facebook Page to WebSite.sameAs only after owner confirmation.
           {
             '@type': 'WebSite',
             '@id': SITE_WEBSITE_ID,

@@ -50,6 +50,7 @@ export function SiteFooter() {
           <p>{t('footer.closingLine1')}<br />{t('footer.closingLine2')}</p>
         </div>
       </div>
+      {/* TODO: <PENDING_CANONICAL_URL> — Add a NoCharge Facebook Page link here only after its canonical URL is verified. */}
       <div className="site-footer__bottom">
         <span>{t('footer.copyright')}</span>
         <span>{t('footer.tagline')}</span>
