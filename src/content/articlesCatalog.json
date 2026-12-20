@@ -314,10 +314,10 @@
     "path": "/articles/registry-facts/",
     "title": "Registry facts",
     "seoTitle": "Registry facts — current NoCharge V2 route counts | NoCharge",
-    "description": "Current NoCharge V2 inventory: 28 Arcade, 5 App Experiences, 18 Tools, two Guides, 48 Articles, and 210 Quiet Setup detail routes. Snapshot dated November 16, 2026.",
+    "description": "Current NoCharge inventory: 458 published details, 835 prerendered pages, and 858 canonical sitemap URLs (809 base plus 49 localized). Snapshot dated December 19, 2026.",
     "category": "First-party numbers · built from the catalog",
     "publishedAt": "2026-11-16",
-    "updatedAt": "2026-11-24"
+    "updatedAt": "2026-12-19"
   },
   {
     "slug": "simon-calm-pattern-same-rules",

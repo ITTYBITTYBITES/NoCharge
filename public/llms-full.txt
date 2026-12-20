@@ -1,6 +1,15 @@
 # NoCharge — Full Entity & Experience Reference
 
-> Canonical site: `https://nocharge.net/`. Publisher for Experience apps and games: `ITTYBITTYBITES`. All legacy `*.nocharge.net` experience subdomains consolidate to `https://nocharge.net/experiences/{slug}/`.
+> Canonical site: `https://nocharge.net/`. Publisher for Experience apps and games: `ITTYBITTYBITES`. Published Experience detail pages use `https://nocharge.net/experiences/{slug}/` as their canonical routes. Repository records do not verify current DNS or separately managed edge behavior for legacy subdomains.
+
+## Current site inventory (2026-12-19)
+
+- **458 published registry details:** 32 Arcade games, 7 App Experiences, 23 Tools, 15 Guides, and 381 Printables.
+- Each of the **32 Arcade games** has a decorative inline SVG card preview; all **23 Tools** have an approved registry-backed icon.
+- **835 prerendered pages** are in the current base route inventory.
+- The sitemap lists **858 canonical URLs:** 809 base URLs plus 49 localized URLs (seven paths in each of seven non-English locales).
+- Articles (48 details) and Quiet Setup (210 details) are separate editorial catalogs and are not included in the 458 registry-detail total.
+- Shared interface chrome supports English, Spanish, Simplified Chinese, Korean, Brazilian Portuguese, Hindi, Russian, and Italian. Most page-body content remains English.
 
 ## 1. Coo's Joint: Coffee Idle (`https://nocharge.net/experiences/coosjoint/`)
 
@@ -128,6 +137,8 @@ English, Spanish, Simplified Chinese, Korean, Brazilian Portuguese, Hindi, Russi
 
 ## Return to a local game
 
-The homepage has editorial features and a browser-local Recently played list populated by entering or starting a supported game, not by reading its description. Open links do not guarantee session restoration. Clearing the list does not clear game saves. No account, server-side play history or new analytics events are used.
+The homepage has editorial features and links to all seven published Experience pages. A reusable Recently Played return-links component exists in the source but is not currently mounted on the homepage; do not describe it as an active homepage feature. Where an individual game or Experience stores progress, that state is separate from a route link and may not resume after navigation or a browser change.
+
+Analytics remains optional and consent-gated. The existing GA4 integration emits one `tool_embed_load` event for a tool page detected in an iframe or with `?embed=1`; ordinary non-embedded tool visits do not emit that event. The event contains a validated tool slug and the referrer hostname (or `unknown`), not the referrer path or query.
 
 - [Barn Road Chronicles controls, saves and first session](https://nocharge.net/guides/barn-road-chronicles-controls-saves-and-first-session/): spoiler-light hotspots, inventory gestures, narration, current expanded/fullscreen controls and browser-save limits. Companion to https://nocharge.net/experiences/barn-road-chronicles/.

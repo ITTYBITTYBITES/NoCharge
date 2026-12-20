@@ -43,6 +43,7 @@ let consentAccepted = false;
 let gaInitialized = false;
 let gaScriptInjected = false;
 let lastTrackedPath: string | null = null;
+const trackedToolEmbedPages = new Set<string>();
 
 function removeAnalyticsCookies(): void {
   if (typeof document === 'undefined' || typeof location === 'undefined') return;
@@ -139,6 +140,53 @@ export function trackPageView(pagePath: string, pageTitle?: string): void {
   });
 }
 
+function isToolEmbedContext(): boolean {
+  if (typeof window === 'undefined') return false;
+  let framed = false;
+  try {
+    framed = window.self !== window.top;
+  } catch {
+    // Cross-origin access failures are evidence of a framed document.
+    framed = true;
+  }
+  if (framed) return true;
+  try {
+    return new URLSearchParams(window.location.search).get('embed') === '1';
+  } catch {
+    return false;
+  }
+}
+
+function safeEmbedHost(): string {
+  if (typeof document === 'undefined') return 'unknown';
+  try {
+    const referrer = new URL(document.referrer);
+    if (referrer.protocol !== 'http:' && referrer.protocol !== 'https:') return 'unknown';
+    const hostname = referrer.hostname.toLowerCase();
+    return /^[a-z0-9.-]{1,253}$/u.test(hostname) ? hostname : 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+/** Consent-gated event for actual embedded tool views; emits no layout or DOM. */
+export function trackToolEmbedLoad(toolSlug: string): void {
+  if (typeof window === 'undefined' || !isAnalyticsActive() || typeof window.gtag !== 'function') return;
+  if (!isToolEmbedContext()) return;
+  const pagePath = window.location.pathname || '/';
+  if (trackedToolEmbedPages.has(pagePath)) return;
+  const safeToolSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(toolSlug) ? toolSlug : 'unknown';
+  trackedToolEmbedPages.add(pagePath);
+  try {
+    window.gtag('event', 'tool_embed_load', {
+      tool_slug: safeToolSlug,
+      embed_host: safeEmbedHost(),
+    });
+  } catch {
+    // Analytics failures must never affect tool use.
+  }
+}
+
 export function isAnalyticsActive(): boolean {
   return consentAccepted && gaInitialized;
 }
@@ -181,6 +229,7 @@ export function resetAnalyticsStateForTesting(): void {
   gaInitialized = false;
   gaScriptInjected = false;
   lastTrackedPath = null;
+  trackedToolEmbedPages.clear();
   diagnosticErrors = 0;
 }
 

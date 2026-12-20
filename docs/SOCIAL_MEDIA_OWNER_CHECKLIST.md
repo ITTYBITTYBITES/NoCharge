@@ -1,10 +1,12 @@
 # Social media owner checklist
 
-This document is an owner-only guide. **No accounts are registered by the
-repository or by automation**, and no profile links appear on the site until
-the owner verifies them.
+This document is an owner-only guide. **The repository does not register or
+automate a NoCharge social account.** No verified NoCharge profile URL is
+published; the future canonical Facebook Page URL remains pending owner
+verification. The Coo's Joint experience has its own product-profile link,
+which is not a NoCharge account.
 
-Last reviewed: 2026-08-21.
+Last reviewed: 2026-12-19.
 
 ## 1. Handle selection
 
@@ -79,6 +81,16 @@ undermines the "small and quiet" positioning.
 
 ## 6. Repository rule
 
-The site ships **no** `twitter:site` handle, no social-profile links, and no
-social embeds or share widgets. Adding any of them requires a verified profile
-first, and the change should be a deliberate, reviewed PR.
+`src/components/ShareControl.tsx` is an active share widget. It offers native
+sharing where available plus explicit-click Facebook share, X, Reddit, optional
+Pinterest, and copy-link controls. These are share intents, not NoCharge-owned
+profile links; they do not embed feeds or load social SDKs.
+
+The site still ships **no** verified NoCharge profile URL and no `twitter:site`
+handle. The Organization/WebSite JSON-LD and footer contain only a
+`TODO: <PENDING_CANONICAL_URL>` code comment for a future owner-verified
+Facebook Page; no placeholder URL or `sameAs` entry has been added. Keep social
+profile links out of `SiteHeader`. After verification, add a canonical footer
+link and any appropriate structured-data reference in a deliberate, reviewed
+PR. Do not confuse the active share widget or the Coo's Joint product profile
+with a NoCharge-owned social account.

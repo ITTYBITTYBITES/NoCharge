@@ -8,6 +8,8 @@ import { AdSlot } from '../components/AdSlot';
 import { ArcadeGameStage } from '../modules/arcade/ArcadeGameStage';
 import { AdaptiveIcon } from '../components/AdaptiveIcon';
 import { H5_GAMES_ADS_ENABLED, h5GamesAdsAdapter } from '../integrations/advertising';
+import { trackToolEmbedLoad } from '../integrations/analytics';
+import { useConsent } from '../theme/ConsentProvider';
 import { Breadcrumbs } from '../components/Primitives';
 import { ContentCard } from '../components/ContentCard';
 import { getSectionDefinition } from '../content/sections';
@@ -44,6 +46,14 @@ function wordCount(entry: Extract<PublishedCatalogEntry, { kind: 'guide' }>): nu
     .split(/\s+/u)
     .filter(Boolean)
     .length;
+}
+
+function ToolEmbedAnalytics({ slug }: { slug: string }) {
+  const { analyticsAccepted } = useConsent();
+  useEffect(() => {
+    if (analyticsAccepted) trackToolEmbedLoad(slug);
+  }, [analyticsAccepted, slug]);
+  return null;
 }
 
 function EmbedInstructions({ slug, title }: { slug: string; title: string }) {
@@ -100,6 +110,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
   if (embed && entry.kind === 'tool') {
     return (
       <article className="tool-embed-page" data-tool-embed-view data-tool-slug={entry.slug} aria-label={entry.title}>
+        <ToolEmbedAnalytics slug={entry.slug} />
         <InteractiveModuleSlot moduleId={entry.moduleId} moduleLoader={entry.moduleLoader} title={entry.title} />
         <a className="tool-embed-watermark" href={`https://nocharge.net/tools/${entry.slug}/`} target="_blank" rel="noopener">Powered by NoCharge</a>
       </article>
@@ -116,6 +127,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
       data-h5-candidate={entry.kind === 'experience' && entry.h5GamesAdsCandidate ? 'true' : undefined}
       data-h5-candidate-status={entry.kind === 'experience' && entry.h5GamesAdsCandidate ? 'deferred' : undefined}
     >
+      {entry.kind === 'tool' && <ToolEmbedAnalytics slug={entry.slug} />}
       <Breadcrumbs items={[{ label: section.title, href: section.path }, { label: entry.title }]} />
       <header className="detail-header">
         {experienceTheme && (
