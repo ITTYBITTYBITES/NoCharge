@@ -1,4 +1,6 @@
-import { Link } from 'react-router';
+import type { ReactNode } from 'react';
+import { Link, useLocation } from 'react-router';
+import { stripLocalePrefix } from '../i18n/config';
 import { footerExploreNavigation, footerNavigation } from '../siteNavigation';
 import { useConsent } from '../theme/ConsentProvider';
 import { useT } from '../i18n/useT';
@@ -6,12 +8,28 @@ import { Brand } from './Brand';
 import { ArrowIcon } from './Icons';
 import { LanguageSelector } from './LanguageSelector';
 
+type FooterSocialLink = Readonly<{
+  id: string;
+  label: string;
+  href: string;
+  icon: ReactNode;
+}>;
+
+// Deliberately empty until a NoCharge-owned Facebook Page URL is verified.
+const noChargeSocialLinks: readonly FooterSocialLink[] = [];
+
 export function SiteFooter() {
+  const { pathname } = useLocation();
+  const routePath = stripLocalePrefix(pathname).basePath;
+  const isExperienceRoute = /^\/experiences(?:\/|$)/u.test(routePath)
+    || /^\/(?:privacy|terms)\/[^/]+\/$/u.test(routePath)
+    || routePath === '/coos-joint-shop/';
+  const socialLinks = isExperienceRoute ? [] : noChargeSocialLinks;
   const { mounted, analyticsAccepted, toggleAnalytics } = useConsent();
   const { t } = useT();
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-experience-route={isExperienceRoute ? 'true' : undefined}>
       <div className="site-footer__top">
         <div className="site-footer__brand-block">
           <Brand footer />
@@ -51,6 +69,15 @@ export function SiteFooter() {
         </div>
       </div>
       {/* TODO: <PENDING_CANONICAL_URL> — Add a NoCharge Facebook Page link here only after its canonical URL is verified. */}
+      {socialLinks.length > 0 && (
+        <nav className="site-footer__social" aria-label="NoCharge social links">
+          {socialLinks.map((link) => (
+            <a key={link.id} className="site-footer__social-link" href={link.href} target="_blank" rel="noopener noreferrer" aria-label={link.label}>
+              {link.icon}
+            </a>
+          ))}
+        </nav>
+      )}
       <div className="site-footer__bottom">
         <span>{t('footer.copyright')}</span>
         <span>{t('footer.tagline')}</span>

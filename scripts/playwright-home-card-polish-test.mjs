@@ -16,6 +16,83 @@ const viewports = [
   { width: 1440, height: 900 },
 ];
 let browser;
+
+async function assertHomeToolsTrack(page, width) {
+  const track = page.locator('[data-home-tools] .home-tools__grid');
+  const layout = await track.evaluate(node => {
+    const style = getComputedStyle(node);
+    return { display: style.display, overflowX: style.overflowX, snapType: style.scrollSnapType, minWidth: style.minWidth };
+  });
+  if (width <= 680) {
+    assert.equal(layout.display, 'flex', `${width} HomeTools uses the mobile rail`);
+    assert.equal(layout.overflowX, 'auto', `${width} HomeTools rail is horizontally scrollable`);
+    assert.equal(layout.snapType, 'x mandatory', `${width} HomeTools rail uses mandatory horizontal snap`);
+    assert.equal(layout.minWidth, '0px', `${width} HomeTools rail can shrink inside its container`);
+    const cards = track.locator('.home-tool');
+    assert.equal(await cards.count(), 4);
+    for (const card of await cards.all()) {
+      const style = await card.evaluate(node => {
+        const computed = getComputedStyle(node);
+        return { minWidth: computed.minWidth, flexBasis: computed.flexBasis, snapAlign: computed.scrollSnapAlign };
+      });
+      assert.deepEqual(style, { minWidth: '0px', flexBasis: '86%', snapAlign: 'start' }, `${width} HomeTools card can shrink and snaps into place`);
+    }
+    await track.evaluate(node => { node.scrollLeft = 0; });
+    const peek = await track.evaluate(node => {
+      const [first, second] = node.querySelectorAll('.home-tool');
+      const trackRect = node.getBoundingClientRect();
+      const firstRect = first.getBoundingClientRect();
+      const secondRect = second.getBoundingClientRect();
+      return { visible: Math.min(trackRect.right, secondRect.right) - Math.max(trackRect.left, secondRect.left), firstWidth: firstRect.width };
+    });
+    assert.ok(peek.visible >= 24 && peek.visible < peek.firstWidth * 0.2, `${width} HomeTools shows a clean next-card peek: ${JSON.stringify(peek)}`);
+
+    const links = track.locator('.home-tool a');
+    const linkCount = await links.count();
+    await page.keyboard.press('Tab');
+    await links.first().focus();
+    const reached = new Set();
+    for (let index = 0; index < linkCount; index += 1) {
+      if (index > 0) await page.keyboard.press('Tab');
+      const focused = await page.evaluate(() => {
+        const active = document.activeElement;
+        const card = active?.closest('.home-tools__grid .home-tool');
+        const rail = active?.closest('.home-tools__grid');
+        if (!card || !rail) return null;
+        const style = getComputedStyle(active);
+        const rect = active.getBoundingClientRect();
+        const railRect = rail.getBoundingClientRect();
+        const extent = parseFloat(style.outlineWidth) + parseFloat(style.outlineOffset);
+        const clip = {
+          left: railRect.left + rail.clientLeft,
+          right: railRect.left + rail.clientLeft + rail.clientWidth,
+          top: railRect.top + rail.clientTop,
+          bottom: railRect.top + rail.clientTop + rail.clientHeight,
+        };
+        return {
+          slug: card.dataset.toolSlug,
+          focusVisible: active.matches(':focus-visible'),
+          outlineStyle: style.outlineStyle,
+          outlineWidth: style.outlineWidth,
+          outlineInsideRail: rect.left - extent >= clip.left - 1 && rect.right + extent <= clip.right + 1
+            && rect.top - extent >= clip.top - 1 && rect.bottom + extent <= clip.bottom + 1,
+        };
+      });
+      assert.ok(focused, `${width} keyboard tab reaches HomeTools card link ${index + 1}`);
+      assert.equal(focused.outlineStyle, 'solid', `${width}/${focused.slug} has a visible focus outline`);
+      assert.equal(focused.outlineWidth, '3px', `${width}/${focused.slug} keeps the full focus outline`);
+      assert.equal(focused.outlineInsideRail, true, `${width}/${focused.slug} focus outline is not clipped by the rail`);
+      assert.equal(focused.focusVisible, true, `${width}/${focused.slug} is keyboard focus-visible`);
+      reached.add(focused.slug);
+    }
+    assert.equal(reached.size, 4, `${width} keyboard focus reaches all four HomeTools cards`);
+  } else {
+    assert.equal(layout.display, 'grid', `${width} HomeTools keeps the desktop grid`);
+    const columns = await track.evaluate(node => getComputedStyle(node).gridTemplateColumns.trim().split(/\s+/u).length);
+    assert.equal(columns, 2, `${width} HomeTools keeps its two-column desktop layout`);
+  }
+}
+
 try {
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
   for (const mode of ['light', 'dark', 'auto']) for (const { width, height } of viewports) {
@@ -61,6 +138,7 @@ try {
       assert.match(await card.locator('h3 a').getAttribute('href'), /^\/tools\//);
       assert.equal(await card.locator('a a').count(), 0);
     }
+    if (mode === 'light') await assertHomeToolsTrack(page, width);
     const categories = tools.locator('.home-tools__categories a');
     assert.ok(await categories.count() >= 4);
     for (const link of await categories.all()) {
@@ -110,5 +188,5 @@ try {
     }
     await context.close();
   }
-  console.log('Home polish passed at 320, 360, 375, 390, 412, 1280, and 1440px: zero overflow, CLS 0.0000, 44px actions, contrast, and reserved ads.');
+  console.log('Home polish passed at 320, 360, 375, 390, 412, 1280, and 1440px: mobile HomeTools snap rail and keyboard focus, zero overflow, CLS 0.0000, 44px actions, contrast, and reserved ads.');
 } finally { await browser?.close(); await new Promise(resolve => server.httpServer.close(resolve)); }
