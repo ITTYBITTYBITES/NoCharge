@@ -6,16 +6,32 @@ import { visibleTextContrast } from './visible-text-contrast.mjs';
 
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+const viewports = [
+  { width: 320, height: 844 },
+  { width: 360, height: 900 },
+  { width: 375, height: 900 },
+  { width: 390, height: 844 },
+  { width: 412, height: 915 },
+  { width: 1280, height: 800 },
+  { width: 1440, height: 900 },
+];
 let browser;
 try {
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
-  for (const mode of ['light', 'dark', 'auto']) for (const width of [320, 360, 375, 390, 412, 1440]) {
-    const context = await browser.newContext({ viewport: { width, height: 900 }, locale: 'en-US' });
+  for (const mode of ['light', 'dark', 'auto']) for (const { width, height } of viewports) {
+    const context = await browser.newContext({ viewport: { width, height }, locale: 'en-US' });
     await stubAdsterraNetwork(context);
     await context.addInitScript(mode => {
       localStorage.setItem('nocharge-theme', mode === 'auto' ? 'system' : mode);
       localStorage.setItem('nocharge-seasonal-mode', mode === 'auto' ? 'auto' : 'standard');
       localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() }));
+      window.__homePageCls = 0;
+      window.__homePageClsSupported = PerformanceObserver.supportedEntryTypes.includes('layout-shift');
+      if (window.__homePageClsSupported) {
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__homePageCls += entry.value;
+        }).observe({ type: 'layout-shift', buffered: true });
+      }
     }, mode);
     const page = await context.newPage();
     await page.goto(`${origin}/${mode === 'auto' ? '?previewEvent=halloween' : ''}`);
@@ -51,8 +67,29 @@ try {
       assert.match(await link.getAttribute('href'), /^\/tools\/\?category=/);
       assert.ok((await link.boundingBox()).height >= 44);
     }
-    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, `${mode}/${width} overflow`);
+    for (const link of await page.locator('.home-page .home-printable__link').all()) {
+      assert.ok((await link.boundingBox()).height >= 44, `${mode}/${width} printable/tool action target`);
+    }
+    if (width <= 680) {
+      const searchButton = await page.locator('.home-hero .home-search-form__field button').boundingBox();
+      assert.ok(searchButton && searchButton.height >= 44, `${mode}/${width} hero search target`);
+      assert.equal(await page.locator('.home-page > .section-spacing').first().evaluate(el => getComputedStyle(el).marginTop), '48px', `${mode}/${width} homepage-only section spacing`);
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && document.body.scrollWidth <= innerWidth + 1), true, `${mode}/${width} overflow`);
     assert.deepEqual(await page.evaluate(visibleTextContrast), [], `${mode}/${width} contrast`);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const height = document.documentElement.scrollHeight;
+      for (let y = 0; y < height; y += Math.max(400, innerHeight)) {
+        window.scrollTo(0, y);
+        await new Promise(resolve => setTimeout(resolve, 60));
+      }
+      window.scrollTo(0, 0);
+      await new Promise(resolve => setTimeout(resolve, 200));
+    });
+    const cls = await page.evaluate(() => ({ supported: window.__homePageClsSupported, value: window.__homePageCls }));
+    assert.equal(cls.supported, true, `${mode}/${width} Chromium exposes layout-shift entries`);
+    assert.equal(Number(cls.value.toFixed(4)), 0, `${mode}/${width} homepage CLS is ${cls.value.toFixed(4)}`);
     const slot = page.locator('.ad-slot--home-footer');
     const reservation = await slot.evaluate(node => {
       const before = node.getBoundingClientRect().height;
@@ -73,5 +110,5 @@ try {
     }
     await context.close();
   }
-  console.log('Home printable previews, cards, theme contrast and ad reservations passed at 320–412 and 1440px.');
+  console.log('Home polish passed at 320, 360, 375, 390, 412, 1280, and 1440px: zero overflow, CLS 0.0000, 44px actions, contrast, and reserved ads.');
 } finally { await browser?.close(); await new Promise(resolve => server.httpServer.close(resolve)); }
