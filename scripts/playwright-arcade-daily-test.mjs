@@ -26,9 +26,13 @@ try {
     let hash = 2166136261; for (const letter of day) hash = Math.imul(hash ^ letter.charCodeAt(0), 16777619) >>> 0;
     await page.goto(origin + href);
     await page.getByRole('button', { name: 'Start round', exact: true }).click();
+    const inProgress = page.getByRole('button', { name: 'Round in progress', exact: true });
+    assert.ok(await inProgress.isDisabled(), 'Word Loom cannot restart and discard an active daily round');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'the active Word Loom board fits the mobile and desktop viewport');
     await page.locator('.word-loom-form input').fill(answers[hash % answers.length]);
     await page.getByRole('button', { name: 'Submit guess', exact: true }).click();
     await page.getByText('Solved in 1 guess.', { exact: false }).waitFor();
+    assert.ok(await page.getByRole('button', { name: 'Replay daily puzzle', exact: true }).isEnabled(), 'a finished Word Loom round can be replayed');
     await page.waitForFunction(() => {const s=JSON.parse(localStorage.getItem('nocharge-arcade-progression-v1')??'null');return s && Object.values(s.actors).some(games=>Object.values(games).some(c=>c.sessions.length>0));});
     const saved = await page.evaluate(() => localStorage.getItem('nocharge-arcade-daily-v1'));
     assert.ok(JSON.parse(saved).completed.includes(`word-loom:${day}`));

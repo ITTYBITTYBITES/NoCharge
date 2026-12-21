@@ -410,10 +410,14 @@ try {
         assert.equal(await page.locator('footer [data-language-selector="true"] select').count(), 1, `${route.path} has the footer language selector`);
         if (route.path === '/advertising/') {
           assert.equal(await page.locator('[data-advertising-status="current-v2-adsterra-display"]').count(), 1, 'the advertising page identifies the current Adsterra display configuration');
-          await page.getByRole('heading', { name: 'Affiliate activity', exact: true }).waitFor({ state: 'visible' });
+          await page.getByRole('heading', { name: 'Non-Amazon affiliate activity', exact: true }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-retired-title"]')
-            .getByText('NoCharge has no active affiliate links, Amazon Associates participation, replacement tracking, or merchant-referral activity.', { exact: false })
+            .getByText('The former non-Amazon affiliate program and its links are no longer used.', { exact: false })
             .waitFor({ state: 'visible' });
+          await page.getByRole('heading', { name: 'Amazon Associates in Quiet Setup', exact: true }).waitFor({ state: 'visible' });
+          await page.getByText('nochargenet-20', { exact: false }).waitFor({ state: 'visible' });
+          await page.getByText('As an Amazon Associate I earn from qualifying purchases.', { exact: false }).waitFor({ state: 'visible' });
+          await page.getByText('rel="sponsored noopener noreferrer"', { exact: false }).waitFor({ state: 'visible' });
           await page.locator('section[aria-labelledby="advertising-display-title"]')
             .getByText('NoCharge serves standard display banners through Adsterra', { exact: false })
             .waitFor({ state: 'visible' });
@@ -422,8 +426,22 @@ try {
         }
         if (route.path.startsWith('/setup/')) {
           const article = page.locator('.setup-article');
-          assert.equal(await article.locator('[data-disclosure-networks="amazon"]').count(), 0, 'Quiet Setup renders no Amazon disclosure');
-          assert.equal(await article.locator('a[href^="https://www.amazon.com/"]').count(), 0, 'Quiet Setup renders no Amazon links');
+          assert.equal(await article.locator('[data-disclosure-networks="amazon"]').count(), 1, 'the restored Quiet Setup article renders its Amazon disclosure');
+          assert.equal(await article.locator('a[data-amazon-paid-link]').count(), 2, 'the keyboard article restores both historical Amazon links');
+          const paidLinks = article.locator('a[data-amazon-paid-link]');
+          for (let index = 0; index < await paidLinks.count(); index += 1) {
+            const link = paidLinks.nth(index);
+            assert.equal(await link.getAttribute('rel'), 'sponsored noopener noreferrer', `paid link ${index + 1} uses the exact required rel attributes`);
+            assert.equal(await link.getAttribute('target'), '_blank', `paid link ${index + 1} opens in a new tab`);
+            assert.match(await link.getAttribute('href') ?? '', /^https:\/\/www\.amazon\.com\/s\?k=[^&]+&tag=nochargenet-20$/u, `paid link ${index + 1} uses a direct Amazon search URL with the approved tag`);
+            assert.match(await link.innerText(), /\(paid link\)$/u, `paid link ${index + 1} has its visible paid-link label`);
+          }
+          assert.equal(await article.locator('.new-tab-cue').count(), 2, 'each paid link has a visible new-tab cue');
+          await article.getByText('As an Amazon Associate I earn from qualifying purchases.', { exact: false }).waitFor({ state: 'visible' });
+        }
+        if (route.path.startsWith('/experiences/')) {
+          assert.equal(await page.locator('a[href^="https://www.amazon.com/"], a[href^="https://amazon.com/"]').count(), 0, 'Experiences remain free of Amazon affiliate links');
+          assert.equal(await page.locator('[data-affiliate-disclosure], [data-amazon-paid-link]').count(), 0, 'Experiences render no affiliate disclosure or paid-link marker');
         }
         if (route.path === '/contact/') {
           assert.equal(await page.locator('a[href="mailto:hello@nocharge.net"]').count(), 1, 'Contact preserves the limited accessibility-barrier reporting address');

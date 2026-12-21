@@ -607,7 +607,7 @@ try {
   assert.ok(termsHtml?.includes('third party’s own terms'), 'Terms states that external ad destinations are governed by third-party terms');
   assert.ok(termsHtml?.includes('click-fraud') && termsHtml.includes('bot traffic') && termsHtml.includes('iframe sandbox protections'),
     'Terms prohibits click-fraud, bot traffic, and sandbox bypass');
-  assert.ok(termsHtml?.includes('provided for general use') && termsHtml.includes('no purchase is required'), 'Terms keeps the existing free-to-play / as-is game and tool terms');
+  assert.ok(termsHtml?.includes('provided for general use') && /no purchase is required/iu.test(termsHtml), 'Terms keeps the existing free-to-play / as-is game and tool terms');
 
   const arcadeDetail = routeHtml.get('/arcade/pattern-pairs/');
   assert.ok(arcadeDetail, 'representative Arcade detail route is prerendered');
