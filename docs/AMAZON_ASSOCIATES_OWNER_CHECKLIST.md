@@ -30,10 +30,10 @@ Complete this review manually before launch and periodically afterward. Do not r
 
 ## Search-page vs product-page link policy (2026-08-22)
 
-Amazon Associates supports both search-page and product-page referrals. The current restored set uses existing category-search destinations; no new links or specific product recommendations are added by this change.
+Amazon Associates supports both search-page and product-page referrals. The restored set uses direct category-search destinations; this follow-up adds five broad, context-specific search links and no specific product recommendations or ASINs.
 
 **Search-page URLs** (`/s?k=...`): Used for “show me options in this category.” Anchor text describes the category clearly. This is not a specific product recommendation.
 
 **Product-page URLs** (`/dp/...`): Use only for a specific item after an owner-approved, adequately evaluated recommendation. Anchor text must identify the exact item and the article must state evidence and limitations.
 
-Every live URL must carry `tag=nochargenet-20`. See [`AMAZON_ASSOCIATES_PLACEMENT_PLAN.md`](./AMAZON_ASSOCIATES_PLACEMENT_PLAN.md) for report-only candidates; no links are added from that plan without separate review and approval.
+Every live URL must carry `tag=nochargenet-20`. See [`AMAZON_ASSOCIATES_PLACEMENT_PLAN.md`](./AMAZON_ASSOCIATES_PLACEMENT_PLAN.md) for the five approved placements and their editorial boundaries.

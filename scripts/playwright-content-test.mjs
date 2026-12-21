@@ -35,7 +35,12 @@ const routes = [
   { path: '/shop/', selector: '.page-intro h1', text: 'Shop' },
   { path: '/contact/', selector: '.page-intro h1', text: 'Report an accessibility barrier' },
   { path: '/advertising/', selector: '.page-intro h1', text: 'Advertising Disclosure' },
-  { path: '/setup/60-keyboards-and-arrow-key-access/', selector: '.setup-article h1', text: '60% keyboards and arrow key access' },
+  { path: '/setup/60-keyboards-and-arrow-key-access/', selector: '.setup-article h1', text: '60% keyboards and arrow key access', paidLinkCount: 2 },
+  { path: '/setup/small-desk-for-two-players/', selector: '.setup-article h1', text: 'Small desk for two players', paidLinkCount: 1 },
+  { path: '/setup/puzzle-book-for-kids-vs-adults-general-audience/', selector: '.setup-article h1', text: 'Puzzle book formats for general readers', paidLinkCount: 1 },
+  { path: '/setup/desk-material-and-surface-feel/', selector: '.setup-article h1', text: 'Desk materials and surface feel', paidLinkCount: 1 },
+  { path: '/setup/headphone-impedance-and-volume-for-quiet-play/', selector: '.setup-article h1', text: 'Headphone impedance and volume for quiet play', paidLinkCount: 1 },
+  { path: '/setup/screen-brightness-and-ambient-light/', selector: '.setup-article h1', text: 'Screen brightness and ambient light', paidLinkCount: 1 },
   { path: '/privacy/', selector: '.page-intro h1', text: 'Privacy' },
   { path: '/terms/', selector: '.page-intro h1', text: 'Terms of use' },
   { path: '/arcade/pattern-pairs/', selector: '.detail-header h1', text: 'Pattern Pairs' },
@@ -426,18 +431,27 @@ try {
         }
         if (route.path.startsWith('/setup/')) {
           const article = page.locator('.setup-article');
-          assert.equal(await article.locator('[data-disclosure-networks="amazon"]').count(), 1, 'the restored Quiet Setup article renders its Amazon disclosure');
-          assert.equal(await article.locator('a[data-amazon-paid-link]').count(), 2, 'the keyboard article restores both historical Amazon links');
+          const expectedPaidLinkCount = route.paidLinkCount ?? 0;
+          assert.equal(await article.locator('[data-disclosure-networks="amazon"]').count(), expectedPaidLinkCount > 0 ? 1 : 0, `${route.path} renders a page-level Amazon disclosure only when paid links are present`);
           const paidLinks = article.locator('a[data-amazon-paid-link]');
+          assert.equal(await paidLinks.count(), expectedPaidLinkCount, `${route.path} renders the audited number of paid links`);
+          assert.equal(await article.locator('.new-tab-cue').count(), expectedPaidLinkCount, `${route.path} gives every paid link a visible new-tab cue`);
+          if (expectedPaidLinkCount > 0) {
+            const disclosurePrecedesPaidLink = await article.evaluate((node) => {
+              const disclosure = node.querySelector('[data-affiliate-disclosure="true"]');
+              const firstPaidLink = node.querySelector('a[data-amazon-paid-link]');
+              return Boolean(disclosure && firstPaidLink && (disclosure.compareDocumentPosition(firstPaidLink) & Node.DOCUMENT_POSITION_FOLLOWING));
+            });
+            assert.ok(disclosurePrecedesPaidLink, `${route.path} places its qualifying-purchase disclosure before the first paid link`);
+            await article.getByText('As an Amazon Associate I earn from qualifying purchases.', { exact: false }).waitFor({ state: 'visible' });
+          }
           for (let index = 0; index < await paidLinks.count(); index += 1) {
             const link = paidLinks.nth(index);
-            assert.equal(await link.getAttribute('rel'), 'sponsored noopener noreferrer', `paid link ${index + 1} uses the exact required rel attributes`);
-            assert.equal(await link.getAttribute('target'), '_blank', `paid link ${index + 1} opens in a new tab`);
-            assert.match(await link.getAttribute('href') ?? '', /^https:\/\/www\.amazon\.com\/s\?k=[^&]+&tag=nochargenet-20$/u, `paid link ${index + 1} uses a direct Amazon search URL with the approved tag`);
-            assert.match(await link.innerText(), /\(paid link\)$/u, `paid link ${index + 1} has its visible paid-link label`);
+            assert.equal(await link.getAttribute('rel'), 'sponsored noopener noreferrer', `${route.path} paid link ${index + 1} uses the exact required rel attributes`);
+            assert.equal(await link.getAttribute('target'), '_blank', `${route.path} paid link ${index + 1} opens in a new tab`);
+            assert.match(await link.getAttribute('href') ?? '', /^https:\/\/www\.amazon\.com\/s\?k=[^&]+&tag=nochargenet-20$/u, `${route.path} paid link ${index + 1} uses a direct Amazon search URL with the approved tag`);
+            assert.match(await link.innerText(), /\(paid link\)$/u, `${route.path} paid link ${index + 1} has its visible paid-link label`);
           }
-          assert.equal(await article.locator('.new-tab-cue').count(), 2, 'each paid link has a visible new-tab cue');
-          await article.getByText('As an Amazon Associate I earn from qualifying purchases.', { exact: false }).waitFor({ state: 'visible' });
         }
         if (route.path.startsWith('/experiences/')) {
           assert.equal(await page.locator('a[href^="https://www.amazon.com/"], a[href^="https://amazon.com/"]').count(), 0, 'Experiences remain free of Amazon affiliate links');

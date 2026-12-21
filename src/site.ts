@@ -730,10 +730,61 @@ export const toolEmbedPages: PrerenderPage[] = getPublishedBySection('tools').ma
   };
 });
 
+function quietSetupStructuredData(article: (typeof setupArticleCatalog)[number]): Record<string, unknown> {
+  const canonical = new URL(article.path, SITE_URL).toString();
+  const webpageId = `${canonical}#webpage`;
+  const articleId = `${canonical}#article`;
+  const breadcrumbId = `${canonical}#breadcrumb`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': webpageId,
+        url: canonical,
+        name: article.title,
+        description: article.description,
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt,
+        inLanguage: 'en',
+        isPartOf: { '@id': SITE_WEBSITE_ID },
+        mainEntity: { '@id': articleId },
+        breadcrumb: { '@id': breadcrumbId },
+      },
+      {
+        '@type': 'Article',
+        '@id': articleId,
+        headline: article.title,
+        description: article.description,
+        url: canonical,
+        image: new URL(article.image, SITE_URL).toString(),
+        datePublished: article.publishedAt,
+        dateModified: article.updatedAt,
+        articleSection: article.topic,
+        inLanguage: 'en',
+        mainEntityOfPage: { '@id': webpageId },
+        isPartOf: { '@id': SITE_WEBSITE_ID },
+        author: organizationReference(),
+        publisher: organizationReference(),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': breadcrumbId,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_HOME_URL },
+          { '@type': 'ListItem', position: 2, name: 'Quiet Setup', item: new URL('/setup/', SITE_URL).toString() },
+          { '@type': 'ListItem', position: 3, name: article.title, item: canonical },
+        ],
+      },
+    ],
+  };
+}
+
 export const quietSetupPages: PrerenderPage[] = setupArticleCatalog.map((article) => ({
   path: article.path,
   title: article.title,
-  seo: pageSEO(article.path, article.seoTitle, article.description, true),
+  seo: pageSEO(article.path, article.seoTitle, article.description, true, quietSetupStructuredData(article)),
 }));
 
 function arcadeCategorySEO(path: string): PageSEO | undefined {
