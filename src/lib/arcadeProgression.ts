@@ -4,7 +4,9 @@ import {
   progressGame,
   type ProgressGame,
 } from './arcadeProgressRegistry';
-import { dateKey, validDay, readDaily } from './arcadeDaily';
+import { dateKey, validDay, readDaily } from './arcadeDailyShared';
+import type { ArcadeDailyReport } from './arcadeDailyShared';
+export type { ArcadeDailyReport } from './arcadeDailyShared';
 export const PROGRESS_KEY = 'nocharge-arcade-progression-v1';
 export const PROGRESS_EVENT = 'nocharge:arcade-progress';
 export const UNLOCK_EVENT = 'nocharge:arcade-unlock';
@@ -613,11 +615,6 @@ export function beginArcadeSession(slug: string): ArcadeSessionToken | null {
   return token;
 }
 export type ArcadeOutcome = 'win' | 'complete' | 'loss';
-export interface ArcadeDailyReport {
-  gameId: string | number;
-  date: string;
-  challengeId?: string;
-}
 export interface ArcadeSessionResult {
   startedOnly?: boolean;
   /** Legacy spelling retained for existing callers. Prefer outcome. */

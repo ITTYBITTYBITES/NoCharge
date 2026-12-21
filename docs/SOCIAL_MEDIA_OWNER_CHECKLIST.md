@@ -1,9 +1,10 @@
 # Social media owner checklist
 
 This document is an owner-only guide. **The repository does not register or
-automate a NoCharge social account.** No verified NoCharge profile URL is
-published; the future canonical Facebook Page URL remains pending owner
-verification. The Coo's Joint experience has its own product-profile link,
+automate a NoCharge social account.** The verified NoCharge Facebook Page URL
+is `https://www.facebook.com/nochargenet/`; it is published in the footer and
+the homepage Organization/WebSite structured data. Other social profiles remain
+owner-managed. The Coo's Joint experience has its own product-profile link,
 which is not a NoCharge account.
 
 Last reviewed: 2026-12-19.
@@ -22,9 +23,10 @@ Suggested candidates to check:
 Do not state that any handle is available unless you have verified it. The
 site must not link to a profile that does not exist.
 
-## 2. Initial platform recommendation
+## 2. Additional platform recommendation
 
-Start with **no more than two** platforms:
+The verified Facebook Page is the current NoCharge profile. If adding another
+platform, start with **at most one** of these:
 
 1. **Bluesky** — simple, low-noise, good for short factual updates and game
    captures.
@@ -77,7 +79,8 @@ undermines the "small and quiet" positioning.
 - Enable MFA and protect recovery codes.
 - Publish posts.
 - Monitor replies and handle moderation.
-- Verify profiles (and update the site only after verification).
+- Confirm the published Facebook Page remains under NoCharge control; update its site URL only after any canonical change is verified.
+- Verify any additional profiles before publishing them on the site.
 
 ## 6. Repository rule
 
@@ -86,11 +89,10 @@ sharing where available plus explicit-click Facebook share, X, Reddit, optional
 Pinterest, and copy-link controls. These are share intents, not NoCharge-owned
 profile links; they do not embed feeds or load social SDKs.
 
-The site still ships **no** verified NoCharge profile URL and no `twitter:site`
-handle. The Organization/WebSite JSON-LD and footer contain only a
-`TODO: <PENDING_CANONICAL_URL>` code comment for a future owner-verified
-Facebook Page; no placeholder URL or `sameAs` entry has been added. Keep social
-profile links out of `SiteHeader`. After verification, add a canonical footer
-link and any appropriate structured-data reference in a deliberate, reviewed
-PR. Do not confuse the active share widget or the Coo's Joint product profile
-with a NoCharge-owned social account.
+The verified NoCharge Facebook Page URL is
+`https://www.facebook.com/nochargenet/`. The homepage `Organization` and
+`WebSite` JSON-LD nodes each use it in `sameAs`, and the footer renders one
+accessible Facebook link. No other NoCharge profile URL or `twitter:site`
+handle is published. Keep social-profile links out of `SiteHeader`. The active
+share widget remains a separate share-intent tool; do not confuse it or the
+Coo's Joint product profile with a NoCharge-owned social account.

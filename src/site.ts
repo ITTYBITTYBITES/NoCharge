@@ -22,6 +22,7 @@ import { getHolidayCollectionEntries, HOLIDAY_COLLECTION_PATH } from './content/
 import { foldAsciiCase } from './lib/localePinning';
 import { theaterFaq, theaterSeries } from './content/coosJointTheater';
 import { setupArticleCatalog } from './content/setupContent';
+import { NOCHARGE_FACEBOOK_URL } from './siteSocialProfiles';
 export { footerNavigation, primaryNavigation } from './siteNavigation';
 
 export const SITE_NAME = 'NoCharge';
@@ -187,12 +188,11 @@ export const sitePages = [
       {
         '@context': 'https://schema.org',
         '@graph': [
-          // TODO: <PENDING_CANONICAL_URL> — Add a verified NoCharge Facebook Page to Organization.sameAs only after owner confirmation.
           {
             ...organizationReference(),
             description: SITE_DESCRIPTION,
+            sameAs: [NOCHARGE_FACEBOOK_URL],
           },
-          // TODO: <PENDING_CANONICAL_URL> — Add a verified NoCharge Facebook Page to WebSite.sameAs only after owner confirmation.
           {
             '@type': 'WebSite',
             '@id': SITE_WEBSITE_ID,
@@ -201,6 +201,7 @@ export const sitePages = [
             description: 'A home for browser games, Android release showcases, local-first tools, useful guides, and browser-made printables.',
             inLanguage: 'en',
             publisher: { '@id': SITE_ORGANIZATION_ID },
+            sameAs: [NOCHARGE_FACEBOOK_URL],
           },
         ],
       },

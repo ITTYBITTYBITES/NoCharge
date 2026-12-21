@@ -114,7 +114,7 @@ export function HomePage() {
 
       <section className="home-experiences section-spacing" aria-labelledby="home-experiences-title">
         <SectionHeading id="home-experiences-title" eyebrow="ITTYBITTYBITES Apps &amp; Games" title={`Explore all ${experienceEntries.length} app experiences.`} aside={<TextLink to="/experiences/">View Experiences directory</TextLink>}>
-          Play Shattered Foil, Yearglass Sanctuary, and Barn Road Chronicles: Act 1 locally in your browser, explore Android releases Coo&apos;s Joint: Coffee Idle and The 2-Second Witness, and review ProfiVue and RideSide utilities.
+          Browse browser-playable games, Android app releases, and practical product overviews from ITTYBITTYBITES.
         </SectionHeading>
         <div className="catalog-grid home-experiences__grid">
           {experienceEntries.map((entry) => <ContentCard key={entry.id} entry={entry} compact />)}

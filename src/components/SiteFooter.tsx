@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 import { Link, useLocation } from 'react-router';
 import { stripLocalePrefix } from '../i18n/config';
 import { footerExploreNavigation, footerNavigation } from '../siteNavigation';
+import { NOCHARGE_FACEBOOK_URL } from '../siteSocialProfiles';
 import { useConsent } from '../theme/ConsentProvider';
 import { useT } from '../i18n/useT';
 import { Brand } from './Brand';
-import { ArrowIcon } from './Icons';
+import { ArrowIcon, FacebookIcon } from './Icons';
 import { LanguageSelector } from './LanguageSelector';
 
 type FooterSocialLink = Readonly<{
@@ -15,8 +16,14 @@ type FooterSocialLink = Readonly<{
   icon: ReactNode;
 }>;
 
-// Deliberately empty until a NoCharge-owned Facebook Page URL is verified.
-const noChargeSocialLinks: readonly FooterSocialLink[] = [];
+const noChargeSocialLinks: readonly FooterSocialLink[] = [
+  {
+    id: 'facebook',
+    label: 'NoCharge on Facebook',
+    href: NOCHARGE_FACEBOOK_URL,
+    icon: <FacebookIcon />,
+  },
+];
 
 export function SiteFooter() {
   const { pathname } = useLocation();
@@ -68,7 +75,6 @@ export function SiteFooter() {
           <p>{t('footer.closingLine1')}<br />{t('footer.closingLine2')}</p>
         </div>
       </div>
-      {/* TODO: <PENDING_CANONICAL_URL> — Add a NoCharge Facebook Page link here only after its canonical URL is verified. */}
       {socialLinks.length > 0 && (
         <nav className="site-footer__social" aria-label="NoCharge social links">
           {socialLinks.map((link) => (

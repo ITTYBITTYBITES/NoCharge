@@ -28,9 +28,7 @@ The published Experience routes are:
 
 ### NoCharge Organization and WebSite
 
-The homepage emits `Organization` and `WebSite` nodes in a JSON-LD `@graph`, with the site connected to its publisher through the Organization `@id`. No NoCharge Facebook Page URL is currently published in either node. The two `TODO: <PENDING_CANONICAL_URL>` comments in `src/site.ts` mark the future owner-verified URL; do not add a placeholder URL or populate `sameAs` before verification.
-
-`SiteFooter` has a matching code comment for a future verified link, but renders no placeholder or social link today. Keep social-profile links out of `SiteHeader`. The Facebook URL recorded for the Coo's Joint experience belongs to that separately described experience, not to NoCharge's Organization or WebSite entity.
+The homepage emits `Organization` and `WebSite` nodes in a JSON-LD `@graph`, with the site connected to its publisher through the Organization `@id`. Both nodes now list the verified NoCharge Facebook Page URL, `https://www.facebook.com/nochargenet/`, in `sameAs`. `SiteFooter` renders one accessible link to that Page; the route guard excludes it from `/experiences/` and all descendants. Keep social-profile links out of `SiteHeader`. The Facebook URL recorded for the Coo's Joint experience belongs to that separately described experience, not to NoCharge's Organization or WebSite entity.
 
 ### Experience directory and detail pages
 
@@ -49,17 +47,17 @@ The homepage emits `Organization` and `WebSite` nodes in a JSON-LD `@graph`, wit
 - Localized routes use their own canonical URL and reciprocal language alternates. Most body copy remains English; the locale-prefixed route is not a claim that the full article or catalog has been translated.
 - `public/llms.txt` is generated from the published registry. `public/llms-full.txt` is the maintained extended reference and should agree with the current inventory and behavior.
 
-`public/_redirects` exists and contains exact legacy path redirects. It does not establish whether any legacy app subdomain currently resolves or redirects: live DNS and separately managed edge behavior must be verified outside this repository. Do not describe `public/_redirects` as absent, and do not infer subdomain consolidation from its presence.
+`public/_redirects` contains exact legacy path redirects, but the current production workflow publishes to **GitHub Pages**, which does **not** interpret this file. It is copied as a static asset and is inert for GitHub Pages routing. The rules are a reviewable import list for compatible static hosts or separately managed production-edge configuration. The repository does not deploy Cloudflare dashboard/Worker rules and contains no evidence that this list has been applied to the live edge; an owner must import and verify them. This file also does not establish whether any legacy app subdomain currently resolves or redirects: live DNS and separately managed edge behavior must be checked separately. Do not infer subdomain consolidation from the file's presence.
 
 ## 4. Social sharing and profile links
 
 `src/components/ShareControl.tsx` is an active share widget. It offers the browser's native share UI where available and explicit-click links to Facebook sharing, X, Reddit, and optional Pinterest, plus copy-link support. These are share intents, not NoCharge-owned profile links; the component does not embed social feeds or load social SDKs.
 
-The repository does not publish a verified NoCharge social-profile URL or `twitter:site` handle. The owner checklist tracks verification. The existing share widget does not change that status, and no social links belong in the header.
+The verified NoCharge Facebook Page URL, `https://www.facebook.com/nochargenet/`, is published in the homepage Organization/WebSite `sameAs` fields and the accessible footer link. No other NoCharge social-profile URL or `twitter:site` handle is published. The existing share widget is separate from owned-profile links, and no social links belong in the header.
 
 ## 5. Current documentation and follow-up
 
 - `README.md`, the Registry facts article, this audit, the multi-language plan, the directory kit, and `public/llms-full.txt` use the reconciled counts above.
-- `docs/SOCIAL_MEDIA_OWNER_CHECKLIST.md` distinguishes the current share widget from profile links and records that NoCharge's canonical Facebook Page URL is pending.
-- Before publishing a NoCharge profile link, the owner must verify its canonical URL and update the Organization/WebSite data and footer deliberately. Do not invent a Facebook URL or add one to `sameAs` in advance.
+- `docs/SOCIAL_MEDIA_OWNER_CHECKLIST.md` distinguishes the current share widget from profile links and records the verified NoCharge Facebook Page URL.
+- Confirm the Facebook Page remains under NoCharge control; if its canonical URL changes, update the Organization/WebSite data and footer in a reviewed change.
 - Recheck live DNS, redirects, and third-party profile ownership separately; those states cannot be proved from the repository alone.

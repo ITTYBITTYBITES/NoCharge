@@ -4429,6 +4429,42 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   .home-tool__body h3 { font-size: 16px; }
 }
 
+/* Mobile-only homepage rails keep the full collections reachable without
+   changing their desktop grids or introducing slider behavior. */
+@media (max-width: 680px) {
+  .home-experiences__grid,
+  .home-printables__grid {
+    display: flex;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    contain: paint;
+    margin-inline: 0;
+    padding: 8px 8px 12px;
+    scroll-padding-inline: 8px;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .home-experiences__grid::-webkit-scrollbar,
+  .home-printables__grid::-webkit-scrollbar { display: none; }
+  .home-experiences__grid > .catalog-card,
+  .home-printables__grid > .home-printable {
+    flex: 0 0 calc(84% + 13.5px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  /* Keep the useful experience category and availability, not repeated site,
+     featured, and tag metadata, in the constrained phone-card header. */
+  .home-experiences .catalog-card__meta > :nth-child(-n + 2),
+  .home-experiences .catalog-card__meta .catalog-card__featured,
+  .home-experiences .catalog-card__bottom { display: none; }
+  .home-experiences .catalog-card__meta { gap: 6px; font-size: 9px; }
+}
+
 /* Borderless white audience cards for the post-directory embed showcase. */
 .tool-use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin-block: 1.5rem; }
 .tool-use-grid > div { border: 0; border-radius: var(--radius-md); padding: 1.25rem; background: #fff; color: #20252b; box-shadow: 0 3px 16px #00000014; }
