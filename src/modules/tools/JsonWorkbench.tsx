@@ -50,8 +50,8 @@ export default function JsonWorkbench() {
         />
       </label>
       <div className="module-actions json-workbench__actions">
-        <button className="button button--primary" type="button" onClick={() => run('pretty')}>Format JSON</button>
-        <button className="button button--secondary" type="button" onClick={() => run('minified')}>Minify JSON</button>
+        <button className="button button--primary" type="button" data-analytics-action="format" onClick={() => run('pretty')}>Format JSON</button>
+        <button className="button button--secondary" type="button" data-analytics-action="minify" onClick={() => run('minified')}>Minify JSON</button>
         <button className="button button--secondary" type="button" onClick={clear} disabled={!input && !output}>Clear</button>
       </div>
       <p className="module-live-status" role="status" aria-live="polite">{status}</p>

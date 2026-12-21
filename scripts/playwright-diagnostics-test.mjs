@@ -21,7 +21,7 @@ try {
   await page.getByLabel('Pause between turns for handoff').uncheck();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: '15 tokens', exact: true }).click();
-  await page.getByRole('button', { name: 'Start round' }).click();
+  await page.getByRole('button', { name: 'Start round' }).evaluate(button => { button.click(); button.click(); });
   await page.waitForFunction(() => (window.dataLayer || []).some(a => a[1] === 'game_start'));
   await page.evaluate(() => {
     setTimeout(() => { throw new Error('private-uncaught-error'); }, 0);
@@ -38,8 +38,9 @@ try {
   const errors = current.filter(a => a[1] === 'game_error');
   assert.deepEqual(errors.map(a => a[2].error_category).sort(), ['promise', 'runtime']);
   const event = current.find(a => a[1] === 'game_start');
-  assert.equal(event[2].game_id, 'last-token');
-  assert.deepEqual(Object.keys(event[2]).sort(), ['build_id', 'game_id', 'page_location', 'page_path', 'page_referrer', 'page_title', 'route', 'viewport_height', 'viewport_width'].sort());
+  assert.equal(current.filter(a => a[1] === 'game_start').length, 1, 'rapid repeated starts and runtime rerenders emit one game_start per session');
+  assert.deepEqual(event[2], { game_slug: 'last-token', mode: 'standard' });
+  assert.deepEqual(current.filter(a => a[1] === 'game_complete').map(a => a[2]), [{ game_slug: 'last-token', mode: 'standard' }]);
   assert.ok(!/private-(?:query|fragment|player|uncaught|rejection)/u.test(JSON.stringify(current)), 'commands do not contain user-provided data');
   // Decline after a prior grant: neither new errors nor new game sessions enter the existing queue.
   await page.locator('[data-analytics-toggle="true"]').click();

@@ -64,7 +64,7 @@ Square Online is expected to own products, inventory, cart, checkout, payments, 
 
 ## Integrations
 
-- `src/integrations/analytics.ts` — consent-gated GA4 (`G-GYQ8TEM6DS`), region-aware defaults, typed events for games, tools, app experiences, guides, app-store and brand-specific outbound clicks, plus one `tool_embed_load` event per embedded tool page after analytics consent.
+- `src/integrations/analytics.ts` — consent-gated GA4 (`G-GYQ8TEM6DS`) with a registered, centrally gated adapter; active safe events for printable print/download, Arcade game starts/levels/endings, client-side tool runs, diagnostics, manual page views, and one `tool_embed_load` per embedded tool page. Typed experience, guide, and outbound event variants remain available but are not wired to call sites yet.
 - `src/integrations/advertising.ts` — the four approved Adsterra display units (`728×90`, `468×60`, `300×250`, `320×50`), the sandboxed-frame document builder, and the still-dormant, hard-locked H5 Games Ads seam. AdSense is hard-locked off.
 - `src/integrations/consent.ts` — the consent gate behind analytics.
 - `src/search/index.ts` — search index and filter helper for `/search/`.

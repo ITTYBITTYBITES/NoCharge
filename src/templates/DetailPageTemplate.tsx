@@ -111,7 +111,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
     return (
       <article className="tool-embed-page" data-tool-embed-view data-tool-slug={entry.slug} aria-label={entry.title}>
         <ToolEmbedAnalytics slug={entry.slug} />
-        <InteractiveModuleSlot moduleId={entry.moduleId} moduleLoader={entry.moduleLoader} title={entry.title} />
+        <InteractiveModuleSlot moduleId={entry.moduleId} moduleLoader={entry.moduleLoader} title={entry.title} analyticsToolName={entry.slug} />
         <a className="tool-embed-watermark" href={`https://nocharge.net/tools/${entry.slug}/`} target="_blank" rel="noopener">Powered by NoCharge</a>
       </article>
     );
@@ -278,7 +278,12 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                   arcadeRuntime={{ contentId: entry.id, allowedBreakpoints: [] }}
                 />
               ) : (
-                <InteractiveModuleSlot moduleId={entry.moduleId} moduleLoader={entry.moduleLoader} title={entry.title} />
+                <InteractiveModuleSlot
+                  moduleId={entry.moduleId}
+                  moduleLoader={entry.moduleLoader}
+                  title={entry.title}
+                  analyticsToolName={entry.kind === 'tool' ? entry.slug : undefined}
+                />
               )}
               {entry.kind === 'tool' && <EmbedInstructions slug={entry.slug} title={entry.title} />}
               {entry.kind === 'experience' && (

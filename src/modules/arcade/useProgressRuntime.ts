@@ -1,14 +1,19 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router';
-import { trackDiagnostic } from '../../integrations/analytics';
+import { diagnosticRoute, trackNoChargeEvent } from '../../integrations/analytics';
 import { useArcadeGameRuntime as useExistingRuntime } from './ArcadeRuntimeProvider';
-import type { ArcadeGameRuntime } from '../../content/schemas';
+import type { ArcadeBreakEvent, ArcadeGameRuntime } from '../../content/schemas';
 import {
   beginArcadeSession,
   recordArcadeSession,
   type ArcadeSessionToken,
   type ArcadeSessionResult,
 } from '../../lib/arcadeProgression';
+
+export type ArcadeAnalyticsMode = string | (() => string);
+
+const GAME_START_DEDUPE_MS = 1000;
+
 /** Progress reporting wraps game actions, not the disabled advertising hooks. */
 export function useArcadeGameRuntime(
   actions: Pick<
@@ -18,31 +23,89 @@ export function useArcadeGameRuntime(
   options: {
     intermediateRounds?: boolean;
     continueSession?: () => boolean;
+    mode?: ArcadeAnalyticsMode;
   } = {},
 ) {
   const { pathname } = useLocation();
   const slug = pathname.split('/').filter(Boolean).at(-1) ?? '';
+  const analyticsGameSlug = diagnosticRoute(pathname).gameId;
   const clock = useRef({ started: 0, pausedAt: 0, pausedMs: 0 });
   const optionsRef = useRef(options);
   optionsRef.current = options;
   const pending = useRef<ArcadeSessionResult>({});
   const token = useRef<ArcadeSessionToken | null>(null);
   const completionReported = useRef(false);
+  const lastStartReportedAt = useRef<number | null>(null);
+  const completedLevels = useRef(new Set<number>());
+  const analyticsSession = useRef<{ game_slug: string; mode: string } | null>(null);
   const actionsRef = useRef(actions);
   actionsRef.current = actions;
+
+  const init = useCallback(() => {
+    lastStartReportedAt.current = null;
+    completionReported.current = false;
+    completedLevels.current.clear();
+    analyticsSession.current = null;
+    pending.current = {};
+    return actionsRef.current.init();
+  }, []);
+
   const start = useCallback(() => {
     const continuation = optionsRef.current.continueSession?.() ?? false;
     actionsRef.current.start();
-    if (!continuation) {
-      clock.current = { started: performance.now(), pausedAt: 0, pausedMs: 0 };
-      token.current = beginArcadeSession(slug);
-      pending.current = {};
-      completionReported.current = false;
-      trackDiagnostic('game_start');
+    if (continuation) return;
+    const now = performance.now();
+    if (lastStartReportedAt.current !== null && now - lastStartReportedAt.current < GAME_START_DEDUPE_MS) return;
+    lastStartReportedAt.current = now;
+
+    clock.current = { started: now, pausedAt: 0, pausedMs: 0 };
+    token.current = beginArcadeSession(slug);
+    pending.current = {};
+    completionReported.current = false;
+    completedLevels.current.clear();
+
+    const configuredMode = optionsRef.current.mode;
+    const mode = typeof configuredMode === 'function' ? configuredMode() : configuredMode;
+    analyticsSession.current = analyticsGameSlug
+      ? { game_slug: analyticsGameSlug, mode: typeof mode === 'string' && mode.trim() ? mode.trim() : 'standard' }
+      : null;
+    if (analyticsSession.current) {
+      trackNoChargeEvent({ type: 'game_start', ...analyticsSession.current });
     }
-  }, [slug]);
+  }, [analyticsGameSlug, slug]);
+
+  const reportTerminal = useCallback((event: ArcadeBreakEvent) => {
+    if (completionReported.current) return;
+    completionReported.current = true;
+    const session = analyticsSession.current;
+    if (session) {
+      trackNoChargeEvent({
+        type: event.outcome === 'loss' ? 'game_over' : 'game_complete',
+        ...session,
+      });
+    }
+    lastStartReportedAt.current = null;
+    analyticsSession.current = null;
+  }, []);
+
+  const reportLevel = useCallback((event: ArcadeBreakEvent) => {
+    if (completionReported.current) return;
+    const session = analyticsSession.current;
+    if (!session) return;
+    const level = Number.isSafeInteger(event.round) && event.round > 0 ? event.round : undefined;
+    const levelKey = level ?? 0;
+    if (completedLevels.current.has(levelKey)) return;
+    completedLevels.current.add(levelKey);
+    trackNoChargeEvent({
+      type: 'game_level_complete',
+      ...session,
+      ...(level ? { level } : {}),
+    });
+  }, []);
+
   const runtime = useExistingRuntime({
     ...actions,
+    init,
     start,
     pause: (reason) => {
       if (!clock.current.pausedAt) clock.current.pausedAt = performance.now();
@@ -69,7 +132,7 @@ export function useArcadeGameRuntime(
     () => ({
       ...runtime,
       onGameOver: (event: Parameters<ArcadeGameRuntime['onGameOver']>[0]) => {
-        if (token.current && !completionReported.current) { completionReported.current = true; trackDiagnostic('game_complete'); }
+        if (token.current && !completionReported.current) reportTerminal(event);
         if (token.current)
           recordArcadeSession({
             session: token.current,
@@ -82,7 +145,10 @@ export function useArcadeGameRuntime(
         return runtime.onGameOver(event);
       },
       onRoundEnd: (event: Parameters<ArcadeGameRuntime['onRoundEnd']>[0]) => {
-        if (token.current && !options.intermediateRounds && !completionReported.current) { completionReported.current = true; trackDiagnostic('game_complete'); }
+        if (token.current && !completionReported.current) {
+          if (options.intermediateRounds) reportLevel(event);
+          else reportTerminal(event);
+        }
         if (token.current && !options.intermediateRounds)
           recordArcadeSession({
             session: token.current,
@@ -109,6 +175,6 @@ export function useArcadeGameRuntime(
         pending.current = { ...pending.current, ...result };
       },
     }),
-    [runtime, slug, options.intermediateRounds],
+    [runtime, slug, options.intermediateRounds, reportLevel, reportTerminal],
   );
 }
