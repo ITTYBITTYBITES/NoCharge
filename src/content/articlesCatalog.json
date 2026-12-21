@@ -37,7 +37,7 @@
     "description": "NoCharge V2 Arcade games and core browser tools require no sign-in. Current play state is local to the page; optional paid Amazon links appear only in Quiet Setup.",
     "category": "Platform · trust",
     "publishedAt": "2026-08-27",
-    "updatedAt": "2026-11-24"
+    "updatedAt": "2026-12-19"
   },
   {
     "slug": "freecell-on-nocharge-planning-with-free-cells",
@@ -264,10 +264,10 @@
     "path": "/articles/no-charge-games-free-browser-games-with-no-charge/",
     "title": "No Charge Games: what free play means on NoCharge",
     "seoTitle": "NoCharge games: what free play means in V2 | NoCharge",
-    "description": "NoCharge V2 games and core tools need no account or purchase. Optional paid Amazon links are confined to Quiet Setup; Privacy, Terms, and Advertising describe the current site and remain subject to legal and owner review before cutover.",
+    "description": "NoCharge V2 games and core tools need no account or purchase. Quiet Setup may include optional Amazon Associates links; Privacy and Advertising describe current Adsterra banners and consent-gated GA4.",
     "category": "Platform · trust",
     "publishedAt": "2026-08-26",
-    "updatedAt": "2026-11-24"
+    "updatedAt": "2026-12-19"
   },
   {
     "slug": "nonogram-on-nocharge-clues-and-a11y",
@@ -437,7 +437,7 @@
     "description": "A current V2 definition of NoCharge’s browser-first Arcade and its limits: controls vary by game, scores stay in the active page, and there is no account or cloud-save feature.",
     "category": "Platform · trust",
     "publishedAt": "2026-08-19",
-    "updatedAt": "2026-11-24"
+    "updatedAt": "2026-12-19"
   },
   {
     "slug": "where-high-scores-go",

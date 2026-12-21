@@ -20,9 +20,9 @@ Define the reader's task and selection criteria before linking outward. Address 
 
 ## Affiliate disclosure and paid links
 
-An affiliate article renders the page-level disclosure before its first paid link and includes exactly: **As an Amazon Associate I earn from qualifying purchases.** Each paid link identifies Amazon and `(paid link)`, uses `rel="sponsored nofollow"`, works without JavaScript, and normally opens in the same tab.
+An affiliate article renders the page-level disclosure before its first paid link and includes exactly: **As an Amazon Associate I earn from qualifying purchases.** Each paid link identifies Amazon and `(paid link)`, uses `rel="sponsored noopener noreferrer"`, works without JavaScript, and opens in a new tab with a visible cue.
 
-The public Associate tag is centralized as `nocharge-20`. Links must be manually authored HTTPS links directly to `amazon.com` or `www.amazon.com`, with that exact tag. No redirect, cloaking, shortener, automatic tag injection, automated click, script, widget, iframe, API, merchant image, logo, or copied Amazon Program Content is permitted. Broad search links are preferred until an owner-approved and adequately evaluated ASIN exists.
+The public Associate tag is `nochargenet-20`. Links must be manually authored HTTPS links directly to `amazon.com` or `www.amazon.com`, with that exact tag. No redirect, cloaking, shortener, automatic tag injection, automated click, script, widget, iframe, API, merchant image, logo, or copied Amazon Program Content is permitted. The restored set uses only the existing, audited category-search destinations; new links require separate editorial and owner approval.
 
 ## Review and retirement
 

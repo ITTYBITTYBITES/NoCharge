@@ -195,7 +195,7 @@ export default function WordLoom() {
       </div>
       <p className="word-loom-legend"><span>✓</span> correct position <span>↔</span> in the word elsewhere <span>×</span> not available in the answer</p>
       <div className="module-actions">
-        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused}>{finished ? mode === 'daily' ? 'Replay daily puzzle' : 'Next practice word' : started ? 'Round in progress' : 'Start round'}</button>
+        <button className="button button--primary" type="button" onClick={() => runtime.begin()} disabled={paused || (started && !finished)}>{finished ? mode === 'daily' ? 'Replay daily puzzle' : 'Next practice word' : started ? 'Round in progress' : 'Start round'}</button>
         <p>Daily words use a local calendar seed; practice rounds cycle a local list. No word service or account is contacted.</p>
       </div>
     </div>
