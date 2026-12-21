@@ -155,8 +155,10 @@ try {
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupPages, setupContent.setupArticleCatalog.length, 'the route ledger matches the source Quiet Setup catalog');
   assert.equal(site.quietSetupPages.length, setupContent.setupArticleCatalog.length, 'every Quiet Setup source detail receives prerender and SEO records');
   assert.equal(redirectPlan.currentV2Snapshot.quietSetupFeedItems, setupContent.setupArticleCatalog.length, 'the route ledger matches the source Quiet Setup feed inventory');
-  assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonLinkInstances, 284, 'the route ledger records all 284 preserved Amazon link instances');
-  assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonSearchUrls, 109, 'the route ledger records 109 distinct Amazon search URLs');
+  assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonLinkInstances, 289, 'the route ledger records 284 historical and five new Amazon link instances');
+  assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonSearchUrls, 111, 'the route ledger records 109 historical and two new Amazon search URLs');
+  assert.equal(redirectPlan.currentV2Snapshot.quietSetupAmazonLinkedPages, 200, 'the route ledger records 195 historical and five newly linked Setup articles');
+  assert.equal(redirectPlan.currentV2Snapshot.quietSetupNonAmazonPages, 10, 'ten Setup articles remain without Amazon links');
   assert.ok(articlesContent.articleCatalogEntries.length > 0, 'the Articles library has a published detail inventory');
   assert.equal(redirectPlan.currentV2Snapshot.articleDetailPages, articlesContent.articleCatalogEntries.length, 'the route ledger matches the source Article catalog');
   assert.equal(site.articlePrerenderPages.length, articlesContent.articleCatalogEntries.length, 'every source Article detail receives prerender and SEO records');
@@ -322,8 +324,57 @@ try {
         assert.fail(`static JSON-LD is valid JSON on ${route}: ${String(error)}`);
       }
       assert.equal(structuredData['@context'], 'https://schema.org', `JSON-LD declares schema.org context on ${route}`);
+      const schemaNodes = Array.isArray(structuredData['@graph']) ? structuredData['@graph'] : [structuredData];
+      const nodeIds = schemaNodes.map((node) => node?.['@id']).filter(Boolean);
+      assert.equal(new Set(nodeIds).size, nodeIds.length, `JSON-LD graph has no duplicate entity IDs on ${route}`);
+      for (const node of schemaNodes) {
+        if (Array.isArray(node?.['@type'])) {
+          assert.equal(new Set(node['@type']).size, node['@type'].length, `JSON-LD node has no repeated @type values on ${route}`);
+        }
+      }
       structuredDataByPath.set(route, structuredData);
     }
+  }
+
+  for (const setupArticle of setupContent.setupArticleCatalog) {
+    const structuredData = structuredDataByPath.get(setupArticle.path);
+    const nodes = Array.isArray(structuredData?.['@graph']) ? structuredData['@graph'] : [];
+    const webpageNodes = graphNodes(structuredData, 'WebPage');
+    const articleNodes = graphNodes(structuredData, 'Article');
+    const breadcrumbNodes = graphNodes(structuredData, 'BreadcrumbList');
+    const canonical = `https://nocharge.net${setupArticle.path}`;
+    assert.ok(structuredData, `Quiet Setup has prerendered JSON-LD: ${setupArticle.path}`);
+    assert.equal(webpageNodes.length, 1, `Quiet Setup graph has one WebPage entity: ${setupArticle.path}`);
+    assert.equal(articleNodes.length, 1, `Quiet Setup graph has one Article entity: ${setupArticle.path}`);
+    assert.equal(breadcrumbNodes.length, 1, `Quiet Setup graph has one BreadcrumbList: ${setupArticle.path}`);
+    const webpage = webpageNodes[0];
+    const article = articleNodes[0];
+    const breadcrumb = breadcrumbNodes[0];
+    const localIds = nodes.map((node) => node['@id']).filter(Boolean);
+    assert.equal(new Set(localIds).size, localIds.length, `Quiet Setup graph has no duplicate entity IDs: ${setupArticle.path}`);
+    assert.equal(webpage.url, canonical, `Quiet Setup WebPage URL is canonical: ${setupArticle.path}`);
+    assert.equal(article.url, canonical, `Quiet Setup Article URL is canonical: ${setupArticle.path}`);
+    assert.equal(article.headline, setupArticle.title, `Quiet Setup Article headline matches the visible title: ${setupArticle.path}`);
+    assert.equal(article.description, setupArticle.description, `Quiet Setup Article description matches its metadata: ${setupArticle.path}`);
+    assert.equal(article.datePublished, setupArticle.publishedAt, `Quiet Setup Article publication date is present: ${setupArticle.path}`);
+    assert.equal(article.dateModified, setupArticle.updatedAt, `Quiet Setup Article modification date is present: ${setupArticle.path}`);
+    assert.equal(article.articleSection, setupArticle.topic, `Quiet Setup Article topic is present: ${setupArticle.path}`);
+    assert.equal(article.image, `https://nocharge.net${setupArticle.image}`, `Quiet Setup Article image is the visible absolute artwork URL: ${setupArticle.path}`);
+    assert.equal(article.author?.['@id'], 'https://nocharge.net/#organization', `Quiet Setup Article author resolves to the NoCharge entity: ${setupArticle.path}`);
+    assert.equal(article.publisher?.['@id'], 'https://nocharge.net/#organization', `Quiet Setup Article publisher resolves to the NoCharge entity: ${setupArticle.path}`);
+    assert.equal(article.mainEntityOfPage?.['@id'], webpage['@id'], `Quiet Setup Article points to its WebPage: ${setupArticle.path}`);
+    assert.equal(webpage.mainEntity?.['@id'], article['@id'], `Quiet Setup WebPage points to its Article: ${setupArticle.path}`);
+    assert.equal(webpage.breadcrumb?.['@id'], breadcrumb['@id'], `Quiet Setup WebPage references its breadcrumb: ${setupArticle.path}`);
+    assert.equal(webpage.isPartOf?.['@id'], 'https://nocharge.net/#website', `Quiet Setup WebPage belongs to the canonical website entity: ${setupArticle.path}`);
+    const crumbs = breadcrumb.itemListElement;
+    assert.deepEqual(crumbs.map(({ position }) => position), [1, 2, 3], `Quiet Setup breadcrumb positions are consecutive: ${setupArticle.path}`);
+    assert.deepEqual(crumbs.map(({ name }) => name), ['Home', 'Quiet Setup', setupArticle.title], `Quiet Setup breadcrumb names match the visible hierarchy: ${setupArticle.path}`);
+    assert.deepEqual(crumbs.map(({ item }) => item), [
+      'https://nocharge.net/',
+      'https://nocharge.net/setup/',
+      canonical,
+    ], `Quiet Setup breadcrumb URLs form the canonical hierarchy: ${setupArticle.path}`);
+    assert.ok(crumbs.every(({ item }) => /^https:\/\/nocharge\.net\//u.test(item)), `Quiet Setup breadcrumbs contain absolute first-party URLs: ${setupArticle.path}`);
   }
 
   const articlesHubHtml = prerenderedHtml.get('/articles/');
@@ -333,6 +384,14 @@ try {
   assert.ok(setupHubHtml?.includes('class="setup-disclosure"') && setupHubHtml.includes('As an Amazon Associate I earn from qualifying purchases.'), 'the Quiet Setup hub discloses optional Amazon Associates links and the exact qualifying-purchases statement');
   assert.ok(setupHubHtml?.includes('href="/setup/feed.xml"'), 'the Quiet Setup hub links to its RSS feed');
   assert.equal(matches(setupHubHtml ?? '', /class="setup-card"/gu).length, setupContent.setupArticleCatalog.length, 'the Quiet Setup hub lists every source detail guide');
+  const setupFeedGrid = setupHubHtml?.match(/<div class="feed-grid">([\s\S]*?)<\/div><\/section>/u)?.[1] ?? '';
+  const hubCardSlugs = [...setupFeedGrid.matchAll(/<a href="\/setup\/([^/]+)\/"/gu)].map(([, slug]) => slug);
+  const expectedHubCardSlugs = [...setupContent.setupArticleCatalog]
+    .sort((left, right) => right.updatedAt.localeCompare(left.updatedAt, 'en') || left.path.localeCompare(right.path, 'en'))
+    .map(({ slug }) => slug);
+  assert.deepEqual(hubCardSlugs, expectedHubCardSlugs, 'Quiet Setup cards are ordered newest first with a stable canonical-route tie break');
+  const latestSetupSlugs = setupContent.setupArticleCatalog.filter(({ updatedAt }) => updatedAt === '2026-12-19').map(({ slug }) => slug).sort();
+  assert.deepEqual(expectedHubCardSlugs.slice(0, 5).sort(), latestSetupSlugs, 'the five revised articles surface first on the Quiet Setup hub');
   assert.ok(articlesHubHtml?.includes('href="/articles/registry-facts/"'), 'the Articles hub links to the Registry facts article');
   for (const article of articlesContent.articleCatalogEntries) {
     const html = prerenderedHtml.get(article.path);
@@ -493,25 +552,77 @@ try {
   assert.equal(restoredAmazonDestinations.size, 109, 'restoration retains all 109 unique historical destinations');
   assert.deepEqual([...restoredAmazonDestinations].sort(), [...expectedAmazonDestinations].sort(), 'restoration preserves the exact historical destination set without changing placement');
 
-  const unlinkedSetupEntries = setupContent.setupArticleCatalog.filter((entry) => !linkedSetupPaths.has(entry.path));
-  assert.equal(unlinkedSetupEntries.length, 15, 'the 15 historically unlinked Quiet Setup articles remain unlinked');
-  const placementPlan = await readFile(path.join(root, 'docs', 'AMAZON_ASSOCIATES_PLACEMENT_PLAN.md'), 'utf8');
-  assert.ok(placementPlan.includes('**Status:** Planning only.'), 'the five future placement candidates remain report-only');
-  const reportOnlyCandidates = [
-    ['small-desk-for-two-players', 'small desks for two players'],
-    ['puzzle-book-for-kids-vs-adults-general-audience', 'puzzle-book formats'],
-    ['desk-material-and-surface-feel', 'desk materials'],
-    ['headphone-impedance-and-volume-for-quiet-play', 'headphone impedance'],
-    ['screen-brightness-and-ambient-light', 'screen brightness/ambient light'],
+  const approvedPlacements = [
+    { slug: 'small-desk-for-two-players', topic: 'small desk for two players', query: 'small computer desk', text: 'Browse compact desks on Amazon (paid link)' },
+    { slug: 'puzzle-book-for-kids-vs-adults-general-audience', topic: 'puzzle book formats', query: 'puzzle book variety', text: 'Browse variety puzzle books on Amazon (paid link)' },
+    { slug: 'desk-material-and-surface-feel', topic: 'desk materials', query: 'desk surface material', text: 'Browse desks by surface material on Amazon (paid link)' },
+    { slug: 'headphone-impedance-and-volume-for-quiet-play', topic: 'headphone impedance', query: 'headphones impedance', text: 'Browse headphone listings for impedance specs on Amazon (paid link)' },
+    { slug: 'screen-brightness-and-ambient-light', topic: 'screen brightness and ambient light', query: 'desk lamp dimmable', text: 'Browse dimmable desk lamps on Amazon (paid link)' },
   ];
-  assert.equal((placementPlan.match(/^\| \[/gmu) ?? []).length, 5, 'the placement report contains exactly five candidate rows');
-  for (const [slug, topic] of reportOnlyCandidates) {
-    const candidate = await setupContent.loadSetupArticle(slug);
-    const route = `/setup/${slug}/`;
-    assert.ok(candidate && placementPlan.includes(route) && placementPlan.toLowerCase().includes(topic.toLowerCase()), `${topic} is listed in the report-only plan`);
-    assert.equal(amazonAnchorsIn(candidate.articleHtml).length, 0, `${topic} remains unlinked until separate review and approval`);
-  }
+  const approvedPlacementByPath = new Map(approvedPlacements.map((placement) => [`/setup/${placement.slug}/`, placement]));
+  const placementPlan = await readFile(path.join(root, 'docs', 'AMAZON_ASSOCIATES_PLACEMENT_PLAN.md'), 'utf8');
+  assert.ok(placementPlan.includes('**Status:** Implemented in this branch; awaiting local checks, PR review, and CI.'), 'the placement report records the approved follow-up implementation');
+  assert.equal((placementPlan.match(/^\| \[/gmu) ?? []).length, 5, 'the placement report contains exactly five approved placement rows');
+  const newAmazonDestinations = new Set();
+  let newAmazonLinkCount = 0;
+  for (const placement of approvedPlacements) {
+    const candidate = await setupContent.loadSetupArticle(placement.slug);
+    const route = `/setup/${placement.slug}/`;
+    const rendered = prerenderedHtml.get(route);
+    assert.ok(candidate && rendered && placementPlan.includes(route) && placementPlan.toLowerCase().includes(placement.topic.toLowerCase()), `${placement.topic} is documented and prerendered`);
+    const articleHtml = rendered.match(/<article\b[^>]*class="[^"]*\bsetup-article\b[^"]*"[^>]*>[\s\S]*?<\/article>/u)?.[0];
+    assert.ok(articleHtml, `${placement.topic} renders its semantic article`);
+    const sourceAnchors = amazonAnchorsIn(candidate.articleHtml);
+    const renderedAnchors = amazonAnchorsIn(articleHtml);
+    assert.equal(sourceAnchors.length, 1, `${placement.topic} has exactly one source Amazon link`);
+    assert.equal(renderedAnchors.length, 1, `${placement.topic} has exactly one rendered Amazon link`);
+    assert.ok(articleHtml.includes('data-has-affiliate-links="true"') && articleHtml.includes('data-has-paid-links="true"'), `${placement.topic} marks its paid-link status`);
+    assert.ok(articleHtml.includes('data-affiliate-disclosure="true"') && articleHtml.includes('data-disclosure-networks="amazon"'), `${placement.topic} has a page-level Amazon disclosure`);
+    assert.ok(articleHtml.includes('As an Amazon Associate I earn from qualifying purchases.'), `${placement.topic} includes the exact Associate statement`);
+    assert.equal((articleHtml.match(/As an Amazon Associate I earn from qualifying purchases\./gu) ?? []).length, 1, `${placement.topic} has one Associate statement`);
+    assert.ok(articleHtml.includes('By NoCharge'), `${placement.topic} has a visible NoCharge byline`);
+    const disclosureStart = articleHtml.indexOf('data-affiliate-disclosure="true"');
+    const disclosureEnd = articleHtml.indexOf('</aside>', disclosureStart);
+    const firstPaidLink = articleHtml.indexOf('data-amazon-paid-link=');
+    assert.ok(disclosureStart >= 0 && disclosureEnd > disclosureStart && disclosureEnd < firstPaidLink, `${placement.topic} disclosure precedes its paid link`);
 
+    const [, attributes, innerHtml] = renderedAnchors[0];
+    const href = attributes.match(/\bhref="([^"]+)"/iu)?.[1];
+    const url = new URL(htmlEntities(href ?? ''));
+    assert.equal(url.protocol, 'https:', `${placement.topic} Amazon link uses HTTPS`);
+    assert.equal(url.hostname, 'www.amazon.com', `${placement.topic} links directly to Amazon.com`);
+    assert.equal(url.pathname, '/s', `${placement.topic} uses a direct Amazon search endpoint`);
+    assert.equal(url.searchParams.get('k'), placement.query, `${placement.topic} uses its approved category query`);
+    assert.deepEqual([...url.searchParams.keys()].sort(), ['k', 'tag'], `${placement.topic} carries no extra tracking parameters`);
+    assert.deepEqual(url.searchParams.getAll('tag'), ['nochargenet-20'], `${placement.topic} uses only the approved Associate tag`);
+    assert.equal(attributes.match(/\brel="([^"]*)"/iu)?.[1], 'sponsored noopener noreferrer', `${placement.topic} has exactly the required rel value`);
+    assert.equal(attributes.match(/\btarget="([^"]*)"/iu)?.[1], '_blank', `${placement.topic} opens the destination in a new tab`);
+    assert.ok(/\bclass="paid-link"/u.test(attributes) && /\bdata-amazon-paid-link(?:="")?/u.test(attributes), `${placement.topic} is marked as a paid link`);
+    assert.equal(htmlEntities(innerHtml.replace(/<[^>]*>/gu, '')).replace(/\s+/gu, ' ').trim(), placement.text, `${placement.topic} uses clear paid-link text`);
+    assert.equal((articleHtml.match(/class="new-tab-cue"/gu) ?? []).length, 1, `${placement.topic} has a visible new-tab cue`);
+    const normalized = new URL(url);
+    normalized.searchParams.delete('tag');
+    newAmazonDestinations.add(normalized.toString());
+    newAmazonLinkCount += 1;
+
+    const headings = [...articleHtml.matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h[1-6]>/giu)];
+    assert.equal(headings.filter(([, level]) => level === '1').length, 1, `${placement.topic} has one H1`);
+    assert.equal(htmlEntities(headings[0]?.[2]?.replace(/<[^>]*>/gu, '') ?? '').trim(), candidate.title, `${placement.topic} H1 matches its article title`);
+    assert.ok(headings.some(([, level]) => level === '2'), `${placement.topic} has scannable H2 sections`);
+    for (let index = 1; index < headings.length; index += 1) {
+      assert.ok(Number(headings[index][1]) <= Number(headings[index - 1][1]) + 1, `${placement.topic} heading hierarchy has no skipped level`);
+    }
+  }
+  assert.equal(newAmazonLinkCount, 5, 'exactly five new affiliate link instances are added');
+  assert.equal(newAmazonDestinations.size, 5, 'the five placements use five contextual search queries');
+  assert.equal([...newAmazonDestinations].filter((destination) => !restoredAmazonDestinations.has(destination)).length, 2, 'only the desk-material and headphone searches add new destinations');
+  const allAmazonDestinations = new Set([...restoredAmazonDestinations, ...newAmazonDestinations]);
+  assert.equal(allAmazonDestinations.size, 111, 'the historical set plus additions has 111 unique search destinations');
+  const unlinkedSetupEntries = setupContent.setupArticleCatalog.filter((entry) => !linkedSetupPaths.has(entry.path) && !approvedPlacementByPath.has(entry.path));
+  assert.equal(unlinkedSetupEntries.length, 10, 'ten Setup articles remain unlinked');
+
+  const currentAmazonDestinations = new Set();
+  let currentAmazonLinkCount = 0;
   for (const setupEntry of setupContent.setupArticleCatalog) {
     const sourceArticle = await setupContent.loadSetupArticle(setupEntry.slug);
     const renderedArticle = prerenderedHtml.get(setupEntry.path);
@@ -520,11 +631,39 @@ try {
     assert.ok(!/\bdata-[a-z0-9-]*-merchants(?:=|\s|>)/iu.test(renderedArticle), `Quiet Setup HTML contains no retired merchant metadata: ${setupEntry.path}`);
     const sourceAmazonAnchors = amazonAnchorsIn(sourceArticle.articleHtml);
     const renderedAmazonAnchors = amazonAnchorsIn(renderedArticle);
-    assert.equal(sourceAmazonAnchors.length, expectedAmazonLinkCounts.get(setupEntry.path) ?? 0, `Amazon link count matches the historical audit, with no new links on unlinked content: ${setupEntry.path}`);
+    const expectedLinkCount = expectedAmazonLinkCounts.get(setupEntry.path) ?? (approvedPlacementByPath.has(setupEntry.path) ? 1 : 0);
+    assert.equal(sourceAmazonAnchors.length, expectedLinkCount, `Amazon link count matches the historical and approved placement audit: ${setupEntry.path}`);
     assert.equal(renderedAmazonAnchors.length, sourceAmazonAnchors.length, `rendered Amazon link count matches source content: ${setupEntry.path}`);
+    assert.ok(sourceArticle.articleHtml.includes(`src="${setupEntry.image}"`), `the catalog Article image matches visible source artwork: ${setupEntry.path}`);
+    assert.ok(renderedArticle.includes(`src="${setupEntry.image}"`), `the rendered Quiet Setup page displays its structured-data image: ${setupEntry.path}`);
+    await access(path.join(root, 'public', setupEntry.image.slice(1)));
+    const head = renderedArticle.match(/<head\b[^>]*>([\s\S]*?)<\/head>/iu)?.[1] ?? '';
+    const pageSEO = site.getPageSEO(setupEntry.path);
+    const titleTag = matches(head, /<title>([\s\S]*?)<\/title>/giu);
+    const descriptionTag = matches(head, /<meta\s+name="description"\s+content="([^"]*)"\s*\/?\s*>/giu);
+    const canonicalTag = matches(head, /<link\s+rel="canonical"\s+href="([^"]*)"\s*\/?\s*>/giu);
+    assert.equal(titleTag.length, 1, `Quiet Setup has one title: ${setupEntry.path}`);
+    assert.equal(descriptionTag.length, 1, `Quiet Setup has one meta description: ${setupEntry.path}`);
+    assert.equal(canonicalTag.length, 1, `Quiet Setup has one canonical URL: ${setupEntry.path}`);
+    assert.equal(htmlEntities(titleTag[0][1]), pageSEO.title, `Quiet Setup title matches source metadata: ${setupEntry.path}`);
+    assert.equal(htmlEntities(descriptionTag[0][1]), pageSEO.description, `Quiet Setup description matches source metadata: ${setupEntry.path}`);
+    assert.equal(htmlEntities(canonicalTag[0][1]), `https://nocharge.net${setupEntry.path}`, `Quiet Setup canonical URL is direct and absolute: ${setupEntry.path}`);
+    const hasAffiliateLinks = sourceAmazonAnchors.length > 0;
+    assert.equal(sourceArticle.articleHtml.includes('data-has-affiliate-links="true"'), hasAffiliateLinks, `Quiet Setup affiliate flag matches authored links: ${setupEntry.path}`);
+    assert.equal(sourceArticle.articleHtml.includes('data-has-paid-links="true"'), hasAffiliateLinks, `Quiet Setup paid-link flag matches authored links: ${setupEntry.path}`);
+    for (const [, attributes] of renderedAmazonAnchors) {
+      const href = attributes.match(/\bhref="([^"]+)"/iu)?.[1];
+      const normalized = new URL(htmlEntities(href ?? ''), 'https://nocharge.net');
+      normalized.searchParams.delete('tag');
+      currentAmazonDestinations.add(normalized.toString());
+      currentAmazonLinkCount += 1;
+    }
     const externalSetupAnchors = [...renderedArticle.matchAll(/<a\b[^>]*\bhref="(https?:\/\/[^"]+)"/giu)];
     assert.ok(externalSetupAnchors.every(([, href]) => htmlEntities(href) === NOCHARGE_FACEBOOK_URL || /^https:\/\/(?:www\.)?amazon\.com\//iu.test(htmlEntities(href))), `Quiet Setup external links are approved Facebook or Amazon destinations after restoration: ${setupEntry.path}`);
   }
+
+  assert.equal(currentAmazonLinkCount, 289, 'all historical and approved Setup content contains 289 Amazon links');
+  assert.equal(currentAmazonDestinations.size, 111, 'all linked Setup content has 111 distinct direct search destinations');
 
   assert.ok(contactHtml && privacyHtml && termsHtml, 'the site-wide Contact, Privacy, and Terms pages remain prerendered');
 
@@ -869,10 +1008,31 @@ try {
     assert.equal(site.getPageSEO(category.path).robots, 'index,follow', `${category.path} is indexable`);
     const categoryStructuredData = graphNodes(structuredDataByPath.get(category.path), 'CollectionPage')[0];
     assert.ok(categoryStructuredData, `${category.path} has CollectionPage structured data`);
+    assert.equal(categoryStructuredData.url, `https://nocharge.net${category.path}`, `${category.path} CollectionPage uses the canonical URL`);
     assert.equal(categoryStructuredData.mainEntity.numberOfItems, category.entries.length, `${category.path} ItemList count matches the category`);
+    assert.deepEqual(
+      categoryStructuredData.mainEntity.itemListElement.map(({ position, item }) => [position, item.url]),
+      category.entries.map((entry, index) => [index + 1, `https://nocharge.net/printables/${entry.slug}/`]),
+      `${category.path} ItemList follows the category's visible canonical ordering`,
+    );
     for (const entry of category.entries) assert.ok(categoryHtml.includes(`href="/printables/${entry.slug}/"`), `${category.name} links to ${entry.slug}`);
     assert.equal([...categoryHtml.matchAll(/data-ad-slot="([^"]+)"/gu)].length, 1, `${category.path} has one responsive ad slot`);
     assert.ok(categoryHtml.includes('data-ad-slot="printables-category-footer"'), `${category.path} uses the approved category footer placement`);
+  }
+  for (const topicPage of site.printableTopicPages) {
+    const data = structuredDataByPath.get(topicPage.path);
+    const collection = graphNodes(data, 'CollectionPage')[0];
+    assert.ok(collection, `${topicPage.path} has CollectionPage structured data`);
+    assert.equal(collection.url, `https://nocharge.net${topicPage.path}`, `${topicPage.path} CollectionPage uses its canonical URL`);
+    assert.equal(collection.mainEntity?.['@type'], 'ItemList', `${topicPage.path} lists its published printable sheets`);
+    assert.ok(collection.mainEntity.numberOfItems > 0, `${topicPage.path} ItemList has published entries`);
+    const items = collection.mainEntity.itemListElement;
+    assert.equal(items.length, collection.mainEntity.numberOfItems, `${topicPage.path} ItemList length matches numberOfItems`);
+    assert.deepEqual(items.map(({ position }) => position), items.map((_, index) => index + 1), `${topicPage.path} ItemList positions are consecutive`);
+    assert.ok(items.every(({ url }) => /^https:\/\/nocharge\.net\/printables\//u.test(url)), `${topicPage.path} only lists canonical printable detail routes`);
+    const breadcrumbItems = collection.breadcrumb?.itemListElement ?? [];
+    assert.deepEqual(breadcrumbItems.map(({ position }) => position), [1, 2, 3], `${topicPage.path} topic breadcrumb positions are consecutive`);
+    assert.equal(breadcrumbItems[2]?.item, `https://nocharge.net${topicPage.path}`, `${topicPage.path} breadcrumb ends at the canonical topic URL`);
   }
   for (const entry of printableEntries) {
     const route = `/printables/${entry.slug}/`;
@@ -901,10 +1061,26 @@ try {
     assert.ok(relatedIndex < relatedSectionIndex && relatedSectionIndex < relatedFooterAdIndex && relatedFooterAdIndex < backIndex,
       `${route} second detail ad follows the related-content section and precedes the back link`);
     assert.ok(site.indexablePaths.includes(route) && sitemapPaths.includes(route), `${route} is canonical and appears in the sitemap`);
-    const creativeWork = graphNodes(structuredDataByPath.get(route), 'CreativeWork')[0];
-    assert.ok(creativeWork, `${route} has CreativeWork structured data`);
+    const printableData = structuredDataByPath.get(route);
+    const webpageNodes = graphNodes(printableData, 'WebPage');
+    const creativeWorkNodes = graphNodes(printableData, 'CreativeWork');
+    assert.equal(webpageNodes.length, 1, `${route} has one WebPage entity`);
+    assert.equal(creativeWorkNodes.length, 1, `${route} has one CreativeWork entity`);
+    const webpage = webpageNodes[0];
+    const creativeWork = creativeWorkNodes[0];
+    const canonical = `https://nocharge.net${route}`;
+    assert.equal(webpage.url, canonical, `${route} WebPage uses the canonical URL`);
+    assert.equal(webpage.mainEntity?.['@id'], creativeWork['@id'], `${route} WebPage points to its CreativeWork entity`);
+    assert.equal(creativeWork.mainEntityOfPage?.['@id'], webpage['@id'], `${route} CreativeWork points back to its WebPage`);
+    assert.equal(creativeWork.name, entry.title, `${route} schema name matches the visible title`);
+    assert.equal(creativeWork.description, entry.summary, `${route} schema description matches the published summary`);
+    assert.equal(creativeWork.datePublished, entry.publishedAt, `${route} schema publication date matches metadata`);
+    assert.equal(creativeWork.dateModified, entry.updatedAt, `${route} schema update date matches metadata`);
+    assert.deepEqual(creativeWork.keywords, [...entry.tags], `${route} schema keywords match its registry tags`);
+    assert.equal(creativeWork.creator?.['@id'], 'https://nocharge.net/#organization', `${route} schema creator resolves to the NoCharge organization`);
+    assert.equal(creativeWork.isPartOf?.['@id'], 'https://nocharge.net/#website', `${route} schema belongs to the NoCharge website`);
     assert.equal(creativeWork.isAccessibleForFree, true, `${route} is marked as a free printable resource`);
-    assert.equal(creativeWork.url, `https://nocharge.net${route}`, `${route} structured data uses its canonical URL`);
+    assert.equal(creativeWork.url, canonical, `${route} structured data uses its canonical URL`);
     if (entry.answerKeyAvailable) {
       assert.ok(printableHtml.includes('aria-controls="printable-answer-key"'), `${route} has an optional answer-key control`);
       assert.ok(/<section(?=[^>]*\bclass="printable-answer-key")(?=[^>]*\shidden(?:=""|\s|>))[^>]*>/u.test(printableHtml), `${route} keeps its answer key hidden until requested`);

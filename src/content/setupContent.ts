@@ -9,9 +9,10 @@ export interface SetupArticleSummary {
   publishedAt: string;
   updatedAt: string;
   topic: string;
+  image: string;
 }
 
-export interface SetupArticleContent extends SetupArticleSummary {
+export interface SetupArticleContent extends Omit<SetupArticleSummary, 'image'> {
   articleHtml: string;
 }
 

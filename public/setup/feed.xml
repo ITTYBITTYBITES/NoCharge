@@ -6,7 +6,47 @@
     <atom:link href="https://nocharge.net/setup/feed.xml" rel="self" type="application/rss+xml" />
     <description>Quiet Setup guides about controls, displays, stands, desk choices, audio, lighting, and offline puzzles. No purchase is required to use the advice.</description>
     <language>en-us</language>
-    <lastBuildDate>Thu, 27 Aug 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Desk materials and surface feel</title>
+      <link>https://nocharge.net/setup/desk-material-and-surface-feel/</link>
+      <guid isPermaLink="true">https://nocharge.net/setup/desk-material-and-surface-feel/</guid>
+      <description>Compare desk-surface texture, contact sound, cleaning guidance, and temperature feel under your own setup before replacing a desk.</description>
+      <category>Desk and comfort</category>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Headphone impedance and volume for quiet play</title>
+      <link>https://nocharge.net/setup/headphone-impedance-and-volume-for-quiet-play/</link>
+      <guid isPermaLink="true">https://nocharge.net/setup/headphone-impedance-and-volume-for-quiet-play/</guid>
+      <description>Compare headphone impedance in ohms with sensitivity, source output, and volume steps before considering a different pair.</description>
+      <category>Audio</category>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Puzzle book formats for general readers</title>
+      <link>https://nocharge.net/setup/puzzle-book-for-kids-vs-adults-general-audience/</link>
+      <guid isPermaLink="true">https://nocharge.net/setup/puzzle-book-for-kids-vs-adults-general-audience/</guid>
+      <description>Compare puzzle-book clue styles, grid size, writing space, binding, and answer-key placement using publisher samples and listing details.</description>
+      <category>Offline puzzles</category>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Screen brightness and ambient light</title>
+      <link>https://nocharge.net/setup/screen-brightness-and-ambient-light/</link>
+      <guid isPermaLink="true">https://nocharge.net/setup/screen-brightness-and-ambient-light/</guid>
+      <description>Adjust screen brightness for the room, then check dark detail and automatic changes as daylight or lamps change.</description>
+      <category>Screens and stands</category>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Small desk for two players</title>
+      <link>https://nocharge.net/setup/small-desk-for-two-players/</link>
+      <guid isPermaLink="true">https://nocharge.net/setup/small-desk-for-two-players/</guid>
+      <description>Measure usable width, sightlines, chair clearance, and cable paths before comparing compact desks for two-player play.</description>
+      <category>Desk and comfort</category>
+      <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
     <item>
       <title>Audio settings for browser games checklist</title>
       <link>https://nocharge.net/setup/audio-settings-for-browser-games-checklist/</link>
@@ -144,14 +184,6 @@
       <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Desk material and surface feel</title>
-      <link>https://nocharge.net/setup/desk-material-and-surface-feel/</link>
-      <guid isPermaLink="true">https://nocharge.net/setup/desk-material-and-surface-feel/</guid>
-      <description>A practical editorial guide to desk material and surface feel: what to measure, compare, and test before considering a purchase.</description>
-      <category>Desk and comfort</category>
-      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Earbud case and charging for travel</title>
       <link>https://nocharge.net/setup/earbud-case-and-charging-for-travel/</link>
       <guid isPermaLink="true">https://nocharge.net/setup/earbud-case-and-charging-for-travel/</guid>
@@ -172,14 +204,6 @@
       <link>https://nocharge.net/setup/headphone-for-long-sessions-breathability/</link>
       <guid isPermaLink="true">https://nocharge.net/setup/headphone-for-long-sessions-breathability/</guid>
       <description>A practical editorial guide to headphone for long sessions breathability: what to measure, compare, and test before considering a purchase.</description>
-      <category>Audio</category>
-      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Headphone impedance and volume for quiet play</title>
-      <link>https://nocharge.net/setup/headphone-impedance-and-volume-for-quiet-play/</link>
-      <guid isPermaLink="true">https://nocharge.net/setup/headphone-impedance-and-volume-for-quiet-play/</guid>
-      <description>A practical editorial guide to headphone impedance and volume for quiet play: what to measure, compare, and test before considering a purchase.</description>
       <category>Audio</category>
       <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
     </item>
@@ -400,14 +424,6 @@
       <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Puzzle book for kids vs adults general audience</title>
-      <link>https://nocharge.net/setup/puzzle-book-for-kids-vs-adults-general-audience/</link>
-      <guid isPermaLink="true">https://nocharge.net/setup/puzzle-book-for-kids-vs-adults-general-audience/</guid>
-      <description>A practical editorial guide to puzzle book for kids vs adults general audience: what to measure, compare, and test before considering a purchase.</description>
-      <category>Offline puzzles</category>
-      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Puzzle book for solo quiet sessions</title>
       <link>https://nocharge.net/setup/puzzle-book-for-solo-quiet-sessions/</link>
       <guid isPermaLink="true">https://nocharge.net/setup/puzzle-book-for-solo-quiet-sessions/</guid>
@@ -448,27 +464,11 @@
       <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Screen brightness and ambient light</title>
-      <link>https://nocharge.net/setup/screen-brightness-and-ambient-light/</link>
-      <guid isPermaLink="true">https://nocharge.net/setup/screen-brightness-and-ambient-light/</guid>
-      <description>A practical editorial guide to screen brightness and ambient light: what to measure, compare, and test before considering a purchase.</description>
-      <category>Screens and stands</category>
-      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>Screen protector for privacy</title>
       <link>https://nocharge.net/setup/screen-protector-for-privacy/</link>
       <guid isPermaLink="true">https://nocharge.net/setup/screen-protector-for-privacy/</guid>
       <description>A practical editorial guide to screen protector for privacy: what to measure, compare, and test before considering a purchase.</description>
       <category>Screens and stands</category>
-      <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Small desk for two players</title>
-      <link>https://nocharge.net/setup/small-desk-for-two-players/</link>
-      <guid isPermaLink="true">https://nocharge.net/setup/small-desk-for-two-players/</guid>
-      <description>A practical editorial guide to small desk for two players: what to measure, compare, and test before considering a purchase.</description>
-      <category>Desk and comfort</category>
       <pubDate>Thu, 27 Aug 2026 00:00:00 GMT</pubDate>
     </item>
     <item>
