@@ -12,7 +12,7 @@ export function useSpatialPuzzleRuntime(solved: boolean, resetBoard: () => void,
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); }, []);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); }, []);
   const destroy = useCallback(() => {}, []);
-  const runtime = useArcadeGameRuntime({ init: reset, start, pause, resume, destroy });
+  const runtime = useArcadeGameRuntime({ init: reset, start, pause, resume, destroy }, { mode: mode ?? 'standard' });
   useEffect(() => {
     if (solved && started && !reported.current) {
       reported.current = true;

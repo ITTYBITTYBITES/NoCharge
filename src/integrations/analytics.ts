@@ -1,16 +1,19 @@
-import { stripLocalePrefix } from '../i18n/config';
+import { isSupportedLocale, stripLocalePrefix } from '../i18n/config';
 
 /**
  * Consent-gated Google Analytics 4 (GA4) integration for NOCHARGE V2.
  * Completely decoupled from disabled AdSense / H5 Games Ads modules.
  */
 export type NoChargeEvent =
-  | { type: 'game_engagement'; action: 'start' | 'complete' | 'pause'; contentId: string }
-  | { type: 'tool_usage'; toolId: string; action: 'use' }
-  | { type: 'experience_engagement'; experienceId: string; action: 'start' | 'complete' }
-  | { type: 'guide_engagement'; guideId: string; action: 'open' | 'complete' }
-  | { type: 'google_play_outbound_click'; experienceId: string }
-  | { type: 'shop_outbound_click'; destination: 'square-online'; brandSlug?: string; storeId?: string };
+  | { type: 'printable_print' | 'printable_download'; item_id: string; printable_slug: string; category: string; locale: string }
+  | { type: 'game_start'; game_slug: string; mode: string }
+  | { type: 'game_level_complete'; game_slug: string; mode: string; level?: number }
+  | { type: 'game_complete' | 'game_over'; game_slug: string; mode: string }
+  | { type: 'tool_run'; tool_name: string; action?: string }
+  | { type: 'experience_engagement'; experience_id: string; action: 'start' | 'complete' }
+  | { type: 'guide_engagement'; guide_id: string; action: 'open' | 'complete' }
+  | { type: 'google_play_outbound_click'; experience_id: string }
+  | { type: 'shop_outbound_click'; destination: 'square-online'; brand_slug?: string; store_id?: string };
 
 export type OutboundClickEvent = Extract<NoChargeEvent, { type: 'google_play_outbound_click' | 'shop_outbound_click' }>;
 
@@ -44,6 +47,104 @@ let gaInitialized = false;
 let gaScriptInjected = false;
 let lastTrackedPath: string | null = null;
 const trackedToolEmbedPages = new Set<string>();
+
+function safeEventSlug(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const normalized = value.trim().toLowerCase();
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(normalized) ? normalized : null;
+}
+
+function safeEventToken(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const normalized = value.trim().toLowerCase();
+  return /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/u.test(normalized) ? normalized : null;
+}
+
+function safeEventCategory(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const normalized = value.trim().replace(/\s+/gu, ' ');
+  return /^[\p{L}\p{N}][\p{L}\p{N} &'-]{0,79}$/u.test(normalized) ? normalized : null;
+}
+
+function ga4EventParams(event: NoChargeEvent): Record<string, string | number> | null {
+  switch (event.type) {
+    case 'printable_print':
+    case 'printable_download': {
+      const itemId = safeEventSlug(event.item_id);
+      const printableSlug = safeEventSlug(event.printable_slug);
+      const category = safeEventCategory(event.category);
+      const locale = isSupportedLocale(event.locale) ? event.locale : null;
+      return itemId && printableSlug && category && locale
+        ? { item_id: itemId, printable_slug: printableSlug, category, locale }
+        : null;
+    }
+    case 'game_start':
+    case 'game_complete':
+    case 'game_over': {
+      const gameSlug = safeEventSlug(event.game_slug);
+      const mode = safeEventToken(event.mode);
+      return gameSlug && mode ? { game_slug: gameSlug, mode } : null;
+    }
+    case 'game_level_complete': {
+      const gameSlug = safeEventSlug(event.game_slug);
+      const mode = safeEventToken(event.mode);
+      if (!gameSlug || !mode) return null;
+      const level = Number.isSafeInteger(event.level) && (event.level ?? 0) > 0 ? event.level : undefined;
+      return { game_slug: gameSlug, mode, ...(level ? { level } : {}) };
+    }
+    case 'tool_run': {
+      const toolName = safeEventSlug(event.tool_name);
+      if (!toolName) return null;
+      const action = event.action === undefined ? null : safeEventToken(event.action);
+      if (event.action !== undefined && !action) return null;
+      return { tool_name: toolName, ...(action ? { action } : {}) };
+    }
+    case 'experience_engagement': {
+      const experienceId = safeEventSlug(event.experience_id);
+      return experienceId && ['start', 'complete'].includes(event.action)
+        ? { experience_id: experienceId, action: event.action }
+        : null;
+    }
+    case 'guide_engagement': {
+      const guideId = safeEventSlug(event.guide_id);
+      return guideId && ['open', 'complete'].includes(event.action)
+        ? { guide_id: guideId, action: event.action }
+        : null;
+    }
+    case 'google_play_outbound_click': {
+      const experienceId = safeEventSlug(event.experience_id);
+      return experienceId ? { experience_id: experienceId } : null;
+    }
+    case 'shop_outbound_click': {
+      const brandSlug = event.brand_slug === undefined ? null : safeEventSlug(event.brand_slug);
+      const storeId = event.store_id === undefined ? null : safeEventSlug(event.store_id);
+      return {
+        destination: 'square-online',
+        ...(brandSlug ? { brand_slug: brandSlug } : {}),
+        ...(storeId ? { store_id: storeId } : {}),
+      };
+    }
+    default:
+      return null;
+  }
+}
+
+const ga4AnalyticsAdapter: AnalyticsAdapter = Object.freeze({
+  track(event: NoChargeEvent): void {
+    if (typeof window === 'undefined' || !isAnalyticsActive() || typeof window.gtag !== 'function') return;
+    const params = ga4EventParams(event);
+    if (!params) return;
+    try {
+      window.gtag('event', event.type, params);
+    } catch {
+      // Analytics failures must never interrupt a game, tool, or print action.
+    }
+  },
+});
+
+function registerAnalyticsAdapter(): void {
+  if (typeof window !== 'undefined') window.__NOCHARGE_ANALYTICS__ = ga4AnalyticsAdapter;
+}
 
 function removeAnalyticsCookies(): void {
   if (typeof document === 'undefined' || typeof location === 'undefined') return;
@@ -119,6 +220,7 @@ function disableGa(measurementId: string = GA_MEASUREMENT_ID): void {
 
 export function syncAnalyticsConsent(accepted: boolean, measurementId: string = GA_MEASUREMENT_ID): void {
   consentAccepted = accepted;
+  registerAnalyticsAdapter();
   if (accepted) {
     ensureGaLoaded(measurementId);
   } else {
@@ -192,7 +294,7 @@ export function isAnalyticsActive(): boolean {
 }
 
 /** Only fixed diagnostic fields reach GA; untrusted text, URLs and state are never accepted. */
-export type DiagnosticEvent = 'game_start' | 'game_complete' | 'game_error' | 'site_error';
+export type DiagnosticEvent = 'game_error' | 'site_error';
 export type DiagnosticCategory = 'runtime' | 'promise' | 'render';
 const diagnosticGames = new Set(['pattern-pairs', 'sum-sprint', 'simon', 'lights-out', 'last-token', 'hangman', 'tic-tac-toe', 'four-in-a-row', 'twenty-forty-eight', 'word-loom', 'warehouse-push', 'pipe-connect', 'mancala', 'slitherlink', 'beacon-lattice', 'checkers', 'color-flip', 'dots-and-boxes', 'freecell', 'gomoku', 'klondike', 'memory-match', 'minesweeper', 'mini-sudoku', 'nine-mens-morris', 'nonogram', 'pass-the-picture', 'reversi', 'sudoku-9x9', 'tile-garden', 'word-search', 'word-tile-rush']);
 const diagnosticSections = new Set(['arcade', 'tools', 'experiences', 'printables', 'guides', 'articles', 'setup', 'discover', 'search']);
@@ -208,11 +310,11 @@ function viewportBucket(value: number): string {
 let diagnosticErrors = 0;
 export function trackDiagnostic(event: DiagnosticEvent, category?: DiagnosticCategory): void {
   if (typeof window === 'undefined' || !isAnalyticsActive() || typeof window.gtag !== 'function') return;
-  if (!['game_start', 'game_complete', 'game_error', 'site_error'].includes(event)) return;
-  if ((event === 'game_error' || event === 'site_error') && diagnosticErrors >= 10) return;
+  if (!['game_error', 'site_error'].includes(event)) return;
+  if (diagnosticErrors >= 10) return;
   const { route, gameId } = diagnosticRoute(window.location.pathname);
-  if ((event === 'game_start' || event === 'game_complete' || event === 'game_error') && !gameId) return;
-  if (event === 'game_error' || event === 'site_error') diagnosticErrors++;
+  if (event === 'game_error' && !gameId) return;
+  diagnosticErrors++;
   const safePath = gameId ? `/arcade/${gameId}/` : route === 'home' ? '/' : route === 'other' ? '/' : `/${route}/`;
   const payload: Record<string, string> = {
     route, viewport_width: viewportBucket(window.innerWidth), viewport_height: viewportBucket(window.innerHeight),
@@ -231,14 +333,19 @@ export function resetAnalyticsStateForTesting(): void {
   lastTrackedPath = null;
   trackedToolEmbedPages.clear();
   diagnosticErrors = 0;
+  if (typeof window !== 'undefined' && window.__NOCHARGE_ANALYTICS__ === ga4AnalyticsAdapter) {
+    delete window.__NOCHARGE_ANALYTICS__;
+  }
 }
 
+/** Central consent gate; the registered adapter independently checks consent too. */
 export function trackNoChargeEvent(event: NoChargeEvent): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || !isAnalyticsActive()) return;
+  registerAnalyticsAdapter();
   window.__NOCHARGE_ANALYTICS__?.track(event);
 }
 
-/** Outbound events stay inactive unless an adapter is explicitly attached. */
+/** Outbound events remain typed and now pass through the consent-gated GA4 adapter. */
 export function trackOutboundClick(event: OutboundClickEvent): void {
   trackNoChargeEvent(event);
 }

@@ -1,6 +1,7 @@
-import { Component, lazy, startTransition, Suspense, useEffect, useState } from 'react';
-import type { PropsWithChildren, ReactNode } from 'react';
+import { Component, lazy, startTransition, Suspense, useCallback, useEffect, useRef, useState } from 'react';
+import type { PropsWithChildren, ReactNode, SyntheticEvent } from 'react';
 import type { ArcadeBreakPoint, InteractiveModuleId, InteractiveModuleLoader } from '../content/schemas';
+import { trackNoChargeEvent } from '../integrations/analytics';
 import { t as translate } from '../i18n/t';
 import { useT } from '../i18n/useT';
 import { ArcadeRuntimeProvider } from './arcade/ArcadeRuntimeProvider';
@@ -58,15 +59,37 @@ export function InteractiveModuleSlot({
   moduleLoader,
   title,
   arcadeRuntime,
+  analyticsToolName,
 }: {
   moduleId: InteractiveModuleId;
   moduleLoader: InteractiveModuleLoader;
   title: string;
   arcadeRuntime?: { contentId: string; allowedBreakpoints: readonly ArcadeBreakPoint[] };
+  analyticsToolName?: string;
 }) {
   const ModuleComponent = getLazyModule(moduleId, moduleLoader);
   const [hydrated, setHydrated] = useState(false);
   const { t } = useT();
+  const seenToolActions = useRef(new Set<string>());
+
+  useEffect(() => {
+    seenToolActions.current.clear();
+  }, [analyticsToolName]);
+
+  const trackToolInteraction = useCallback((event: SyntheticEvent<HTMLElement>) => {
+    if (!analyticsToolName) return;
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const control = target.closest('button, input:not([type="hidden"]), select, textarea, form');
+    if (!control || !event.currentTarget.contains(control)) return;
+    if (control instanceof HTMLButtonElement && control.disabled) return;
+
+    const action = control.closest<HTMLElement>('[data-analytics-action]')?.dataset.analyticsAction;
+    const actionKey = action ? `action:${action}` : 'default';
+    if (seenToolActions.current.has(actionKey)) return;
+    seenToolActions.current.add(actionKey);
+    trackNoChargeEvent({ type: 'tool_run', tool_name: analyticsToolName, ...(action ? { action } : {}) });
+  }, [analyticsToolName]);
 
   // renderToString cannot stream a lazy Suspense boundary. Keep the server and
   // first client render identical, then start the module after hydration.
@@ -93,6 +116,9 @@ export function InteractiveModuleSlot({
       data-module-id={moduleId}
       aria-label={t('shell.viewportLabel', { title })}
       data-arcade-runtime-contract={arcadeRuntime ? 'nocharge-arcade-v1' : undefined}
+      onClickCapture={trackToolInteraction}
+      onChangeCapture={trackToolInteraction}
+      onSubmitCapture={trackToolInteraction}
     >
       {arcadeRuntime ? (
         <ArcadeRuntimeProvider contentId={arcadeRuntime.contentId} allowedBreakpoints={arcadeRuntime.allowedBreakpoints}>

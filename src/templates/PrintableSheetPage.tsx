@@ -1,8 +1,11 @@
 import { ShareControl } from '../components/ShareControl';
 import { PrintableActivityLayout } from '../components/PrintableActivityLayout';
 import { PrintableClockModel } from '../components/PrintableClockModel';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import { Link } from 'react-router';
+import { trackNoChargeEvent } from '../integrations/analytics';
+import { useT } from '../i18n/useT';
 import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
 import { PageIntro, SectionHeading } from '../components/Primitives';
@@ -48,6 +51,8 @@ const cipherSolution = 'SMALL CLUES LEAD TO BIG IDEAS';
 function paperLabel(size: PrintablePaperSize): string {
   return size === 'letter' ? 'US Letter · 8.5 × 11 in' : 'A4 · 210 × 297 mm';
 }
+
+const PRINT_EVENT_DEDUPE_MS = 1000;
 
 function answerGrid(rows: readonly (readonly string[])[], label: string) {
   return (
@@ -582,7 +587,44 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
   const [foundWords, setFoundWords] = useState<ReadonlySet<string>>(() => new Set());
   const topic = getPublishedPrintableTopics().find(candidate => candidate.entries.some(sheet => sheet.id === entry.id));
   const related = getRelatedEntries(entry, 4);
+  const { locale } = useT();
   const wordSearchProgress = `${foundWords.size} of ${wordSearchWords.length} words marked found.`;
+  const lastTrackedPrint = useRef<{ key: string; at: number } | null>(null);
+
+  const handlePrint = () => {
+    const key = `${entry.id}:${entry.slug}`;
+    const now = Date.now();
+    const previous = lastTrackedPrint.current;
+    lastTrackedPrint.current = { key, at: now };
+    if (!previous || previous.key !== key || now - previous.at >= PRINT_EVENT_DEDUPE_MS) {
+      trackNoChargeEvent({
+        type: 'printable_print',
+        item_id: entry.id,
+        printable_slug: entry.slug,
+        category: entry.category,
+        locale,
+      });
+    }
+    // Count the user's explicit print/save action before opening the dialog;
+    // browsers do not consistently fire `afterprint` for this workflow.
+    window.print();
+  };
+
+  const handlePrintableDownload = (event: ReactMouseEvent<HTMLElement>) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const link = target.closest<HTMLAnchorElement>('a[href]');
+    if (!link || !event.currentTarget.contains(link)) return;
+    const href = link.getAttribute('href') ?? '';
+    if (!link.hasAttribute('download') && !/\.pdf(?:$|[?#])/iu.test(href)) return;
+    trackNoChargeEvent({
+      type: 'printable_download',
+      item_id: entry.id,
+      printable_slug: entry.slug,
+      category: entry.category,
+      locale,
+    });
+  };
 
   const updateWordFound = (word: string, checked: boolean) => {
     setFoundWords((current) => {
@@ -594,7 +636,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
   };
 
   return (
-    <article className="page-container printable-page" data-printable-page={entry.slug}>
+    <article className="page-container printable-page" data-printable-page={entry.slug} onClickCapture={handlePrintableDownload}>
       <div className="printable-page__intro">
         <PageIntro
           eyebrow={`Printables / ${entry.category}`}
@@ -626,7 +668,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
             {showAnswerKey ? 'Hide answer key' : 'Show answer key'}
           </button>
         )}
-        <button className="button button--primary" type="button" disabled={!controlsReady} onClick={() => window.print()}>Print or save as PDF</button>
+        <button className="button button--primary" type="button" disabled={!controlsReady} onClick={handlePrint}>Print or save as PDF</button>
         <p className="printable-controls-note" aria-live="polite">
           {entry.sheetType === 'word-search' ? `${wordSearchProgress} ` : ''}
           {paperLabel(paperSize)} selected. Preview before printing.

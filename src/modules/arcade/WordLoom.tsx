@@ -88,7 +88,7 @@ export default function WordLoom() {
   }, [mode, reset]);
   const pause = useCallback(() => { pausedRef.current = true; setPaused(true); }, []);
   const resume = useCallback(() => { pausedRef.current = false; setPaused(false); }, []);
-  const runtime = useArcadeGameRuntime({ init: reset, start, pause, resume, destroy: () => { reported.current = false; } });
+  const runtime = useArcadeGameRuntime({ init: reset, start, pause, resume, destroy: () => { reported.current = false; } }, { mode: () => mode });
 
   useEffect(() => {
     if (!pendingBreak || reported.current) return;

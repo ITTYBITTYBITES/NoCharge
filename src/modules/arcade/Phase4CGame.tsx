@@ -139,7 +139,9 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     audio.destroy();
     setDraftPoints(null);
   }, [audio.destroy]);
-  const runtime = useArcadeGameRuntime({ init, start, pause, resume, destroy });
+  const runtime = useArcadeGameRuntime({ init, start, pause, resume, destroy }, {
+    mode: () => typeof model.mode === 'string' ? model.mode : typeof model.size === 'number' ? `size-${model.size}` : 'standard',
+  });
 
   const act = useCallback((action: Phase4cAction) => {
     const setupAction = action.type === 'mode' || action.type === 'size';

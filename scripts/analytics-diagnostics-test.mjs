@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createServer } from 'vite';
+
 const vite = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 try {
   const analytics = await vite.ssrLoadModule('/src/integrations/analytics.ts');
@@ -17,8 +18,11 @@ try {
   diagnostics.installDiagnostics(); diagnostics.installDiagnostics();
   assert.deepEqual(Object.keys(listeners).sort(), ['error', 'unhandledrejection']);
   listeners.error({ message: 'alice secret' });
-  assert.equal(window.dataLayer, undefined, 'denied events never queue');
+  analytics.trackNoChargeEvent({ type: 'printable_print', item_id: 'printable-space-word-search', printable_slug: 'space-word-search', category: 'Words & Language', locale: 'en' });
+  assert.equal(window.dataLayer, undefined, 'unconsented diagnostics and custom events never create a dataLayer');
+
   analytics.syncAnalyticsConsent(true);
+  assert.equal(typeof window.__NOCHARGE_ANALYTICS__?.track, 'function', 'consent sync registers the concrete GA4 adapter');
   analytics.trackToolEmbedLoad('sudoku-helper');
   assert.equal(window.dataLayer.filter(x => Array.from(x)[1] === 'tool_embed_load').length, 0, 'top-level non-embed pages emit no tool embed event');
   const initial = window.dataLayer.map(x => Array.from(x));
@@ -26,20 +30,45 @@ try {
   assert.equal(config.page_location, 'https://example.test/arcade/last-token/');
   analytics.trackPageView('/arcade/last-token/?secret=alice#private', 'Test');
   analytics.trackPageView('/arcade/last-token/?another=private', 'Test');
-  analytics.trackDiagnostic('game_start');
+  analytics.trackNoChargeEvent({ type: 'game_start', game_slug: 'last-token', mode: 'standard' });
+  analytics.trackNoChargeEvent({ type: 'game_level_complete', game_slug: 'last-token', mode: 'standard', level: 3 });
+  analytics.trackNoChargeEvent({ type: 'game_complete', game_slug: 'last-token', mode: 'standard' });
+  analytics.trackNoChargeEvent({ type: 'game_over', game_slug: 'last-token', mode: 'practice' });
+  analytics.trackNoChargeEvent({ type: 'printable_print', item_id: 'printable-space-word-search', printable_slug: 'space-word-search', category: 'Words & Language', locale: 'en' });
+  analytics.trackNoChargeEvent({ type: 'printable_download', item_id: 'printable-space-word-search', printable_slug: 'space-word-search', category: 'Words & Language', locale: 'en' });
+  analytics.trackNoChargeEvent({ type: 'tool_run', tool_name: 'json-workbench', action: 'format' });
+  analytics.trackNoChargeEvent({ type: 'printable_print', item_id: 'printable-space-word-search', printable_slug: 'space-word-search?secret=alice', category: 'Words & Language', locale: 'en' });
+  analytics.trackNoChargeEvent({ type: 'tool_run', tool_name: 'json-workbench', action: 'format?secret=alice' });
+  analytics.trackNoChargeEvent({ type: 'tool_run', tool_name: 'json-workbench' });
+  diagnostics.captureDiagnostic('render');
   listeners.error({ message: 'alice secret', error: new Error('alice') });
   listeners.unhandledrejection({ reason: 'alice secret' });
-  diagnostics.captureDiagnostic('render');
+
   let entries = window.dataLayer.map(x => Array.from(x));
-  assert.equal(entries.filter(x => x[1] === 'page_view').length, 1);
-  const page = entries.find(x => x[1] === 'page_view')[2];
+  const events = entries.filter(x => x[0] === 'event');
+  assert.equal(events.filter(x => x[1] === 'page_view').length, 1, 'manual page views dedupe the same path without sending query/hash');
+  const page = events.find(x => x[1] === 'page_view')[2];
   assert.equal(page.page_path, '/arcade/last-token/');
   assert.equal(page.page_location, 'https://example.test/arcade/last-token/');
-  const events = entries.filter(x => ['game_start', 'game_error'].includes(x[1]));
-  assert.equal(events.length, 4);
-  assert.deepEqual(events.slice(1).map(x => x[2].error_category), ['runtime', 'promise', 'render']);
-  assert.ok(events.every(x => x[2].game_id === 'last-token' && x[2].viewport_width === 'under_400'));
+  assert.equal(page.page_referrer, '');
+
+  const eventByName = (name) => events.filter(x => x[1] === name).map(x => x[2]);
+  assert.deepEqual(eventByName('game_start'), [{ game_slug: 'last-token', mode: 'standard' }]);
+  assert.deepEqual(eventByName('game_level_complete'), [{ game_slug: 'last-token', mode: 'standard', level: 3 }]);
+  assert.deepEqual(eventByName('game_complete'), [{ game_slug: 'last-token', mode: 'standard' }]);
+  assert.deepEqual(eventByName('game_over'), [{ game_slug: 'last-token', mode: 'practice' }]);
+  assert.deepEqual(eventByName('printable_print'), [{ item_id: 'printable-space-word-search', printable_slug: 'space-word-search', category: 'Words & Language', locale: 'en' }]);
+  assert.deepEqual(eventByName('printable_download'), [{ item_id: 'printable-space-word-search', printable_slug: 'space-word-search', category: 'Words & Language', locale: 'en' }]);
+  assert.deepEqual(eventByName('tool_run'), [
+    { tool_name: 'json-workbench', action: 'format' },
+    { tool_name: 'json-workbench' },
+  ], 'unsafe actions are dropped while a valid mode-less tool run remains safe');
   assert.ok(!JSON.stringify(entries).includes('alice') && !JSON.stringify(entries).includes('private'));
+
+  const errors = eventByName('game_error');
+  assert.equal(errors.length, 3);
+  assert.deepEqual(errors.map(x => x.error_category).sort(), ['promise', 'render', 'runtime']);
+  assert.ok(errors.every(x => x.game_id === 'last-token' && x.viewport_width === 'under_400'));
 
   window.location.pathname = '/tools/sudoku-helper/embed/';
   window.location.search = '?embed=1&secret=alice';
@@ -76,23 +105,25 @@ try {
 
   assert.equal(analytics.diagnosticRoute('/es/arcade/last-token/').gameId, 'last-token');
   window.location.pathname = '/arcade/user-secret/';
-  analytics.trackDiagnostic('game_start');
+  analytics.trackNoChargeEvent({ type: 'game_start', game_slug: 'user-secret?name=alice', mode: 'standard' });
   diagnostics.captureDiagnostic('runtime');
   entries = window.dataLayer.map(x => Array.from(x));
-  assert.equal(entries.filter(x => x[1] === 'game_start').length, 1);
+  assert.equal(entries.filter(x => x[1] === 'game_start').length, 1, 'unsafe game identifiers are discarded');
   assert.equal(entries.at(-1)[1], 'site_error');
   assert.ok(!JSON.stringify(entries).includes('user-secret'));
+
   analytics.syncAnalyticsConsent(false);
-  const before = window.dataLayer.length;
-  window.location.pathname = '/tools/session-planner/';
-  window.location.search = '?embed=1';
+  const eventCountBeforeDecline = window.dataLayer.filter(x => Array.from(x)[0] === 'event').length;
+  analytics.trackNoChargeEvent({ type: 'game_complete', game_slug: 'last-token', mode: 'standard' });
+  window.__NOCHARGE_ANALYTICS__?.track({ type: 'printable_print', item_id: 'printable-space-word-search', printable_slug: 'space-word-search', category: 'Words & Language', locale: 'en' });
+  analytics.trackNoChargeEvent({ type: 'tool_run', tool_name: 'json-workbench', action: 'format' });
   analytics.trackToolEmbedLoad('session-planner');
   listeners.error({ message: 'declined' });
-  analytics.trackDiagnostic('game_complete');
-  assert.equal(window.dataLayer.length, before, 'declined events, including tool embed loads, are not queued');
+  analytics.trackDiagnostic('game_error');
+  assert.equal(window.dataLayer.filter(x => Array.from(x)[0] === 'event').length, eventCountBeforeDecline, 'declined events, including direct adapter calls, are never queued');
   delete globalThis.window;
-  analytics.trackToolEmbedLoad('session-planner');
-  console.log('Analytics diagnostics tests passed.');
+  analytics.trackNoChargeEvent({ type: 'tool_run', tool_name: 'session-planner' });
+  console.log('Analytics adapter tests passed: central consent gate, snake_case events, safe params, path/embed dedupe, and diagnostic redaction.');
 } finally {
   delete globalThis.window; delete globalThis.document; delete globalThis.location;
   await vite.close();

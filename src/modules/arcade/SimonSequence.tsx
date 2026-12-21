@@ -266,7 +266,7 @@ export default function SimonSequence() {
     pause,
     resume,
     destroy,
-  }, { intermediateRounds: true, continueSession: () => runStateRef.current === 'round-end' });
+  }, { intermediateRounds: true, continueSession: () => runStateRef.current === 'round-end', mode: 'sequence' });
 
   useEffect(() => {
     if (!pendingBreak) return;
