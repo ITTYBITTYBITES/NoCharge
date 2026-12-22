@@ -3221,5 +3221,1558 @@
         }
       ]
     }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-03",
+    "slug": "daily-planners-flexible-task-block-day-plan",
+    "title": "Daily Planners: Flexible task-block day plan",
+    "summary": "Group open tasks into flexible blocks so a day can bend without losing its main goal.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Name the day's goal first, then sort tasks into blocks you can move. Keep one block empty for overflow. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Name one goal for the day and list the tasks that serve it.",
+      "Group tasks into blocks, and keep one block open for overflow."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goal and must-finish tasks",
+          "columns": [
+            "Goal",
+            "Must-finish task"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Flexible blocks",
+          "columns": [
+            "Block name",
+            "Tasks in block",
+            "Estimated time"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Overflow and changes",
+          "columns": [
+            "Task that moved",
+            "Where it went"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-04",
+    "slug": "daily-planners-study-day-work-break-plan",
+    "title": "Daily Planners: Study day work-break plan",
+    "summary": "Balance focused study sessions with planned breaks so a long study day stays manageable.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Set a realistic number of focused sessions, then schedule a break after each one. Write what each break is for. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Decide how many focused sessions the day can hold before you begin.",
+      "Plan a break after each session and say what it is for."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Subjects and goals",
+          "columns": [
+            "Subject",
+            "Goal for the session"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Sessions and breaks",
+          "columns": [
+            "Time",
+            "Session topic",
+            "Break activity"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "End-of-day check",
+          "columns": [
+            "What was finished",
+            "What moves to tomorrow"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-05",
+    "slug": "daily-planners-shared-household-day-plan",
+    "title": "Daily Planners: Shared household day plan",
+    "summary": "Split household jobs and appointments between people so the day has clear owners.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. List the shared jobs first, then write one owner and one time window for each. Mark anything that needs two people. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write each shared job with one owner and one time window.",
+      "Mark jobs that need two people, and note who covers them if plans change."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Shared jobs",
+          "columns": [
+            "Job",
+            "Owner",
+            "Time window"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Appointments and pick-ups",
+          "columns": [
+            "Time",
+            "Who",
+            "Place or note"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Handoffs",
+          "columns": [
+            "Handoff",
+            "From",
+            "To"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-06",
+    "slug": "daily-planners-travel-day-itinerary",
+    "title": "Daily Planners: Travel day itinerary",
+    "summary": "Lay out a travel day with departure buffers, connection times, and a fallback for delays.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Start from the fixed departure time and work backward. Add a buffer before every connection and note one fallback. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Start from the fixed departure and work backward through each step.",
+      "Add a buffer before each connection and write one fallback option."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Fixed times",
+          "columns": [
+            "Time",
+            "Fixed event",
+            "Confirmation note"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Route and buffers",
+          "columns": [
+            "Leg or stop",
+            "Planned time",
+            "Buffer"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "If something changes",
+          "columns": [
+            "Delay or problem",
+            "Fallback"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-07",
+    "slug": "daily-planners-meeting-heavy-day-follow-up-plan",
+    "title": "Daily Planners: Meeting-heavy day follow-up plan",
+    "summary": "Capture follow-ups from a busy meeting day so action items do not get lost between calls.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. After each meeting, write one line for decisions and one for actions. Assign a next step to each action before the day closes. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "After each meeting, record decisions and actions in separate lines.",
+      "Assign a next step and a deadline to every action item."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Meetings",
+          "columns": [
+            "Time",
+            "Topic",
+            "Decision made"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Action items",
+          "columns": [
+            "Action",
+            "Owner",
+            "Next step",
+            "Due"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Follow-up tomorrow",
+          "columns": [
+            "Message or reply to send",
+            "Who"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-08",
+    "slug": "daily-planners-workshop-facilitation-day-plan",
+    "title": "Daily Planners: Workshop facilitation day plan",
+    "summary": "Pace a facilitated workshop day with timed activities, breaks, and room for questions.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Write the session goal, then time each activity with a little slack. Keep materials and roles beside each block. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write the session goal in one sentence before listing activities.",
+      "Time each activity with slack, and list the materials it needs."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goal and outcomes",
+          "columns": [
+            "Outcome",
+            "How it will be seen"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Running order",
+          "columns": [
+            "Time",
+            "Activity",
+            "Materials",
+            "Facilitator note"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Questions and parking lot",
+          "columns": [
+            "Question",
+            "Answer or next step"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-09",
+    "slug": "daily-planners-errand-route-day-plan",
+    "title": "Daily Planners: Errand route day plan",
+    "summary": "Order errands into one route so the day covers the most stops with the least backtracking.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Group stops that are near each other, then order them by hours and by where you start. Note what each stop needs. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Group stops by area, then order each group by opening hours.",
+      "Write what each stop needs so nothing has to be carried back."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Stops",
+          "columns": [
+            "Stop",
+            "Hours",
+            "What to do there"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Route order",
+          "columns": [
+            "Order",
+            "Stop",
+            "Travel note"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Carry list",
+          "columns": [
+            "Item to bring",
+            "Stop it is for"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-10",
+    "slug": "daily-planners-creative-project-day-plan",
+    "title": "Daily Planners: Creative project day plan",
+    "summary": "Give a creative project a protected work block with a warm-up, a making phase, and a review.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Choose one piece of the project for the day. Protect a long block, and write what finished looks like before you start. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose one piece of the project for this day and describe what done looks like.",
+      "Protect a long making block, and end with a short review of what changed."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project piece",
+          "columns": [
+            "Piece for today",
+            "Done looks like"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Working blocks",
+          "columns": [
+            "Time",
+            "Warm-up or making step",
+            "Materials"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Review",
+          "columns": [
+            "What worked",
+            "Next step"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-11",
+    "slug": "daily-planners-reading-and-notes-day-plan",
+    "title": "Daily Planners: Reading and notes day plan",
+    "summary": "Plan reading time with notes so each session ends with a usable summary.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Divide the reading into short sections, and write one question for each section before you start reading. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Split the reading into sections and set a pace for each one.",
+      "Write a question before each section, and a summary after it."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Reading sections",
+          "columns": [
+            "Section",
+            "Pages or range",
+            "Question to answer"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Notes",
+          "columns": [
+            "Key idea",
+            "Quote or page reference"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Review at the end",
+          "columns": [
+            "Question still open",
+            "Where to look next"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-12",
+    "slug": "daily-planners-deadline-day-triage-plan",
+    "title": "Daily Planners: Deadline day triage plan",
+    "summary": "Sort deadline-day work by what must happen today, what can slip, and what needs a message.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. List everything due, then mark each item as must, could, or move. Write the first action for each must item. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "List every item due, then mark each one must, could, or move.",
+      "Write the first action for each must item before you start."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Due today",
+          "columns": [
+            "Item",
+            "Due time",
+            "First action"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Could or move",
+          "columns": [
+            "Item",
+            "Decision",
+            "Who to tell"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Messages to send",
+          "columns": [
+            "Recipient",
+            "Message",
+            "Sent"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-13",
+    "slug": "daily-planners-low-commitment-essentials-day-plan",
+    "title": "Daily Planners: Low-commitment essentials day plan",
+    "summary": "Plan a light day around essentials only, so rest and basic care still fit.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Pick the few tasks that cannot wait, then leave most of the day open. Note one restful thing for each part of the day. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Pick only the essentials that cannot wait until another day.",
+      "Note one restful activity for morning, afternoon, and evening."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Essentials",
+          "columns": [
+            "Essential task",
+            "Time needed"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Parts of the day",
+          "columns": [
+            "Part of day",
+            "Rest or pleasant activity",
+            "Optional task"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Left open",
+          "columns": [
+            "Space to keep open",
+            "Why"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-14",
+    "slug": "daily-planners-morning-setup-and-evening-review",
+    "title": "Daily Planners: Morning setup and evening review",
+    "summary": "Bookend a day with a short morning setup and an evening review that feeds tomorrow.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Use the morning list to prepare materials and the evening list to record what happened and what carries forward. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write the morning setup steps in the order you will do them.",
+      "Finish the evening review with what carries forward and what to keep."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Morning setup",
+          "columns": [
+            "Step",
+            "Time",
+            "Ready?"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Evening review",
+          "columns": [
+            "What happened",
+            "What went well",
+            "What to change"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Carry into tomorrow",
+          "columns": [
+            "Task",
+            "Priority"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-15",
+    "slug": "daily-planners-split-shift-personal-day-plan",
+    "title": "Daily Planners: Split-shift personal day plan",
+    "summary": "Plan a split-shift day with personal time between two work periods and clear transitions.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Write both work windows first, then place personal tasks in the gaps. Note the travel or setup time between them. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write both work windows first, then fill the gaps with personal tasks.",
+      "Note the transition time between each window and what it needs."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Work windows",
+          "columns": [
+            "Window",
+            "Start",
+            "End",
+            "Tasks"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Gaps and personal tasks",
+          "columns": [
+            "Gap",
+            "Length",
+            "Personal task"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Transitions",
+          "columns": [
+            "From",
+            "To",
+            "Time needed"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-16",
+    "slug": "daily-planners-volunteer-event-day-plan",
+    "title": "Daily Planners: Volunteer event day plan",
+    "summary": "Plan a volunteer day with arrival, shifts, breaks, and a clear way to leave.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Confirm the arrival time and role first. Write the shift times, the break spots, and the person to ask for help. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Confirm arrival time, role, and who to ask for help before the day.",
+      "Write shift times and break spots, and plan how you will leave."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Arrival and role",
+          "columns": [
+            "Arrive by",
+            "Role",
+            "Contact to ask"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Shifts and breaks",
+          "columns": [
+            "Time",
+            "Shift or break",
+            "Location"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Wrap-up",
+          "columns": [
+            "What to bring home",
+            "Thank-you or follow-up"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-17",
+    "slug": "daily-planners-library-visit-day-plan",
+    "title": "Daily Planners: Library visit day plan",
+    "summary": "Plan a library visit with holds to pick up, items to return, and a time to browse.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Check which items are ready or due, then order the visit so pick-ups come before browsing. Write the list before leaving. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "List holds to pick up and items to return before you go.",
+      "Put pick-ups first, then leave a set time for browsing."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Pick up and return",
+          "columns": [
+            "Item",
+            "Pick up or return",
+            "Done"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Browse and programs",
+          "columns": [
+            "Area or program",
+            "Time"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Bring with you",
+          "columns": [
+            "Item",
+            "Why"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-18",
+    "slug": "daily-planners-screen-free-activity-day-plan",
+    "title": "Daily Planners: Screen-free activity day plan",
+    "summary": "Plan a day around activities that do not need a screen, with clear start and stop times.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Choose activities by how they feel as well as how long they take. Write a start time and a stop point for each one. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose activities you can do without a screen, and say how each one feels.",
+      "Write a start time and a stop point for each activity."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Activities",
+          "columns": [
+            "Activity",
+            "Start",
+            "Stop point"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Supplies",
+          "columns": [
+            "Supply",
+            "Where it is"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "End of day",
+          "columns": [
+            "What I enjoyed",
+            "What to repeat"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-19",
+    "slug": "daily-planners-carry-forward-unfinished-tasks-plan",
+    "title": "Daily Planners: Carry-forward unfinished tasks plan",
+    "summary": "Move unfinished tasks forward on purpose, with a new date and a reason for each.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. List each unfinished task, then decide whether it is still needed. Give each carried task a new date and a short reason. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Decide whether each unfinished task is still needed before you carry it.",
+      "Give every carried task a new date and a reason for the change."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Unfinished tasks",
+          "columns": [
+            "Task",
+            "Still needed?",
+            "Reason"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "New dates",
+          "columns": [
+            "Task",
+            "New date",
+            "Time to protect"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Drop or delegate",
+          "columns": [
+            "Task",
+            "Decision"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O01",
+    "slotId": "O01-20",
+    "slug": "daily-planners-daily-plan-versus-actual-review",
+    "title": "Daily Planners: Daily plan versus actual review",
+    "summary": "Compare the plan for one day with what happened, and note one change for next time.",
+    "instructions": "Use pencil so this sheet can change with your plans. Write a date or leave it reusable. Write the planned times first, then the actual times. Circle the gap that surprised you most and note one change. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write the planned time and the actual time for each block.",
+      "Note the gap that surprised you most and one change for next time."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Plan against actual",
+          "columns": [
+            "Block",
+            "Planned time",
+            "Actual time",
+            "Gap"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "What drove the gap",
+          "columns": [
+            "Cause",
+            "How often"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "One change to try",
+          "columns": [
+            "Change",
+            "When I will check it"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-03",
+    "slug": "event-planners-library-craft-session-plan",
+    "title": "Event & Gathering Planners: Library craft session plan",
+    "summary": "Plan a library craft session with a simple sequence, supply counts, and a tidy-up plan.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Choose a craft that finishes in one session. Count supplies for the group, and assign each helper one station. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose a craft that finishes in the session time you have.",
+      "Count supplies for the group, and give each helper one station."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Session details",
+          "columns": [
+            "Date and window",
+            "Group size"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Steps and timing",
+          "columns": [
+            "Time",
+            "Step",
+            "Helper"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Supplies and tidy-up",
+          "columns": [
+            "Supply",
+            "Count",
+            "Tidy-up step"
+          ],
+          "rows": 4
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-04",
+    "slug": "event-planners-neighborhood-swap-planning",
+    "title": "Event & Gathering Planners: Neighborhood swap planning",
+    "summary": "Organize a neighborhood swap with sign-up, drop-off rules, and a plan for leftovers.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Set the swap window and the item rules before inviting anyone. Plan who will handle leftovers and how items are labeled. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Set the swap window and item rules before you invite people.",
+      "Plan who will handle leftovers and how items will be labeled."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Window and location",
+          "columns": [
+            "Date",
+            "Time window",
+            "Place"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Item rules",
+          "columns": [
+            "Item type",
+            "Rule",
+            "Label or note"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Leftovers",
+          "columns": [
+            "Item left over",
+            "Who will take it"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-05",
+    "slug": "event-planners-family-picnic-preparation",
+    "title": "Event & Gathering Planners: Family picnic preparation",
+    "summary": "Prepare a family picnic with a packing list, a food timeline, and a weather backup.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Write the food timeline backward from the meal time. Keep a backup plan for weather and a clear list of what to pack. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Work backward from the meal time to set the food timeline.",
+      "Write a backup plan for weather and the items to pack."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Time and place",
+          "columns": [
+            "Date",
+            "Meal time",
+            "Place"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Food timeline",
+          "columns": [
+            "Time",
+            "Food or drink",
+            "Who is preparing"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Packing and backup",
+          "columns": [
+            "Item",
+            "Packed?",
+            "Weather backup"
+          ],
+          "rows": 5
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-06",
+    "slug": "event-planners-birthday-activity-schedule",
+    "title": "Event & Gathering Planners: Birthday activity schedule",
+    "summary": "Plan a birthday afternoon with activity blocks, a cake window, and quiet time for guests.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Set the arrival window first, then place activities in order of energy. Keep the cake and a quiet block on the schedule. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Place the most active activity after a short settling-in time.",
+      "Set the cake window and a quiet block for guests who need a break."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Party details",
+          "columns": [
+            "Date",
+            "Arrival window",
+            "Number of guests"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Activity schedule",
+          "columns": [
+            "Time",
+            "Activity",
+            "Materials",
+            "Helper"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Cake and quiet time",
+          "columns": [
+            "Time",
+            "Plan"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-07",
+    "slug": "event-planners-small-workshop-agenda",
+    "title": "Event & Gathering Planners: Small workshop agenda",
+    "summary": "Build a small workshop agenda with opening goals, practice blocks, and a closing check.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. State the outcome in one sentence, then list the blocks and their times. End with a check on whether the outcome was met. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "State the outcome for the workshop in one sentence before you list blocks.",
+      "End with a short check on whether the outcome was met."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Outcome",
+          "columns": [
+            "Outcome",
+            "How it will be seen"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Agenda blocks",
+          "columns": [
+            "Time",
+            "Block",
+            "Lead",
+            "Materials"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Closing check",
+          "columns": [
+            "Question to ask",
+            "Answers collected"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-08",
+    "slug": "event-planners-volunteer-session-checklist",
+    "title": "Event & Gathering Planners: Volunteer session checklist",
+    "summary": "Check every step before a volunteer session, from arrival and sign-in to clean-up.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Work through the checklist in the order people will arrive. Assign one owner to each step and note the backup contact. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Work through the steps in the order volunteers will arrive.",
+      "Assign an owner to each step and note a backup contact."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Before arrival",
+          "columns": [
+            "Task",
+            "Owner",
+            "Done"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "During the session",
+          "columns": [
+            "Task",
+            "Owner",
+            "Done"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "After the session",
+          "columns": [
+            "Task",
+            "Owner",
+            "Done"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-09",
+    "slug": "event-planners-potluck-contribution-planner",
+    "title": "Event & Gathering Planners: Potluck contribution planner",
+    "summary": "Plan potluck contributions so the table has balance without duplicate dishes.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Ask each guest for a category first, then a dish. Track allergies and serving needs without recording private details. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Assign categories first so the table has balance.",
+      "Note serving needs and general dietary notes only, without private details."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Categories",
+          "columns": [
+            "Category",
+            "Who is bringing",
+            "Serves about"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Dishes",
+          "columns": [
+            "Dish",
+            "Category",
+            "Serving tools"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Table notes",
+          "columns": [
+            "Note",
+            "Action"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-10",
+    "slug": "event-planners-community-puzzle-afternoon-plan",
+    "title": "Event & Gathering Planners: Community puzzle afternoon plan",
+    "summary": "Run a community puzzle afternoon with table setup, rotating puzzles, and a shared answer check.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Pick puzzles at mixed levels, and set a timer for each round. Plan how answers will be checked before anyone leaves. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Pick puzzles at mixed levels so newcomers and regulars both have a seat.",
+      "Plan a shared answer check at the end of each round."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Setup",
+          "columns": [
+            "Table",
+            "Puzzle",
+            "Pencils or tools"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Rounds",
+          "columns": [
+            "Round",
+            "Time",
+            "Puzzle used",
+            "Check method"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Wrap-up",
+          "columns": [
+            "Item to return",
+            "Who will return it"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-11",
+    "slug": "event-planners-study-group-session-plan",
+    "title": "Event & Gathering Planners: Study group session plan",
+    "summary": "Plan a study group session with a shared goal, rotating roles, and a recap at the end.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Write the goal for the session, then assign a role to each person. Keep time for questions and a recap. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write one shared goal for the session before anyone arrives.",
+      "Rotate roles, and reserve time at the end for a recap."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goal and topic",
+          "columns": [
+            "Goal",
+            "Topic"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Roles and timing",
+          "columns": [
+            "Time",
+            "Activity",
+            "Role"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Recap and next session",
+          "columns": [
+            "Key point",
+            "Question to bring back"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-12",
+    "slug": "event-planners-movie-discussion-gathering-plan",
+    "title": "Event & Gathering Planners: Movie discussion gathering plan",
+    "summary": "Plan a movie discussion gathering with a viewing window, pause points, and prompts for talk.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Choose the pause points before you start the film. Write two discussion prompts for each pause and a closing question. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Choose pause points before the film begins.",
+      "Write two discussion prompts for each pause and one closing question."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Viewing plan",
+          "columns": [
+            "Start time",
+            "Runtime",
+            "Break time"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Pause points",
+          "columns": [
+            "Pause at",
+            "Prompt one",
+            "Prompt two"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Closing",
+          "columns": [
+            "Closing question",
+            "Who will lead it"
+          ],
+          "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-13",
+    "slug": "event-planners-outdoor-observation-walk-plan",
+    "title": "Event & Gathering Planners: Outdoor observation walk plan",
+    "summary": "Plan an outdoor observation walk with a route, stopping points, and things to notice.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Walk the route once in your head and mark the stops. For each stop, write one thing to observe and one question. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Mark the stops along the route and the time you will spend at each.",
+      "For each stop, write one thing to observe and one question to ask."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Route and stops",
+          "columns": [
+            "Stop",
+            "Time at stop",
+            "Notice"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Safety and gear",
+          "columns": [
+            "Item or check",
+            "Ready?"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Notes from the walk",
+          "columns": [
+            "What was seen",
+            "What to look up later"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-14",
+    "slug": "event-planners-school-club-meeting-agenda",
+    "title": "Event & Gathering Planners: School club meeting agenda",
+    "summary": "Set a school club meeting agenda with a short check-in, one main item, and clear next steps.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Keep the agenda short, with one main item and a time limit. End by naming the next step and who owns it. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Keep the agenda short and give each item a time limit.",
+      "End by naming each next step and the person who owns it."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Meeting details",
+          "columns": [
+            "Date",
+            "Start time",
+            "Facilitator"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Agenda items",
+          "columns": [
+            "Item",
+            "Time limit",
+            "Lead"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Next steps",
+          "columns": [
+            "Next step",
+            "Owner",
+            "Due"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-15",
+    "slug": "event-planners-team-celebration-task-list",
+    "title": "Event & Gathering Planners: Team celebration task list",
+    "summary": "Organize a team celebration with tasks, owners, and a shared budget note.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Divide the work into tasks with one owner each. Note the budget only in shared terms, such as a total, not individual amounts. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Give each task one owner and a time it must be finished.",
+      "Keep the budget as a shared total, without individual amounts."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Celebration details",
+          "columns": [
+            "Date",
+            "Place",
+            "Headcount"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Tasks",
+          "columns": [
+            "Task",
+            "Owner",
+            "Due"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Shared budget",
+          "columns": [
+            "Category",
+            "Shared total",
+            "Notes"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-16",
+    "slug": "event-planners-visitor-arrival-flow-plan",
+    "title": "Event & Gathering Planners: Visitor arrival flow plan",
+    "summary": "Plan how visitors arrive, check in, and find their way, with a clear first point of contact.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Map the arrival path step by step. Name the greeter, the sign placement, and the first thing visitors will see. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Map the arrival path step by step, from the entrance to the seat.",
+      "Name the greeter and where each sign will go."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Arrival path",
+          "columns": [
+            "Step",
+            "Location",
+            "Who is responsible"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Signs and check-in",
+          "columns": [
+            "Sign or station",
+            "Message",
+            "Placement"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Questions visitors may ask",
+          "columns": [
+            "Question",
+            "Answer"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-17",
+    "slug": "event-planners-event-materials-inventory",
+    "title": "Event & Gathering Planners: Event materials inventory",
+    "summary": "Count and check event materials before the day, with storage and return notes.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. List each material with its count and location. Mark what needs to be checked, repaired, or replaced before the event. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "List each material with its count and where it is stored.",
+      "Mark items to check, repair, or replace before the day."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Materials",
+          "columns": [
+            "Material",
+            "Count needed",
+            "Count on hand",
+            "Location"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Check before the event",
+          "columns": [
+            "Item",
+            "Check",
+            "Done"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "After the event",
+          "columns": [
+            "Item",
+            "Returned to",
+            "Notes"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-18",
+    "slug": "event-planners-host-handoff-checklist",
+    "title": "Event & Gathering Planners: Host handoff checklist",
+    "summary": "Hand off hosting duties cleanly, with keys, contacts, and a one-page summary for the next host.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Write the handoff summary in plain steps. Confirm which tasks transfer and which stay with the current host. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Write the handoff in plain steps the next host can follow.",
+      "Confirm which tasks transfer and which stay with you."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Handoff details",
+          "columns": [
+            "Item",
+            "Where it is",
+            "Confirmed"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Tasks transferring",
+          "columns": [
+            "Task",
+            "Next host",
+            "Notes"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Contacts",
+          "columns": [
+            "Role",
+            "Contact through",
+            "Backup"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-19",
+    "slug": "event-planners-event-contingency-worksheet",
+    "title": "Event & Gathering Planners: Event contingency worksheet",
+    "summary": "Plan for problems at an event, with a trigger, a response, and the person who acts.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. List the likely problems first. For each one, write the trigger that tells you to act and the response you will use. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "List the most likely problems and what tells you each has started.",
+      "Write the response and the person who will act for each."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Likely problems",
+          "columns": [
+            "Problem",
+            "Early sign"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Responses",
+          "columns": [
+            "Problem",
+            "Response",
+            "Who acts"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Decision points",
+          "columns": [
+            "Time",
+            "Decision to make",
+            "Decided by"
+          ],
+          "rows": 3
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "O09",
+    "slotId": "O09-20",
+    "slug": "event-planners-post-event-feedback-summary",
+    "title": "Event & Gathering Planners: Post-event feedback summary",
+    "summary": "Summarize feedback after an event with themes, follow-up actions, and what to keep.",
+    "instructions": "Use pencil so this sheet can change with your plans. Choose details that suit the group without recording private information. Group the comments into themes before you rate anything. Write one follow-up action for each theme that needs change. Leave fields blank when they do not apply; no information is submitted or stored.",
+    "prompts": [
+      "Group comments into themes before deciding what to change.",
+      "Write one follow-up action for each theme that needs change."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Themes",
+          "columns": [
+            "Theme",
+            "How often mentioned",
+            "Example in general terms"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Keep and change",
+          "columns": [
+            "Keep doing",
+            "Change next time"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Follow-up actions",
+          "columns": [
+            "Action",
+            "Owner",
+            "Due"
+          ],
+          "rows": 3
+        }
+      ]
+    }
   }
 ]

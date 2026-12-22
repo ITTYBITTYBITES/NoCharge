@@ -143,8 +143,8 @@ try {
   assert.equal(redirectPlan.currentV2Snapshot.publishedDetailRoutes, registry.getPublishedEntries().length, 'redirect ledger is synchronized with the live V2 registry count');
   assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, site.prerenderPages.length, 'redirect ledger records the current complete prerender route count');
   assert.equal(redirectPlan.currentV2Snapshot.baseLocaleCanonicalSitemapUrls, site.indexablePaths.length, 'redirect ledger records the unlocalized canonical path inventory');
-  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1, 'the follow-up adds exactly one guide route after PR #134');
-  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1, 'the prerender inventory grows by exactly one page after PR #134');
+  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1 + 36, 'the follow-up adds one guide and the 36 planner starter sheets guide route after PR #134');
+  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36, 'the prerender inventory grows by one page after PR #134 and by the 36 planner starter sheets');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsExactV2Route, 285, 'the current audit retains 285 exact live-path matches');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsProposedRedirect, 59, 'the current path ledger contains 59 proposed redirects');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsWithoutRouteOrProposedRedirect, 19, 'the only live paths lacking both a V2 route and redirect are the 19 explicit retirements');
@@ -249,7 +249,7 @@ try {
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
   assert.ok(sitemapPaths.length > 0, 'the canonical sitemap retains published canonical routes');
-  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1, 'the guide adds exactly one canonical sitemap URL after PR #134');
+  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1 + 36, 'the guide and the 36 planner starter sheets add canonical sitemap URLs after PR #134');
   assert.equal(new Set(sitemapPaths).size, sitemapPaths.length, 'the canonical sitemap has no duplicate routes');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];

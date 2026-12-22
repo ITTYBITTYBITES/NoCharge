@@ -129,7 +129,8 @@ try {
   assert.equal(new Set(records.map(r=>r.summary)).size,records.length,'authored worksheet summaries are unique');
   const recordLeafIds=new Set(records.map(r=>r.leafId));
   assert.ok(recordLeafIds.size>0,'authored worksheets cover planned topic leaves');
-  for(const id of recordLeafIds)assert.equal(records.filter(r=>r.leafId===id).length,2,`${id} has its two planned starter activities`);
+  const expandedLeafCounts={O01:20,O09:20};
+for(const id of recordLeafIds)assert.equal(records.filter(r=>r.leafId===id).length,expandedLeafCounts[id]??2,`${id} has its planned starter activities (daily and event planners carry the full 20-slot run)`);
   assert.equal(getAvailablePrintableTopics().length,plan.categories.length,'every planned leaf is available as a printable topic');
   assert.equal(getPublishedPrintableTopics().length,plan.categories.length,'every planned leaf has a published printable topic');
   for(const r of records) {
