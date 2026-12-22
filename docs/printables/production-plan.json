@@ -8322,7 +8322,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-04",
@@ -8334,7 +8334,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-05",
@@ -8346,7 +8346,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-06",
@@ -8358,7 +8358,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-07",
@@ -8370,7 +8370,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-08",
@@ -8382,7 +8382,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-09",
@@ -8394,7 +8394,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-10",
@@ -8406,7 +8406,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-11",
@@ -8418,7 +8418,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-12",
@@ -8430,7 +8430,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-13",
@@ -8442,7 +8442,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-14",
@@ -8454,7 +8454,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-15",
@@ -8466,7 +8466,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-16",
@@ -8478,7 +8478,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-17",
@@ -8490,7 +8490,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-18",
@@ -8502,7 +8502,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-19",
@@ -8514,7 +8514,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O01-20",
@@ -8526,7 +8526,7 @@
           "format": "daily workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -10458,7 +10458,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-04",
@@ -10470,7 +10470,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-05",
@@ -10482,7 +10482,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-06",
@@ -10494,7 +10494,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-07",
@@ -10506,7 +10506,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-08",
@@ -10518,7 +10518,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-09",
@@ -10530,7 +10530,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-10",
@@ -10542,7 +10542,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-11",
@@ -10554,7 +10554,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-12",
@@ -10566,7 +10566,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-13",
@@ -10578,7 +10578,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-14",
@@ -10590,7 +10590,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-15",
@@ -10602,7 +10602,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-16",
@@ -10614,7 +10614,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-17",
@@ -10626,7 +10626,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-18",
@@ -10638,7 +10638,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-19",
@@ -10650,7 +10650,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O09-20",
@@ -10662,7 +10662,7 @@
           "format": "event workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -16916,6 +16916,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 318,
-  "remainingNewActivities": 830
+  "implementedNewActivities": 354,
+  "remainingNewActivities": 794
 }

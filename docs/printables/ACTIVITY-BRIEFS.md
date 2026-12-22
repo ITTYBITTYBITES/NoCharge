@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 318 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 354 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -6339,7 +6339,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-03 — Daily Planners: Flexible task-block day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-flexible-task-block-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Flexible task-block day plan
@@ -6349,7 +6349,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-04 — Daily Planners: Study day work-break plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-study-day-work-break-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Study day work-break plan
@@ -6359,7 +6359,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-05 — Daily Planners: Shared household day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-shared-household-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Shared household day plan
@@ -6369,7 +6369,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-06 — Daily Planners: Travel day itinerary
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-travel-day-itinerary/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Travel day itinerary
@@ -6379,7 +6379,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-07 — Daily Planners: Meeting-heavy day follow-up plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-meeting-heavy-day-follow-up-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Meeting-heavy day follow-up plan
@@ -6389,7 +6389,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-08 — Daily Planners: Workshop facilitation day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-workshop-facilitation-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Workshop facilitation day plan
@@ -6399,7 +6399,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-09 — Daily Planners: Errand route day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-errand-route-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Errand route day plan
@@ -6409,7 +6409,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-10 — Daily Planners: Creative project day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-creative-project-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Creative project day plan
@@ -6419,7 +6419,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-11 — Daily Planners: Reading and notes day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-reading-and-notes-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Reading and notes day plan
@@ -6429,7 +6429,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-12 — Daily Planners: Deadline day triage plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-deadline-day-triage-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Deadline day triage plan
@@ -6439,7 +6439,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-13 — Daily Planners: Low-commitment essentials day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-low-commitment-essentials-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Low-commitment essentials day plan
@@ -6449,7 +6449,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-14 — Daily Planners: Morning setup and evening review
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-morning-setup-and-evening-review/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Morning setup and evening review
@@ -6459,7 +6459,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-15 — Daily Planners: Split-shift personal day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-split-shift-personal-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Split-shift personal day plan
@@ -6469,7 +6469,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-16 — Daily Planners: Volunteer event day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-volunteer-event-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Volunteer event day plan
@@ -6479,7 +6479,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-17 — Daily Planners: Library visit day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-library-visit-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Library visit day plan
@@ -6489,7 +6489,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-18 — Daily Planners: Screen-free activity day plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-screen-free-activity-day-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Screen-free activity day plan
@@ -6499,7 +6499,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-19 — Daily Planners: Carry-forward unfinished tasks plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-carry-forward-unfinished-tasks-plan/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Carry-forward unfinished tasks plan
@@ -6509,7 +6509,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 #### O01-20 — Daily Planners: Daily plan versus actual review
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/daily-planners-daily-plan-versus-actual-review/`.
 - **Audience:** adult-learners, families, students.
 - **Task:** Daily plan versus actual review
@@ -7987,7 +7987,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-03 — Event & Gathering Planners: Library craft session plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-library-craft-session-plan/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Library craft session plan
@@ -7997,7 +7997,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-04 — Event & Gathering Planners: Neighborhood swap planning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-neighborhood-swap-planning/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Neighborhood swap planning
@@ -8007,7 +8007,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-05 — Event & Gathering Planners: Family picnic preparation
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-family-picnic-preparation/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Family picnic preparation
@@ -8017,7 +8017,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-06 — Event & Gathering Planners: Birthday activity schedule
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-birthday-activity-schedule/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Birthday activity schedule
@@ -8027,7 +8027,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-07 — Event & Gathering Planners: Small workshop agenda
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-small-workshop-agenda/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Small workshop agenda
@@ -8037,7 +8037,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-08 — Event & Gathering Planners: Volunteer session checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-volunteer-session-checklist/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Volunteer session checklist
@@ -8047,7 +8047,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-09 — Event & Gathering Planners: Potluck contribution planner
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-potluck-contribution-planner/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Potluck contribution planner
@@ -8057,7 +8057,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-10 — Event & Gathering Planners: Community puzzle afternoon plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-community-puzzle-afternoon-plan/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Community puzzle afternoon plan
@@ -8067,7 +8067,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-11 — Event & Gathering Planners: Study group session plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-study-group-session-plan/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Study group session plan
@@ -8077,7 +8077,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-12 — Event & Gathering Planners: Movie discussion gathering plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-movie-discussion-gathering-plan/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Movie discussion gathering plan
@@ -8087,7 +8087,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-13 — Event & Gathering Planners: Outdoor observation walk plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-outdoor-observation-walk-plan/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Outdoor observation walk plan
@@ -8097,7 +8097,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-14 — Event & Gathering Planners: School club meeting agenda
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-school-club-meeting-agenda/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** School club meeting agenda
@@ -8107,7 +8107,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-15 — Event & Gathering Planners: Team celebration task list
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-team-celebration-task-list/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Team celebration task list
@@ -8117,7 +8117,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-16 — Event & Gathering Planners: Visitor arrival flow plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-visitor-arrival-flow-plan/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Visitor arrival flow plan
@@ -8127,7 +8127,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-17 — Event & Gathering Planners: Event materials inventory
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-event-materials-inventory/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Event materials inventory
@@ -8137,7 +8137,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-18 — Event & Gathering Planners: Host handoff checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-host-handoff-checklist/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Host handoff checklist
@@ -8147,7 +8147,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-19 — Event & Gathering Planners: Event contingency worksheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-event-contingency-worksheet/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Event contingency worksheet
@@ -8157,7 +8157,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 #### O09-20 — Event & Gathering Planners: Post-event feedback summary
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/event-planners-post-event-feedback-summary/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Post-event feedback summary
