@@ -24,7 +24,7 @@
     "test:i18n-browser": "node scripts/playwright-i18n-test.mjs",
     "test:ads-placement": "node scripts/ad-placement-test.mjs",
     "test:ads-placement-browser": "node scripts/playwright-ad-placement-test.mjs",
-    "test:arcade-fullscreen-browser": "node scripts/playwright-arcade-fullscreen-test.mjs && node scripts/playwright-pass-play-handoff-test.mjs && node scripts/playwright-pass-play-fit-test.mjs",
+    "test:arcade-fullscreen-browser": "node scripts/playwright-arcade-fullscreen-test.mjs && node scripts/playwright-pass-play-handoff-test.mjs && node scripts/playwright-pass-play-fit-test.mjs && node scripts/playwright-pass-play-across-table-test.mjs",
     "test:embed-support": "node scripts/ad-placement-test.mjs",
     "test:embed-support-browser": "node scripts/playwright-embed-support-test.mjs",
     "test:analytics": "node scripts/analytics-consent-test.mjs && node scripts/analytics-diagnostics-test.mjs",

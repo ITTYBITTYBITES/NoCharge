@@ -149,6 +149,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     if (pausedRef.current || handoff.blocked() || current.complete || (!started && !setupAction)) return;
     const result = phase4cTransition(game, current, action);
     if (result.state !== current) {
+      if (PASS_AND_PLAY_GAMES.has(game) && result.state.complete) handoff.endTurn();
       if (PASS_AND_PLAY_GAMES.has(game) && !result.state.complete) {
         if (game === 'pass-the-picture' && action.type === 'stroke' && result.state.passes !== current.passes) handoff.request(result.state.passes % 2 === 0 ? 1 : 2, `Artist ${result.state.passes + 1}`);
         else if (game !== 'pass-the-picture' && result.state.turn !== current.turn) {
