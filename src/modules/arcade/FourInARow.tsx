@@ -94,6 +94,7 @@ export default function FourInARow() {
       nextStarter.current = currentStarter.current === 1 ? 2 : 1;
       setWinner(player);
       setMessage(`Player ${player} connects four and wins the round.`);
+      handoff.endTurn();
       setPendingBreak({ outcome: 'win', round: 1 });
       return;
     }
@@ -101,6 +102,7 @@ export default function FourInARow() {
       nextStarter.current = currentStarter.current === 1 ? 2 : 1;
       setWinner('draw');
       setMessage('The board is full. The round is a draw.');
+      handoff.endTurn();
       setPendingBreak({ outcome: 'draw', round: 1 });
       return;
     }

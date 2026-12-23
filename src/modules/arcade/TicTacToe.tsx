@@ -153,6 +153,7 @@ export default function TicTacToe() {
     const isDraw = !boardWinner && nextBoard.every((cell) => cell !== null);
     if (boardWinner || isDraw) {
       setFinished(true);
+      handoff.endTurn();
         let nextWins: [number, number] = [wins[0], wins[1]];
       let nextDraws = draws;
       if (boardWinner) {

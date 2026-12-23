@@ -6,8 +6,9 @@ type Handoff = {
   blocked: () => boolean;
   clear: () => void;
   setPlayer: (player: Player) => void;
+  endTurn: () => void;
 };
-const noop: Handoff = { request: () => {}, blocked: () => false, clear: () => {}, setPlayer: () => {} };
+const noop: Handoff = { request: () => {}, blocked: () => false, clear: () => {}, setPlayer: () => {}, endTurn: () => {} };
 const Context = createContext<Handoff>(noop);
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 export const usePassPlayHandoff = () => useContext(Context);
@@ -22,6 +23,8 @@ export function PassPlayHandoff({ children }: PropsWithChildren) {
   const [acrossTable, setAcrossTable] = useState(false);
   const [names, setNames] = useState<string[]>(['', '']);
   const [currentPlayer, setCurrentPlayer] = useState<Player>(1);
+  // False once a round or match ends, so the indicator stops saying "to move" until the next turn starts.
+  const [turnOpen, setTurnOpen] = useState(true);
   const [next, setNext] = useState<Player | null>(null);
   const [fallback, setFallback] = useState('');
   const pending = useRef<Player | null>(null);
@@ -32,7 +35,9 @@ export function PassPlayHandoff({ children }: PropsWithChildren) {
 
   const setPlayer = useCallback((player: Player) => {
     setCurrentPlayer(previous => previous === player ? previous : player);
+    setTurnOpen(true);
   }, []);
+  const endTurn = useCallback(() => setTurnOpen(false), []);
   const clear = useCallback(() => { pending.current = null; setNext(null); }, []);
   const request = useCallback((player: Player, label = `Player ${player}`) => {
     // Keep the across-table indicator in sync even when the optional pause is off.
@@ -63,14 +68,14 @@ export function PassPlayHandoff({ children }: PropsWithChildren) {
 
   const isTurnIndicatorFlipped = (player: Player) => acrossTable && player === 2;
   const currentLabel = names[currentPlayer - 1].trim() || `Player ${currentPlayer}`;
-  const contextValue = useMemo(() => ({ request, blocked, clear, setPlayer }), [request, blocked, clear, setPlayer]);
+  const contextValue = useMemo(() => ({ request, blocked, clear, setPlayer, endTurn }), [request, blocked, clear, setPlayer, endTurn]);
 
   return <Context.Provider value={contextValue}>
     <div className="pass-play-settings-wrap">
       <div className="pass-play-settings-bar">
         <div className="pass-play-settings-bar__identity">
           <p className="pass-play-settings-bar__mode">Pass &amp; Play <span aria-hidden="true">·</span> Handoff {enabled ? 'On' : 'Off'}</p>
-          <span className="pass-play-turn-indicator" data-pass-play-turn-indicator data-player={currentPlayer} data-flipped={isTurnIndicatorFlipped(currentPlayer)} aria-live="polite">{currentLabel} · to move</span>
+          <span className="pass-play-turn-indicator" data-pass-play-turn-indicator data-player={currentPlayer} data-turn-open={turnOpen} aria-live="polite">{turnOpen ? `${currentLabel} · to move` : 'Round over'}</span>
         </div>
         <div className="pass-play-settings-bar__actions">
           <button type="button" className="button button--secondary pass-play-across-table-toggle" aria-label="Across-the-table mode" aria-pressed={acrossTable} title="Rotate only Player 2’s turn notice by 180 degrees. The board stays fixed." onClick={() => setAcrossTable(value => !value)}>Across table {acrossTable ? 'On' : 'Off'}</button>

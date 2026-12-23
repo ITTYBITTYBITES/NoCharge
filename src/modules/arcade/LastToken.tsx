@@ -78,6 +78,7 @@ export default function LastToken() {
       const winningPlayer: 1 | 2 = player === 1 ? 2 : 1;
       setWinner(winningPlayer);
       setStatus({ key: 'lt.win', vars: { player, winner: winningPlayer } });
+      handoff.endTurn();
       setPendingBreak({ outcome: 'win', round: 1 });
       return;
     }
