@@ -149,8 +149,9 @@ try {
   }
 
   // --- Only Klondike loses the banner; every other game keeps its strip ---
+  const phone = { width: 390, height: 844 };
   for (const route of ['/arcade/word-loom/', '/arcade/tic-tac-toe/', '/arcade/mancala/']) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US' });
+    const context = await browser.newContext({ viewport: phone, locale: 'en-US' });
     await stubAdsterraNetwork(context);
     await stubGa4Network(context);
     const page = await context.newPage();
@@ -166,7 +167,7 @@ try {
     assert.equal(await strip.count(), 1, `${route}: the fullscreen banner strip is untouched`);
     await strip.locator('.ad-slot[data-ad-slot="arcade-gameplay-leaderboard"]').waitFor({ state: 'attached' });
     const stripBox = await box(strip, `${route} fullscreen strip`);
-    assert.ok(stripBox.height > 0 && stripBox.y + stripBox.height <= viewport.height + 1,
+    assert.ok(stripBox.height > 0 && stripBox.y + stripBox.height <= phone.height + 1,
       `${route}: the fullscreen banner strip keeps its reserved height`);
     groups += 1;
     await context.close();
