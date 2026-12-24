@@ -61,7 +61,8 @@ async function assertHomeRail(page, { selector, itemSelector, count, label, widt
 }
 
 async function assertHomepageCardRails(page, width) {
-  await assertHomeRail(page, { selector: '.home-experiences__grid', itemSelector: '.catalog-card', count: 7, label: 'Experiences', width });
+  // Five cards: the two withdrawn Experience cards are no longer on the homepage.
+  await assertHomeRail(page, { selector: '.home-experiences__grid', itemSelector: '.catalog-card', count: 5, label: 'Experiences', width });
   await assertHomeRail(page, { selector: '[data-home-printables] .home-printables__grid', itemSelector: '.home-printable', count: 3, label: 'Printables', width });
   const intro = await page.locator('.home-experiences .section-heading__copy').innerText();
   const featuredTitles = await page.locator('[data-editorial-features] h3 a').allTextContents();

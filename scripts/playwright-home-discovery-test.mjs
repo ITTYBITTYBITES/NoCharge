@@ -94,7 +94,13 @@ try {
     }, { key, seed, locale, theme });
     const p = await c.newPage(); await p.goto(origin); await hydrated(p);
     assert.equal(await p.locator('[data-recently-played]').count(),0,'Homepage never shows private return links');
-    assert.equal(await p.locator('[data-editorial-features] article').count(),3);
+    // One featured Experience card: the two withdrawn cards are gone from the
+    // spotlight and the lower shelf, and no empty supporting column is left.
+    assert.equal(await p.locator('[data-editorial-features] article').count(),1);
+    assert.equal(await p.locator('.home-spotlight__supporting').count(),0,'the trimmed spotlight keeps no empty column');
+    assert.equal(await p.locator('a[href="/experiences/yearglass-sanctuary/"]').count(),0,'the Yearglass Sanctuary card is withdrawn from the homepage');
+    assert.equal(await p.locator('a[href="/experiences/barn-road-chronicles/"]').count(),0,'the Barn Road Chronicles: Act 1 card is withdrawn from the homepage');
+    assert.equal(await p.locator('.home-experiences .catalog-card').count(),5,'the Experiences shelf lists the five remaining cards');
     await layout(p,`home/${locale}/${theme}/${width}`);
     await p.goto(`${origin}/arcade/`); await hydrated(p);
     await p.waitForFunction(locale => document.documentElement.lang === locale, locale);
