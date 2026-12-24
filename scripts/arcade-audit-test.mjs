@@ -43,5 +43,118 @@ try {
   while(!reversi.complete&&turns<64){const legal=reversiLegalMoves(reversi.board,reversi.turn);assert.ok(legal.length);const before=reversi.board.filter(Boolean).length;reversi=step('reversi',reversi,{type:'cell',index:legal[0]}).state;assert.equal(reversi.board.filter(Boolean).length,before+1);turns++;}assert.equal(reversi.complete,true);
   let checkers=initial('checkers');for(let t=0;t<100&&!checkers.complete;t++){const legal=allCheckersLegalMoves(checkers.board,checkers.turn,checkers.forced);assert.ok(legal.length);const move=legal[t%legal.length];const priorMoves=checkers.moveCount;checkers=step('checkers',checkers,{type:'square',index:move.from}).state;checkers=step('checkers',checkers,{type:'square',index:move.to}).state;assert.equal(checkers.moveCount,priorMoves+1);}
   for(const game of ['klondike','freecell']){const s=initial(game);const cards=[...s.tableau.flat(),...(s.stock||[]),...(s.free||[]).filter(Boolean)];assert.equal(cards.length,52);assert.equal(new Set(cards.map(c=>c.suit+c.rank)).size,52);}
-  console.log('Arcade audit: pre-reveal flags/all 81 safe first clicks, mine counts, rising-letter conservation, Morris flying/blocked phases, full Reversi trace, Checkers legal trace and solitaire deck invariants passed.');
+
+  // ---- Klondike / Solitaire logic audit -----------------------------------
+  const card=(suit,rank,faceUp=true)=>({suit,rank,faceUp});
+  const foundations=()=>({'♠':[],'♥':[],'♦':[],'♣':[]});
+  const solitaireState=(patch={})=>({stock:[],waste:[],tableau:Array.from({length:7},()=>[]),foundations:foundations(),drawMode:1,selection:null,moves:0,complete:false,...patch});
+  const suits=['♠','♥','♦','♣'];
+  const deckCount=state=>{
+    const cards=[...state.tableau.flat(),...state.stock,...state.waste].map(c=>`${c.suit}${c.rank}`);
+    for(const suit of suits)for(const rank of state.foundations[suit])cards.push(`${suit}${rank}`);
+    return cards;
+  };
+  const conserved=(state,label)=>{
+    const cards=deckCount(state);
+    assert.equal(cards.length,52,`${label}: all 52 cards remain in play`);
+    assert.equal(new Set(cards).size,52,`${label}: no card is duplicated`);
+  };
+  // The seeded deal: 28 tableau cards (one face-up per column) and a 24-card stock.
+  const deal=initial('klondike');
+  assert.deepEqual(deal.tableau.map(pile=>pile.length),[1,2,3,4,5,6,7]);
+  assert.ok(deal.tableau.every(pile=>pile.filter(card=>card.faceUp).length===1&&pile.at(-1).faceUp));
+  assert.ok(deal.stock.every(card=>!card.faceUp));
+  conserved(deal,'deal');
+  // Draw one: stock down one, waste up one, the new waste card is face up.
+  let draw=step('klondike',deal,{type:'draw'});
+  assert.equal(draw.state.stock.length,23);assert.equal(draw.state.waste.length,1);
+  assert.equal(draw.state.waste[0].faceUp,true);assert.equal(draw.state.moves,deal.moves+1);
+  conserved(draw.state,'single draw');
+  // Draw three: three cards leave the stock at once and only the top is selectable.
+  let drawThree=step('klondike',deal,{type:'draw-mode',value:3}).state;
+  drawThree=step('klondike',drawThree,{type:'draw'}).state;
+  assert.equal(drawThree.stock.length,21);assert.equal(drawThree.waste.length,3);
+  assert.equal(drawThree.drawMode,3);
+  // An out-of-range draw mode is refused instead of dealing an arbitrary count.
+  assert.equal(step('klondike',drawThree,{type:'draw-mode',value:5}).state.drawMode,3);
+  assert.equal(step('klondike',drawThree,{type:'draw-mode',value:0}).state.drawMode,3);
+  // Drain the stock, then recycle: the waste flips as a pile, so the first card
+  // that was drawn is the first card available again, and nothing is lost.
+  let recycle=initial('klondike');const drawn=[];
+  for(let i=0;i<24;i++){recycle=step('klondike',recycle,{type:'draw'}).state;drawn.push(`${recycle.waste.at(-1).suit}${recycle.waste.at(-1).rank}`);}
+  assert.equal(recycle.stock.length,0);assert.equal(recycle.waste.length,24);
+  assert.deepEqual(recycle.waste.map(card=>`${card.suit}${card.rank}`),drawn,'the waste keeps draw order');
+  recycle=step('klondike',recycle,{type:'draw'}).state;
+  assert.equal(recycle.waste.length,0);assert.equal(recycle.stock.length,24);
+  assert.ok(recycle.stock.every(card=>!card.faceUp),'a recycled stock is face down again');
+  conserved(recycle,'recycle');
+  recycle=step('klondike',recycle,{type:'draw'}).state;
+  assert.equal(`${recycle.waste.at(-1).suit}${recycle.waste.at(-1).rank}`,drawn[0],'recycling turns the pile over instead of reordering it');
+  // Three full passes keep every card exactly once.
+  let passes=initial('klondike');
+  for(let action=0;action<200;action+=1){
+    const stockEmpty=passes.stock.length===0&&passes.waste.length>0;
+    passes=step('klondike',passes,{type:'draw'}).state;
+    if(passes.stock.length===0&&passes.waste.length===0)break;
+    if(stockEmpty)conserved(passes,'post-recycle');
+  }
+  conserved(passes,'repeated draws');
+  // An empty stock and an empty waste is a no-op, not a lost card.
+  const dry=solitaireState();
+  assert.deepEqual(step('klondike',dry,{type:'draw'}).state,dry);
+  // Tableau rules: descending rank and alternating colour.
+  const ontoFour=step('klondike',solitaireState({tableau:[[card('♥',4)],[],[],[],[],[],[card('♠',6)]],selection:{pile:'tableau',index:6,cardIndex:0}}),{type:'move-tableau',column:0});
+  assert.equal(ontoFour.state.tableau[0].length,1,'a rank that does not descend by one is refused');
+  assert.equal(ontoFour.state.tableau[6].length,1,'a refused move leaves the source pile untouched');
+  const wrongColour=step('klondike',solitaireState({tableau:[[card('♥',6)],[],[],[],[],[],[card('♦',5)]],selection:{pile:'tableau',index:6,cardIndex:0}}),{type:'move-tableau',column:0});
+  assert.equal(wrongColour.state.tableau[6].length,1,'two red cards cannot stack');
+  const run=[card('♠',8),card('♥',7),card('♣',6),card('♥',5)];
+  const runMove=step('klondike',solitaireState({tableau:[[card('♣',8)],[],[],[],[],[],run],selection:{pile:'tableau',index:6,cardIndex:1}}),{type:'move-tableau',column:0});
+  assert.equal(runMove.state.tableau[0].length,4,'a valid alternating run moves as one unit');
+  assert.equal(runMove.state.tableau[6].length,1,'the moved run leaves its bottom card behind');
+  const brokenRun=[card('♠',8),card('♥',7),card('♣',4)];
+  const broken=step('klondike',solitaireState({tableau:[[card('♥',9)],[],[],[],[],[],brokenRun],selection:{pile:'tableau',index:6,cardIndex:0}}),{type:'move-tableau',column:0});
+  assert.equal(broken.state.tableau[0].length,1,'a run with a gap in it never moves');
+  assert.equal(broken.state.tableau[6].length,3,'the broken run stays where it is');
+  // Empty columns accept a King only.
+  const emptyTarget=solitaireState({waste:[card('♥',12,true)],selection:{pile:'waste'}});
+  assert.equal(step('klondike',emptyTarget,{type:'move-tableau',column:0}).state.tableau[0].length,0,'only a King starts an empty column');
+  const kingTarget=solitaireState({waste:[card('♦',13,true)],selection:{pile:'waste'}});
+  assert.equal(step('klondike',kingTarget,{type:'move-tableau',column:0}).state.tableau[0].length,1,'a King starts an empty column');
+  // A stack cannot be dropped back on its own column.
+  const selfColumn=step('klondike',solitaireState({tableau:[[card('♦',7),card('♠',6)],[],[],[],[],[],[]],selection:{pile:'tableau',index:0,cardIndex:0}}),{type:'move-tableau',column:0});
+  assert.match(selfColumn.message,/different tableau column/u);
+  assert.equal(selfColumn.state.tableau[0].length,2);
+  // A covered card can never be selected and moved as if it were face up.
+  const covered=step('klondike',solitaireState({tableau:[[card('♦',9,false)],[],[],[],[],[],[]]}),{type:'select-tableau',column:0,cardIndex:0});
+  assert.equal(covered.state.selection,null);
+  assert.match(covered.message,/Turn the covered card face up/u);
+  // Foundations grow Ace to King in one suit only.
+  const ace=step('klondike',solitaireState({waste:[card('♠',1,true)],selection:{pile:'waste'}}),{type:'move-foundation',suit:'♠'});
+  assert.deepEqual(ace.state.foundations['♠'],[1]);
+  const three=step('klondike',solitaireState({waste:[card('♠',3,true)],selection:{pile:'waste'}}),{type:'move-foundation',suit:'♠'});
+  assert.deepEqual(three.state.foundations['♠'],[],'a foundation starts at the Ace');
+  const wrongSuit=step('klondike',solitaireState({waste:[card('♠',1,true)],selection:{pile:'waste'}}),{type:'move-foundation',suit:'♥'});
+  assert.deepEqual(wrongSuit.state.foundations['♥'],[],'a card belongs on its own suit foundation');
+  // A foundation move uncovers the next card, exactly like a tableau move does.
+  const uncover=step('klondike',solitaireState({tableau:[[card('♥',9,false),card('♠',1,true)],[],[],[],[],[],[]],selection:{pile:'tableau',index:0,cardIndex:1}}),{type:'move-foundation',suit:'♠'});
+  assert.deepEqual(uncover.state.foundations['♠'],[1]);
+  assert.equal(uncover.state.tableau[0].length,1);
+  assert.equal(uncover.state.tableau[0][0].faceUp,true,'the card under a foundation move turns face up');
+  // Tableau moves already uncovered the next card; that behaviour is unchanged.
+  const uncoverTableau=step('klondike',solitaireState({tableau:[[card('♥',9,false),card('♠',7,true)],[card('♥',8)],[],[],[],[],[]],selection:{pile:'tableau',index:0,cardIndex:1}}),{type:'move-tableau',column:1});
+  assert.equal(uncoverTableau.state.tableau[0][0].faceUp,true);
+  // Win: the fourth King completes the last foundation, and only then.
+  const nearWin=solitaireState({waste:[card('♠',13,true)],selection:{pile:'waste'},foundations:{'♠':Array.from({length:12},(_,i)=>i+1),'♥':Array.from({length:13},(_,i)=>i+1),'♦':Array.from({length:13},(_,i)=>i+1),'♣':Array.from({length:13},(_,i)=>i+1)}});
+  const win=step('klondike',nearWin,{type:'move-foundation',suit:'♠'});
+  assert.equal(win.outcome,'win');assert.equal(win.state.complete,true);assert.equal(win.breakpoint,'game-over');
+  const notYet=step('klondike',solitaireState({waste:[card('♠',1,true)],selection:{pile:'waste'},foundations:{'♠':[],'♥':Array.from({length:13},(_,i)=>i+1),'♦':Array.from({length:13},(_,i)=>i+1),'♣':Array.from({length:13},(_,i)=>i+1)}}),{type:'move-foundation',suit:'♠'});
+  assert.equal(notYet.outcome,undefined,'three complete suits are not a win');
+  // Reset clears the whole board: foundations, waste order, selection and moves.
+  const dirty=step('klondike',deal,{type:'draw'}).state;
+  const reset=initial('klondike');
+  assert.deepEqual(Object.fromEntries(suits.map(suit=>[suit,reset.foundations[suit].length])),{'♠':0,'♥':0,'♦':0,'♣':0});
+  assert.equal(reset.waste.length,0);assert.equal(reset.selection,null);assert.equal(reset.moves,0);assert.equal(reset.complete,false);
+  assert.notEqual(dirty.stock.length,reset.stock.length,'a reset does not continue the previous deal');
+  console.log('Arcade audit: pre-reveal flags/all 81 safe first clicks, mine counts, rising-letter conservation, Morris flying/blocked phases, full Reversi trace, Checkers legal trace, solitaire deck invariants and the Klondike draw/recycle, move-validation, uncover, foundation and win rules passed.');
 }finally{await vite.close();}

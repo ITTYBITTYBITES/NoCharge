@@ -10,7 +10,8 @@ import { BrandMark } from '../components/Brand';
 import { ArrowIcon, SearchIcon } from '../components/Icons';
 import { DestinationRow, SectionHeading, StatusBadge, TextLink } from '../components/Primitives';
 import { CONTENT_SECTIONS } from '../content/sections';
-import { getFeaturedEntries, getFacets, getPublishedBySection, getPublishedEntries } from '../content/registry';
+import { getFeaturedEntries, getFacets, getPublishedEntries } from '../content/registry';
+import { getHomeExperienceCards } from '../content/homeDiscovery';
 
 const tints = ['lime', 'peach', 'blue', 'lilac', 'mint'] as const;
 const sectionDestinations = CONTENT_SECTIONS.map((section, index) => {
@@ -57,7 +58,7 @@ export function HomePage() {
   const featured = CONTENT_SECTIONS
     .map((section) => getFeaturedEntries(section.id)[0])
     .filter((entry) => entry !== undefined);
-  const experienceEntries = getPublishedBySection('experiences');
+  const experienceEntries = getHomeExperienceCards();
   const libraryCount = getPublishedEntries().length;
 
   return (
@@ -113,8 +114,8 @@ export function HomePage() {
       <HomePrintables />
 
       <section className="home-experiences section-spacing" aria-labelledby="home-experiences-title">
-        <SectionHeading id="home-experiences-title" eyebrow="ITTYBITTYBITES Apps &amp; Games" title={`Explore all ${experienceEntries.length} app experiences.`} aside={<TextLink to="/experiences/">View Experiences directory</TextLink>}>
-          Browse browser-playable games, Android app releases, and practical product overviews from ITTYBITTYBITES.
+        <SectionHeading id="home-experiences-title" eyebrow="ITTYBITTYBITES Apps &amp; Games" title={`Explore ${experienceEntries.length} app experiences.`} aside={<TextLink to="/experiences/">View Experiences directory</TextLink>}>
+          Browse browser-playable games, Android app releases, and practical product overviews from ITTYBITTYBITES. The Experiences directory lists every published release.
         </SectionHeading>
         <div className="catalog-grid home-experiences__grid">
           {experienceEntries.map((entry) => <ContentCard key={entry.id} entry={entry} compact />)}

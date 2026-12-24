@@ -49,7 +49,10 @@ try {
   assert.deepEqual(recent.readRecentPlay(denied), []);
   assert.equal(recent.recordRecentPlay('arcade-pattern-pairs', denied), false);
   assert.equal(recent.clearRecentPlay(denied), false);
-  assert.deepEqual(discovery.getHomeHighlights().map(entry => entry.slug), ['shattered-foil', 'yearglass-sanctuary', 'barn-road-chronicles']);
+  assert.deepEqual(discovery.getHomeHighlights().map(entry => entry.slug), ['shattered-foil'], 'the homepage features one Experience card');
+  assert.deepEqual([...discovery.HOME_EXPERIENCE_CARD_EXCLUSIONS], ['yearglass-sanctuary', 'barn-road-chronicles']);
+  assert.deepEqual(discovery.getHomeExperienceCards().map(entry => entry.slug).filter(slug => discovery.HOME_EXPERIENCE_CARD_EXCLUSIONS.includes(slug)), [], 'the withdrawn cards are absent from the homepage experience shelf');
+  assert.equal(discovery.getHomeExperienceCards().length, registry.getPublishedBySection('experiences').length - 2, 'only the two withdrawn cards leave the homepage shelf');
   const resolved = discovery.getRecentlyPlayedArcadeEntries(['experience-unknown', 'guide-a-local-first-workflow-for-browser-tools', 'experience-coosjoint', 'experience-shattered-foil', 'arcade-pattern-pairs', 'arcade-pattern-pairs']);
   assert.deepEqual(resolved.map(entry => entry.id), ['arcade-pattern-pairs'], 'only unique published Arcade entries can become return links; Experiences are excluded');
   const home = await readFile('dist/index.html', 'utf8');
@@ -66,6 +69,19 @@ try {
   assert.ok(home.includes('home-printable__sudoku') && home.includes('home-printable__logic'));
   assert.ok(home.includes('data-editorial-features'));
   for (const entry of discovery.getHomeHighlights()) assert.ok(home.includes(`href="/experiences/${entry.slug}/"`));
+  // Homepage cleanup: the two withdrawn cards no longer render on `/`, while the
+  // primary featured card above them and the December rail below them stay.
+  for (const slug of discovery.HOME_EXPERIENCE_CARD_EXCLUSIONS) {
+    assert.ok(!home.includes(`href="/experiences/${slug}/"`), `${slug} card is gone from the homepage`);
+    const published = registry.getPublishedBySection('experiences').find(entry => entry.slug === slug);
+    assert.equal(published?.status, 'published', `${slug} stays published for its own /experiences/ route`);
+    const route = await readFile(`dist/experiences/${slug}/index.html`, 'utf8');
+    assert.ok(route.includes('href="/experiences/') || route.includes('<h1'), `${slug} still prerenders its own page`);
+  }
+  assert.ok(home.includes('Explore experience'), 'the primary featured experience card is intact');
+  assert.ok(home.includes('December, quietly'), 'the December section below the cards is intact');
+  assert.ok(home.includes('data-holiday-surface="home"'), 'the December rail keeps its homepage surface');
+  assert.ok(!home.includes('class="home-spotlight__supporting"'), 'the removed supporting shelf leaves no empty column');
   assert.ok(!home.includes('data-recently-played'), 'private history never enters prerendered HTML');
   const arcadeHtml = await readFile('dist/arcade/index.html', 'utf8');
   assert.ok(!arcadeHtml.includes('New in the Arcade'), 'new-release shelf removed from Arcade');

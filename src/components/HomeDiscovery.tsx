@@ -16,7 +16,7 @@ export function HomeHighlights() {
     <SectionHeading id="home-spotlight-title" eyebrow={t('home.featured.eyebrow')} title={t('home.featured.title')}>
       {t('home.featured.description')}
     </SectionHeading>
-    <div className="home-spotlight__grid">
+    <div className={`home-spotlight__grid${supporting.length ? '' : ' home-spotlight__grid--single'}`}>
       <article className="home-spotlight__lead" data-entry-slug={lead.slug}>
         <div className="home-spotlight__art" aria-hidden="true"><span>♠</span><span>♦</span><span>♣</span></div>
         <div className="home-spotlight__copy"><p className="eyebrow">{t('home.featured.pick')}</p>
@@ -24,7 +24,7 @@ export function HomeHighlights() {
           <Link className="button button--primary" to={getContentPath(lead)}>{t('home.featured.open')}</Link>
         </div>
       </article>
-      <div className="home-spotlight__supporting">{supporting.map(entry => <ContentCard key={entry.id} entry={entry} compact />)}</div>
+      {supporting.length > 0 && <div className="home-spotlight__supporting">{supporting.map(entry => <ContentCard key={entry.id} entry={entry} compact />)}</div>}
     </div>
   </section>;
 }

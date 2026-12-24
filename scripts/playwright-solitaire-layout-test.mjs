@@ -1,0 +1,188 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { preview } from 'vite';
+import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { stubGa4Network } from './ga4-route-stub.mjs';
+
+/**
+ * Solitaire layout, its fullscreen advertising exception, and the trimmed
+ * homepage Experience shelf.
+ *
+ * Static checks cannot see these three claims:
+ *   1. `/arcade/klondike/` (the Solitaire board) drops the bottom banner ad while its stage is
+ *      expanded, and gets the normal slot back on exit.
+ *   2. The stock/draw box and its waste pile sit to the right of the
+ *      foundations, with the seven tableau columns unchanged, in portrait,
+ *      landscape, and desktop viewports.
+ *   3. Every other arcade game keeps its fullscreen banner strip.
+ *   4. The homepage no longer renders the Yearglass Sanctuary or Barn Road
+ *      Chronicles: Act 1 cards, while those pages stay live and published.
+ */
+const server = await preview({ logLevel: 'error', preview: { host: '127.0.0.1', port: 0 } });
+const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+const errors = [];
+let groups = 0;
+let browser;
+
+async function box(locator, label) {
+  const value = await locator.boundingBox();
+  assert.ok(value && value.width > 0 && value.height > 0, `expected a laid-out ${label}`);
+  return value;
+}
+
+try {
+  browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,
+    args: ['--no-sandbox'],
+  });
+
+  for (const viewport of [
+    { width: 390, height: 844, label: 'portrait' },
+    { width: 844, height: 390, label: 'landscape' },
+    { width: 1440, height: 900, label: 'desktop' },
+  ]) {
+    const context = await browser.newContext({ viewport, locale: 'en-US' });
+    await stubAdsterraNetwork(context);
+    await stubGa4Network(context);
+    const page = await context.newPage();
+    page.on('pageerror', (error) => errors.push({ viewport: viewport.label, message: error.message }));
+
+    // The game module is lazy, so the surface only exists after hydration.
+    await page.goto(`${origin}/arcade/klondike/`);
+    const game = page.locator('.phase4c-game');
+    await game.waitFor({ state: 'visible' });
+    await page.getByRole('button', { name: 'Start game', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('.phase4c-game')?.getAttribute('data-game-state') === 'playing');
+
+    // --- Draw pile on the right, foundations on the left ------------------
+    const rail = page.locator('.phase4c-pile-row--card-rail');
+    assert.equal(await rail.count(), 1, `${viewport.label}: Klondike renders the authored card rail`);
+    assert.equal(await rail.getAttribute('data-card-rail'), 'foundations-left', `${viewport.label}: the rail declares its authored order`);
+    const foundations = page.locator('[data-card-rail-slot="foundations"]');
+    const waste = page.locator('[data-card-rail-slot="waste"]');
+    const stock = page.locator('[data-card-rail-slot="stock"]');
+    for (const slot of [foundations, waste, stock]) {
+      assert.equal(await slot.count(), 1, `${viewport.label}: each rail slot renders exactly once`);
+    }
+    const railBox = await box(rail, 'card rail');
+    const foundationsBox = await box(foundations, 'foundation group');
+    const wasteBox = await box(waste, 'waste pile');
+    const stockBox = await box(stock, 'stock pile');
+    assert.ok(stockBox.x > foundationsBox.x + foundationsBox.width / 2,
+      `${viewport.label}: the stock sits to the right of the foundations`);
+    assert.ok(wasteBox.x >= foundationsBox.x + foundationsBox.width - 1,
+      `${viewport.label}: the waste pile follows the foundation group`);
+    assert.ok(stockBox.x >= wasteBox.x, `${viewport.label}: the stock is the right-most rail box`);
+    assert.ok(Math.abs((stockBox.x + stockBox.width) - (railBox.x + railBox.width)) < 8,
+      `${viewport.label}: the draw pile closes the right edge of the rail`);
+    assert.ok(stockBox.x + stockBox.width <= viewport.width + 1, `${viewport.label}: the draw pile stays inside the viewport`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true,
+      `${viewport.label}: the rail adds no horizontal overflow`);
+
+    // The four suit foundations stay a left-hand block in suit order.
+    const suitOrder = await foundations.locator('.phase4c-pile-slot').evaluateAll(
+      (nodes) => nodes.map((node) => node.getAttribute('aria-label')?.slice(0, 1)));
+    assert.deepEqual(suitOrder, ['♠', '♥', '♦', '♣'], `${viewport.label}: the four foundations stay in suit order`);
+
+    // The tableau keeps seven columns in the same left-to-right order.
+    const columns = page.locator('.phase4c-tableau--7 .phase4c-card-column');
+    assert.equal(await columns.count(), 7, `${viewport.label}: seven tableau columns`);
+    const columnXs = await columns.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().x));
+    assert.deepEqual([...columnXs].sort((a, b) => a - b), columnXs, `${viewport.label}: tableau columns keep their order`);
+    assert.equal(await page.locator('.phase4c-pile-row:not(.phase4c-pile-row--card-rail)').count(), 0,
+      `${viewport.label}: no second card rail is left behind`);
+
+    // A tap on the stock still draws, and the card lands in the right-hand waste.
+    assert.match(await stock.getAttribute('aria-label'), /Stock, 24 cards remaining/u, `${viewport.label}: the seeded stock is labelled`);
+    await stock.click();
+    await page.waitForFunction(() => document.querySelector('[data-card-rail-slot="stock"]')?.textContent?.includes('Stock · 23'));
+    assert.match(await waste.getAttribute('aria-label'), /^Waste /u, `${viewport.label}: the drawn card is exposed in the waste pile`);
+
+    // --- Fullscreen keeps the normal slot but not the expanded one --------
+    const stage = page.locator('.arcade-game-stage');
+    const toggle = stage.locator('[data-game-fullscreen-toggle]');
+    await page.locator('.arcade-inline-banner-strip .ad-slot[data-ad-unit]').waitFor();
+    assert.equal(await page.locator('.arcade-inline-banner-strip').count(), 1, `${viewport.label}: the normal Solitaire page keeps its gameplay banner`);
+    assert.equal(await page.locator('[data-ad-slot="arcade-gameplay-leaderboard"]').count(), 1,
+      `${viewport.label}: the gameplay slot is mounted in normal reading`);
+
+    await stage.scrollIntoViewIfNeeded();
+    await toggle.click();
+    await page.waitForFunction(() => document.documentElement.dataset.gameFullscreen === 'fallback');
+    assert.equal(await page.locator('.arcade-inline-banner-strip').count(), 0, `${viewport.label}: Solitaire fullscreen renders no banner strip`);
+    assert.equal(await page.locator('[data-ad-slot="arcade-gameplay-leaderboard"]').count(), 0,
+      `${viewport.label}: Solitaire fullscreen keeps no bottom banner ad slot mounted`);
+    assert.equal(await page.locator('.ad-slot').count(), 0, `${viewport.label}: no advertising remains inside the expanded stage`);
+    const stageBox = await box(stage, 'expanded stage');
+    assert.ok(Math.abs(stageBox.y) < 1, `${viewport.label}: the expanded stage starts at the viewport top`);
+    assert.ok(Math.abs(stageBox.y + stageBox.height - viewport.height) <= 2,
+      `${viewport.label}: the expanded stage reaches the viewport bottom with no reserved strip`);
+
+    // Selection still works while expanded, so no interaction rides on the ad box.
+    await page.locator('.phase4c-tableau--7 .phase4c-card').first().click();
+    assert.equal(await page.locator('.phase4c-card.is-selected').count(), 1, `${viewport.label}: card selection still works in fullscreen`);
+
+    await toggle.click();
+    await page.waitForFunction(() => document.documentElement.dataset.gameFullscreen === 'off');
+    await page.locator('.arcade-inline-banner-strip .ad-slot[data-ad-slot="arcade-gameplay-leaderboard"]').waitFor();
+    assert.equal(await page.locator('.ad-slot[data-ad-slot="arcade-gameplay-leaderboard"]').count(), 1,
+      `${viewport.label}: leaving fullscreen restores the Solitaire banner`);
+    groups += 1;
+    await context.close();
+  }
+
+  // --- Only Klondike loses the banner; every other game keeps its strip ---
+  for (const route of ['/arcade/word-loom/', '/arcade/tic-tac-toe/', '/arcade/mancala/']) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'en-US' });
+    await stubAdsterraNetwork(context);
+    await stubGa4Network(context);
+    const page = await context.newPage();
+    page.on('pageerror', (error) => errors.push({ route, message: error.message }));
+    await page.goto(`${origin}${route}`);
+    const stage = page.locator('.arcade-game-stage');
+    await stage.locator('[data-game-fullscreen-toggle]').click();
+    await page.waitForFunction(() => document.documentElement.dataset.gameFullscreen === 'fallback');
+    assert.equal(await page.locator('.arcade-inline-banner-strip').count(), 1, `${route}: the fullscreen banner strip is untouched`);
+    await page.locator('.arcade-inline-banner-strip .ad-slot[data-ad-slot="arcade-gameplay-leaderboard"]').waitFor();
+    groups += 1;
+    await context.close();
+  }
+
+  // --- Homepage Experience shelf ----------------------------------------
+  for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    const context = await browser.newContext({ viewport, locale: 'en-US' });
+    await stubAdsterraNetwork(context);
+    await stubGa4Network(context);
+    const page = await context.newPage();
+    page.on('pageerror', (error) => errors.push({ viewport: viewport.width, message: error.message }));
+    await page.goto(`${origin}/`);
+    const spotlight = page.locator('[data-editorial-features]');
+    await spotlight.waitFor();
+    assert.equal(await page.locator('a[href="/experiences/yearglass-sanctuary/"]').count(), 0,
+      `${viewport.width}: the Yearglass Sanctuary card is gone from the homepage`);
+    assert.equal(await page.locator('a[href="/experiences/barn-road-chronicles/"]').count(), 0,
+      `${viewport.width}: the Barn Road Chronicles: Act 1 card is gone from the homepage`);
+    assert.equal(await spotlight.locator('[data-entry-slug="shattered-foil"]').count(), 1,
+      `${viewport.width}: the primary featured Experience card above them is intact`);
+    assert.ok((await spotlight.innerText()).includes('Explore experience'), `${viewport.width}: the lead card keeps its Explore experience action`);
+    assert.equal(await page.locator('.home-spotlight__supporting').count(), 0, `${viewport.width}: no empty supporting column is left behind`);
+    assert.equal(await page.locator('[data-holiday-surface="home"]').count(), 1, `${viewport.width}: the December rail below the cards is intact`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true,
+      `${viewport.width}: the shortened shelf adds no horizontal overflow`);
+    // The withdrawn cards keep their own live, published routes.
+    for (const slug of ['yearglass-sanctuary', 'barn-road-chronicles']) {
+      const response = await page.goto(`${origin}/experiences/${slug}/`);
+      assert.equal(response?.status(), 200, `${slug} stays published at its own route`);
+      assert.equal(await page.locator('h1').count() > 0, true, `${slug} still renders a page heading`);
+    }
+    groups += 1;
+    await context.close();
+  }
+
+  assert.deepEqual(errors, [], `no page errors: ${JSON.stringify(errors.slice(0, 3))}`);
+  console.log(`Solitaire layout checks passed: right-side draw pile in portrait/landscape/desktop, no Solitaire fullscreen banner, other arcade games untouched, homepage Experience shelf trimmed (${groups} viewport/route groups).`);
+} finally {
+  await browser?.close();
+  await new Promise((resolve) => server.httpServer.close(resolve));
+}

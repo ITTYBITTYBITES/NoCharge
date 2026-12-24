@@ -1514,6 +1514,12 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot[d
 html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:not([data-ad-unit])) {
   display: none;
 }
+/* A game that unmounts the strip in fullscreen (Solitaire) leaves no wrapper in
+   the DOM at all, so the reserved bottom strip height collapses with it and the
+   play surface reaches the viewport edge. */
+html[data-game-fullscreen="fallback"]:not(:has(.arcade-inline-banner-strip)) {
+  --arcade-expanded-strip-h: 0px;
+}
 
 /* Respect a reduced-motion preference: no expand/collapse transition. */
 @media (prefers-reduced-motion: reduce) { .game-fullscreen-toggle { transition: none; } }
@@ -1726,6 +1732,23 @@ html[data-game-fullscreen="fallback"] .arcade-inline-banner-strip:has(.ad-slot:n
 .phase4c-box-owner-grid .is-player-1 { background: #bd513d; color: #fff; }
 .phase4c-box-owner-grid .is-player-2 { background: #18786e; color: #fff; }
 .phase4c-pile-row { align-items: stretch; }
+/* Solitaire card rail. The order is authored data (foundations → waste → stock),
+   so the stacked-column geometry is declared once with grid areas instead of a
+   second markup branch: foundations read as one group on the left, the waste and
+   stock boxes sit at the right edge in portrait, landscape and desktop. */
+.phase4c-pile-row--card-rail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "foundations waste stock";
+  align-items: stretch;
+  column-gap: 6px;
+  row-gap: 6px;
+}
+.phase4c-pile-row--card-rail [data-card-rail-slot="foundations"] { grid-area: foundations; display: flex; min-width: 0; gap: 4px; }
+.phase4c-pile-row--card-rail [data-card-rail-slot="waste"] { grid-area: waste; }
+.phase4c-pile-row--card-rail [data-card-rail-slot="stock"] { grid-area: stock; }
+.phase4c-pile-row--card-rail .phase4c-pile-group .phase4c-pile-slot { flex: 1 1 0; min-width: 0; padding: 3px; font-size: 10px; }
+.phase4c-pile-row--card-rail .phase4c-select-label { grid-column: 1 / -1; justify-self: end; }
 .phase4c-pile-slot { display: grid; min-width: 66px; min-height: 55px; flex: 1 1 70px; place-items: center; padding: 5px; border: 1px solid var(--border-medium); border-radius: 9px; background: var(--surface-inset); color: var(--ink); cursor: pointer; font-size: 11px; font-weight: 800; overflow-wrap: anywhere; }
 .phase4c-pile-slot.is-selected { outline: 3px solid var(--focus-color); outline-offset: 2px; }
 .phase4c-tableau { display: grid; min-width: 0; gap: 5px; }
@@ -4030,12 +4053,18 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .home-spotlight__art span:nth-child(2) { transform: translateY(-10px); color: var(--text-accent); }
 .home-spotlight__art span:nth-child(3) { transform: rotate(12deg); }
 .home-spotlight__supporting { display: grid; gap: 20px; min-width: 0; }
+/* One featured Experience card: the lead spans the shelf and splits art and copy
+   side by side, so removing the two supporting cards leaves no empty column. */
+.home-spotlight__grid--single { grid-template-columns: minmax(0, 1fr); }
+.home-spotlight__grid--single .home-spotlight__lead { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: stretch; }
+.home-spotlight__grid--single .home-spotlight__art { min-height: 100%; }
 .home-recent__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .home-recent__list li { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; min-width: 0; padding: 20px; border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); overflow-wrap: anywhere; }
 .home-recent__list h3 { margin: 0; font-size: 18px; }
 .home-recent__list .button { margin-top: auto; text-align: start; white-space: normal; }
 @media (max-width: 760px) {
   .home-spotlight__grid, .home-recent__list { grid-template-columns: minmax(0, 1fr); }
+  .home-spotlight__grid--single .home-spotlight__lead { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Merch artwork must fit in the prerendered page before route hydration. */

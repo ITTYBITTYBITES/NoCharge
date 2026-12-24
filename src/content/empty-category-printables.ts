@@ -1,10 +1,12 @@
 import records from './empty-category-printables.json';
 import type { PaperActivity } from './paperActivities';
-import type { PrintableItem } from './schemas';
+import type { PrintableItem, PrintableLayoutVariant } from './schemas';
 
 interface AuthoredSheet {
   leafId: string; slug: string; title: string; summary: string;
   instructions: string; prompts: string[]; answers?: string[]; activity?: PaperActivity;
+  /** Shared layout variant declared per sheet, not a per-sheet renderer branch. */
+  layout?: PrintableLayoutVariant;
 }
 const collections: Record<string, string> = { P: 'Puzzles & Logic', W: 'Words & Language', O: 'Planning & Logs', A: 'Art & Design', T: 'Tabletop & Game Night' };
 /** Explicit original records; this mapper supplies shared publishing fields, not page variants. */
@@ -18,5 +20,5 @@ export const emptyCategoryPrintables: readonly PrintableItem[] = (records as unk
   relatedSlugs: ['printing-browser-sheets-on-letter-and-a4', 'paper-puzzles-without-a-screen'],
   sheetType: 'worksheet', paperSizes: ['letter', 'a4'], orientation: 'portrait',
   instructions: record.instructions, answerKeyAvailable: Boolean(record.answers?.length),
-  sheetData: { prompts: record.prompts, answers: record.answers, activity: record.activity, responseLines: 2 },
+  sheetData: { prompts: record.prompts, answers: record.answers, activity: record.activity, layout: record.layout, responseLines: 2 },
 }));

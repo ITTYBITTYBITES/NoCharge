@@ -21,6 +21,7 @@ import {
 } from './phase4c-engines';
 import type { Phase4cAction, Phase4cGameId, Phase4cState } from './phase4c-engines';
 import { useT } from '../../i18n/useT';
+import { cardRailName, cardRailOrder } from './cardRailLayout';
 
 type PendingBreak = { outcome: 'win' | 'loss' | 'draw'; round: number; breakpoint: 'round-end' | 'game-over' };
 const PASS_AND_PLAY_GAMES = new Set<Phase4cGameId>(['checkers', 'dots-and-boxes', 'gomoku', 'nine-mens-morris', 'pass-the-picture', 'reversi']);
@@ -398,12 +399,18 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
         </>;
       }
       case 'klondike': {
+        // The rail order is authored data (see cardRailLayout) rather than a
+        // second renderer: Klondike puts the foundations on the left and the
+        // waste/stock pair on the right, and the tableau below is untouched.
+        const railSlots = {
+          stock: <button key="stock" data-card-rail-slot="stock" className="phase4c-pile-slot" type="button" aria-label={model.stock.length ? `Stock, ${model.stock.length} cards remaining` : `Recycle waste, ${model.waste.length} card${model.waste.length === 1 ? '' : 's'}`} disabled={disabled} onClick={() => act({ type: 'draw' })}>{model.stock.length ? `Stock · ${model.stock.length}` : 'Recycle waste'}</button>,
+          waste: <button key="waste" data-card-rail-slot="waste" className={`phase4c-pile-slot${model.selection?.pile === 'waste' ? ' is-selected' : ''}`} type="button" aria-label={`Waste ${model.waste.length ? cardName(model.waste.at(-1)) : 'empty'}`} disabled={disabled || !model.waste.length} onClick={() => act({ type: 'select-waste' })}>{model.waste.length ? cardName(model.waste.at(-1)) : 'Waste'}</button>,
+          foundations: <div key="foundations" data-card-rail-slot="foundations" className="phase4c-pile-group">{CARD_SUITS.map((suit) => <button className="phase4c-pile-slot" key={suit} type="button" aria-label={`${suit} foundation ${model.foundations[suit].length} cards`} disabled={disabled} onClick={() => act({ type: 'move-foundation', suit })}>{suit} {model.foundations[suit].length || 'A'}</button>)}</div>,
+        };
         return <>
-          <p className="phase4c-hint">Move exposed cards to build descending alternating-color tableau runs. Foundations grow upward by suit from Ace through King.</p>
-          <div className="phase4c-pile-row" role="group" aria-label="Stock, waste, and foundations">
-            <button className="phase4c-pile-slot" type="button" aria-label={`Stock, ${model.stock.length} cards remaining`} disabled={disabled} onClick={() => act({ type: 'draw' })}>{model.stock.length ? `Stock · ${model.stock.length}` : 'Recycle waste'}</button>
-            <button className={`phase4c-pile-slot${model.selection?.pile === 'waste' ? ' is-selected' : ''}`} type="button" aria-label={`Waste ${model.waste.length ? cardName(model.waste.at(-1)) : 'empty'}`} disabled={disabled || !model.waste.length} onClick={() => act({ type: 'select-waste' })}>{model.waste.length ? cardName(model.waste.at(-1)) : 'Waste'}</button>
-            {CARD_SUITS.map((suit) => <button className="phase4c-pile-slot" key={suit} type="button" aria-label={`${suit} foundation ${model.foundations[suit].length} cards`} disabled={disabled} onClick={() => act({ type: 'move-foundation', suit })}>{suit} {model.foundations[suit].length || 'A'}</button>)}
+          <p className="phase4c-hint">Move exposed cards to build descending alternating-color tableau runs. Foundations grow upward by suit from Ace through King. Draw from the stock on the right; foundations build on the left.</p>
+          <div className="phase4c-pile-row phase4c-pile-row--card-rail" role="group" aria-label="Foundations, waste, and stock" data-card-rail={cardRailName('klondike')}>
+            {cardRailOrder('klondike').map((slot) => railSlots[slot])}
             <label className="phase4c-select-label">Draw<select aria-label="Draw mode" value={model.drawMode} disabled={disabled} onChange={(event) => act({ type: 'draw-mode', value: Number(event.target.value) })}><option value="1">1 card</option><option value="3">3 cards</option></select></label>
           </div>
           <div className="phase4c-tableau phase4c-tableau--7" role="group" aria-label="Seven Klondike tableau columns">

@@ -521,7 +521,15 @@ function klondikeAction(state: Phase4cState, action: Phase4cAction, complete: (o
     return { state: { ...state, stock, waste: [], selection: null, moves: state.moves + 1 }, message: 'Waste returned to the stock.' };
   }
   if (action.type === 'select-waste') return { state: { ...state, selection: { pile: 'waste' } }, message: 'Waste card selected. Choose a legal destination.' };
-  if (action.type === 'select-tableau') return { state: { ...state, selection: { pile: 'tableau', index: action.column, cardIndex: action.cardIndex } }, message: `Column ${action.column + 1} card selected.` };
+  if (action.type === 'select-tableau') {
+    const pile = state.tableau[action.column] as PlayingCard[];
+    const card = pile?.[action.cardIndex];
+    if (!card) return { state, message: 'That column has no card at that position.' };
+    // A covered card is the one bug class a click-only board can still hit through
+    // a stale button: turn it over first, then it can join a run.
+    if (!card.faceUp) return { state, message: 'Turn the covered card face up before selecting it.' };
+    return { state: { ...state, selection: { pile: 'tableau', index: action.column, cardIndex: action.cardIndex } }, message: `Column ${action.column + 1} card selected.` };
+  }
   if (action.type === 'move-foundation') {
     const selection = state.selection;
     const source = selection?.pile === 'waste' ? state.waste : selection?.pile === 'tableau' ? state.tableau[selection.index] : null;
@@ -531,12 +539,20 @@ function klondikeAction(state: Phase4cState, action: Phase4cAction, complete: (o
     const foundation = state.foundations[card.suit] as number[];
     if (card.rank !== foundation.length + 1) return { state, message: 'A foundation grows from Ace to King in one suit.' };
     source!.pop(); foundation.push(card.rank); state.selection = null; state.moves += 1;
+    // Leaving a covered card face down after a foundation move used to strand the
+    // run behind a manual flip. Tableau moves already uncovered the next card, so
+    // the foundation path now does the same thing.
+    const uncovered = selection.pile === 'tableau' && source!.length > 0 && !source!.at(-1)!.faceUp
+      ? source!.at(-1)!
+      : null;
+    if (uncovered) uncovered.faceUp = true;
     if (Object.values(state.foundations).every((pile: any) => pile.length === 13)) return complete('win', 'All four suits reach King. Klondike solved.');
     return { state, message: `${cardName(card)} moved to its foundation.` };
   }
   if (action.type === 'move-tableau') {
     const selection = state.selection;
     if (!selection) return { state, message: 'Select a waste or tableau card first.' };
+    if (selection.pile === 'tableau' && selection.index === action.column) return { state, message: 'Choose a different tableau column.' };
     const source = selection.pile === 'waste' ? state.waste : state.tableau[selection.index] as PlayingCard[];
     const sourceIndex = selection.pile === 'waste' ? source.length - 1 : selection.cardIndex;
     const cards = source.slice(sourceIndex) as PlayingCard[]; const target = state.tableau[action.column] as PlayingCard[]; const top = target.at(-1);
@@ -548,7 +564,12 @@ function klondikeAction(state: Phase4cState, action: Phase4cAction, complete: (o
     state.selection = null; state.moves += 1;
     return { state, message: `${cards.length} card${cards.length === 1 ? '' : 's'} moved to column ${action.column + 1}.` };
   }
-  if (action.type === 'draw-mode') return { state: { ...state, drawMode: action.value }, message: `Draw ${action.value} mode selected.` };
+  if (action.type === 'draw-mode') {
+    // The stock loop reads drawMode directly, so an out-of-range value from a
+    // stale control must not be able to deal an arbitrary number of cards.
+    if (action.value !== 1 && action.value !== 3) return { state, message: 'Choose draw one or draw three cards.' };
+    return { state: { ...state, drawMode: action.value }, message: `Draw ${action.value} mode selected.` };
+  }
   return { state, message: '' };
 }
 
