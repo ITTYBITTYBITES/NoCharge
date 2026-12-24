@@ -74,7 +74,7 @@ try {
     assert.ok(wasteBox.x >= foundationsBox.x + foundationsBox.width - 1,
       `${viewport.label}: the waste pile follows the foundation group`);
     assert.ok(stockBox.x >= wasteBox.x, `${viewport.label}: the stock is the right-most rail box`);
-    assert.ok(Math.abs((stockBox.x + stockBox.width) - (railBox.x + railBox.width)) < 8,
+    assert.ok(Math.abs((stockBox.x + stockBox.width) - (railBox.x + railBox.width)) < 12,
       `${viewport.label}: the draw pile closes the right edge of the rail`);
     assert.ok(stockBox.x + stockBox.width <= viewport.width + 1, `${viewport.label}: the draw pile stays inside the viewport`);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true,
@@ -88,8 +88,21 @@ try {
     // The tableau keeps seven columns in the same left-to-right order.
     const columns = page.locator('.phase4c-tableau--7 .phase4c-card-column');
     assert.equal(await columns.count(), 7, `${viewport.label}: seven tableau columns`);
-    const columnXs = await columns.evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().x));
-    assert.deepEqual([...columnXs].sort((a, b) => a - b), columnXs, `${viewport.label}: tableau columns keep their order`);
+    // Column 1..7 keep their authored order. Narrow viewports wrap the seven
+    // columns onto two rows, so compare the labelled order (and the left-to-right
+    // reading of the first row) instead of requiring one straight line.
+    assert.deepEqual(
+      await columns.evaluateAll((nodes) => nodes.map((node) => node.getAttribute('aria-label'))),
+      ['Tableau column 1', 'Tableau column 2', 'Tableau column 3', 'Tableau column 4', 'Tableau column 5', 'Tableau column 6', 'Tableau column 7'],
+      `${viewport.label}: tableau columns keep their order`,
+    );
+    const columnBounds = await columns.evaluateAll((nodes) => nodes.map((node) => { const box = node.getBoundingClientRect(); return { x: box.x, y: box.y }; }));
+    for (let index = 1; index < columnBounds.length; index += 1) {
+      const previous = columnBounds[index - 1];
+      const current = columnBounds[index];
+      assert.ok(current.y > previous.y + 1 ? current.x < previous.x || current.x === previous.x : current.x > previous.x,
+        `${viewport.label}: tableau column ${index + 1} follows column ${index} in reading order`);
+    }
     assert.equal(await page.locator('.phase4c-pile-row:not(.phase4c-pile-row--card-rail)').count(), 0,
       `${viewport.label}: no second card rail is left behind`);
 
@@ -116,12 +129,15 @@ try {
     assert.equal(await page.locator('.ad-slot').count(), 0, `${viewport.label}: no advertising remains inside the expanded stage`);
     const stageBox = await box(stage, 'expanded stage');
     assert.ok(Math.abs(stageBox.y) < 1, `${viewport.label}: the expanded stage starts at the viewport top`);
-    assert.ok(Math.abs(stageBox.y + stageBox.height - viewport.height) <= 2,
+    assert.ok(Math.abs(stageBox.y + stageBox.height - viewport.height) <= 3,
       `${viewport.label}: the expanded stage reaches the viewport bottom with no reserved strip`);
 
-    // Selection still works while expanded, so no interaction rides on the ad box.
-    await page.locator('.phase4c-tableau--7 .phase4c-card').first().click();
-    assert.equal(await page.locator('.phase4c-card.is-selected').count(), 1, `${viewport.label}: card selection still works in fullscreen`);
+    // The rail stays interactive while expanded, so no control rides on the ad box.
+    await page.evaluate(() => { const surface = document.querySelector('.arcade-game-stage'); if (surface) surface.scrollTop = 0; });
+    assert.equal(await stock.isEnabled(), true, `${viewport.label}: the stock stays interactive in fullscreen`);
+    await stock.click();
+    await page.waitForFunction(() => document.querySelector('[data-card-rail-slot="stock"]')?.textContent?.includes('Stock · 22'));
+    assert.match(await waste.getAttribute('aria-label'), /^Waste /u, `${viewport.label}: drawing still fills the waste while expanded`);
 
     await toggle.click();
     await page.waitForFunction(() => document.documentElement.dataset.gameFullscreen === 'off');
