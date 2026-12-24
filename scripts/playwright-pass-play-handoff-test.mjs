@@ -73,9 +73,11 @@ try {
       assert.equal(await stage.getAttribute('data-arcade-orientation'), entry.orientation);
       await stage.locator('[data-game-fullscreen-toggle]').click();
       const check = async () => {
-        const geometry = await page.evaluate(() => { const stage=document.querySelector('.arcade-game-stage').getBoundingClientRect(); const strip=document.querySelector('.arcade-inline-banner-strip').getBoundingClientRect(); return {stage, strip, overflow:document.documentElement.scrollWidth > innerWidth + 1}; });
+        // A game may declare fullscreenBanner:'hidden' (Solitaire) and unmount the
+        // strip; there is nothing to overlap in that state.
+        const geometry = await page.evaluate(() => { const stage=document.querySelector('.arcade-game-stage').getBoundingClientRect(); const node=document.querySelector('.arcade-inline-banner-strip'); const strip=node?node.getBoundingClientRect():null; return {stage, strip, overflow:document.documentElement.scrollWidth > innerWidth + 1}; });
         assert.ok(!geometry.overflow && geometry.stage.height > 100, `${entry.slug}: usable stage`);
-        if (geometry.strip.height) assert.ok(geometry.stage.bottom <= geometry.strip.top + 1, `${entry.slug}: ad does not overlap`);
+        if (geometry.strip?.height) assert.ok(geometry.stage.bottom <= geometry.strip.top + 1, `${entry.slug}: ad does not overlap`);
       };
       await check(); await page.setViewportSize({ width: 850, height: width }); await check(); await page.setViewportSize({ width, height: 850 });
     }
