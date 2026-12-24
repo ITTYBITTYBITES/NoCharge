@@ -200,6 +200,7 @@ export type AdPageType =
   | 'tools-hub'
   | 'guides-hub'
   | 'articles-hub'
+  | 'setup-hub'
   | 'printables-hub'
   | 'printables-category'
   | 'printables-detail'
@@ -208,7 +209,8 @@ export type AdPageType =
   | 'experience-detail'
   | 'tools-detail'
   | 'guides-detail'
-  | 'articles-detail';
+  | 'articles-detail'
+  | 'setup-detail';
 
 export type AdSlotZone =
   | 'page-footer'
@@ -285,6 +287,11 @@ export const AD_SLOT_LAYOUTS = {
   'experiences-hub-footer': adSlotLayout('experiences-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'tools-hub-top': adSlotLayout('tools-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'articles-hub-top': adSlotLayout('articles-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  // Quiet Setup is a reference library: one directory banner on the hub and one
+  // in-content banner per guide, sharing the article ladder so a phone still
+  // reserves a single compact creative.
+  'setup-hub-top': adSlotLayout('setup-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
+  'setup-detail-inline': adSlotLayout('setup-detail', 'mid-editorial', 'compact', 'leaderboard-728x90', 'banner-468x60', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'printables-hub-top': adSlotLayout('printables-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'guides-hub-top': adSlotLayout('guides-hub', 'directory-top', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   'guides-hub-footer': adSlotLayout('guides-hub', 'directory-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),

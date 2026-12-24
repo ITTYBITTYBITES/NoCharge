@@ -39,9 +39,13 @@ const VOID_ELEMENTS = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img'
  * banner can never land inside a boxed element or a narrow callout column.
  */
 function proseHeadingOffsets(html: string): number[] {
-  const proseOpen = /<div[^>]*class="[^"]*\barticle-prose\b[^"]*"[^>]*>/u.exec(html);
-  if (!proseOpen) return [];
-  const start = proseOpen.index + proseOpen[0].length;
+  // Authored guides wrap their reading column in `.article-prose`; the Quiet
+  // Setup library uses `.setup-prose`. Both use the same depth-0 `<h2>` boundary
+  // rule, so one scanner serves both templates.
+  const proseOpen = /<div[^>]*class="[^"]*\b(?:article|setup)-prose\b[^"]*"[^>]*>/u.exec(html);
+  const articleOpen = proseOpen ?? /<article\b[^>]*>/u.exec(html);
+  if (!articleOpen) return [];
+  const start = articleOpen.index + articleOpen[0].length;
   const offsets: number[] = [];
   const tagPattern = /<(\/)?([a-zA-Z][\w-]*)([^>]*)>/gu;
   tagPattern.lastIndex = start;

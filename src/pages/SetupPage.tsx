@@ -1,12 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router';
 import { loadSetupArticle, type SetupArticleContent } from '../content/setupContent';
+import { ArticleAdPortals } from '../components/ArticleAdPortals';
+import { injectInlineAdAnchors } from '../lib/articleAdSlots';
 import { NotFoundPage } from './NotFoundPage';
 
 export function QuietSetupArticle({ article }: { article: SetupArticleContent }) {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  // One reserved in-content banner: the injector picks the second top-level
+  // `<h2>` boundary, so the intro and its actions stay ad-free. The anchor owns
+  // the height in the prerendered HTML, which keeps the reading column CLS-free.
+  const html = useMemo(
+    () => injectInlineAdAnchors(article.articleHtml, ['setup-detail-inline']),
+    [article.articleHtml],
+  );
   return (
     <div className="setup-route" data-quiet-setup-page={article.slug}>
-      <div className="setup-route__content" dangerouslySetInnerHTML={{ __html: article.articleHtml }} />
+      <div
+        ref={setContainer}
+        className="setup-route__content"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      <ArticleAdPortals container={container} revision={article.slug} />
     </div>
   );
 }

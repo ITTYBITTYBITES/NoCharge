@@ -1369,14 +1369,16 @@ svg { display: block; }
 .ad-slot[data-ad-status="preview"] { visibility: visible; }
 .ad-slot--home-footer { margin-top: 64px; }
 .ad-slot--tools-hub-top, .ad-slot--printables-hub-top,
-.ad-slot--guides-hub-top, .ad-slot--articles-hub-top { margin-block: 24px; }
+.ad-slot--guides-hub-top, .ad-slot--articles-hub-top,
+.ad-slot--setup-hub-top { margin-block: 24px; }
 .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer,
 .ad-slot--guides-hub-footer, .ad-slot--discover-footer,
 .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 40px; }
 .ad-slot--tools-detail-mid-documentation { margin: 0; }
 .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
 .ad-slot--guides-detail-mid-editorial,
-.ad-slot--guides-detail-late-editorial { margin-block: 24px; }
+.ad-slot--guides-detail-late-editorial,
+.ad-slot--setup-detail-inline { margin-block: 24px; }
 .ad-slot--experience-detail-after-interaction { margin-top: 48px; }
 .ad-slot--printables-detail-below-sheet { margin-top: 32px; }
 .ad-slot--printables-detail-related-footer { margin-top: 28px; }
@@ -1557,7 +1559,8 @@ html[data-game-fullscreen="fallback"]:not(:has(.arcade-inline-banner-strip)) {
   html[data-game-fullscreen="fallback"] { --arcade-expanded-strip-h: calc(106px + 18px + env(safe-area-inset-bottom, 0px)); }
   .ad-slot--home-footer { margin-top: 48px; }
   .ad-slot--tools-hub-top, .ad-slot--printables-hub-top,
-  .ad-slot--guides-hub-top, .ad-slot--articles-hub-top { margin-block: 20px; }
+  .ad-slot--guides-hub-top, .ad-slot--articles-hub-top,
+  .ad-slot--setup-hub-top { margin-block: 20px; }
   .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer,
   .ad-slot--guides-hub-footer, .ad-slot--discover-footer,
   .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 32px; }

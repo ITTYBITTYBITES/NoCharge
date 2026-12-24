@@ -16,6 +16,7 @@ try {
     'guides-hub-footer': [728, 320], 'guides-detail-mid-editorial': [728, 300],
     'guides-detail-late-editorial': [728, 300], 'articles-hub-top': [728, 320],
     'articles-detail-inline': [728, 468, 320], 'articles-detail-late-inline': [728, 468, 320],
+    'setup-hub-top': [728, 320], 'setup-detail-inline': [728, 468, 320],
     'experience-detail-after-interaction': [728, 320],
   };
   for (const mode of ['light', 'dark', 'auto']) for (const viewport of viewports) {
@@ -23,7 +24,7 @@ try {
     await stubAdsterraNetwork(context);
     await context.addInitScript(mode => { localStorage.setItem('nocharge-theme', mode === 'auto' ? 'system' : mode); localStorage.setItem('nocharge:consent', JSON.stringify({ status: 'declined', updatedAt: Date.now() })); }, mode);
     const page = await context.newPage();
-    for (const route of ['/', '/arcade/', '/tools/', '/printables/', '/guides/', '/articles/', '/tools/word-counter/', '/printables/garden-path-maze/', '/arcade/word-loom/', '/experiences/shattered-foil/', '/guides/a-local-first-workflow-for-browser-tools/', '/articles/free-browser-games-no-account/', '/articles/checkers-variant-and-mandatory-captures/']) {
+    for (const route of ['/', '/arcade/', '/tools/', '/printables/', '/guides/', '/articles/', '/tools/word-counter/', '/printables/garden-path-maze/', '/arcade/word-loom/', '/experiences/shattered-foil/', '/guides/a-local-first-workflow-for-browser-tools/', '/articles/free-browser-games-no-account/', '/articles/checkers-variant-and-mandatory-captures/', '/setup/', '/setup/60-keyboards-and-arrow-key-access/']) {
       await page.goto(`${origin}${route}${mode === 'auto' ? '?previewEvent=halloween' : ''}`);
       if (route.startsWith('/experiences/')) {
         const stage = page.locator('.experience-stage');

@@ -29,6 +29,9 @@ function expectedSlotIds(route, guideSectionCount = 0) {
   if (route === '/tools/') return ['tools-hub-top'];
   if (route === '/guides/') return ['guides-hub-top', 'guides-hub-footer'];
   if (route === '/articles/') return [];
+  // Quiet Setup mounts its banners into reserved anchors after hydration, so the
+  // prerendered HTML carries no <aside> for either the hub or a guide.
+  if (route === '/setup/' || /^\/setup\/[^/]+\/$/u.test(route)) return [];
   if (route === '/printables/') return ['printables-hub-top', 'printables-hub-footer'];
   if (route.startsWith('/printables/categories/')) return ['printables-category-footer'];
   if (route === '/discover/') return ['discover-footer'];
@@ -554,6 +557,35 @@ try {
       assert.ok(!html.slice(Math.max(0, anchor.at - 80), anchor.at).includes('<blockquote'), `${route} article anchor never lands inside a callout`);
     }
   }
+
+  // Quiet Setup: one reserved anchor per page, written between top-level
+  // sections of the authored article, never inside the hero, a callout, the
+  // affiliate disclosure, or the closing sections.
+  const setupRoutes = [...routeHtml.keys()].filter((route) => /^\/setup\/[^/]+\/$/u.test(route));
+  assert.equal(setupRoutes.length, 210, 'the Quiet Setup library is prerendered');
+  let setupAnchors = 0;
+  for (const route of setupRoutes) {
+    const html = routeHtml.get(route);
+    const articleStart = html.search(/<article\b[^>]*data-setup-article/u);
+    const articleEnd = html.indexOf('</article>', articleStart);
+    const anchors = [...html.matchAll(/<div class="article-ad-anchor" data-article-ad-anchor="([^"]+)"><\/div>/gu)]
+      .map((match) => ({ id: match[1], at: match.index ?? 0 }));
+    assert.ok(anchors.length <= 1, `${route} reserves at most one in-content banner`);
+    for (const anchor of anchors) {
+      setupAnchors += 1;
+      assert.equal(anchor.id, 'setup-detail-inline', `${route} anchor names the approved Quiet Setup slot`);
+      assert.ok(anchor.at > articleStart && anchor.at < articleEnd, `${route} anchor sits inside the article body`);
+      assert.ok(html.slice(anchor.at + 60, anchor.at + 460).includes('<h2'), `${route} anchor sits directly before a section heading`);
+      assert.ok(!html.slice(Math.max(0, anchor.at - 120), anchor.at).includes('<header'), `${route} anchor never lands in the hero`);
+      assert.ok(!html.slice(Math.max(0, anchor.at - 200), anchor.at).includes('affiliate'), `${route} anchor stays below the affiliate disclosure`);
+    }
+  }
+  assert.equal(setupAnchors, 210, 'every Quiet Setup guide reserves exactly one in-content banner');
+
+  const setupHub = routeHtml.get('/setup/');
+  const setupHubAnchor = setupHub.indexOf('data-article-ad-anchor="setup-hub-top"');
+  assert.ok(setupHubAnchor > setupHub.indexOf('</header>') - 1 && setupHubAnchor < setupHub.indexOf('<section'),
+    '/setup/ places its directory banner directly after the hero and before the browse sections');
 
   const articlesHub = routeHtml.get('/articles/');
   const hubAnchor = articlesHub.indexOf('data-article-ad-anchor="articles-hub-top"');

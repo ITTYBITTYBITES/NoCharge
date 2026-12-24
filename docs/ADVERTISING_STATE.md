@@ -99,6 +99,13 @@ push, or auto-interstitial unit is approved anywhere on the site.
 - Article detail pages author their prose as one HTML blob, so `src/lib/articleAdSlots.ts` inserts deterministic, height-reserved placeholders (`.article-ad-anchor`) at one or two top-level `<h2>` boundaries, skipping nested headings inside callouts, checklists, and the closing CTA/related panels. `ArticleAdPortals` mounts the real `AdSlot` into those anchors after hydration; the reserved height is in the server-rendered markup, so the creative never shifts the reading column. Slots are `articles-detail-inline` and `articles-detail-late-inline` (728×90 → 468×60 → 320×50).
 - Article and Guide print CSS removes the anchors along with every ad slot, so a printed article has no blank reserved block.
 
+## Quiet Setup library
+
+- `/setup/` renders `setup-hub-top` directly after the hero header and before the browse sections (728×90 → 320×50).
+- Each of the 210 `/setup/<slug>/` guides keeps a single `setup-detail-inline` banner (728×90 → 468×60 → 320×50). `src/lib/articleAdSlots.ts` treats `.setup-prose` exactly like `.article-prose`, so the anchor lands at a top-level `<h2>` boundary inside the reading column: never in the hero, the affiliate disclosure, a FAQ panel, the paid-link block, or the related-links nav.
+- `ArticleAdPortals` mounts the creative into the reserved anchor after hydration, so the prerendered HTML already contains the reserved height and the reading column stays CLS-free.
+- Print CSS hides the anchor with every other slot, so printed Setup guides have no blank reserved block.
+
 ## Gameplay banner and full-screen
 
 ### Placement
