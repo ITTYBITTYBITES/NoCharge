@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type MutableRefObject, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
 
 /** Arcade-only viewport mode. Keep the existing fallback dataset contract so
@@ -54,6 +54,34 @@ export function useGameFullscreen(elementRef: { current: HTMLElement | null }): 
   }, []);
 
   return { toggle, active: mode !== 'idle', mode };
+}
+
+interface ArcadeFullscreenState extends GameFullscreenHandle {
+  /** The stage that owns the expanded viewport mode. */
+  stageRef: MutableRefObject<HTMLDivElement | null>;
+}
+
+const ArcadeFullscreenContext = createContext<ArcadeFullscreenState | null>(null);
+
+/**
+ * Shares one fullscreen mode between the stage and its siblings.
+ *
+ * The below-stage banner lives outside `ArcadeGameStage` in the page template,
+ * so it cannot read the stage's local state. This scope owns the state once and
+ * lets a banner decide whether it should exist at all while the stage is
+ * expanded, instead of leaving a hidden creative mounted behind a CSS rule.
+ */
+export function ArcadeFullscreenScope({ children }: { children: ReactNode }): ReactNode {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const handle = useGameFullscreen(stageRef);
+  const { active, mode, toggle } = handle;
+  const value = useMemo<ArcadeFullscreenState>(() => ({ active, mode, toggle, stageRef }), [active, mode, toggle]);
+  return <ArcadeFullscreenContext.Provider value={value}>{children}</ArcadeFullscreenContext.Provider>;
+}
+
+/** The scope when one exists. Outside a scope the caller keeps its own state. */
+export function useArcadeFullscreenContext(): ArcadeFullscreenState | null {
+  return useContext(ArcadeFullscreenContext);
 }
 
 /** The control stays with the stage, outside the banner and game input area. */

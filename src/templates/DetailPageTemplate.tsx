@@ -5,7 +5,8 @@ import { availabilityLabel } from '../content/experienceAvailability';
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { AdSlot } from '../components/AdSlot';
-import { ArcadeGameStage } from '../modules/arcade/ArcadeGameStage';
+import { ArcadeGameStage, ArcadeInlineBanner } from '../modules/arcade/ArcadeGameStage';
+import { ArcadeFullscreenScope } from '../modules/arcade/GameFullscreen';
 import { AdaptiveIcon } from '../components/AdaptiveIcon';
 import { H5_GAMES_ADS_ENABLED, h5GamesAdsAdapter } from '../integrations/advertising';
 import { trackToolEmbedLoad } from '../integrations/analytics';
@@ -227,23 +228,29 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                 data-h5-adapter-status={H5_GAMES_ADS_ENABLED ? 'active' : 'inactive'}
                 data-h5-runtime-contract={entry.runtimeContract}
                 data-h5-breakpoint-hooks={entry.h5Breakpoints.join(' ')}
+                data-arcade-fullscreen-banner={entry.fullscreenBanner ?? 'reserved'}
               >
-                <ArcadeGameStage gameId={entry.id} title={entry.title} orientation={entry.orientation} passAndPlay={arcadePlayMode(entry) === '2-Player Pass & Play'}>
-                  <InteractiveModuleSlot
-                    moduleId={entry.moduleId}
-                    moduleLoader={entry.moduleLoader}
-                    title={entry.title}
-                    arcadeRuntime={{ contentId: entry.id, allowedBreakpoints: entry.h5Breakpoints }}
-                  />
-                </ArcadeGameStage>
-                {/* One banner per game page. In normal reading it sits below
-                    the stage with a clear tap buffer; while the expanded
-                    (theater) stage is active this same wrapper becomes the
-                    pinned bottom strip, so no second creative is ever stacked
-                    underneath it. */}
-                <div className="arcade-inline-banner-strip" data-arcade-inline-banner-strip>
-                  <AdSlot slotId="arcade-gameplay-leaderboard" />
-                </div>
+                <ArcadeFullscreenScope>
+                  <ArcadeGameStage gameId={entry.id} title={entry.title} orientation={entry.orientation} passAndPlay={arcadePlayMode(entry) === '2-Player Pass & Play'}>
+                    <InteractiveModuleSlot
+                      moduleId={entry.moduleId}
+                      moduleLoader={entry.moduleLoader}
+                      title={entry.title}
+                      arcadeRuntime={{ contentId: entry.id, allowedBreakpoints: entry.h5Breakpoints }}
+                    />
+                  </ArcadeGameStage>
+                  {/* One banner per game page. In normal reading it sits below
+                      the stage with a clear tap buffer; while the expanded
+                      (theater) stage is active this same wrapper becomes the
+                      pinned bottom strip, so no second creative is ever stacked
+                      underneath it. A game that declares
+                      `fullscreenBanner: 'hidden'` unmounts the strip entirely
+                      instead: Solitaire plays in fullscreen without a bottom
+                      banner while every other game keeps its strip. */}
+                  <ArcadeInlineBanner hiddenInFullscreen={entry.fullscreenBanner === 'hidden'}>
+                    <AdSlot slotId="arcade-gameplay-leaderboard" />
+                  </ArcadeInlineBanner>
+                </ArcadeFullscreenScope>
               </div>
               <div className="arcade-documentation" aria-label={`${entry.title} complete game guide`}>
                 <section id="arcade-how-to-play" aria-labelledby="arcade-how-to-play-title">

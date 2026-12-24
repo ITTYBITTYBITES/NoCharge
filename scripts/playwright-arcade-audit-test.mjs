@@ -22,11 +22,21 @@ try{
    if(viewport.width>320)await page.locator('.arcade-inline-banner-strip .ad-slot[data-ad-unit]').waitFor();
    const toggle=stage.locator('[data-game-fullscreen-toggle]');await toggle.click();
    await page.waitForFunction(()=>document.documentElement.dataset.gameFullscreen==='fallback');
-   await page.waitForFunction(()=>{const stage=document.querySelector('[data-game-stage]'),strip=document.querySelector('.arcade-inline-banner-strip'),slot=strip?.querySelector('.ad-slot');if(!stage||!strip||!slot)return false;const a=stage.getBoundingClientRect(),b=strip.getBoundingClientRect();return slot.hasAttribute('data-ad-unit')&&slot.getAttribute('data-ad-status')==='active'?b.height>0&&a.bottom<=b.top+1:b.height===0&&Math.abs(a.height-innerHeight)<2;}).catch(async error=>{console.error(game.slug,viewport,await page.evaluate(()=>({stage:document.querySelector('[data-game-stage]').getBoundingClientRect().toJSON(),strip:document.querySelector('.arcade-inline-banner-strip').getBoundingClientRect().toJSON(),slot:document.querySelector('.arcade-inline-banner-strip .ad-slot').outerHTML,rootStyle:getComputedStyle(document.documentElement).getPropertyValue('--arcade-expanded-strip-h')})));throw error;});
+   await page.waitForFunction(()=>{const stage=document.querySelector('[data-game-stage]'),strip=document.querySelector('.arcade-inline-banner-strip'),slot=strip?.querySelector('.ad-slot');if(!stage)return false;const a=stage.getBoundingClientRect();/* A game may declare fullscreenBanner:'hidden' and unmount the strip entirely. */if(!strip||!slot)return Math.abs(a.height-innerHeight)<2;const b=strip.getBoundingClientRect();return slot.hasAttribute('data-ad-unit')&&slot.getAttribute('data-ad-status')==='active'?b.height>0&&a.bottom<=b.top+1:b.height===0&&Math.abs(a.height-innerHeight)<2;}).catch(async error=>{console.error(game.slug,viewport,await page.evaluate(()=>({stage:document.querySelector('[data-game-stage]').getBoundingClientRect().toJSON(),strip:document.querySelector('.arcade-inline-banner-strip').getBoundingClientRect().toJSON(),slot:document.querySelector('.arcade-inline-banner-strip .ad-slot').outerHTML,rootStyle:getComputedStyle(document.documentElement).getPropertyValue('--arcade-expanded-strip-h')})));throw error;});
    const banner=page.locator('.arcade-inline-banner-strip');
-   const a=await stage.boundingBox(),b=await banner.boundingBox();
+   // An opted-out game (fullscreenBanner:'hidden') leaves no wrapper to measure,
+   // so only ask for a box when the strip is actually mounted.
+   const stripMounted=await banner.count();
+   const a=await stage.boundingBox(),b=stripMounted?await banner.boundingBox():null;
    if(b&&b.height>0)assert.ok(a&&a.y+a.height<=b.y+1,`${game.slug}: banner outside playable stage`);
-   else {assert.equal(await banner.locator('.ad-slot[data-ad-unit]').count(),0);assert.ok(a&&Math.abs(a.height-viewport.height)<2,`${game.slug}: inactive strip returns height to game`);}
+   else {
+    // Either the strip is inactive (reserved, empty) or the game unmounted it in
+    // fullscreen; the play surface must own the whole viewport in both cases.
+    assert.equal(await banner.locator('.ad-slot[data-ad-unit]').count(),0);
+    assert.ok(a&&Math.abs(a.height-viewport.height)<2,`${game.slug}: inactive strip returns height to game`);
+    if(!stripMounted)assert.equal(game.fullscreenBanner,'hidden',`${game.slug}: only a game that opts out drops its fullscreen banner`);
+    else assert.notEqual(game.fullscreenBanner,'hidden',`${game.slug}: an opted-out game mounts no fullscreen strip`);
+   }
    await page.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-pressed'),'false');
    assert.notEqual(await page.evaluate(()=>document.documentElement.dataset.gameFullscreen),'fallback');
    visits++;

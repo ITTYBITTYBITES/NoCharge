@@ -14,6 +14,7 @@ import { getPublishedPrintableTopics, getPrintableTopicPath } from '../content/p
 import { getPrintableCategoryPath } from '../content/printableDiscovery';
 import { gardenPathMazeRows as mazeRows, gardenPathMazeSolutionPath as mazeSolutionPath } from '../content/garden-path-maze';
 import { foldAsciiCase } from '../lib/localePinning';
+import { printableDifficultyLabel, readSudokuDifficulty } from '../lib/printableDifficulty';
 import type { PrintableItem, PrintablePaperSize, PublishedPrintableItem } from '../content/schemas';
 
 const nonogramRows = ['01010', '01110', '11111', '01110', '00100'] as const;
@@ -520,9 +521,18 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   onWordFoundChange: (word: string, checked: boolean) => void;
 }) {
   if (entry.sheetData) {
-    const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, logicGroups, activity, responseLines = 1 } = entry.sheetData;
+    const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, logicGroups, activity, layout, difficulty, responseLines = 1 } = entry.sheetData;
+    const difficultyReading = difficulty ? readSudokuDifficulty(grid) : null;
     return <>
-      <section className={`printable-activity${entry.sheetType === 'worksheet' ? ' printable-worksheet' : ''}${logicGroups ? ' printable-logic-activity' : ''}${activity ? ' printable-paper-activity' : ''}`} aria-label={entry.title}>
+      <section
+        className={`printable-activity${entry.sheetType === 'worksheet' ? ' printable-worksheet' : ''}${logicGroups ? ' printable-logic-activity' : ''}${activity ? ' printable-paper-activity' : ''}`}
+        aria-label={entry.title}
+        data-sheet-layout={layout ?? 'default'}
+        data-sheet-difficulty={difficulty ?? undefined}
+      >
+        {difficultyReading && <p className="printable-sheet__difficulty" data-printable-difficulty={difficulty}>
+          <strong>Difficulty:</strong> {printableDifficultyLabel(difficultyReading)}
+        </p>}
         {passage && <div className="printable-passage"><h3>Read first</h3>{passage.split('\n').map((line, index) => <p key={index}>{line}</p>)}</div>}
         {example && <p className="printable-worked-example"><strong>Example: </strong>{example}</p>}
         {vocabulary && <dl className="printable-vocabulary" aria-label="Key vocabulary">{vocabulary.map(({ term, definition }) => <div key={term}><dt>{term}</dt><dd>{definition}</dd></div>)}</dl>}

@@ -24,9 +24,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',
     answerKeyAvailable: true,
-    instructions: 'Fill each row, column, and outlined two-by-two box with 1 through 4 exactly once. Start with the most complete region and use pencil notes; reveal the answer only after trying the grid.',
+    instructions: 'Fill every row, column, and outlined two-by-two box with 1 through 4 exactly once. Row 3 and the bottom-left box each already hold three given digits, and five blanks follow straight from them, so those two units are the way in. Pencil in candidates only where a cell still has two options.',
     sheetData: {
-      prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
+      prompts: ['Start where row 3 and the bottom-left box overlap; both already show three digits.', 'Two blanks in row 4 settle from the columns above before anything else does.'],
+      difficulty: 'steady',
       grid: [
         ['', '', '', ''],
         ['', '4', '1', ''],
@@ -58,9 +59,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',
     answerKeyAvailable: true,
-    instructions: 'Fill each row, column, and outlined two-by-two box with 1 through 4 exactly once. Start with the most complete region and use pencil notes; reveal the answer only after trying the grid.',
+    instructions: 'Fill every row, column, and outlined two-by-two box with 1 through 4 once. Column 2 and row 3 both carry three givens, and six blanks are available on sight, which is the widest opening in this botanical set. Work down the columns and finish each box as it fills.',
     sheetData: {
-      prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
+      prompts: ['Read column 2 first: its three givens leave one digit for the last cell in that column.', 'Row 1 offers two single-candidate blanks once column 2 is settled.'],
+      difficulty: 'starter',
       grid: [
         ['1', '', '', ''],
         ['', '3', '', ''],
@@ -92,9 +94,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',
     answerKeyAvailable: true,
-    instructions: 'Fill each row, column, and outlined two-by-two box with 1 through 4 exactly once. Start with the most complete region and use pencil notes; reveal the answer only after trying the grid.',
+    instructions: 'Fill every row, column, and outlined two-by-two box with 1 through 4 once. This grid opens slowly: only four blanks are forced at first sight, so begin with the 4s in row 1 and the top-right box, then use each completed box to open the next line.',
     sheetData: {
-      prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
+      prompts: ['Begin with row 1 and the top-right box, where the 4s are already forced.', 'If you stall, ask which digit is missing from an almost-full column instead of guessing.'],
+      difficulty: 'considered',
       grid: [
         ['1', '', '2', ''],
         ['2', '', '1', '3'],
@@ -126,9 +129,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',
     answerKeyAvailable: true,
-    instructions: 'Fill each row, column, and outlined two-by-two box with 1 through 4 exactly once. Start with the most complete region and use pencil notes; reveal the answer only after trying the grid.',
+    instructions: 'Fill every row, column, and outlined two-by-two box with 1 through 4 once. Row 1 and the top-left box each show three given digits, so start in the corner they share and let the finished box point to the next line. Row 3 is completely empty, so fill it from the columns rather than from a guess.',
     sheetData: {
-      prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
+      prompts: ['Start at the corner shared by row 1 and the top-left box.', 'Leave the empty row 3 until its columns are decided.'],
+      difficulty: 'steady',
       grid: [
         ['1', '3', '', '2'],
         ['4', '', '1', ''],
@@ -160,9 +164,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',
     answerKeyAvailable: true,
-    instructions: 'Fill each row, column, and outlined two-by-two box with 1 through 4 exactly once. Start with the most complete region and use pencil notes; reveal the answer only after trying the grid.',
+    instructions: 'Fill every row, column, and outlined two-by-two box with 1 through 4 once. Row 1, column 1, and the bottom-left box are tied on three givens, and they meet at one corner, so that corner is the opening move. The middle rows stay empty longest and fill last from the columns.',
     sheetData: {
-      prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
+      prompts: ['Start at the corner where row 1, column 1, and the bottom-left box overlap.', 'Fill the two empty middle rows last, straight from their columns.'],
+      difficulty: 'steady',
       grid: [
         ['1', '4', '2', ''],
         ['', '', '', ''],
@@ -194,9 +199,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',
     answerKeyAvailable: true,
-    instructions: 'Fill each row, column, and outlined two-by-two box with 1 through 4 exactly once. Start with the most complete region and use pencil notes; reveal the answer only after trying the grid.',
+    instructions: 'Fill every row, column, and outlined two-by-two box with 1 through 4 once. Column 2 and the bottom-left box each already hold three digits, and six blanks open immediately, so keep moving along the columns as each one completes. The top-right corner of the grid is the emptiest place to leave until the end.',
     sheetData: {
-      prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
+      prompts: ['Start with column 2 and the bottom-left box.', 'Row 1 yields two digits the moment column 2 is complete.'],
+      difficulty: 'starter',
       grid: [
         ['', '', '', '2'],
         ['', '2', '1', ''],
@@ -228,9 +234,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',
     answerKeyAvailable: true,
-    instructions: 'Fill each row, column, and outlined two-by-two box with 1 through 4 exactly once. Start with the most complete region and use pencil notes; reveal the answer only after trying the grid.',
+    instructions: 'Fill every row, column, and outlined two-by-two box with 1 through 4 once. Column 4 and the bottom-right box each carry three givens, so the right-hand side is the way in and the sparse left columns fill from there. Settle the single blank in row 2 before scanning anywhere else.',
     sheetData: {
-      prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
+      prompts: ['Work from column 4 and the bottom-right box first.', 'Row 2 has one blank left in column 4; take it before anything else.'],
+      difficulty: 'steady',
       grid: [
         ['', '1', '', '4'],
         ['3', '', '', ''],
@@ -262,9 +269,10 @@ export const expandedPrintables: readonly PrintableItem[] = [
     paperSizes: ['letter', 'a4'],
     orientation: 'portrait',
     answerKeyAvailable: true,
-    instructions: 'Fill each row, column, and outlined two-by-two box with 1 through 4 exactly once. Start with the most complete region and use pencil notes; reveal the answer only after trying the grid.',
+    instructions: 'Fill every row, column, and outlined two-by-two box with 1 through 4 once. Rows 2 and 3 each show three givens and six blanks are ready at a glance, so finish both middle rows early. The corner boxes hold only one or two givens and read better once those rows are complete.',
     sheetData: {
-      prompts: ['Which row has the fewest gaps?', 'Check every box before checking the answer.'],
+      prompts: ['Finish rows 2 and 3 before touching the corners.', 'Both corner boxes fill from the rows you have already completed.'],
+      difficulty: 'starter',
       grid: [
         ['', '', '4', ''],
         ['4', '3', '', '1'],

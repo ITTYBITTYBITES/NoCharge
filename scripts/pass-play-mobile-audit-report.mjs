@@ -47,17 +47,18 @@ try {
       }, selectors);
       await page.locator('[data-game-fullscreen-toggle]').click();
       await page.evaluate(() => {
+        // A game may unmount the strip in fullscreen (fullscreenBanner:'hidden').
         const slot = document.querySelector('.arcade-inline-banner-strip .ad-slot');
-        slot.dataset.adStatus = 'active';
-        slot.dataset.adUnit = '320x50';
+        if (slot) { slot.dataset.adStatus = 'active'; slot.dataset.adUnit = '320x50'; }
         document.querySelector('.arcade-game-stage').scrollTop = 0;
       });
       const full = await page.evaluate(selectors => {
         const stage = document.querySelector('.arcade-game-stage').getBoundingClientRect();
-        const strip = document.querySelector('.arcade-inline-banner-strip').getBoundingClientRect();
+        const stripNode = document.querySelector('.arcade-inline-banner-strip');
+        const stripTop = stripNode ? stripNode.getBoundingClientRect().top : innerHeight;
         const rects = selectors.map(s => document.querySelector(s)).filter(Boolean).map(el => el.getBoundingClientRect());
         return {
-          stageBottom: Math.round(stage.bottom), stripTop: Math.round(strip.top),
+          stageBottom: Math.round(stage.bottom), stripTop: Math.round(stripTop),
           top: Math.round(Math.min(...rects.map(r => r.top))), bottom: Math.round(Math.max(...rects.map(r => r.bottom))),
           allFound: rects.length === selectors.length,
           overflow: document.documentElement.scrollWidth > innerWidth + 1,

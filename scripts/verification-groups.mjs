@@ -17,6 +17,7 @@ export const verificationGroups = {
     'npm run test:home-discovery-browser', 'npm run test:footer-social-browser', 'npm run test:spatial-puzzles-browser',
     'node scripts/playwright-content-test.mjs', 'npm run test:engine-loading-browser',
     'npm run test:arcade-fullscreen-browser',
+    'npm run test:solitaire-layout-browser',
   ],
   advertising: [
     'npm run test:ad-cls-browser',

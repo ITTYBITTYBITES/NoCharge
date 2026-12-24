@@ -127,7 +127,7 @@
   "tool.storage.limits": "The scan cannot see other origins, browser profiles, private sessions, cookies, IndexedDB, or data on another device. Use your browser's site-data controls to remove data; this tool has no delete action.",
   "home.featured.eyebrow": "Selected by NoCharge",
   "home.featured.title": "Featured on NoCharge",
-  "home.featured.description": "Three local browser experiences to explore. Editorial selections, not paid advertising.",
+  "home.featured.description": "One local browser experience to explore. An editorial selection, not paid advertising.",
   "home.featured.pick": "Featured experience",
   "home.featured.open": "Explore experience",
   "home.recent.eyebrow": "Recently played",

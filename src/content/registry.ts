@@ -2,6 +2,8 @@ import { gameNightKit } from './gameNightKit';
 import { categoryLabel, tagLabel, uniqueLabels } from './discoveryTaxonomy';
 import { batchOneArcadeEntries } from './arcade-batch-one';
 import { isPaperActivity } from './paperActivities';
+import { readSudokuDifficulty } from '../lib/printableDifficulty';
+import { PRINTABLE_DIFFICULTIES, PRINTABLE_LAYOUT_VARIANTS } from './schemas';
 import { plannedPrintableLeaves } from './printableTaxonomy';
 import { resellerGuides } from './reseller-guides';
 import { barnRoadGuide } from './barn-road-guide';
@@ -1203,8 +1205,17 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
         if (puzzleIssue) issue('invalid-content', puzzleIssue);
       }
       if (printable.sheetData) {
-        const { prompts, grid, answers, passage, example, responseLines, vocabulary, clockModel, fractionModel, logicGroups, activity } = printable.sheetData;
+        const { prompts, grid, answers, passage, example, responseLines, vocabulary, clockModel, fractionModel, logicGroups, activity, layout, difficulty } = printable.sheetData;
         if (activity !== undefined && !isPaperActivity(activity)) issue('invalid-content', 'invalid authored paper activity layout.');
+        if (layout !== undefined && !PRINTABLE_LAYOUT_VARIANTS.includes(layout)) issue('invalid-content', 'authored sheet layouts must name a registered layout variant.');
+        if (difficulty !== undefined) {
+          if (!PRINTABLE_DIFFICULTIES.includes(difficulty)) issue('invalid-content', 'authored puzzle difficulty must name a registered tier.');
+          // A tier is a claim about the puzzle, so it is recomputed from the grid
+          // rather than trusted: a mislabelled sheet fails publication.
+          const reading = readSudokuDifficulty(grid);
+          if (!reading) issue('invalid-content', 'a difficulty tier requires an authored sudoku grid.');
+          else if (reading.difficulty !== difficulty) issue('invalid-content', `authored difficulty ${difficulty} does not match the grid reading ${reading.difficulty}.`);
+        }
         if (logicGroups !== undefined && (!Array.isArray(logicGroups) || logicGroups.length !== 3
           || logicGroups.some(group => !group || !nonEmptyString(group.label) || !Array.isArray(group.members)
             || ![3, 4, 5].includes(group.members.length) || group.members.length !== logicGroups[0]?.members?.length

@@ -1,7 +1,7 @@
 import { PassPlayHandoff } from './PassPlayHandoff';
 import { useRef, type PropsWithChildren, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
-import { GameFullscreenButton, useGameFullscreen } from './GameFullscreen';
+import { GameFullscreenButton, useArcadeFullscreenContext, useGameFullscreen } from './GameFullscreen';
 
 /**
  * Wraps one playable arcade stage.
@@ -17,12 +17,16 @@ export function ArcadeGameStage({
   children,
 }: PropsWithChildren<{ gameId: string; title: string; orientation?: 'portrait' | 'landscape'; passAndPlay?: boolean }>): ReactNode {
   const stageRef = useRef<HTMLDivElement>(null);
-  const fullscreen = useGameFullscreen(stageRef);
+  const scope = useArcadeFullscreenContext();
+  // Both hooks always run so the hook order stays stable. The local handle is
+  // only consulted when the stage is rendered without a surrounding scope.
+  const localFullscreen = useGameFullscreen(stageRef);
+  const fullscreen = scope ?? localFullscreen;
   const { t } = useT();
 
   return (
     <div
-      ref={stageRef}
+      ref={scope ? scope.stageRef : stageRef}
       className="arcade-game-stage"
       data-game-stage={gameId}
       data-arcade-orientation={orientation}
@@ -41,6 +45,23 @@ export function ArcadeGameStage({
       <div className="arcade-game-stage__surface" data-game-surface>
         {passAndPlay ? <PassPlayHandoff>{children}</PassPlayHandoff> : children}
       </div>
+    </div>
+  );
+}
+
+/**
+ * The single below-stage banner wrapper.
+ *
+ * Games that declare `fullscreenBanner: 'hidden'` drop the wrapper entirely while
+ * their stage is expanded, so no creative stays mounted behind a hidden box. Every
+ * other game keeps the reserved strip it has today.
+ */
+export function ArcadeInlineBanner({ hiddenInFullscreen = false, children }: PropsWithChildren<{ hiddenInFullscreen?: boolean }>): ReactNode {
+  const scope = useArcadeFullscreenContext();
+  if (hiddenInFullscreen && scope?.active) return null;
+  return (
+    <div className="arcade-inline-banner-strip" data-arcade-inline-banner-strip data-arcade-inline-banner-fullscreen={hiddenInFullscreen ? 'hidden' : 'reserved'}>
+      {children}
     </div>
   );
 }

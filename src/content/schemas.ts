@@ -135,6 +135,12 @@ export interface ArcadeItem extends CatalogEntryBase<'arcade', 'arcade'> {
   runtimeContract: ArcadeRuntimeContractVersion;
   /** Only these natural end states may request the dormant H5 adapter. */
   h5Breakpoints: readonly ArcadeBreakPoint[];
+  /**
+   * Below-stage banner policy in the expanded viewport mode. Omitted keeps the
+   * reserved strip every game has today; `hidden` unmounts the strip for that
+   * game only, leaving its normal on-page slot untouched.
+   */
+  fullscreenBanner?: 'reserved' | 'hidden';
   instructions: string;
   controls: readonly string[];
   documentation: ArcadeDocumentation;
@@ -325,6 +331,34 @@ export type PrintableSheetType =
   | 'cryptogram';
 export type PrintablePaperSize = 'letter' | 'a4';
 
+/**
+ * Authored sheet layout variants. Sheets declare a variant instead of adding a
+ * bespoke renderer branch, so a future batch (slots 21+ and post-20 runs) can
+ * reuse an existing grid or add one enum member with its CSS.
+ */
+export type PrintableLayoutVariant =
+  | 'matrix'
+  | 'timeline'
+  | 'itinerary'
+  | 'table'
+  | 'agenda'
+  | 'checklist'
+  | 'ledger'
+  | 'inventory';
+
+export const PRINTABLE_LAYOUT_VARIANTS: readonly PrintableLayoutVariant[] = [
+  'matrix', 'timeline', 'itinerary', 'table', 'agenda', 'checklist', 'ledger', 'inventory',
+];
+
+/**
+ * Difficulty tiers for authored pencil puzzles. The tier is derived from the
+ * puzzle data (see `lib/printableDifficulty.ts`), never typed in by hand, so a
+ * later batch cannot label two comparable puzzles differently.
+ */
+export type PrintableDifficulty = 'starter' | 'steady' | 'considered';
+
+export const PRINTABLE_DIFFICULTIES: readonly PrintableDifficulty[] = ['starter', 'steady', 'considered'];
+
 /** A published, local HTML/SVG sheet with no server-side generation or storage. */
 export interface PrintableItem extends CatalogEntryBase<'printables', 'printable'> {
   /** Stable primary topic ID, independent of collection labels and canonical URLs. */
@@ -333,6 +367,10 @@ export interface PrintableItem extends CatalogEntryBase<'printables', 'printable
   sheetData?: {
     activity?: PaperActivity;
     prompts: readonly string[];
+    /** Optional shared layout variant for the authored activity grid. */
+    layout?: PrintableLayoutVariant;
+    /** Data-derived tier label for pencil puzzles; verified against the grid. */
+    difficulty?: PrintableDifficulty;
     passage?: string;
     example?: string;
     vocabulary?: readonly { term: string; definition: string }[];

@@ -127,7 +127,7 @@
   "tool.storage.limits": "이 스캔은 다른 사이트, 브라우저 프로필, 비공개 세션, 쿠키, IndexedDB 또는 다른 기기의 데이터를 볼 수 없습니다. 데이터를 삭제하려면 브라우저의 사이트 데이터 설정을 사용하세요. 이 도구에는 삭제 기능이 없습니다.",
   "home.featured.eyebrow": "NoCharge 선정",
   "home.featured.title": "NoCharge 추천",
-  "home.featured.description": "브라우저에서 실행되는 세 가지 로컬 체험을 살펴보세요. 유료 광고가 아닌 편집 추천입니다.",
+  "home.featured.description": "브라우저에서 실행되는 로컬 체험 한 가지를 살펴보세요. 유료 광고가 아닌 편집 추천입니다.",
   "home.featured.pick": "추천 체험",
   "home.featured.open": "체험 살펴보기",
   "home.recent.eyebrow": "최근 플레이",

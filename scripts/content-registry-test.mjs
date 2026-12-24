@@ -40,7 +40,7 @@ function graphNodes(structuredData, type) {
 
 try {
   await vite.ssrLoadModule('/src/content/registry.test.ts');
-  const [site, registry, search, assetRegistry, app, setupContent, articlesContent] = await Promise.all([
+  const [site, registry, search, assetRegistry, app, setupContent, articlesContent, homeDiscovery] = await Promise.all([
     vite.ssrLoadModule('/src/site.ts'),
     vite.ssrLoadModule('/src/content/registry.ts'),
     vite.ssrLoadModule('/src/search/index.ts'),
@@ -48,6 +48,7 @@ try {
     vite.ssrLoadModule('/src/App.tsx'),
     vite.ssrLoadModule('/src/content/setupContent.ts'),
     vite.ssrLoadModule('/src/content/articleContent.ts'),
+    vite.ssrLoadModule('/src/content/homeDiscovery.ts'),
   ]);
 
   const redirectPlan = JSON.parse(await readFile(path.join(root, 'scripts', 'fixtures', 'content-audit', 'redirect-plan.json'), 'utf8'));
@@ -952,9 +953,20 @@ try {
   assert.deepEqual(website.sameAs, ['https://www.facebook.com/nochargenet/'], 'WebSite sameAs contains the verified NoCharge Facebook Page');
   assert.equal(website.publisher['@id'], organization['@id'], 'WebSite publisher is linked to the NoCharge organization entity');
   assert.ok(homeHtml.includes('Free browser games, local-first tools, practical guides, printables, and app showcases.'), 'homepage visibly explains the NoCharge entity and its scope');
+  // The homepage display withdrew two Experience cards. Those records stay
+  // published and reachable from the Experiences directory the homepage links,
+  // and nothing else on `/` may link to their detail routes.
+  const homeExperienceExclusions = new Set(homeDiscovery.HOME_EXPERIENCE_CARD_EXCLUSIONS);
+  assert.ok(homeExperienceExclusions.size > 0, 'the homepage keeps an explicit withdrawn-card list');
   for (const exp of registry.getPublishedBySection('experiences')) {
+    if (homeExperienceExclusions.has(exp.slug)) {
+      assert.equal(exp.status, 'published', `${exp.slug} stays published while its card is withdrawn`);
+      assert.ok(!homeHtml.includes(`href="/experiences/${exp.slug}/"`), `${exp.slug} card is not rendered on the homepage`);
+      continue;
+    }
     assert.ok(homeHtml.includes(`href="/experiences/${exp.slug}/"`), `homepage links directly to experience ${exp.slug}`);
   }
+  assert.ok(homeHtml.includes('href="/experiences/"'), 'the homepage still links the Experiences directory that lists every published release');
 
   for (const sectionId of ['experiences', 'tools', 'guides', 'printables']) {
     const section = registry.CONTENT_SECTIONS.find((candidate) => candidate.id === sectionId);

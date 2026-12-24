@@ -127,7 +127,7 @@
   "tool.storage.limits": "A busca não vê outras origens, perfis do navegador, sessões privadas, cookies, IndexedDB ou dados em outro dispositivo. Use os controles de dados do site do navegador para remover dados; esta ferramenta não tem ação de exclusão.",
   "home.featured.eyebrow": "Selecionados pelo NoCharge",
   "home.featured.title": "Destaques do NoCharge",
-  "home.featured.description": "Três experiências locais para explorar no navegador. Escolhas editoriais, não publicidade paga.",
+  "home.featured.description": "Uma experiência local para explorar no navegador. Uma escolha editorial, não publicidade paga.",
   "home.featured.pick": "Experiência em destaque",
   "home.featured.open": "Explorar experiência",
   "home.recent.eyebrow": "Jogados recentemente",

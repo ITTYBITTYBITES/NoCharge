@@ -32,6 +32,8 @@ type Phase4cEditorialSpec = {
   tipTwo: string;
   tipThree: string;
   relatedIntro: string;
+  /** Omitted keeps the reserved fullscreen banner strip described in the schema. */
+  fullscreenBanner?: 'reserved' | 'hidden';
 };
 
 function makeDocumentation(spec: Phase4cEditorialSpec): ArcadeItem['documentation'] {
@@ -99,6 +101,7 @@ function makeEntry(spec: Phase4cEditorialSpec): ArcadeItem {
     moduleLoader: PHASE4C_LOADERS[spec.component]!,
     runtimeContract: 'nocharge-arcade-v1',
     h5Breakpoints: ['game-over'],
+    ...(spec.fullscreenBanner ? { fullscreenBanner: spec.fullscreenBanner } : {}),
     relatedSlugs: spec.relatedSlugs,
     instructions: spec.instructions,
     controls: spec.controls,
@@ -289,6 +292,9 @@ export const phase4cArcadeEntries: readonly ArcadeItem[] = [
     tipTwo: 'A King is the only card that can fill an empty tableau column, so consider whether a vacant column will provide a useful destination before moving its current stack.',
     tipThree: 'The draw-one and draw-three modes reveal cards differently, but neither changes suit or rank rules. Read the waste card name before moving it, since only its top card is available.',
     relatedIntro: 'Solitaire Comparator describes related solitaire layouts, Focus Order Demo covers keyboard-accessible interaction, and the local-first guide explains why this deterministic deal needs no card service.',
+    // Solitaire reads the whole viewport: the expanded stage drops the bottom
+    // banner strip, while the normal on-page gameplay slot is unchanged.
+    fullscreenBanner: 'hidden',
   }),
   makeEntry({
     id: 'arcade-memory-match', slug: 'memory-match', title: 'Memory Match', moduleId: 'memory-match', component: 'MemoryMatch',

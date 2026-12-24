@@ -123,10 +123,26 @@ try {
   const {emptyCategoryPrintables}=await vite.ssrLoadModule('/src/content/empty-category-printables.ts');
   const {getAvailablePrintableTopics,getPublishedPrintableTopics}=await vite.ssrLoadModule('/src/content/printableTopics.ts');
   const {validateContentRegistry}=await vite.ssrLoadModule('/src/content/registry.ts');
+  const {PRINTABLE_LAYOUT_VARIANTS}=await vite.ssrLoadModule('/src/content/schemas.ts');
   assert.ok(records.length>0,'the empty-category batch contains published worksheet records');
   assert.equal(emptyCategoryPrintables.length,records.length,'every authored record is registered');
   assert.equal(new Set(records.map(r=>r.slug)).size,records.length,'authored worksheet slugs are unique');
   assert.equal(new Set(records.map(r=>r.summary)).size,records.length,'authored worksheet summaries are unique');
+  // Daily planners (O01) and event planners (O09): one authored method, one
+  // layout variant and one grid per sheet, with no shared boilerplate lead and
+  // no prompt that merely restates the instruction block.
+  const planners=records.filter(r=>r.leafId==='O01'||r.leafId==='O09');
+  assert.equal(planners.length,40,'the planner leaves carry forty authored sheets');
+  assert.equal(new Set(planners.map(r=>r.instructions)).size,40,'no two planner sheets share an instruction block');
+  assert.ok(planners.every(r=>!/use pencil so this sheet can change/iu.test(r.instructions)),'the shared pencil lead is gone');
+  assert.ok(planners.every(r=>r.prompts.length===2&&r.prompts.every(p=>!r.instructions.includes(p))),'planner prompts add a step instead of restating the instructions');
+  assert.ok(planners.every(r=>r.layout&&PRINTABLE_LAYOUT_VARIANTS.includes(r.layout)),'every planner sheet declares a registered layout variant');
+  assert.ok(new Set(planners.map(r=>r.layout)).size>=4,'the planner leaves spread across several layout variants');
+  assert.equal(new Set(planners.map(r=>JSON.stringify(r.activity.sections))).size,40,'no two planner sheets render the same grid');
+  assert.ok(planners.every(r=>r.activity.type==='form'&&r.activity.sections.length>=2),'every planner sheet keeps at least two authored grids');
+  assert.ok(planners.every(r=>r.activity.sections.every(s=>s.columns.length>=2&&s.rows>=1&&(!s.labels||s.labels.length===s.rows))),'planner grids keep label columns aligned with their rows');
+  const columnSets=planners.flatMap(r=>r.activity.sections.map(s=>s.columns.join('|')));
+  assert.ok(new Set(columnSets).size>=30,'planner grids use job-specific columns rather than one shared set');
   const recordLeafIds=new Set(records.map(r=>r.leafId));
   assert.ok(recordLeafIds.size>0,'authored worksheets cover planned topic leaves');
   const expandedLeafCounts={O01:20,O09:20};
@@ -138,6 +154,7 @@ for(const id of recordLeafIds)assert.equal(records.filter(r=>r.leafId===id).leng
     assert.ok(category.activities.some(a=>a.slug===r.slug&&a.status==='implemented'));
     const entry=emptyCategoryPrintables.find(e=>e.slug===r.slug);assert.equal(entry.answerKeyAvailable,Boolean(r.answers?.length));
     assert.deepEqual(entry.sheetData.activity,r.activity);assert.deepEqual(entry.sheetData.prompts,r.prompts);
+    assert.equal(entry.sheetData.layout,r.layout,'the authored layout variant reaches the registered sheet');
     const html=readFileSync(`dist/printables/${r.slug}/index.html`,'utf8');assert.ok(html.includes(`https://nocharge.net/printables/${r.slug}/`));
     assert.ok(html.includes('printable-worksheet'));if(r.answers)assert.ok(html.includes('hidden="" class="printable-answer-key"'));
     if(r.activity){const invalid={...entry,sheetData:{...entry.sheetData,activity:{type:'not-a-layout'}}};assert.ok(validateContentRegistry([invalid]).some(i=>i.message.includes('paper activity')));}

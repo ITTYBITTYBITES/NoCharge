@@ -346,6 +346,17 @@
 .printable-sheet__header h2 { margin: 0; color: var(--printable-ink); font-size: clamp(22px, 4vw, 31px); line-height: 1.12; letter-spacing: -.035em; }
 .printable-sheet__directions { max-width: 640px; margin: 0; color: var(--printable-ink); font-size: 12px; line-height: 1.65; }
 .printable-sheet__paper-label { margin: 1px 0 0; color: var(--printable-muted); font-size: 9px; font-weight: 700; }
+/* Data-derived difficulty tier for pencils puzzles: a fixed one-line reservation
+   so the printed header keeps the same height whichever tier the grid reads. */
+.printable-sheet__difficulty { min-height: 16px; margin: 2px 0 0; color: var(--printable-muted); font-size: 9px; font-weight: 700; letter-spacing: .02em; }
+.printable-sheet__difficulty strong { font-weight: 800; }
+/* Authored layout variants share one table renderer; the variant only adjusts
+   the row-label column, so a future batch can reuse it without a new branch. */
+.printable-paper-activity[data-sheet-layout="timeline"] .paper-table tbody th,
+.printable-paper-activity[data-sheet-layout="itinerary"] .paper-table tbody th,
+.printable-paper-activity[data-sheet-layout="ledger"] .paper-table tbody th { width: 24%; font-variant-numeric: tabular-nums; }
+.printable-paper-activity[data-sheet-layout="checklist"] .paper-table tbody th,
+.printable-paper-activity[data-sheet-layout="inventory"] .paper-table tbody th { width: 30%; }
 .printable-activity { display: grid; align-content: start; gap: 11px; }
 .printable-activity h3,
 .printable-answer-key h3 { margin: 0; color: var(--printable-ink); font-size: 16px; line-height: 1.3; }
