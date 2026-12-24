@@ -157,10 +157,17 @@ try {
     page.on('pageerror', (error) => errors.push({ route, message: error.message }));
     await page.goto(`${origin}${route}`);
     const stage = page.locator('.arcade-game-stage');
+    // Let the slot resolve its creative first: the fullscreen rule hides a strip
+    // whose slot has no unit yet, and a hidden slot cannot be measured.
+    await page.locator('.arcade-inline-banner-strip .ad-slot[data-ad-unit]').waitFor();
     await stage.locator('[data-game-fullscreen-toggle]').click();
     await page.waitForFunction(() => document.documentElement.dataset.gameFullscreen === 'fallback');
-    assert.equal(await page.locator('.arcade-inline-banner-strip').count(), 1, `${route}: the fullscreen banner strip is untouched`);
-    await page.locator('.arcade-inline-banner-strip .ad-slot[data-ad-slot="arcade-gameplay-leaderboard"]').waitFor();
+    const strip = page.locator('.arcade-inline-banner-strip');
+    assert.equal(await strip.count(), 1, `${route}: the fullscreen banner strip is untouched`);
+    await strip.locator('.ad-slot[data-ad-slot="arcade-gameplay-leaderboard"]').waitFor({ state: 'attached' });
+    const stripBox = await box(strip, `${route} fullscreen strip`);
+    assert.ok(stripBox.height > 0 && stripBox.y + stripBox.height <= viewport.height + 1,
+      `${route}: the fullscreen banner strip keeps its reserved height`);
     groups += 1;
     await context.close();
   }
