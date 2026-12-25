@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 494,
+    "publishedDetailRoutes": 506,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
       "guides": 15,
-      "printables": 417
+      "printables": 429
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -469,10 +469,22 @@
       "round-robin-schedules-four-participant-single-round-robin",
       "dice-games-roll-and-add-target-race",
       "dice-games-roll-and-subtract-countdown",
+      "dice-games-choose-one-of-two-dice-totals",
+      "dice-games-build-a-three-digit-number",
+      "dice-games-place-digits-for-a-high-total",
+      "dice-games-place-digits-for-a-low-total",
+      "dice-games-reach-an-exact-target-cooperatively",
+      "dice-games-collect-different-totals-game",
       "cooperative-paper-games-shared-route-building-challenge",
       "cooperative-paper-games-team-symbol-code-explanation",
       "game-design-templates-one-page-game-concept-brief",
       "game-design-templates-player-goal-and-end-condition-map",
+      "game-design-templates-turn-sequence-flowchart",
+      "game-design-templates-component-inventory-planner",
+      "game-design-templates-original-card-layout-workshop",
+      "game-design-templates-original-tile-set-planner",
+      "game-design-templates-simple-movement-board-planner",
+      "game-design-templates-scoring-system-comparison",
       "snowflake-4x4-sudoku",
       "gingerbread-4x4-sudoku",
       "ornament-4x4-sudoku",
@@ -523,9 +535,9 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 871,
-    "baseLocaleCanonicalSitemapUrls": 845,
-    "canonicalSitemapUrls": 894,
+    "prerenderedPages": 883,
+    "baseLocaleCanonicalSitemapUrls": 857,
+    "canonicalSitemapUrls": 906,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 289,
     "quietSetupAmazonSearchUrls": 111,

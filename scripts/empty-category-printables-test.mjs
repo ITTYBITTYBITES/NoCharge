@@ -145,7 +145,7 @@ try {
   assert.ok(new Set(columnSets).size>=30,'planner grids use job-specific columns rather than one shared set');
   const recordLeafIds=new Set(records.map(r=>r.leafId));
   assert.ok(recordLeafIds.size>0,'authored worksheets cover planned topic leaves');
-  const expandedLeafCounts={O01:20,O09:20};
+  const expandedLeafCounts={O01:20,O09:20,T08:8,T10:8};
 for(const id of recordLeafIds)assert.equal(records.filter(r=>r.leafId===id).length,expandedLeafCounts[id]??2,`${id} has its planned starter activities (daily and event planners carry the full 20-slot run)`);
   assert.equal(getAvailablePrintableTopics().length,plan.categories.length,'every planned leaf is available as a printable topic');
   assert.equal(getPublishedPrintableTopics().length,plan.categories.length,'every planned leaf has a published printable topic');

@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 354 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 366 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -11907,7 +11907,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-03 — Dice & Roll-and-Write Games: Choose one of two dice totals
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-choose-one-of-two-dice-totals/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Choose one of two dice totals
@@ -11917,7 +11917,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-04 — Dice & Roll-and-Write Games: Build a three-digit number
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-build-a-three-digit-number/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Build a three-digit number
@@ -11927,7 +11927,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-05 — Dice & Roll-and-Write Games: Place digits for a high total
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-place-digits-for-a-high-total/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Place digits for a high total
@@ -11937,7 +11937,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-06 — Dice & Roll-and-Write Games: Place digits for a low total
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-place-digits-for-a-low-total/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Place digits for a low total
@@ -11947,7 +11947,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-07 — Dice & Roll-and-Write Games: Reach an exact target cooperatively
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-reach-an-exact-target-cooperatively/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Reach an exact target cooperatively
@@ -11957,7 +11957,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-08 — Dice & Roll-and-Write Games: Collect different totals game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-collect-different-totals-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Collect different totals game
@@ -12319,7 +12319,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-03 — Make Your Own Tabletop Games: Turn sequence flowchart
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-turn-sequence-flowchart/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Turn sequence flowchart
@@ -12329,7 +12329,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-04 — Make Your Own Tabletop Games: Component inventory planner
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-component-inventory-planner/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Component inventory planner
@@ -12339,7 +12339,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-05 — Make Your Own Tabletop Games: Original card layout workshop
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-original-card-layout-workshop/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Original card layout workshop
@@ -12349,7 +12349,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-06 — Make Your Own Tabletop Games: Original tile set planner
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-original-tile-set-planner/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Original tile set planner
@@ -12359,7 +12359,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-07 — Make Your Own Tabletop Games: Simple movement board planner
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-simple-movement-board-planner/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Simple movement board planner
@@ -12369,7 +12369,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-08 — Make Your Own Tabletop Games: Scoring system comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-scoring-system-comparison/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Scoring system comparison
