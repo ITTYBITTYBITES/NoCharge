@@ -11,7 +11,7 @@ import { createServer } from 'vite';
  */
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true }, logLevel: 'error' });
 try {
-  const { readLandscapePreference, requestLandscapeLock, releaseLandscapeLock, resetLandscapeLock, LANDSCAPE_PREFERENCE_KEY } = await vite.ssrLoadModule('/src/lib/landscapeLock.ts');
+  const { readLandscapePreference, requestLandscapeLock, requestOrientationLock, releaseLandscapeLock, resetLandscapeLock, LANDSCAPE_PREFERENCE_KEY } = await vite.ssrLoadModule('/src/lib/landscapeLock.ts');
 
   // --- Preference + lock contract -------------------------------------------
   assert.equal(LANDSCAPE_PREFERENCE_KEY, 'shattered_foil_landscape_lock', 'the stored preference key matches the ported controller');
@@ -45,6 +45,15 @@ try {
   withStorage('false');
   assert.equal(await requestLandscapeLock({ screenTarget: orientationScreen }), 'declined', 'a stored opt-out is honoured');
   delete globalThis.localStorage;
+
+  // The explicit gesture-initiated toggle ignores the stored preference and
+  // can ask for either direction; it never throws either.
+  withStorage('false');
+  assert.equal(await requestOrientationLock('portrait', { screenTarget: orientationScreen }), 'locked', 'an explicit portrait request is attempted despite a landscape opt-out');
+  assert.equal(await requestOrientationLock('landscape', { screenTarget: orientationScreen }), 'locked', 'an explicit landscape request is attempted despite a landscape opt-out');
+  delete globalThis.localStorage;
+  assert.equal(await requestOrientationLock('portrait', { screenTarget: { screen: {} } }), 'unsupported', 'a platform without the API reports unsupported');
+  assert.equal(await requestOrientationLock('portrait', { screenTarget: { screen: { orientation: { lock: async () => { throw new Error('NotSupportedError'); } } } } }), 'failed', 'a rejected explicit lock is swallowed');
 
   // --- Declared policy --------------------------------------------------------
   // The interactive Experience routes are client-rendered shells (the stage only
@@ -110,9 +119,24 @@ try {
   // the traps synchronously inside the render commit.
   const effectCleanup = stageSource.slice(stageSource.indexOf("window.removeEventListener('keydown'"));
   assert.ok(effectCleanup.includes('releaseViewportTraps()'), 'stage unmount releases the traps before the rest of the site renders');
-  // An obvious, non-technical recovery control lives in the stage toolbar.
-  assert.ok(stageSource.includes("t('experience.stage.portrait')"), 'the stage toolbar offers a Portrait recovery action while immersive');
-  assert.ok(stageSource.includes("rotateToPortrait"), 'the Portrait action requests portrait, falling back to unlock');
+  // An obvious, non-technical orientation control lives in the stage toolbar:
+  // its label switches Landscape/Portrait cleanly and its pressed state shows
+  // when landscape is engaged.
+  assert.ok(stageSource.includes("'experience.stage.landscape'"), 'the stage toolbar offers a Landscape action as well as Portrait');
+  assert.ok(stageSource.includes('toggleOrientation'), 'the orientation action requests the direction the visitor asked for');
+  assert.ok(stageSource.includes("requestOrientationLock(target)"), 'the toggle asks for the explicit target direction');
+  assert.ok(/experience-stage__orientation" aria-pressed=\{orientation === 'landscape'\}/u.test(stageSource), 'the toggle publishes an active state while landscape is engaged');
+  // Tapping in any state must never feel like a no-op: on rejection it runs
+  // the guarded unlock() fallback and surfaces a status line.
+  assert.ok(stageSource.includes("t('experience.stage.orientationFallback')"), 'a rejected orientation request surfaces a visible fallback status');
+  assert.ok(/if \(outcome !== 'locked'\) \{\s*try \{ screen\.orientation\?\.unlock\?\.\(\)/u.test(stageSource), 'a rejected orientation request falls back to a guarded unlock');
+  // Asking for landscape must not require discovering fullscreen first: on
+  // Android the toggle enters fullscreen inside the same gesture and retries.
+  assert.ok(stageSource.includes('requestFullscreen()'), 'the toggle can enter fullscreen itself rather than making visitors guess');
+  assert.ok(/outcome !== 'locked' && target === 'landscape'/u.test(stageSource), 'the fullscreen-first retry only applies to a rejected landscape request');
+  // Exit full screen is a trap-release path, not just a fullscreen toggle.
+  const constToggleFullscreen = stageSource.slice(stageSource.indexOf('const toggleFullscreen'));
+  assert.ok(constToggleFullscreen.includes('releaseViewportTraps()'), 'Exit full screen releases orientation and fullscreen together');
 
   // Landscape fullscreen (immersive) rail side: right-handed default,
   // left-handed mirror. Portrait rules are untouched.

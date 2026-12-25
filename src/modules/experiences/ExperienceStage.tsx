@@ -1,8 +1,22 @@
 import { AdSlot } from '../../components/AdSlot';
 import { useCallback, useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
-import { releaseLandscapeLock, requestLandscapeLock } from '../../lib/landscapeLock';
+import { releaseLandscapeLock, requestLandscapeLock, requestOrientationLock } from '../../lib/landscapeLock';
 import './experienceStage.css';
+
+/** Best-effort read of the device's current orientation; defaults to portrait. */
+function detectOrientation(): 'portrait' | 'landscape' {
+  try {
+    const type = typeof screen !== 'undefined' ? screen.orientation?.type : undefined;
+    if (type) return type.startsWith('landscape') ? 'landscape' : 'portrait';
+  } catch { /* best effort */ }
+  try {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      return window.matchMedia('(orientation: landscape)').matches ? 'landscape' : 'portrait';
+    }
+  } catch { /* best effort */ }
+  return 'portrait';
+}
 
 export interface ExperienceStageProps {
   title: string;
@@ -34,7 +48,9 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
   const [help, setHelp] = useState(false);
   const helpRef = useRef(false); helpRef.current = help;
   const [notice, setNotice] = useState(false);
+  const [orientationNotice, setOrientationNotice] = useState(false);
   const [supported, setSupported] = useState(false);
+  const [orientation, setOrientation] = useState<'portrait' | 'landscape'>(() => detectOrientation());
   /**
    * Every exit path runs this: the orientation lock releases synchronously
    * first (the stuck-sideways state is the dangerous one), then the native
@@ -89,9 +105,22 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
       window.removeEventListener('popstate', onPopState, true);
     };
   }, [active, releaseViewportTraps]);
+  // Keep the toolbar toggle honest about the real device orientation.
+  useEffect(() => {
+    if (!active) return undefined;
+    const sync = () => setOrientation(detectOrientation());
+    sync();
+    const orientationApi = typeof screen !== 'undefined' ? screen.orientation : undefined;
+    orientationApi?.addEventListener?.('change', sync);
+    window.addEventListener('orientationchange', sync);
+    return () => {
+      orientationApi?.removeEventListener?.('change', sync);
+      window.removeEventListener('orientationchange', sync);
+    };
+  }, [active]);
   useEffect(() => {
     if (!active || !landscapeLock) return undefined;
-    const attempt = () => { void requestLandscapeLock(); };
+    const attempt = () => { if (document.fullscreenElement === stage.current) void requestLandscapeLock(); };
     attempt();
     document.addEventListener('fullscreenchange', attempt);
     return () => {
@@ -181,18 +210,52 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
       host?.style.removeProperty('--experience-viewport-height');
     };
   }, [active]);
-  // Rotate action: ask the platform for portrait (Android honours this in
-  // fullscreen); where it is unsupported or rejected, release the landscape
-  // lock so the device can rotate freely. Never traps the visitor.
-  const rotateToPortrait = useCallback(async () => {
-    try {
-      const orientation = screen.orientation as (ScreenOrientation & { lock?: (orientation: string) => Promise<void> }) | undefined;
-      await orientation?.lock?.('portrait');
-    } catch {
-      try { screen.orientation?.unlock?.(); } catch { /* best effort */ }
+  // Orientation toggle: switches the stage between landscape and portrait.
+  // Android only honours orientation locks in fullscreen, so asking for
+  // landscape enters fullscreen first when supported — the visitor never has
+  // to guess through a separate button. Any failure (no API, a rejected lock,
+  // a rejected fullscreen request) runs the safe fallback — a guarded
+  // unlock() — plus a visible status, never a silent no-op. The stage stays
+  // open either way; the Exit control remains the way out.
+  const toggleOrientation = useCallback(async () => {
+    const target = orientation === 'landscape' ? 'portrait' : 'landscape';
+    setOrientationNotice(false);
+    let outcome = await requestOrientationLock(target);
+    if (outcome !== 'locked' && target === 'landscape' && supported && document.fullscreenElement !== stage.current) {
+      // Entering fullscreen inside the same gesture is what makes the lock
+      // legal on Android — no separate button to discover.
+      try {
+        await stage.current?.requestFullscreen();
+        setNotice(false);
+        outcome = await requestOrientationLock('landscape');
+      } catch { /* fall through to the safe fallback below */ }
     }
+    if (outcome !== 'locked') {
+      try { screen.orientation?.unlock?.(); } catch { /* best effort */ }
+      try { releaseLandscapeLock(); } catch { /* best effort */ }
+      setOrientationNotice(true);
+    } else {
+      setNotice(false);
+    }
+    setOrientation(detectOrientation());
     window.dispatchEvent(new Event('resize'));
-  }, []);
+  }, [orientation, supported]);
+  // Full screen / Exit full screen. Exiting is a trap-release path: it runs
+  // the shared helper so the orientation lock and native fullscreen both go,
+  // never fullscreen alone. Entering only asks for fullscreen.
+  const toggleFullscreen = useCallback(async () => {
+    if (document.fullscreenElement === stage.current) {
+      const released = await releaseViewportTraps();
+      setNotice(!released);
+      setOrientationNotice(false);
+      window.dispatchEvent(new Event('resize'));
+      return;
+    }
+    try {
+      await stage.current?.requestFullscreen();
+      setNotice(false);
+    } catch { setNotice(true); }
+  }, [releaseViewportTraps]);
   // One-tap exit from immersive (and landscape/fullscreen) mode. Both
   // platform calls are best-effort — iOS Safari has no orientation lock and
   // desktop can reject the request — and neither may trap the visitor:
@@ -200,6 +263,7 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
   const leave = async () => {
     const released = await releaseViewportTraps();
     if (!released) setNotice(true);
+    setOrientationNotice(false);
     setHelp(false); setActive(false);
   };
   // `active` is the expanded, viewport-owning state — the Experience equivalent
@@ -209,20 +273,15 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
     <div className="experience-stage__toolbar">
       <strong>{title}</strong>
       <div className="experience-stage__actions">
-        {!active ? <button ref={enter} aria-pressed={false} type="button" className="button experience-stage__play-cta" onClick={() => { setNotice(false); setActive(true); }}>{t('experience.stage.enter')}</button>
+        {!active ? <button ref={enter} aria-pressed={false} type="button" className="button experience-stage__play-cta" onClick={() => { setNotice(false); setOrientationNotice(false); setActive(true); }}>{t('experience.stage.enter')}</button>
           : <button ref={exit} aria-pressed={true} type="button" className="button button--secondary" onClick={() => void leave()}>{t('experience.stage.exit')}</button>}
-        {active && <button type="button" className="button button--secondary" title={t('experience.stage.portrait')} onClick={() => void rotateToPortrait()}><span aria-hidden="true">📱 </span>{t('experience.stage.portrait')}</button>}
-        {active && supported && <button type="button" className="button button--secondary" aria-pressed={native} onClick={async () => {
-          try {
-            if (document.fullscreenElement === stage.current) await document.exitFullscreen();
-            else await stage.current?.requestFullscreen();
-            setNotice(false);
-          } catch { setNotice(true); }
-        }}>{t(native ? 'arcade.fullscreen.exit' : 'arcade.fullscreen.enter')}</button>}
+        {active && <button type="button" className="button button--secondary experience-stage__orientation" aria-pressed={orientation === 'landscape'} title={t(orientation === 'landscape' ? 'experience.stage.portraitTitle' : 'experience.stage.landscapeTitle')} onClick={() => void toggleOrientation()}><span aria-hidden="true">📱 </span>{t(orientation === 'landscape' ? 'experience.stage.portrait' : 'experience.stage.landscape')}</button>}
+        {active && supported && <button type="button" className="button button--secondary" aria-pressed={native} onClick={() => void toggleFullscreen()}>{t(native ? 'arcade.fullscreen.exit' : 'arcade.fullscreen.enter')}</button>}
         <button ref={helpButton} type="button" className="button button--secondary" aria-expanded={help} onClick={() => setHelp(value => !value)}>{t('experience.stage.help')}</button>
       </div>
     </div>
     {notice && <p className="experience-stage__notice" role="status">{t('experience.stage.unavailable')}</p>}
+    {orientationNotice && <p className="experience-stage__notice" role="status">{t('experience.stage.orientationFallback')}</p>}
     {help && <div className="experience-stage__help" role="region" aria-label={t('experience.stage.help')}>
       <p>{t('experience.stage.instructions')}</p>
       <button className="button button--secondary" type="button" onClick={() => { setHelp(false); helpButton.current?.focus(); }}>{t('experience.stage.closeHelp')}</button>
