@@ -129,6 +129,11 @@ try {
     await page.getByRole('button', { name: 'Auto-finish', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('.module-live-status')?.textContent?.includes('Auto-finish'));
     assert.match(await waste.getAttribute('aria-label'), /^Waste empty/u, `${viewport.label}: a refused auto-finish changes nothing`);
+    // Leave the stock at 23 again so the fullscreen section below still observes
+    // its second draw land on 22, exactly as it did before these controls existed.
+    await stock.click();
+    await page.waitForFunction(() => document.querySelector('[data-card-rail-slot="stock"]')?.textContent?.includes('Stock · 23'));
+    assert.match(await scoreline.innerText(), /1 stock draws/u, `${viewport.label}: the fresh deal draws from its own stock`);
 
     // --- Fullscreen keeps the normal slot but not the expanded one --------
     const stage = page.locator('.arcade-game-stage');
