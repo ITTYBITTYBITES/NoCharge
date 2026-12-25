@@ -253,6 +253,49 @@ try {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
   await writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
   console.log(`  generated sitemap.xml (${allSitemapPaths.length} indexable URL${allSitemapPaths.length === 1 ? '' : 's'})`);
+
+  // Video sitemap: one <url> for the theater page, one <video:video> per verified
+  // short. It is generated from the same hand-checked list as the page, so an
+  // unverified episode can never reach the sitemap on its own. Only the fields
+  // the repository can prove are emitted: local poster, title, synopsis and the
+  // privacy-preserving nocookie player.
+  const { theaterSeries } = await vite.ssrLoadModule('/src/content/coosJointTheater.ts');
+  const theaterRoute = '/experiences/coosjoint/theater/';
+  // Convert only the ISO-8601 runtimes already verified in the source file; an
+  // unparseable value is dropped rather than guessed.
+  const isoDurationSeconds = (value) => {
+    const match = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/u.exec(String(value ?? ''));
+    if (!match) return null;
+    const seconds = Number(match[1] ?? 0) * 86_400 + Number(match[2] ?? 0) * 3_600 + Number(match[3] ?? 0) * 60 + Number(match[4] ?? 0);
+    return seconds >= 1 && seconds <= 28_800 ? seconds : null;
+  };
+  const theaterVideos = theaterSeries.flatMap((series) => series.episodes.map((episode) => {
+    const duration = isoDurationSeconds(episode.duration);
+    return [
+      '    <video:video>',
+      `      <video:thumbnail_loc>${escapeHtml(new URL(episode.posterImage, site.SITE_URL).href)}</video:thumbnail_loc>`,
+      `      <video:title>${escapeHtml(episode.title)}</video:title>`,
+      `      <video:description>${escapeHtml(episode.synopsis)}</video:description>`,
+      `      <video:player_loc>${escapeHtml(`https://www.youtube-nocookie.com/embed/${episode.youtubeVideoId}`)}</video:player_loc>`,
+      ...(duration ? [`      <video:duration>${duration}</video:duration>`] : []),
+      ...(episode.publishDate ? [`      <video:publication_date>${escapeHtml(episode.publishDate)}</video:publication_date>`] : []),
+      '    </video:video>',
+    ].join('\n');
+  }));
+  if (theaterVideos.length) {
+    const videoSitemap = [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',
+      '  <url>',
+      `    <loc>${escapeHtml(new URL(theaterRoute, site.SITE_URL).href)}</loc>`,
+      ...theaterVideos,
+      '  </url>',
+      '</urlset>',
+      '',
+    ].join('\n');
+    await writeFile(path.join(dist, 'video-sitemap.xml'), videoSitemap, 'utf8');
+    console.log(`  generated video-sitemap.xml (${theaterVideos.length} verified theater short${theaterVideos.length === 1 ? '' : 's'})`);
+  }
   for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) {
     const locDir = path.join(dist, loc);
     await mkdir(locDir, { recursive: true });

@@ -3068,6 +3068,435 @@
     }
   },
   {
+    "leafId": "T08",
+    "slotId": "T08-03",
+    "slug": "dice-games-choose-one-of-two-dice-totals",
+    "title": "Dice & Roll-and-Write Games: Choose one of two dice totals",
+    "summary": "An eight-turn two-dice game where every roll offers a sum and a difference, and only the banked number counts.",
+    "instructions": "Two players, two dice and a pencil each. Every turn, roll both dice, work out the sum and the difference (larger minus smaller), then bank exactly one of them and add it to your running total. Write the dice, both numbers and the banked number in that turn's row. A double gives a difference of 0, so a double always banks its sum. Eight turns each, and nothing is subtracted. The higher total wins; equal totals tie.",
+    "prompts": [
+      "Worked example: a 5 and a 2 give a sum of 7 and a difference of 3; banking 7 puts you at 7, banking 3 puts you at 3.",
+      "Check every row before passing the dice: dice, sum, difference, banked number and new running total must all agree."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Eight turns each",
+          "columns": [
+            "Turn",
+            "A: dice / sum / difference / banked / total",
+            "B: dice / sum / difference / banked / total"
+          ],
+          "rows": 8,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ]
+        },
+        {
+          "heading": "Compare totals",
+          "columns": [
+            "A final total",
+            "B final total",
+            "Higher total wins? / tie"
+          ],
+          "rows": 1
+        }
+      ]
+    },
+    "verification": {
+      "kind": "arithmetic-example",
+      "dice": [
+        5,
+        2
+      ],
+      "sum": 7,
+      "difference": 3,
+      "double": [
+        4,
+        4
+      ],
+      "doubleSum": 8,
+      "doubleDifference": 0,
+      "turnCount": 8,
+      "bankingRule": "bank the sum or the difference of one pair of dice per turn"
+    }
+  },
+  {
+    "leafId": "T08",
+    "slotId": "T08-04",
+    "slug": "dice-games-build-a-three-digit-number",
+    "title": "Dice & Roll-and-Write Games: Build a three-digit number",
+    "summary": "A four-round dice game that fills the hundreds, tens and ones places in roll order and scores the higher number.",
+    "instructions": "Two players, one die and a pencil each. Each round, both players roll three times: roll 1 is your hundreds digit, roll 2 the tens and roll 3 the ones, written the moment it falls, because no place is swapped. A die has no zero, so every number stays three digits. The higher number scores 1 point and equal numbers score nothing. Four rounds, then compare points; a 2-2 tie goes to the higher hundreds digit of round 4.",
+    "prompts": [
+      "Worked example: rolls 6, 1 and 4 build 614 while rolls 5, 5 and 2 build 552; 614 is the higher number because the hundreds digit 6 beats 5, so A wins the round.",
+      "Record the three rolls in the order they fell, then write the finished number beneath them before comparing."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Four rounds",
+          "columns": [
+            "Round",
+            "A: hundreds / tens / ones = number",
+            "B: hundreds / tens / ones = number",
+            "Points A / B"
+          ],
+          "rows": 4,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "heading": "Totals",
+          "columns": [
+            "A points",
+            "B points",
+            "Higher score / tie"
+          ],
+          "rows": 1
+        }
+      ]
+    },
+    "verification": {
+      "kind": "arithmetic-example",
+      "roundExample": {
+        "a": [
+          6,
+          1,
+          4
+        ],
+        "aNumber": 614,
+        "b": [
+          5,
+          5,
+          2
+        ],
+        "bNumber": 552,
+        "winner": "A"
+      },
+      "rounds": 4,
+      "largestPossible": 666,
+      "smallestPossible": 111,
+      "comparisonRule": "compare hundreds, then tens, then ones"
+    }
+  },
+  {
+    "leafId": "T08",
+    "slotId": "T08-05",
+    "slug": "dice-games-place-digits-for-a-high-total",
+    "title": "Dice & Roll-and-Write Games: Place digits for a high total",
+    "summary": "A two-round place-value game with five rolls per player and no second chances once a digit is written.",
+    "instructions": "Two players, one die and a pencil each. Each round gives five rolls. Write each digit into any empty place of your five-place column, ten-thousands down to ones; a written digit is fixed and a place left empty counts as 0. Read the finished number and compare: the higher number wins the round. Two rounds, and a 1-1 tie goes to the higher total. The largest number this sheet allows is 66,666, the smallest 11,111.",
+    "prompts": [
+      "Worked example: rolls 6, 2, 6, 1, 4 written as 66,214 beat rolls 5, 5, 5, 5, 3 written as 55,553.",
+      "Say which place you are filling and why before writing, so the choice can be checked afterwards."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Two rounds — five places",
+          "columns": [
+            "Place",
+            "Round 1 digit",
+            "Round 2 digit"
+          ],
+          "rows": 5,
+          "labels": [
+            "ten-thousands",
+            "thousands",
+            "hundreds",
+            "tens",
+            "ones"
+          ]
+        },
+        {
+          "heading": "Numbers and compare",
+          "columns": [
+            "Round",
+            "A number",
+            "B number",
+            "Higher / tie"
+          ],
+          "rows": 2,
+          "labels": [
+            "1",
+            "2"
+          ]
+        }
+      ]
+    },
+    "verification": {
+      "kind": "arithmetic-example",
+      "exampleA": {
+        "rolls": [
+          6,
+          2,
+          6,
+          1,
+          4
+        ],
+        "number": 66214
+      },
+      "exampleB": {
+        "rolls": [
+          5,
+          5,
+          5,
+          5,
+          3
+        ],
+        "number": 55553
+      },
+      "winner": "A",
+      "largestPossible": 66666,
+      "smallestPossible": 11111,
+      "rollsPerRound": 5,
+      "rounds": 2
+    }
+  },
+  {
+    "leafId": "T08",
+    "slotId": "T08-06",
+    "slug": "dice-games-place-digits-for-a-low-total",
+    "title": "Dice & Roll-and-Write Games: Place digits for a low total",
+    "summary": "The place-value game reversed: three rounds of five rolls where the smallest fixed number wins the round.",
+    "instructions": "Two players, one die and a pencil each. Each round gives five rolls. Write each digit into any empty place of your five-place column, ten-thousands down to ones; a written digit is fixed and a place left empty counts as 0. The smallest number wins the round, so a high roll belongs in the ones place. Three rounds score 1 point each, equal numbers score nothing, and a points tie goes to the smaller final number.",
+    "prompts": [
+      "Worked example: rolls 1, 4, 2, 6, 3 written as 12,463 beat rolls 6, 4, 2, 1, 3 written as 24,163.",
+      "After each round, explain under the compare row where the winning placement happened."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Three rounds — five places",
+          "columns": [
+            "Place",
+            "Round 1 digit",
+            "Round 2 digit",
+            "Round 3 digit"
+          ],
+          "rows": 5,
+          "labels": [
+            "ten-thousands",
+            "thousands",
+            "hundreds",
+            "tens",
+            "ones"
+          ]
+        },
+        {
+          "heading": "Numbers, points and compare",
+          "columns": [
+            "Round",
+            "A number",
+            "B number",
+            "Lower number wins?",
+            "Points A / B"
+          ],
+          "rows": 3,
+          "labels": [
+            "1",
+            "2",
+            "3"
+          ]
+        }
+      ]
+    },
+    "verification": {
+      "kind": "arithmetic-example",
+      "exampleA": {
+        "rolls": [
+          1,
+          4,
+          2,
+          6,
+          3
+        ],
+        "number": 12463
+      },
+      "exampleB": {
+        "rolls": [
+          6,
+          4,
+          2,
+          1,
+          3
+        ],
+        "number": 24163
+      },
+      "winner": "A",
+      "smallestPossible": 11111,
+      "largestPossible": 66666,
+      "rounds": 3,
+      "emptyPlaceValue": 0
+    }
+  },
+  {
+    "leafId": "T08",
+    "slotId": "T08-07",
+    "slug": "dice-games-reach-an-exact-target-cooperatively",
+    "title": "Dice & Roll-and-Write Games: Reach an exact target cooperatively",
+    "summary": "A team-of-two-or-more game with ten shared turns to land exactly on 40, where an overshoot forces a subtraction.",
+    "instructions": "Two or more players share one total, starting at 0, and one die. Play ten turns in rotation: roll once, then add the roll if the total stays at 40 or below, otherwise subtract it, but never below 0. Write the player label, roll, operation and shared total each turn. Landing on exactly 40 wins at once; otherwise the closest total is the team result. Everyone sees every roll, and no stakes are involved.",
+    "prompts": [
+      "Worked example: at 37 a roll of 5 would pass 40, so subtract it and continue from 32; at 38 a roll of 2 lands exactly on 40 and wins.",
+      "Talk through the choice out loud before writing, then record the rule that made the final turn possible."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Ten shared turns",
+          "columns": [
+            "Turn",
+            "Player",
+            "Roll",
+            "Add or subtract",
+            "Shared total"
+          ],
+          "rows": 10,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ]
+        },
+        {
+          "heading": "Team result",
+          "columns": [
+            "Reached 40?",
+            "Turns used",
+            "Closest shared total",
+            "One rule that helped"
+          ],
+          "rows": 1
+        }
+      ]
+    },
+    "verification": {
+      "kind": "arithmetic-example",
+      "target": 40,
+      "start": 0,
+      "turns": 10,
+      "example": {
+        "at": 37,
+        "roll": 5,
+        "operation": "subtract",
+        "result": 32
+      },
+      "winningExample": {
+        "at": 38,
+        "roll": 2,
+        "operation": "add",
+        "result": 40
+      },
+      "floor": 0
+    }
+  },
+  {
+    "leafId": "T08",
+    "slotId": "T08-08",
+    "slug": "dice-games-collect-different-totals-game",
+    "title": "Dice & Roll-and-Write Games: Collect different totals game",
+    "summary": "Three rounds of two-dice rolls where repeat totals score nothing and only newly collected sums from 2 to 12 fill the grid.",
+    "instructions": "Two players, two dice and a pencil each. A round gives five turns per player. Roll both dice and add them: if the total is new for you this round, write it in its own box; if you already collected it, cross the turn out and score nothing. Count your filled boxes at the end of each round and write the counts in the round-counts row. Three rounds, columns restart each round. Most boxes wins; a tie goes to the highest total collected in round 3.",
+    "prompts": [
+      "Worked example: collecting 7 then rolling 7 again wastes the second turn, while a later 11 opens a new box worth the same one point.",
+      "Notice aloud which totals the two dice can and cannot reach before the first roll, then check that no box outside 2 to 12 gets filled."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Collected totals 2-7",
+          "columns": [
+            "Total",
+            "Round 1",
+            "Round 2",
+            "Round 3"
+          ],
+          "rows": 6,
+          "labels": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        },
+        {
+          "heading": "Collected totals 8-12",
+          "columns": [
+            "Total",
+            "Round 1",
+            "Round 2",
+            "Round 3"
+          ],
+          "rows": 5,
+          "labels": [
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "heading": "Round counts",
+          "columns": [
+            "A collected",
+            "B collected",
+            "Repeats rolled"
+          ],
+          "rows": 1
+        }
+      ]
+    },
+    "verification": {
+      "kind": "arithmetic-example",
+      "possibleTotals": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "boxCount": 11,
+      "turnsPerRound": 5,
+      "rounds": 3,
+      "repeatScores": 0
+    }
+  },
+  {
     "leafId": "T09",
     "slotId": "T09-01",
     "slug": "cooperative-paper-games-shared-route-building-challenge",
@@ -3250,6 +3679,363 @@
             "Final state / result"
           ],
           "rows": 2
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T10",
+    "slotId": "T10-03",
+    "slug": "game-design-templates-turn-sequence-flowchart",
+    "title": "Make Your Own Tabletop Games: Turn sequence flowchart",
+    "summary": "Write the loop of one turn as ordered steps, one branch and one exception, so a first-time player can follow it alone.",
+    "instructions": "Use this sheet after a one-page concept brief exists. Write one turn as numbered steps in the order a player performs them, and name what changes on the table after each step: draw, place, roll, move, pass or score. Keep the loop to six steps or fewer, because a longer turn is usually two turns. Add one if/then branch with a visible condition and one exception, then read the sequence aloud while someone acts it out.",
+    "prompts": [
+      "Draft the loop as a chain such as draw, place, resolve, pass, then mark the step a first-time player most often skipped.",
+      "Write the branch as an if/then pair with a visible condition, such as if the deck is empty, then reshuffle and draw one."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Turn loop",
+          "columns": [
+            "Step",
+            "What the player does",
+            "What changes on the table"
+          ],
+          "rows": 6,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "heading": "One branch",
+          "columns": [
+            "If this is true",
+            "Then the player does",
+            "Otherwise"
+          ],
+          "rows": 2,
+          "labels": [
+            "branch",
+            "exception"
+          ]
+        },
+        {
+          "heading": "Read-aloud test",
+          "columns": [
+            "Reader",
+            "Step that needed a rule",
+            "Wording changed"
+          ],
+          "rows": 2,
+          "labels": [
+            "test 1",
+            "test 2"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T10",
+    "slotId": "T10-04",
+    "slug": "game-design-templates-component-inventory-planner",
+    "title": "Make Your Own Tabletop Games: Component inventory planner",
+    "summary": "Count every physical piece a print-and-play game needs, with its size, material and job in the rules.",
+    "instructions": "List what the game physically needs before designing anything else. For each component record how many, the cut size on Letter or A4, the material and the rule that names it; a token no rule refers to can be deleted. Counters work at 18 to 20 mm, and four 63 by 88 mm cards fit one Letter sheet. Add the totals at the bottom, and if the inventory needs more than four Letter sheets, cut components before adding rules.",
+    "prompts": [
+      "Start with the smallest set that lets one player take one turn, then add pieces only when a rule names them.",
+      "Total the sheet count and write the page count beside the material column, because print-and-play players decide from that number."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Component list",
+          "columns": [
+            "Component",
+            "How many",
+            "Cut size",
+            "Material"
+          ],
+          "rows": 7,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ]
+        },
+        {
+          "heading": "Rule job",
+          "columns": [
+            "Component",
+            "Rule that uses it",
+            "Keep or cut"
+          ],
+          "rows": 4,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "heading": "Print budget",
+          "columns": [
+            "Sheets needed",
+            "Duplex?",
+            "Pieces per sheet",
+            "Spare copies"
+          ],
+          "rows": 1
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T10",
+    "slotId": "T10-05",
+    "slug": "game-design-templates-original-card-layout-workshop",
+    "title": "Make Your Own Tabletop Games: Original card layout workshop",
+    "summary": "Design four original cards with a fixed text order, one readable trigger and one written edge case each.",
+    "instructions": "Design four cards, then copy the finished wording onto blank cards. Keep one reading order on every card: name, when it can be played, what it does, then the cost or limit. Front-load what a player needs mid-turn, keep the effect to one sentence of twenty words or fewer, and note the smallest legible font you would accept. Give each card one edge case, then test these four before drawing a full deck.",
+    "prompts": [
+      "Write the trigger as a condition a player can see, for example play only after a roll of 6, rather than play when it feels right.",
+      "Swap two cards with a test player and ask them to act out each trigger; if they pause, rewrite the card rather than explaining it."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Card 1 and 2",
+          "columns": [
+            "Card name",
+            "When it can be played",
+            "What it does",
+            "Cost or limit"
+          ],
+          "rows": 2,
+          "labels": [
+            "card 1",
+            "card 2"
+          ]
+        },
+        {
+          "heading": "Card 3 and 4",
+          "columns": [
+            "Card name",
+            "When it can be played",
+            "What it does",
+            "Cost or limit"
+          ],
+          "rows": 2,
+          "labels": [
+            "card 3",
+            "card 4"
+          ]
+        },
+        {
+          "heading": "Edge cases",
+          "columns": [
+            "Card",
+            "Edge case",
+            "Wording fix"
+          ],
+          "rows": 4,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T10",
+    "slotId": "T10-06",
+    "slug": "game-design-templates-original-tile-set-planner",
+    "title": "Make Your Own Tabletop Games: Original tile set planner",
+    "summary": "Plan a small tile set with a counted mix of features and one written rule for every tile type.",
+    "instructions": "Plan a tile set that one or two Letter sheets can print. For each tile type give an identifier, the features on its edges, how many copies exist and the rule for drawing or placing it. Keep the total between twelve and twenty-four copies so a solo test finishes in under twenty minutes, and check the mix: a feature on a single tile will almost never appear. Square tiles cut cleanly at 50 mm, nine to a Letter sheet.",
+    "prompts": [
+      "Count copies per feature and rewrite the set if any feature appears fewer than three times in the whole bag.",
+      "Play one solo test with the planned distribution and record which tile type you were always hoping to draw."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Tile types",
+          "columns": [
+            "Tile id",
+            "Edge features",
+            "Copies",
+            "Rule when drawn or placed"
+          ],
+          "rows": 6,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ]
+        },
+        {
+          "heading": "Distribution check",
+          "columns": [
+            "Feature",
+            "Copies in set",
+            "Enough to appear?"
+          ],
+          "rows": 4,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "heading": "Print plan",
+          "columns": [
+            "Tiles per sheet",
+            "Sheets needed",
+            "Tile size",
+            "Cut method"
+          ],
+          "rows": 1
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T10",
+    "slotId": "T10-07",
+    "slug": "game-design-templates-simple-movement-board-planner",
+    "title": "Make Your Own Tabletop Games: Simple movement board planner",
+    "summary": "Map a short board in space ranges with the event and direction change on each, then test one lap.",
+    "instructions": "Plan a board of at most thirty spaces by grouping them into ranges instead of drawing every square. For each range write the event on landing, whether movement carries on or turns back, and how an overshoot of the last space is handled. Keep the board under thirty spaces so one lap takes under two minutes with one die, and give every space a rule. Draw it once the ranges are settled, then run one lap with counters.",
+    "prompts": [
+      "Write the overshoot rule before drawing the board, for example bounce back the extra spaces, because the last few spaces decide most games.",
+      "After one lap, put a mark beside each range where a player asked what happens next; each mark is a rule to rewrite."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Space ranges",
+          "columns": [
+            "Spaces",
+            "Event on landing",
+            "Direction change",
+            "Notes"
+          ],
+          "rows": 6,
+          "labels": [
+            "1-5",
+            "6-10",
+            "11-15",
+            "16-20",
+            "21-25",
+            "26-30"
+          ]
+        },
+        {
+          "heading": "Overshoot and finish",
+          "columns": [
+            "Overshoot rule",
+            "Last space rule",
+            "Lap time"
+          ],
+          "rows": 1
+        },
+        {
+          "heading": "Lap test",
+          "columns": [
+            "Range",
+            "Confusion",
+            "Rewrite"
+          ],
+          "rows": 4,
+          "labels": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "T10",
+    "slotId": "T10-08",
+    "slug": "game-design-templates-scoring-system-comparison",
+    "title": "Make Your Own Tabletop Games: Scoring system comparison",
+    "summary": "Compare two scoring rules for the same game, name what each rewards and what it breaks, then choose one with evidence.",
+    "instructions": "Score the same finished game two ways and compare them here. Write each rule as a player would apply it, name what it rewards and the failure it invites: paying for sets invites hoarding, paying only at the end hides the standing, paying every turn invites a runaway leader. Test both with three short plays, then record which rule made the final turn tense. Keep the winner and the reason.",
+    "prompts": [
+      "Write a worked final score for the same made-up play under both rules so the comparison is about numbers, not impressions.",
+      "Ask a player who lost which rule they could still follow at the end, and record that answer in the verdict row."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Two rules",
+          "columns": [
+            "Rule",
+            "Rule as written",
+            "What it rewards",
+            "Failure it invites"
+          ],
+          "rows": 4,
+          "labels": [
+            "A",
+            "example",
+            "B",
+            "example"
+          ]
+        },
+        {
+          "heading": "Worked scores",
+          "columns": [
+            "Play",
+            "Score under A",
+            "Score under B",
+            "Which felt tense"
+          ],
+          "rows": 3,
+          "labels": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "heading": "Verdict",
+          "columns": [
+            "Chosen rule",
+            "Reason",
+            "Revision note"
+          ],
+          "rows": 1
         }
       ]
     }

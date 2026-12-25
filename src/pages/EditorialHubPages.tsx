@@ -20,9 +20,18 @@ export function ArticlesHubPage() {
 }
 
 export function QuietSetupHubPage() {
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  // The Quiet Setup hub is authored as one HTML blob like the Articles hub, so
+  // the banner is written into a reserved anchor and hydrated afterwards.
+  const html = useMemo(() => injectHubAdAnchor(setupHub.articleHtml, 'setup-hub-top'), []);
   return (
     <div className="editorial-hub-route editorial-hub-route--setup" data-quiet-setup-hub>
-      <div className="editorial-hub-route__content" dangerouslySetInnerHTML={{ __html: setupHub.articleHtml }} />
+      <div
+        ref={setContainer}
+        className="editorial-hub-route__content"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      <ArticleAdPortals container={container} revision="setup-hub" />
     </div>
   );
 }

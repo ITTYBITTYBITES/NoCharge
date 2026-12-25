@@ -671,6 +671,9 @@ try {
         ['/articles/', 'articles-hub-top'],
         ['/articles/free-browser-games-no-account/', 'articles-detail-inline'],
         ['/articles/checkers-variant-and-mandatory-captures/', 'articles-detail-inline'],
+        ['/setup/', 'setup-hub-top'],
+        ['/setup/60-keyboards-and-arrow-key-access/', 'setup-detail-inline'],
+        ['/setup/a-low-noise-desk-setup/', 'setup-detail-inline'],
       ]) {
         const response = await navigateToRoute(route, 'halloween');
         assert.equal(response?.status(), 200, `${route} returns HTTP 200`);
@@ -702,7 +705,7 @@ try {
           assert.equal(anchor.frame, true, `${route} ${anchor.id} mounts its creative`);
           assert.ok(anchor.anchorHeight + 1 >= anchor.slotHeight,
             `${route} ${anchor.id} reserved height covers the creative (${anchor.anchorHeight}px / ${anchor.slotHeight}px)`);
-          if (route === '/articles/') {
+          if (route === '/articles/' || route === '/setup/') {
             assert.equal(anchor.previousTag, 'HEADER', `${route} upper banner follows the hero header`);
           } else {
             assert.equal(anchor.nextTag, 'H2', `${route} inline banner sits between reading sections`);

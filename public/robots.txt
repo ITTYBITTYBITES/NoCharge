@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Sitemap: https://nocharge.net/sitemap.xml
+Sitemap: https://nocharge.net/video-sitemap.xml
 
 User-agent: OAI-SearchBot
 Allow: /

@@ -112,6 +112,29 @@ try {
     await page.waitForFunction(() => document.querySelector('[data-card-rail-slot="stock"]')?.textContent?.includes('Stock · 23'));
     assert.match(await waste.getAttribute('aria-label'), /^Waste /u, `${viewport.label}: the drawn card is exposed in the waste pile`);
 
+    // --- Undo, split counters, and a fresh deal ---------------------------
+    const scoreline = game.locator('.phase4c-scoreline');
+    assert.match(await scoreline.innerText(), /1 stock draws/u, `${viewport.label}: the draw counter tracks the stock, not card moves`);
+    assert.match(await scoreline.innerText(), /0 card moves/u, `${viewport.label}: a stock draw is not reported as a card move`);
+    await page.getByRole('button', { name: 'Undo move', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('[data-card-rail-slot="stock"]')?.textContent?.includes('Stock · 24'));
+    assert.match(await waste.getAttribute('aria-label'), /^Waste empty/u, `${viewport.label}: undo returns the drawn card to the stock`);
+    assert.match(await scoreline.innerText(), /0 stock draws/u, `${viewport.label}: undo restores the draw counter`);
+    assert.equal(await page.getByRole('button', { name: 'Undo move', exact: true }).isDisabled(), true,
+      `${viewport.label}: undo is disabled once the history is empty`);
+    await page.getByRole('button', { name: 'New deal', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('[data-card-rail-slot="stock"]')?.textContent?.includes('Stock · 24'));
+    assert.match(await scoreline.innerText(), /0 card moves/u, `${viewport.label}: a new deal resets the move counter`);
+    // Auto-finish is offered but refuses a board that is not fully exposed.
+    await page.getByRole('button', { name: 'Auto-finish', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('.module-live-status')?.textContent?.includes('Auto-finish'));
+    assert.match(await waste.getAttribute('aria-label'), /^Waste empty/u, `${viewport.label}: a refused auto-finish changes nothing`);
+    // Leave the stock at 23 again so the fullscreen section below still observes
+    // its second draw land on 22, exactly as it did before these controls existed.
+    await stock.click();
+    await page.waitForFunction(() => document.querySelector('[data-card-rail-slot="stock"]')?.textContent?.includes('Stock · 23'));
+    assert.match(await scoreline.innerText(), /1 stock draws/u, `${viewport.label}: the fresh deal draws from its own stock`);
+
     // --- Fullscreen keeps the normal slot but not the expanded one --------
     const stage = page.locator('.arcade-game-stage');
     const toggle = stage.locator('[data-game-fullscreen-toggle]');

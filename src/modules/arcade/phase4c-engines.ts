@@ -59,11 +59,7 @@ export function createInitialPhase4cState(game: Phase4cGameId): Phase4cState {
       return { tableau, free: Array(4).fill(null), foundations: { '♠': 0, '♥': 0, '♦': 0, '♣': 0 }, selection: null, moves: 0, complete: false };
     }
     case 'gomoku': return { board: Array(225).fill(null), turn: 'X', selected: 112, moves: 0, complete: false };
-    case 'klondike': {
-      const deck = createDeck(0x1c10d1e, false);
-      const tableau = Array.from({ length: 7 }, (_, column) => deck.splice(0, column + 1).map((card, index, pile) => ({ ...card, faceUp: index === pile.length - 1 })));
-      return { stock: deck, waste: [] as PlayingCard[], tableau, foundations: { '♠': [] as number[], '♥': [] as number[], '♦': [] as number[], '♣': [] as number[] }, drawMode: 1, selection: null, moves: 0, complete: false };
-    }
+    case 'klondike': return dealKlondike();
     case 'memory-match': {
       const symbols = ['▲', '●', '◆', '★', '✿', '☾', '⬟', '✦'];
       const deck = seededShuffle([...symbols, ...symbols], 0x4d454d31);
@@ -502,27 +498,185 @@ function freecellAction(state: Phase4cState, action: Phase4cAction, complete: (o
   return { state, message: '' };
 }
 
-function klondikeAction(state: Phase4cState, action: Phase4cAction, complete: (outcome: ArcadeGameOutcome, message: string) => Phase4cTransition): Phase4cTransition {
+export interface KlondikeScoring {
+  /** Waste card rearranged into the tableau. */
+  wasteToTableau: number;
+  /** Any card accepted by its suit foundation. */
+  toFoundation: number;
+  /** A newly exposed tableau card turning face up. */
+  uncoverCard: number;
+  /** Turning the spent waste pile back into the stock. */
+  recycle: number;
+}
+/**
+ * One documented scoring table for the whole Solitaire engine. Every branch of
+ * `klondikeAction` reads these numbers instead of hard-coding an offset, so the
+ * on-page score, the auto-finish total and the audit test cannot drift apart.
+ */
+export const KLONDIKE_SCORING: Readonly<KlondikeScoring> = Object.freeze({
+  wasteToTableau: 5,
+  toFoundation: 10,
+  uncoverCard: 5,
+  recycle: -20,
+});
+const KLONDIKE_BASE_SEED = 0x1c10d1e;
+const KLONDIKE_HISTORY_LIMIT = 60;
+
+/** Deal a full, reproducible Klondike layout; the default seed is the shipped deal. */
+export function dealKlondike(seed: number = KLONDIKE_BASE_SEED): Phase4cState {
+  const deck = createDeck(seed >>> 0, false);
+  const tableau = Array.from({ length: 7 }, (_, column) => deck.splice(0, column + 1).map((card, index, pile) => ({ ...card, faceUp: index === pile.length - 1 })));
+  return {
+    stock: deck,
+    waste: [] as PlayingCard[],
+    tableau,
+    foundations: { '♠': [] as number[], '♥': [] as number[], '♦': [] as number[], '♣': [] as number[] },
+    drawMode: 1,
+    selection: null,
+    moves: 0,
+    draws: 0,
+    score: 0,
+    seed: seed >>> 0,
+    history: [] as Phase4cState[],
+    deadEnd: false,
+    complete: false,
+  };
+}
+
+/** A foundation accepts only the next rank of its own suit. */
+export function klondikeAcceptsOnFoundation(state: Phase4cState, card: PlayingCard): boolean {
+  const foundations = state.foundations as Record<string, number[]>;
+  return (foundations[card.suit]?.length ?? 0) === card.rank - 1;
+}
+
+/** A tableau destination accepts a descending, alternating-color top or an empty column's King. */
+export function klondikeAcceptsOnTableau(card: PlayingCard, top: PlayingCard | undefined): boolean {
+  return top ? top.faceUp && top.rank === card.rank + 1 && cardIsRed(top) !== cardIsRed(card) : card.rank === 13;
+}
+
+/** A movable run descends by one rank at a time and always alternates color. */
+export function klondikeRunIsValid(cards: readonly PlayingCard[]): boolean {
+  return cards.every((card, index) => index === 0
+    || (cards[index - 1]!.rank === card.rank + 1 && cardIsRed(cards[index - 1]!) !== cardIsRed(card)));
+}
+
+/**
+ * True when at least one action remains: a stock or waste card to draw, an
+ * exposed card that can reach a foundation, or an exposed card that can stack.
+ * Dead-end detection uses this instead of trusting the move counter.
+ */
+export function klondikeHasMove(state: Phase4cState): boolean {
+  const stock = state.stock as PlayingCard[];
+  const waste = state.waste as PlayingCard[];
+  const tableau = state.tableau as PlayingCard[][];
+  if (stock.length || waste.length) return true;
+  return tableau.some((pile, column) => {
+    const card = pile.at(-1);
+    if (!card?.faceUp) return false;
+    if (klondikeAcceptsOnFoundation(state, card)) return true;
+    return tableau.some((other, index) => index !== column && klondikeAcceptsOnTableau(card, other.at(-1)));
+  });
+}
+
+const klondikeCount = (value: unknown): number => (typeof value === 'number' && Number.isFinite(value) ? value : 0);
+
+function klondikeAction(state: Phase4cState, actionIn: Phase4cAction, _complete: (outcome: ArcadeGameOutcome, message: string) => Phase4cTransition): Phase4cTransition {
+  // Older callers dispatched a generic `select` with a source descriptor. The
+  // engine now owns both selection actions, and this alias keeps a stale button
+  // (or a keyboard macro) from silently doing nothing.
+  const action: Phase4cAction = actionIn.type === 'select' && actionIn.source
+    ? actionIn.source.pile === 'waste'
+      ? { type: 'select-waste' }
+      : { type: 'select-tableau', column: actionIn.source.index, cardIndex: actionIn.source.cardIndex }
+    : actionIn;
+  const scoring = KLONDIKE_SCORING;
+  const history = Array.isArray(state.history) ? state.history as Phase4cState[] : [];
+  const stock = state.stock as PlayingCard[];
+  const waste = state.waste as PlayingCard[];
+  const tableau = state.tableau as PlayingCard[][];
+  const moves = klondikeCount(state.moves);
+  const draws = klondikeCount(state.draws);
+  const score = klondikeCount(state.score);
+
+  /** Everything a move can change, without the undo stack it belongs to. */
+  const snapshot = (source: Phase4cState): Phase4cState => ({
+    stock: copy(source.stock as PlayingCard[]),
+    waste: copy(source.waste as PlayingCard[]),
+    tableau: copy(source.tableau as PlayingCard[][]),
+    foundations: copy(source.foundations as Record<string, number[]>),
+    drawMode: source.drawMode,
+    selection: null,
+    moves: klondikeCount(source.moves),
+    draws: klondikeCount(source.draws),
+    score: klondikeCount(source.score),
+    seed: source.seed,
+    deadEnd: Boolean(source.deadEnd),
+    history: [],
+    complete: false,
+  });
+  /** Record the pre-move board. Selection is deliberately dropped: undo returns to a neutral board. */
+  const remember = (): Phase4cState[] => state.complete ? history : [...history, snapshot(state)].slice(-KLONDIKE_HISTORY_LIMIT);
+  const foundationsFull = (target: Phase4cState) => (Object.values(target.foundations) as number[][]).every((pile) => pile.length === 13);
+  /**
+   * Klondike mutates its own copy per branch, so the win transition is built from
+   * that copy rather than the shared `complete` helper, which would report the
+   * pre-move board.
+   */
+  const win = (target: Phase4cState, message: string): Phase4cTransition => ({
+    state: { ...target, complete: true },
+    message,
+    outcome: 'win',
+    breakpoint: 'game-over',
+  });
+
+  if (action.type === 'undo') {
+    const previous = history.at(-1);
+    if (!previous) return { state, message: 'No move is available to undo yet.' };
+    return { state: { ...previous, history: history.slice(0, -1) }, message: 'The last Solitaire move was undone.' };
+  }
+  if (action.type === 'new-deal') {
+    const next = dealKlondike(klondikeCount(state.seed) + 1);
+    return { state: next, message: 'A fresh Solitaire deal is ready. Undo history was cleared.' };
+  }
   if (action.type === 'flip') {
-    const pile = state.tableau[action.column] as PlayingCard[]; const card = pile[action.cardIndex];
+    const pile = tableau[action.column];
+    const card = pile?.[action.cardIndex];
     if (!card || card.faceUp) return { state, message: 'That card is already visible.' };
     if (action.cardIndex !== pile.length - 1) return { state, message: 'Only the newly exposed top card turns face up.' };
-    card.faceUp = true; state.moves += 1;
-    return { state, message: `${cardName(card)} turned face up.` };
+    const next = copy(state) as Phase4cState;
+    (next.tableau[action.column][action.cardIndex] as PlayingCard).faceUp = true;
+    next.score = score + scoring.uncoverCard;
+    next.history = remember();
+    next.selection = null;
+    return { state: next, message: `${cardName(card)} turned face up.` };
   }
   if (action.type === 'draw') {
-    if (state.stock.length) {
-      const stock = [...state.stock]; const waste = [...state.waste];
-      for (let i = 0; i < state.drawMode && stock.length; i += 1) waste.push({ ...stock.pop()!, faceUp: true });
-      return { state: { ...state, stock, waste, selection: null, moves: state.moves + 1 }, message: `${waste.at(-1) ? cardName(waste.at(-1)) : 'Card'} revealed. Choose a move.` };
+    if (!stock.length && !waste.length) return { state, message: 'No cards remain in the stock or waste.' };
+    const nextHistory = remember();
+    if (stock.length) {
+      const nextStock = [...stock];
+      const nextWaste = [...waste];
+      for (let i = 0; i < Number(state.drawMode) && nextStock.length; i += 1) nextWaste.push({ ...nextStock.pop()!, faceUp: true });
+      const top = nextWaste.at(-1);
+      return {
+        state: { ...state, stock: nextStock, waste: nextWaste, selection: null, draws: draws + 1, history: nextHistory, deadEnd: false },
+        message: `${top ? cardName(top) : 'Card'} revealed. Choose a move.`,
+      };
     }
-    if (!state.waste.length) return { state, message: 'No cards remain in the stock or waste.' };
-    const stock = [...state.waste].reverse().map((card: PlayingCard) => ({ ...card, faceUp: false }));
-    return { state: { ...state, stock, waste: [], selection: null, moves: state.moves + 1 }, message: 'Waste returned to the stock.' };
+    // Recycling turns the pile over exactly once, so the first card drawn before
+    // the recycle is the first card available again.
+    const nextStock = [...waste].reverse().map((card: PlayingCard) => ({ ...card, faceUp: false }));
+    return {
+      state: { ...state, stock: nextStock, waste: [], selection: null, draws: draws + 1, score: score + scoring.recycle, history: nextHistory, deadEnd: false },
+      message: `Waste returned to the stock.${scoring.recycle < 0 ? ` Score ${scoring.recycle}.` : ''}`,
+    };
   }
-  if (action.type === 'select-waste') return { state: { ...state, selection: { pile: 'waste' } }, message: 'Waste card selected. Choose a legal destination.' };
+  if (action.type === 'select-waste') {
+    if (!waste.length) return { state, message: 'The waste pile is empty.' };
+    return { state: { ...state, selection: { pile: 'waste' } }, message: 'Waste card selected. Choose a legal destination.' };
+  }
   if (action.type === 'select-tableau') {
-    const pile = state.tableau[action.column] as PlayingCard[];
+    const pile = tableau[action.column];
     const card = pile?.[action.cardIndex];
     if (!card) return { state, message: 'That column has no card at that position.' };
     // A covered card is the one bug class a click-only board can still hit through
@@ -530,39 +684,101 @@ function klondikeAction(state: Phase4cState, action: Phase4cAction, complete: (o
     if (!card.faceUp) return { state, message: 'Turn the covered card face up before selecting it.' };
     return { state: { ...state, selection: { pile: 'tableau', index: action.column, cardIndex: action.cardIndex } }, message: `Column ${action.column + 1} card selected.` };
   }
-  if (action.type === 'move-foundation') {
-    const selection = state.selection;
-    const source = selection?.pile === 'waste' ? state.waste : selection?.pile === 'tableau' ? state.tableau[selection.index] : null;
-    const card = source?.at(-1) as PlayingCard | undefined;
-    if (!card || selection.pile === 'tableau' && selection.cardIndex !== source!.length - 1) return { state, message: 'Only a selected exposed card can move to a foundation.' };
-    if (action.suit && action.suit !== card.suit) return { state, message: `${cardName(card)} belongs on the ${card.suit} foundation.` };
-    const foundation = state.foundations[card.suit] as number[];
-    if (card.rank !== foundation.length + 1) return { state, message: 'A foundation grows from Ace to King in one suit.' };
-    source!.pop(); foundation.push(card.rank); state.selection = null; state.moves += 1;
+  const sendToFoundation = (source: PlayingCard[] | undefined, suit?: PlayingCard['suit']): Phase4cTransition | null => {
+    if (!source || !source.length) return null;
+    const card = source.at(-1)!;
+    if (suit && suit !== card.suit) return { state, message: `${cardName(card)} belongs on the ${card.suit} foundation.` };
+    if (!klondikeAcceptsOnFoundation(state, card)) return { state, message: 'A foundation grows from Ace to King in one suit.' };
+    const next = copy(state) as Phase4cState;
+    const nextSource = source === waste
+      ? next.waste as PlayingCard[]
+      : next.tableau[tableau.indexOf(source)] as PlayingCard[];
+    const moving = nextSource.pop()!;
+    (next.foundations as Record<string, number[]>)[moving.suit]!.push(moving.rank);
+    next.selection = null;
+    next.score = score + scoring.toFoundation;
+    next.moves = moves + 1;
+    next.history = remember();
     // Leaving a covered card face down after a foundation move used to strand the
     // run behind a manual flip. Tableau moves already uncovered the next card, so
     // the foundation path now does the same thing.
-    const uncovered = selection.pile === 'tableau' && source!.length > 0 && !source!.at(-1)!.faceUp
-      ? source!.at(-1)!
-      : null;
-    if (uncovered) uncovered.faceUp = true;
-    if (Object.values(state.foundations).every((pile: any) => pile.length === 13)) return complete('win', 'All four suits reach King. Klondike solved.');
-    return { state, message: `${cardName(card)} moved to its foundation.` };
+    const uncovered = nextSource.length > 0 && !nextSource.at(-1)!.faceUp ? nextSource.at(-1)! : null;
+    if (uncovered) { uncovered.faceUp = true; next.score = klondikeCount(next.score) + scoring.uncoverCard; }
+    if (foundationsFull(next)) return win(next, 'All four suits reach King. Klondike solved.');
+    const deadEnd = !klondikeHasMove(next);
+    next.deadEnd = deadEnd;
+    return { state: next, message: `${cardName(moving)} moved to its foundation.${deadEnd ? ' No legal move remains: undo or deal again.' : ''}` };
+  };
+  if (action.type === 'move-foundation') {
+    const selection = state.selection;
+    if (selection?.pile === 'tableau' && selection.cardIndex !== (tableau[selection.index] as PlayingCard[]).length - 1) return { state, message: 'Only a selected exposed card can move to a foundation.' };
+    const result = sendToFoundation(selection?.pile === 'waste' ? waste : selection?.pile === 'tableau' ? tableau[selection.index] : undefined, action.suit as PlayingCard['suit'] | undefined);
+    return result ?? { state, message: 'Only a selected exposed card can move to a foundation.' };
+  }
+  // Tap twice (or double-click) sends an exposed card straight to its foundation,
+  // which is the same outcome a screen reader reaches with select + foundation.
+  if (action.type === 'to-foundation') {
+    const source = action.source === 'waste' ? waste : action.column !== undefined ? tableau[action.column] : undefined;
+    if (source && action.column !== undefined && action.cardIndex !== undefined
+      && action.cardIndex !== source.length - 1) {
+      return { state, message: 'Only the exposed top card of a column can move to a foundation.' };
+    }
+    const result = sendToFoundation(source);
+    return result ?? { state, message: 'Double-tap an exposed waste or column card to send it to a foundation.' };
   }
   if (action.type === 'move-tableau') {
     const selection = state.selection;
     if (!selection) return { state, message: 'Select a waste or tableau card first.' };
     if (selection.pile === 'tableau' && selection.index === action.column) return { state, message: 'Choose a different tableau column.' };
-    const source = selection.pile === 'waste' ? state.waste : state.tableau[selection.index] as PlayingCard[];
+    const source: PlayingCard[] = selection.pile === 'waste' ? waste : tableau[selection.index] as PlayingCard[];
     const sourceIndex = selection.pile === 'waste' ? source.length - 1 : selection.cardIndex;
-    const cards = source.slice(sourceIndex) as PlayingCard[]; const target = state.tableau[action.column] as PlayingCard[]; const top = target.at(-1);
-    const valid = cards.length > 0 && cards.every((card, i) => i === 0 || cards[i - 1]!.rank === card.rank + 1 && cardIsRed(cards[i - 1]!) !== cardIsRed(card))
-      && (top ? top.rank === cards[0]!.rank + 1 && cardIsRed(top) !== cardIsRed(cards[0]!) : cards[0]!.rank === 13);
+    const cards = source.slice(sourceIndex);
+    const target = tableau[action.column] as PlayingCard[];
+    const top = target.at(-1);
+    const valid = cards.length > 0
+      && klondikeRunIsValid(cards)
+      && klondikeAcceptsOnTableau(cards[0]!, top);
     if (!valid) return { state, message: 'Build tableau piles downward in alternating colors; only a King starts an empty column.' };
-    source.splice(sourceIndex); target.push(...cards);
-    if (selection.pile === 'tableau' && source.length && !source.at(-1)!.faceUp) source[source.length - 1]!.faceUp = true;
-    state.selection = null; state.moves += 1;
-    return { state, message: `${cards.length} card${cards.length === 1 ? '' : 's'} moved to column ${action.column + 1}.` };
+    const next = copy(state) as Phase4cState;
+    const nextSource = selection.pile === 'waste' ? next.waste as PlayingCard[] : next.tableau[selection.index] as PlayingCard[];
+    const moving = nextSource.splice(sourceIndex) as PlayingCard[];
+    (next.tableau[action.column] as PlayingCard[]).push(...moving);
+    next.selection = null;
+    next.moves = moves + 1;
+    next.score = score + (selection.pile === 'waste' ? scoring.wasteToTableau : 0);
+    next.history = remember();
+    if (selection.pile === 'tableau' && nextSource.length && !nextSource.at(-1)!.faceUp) {
+      nextSource[nextSource.length - 1]!.faceUp = true;
+      next.score = klondikeCount(next.score) + scoring.uncoverCard;
+    }
+    const deadEnd = !klondikeHasMove(next);
+    next.deadEnd = deadEnd;
+    return { state: next, message: `${moving.length} card${moving.length === 1 ? '' : 's'} moved to column ${action.column + 1}.${deadEnd ? ' No legal move remains: undo or deal again.' : ''}` };
+  }
+  if (action.type === 'auto-finish') {
+    const hidden = tableau.some((pile) => pile.some((card) => !card.faceUp));
+    if (stock.length || waste.length || hidden) {
+      return { state, message: 'Auto-finish needs every tableau card face up and an empty stock and waste.' };
+    }
+    const next = copy(state) as Phase4cState;
+    let placed = 0;
+    for (let guard = 0; guard < 52; guard += 1) {
+      const lowest = (next.tableau as PlayingCard[][])
+        .map((pile, column) => ({ column, card: pile.at(-1) }))
+        .filter((entry): entry is { column: number; card: PlayingCard } => Boolean(entry.card) && klondikeAcceptsOnFoundation(next, entry.card!))
+        .reduce<{ column: number; card: PlayingCard } | null>((best, entry) => (!best || entry.card.rank < best.card.rank ? entry : best), null);
+      if (!lowest) break;
+      (next.tableau as PlayingCard[][])[lowest.column]!.pop();
+      (next.foundations as Record<string, number[]>)[lowest.card.suit]!.push(lowest.card.rank);
+      placed += 1;
+    }
+    next.selection = null;
+    next.score = score + placed * scoring.toFoundation;
+    next.moves = moves + placed;
+    next.history = remember();
+    if (foundationsFull(next)) return win(next, `Auto-finish placed ${placed} cards. All four suits reach King.`);
+    next.deadEnd = !klondikeHasMove(next);
+    return { state: next, message: placed ? `Auto-finish placed ${placed} card${placed === 1 ? '' : 's'}; no further card can reach a foundation.` : 'No card can reach a foundation yet.' };
   }
   if (action.type === 'draw-mode') {
     // The stock loop reads drawMode directly, so an out-of-range value from a

@@ -47,7 +47,7 @@ try {
   // ---- Klondike / Solitaire logic audit -----------------------------------
   const card=(suit,rank,faceUp=true)=>({suit,rank,faceUp});
   const foundations=()=>({'♠':[],'♥':[],'♦':[],'♣':[]});
-  const solitaireState=(patch={})=>({stock:[],waste:[],tableau:Array.from({length:7},()=>[]),foundations:foundations(),drawMode:1,selection:null,moves:0,complete:false,...patch});
+  const solitaireState=(patch={})=>({stock:[],waste:[],tableau:Array.from({length:7},()=>[]),foundations:foundations(),drawMode:1,selection:null,moves:0,draws:0,score:0,seed:0x1c10d1e,history:[],deadEnd:false,complete:false,...patch});
   const suits=['♠','♥','♦','♣'];
   const deckCount=state=>{
     const cards=[...state.tableau.flat(),...state.stock,...state.waste].map(c=>`${c.suit}${c.rank}`);
@@ -68,7 +68,11 @@ try {
   // Draw one: stock down one, waste up one, the new waste card is face up.
   let draw=step('klondike',deal,{type:'draw'});
   assert.equal(draw.state.stock.length,23);assert.equal(draw.state.waste.length,1);
-  assert.equal(draw.state.waste[0].faceUp,true);assert.equal(draw.state.moves,deal.moves+1);
+  assert.equal(draw.state.waste[0].faceUp,true);
+  // A stock draw is a draw, not a card move: the two counters stay separate.
+  assert.equal(draw.state.draws,deal.draws+1);
+  assert.equal(draw.state.moves,deal.moves,'drawing never inflates the card-move count');
+  assert.equal(draw.state.score,0,'a draw neither scores nor penalises');
   conserved(draw.state,'single draw');
   // Draw three: three cards leave the stock at once and only the top is selectable.
   let drawThree=step('klondike',deal,{type:'draw-mode',value:3}).state;
@@ -156,5 +160,72 @@ try {
   assert.deepEqual(Object.fromEntries(suits.map(suit=>[suit,reset.foundations[suit].length])),{'♠':0,'♥':0,'♦':0,'♣':0});
   assert.equal(reset.waste.length,0);assert.equal(reset.selection,null);assert.equal(reset.moves,0);assert.equal(reset.complete,false);
   assert.notEqual(dirty.stock.length,reset.stock.length,'a reset does not continue the previous deal');
-  console.log('Arcade audit: pre-reveal flags/all 81 safe first clicks, mine counts, rising-letter conservation, Morris flying/blocked phases, full Reversi trace, Checkers legal trace, solitaire deck invariants and the Klondike draw/recycle, move-validation, uncover, foundation and win rules passed.');
+  // ---- Solitaire follow-ups: undo, score, auto-finish, dead ends, parity ---
+  const engines=await vite.ssrLoadModule('/src/modules/arcade/phase4c-engines.ts');
+  const { KLONDIKE_SCORING, klondikeHasMove } = engines;
+  // A draw is undoable and undo restores the exact pre-draw board.
+  const firstDraw=step('klondike',deal,{type:'draw'});
+  assert.equal(firstDraw.state.history.length,1,'a draw records one undo step');
+  const undone=step('klondike',firstDraw.state,{type:'undo'});
+  assert.deepEqual(undone.state.stock,deal.stock,'undo restores the stock exactly');
+  assert.equal(undone.state.waste.length,0,'undo clears the drawn waste card');
+  assert.equal(undone.state.draws,deal.draws,'undo restores the draw counter');
+  assert.equal(undone.state.history.length,0,'undo consumes its own step');
+  assert.deepEqual(step('klondike',deal,{type:'undo'}).state,deal,'undo with no history is a no-op, not a lost board');
+  // Scoring table: foundation +10, uncovered card +5, waste-to-tableau +5, recycle -20.
+  const scoredAce=step('klondike',solitaireState({waste:[card('♠',1,true)],selection:{pile:'waste'}}),{type:'move-foundation',suit:'♠'});
+  assert.equal(scoredAce.state.score,KLONDIKE_SCORING.toFoundation);
+  assert.equal(scoredAce.state.moves,1,'a foundation move counts as one card move');
+  assert.equal(scoredAce.state.draws,0,'a foundation move is not a draw');
+  const uncoverScore=step('klondike',solitaireState({tableau:[[card('♥',9,false),card('♠',1,true)],[],[],[],[],[],[]],selection:{pile:'tableau',index:0,cardIndex:1}}),{type:'move-foundation',suit:'♠'});
+  assert.equal(uncoverScore.state.score,KLONDIKE_SCORING.toFoundation+KLONDIKE_SCORING.uncoverCard,'uncovering a card scores once');
+  const wasteStack=step('klondike',solitaireState({tableau:[[card('♥',6)],[],[],[],[],[],[]],waste:[card('♠',5,true)],selection:{pile:'waste'}}),{type:'move-tableau',column:0});
+  assert.equal(wasteStack.state.score,KLONDIKE_SCORING.wasteToTableau);
+  const recycled=step('klondike',solitaireState({waste:[card('♠',5,true),card('♥',7,true)],score:0}),{type:'draw'});
+  assert.equal(recycled.state.score,KLONDIKE_SCORING.recycle,'recycling costs exactly one documented penalty');
+  assert.equal(recycled.state.draws,1,'recycling counts as a stock draw');
+  // Tap-twice / double-click parity: the same card reaches a foundation without a selection step.
+  const tapTwice=step('klondike',solitaireState({tableau:[[card('♠',1,true)],[],[],[],[],[],[]]}),{type:'to-foundation',column:0,cardIndex:0});
+  assert.deepEqual(tapTwice.state.foundations['♠'],[1]);
+  assert.equal(tapTwice.state.moves,1);
+  const tapCovered=step('klondike',solitaireState({tableau:[[card('♠',1,true),card('♥',2,true)],[],[],[],[],[],[]]}),{type:'to-foundation',column:0,cardIndex:0});
+  assert.equal(tapCovered.state.foundations['♠'].length,0,'only the exposed top card can be double-tapped to a foundation');
+  assert.match(tapCovered.message,/exposed top card/u);
+  const legacySelect=step('klondike',solitaireState({tableau:[[card('♠',1,true)],[],[],[],[],[],[]]}),{type:'select',source:{pile:'tableau',index:0,cardIndex:0}});
+  assert.deepEqual(legacySelect.state.selection,{pile:'tableau',index:0,cardIndex:0},'the legacy select action still selects a tableau card');
+  // Auto-finish only runs on a fully exposed board and then wins.
+  const early=step('klondike',solitaireState({stock:[card('♠',2,false)],tableau:[[card('♥',2,true)],[],[],[],[],[],[]]}),{type:'auto-finish'});
+  assert.match(early.message,/every tableau card face up/u);
+  assert.equal(early.outcome,undefined,'auto-finish refuses an unfinished board without ending the game');
+  const readyFoundations={'♠':Array.from({length:12},(_,i)=>i+1),'♥':Array.from({length:13},(_,i)=>i+1),'♦':Array.from({length:13},(_,i)=>i+1),'♣':Array.from({length:13},(_,i)=>i+1)};
+  const finish=step('klondike',solitaireState({foundations:readyFoundations,tableau:[[card('♠',13,true)],[],[],[],[],[],[]]}),{type:'auto-finish'});
+  assert.equal(finish.outcome,'win','auto-finish completes the last foundation');
+  assert.equal(finish.state.complete,true);
+  assert.deepEqual(finish.state.foundations['♠'].slice(-1),[13]);
+  assert.equal(finish.state.score,KLONDIKE_SCORING.toFoundation,'auto-finish scores each placed card once');
+  // Dead-end detection: a frozen board is flagged, and a playable one is not.
+  const frozen=solitaireState({tableau:[[card('♠',5,true)],[card('♦',5,true)],[],[],[],[],[]]});
+  assert.equal(klondikeHasMove(frozen),false,'two exposed cards that stack nowhere are a dead end');
+  const frozenMove=step('klondike',solitaireState({tableau:[[card('♦',9,true)],[card('♠',5,true)],[card('♠',10,true)],[],[],[],[]],selection:{pile:'tableau',index:0,cardIndex:0}}),{type:'move-tableau',column:2});
+  assert.equal(frozenMove.state.tableau[2].length,2,'the last legal move lands before the board freezes');
+  assert.equal(frozenMove.state.deadEnd,true,'the last legal move flags the finished board as a dead end');
+  assert.match(frozenMove.message,/No legal move remains/u);
+  const liveMove=step('klondike',solitaireState({tableau:[[card('♦',9,true)],[card('♠',2,true)],[card('♠',10,true)],[],[],[],[]],foundations:{'♠':[1],'♥':[],'♦':[],'♣':[]},selection:{pile:'tableau',index:0,cardIndex:0}}),{type:'move-tableau',column:2});
+  assert.equal(liveMove.state.tableau[2].length,2,'a legal stacked move lands on the target column');
+  assert.equal(liveMove.state.deadEnd,false,'a board with a foundation move left is not a dead end');
+  assert.equal(klondikeHasMove(initial('klondike')),true,'the seeded deal always has a legal first move');
+  // New deal reshuffles the same 52 cards and clears every counter and undo step.
+  const redeal=step('klondike',{...step('klondike',deal,{type:'draw'}).state,selection:{pile:'waste'}},{type:'new-deal'});
+  assert.notEqual(redeal.state.seed,deal.seed,'a new deal draws a different seed');
+  assert.equal(redeal.state.history.length,0,'a new deal clears the undo stack');
+  assert.equal(redeal.state.draws,0);assert.equal(redeal.state.moves,0);assert.equal(redeal.state.score,0);
+  assert.equal(redeal.state.selection,null);assert.equal(redeal.state.waste.length,0);assert.equal(redeal.state.stock.length,24);
+  conserved(redeal.state,'new deal');
+  assert.notDeepEqual(redeal.state.tableau.map(pile=>pile.map(c=>`${c.suit}${c.rank}`)),deal.tableau.map(pile=>pile.map(c=>`${c.suit}${c.rank}`)),'a new deal is not the shipped layout');
+  // Undo is bounded so a long session cannot grow memory without limit.
+  let deep=initial('klondike');
+  for(let turn=0;turn<120;turn+=1)deep=step('klondike',deep,{type:'draw'}).state;
+  assert.ok(deep.history.length<=60,`the undo stack is capped (${deep.history.length})`);
+  conserved(deep,'long session');
+  console.log('Arcade audit: pre-reveal flags/all 81 safe first clicks, mine counts, rising-letter conservation, Morris flying/blocked phases, full Reversi trace, Checkers legal trace, solitaire deck invariants, the Klondike draw/recycle, move-validation, uncover, foundation and win rules, plus the follow-up undo, scoring, tap-to-foundation, auto-finish, dead-end and new-deal state machine passed.');
 }finally{await vite.close();}
