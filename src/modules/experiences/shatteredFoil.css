@@ -1829,3 +1829,16 @@
     padding: 4px 6px;
   }
 }
+
+/* Auto-Complete reuses the round HUD icon size; only its accent colour is new. */
+.shattered-foil-root .hud-action-btn.sf-auto-complete {
+  color: var(--copper-foil-bright);
+}
+/* The flight clone rides the card's own styles, so it only needs placement. */
+.shattered-foil-root .sf-auto-flight {
+  position: absolute;
+  margin: 0;
+  z-index: 9000;
+  pointer-events: none;
+  will-change: transform;
+}
