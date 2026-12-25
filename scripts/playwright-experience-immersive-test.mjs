@@ -144,9 +144,17 @@ try {
       if (await native.count()) {
         await native.click();
         await p.waitForFunction(() => document.fullscreenElement?.matches('.experience-stage'));
-        assert.equal(await stage.locator('[data-ad-slot]').count(), 1);
-        const frame = stage.locator('[data-ad-frame]'); await frame.waitFor({ state: 'attached' });
-        assert.equal(await frame.evaluate(node => document.fullscreenElement.contains(node)), true, 'native fullscreen includes banner');
+        if (slug === 'shattered-foil') {
+          // The hidden-banner policy applies to the fullscreen stage too: no rail,
+          // no creative, and the play surface still fills the fullscreen target.
+          assert.equal(await stage.locator('[data-ad-slot]').count(), 0, 'hidden policy keeps the rail out of fullscreen');
+          assert.equal(await stage.locator('[data-ad-frame]').count(), 0, 'no creative is left behind');
+          assert.ok(await stage.locator('.experience-stage__surface').evaluate(node => node.getBoundingClientRect().height > innerHeight * 0.6), 'surface fills fullscreen');
+        } else {
+          assert.equal(await stage.locator('[data-ad-slot]').count(), 1);
+          const frame = stage.locator('[data-ad-frame]'); await frame.waitFor({ state: 'attached' });
+          assert.equal(await frame.evaluate(node => document.fullscreenElement.contains(node)), true, 'native fullscreen includes banner');
+        }
         await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
         await p.waitForFunction(() => !document.fullscreenElement);
         assert.equal(await stage.getAttribute('data-immersive'), 'on', 'native exit retains immersive mode');
