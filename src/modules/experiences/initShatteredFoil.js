@@ -1,4 +1,5 @@
 import { createItemFlip } from './itemFlip';
+import { evaluateAutoComplete, findFoundationMove } from './shatteredFoilAutoComplete';
 // Adapted from publisher source; see docs/EXPERIENCE-MIGRATION-AUDIT.md.
 export function initShatteredFoil(root, onPlay = () => {}) {
   let disposed = false;
@@ -1444,6 +1445,7 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       document.getElementById('mainMenuView').classList.add('view-hidden');
       document.getElementById('gameplayView').classList.remove('view-hidden');
 
+      cancelAutoComplete();
       hasActiveGame = true;
       score = 0;
       moves = 0;
@@ -1492,6 +1494,7 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     }
 
     function returnToMenu() {
+      cancelAutoComplete();
       clearInterval(timerInterval);
       document.getElementById('gameplayView').classList.add('view-hidden');
       document.getElementById('mainMenuView').classList.remove('view-hidden');
@@ -1511,6 +1514,7 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       if (stageActive === next) return;
       stageActive = next;
       if (!next) {
+        cancelAutoComplete();
         pausedForInactivity = false;
         root.querySelectorAll('.modal-overlay.open').forEach(function(modal) { closeModal(modal.id); });
         if (hasActiveGame || !document.getElementById('gameplayView').classList.contains('view-hidden')) returnToMenu();
@@ -1527,6 +1531,7 @@ export function initShatteredFoil(root, onPlay = () => {}) {
 
     function pauseForInactivity() {
       if (!stageActive) return;
+      cancelAutoComplete();
       if (isZenMusicPlaying) pausedForInactivity = true;
       ZenMusicEngine.stop(true);
       clearInterval(timerInterval);
@@ -1759,6 +1764,172 @@ export function initShatteredFoil(root, onPlay = () => {}) {
     function updateHUD() {
       document.getElementById('hudScore').textContent = score;
       document.getElementById('btnUndo').disabled = (undoHistory.length === 0);
+      refreshAutoComplete();
+    }
+
+    // --- AUTO-COMPLETE (foundation cascade) ---
+    // Eligibility and move choice live in shatteredFoilAutoComplete.js. This
+    // block only drives timing: one card at a time, each landing through the
+    // same foundation rules a tap uses, so score, moves, undo and the win check
+    // match hand play. The whole cascade is a single undo entry.
+    var AUTO_FLIGHT_MS = 180;
+    var AUTO_GAP_MS = 60;
+    var AUTO_REDUCED_GAP_MS = 110;
+    var AUTO_START_DELAY_MS = 450;
+    var autoFinishEnabled = false;  // off = show the Auto-Complete button instead
+    var autoCompleteRun = null;     // { timer, flight, moves, cancelled } while a cascade runs
+    var autoFinishTimer = null;     // delayed start when Auto-Finish is on
+
+    function getAutoCompleteState() {
+      return { mode: activeGameMode, won: isWon, stock: stock, waste: waste,
+               foundations: foundations, tableau: tableau, freeCells: freeCells };
+    }
+
+    function prefersReducedMotion() {
+      return !!(globalThis.matchMedia && globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function refreshAutoComplete() {
+      var btn = document.getElementById('btnAutoComplete');
+      var eligible = !!hasActiveGame && !autoCompleteRun && evaluateAutoComplete(getAutoCompleteState()).eligible;
+      if (btn) btn.style.display = (eligible && !autoFinishEnabled) ? '' : 'none';
+      if (eligible && autoFinishEnabled) {
+        if (!autoFinishTimer) {
+          autoFinishTimer = setTimeout(function () { autoFinishTimer = null; startAutoComplete(); }, AUTO_START_DELAY_MS);
+        }
+      } else if (autoFinishTimer) {
+        clearTimeout(autoFinishTimer); autoFinishTimer = null;
+      }
+    }
+
+    function startAutoComplete() {
+      if (autoCompleteRun || !stageActive || !hasActiveGame) return;
+      if (!evaluateAutoComplete(getAutoCompleteState()).eligible) return;
+      clearHints();
+      saveStateForUndo();
+      autoCompleteRun = { timer: null, flight: null, moves: 0, cancelled: false };
+      refreshAutoComplete();
+      stepAutoComplete();
+    }
+
+    function stepAutoComplete() {
+      var run = autoCompleteRun;
+      if (!run) return;
+      var move = findFoundationMove(getAutoCompleteState());
+      if (!move) { autoCompleteRun = null; updateHUD(); return; }
+      var reduced = prefersReducedMotion();
+      var land = function () {
+        if (autoCompleteRun !== run) return;          // cancelled while flying
+        commitAutoMove(move);
+        if (autoCompleteRun !== run) return;          // the last card completed the game
+        run.timer = setTimeout(stepAutoComplete, reduced ? AUTO_REDUCED_GAP_MS : AUTO_GAP_MS);
+      };
+      // Reduced motion keeps the same card-by-card state changes and sounds,
+      // but skips the flight so nothing sweeps across the table.
+      if (!reduced) run.flight = launchAutoFlight(move, land);
+      if (reduced || !run.flight) land();
+    }
+
+    function commitAutoMove(move) {
+      var col = tableau[move.col];
+      var card = col[col.length - 1];
+      if (!card || !canDropOnFoundation(card, move.fnd)) { autoCompleteRun = null; updateHUD(); return; }
+      col.pop();
+      foundations[move.fnd].push(card);
+      score += 15;
+      moves++;
+      if (autoCompleteRun) autoCompleteRun.moves++;
+      SoundFX.playFoundationChime(move.fnd);
+      recordStep("Auto-completed " + card.rank + card.suit + " to Foundation", 15);
+      afterMoveCleanup({ type: 'tableau', col: move.col });
+      if (isWon) { autoCompleteRun = null; updateHUD(); }
+    }
+
+    // Stops a run and its timers without touching the board. Returns the run
+    // that was stopped, or null.
+    function stopAutoComplete() {
+      var run = autoCompleteRun;
+      clearTimeout(autoFinishTimer); autoFinishTimer = null;
+      if (!run) return null;
+      autoCompleteRun = null;
+      run.cancelled = true;
+      clearTimeout(run.timer);
+      if (run.flight) run.flight.cancel();
+      return run;
+    }
+
+    // Called on leaving the stage, going to the menu, hiding the page, or a new
+    // deal. A run that has not landed a card leaves no undo entry behind.
+    function cancelAutoComplete() {
+      var run = stopAutoComplete();
+      if (!run) return;
+      if (run.moves === 0 && undoHistory.length) undoHistory.pop();
+      renderBoard();
+      updateHUD();
+    }
+
+    // Any direct input on the stage stops a run. Idle input leaves the
+    // Auto-Finish countdown alone.
+    function onStageInteraction() {
+      if (autoCompleteRun) cancelAutoComplete();
+    }
+
+    function launchAutoFlight(move, onLanded) {
+      var card = tableau[move.col][tableau[move.col].length - 1];
+      var source = root.querySelector('.game-card[data-id="' + card.id + '"]');
+      var target = document.getElementById('fnd-' + move.fnd);
+      var host = document.getElementById('appFrame') || root;
+      if (!source || !target || typeof source.animate !== 'function') return null;
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+
+      // Flight coordinates are host-local; undo any CSS scale on the stage.
+      var hostRect = host.getBoundingClientRect();
+      var scale = (host.offsetWidth ? hostRect.width / host.offsetWidth : 1) || 1;
+      var from = source.getBoundingClientRect();
+      var to = target.getBoundingClientRect();
+
+      var fly = createCardElement(card, { type: 'tableau', col: move.col });
+      fly.removeAttribute('data-id');
+      fly.removeAttribute('role');
+      fly.tabIndex = -1;
+      fly.setAttribute('aria-hidden', 'true');
+      fly.classList.add('sf-auto-flight');
+      fly.style.left = ((from.left - hostRect.left) / scale) + 'px';
+      fly.style.top = ((from.top - hostRect.top) / scale) + 'px';
+      fly.style.width = (from.width / scale) + 'px';
+      fly.style.height = (from.height / scale) + 'px';
+      host.appendChild(fly);
+      source.classList.add('drag-source-hidden');
+
+      var dx = (to.left + (to.width - from.width) / 2 - from.left) / scale;
+      var dy = (to.top + (to.height - from.height) / 2 - from.top) / scale;
+      var anim = fly.animate([
+        { transform: 'translate3d(0px, 0px, 0) scale(1)' },
+        { transform: 'translate3d(' + dx + 'px, ' + dy + 'px, 0) scale(0.96)' }
+      ], { duration: AUTO_FLIGHT_MS, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'forwards' });
+      var flight = {
+        active: true,
+        cancel: function () {
+          if (!flight.active) return;
+          flight.active = false;
+          anim.cancel();
+          fly.remove();
+        }
+      };
+      anim.onfinish = function () {
+        if (!flight.active) return;
+        flight.active = false;
+        fly.remove();
+        onLanded();
+      };
+      return flight;
+    }
+
+    function toggleAutoFinish(enabled) {
+      autoFinishEnabled = !!enabled;
+      try { localStorage.setItem('shattered_foil_auto_finish', String(autoFinishEnabled)); } catch (e) {}
+      SoundFX.playGlassTap();
+      refreshAutoComplete();
     }
 
     // --- DIRECT TOUCH STOCK & WASTE DRAWING ---
@@ -2212,6 +2383,10 @@ export function initShatteredFoil(root, onPlay = () => {}) {
       if (saved !== null) prefersLandscapeLock = (saved !== 'false');
       var box = document.getElementById('toggleLandscapeLock');
       if (box) box.checked = prefersLandscapeLock;
+      var savedAutoFinish = SafeStorage.getItem('shattered_foil_auto_finish');
+      if (savedAutoFinish !== null) autoFinishEnabled = (savedAutoFinish === 'true');
+      var autoBox = document.getElementById('toggleAutoFinish');
+      if (autoBox) autoBox.checked = autoFinishEnabled;
       syncFullscreenButton();
     }
 
@@ -2692,12 +2867,16 @@ case "66": { closeModalOnBg(event, 'gameStepsModal'); break; }
 case "67": { closeModal('gameStepsModal'); break; }
 case "68": { handleScrubTimeline(this.value); break; }
 case "69": { closeModal('gameStepsModal'); startNewDeal();; break; }
-case "70": { closeVictoryAndRestart(); break; } } }).call(element, event);
+case "70": { closeVictoryAndRestart(); break; }
+case "71": { startAutoComplete(); break; }
+case "72": { toggleAutoFinish(this.checked); break; } } }).call(element, event);
         }
         element = element.parentElement;
       }
     };
     ['click','change','input'].forEach(type => root.addEventListener(type, handleAction));
+    // Capture phase, so a run stops before the interaction reaches a card or button.
+    ['pointerdown', 'keydown', 'wheel'].forEach(type => listen(root, type, onStageInteraction, { capture: true, passive: true }));
     root.querySelectorAll('[data-sf-click]:not(button):not(.modal-overlay)').forEach(element => {
       element.setAttribute('role', 'button'); element.tabIndex = 0;
     });
@@ -2710,10 +2889,49 @@ case "70": { closeVictoryAndRestart(); break; } } }).call(element, event);
         root.querySelectorAll('.modal-overlay.open').forEach(modal => closeModal(modal.id));
       }
     });
+    // Browser-test seam. Inert unless the page URL carries ?sfTest=1, so normal
+    // visitors never reach it. It loads a hand-built position so the
+    // Auto-Complete path can be checked without playing a full deal.
+    if (/[?&]sfTest=1(?:&|$)/.test(location.search)) {
+      const SUIT_CODES = { S: 0, H: 1, D: 2, C: 3 };
+      globalThis.__shatteredFoilTest = {
+        load(spec) {
+          cancelAutoComplete();
+          let n = 0;
+          const build = code => {
+            const s = SUIT_CODES[code.slice(-1)];
+            const rank = code.slice(0, -1);
+            return { id: 'test-' + (n++), suitIndex: s, suit: SUITS[s].symbol, cssClass: SUITS[s].cssClass,
+              isRed: SUITS[s].isRed, rankIndex: RANKS.indexOf(rank) + 1, rank, isFaceUp: true };
+          };
+          activeGameMode = spec.mode || 'klondike';
+          hasActiveGame = true; isWon = false; score = 0; moves = 0; timerSeconds = 0;
+          undoHistory = []; gameStepLogs = [];
+          stock = (spec.stock || []).map(build); waste = (spec.waste || []).map(build);
+          freeCells = [null, null, null, null];
+          tableau = spec.tableau.map(col => col.map(build));
+          foundations = [[], [], [], []];
+          (spec.foundations || []).forEach((col, i) => { foundations[i] = col.map(build); });
+          document.getElementById('mainMenuView').classList.add('view-hidden');
+          document.getElementById('gameplayView').classList.remove('view-hidden');
+          renderBoard();
+          updateHUD();
+        },
+        state() {
+          return {
+            won: isWon, score, moves, undo: undoHistory.length, running: !!autoCompleteRun,
+            foundationCount: foundations.map(pile => pile.length),
+            tableauCount: tableau.reduce((total, col) => total + col.length, 0)
+          };
+        }
+      };
+    }
     initExperience();
     return () => {
       disposed = true;
       cleanup.forEach(fn => fn());
+      stopAutoComplete();
+      delete globalThis.__shatteredFoilTest;
       timers.forEach(id => { globalThis.clearTimeout(id); globalThis.clearInterval(id); });
       frames.forEach(id => globalThis.cancelAnimationFrame(id));
       if (audioCtx) audioCtx.close().catch(() => {});
