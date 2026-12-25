@@ -18,8 +18,10 @@ try{
    await p.locator('.experience-stage').getByRole('button', {name:'Play',exact:true}).click();
    await p.locator('.interactive-module').waitFor();
    const decline=p.getByRole('button',{name:'Decline',exact:true});if(await decline.count())await decline.click();
-   assert.equal(await p.locator('[data-ad-slot="experience-detail-after-interaction"]').count(),1);
-   assert.equal(await p.locator('[data-ad-slot]').count(),1, 'exactly one approved Experience slot');
+   // Shattered Foil hides its rail once the stage is immersive; other experiences keep theirs.
+   const bannerHidden = slug === 'shattered-foil';
+   assert.equal(await p.locator('[data-ad-slot="experience-detail-after-interaction"]').count(), bannerHidden ? 0 : 1);
+   assert.equal(await p.locator('[data-ad-slot]').count(), bannerHidden ? 0 : 1, bannerHidden ? 'the hidden-banner policy unmounts the only approved Experience slot' : 'exactly one approved Experience slot');
    assert.equal(await p.locator('[data-arcade-inline-banner-strip], .arcade-inline-banner-strip').count(),0);
    if(slug==='shattered-foil'){
     const root=p.locator('.shattered-foil-root');

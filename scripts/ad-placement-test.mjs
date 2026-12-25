@@ -82,6 +82,14 @@ const blockedAdNetworkPatterns = [
 
 // Adsterra markup may exist only inside an iframe srcdoc document. If any of
 // these appear in the top-level HTML, the network leaked into the host DOM.
+// Hosts a connection hint may name: the delivery host plus the two creative
+// apexes. Nothing else is allowed to appear in a prerendered document.
+const APPROVED_AD_HINT_HOSTS = new Set([
+  'https://bauval.org',
+  '//adsterra.com',
+  '//highperformanceformat.com',
+]);
+
 const blockedAdsterraDocumentPatterns = [
   /atOptions/iu,
   /bauval\.org/iu,
@@ -394,8 +402,20 @@ try {
     for (const pattern of blockedStaticAnalyticsPatterns) {
       assert.ok(!pattern.test(html), `${route} contains no static unsolicited analytics tag (${pattern})`);
     }
+    // Connection hints are the one approved host-document mention of the ad
+    // network: a `<link rel="preconnect">`/`dns-prefetch` loads nothing, cannot
+    // execute, and is emitted only where a slot really renders. Every other
+    // reference (atOptions, an iframe, a top-level script) still fails below,
+    // and so does a hint that names an unapproved host.
+    let hintCount = 0;
+    const hostOnlyHtml = html.replace(/<link rel="(?:preconnect|dns-prefetch)" href="([^"]+)"(?: crossorigin)?\s*\/?>/gu, (tag, href) => {
+      assert.ok(APPROVED_AD_HINT_HOSTS.has(href), `${route} hints only an approved ad host (${tag})`);
+      hintCount += 1;
+      return '';
+    });
+    assert.ok(hintCount === 0 || hintCount === 3, `${route} emits the three hints or none (${hintCount})`);
     for (const pattern of blockedAdsterraDocumentPatterns) {
-      assert.ok(!pattern.test(html), `${route} never writes Adsterra markup into the host document (${pattern})`);
+      assert.ok(!pattern.test(hostOnlyHtml), `${route} never writes Adsterra markup into the host document (${pattern})`);
     }
 
     // Only same-origin scripts plus the Adsterra delivery host (which is confined

@@ -47,10 +47,11 @@ const escapeHtml = (value = '') => value
   .replaceAll('>', '&gt;');
 
 try {
-  const [{ render }, site, themes] = await Promise.all([
+  const [{ render }, site, themes, adPreconnect] = await Promise.all([
     vite.ssrLoadModule('/src/entry-server.tsx'),
     vite.ssrLoadModule('/src/site.ts'),
     vite.ssrLoadModule('/src/theme/holidayCalendar.ts'),
+    vite.ssrLoadModule('/src/lib/adPreconnect.ts'),
   ]);
   const calendarJson = JSON.stringify(themes.holidayCalendar)
     .replaceAll('<', '\\u003c')
@@ -116,6 +117,14 @@ try {
     return html;
   };
 
+  // Ad connection hints are emitted only for documents that really render a
+  // slot: ad-free Experience routes never receive them. The tags come from the
+  // same module the client slot uses, so the host cannot drift.
+  const adPreconnectTags = adPreconnect.adPreconnectHeadTags();
+  const withAdPreconnect = (html) => (html.includes('data-ad-slot=')
+    ? html.replace('</head>', `    ${adPreconnectTags}\n  </head>`)
+    : html);
+
   // Localized canonical pages include crawlable content and translated chrome.
   for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) {
     for (const basePath of PHASE3_PATHS) {
@@ -123,7 +132,7 @@ try {
       const basePage = site.prerenderPages.find((p) => p.path === basePath);
       if (!basePage) continue;
       const locSeo = site.localizedPageSEO(basePage.seo, loc, basePath);
-      const html = withSEO(templateForRoute(locPath), locSeo, locPath).replace('<!--app-html-->', await render(locPath));
+      const html = withAdPreconnect(withSEO(templateForRoute(locPath), locSeo, locPath).replace('<!--app-html-->', await render(locPath)));
       const outputDir = path.join(dist, locPath.slice(1));
       await mkdir(outputDir, { recursive: true });
       await writeFile(path.join(outputDir, 'index.html'), html, 'utf8');
@@ -132,10 +141,10 @@ try {
   }
 
   for (const aliasPage of site.contentAliasPages) {
-    const html = withSEO(templateForRoute(aliasPage.path), aliasPage.seo).replace(
+    const html = withAdPreconnect(withSEO(templateForRoute(aliasPage.path), aliasPage.seo).replace(
       '<!--app-html-->',
       await render(aliasPage.path),
-    );
+    ));
     const target = path.join(dist, ...aliasPage.path.split('/').filter(Boolean), 'index.html');
     await mkdir(path.dirname(target), { recursive: true });
     await writeFile(target, html, 'utf8');
@@ -143,7 +152,7 @@ try {
   }
 
   for (const route of site.prerenderPages) {
-    const html = withSEO(templateForRoute(route.path), route.seo).replace('<!--app-html-->', await render(route.path));
+    const html = withAdPreconnect(withSEO(templateForRoute(route.path), route.seo).replace('<!--app-html-->', await render(route.path)));
     const routeParts = route.path.split('/').filter(Boolean);
     const output = routeParts.length === 0
       ? path.join(dist, 'index.html')
@@ -169,8 +178,8 @@ try {
     '})();',
     '</script>',
   ].join('');
-  const notFoundHtml = withSEO(templateForRoute('/__nocharge_not_found__/'), site.NOT_FOUND_SEO)
-    .replace('<!--app-html-->', await render('/__nocharge_not_found__/'))
+  const notFoundHtml = withAdPreconnect(withSEO(templateForRoute('/__nocharge_not_found__/'), site.NOT_FOUND_SEO)
+    .replace('<!--app-html-->', await render('/__nocharge_not_found__/')))
     .replace('</head>', `${canonicalizeScript}</head>`);
   await writeFile(path.join(dist, '404.html'), notFoundHtml, 'utf8');
 

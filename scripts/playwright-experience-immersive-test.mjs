@@ -39,11 +39,15 @@ try {
       if (slug === 'shattered-foil') await stage.locator('#btnHeroAction').click();
       if (slug === 'barn-road-chronicles') await stage.locator('#btn-name-default').click();
       if (slug === 'yearglass-sanctuary') await stage.getByRole('button', { name: 'Enter your sanctuary', exact: true }).click();
-      assert.equal(await p.locator('[data-ad-slot]').count(), 1, 'one banner, never duplicated');
+      // Shattered Foil declares the hidden banner policy, so its rail (the only
+      // ad on that page) is unmounted as soon as the stage owns the viewport.
+      const bannerHiddenInPlay = slug === 'shattered-foil';
+      assert.equal(await p.locator('[data-ad-slot]').count(), bannerHiddenInPlay ? 0 : 1,
+        bannerHiddenInPlay ? 'shattered-foil: the hidden-banner policy drops the stage rail' : 'one banner, never duplicated');
       const ad = stage.locator('[data-ad-slot="experience-detail-after-interaction"]');
-      if (viewport.width >= 390) await ad.locator('iframe').waitFor({ state: 'attached' });
-      const initialUnit = await ad.getAttribute('data-ad-unit');
-      if (await ad.locator('iframe').count()) await ad.locator('iframe').evaluate(node => { window.__originalExperienceAd = node; });
+      if (!bannerHiddenInPlay && viewport.width >= 390) await ad.locator('iframe').waitFor({ state: 'attached' });
+      const initialUnit = bannerHiddenInPlay ? null : await ad.getAttribute('data-ad-unit');
+      if (!bannerHiddenInPlay && await ad.locator('iframe').count()) await ad.locator('iframe').evaluate(node => { window.__originalExperienceAd = node; });
       const rootSelector = slug === 'shattered-foil' ? '.shattered-foil-root' : slug === 'yearglass-sanctuary' ? '.yearglass-host canvas' : '.brc-native-root';
       await stage.locator(rootSelector).first().evaluate(node => { window.__immersiveOriginal = node; });
       const cardIds = slug === 'shattered-foil' ? await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id')).sort()) : null;
@@ -55,24 +59,30 @@ try {
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${slug}: no horizontal page overflow`);
       await stage.getByRole('button', { name: 'Back', exact: true }).focus();
       assert.equal(await stage.getByRole('button', { name: 'Back', exact: true }).evaluate(node => node === document.activeElement), true, 'Back is keyboard reachable');
-      if (viewport.width >= 390) await ad.locator('iframe').waitFor({state:'attached'});
-      const adGeometry = await ad.evaluate(node => {
+      if (!bannerHiddenInPlay && viewport.width >= 390) await ad.locator('iframe').waitFor({state:'attached'});
+      const adGeometry = bannerHiddenInPlay ? null : await ad.evaluate(node => {
         const rect = node.getBoundingClientRect();
         const surface = node.closest('.experience-stage').querySelector('.experience-stage__surface').getBoundingClientRect();
         const frame = node.querySelector('iframe');
         return { gap: rect.top - surface.bottom, width: frame?.width, height: frame?.height, unit: node.dataset.adUnit };
       });
-      if (viewport.width >= 390) {
-        // The 40px play buffer is the standard contract. In a short landscape
-        // immersive viewport the gap is dropped entirely, so the only
-        // requirement there is that the banner never overlaps the play
-        // surface (see the landscape ad-strip rule in experienceStage.css).
-        const shortLandscapeStage = viewport.width > viewport.height && viewport.height <= 620;
-        assert.ok(adGeometry.gap >= (shortLandscapeStage ? 0 : 39), `${slug}: 40px buffer after play surface`);
-        assert.ok(['728x90', '320x50'].includes(adGeometry.unit), 'existing Experience unit contract');
-        assert.equal(`${adGeometry.width}x${adGeometry.height}`, adGeometry.unit, 'creative remains unscaled');
-        if (initialUnit === adGeometry.unit) assert.ok(await ad.locator('iframe').evaluate(node => node === window.__originalExperienceAd), 'entry does not reload unchanged creative');
-      } else assert.equal(await ad.locator('iframe').count(), 0, 'too narrow: no cropped creative');
+      if (bannerHiddenInPlay) {
+        assert.equal(await stage.locator('[data-experience-banner-strip]').count(), 0, `${slug}: the rail is unmounted, not merely hidden`);
+        const surfaceBox = await stage.locator('.experience-stage__surface').boundingBox();
+        assert.ok(surfaceBox && surfaceBox.height >= viewport.height * 0.6, `${slug}: the play surface takes the space the rail gave back`);
+      } else {
+        if (viewport.width >= 390) {
+          // The 40px play buffer is the standard contract. In a short landscape
+          // immersive viewport the gap is dropped entirely, so the only
+          // requirement there is that the banner never overlaps the play
+          // surface (see the landscape ad-strip rule in experienceStage.css).
+          const shortLandscapeStage = viewport.width > viewport.height && viewport.height <= 620;
+          assert.ok(adGeometry.gap >= (shortLandscapeStage ? 0 : 39), `${slug}: 40px buffer after play surface`);
+          assert.ok(['728x90', '320x50'].includes(adGeometry.unit), 'existing Experience unit contract');
+          assert.equal(`${adGeometry.width}x${adGeometry.height}`, adGeometry.unit, 'creative remains unscaled');
+          if (initialUnit === adGeometry.unit) assert.ok(await ad.locator('iframe').evaluate(node => node === window.__originalExperienceAd), 'entry does not reload unchanged creative');
+        } else assert.equal(await ad.locator('iframe').count(), 0, 'too narrow: no cropped creative');
+      }
       await stage.getByRole('button', { name: 'Help', exact: true }).click();
       await stage.getByRole('button', { name: 'Close help', exact: true }).waitFor();
       await p.keyboard.press('Escape');

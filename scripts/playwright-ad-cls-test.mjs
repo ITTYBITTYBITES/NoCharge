@@ -26,11 +26,9 @@ try {
     const page = await context.newPage();
     for (const route of ['/', '/arcade/', '/tools/', '/printables/', '/guides/', '/articles/', '/tools/word-counter/', '/printables/garden-path-maze/', '/arcade/word-loom/', '/experiences/shattered-foil/', '/guides/a-local-first-workflow-for-browser-tools/', '/articles/free-browser-games-no-account/', '/articles/checkers-variant-and-mandatory-captures/', '/setup/', '/setup/60-keyboards-and-arrow-key-access/']) {
       await page.goto(`${origin}${route}${mode === 'auto' ? '?previewEvent=halloween' : ''}`);
-      if (route.startsWith('/experiences/')) {
-        const stage = page.locator('.experience-stage');
-        await stage.getByRole('button', { name: 'Play', exact: true }).click();
-        await stage.locator('.shattered-foil-root').waitFor();
-      }
+      // Shattered Foil declares `fullscreenBanner: 'hidden'`, so its rail is
+      // measured in the readable page state; the immersive stage must then drop
+      // the slot entirely instead of leaving a creative behind a hidden box.
       await page.waitForFunction(() => document.querySelectorAll('.ad-slot[data-ad-status="active"]').length > 0);
       const slots = page.locator('.ad-slot[data-ad-status="active"]');
       assert.ok(await slots.count(), route);
@@ -70,6 +68,16 @@ try {
             `${route} ${slotId}: the authored article anchor reserves a stable height (${JSON.stringify(dimensions)})`);
         }
         if (dimensions.gap !== null) assert.ok(dimensions.gap >= -1, `${route}: banner stays outside play surface`);
+      }
+      if (route.startsWith('/experiences/')) {
+        const stage = page.locator('.experience-stage');
+        await stage.getByRole('button', { name: 'Play', exact: true }).click();
+        await stage.locator('.shattered-foil-root').waitFor();
+        assert.equal(await page.locator('[data-ad-slot="experience-detail-after-interaction"]').count(), 0,
+          `${route}: the hidden-banner policy unmounts the rail while the stage owns the viewport`);
+        assert.equal(await page.locator('.ad-slot[data-ad-status="active"]').count(), 0, `${route}: no creative stays mounted behind the hidden rail`);
+        const stageBox = await stage.boundingBox();
+        assert.ok(stageBox && stageBox.height > 0, `${route}: the stage keeps its box without the rail`);
       }
     }
     await context.close();

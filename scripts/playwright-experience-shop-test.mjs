@@ -581,8 +581,13 @@ try {
               if (slug === 'yearglass-sanctuary') await page.getByRole('button', { name: 'Enter your sanctuary', exact: true }).click();
               else await page.locator('[data-sf-click]').filter({ hasText: 'Play Solitaire' }).click();
             }
-            assert.equal(await page.locator('[data-ad-slot]').count(), 1, `${slug} has exactly one display-ad slot`);
-            assert.equal(await page.locator('.experience-stage [data-ad-slot="experience-detail-after-interaction"]').count(), 1, `${slug} banner is inside fullscreen target`);
+            // Shattered Foil declares the hidden banner policy: its single slot is
+            // reserved in the readable page and unmounted once the stage is immersive.
+            const bannerHiddenAfterPlay = slug === 'shattered-foil';
+            assert.equal(await page.locator('[data-ad-slot]').count(), bannerHiddenAfterPlay ? 0 : 1,
+              bannerHiddenAfterPlay ? `${slug} drops its stage rail while immersive` : `${slug} has exactly one display-ad slot`);
+            assert.equal(await page.locator('.experience-stage [data-ad-slot="experience-detail-after-interaction"]').count(), bannerHiddenAfterPlay ? 0 : 1,
+              bannerHiddenAfterPlay ? `${slug} leaves no creative behind the hidden rail` : `${slug} banner is inside fullscreen target`);
             assert.equal(externalRequests.length, externalRequestCountBeforeRoute, 'Experience makes no third-party request on load or play without selecting its optional external link');
           } else {
             assert.fail(`${slug} is not a supported Experience presentation`);

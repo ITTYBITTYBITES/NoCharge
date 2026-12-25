@@ -1,10 +1,29 @@
 import { AdSlot } from '../../components/AdSlot';
 import { useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
+import { releaseLandscapeLock, requestLandscapeLock } from '../../lib/landscapeLock';
 import './experienceStage.css';
 
+export interface ExperienceStageProps {
+  title: string;
+  slug: string;
+  preview?: boolean;
+  previewCard?: ReactNode;
+  /**
+   * Below-stage banner policy while the stage owns the viewport. `hidden` drops
+   * the rail entirely, mirroring `fullscreenBanner: 'hidden'` on the Arcade
+   * stage (Solitaire); the normal on-page slot is unaffected.
+   */
+  fullscreenBanner?: 'reserved' | 'hidden';
+  /**
+   * Asks for a landscape lock while immersive, using the experience's own stored
+   * preference. A no-op where the platform cannot lock (iOS Safari, desktop).
+   */
+  landscapeLock?: boolean;
+}
+
 /** Presentation only: never remounts the game or owns its saves/audio/ad lifecycle. */
-export function ExperienceStage({ title, slug, preview = false, previewCard, children }: PropsWithChildren<{ title: string; slug: string; preview?: boolean; previewCard?: ReactNode }>) {
+export function ExperienceStage({ title, slug, preview = false, previewCard, fullscreenBanner = 'reserved', landscapeLock = false, children }: PropsWithChildren<ExperienceStageProps>) {
   const { t } = useT();
   const stage = useRef<HTMLDivElement>(null);
   const enter = useRef<HTMLButtonElement>(null);
@@ -33,6 +52,21 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, chi
       window.dispatchEvent(new CustomEvent('nocharge:experience-stage-active', { detail: { slug, active: false } }));
     };
   }, [active, slug]);
+  // Landscape: the ported controller redirects its own fullscreen button into
+  // this shared stage, so it never reached its orientation lock. Ask for the
+  // lock here instead, and re-ask after native fullscreen changes (Android only
+  // honours lock() in fullscreen). Everything else resolves as a no-op.
+  useEffect(() => {
+    if (!active || !landscapeLock) return undefined;
+    const attempt = () => { void requestLandscapeLock(); };
+    attempt();
+    document.addEventListener('fullscreenchange', attempt);
+    return () => {
+      document.removeEventListener('fullscreenchange', attempt);
+      releaseLandscapeLock();
+    };
+  }, [active, landscapeLock]);
+
   useEffect(() => {
     if (!active || !stage.current) return;
     const host = stage.current;
@@ -119,7 +153,10 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, chi
     }
     setHelp(false); setActive(false);
   };
-  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} data-preview={!active && preview ? 'true' : undefined} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined}>
+  // `active` is the expanded, viewport-owning state — the Experience equivalent
+  // of the Arcade fullscreen stage, and the state the banner policy applies to.
+  const showBannerRail = !(active && fullscreenBanner === 'hidden');
+  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} data-preview={!active && preview ? 'true' : undefined} data-experience-fullscreen-banner={fullscreenBanner} data-experience-landscape-lock={landscapeLock ? 'true' : undefined} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined}>
     <div className="experience-stage__toolbar">
       <strong>{title}</strong>
       <div className="experience-stage__actions">
@@ -142,9 +179,12 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, chi
     </div>}
     {!active && previewCard}
     <div className="experience-stage__surface" hidden={!active && !preview} data-preview={!active && preview ? 'true' : undefined} ref={node => { if (node) node.inert = !active; }} aria-hidden={!active}>{children}</div>
-    {/* One persistent slot inside the native fullscreen target, never over play. */}
-    <div className="experience-stage__advertising" data-experience-banner-strip>
+    {/* One persistent slot inside the native fullscreen target, never over play.
+        An experience that declares `fullscreenBanner: 'hidden'` unmounts the rail
+        while immersive (Solitaire's rule), so no creative stays mounted behind a
+        hidden box. */}
+    {showBannerRail && <div className="experience-stage__advertising" data-experience-banner-strip data-experience-banner-policy={fullscreenBanner}>
       <AdSlot slotId="experience-detail-after-interaction" />
-    </div>
+    </div>}
   </div>;
 }
