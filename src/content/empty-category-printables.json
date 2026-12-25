@@ -3073,7 +3073,7 @@
     "slug": "dice-games-choose-one-of-two-dice-totals",
     "title": "Dice & Roll-and-Write Games: Choose one of two dice totals",
     "summary": "An eight-turn two-dice game where every roll offers a sum and a difference, and only the banked number counts.",
-    "instructions": "Two players, two ordinary six-sided dice and one pencil each. Every turn, roll both dice, work out the sum and the difference (the larger die minus the smaller die), then bank exactly one of those two numbers. Write the dice, both numbers and the banked number in the row for that turn, then add the banked number to your running total. A double offers a difference of 0, so a double always banks its sum. Eight turns each, no skipping. When both players have eight rows, compare totals; the higher total wins and equal totals tie. Nothing is subtracted, so totals only grow.",
+    "instructions": "Two players, two dice and a pencil each. Every turn, roll both dice, work out the sum and the difference (larger minus smaller), then bank exactly one of them and add it to your running total. Write the dice, both numbers and the banked number in that turn's row. A double gives a difference of 0, so a double always banks its sum. Eight turns each, and nothing is subtracted. The higher total wins; equal totals tie.",
     "prompts": [
       "Worked example: a 5 and a 2 give a sum of 7 and a difference of 3; banking 7 puts you at 7, banking 3 puts you at 3.",
       "Check every row before passing the dice: dice, sum, difference, banked number and new running total must all agree."
@@ -3135,7 +3135,7 @@
     "slug": "dice-games-build-a-three-digit-number",
     "title": "Dice & Roll-and-Write Games: Build a three-digit number",
     "summary": "A four-round dice game that fills the hundreds, tens and ones places in roll order and scores the higher number.",
-    "instructions": "Two players, one ordinary six-sided die and a pencil each. In each round, both players roll the die three times. Roll 1 becomes your hundreds digit, roll 2 your tens digit and roll 3 your ones digit; write each digit the moment it falls, because no place may be swapped or rewritten. A zero is impossible on a die, so every number stays three digits. Compare the two numbers at the end of the round: the higher number scores 1 point, and if the numbers are equal both score nothing. Four rounds, then add the points; the higher score wins. A 2-2 point tie is broken by the higher hundreds digit of the final round, and if that also matches, the round is a draw.",
+    "instructions": "Two players, one die and a pencil each. Each round, both players roll three times: roll 1 is your hundreds digit, roll 2 the tens and roll 3 the ones, written the moment it falls, because no place is swapped. A die has no zero, so every number stays three digits. The higher number scores 1 point and equal numbers score nothing. Four rounds, then compare points; a 2-2 tie goes to the higher hundreds digit of round 4.",
     "prompts": [
       "Worked example: rolls 6, 1 and 4 build 614 while rolls 5, 5 and 2 build 552; 614 is the higher number because the hundreds digit 6 beats 5, so A wins the round.",
       "Record the three rolls in the order they fell, then write the finished number beneath them before comparing."
@@ -3199,10 +3199,10 @@
     "slug": "dice-games-place-digits-for-a-high-total",
     "title": "Dice & Roll-and-Write Games: Place digits for a high total",
     "summary": "A two-round place-value game with five rolls per player and no second chances once a digit is written.",
-    "instructions": "Two players, one ordinary six-sided die and a pencil each. Each round gives five rolls. After every roll, write that digit into any empty place in your five-place column, from ten-thousands down to ones. Once written a digit is fixed, and a place left empty counts as 0. When all five places are filled, read the number aloud and compare: the higher number wins the round. Two rounds, and a 1-1 tie is broken by the higher total of the two numbers. The largest number this sheet allows is 66,666 and the smallest is 11,111, so decide early whether you are chasing the highest places or blocking a weak roll.",
+    "instructions": "Two players, one die and a pencil each. Each round gives five rolls. Write each digit into any empty place of your five-place column, ten-thousands down to ones; a written digit is fixed and a place left empty counts as 0. Read the finished number and compare: the higher number wins the round. Two rounds, and a 1-1 tie goes to the higher total. The largest number this sheet allows is 66,666, the smallest 11,111.",
     "prompts": [
       "Worked example: rolls 6, 2, 6, 1, 4 written as 66,214 beat rolls 5, 5, 5, 5, 3 written as 55,553.",
-      "Before writing each digit, say which place you are filling and why, so the choice can be checked afterwards."
+      "Say which place you are filling and why before writing, so the choice can be checked afterwards."
     ],
     "activity": {
       "type": "form",
@@ -3274,10 +3274,10 @@
     "slug": "dice-games-place-digits-for-a-low-total",
     "title": "Dice & Roll-and-Write Games: Place digits for a low total",
     "summary": "The place-value game reversed: three rounds of five rolls where the smallest fixed number wins the round.",
-    "instructions": "Two players, one ordinary six-sided die and a pencil each. Each round gives five rolls. After every roll, write that digit into any empty place in your five-place column, from ten-thousands down to ones. A written digit is fixed, and any place still empty at the end counts as 0. The smallest number wins the round, so a high roll belongs in the ones place and the ten-thousands place is the one to protect. Three rounds; each round win scores 1 point, and equal numbers score nothing. The higher point total wins, and a 2-2 or 3-3 point tie is settled by the smaller number in the final round.",
+    "instructions": "Two players, one die and a pencil each. Each round gives five rolls. Write each digit into any empty place of your five-place column, ten-thousands down to ones; a written digit is fixed and a place left empty counts as 0. The smallest number wins the round, so a high roll belongs in the ones place. Three rounds score 1 point each, equal numbers score nothing, and a points tie goes to the smaller final number.",
     "prompts": [
       "Worked example: rolls 1, 4, 2, 6, 3 written as 12,463 beat rolls 6, 4, 2, 1, 3 written as 24,163.",
-      "After each round, write one sentence under the compare row explaining where the winning digit placement happened."
+      "After each round, explain under the compare row where the winning placement happened."
     ],
     "activity": {
       "type": "form",
@@ -3352,7 +3352,7 @@
     "slug": "dice-games-reach-an-exact-target-cooperatively",
     "title": "Dice & Roll-and-Write Games: Reach an exact target cooperatively",
     "summary": "A team-of-two-or-more game with ten shared turns to land exactly on 40, where an overshoot forces a subtraction.",
-    "instructions": "Two or more players share one running total that starts at 0 and one ordinary six-sided die. Play ten turns in rotation. On your turn roll once: if adding the roll keeps the total at 40 or below, add it; if it would pass 40, subtract the roll instead, but never below 0. Write the player label (A, B, C), the roll, the operation and the new shared total each turn. The team wins by landing on exactly 40 at the end of any turn; landing on 40 ends play immediately, so the remaining rows are struck through. If ten turns finish without 40, the sheet records the closest shared total as the result. No individual scores, no stakes, and no hidden information: everyone sees every roll.",
+    "instructions": "Two or more players share one total, starting at 0, and one die. Play ten turns in rotation: roll once, then add the roll if the total stays at 40 or below, otherwise subtract it, but never below 0. Write the player label, roll, operation and shared total each turn. Landing on exactly 40 wins at once; otherwise the closest total is the team result. Everyone sees every roll, and no stakes are involved.",
     "prompts": [
       "Worked example: at 37 a roll of 5 would pass 40, so subtract it and continue from 32; at 38 a roll of 2 lands exactly on 40 and wins.",
       "Talk through the choice out loud before writing, then record the rule that made the final turn possible."
@@ -3421,7 +3421,7 @@
     "slug": "dice-games-collect-different-totals-game",
     "title": "Dice & Roll-and-Write Games: Collect different totals game",
     "summary": "Three rounds of two-dice rolls where repeat totals score nothing and only newly collected sums from 2 to 12 fill the grid.",
-    "instructions": "Two players, two ordinary six-sided dice and a pencil each. A round gives five turns per player. Each turn roll both dice and add them. If that total is new for you this round, write it in its own box on your grid; if you have already collected it, cross the turn out and score nothing for it. When the round ends, count your filled boxes and write the counts in the round-counts row at the bottom. Three rounds, and the round columns restart empty each round. Totals can only run from 2 to 12, so eleven boxes is a perfect round. The player with more collected boxes overall wins, and a tie is settled by the highest total collected in round 3.",
+    "instructions": "Two players, two dice and a pencil each. A round gives five turns per player. Roll both dice and add them: if the total is new for you this round, write it in its own box; if you already collected it, cross the turn out and score nothing. Count your filled boxes at the end of each round and write the counts in the round-counts row. Three rounds, columns restart each round. Most boxes wins; a tie goes to the highest total collected in round 3.",
     "prompts": [
       "Worked example: collecting 7 then rolling 7 again wastes the second turn, while a later 11 opens a new box worth the same one point.",
       "Notice aloud which totals the two dice can and cannot reach before the first roll, then check that no box outside 2 to 12 gets filled."
@@ -3689,10 +3689,10 @@
     "slug": "game-design-templates-turn-sequence-flowchart",
     "title": "Make Your Own Tabletop Games: Turn sequence flowchart",
     "summary": "Write the loop of one turn as ordered steps, one branch and one exception, so a first-time player can follow it alone.",
-    "instructions": "Use this sheet after a one-page concept brief exists. Write one turn as numbered steps in the order a player performs them, then add the single decision that sends a player down a different path and the change of state that follows each step. Every step must name something a player can see or do with the components: draw, place, roll, move, pass, score. Keep the whole loop to six steps or fewer; a longer turn is usually two turns. Finally write one exception, such as what happens when a player cannot act, and test the sequence by reading it aloud while someone acts it out with counters. Revise the sheet, not the reader, if the acting out needs a rule that is not written.",
+    "instructions": "Use this sheet after a one-page concept brief exists. Write one turn as numbered steps in the order a player performs them, and name what changes on the table after each step: draw, place, roll, move, pass or score. Keep the loop to six steps or fewer, because a longer turn is usually two turns. Add one if/then branch with a visible condition and one exception, then read the sequence aloud while someone acts it out.",
     "prompts": [
-      "Draft the loop as a chain such as draw, place, resolve, pass, then mark which step a first-time player most often skipped in playtest.",
-      "Write the decision branch as an if/then pair with a visible condition, for example if the deck is empty, then reshuffle the discard pile and draw one."
+      "Draft the loop as a chain such as draw, place, resolve, pass, then mark the step a first-time player most often skipped.",
+      "Write the branch as an if/then pair with a visible condition, such as if the deck is empty, then reshuffle and draw one."
     ],
     "activity": {
       "type": "form",
@@ -3749,7 +3749,7 @@
     "slug": "game-design-templates-component-inventory-planner",
     "title": "Make Your Own Tabletop Games: Component inventory planner",
     "summary": "Count every physical piece a print-and-play game needs, with its size, material and job in the rules.",
-    "instructions": "List what the game physically needs before designing anything else. For each component record how many, the cut size on Letter or A4 paper, the material, and the rule it serves: a token that nothing in the rules refers to is a component you can delete. Counters and coins work well at 18 mm to 20 mm so they are easy to pick up; cards are usually 63 mm by 88 mm and four fit on one Letter sheet. Add up the totals at the bottom and check the sheet count against your printer budget. If the inventory needs more than four Letter sheets, cut components before adding rules that need them.",
+    "instructions": "List what the game physically needs before designing anything else. For each component record how many, the cut size on Letter or A4, the material and the rule that names it; a token no rule refers to can be deleted. Counters work at 18 to 20 mm, and four 63 by 88 mm cards fit one Letter sheet. Add the totals at the bottom, and if the inventory needs more than four Letter sheets, cut components before adding rules.",
     "prompts": [
       "Start with the smallest set that lets one player take one turn, then add pieces only when a rule names them.",
       "Total the sheet count and write the page count beside the material column, because print-and-play players decide from that number."
@@ -3810,7 +3810,7 @@
     "slug": "game-design-templates-original-card-layout-workshop",
     "title": "Make Your Own Tabletop Games: Original card layout workshop",
     "summary": "Design four original cards with a fixed text order, one readable trigger and one written edge case each.",
-    "instructions": "Design four cards for your own game on one sheet, then copy the finished wording onto blank cards. Keep the same reading order on every card: name, when it can be played, what it does, then the cost or limit. Front-load the information a player needs mid-turn. Keep the effect to one sentence of twenty words or fewer at normal type size, and write the smallest readable font you would accept in the corner so a test player can tell you whether it is legible at arm's length. Give each card one edge case, such as what happens if it is played when the deck is empty. These four cards are a test set, not a finished deck.",
+    "instructions": "Design four cards, then copy the finished wording onto blank cards. Keep one reading order on every card: name, when it can be played, what it does, then the cost or limit. Front-load what a player needs mid-turn, keep the effect to one sentence of twenty words or fewer, and note the smallest legible font you would accept. Give each card one edge case, then test these four before drawing a full deck.",
     "prompts": [
       "Write the trigger as a condition a player can see, for example play only after a roll of 6, rather than play when it feels right.",
       "Swap two cards with a test player and ask them to act out each trigger; if they pause, rewrite the card rather than explaining it."
@@ -3870,7 +3870,7 @@
     "slug": "game-design-templates-original-tile-set-planner",
     "title": "Make Your Own Tabletop Games: Original tile set planner",
     "summary": "Plan a small tile set with a counted mix of features and one written rule for every tile type.",
-    "instructions": "Plan a tile set a printer can produce from one or two Letter sheets. Give each tile type an identifier, the features on its edges, how many copies exist, and the rule that applies when it is drawn or placed. Keep the total copies between twelve and twenty-four so a solo test finishes in under twenty minutes, and check the mix: if a feature appears on only one tile it will almost never come up. Square tiles cut cleanly at 50 mm, giving nine tiles per Letter sheet with margins. Write the distribution totals at the bottom and confirm they add up to the copy count before you print anything.",
+    "instructions": "Plan a tile set that one or two Letter sheets can print. For each tile type give an identifier, the features on its edges, how many copies exist and the rule for drawing or placing it. Keep the total between twelve and twenty-four copies so a solo test finishes in under twenty minutes, and check the mix: a feature on a single tile will almost never appear. Square tiles cut cleanly at 50 mm, nine to a Letter sheet.",
     "prompts": [
       "Count copies per feature and rewrite the set if any feature appears fewer than three times in the whole bag.",
       "Play one solo test with the planned distribution and record which tile type you were always hoping to draw."
@@ -3930,10 +3930,10 @@
     "slug": "game-design-templates-simple-movement-board-planner",
     "title": "Make Your Own Tabletop Games: Simple movement board planner",
     "summary": "Map a short board in space ranges with the event and direction change on each, then test one lap.",
-    "instructions": "Plan a board of at most thirty spaces by grouping them into ranges rather than drawing every square. For each range write the event that happens when a player lands there, whether movement carries on forwards or turns back, and how a player who overshoots the last space is handled. Keep the total below thirty spaces so one lap takes under two minutes with a single die, and give every space a rule: a blank space is a decision you have not made. Draw the final board once the ranges are settled, then run one lap with counters and mark every range that confused a player.",
+    "instructions": "Plan a board of at most thirty spaces by grouping them into ranges instead of drawing every square. For each range write the event on landing, whether movement carries on or turns back, and how an overshoot of the last space is handled. Keep the board under thirty spaces so one lap takes under two minutes with one die, and give every space a rule. Draw it once the ranges are settled, then run one lap with counters.",
     "prompts": [
-      "Write what happens on overshoot before drawing the board, for example bounce back the extra spaces, because the last few spaces decide most games.",
-      "Test one lap and put a mark beside each range where a player asked what happens next; each mark is a rule to rewrite."
+      "Write the overshoot rule before drawing the board, for example bounce back the extra spaces, because the last few spaces decide most games.",
+      "After one lap, put a mark beside each range where a player asked what happens next; each mark is a rule to rewrite."
     ],
     "activity": {
       "type": "form",
@@ -3989,7 +3989,7 @@
     "slug": "game-design-templates-scoring-system-comparison",
     "title": "Make Your Own Tabletop Games: Scoring system comparison",
     "summary": "Compare two scoring rules for the same game, name what each rewards and what it breaks, then choose one with evidence.",
-    "instructions": "Score the same finished game two ways and compare them on one sheet. Write each rule exactly as a player would apply it, name what behaviour it rewards, and predict the failure it invites: a rule that pays for collecting sets invites hoarding, a rule that pays only at the end hides the standing, and a rule that pays every turn invites a runaway leader. Test both with three short plays, then write the verdict: which rule made the final turn tense, and which one a losing player could still understand. Keep the chosen rule and record the reason so a later revision cannot quietly undo it.",
+    "instructions": "Score the same finished game two ways and compare them here. Write each rule as a player would apply it, name what it rewards and the failure it invites: paying for sets invites hoarding, paying only at the end hides the standing, paying every turn invites a runaway leader. Test both with three short plays, then record which rule made the final turn tense. Keep the winner and the reason.",
     "prompts": [
       "Write a worked final score for the same made-up play under both rules so the comparison is about numbers, not impressions.",
       "Ask a player who lost which rule they could still follow at the end, and record that answer in the verdict row."
