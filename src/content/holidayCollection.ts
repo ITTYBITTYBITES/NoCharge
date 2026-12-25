@@ -1,4 +1,4 @@
-import { getPublishedBySection } from './registry';
+import { getSectionEntries } from './catalogCache';
 import type { PublishedPrintableItem } from './schemas';
 
 /**
@@ -42,7 +42,7 @@ const HOLIDAY_COLLECTION_SLUGS = [
 ] as const;
 
 export function getHolidayCollectionEntries(): readonly PublishedPrintableItem[] {
-  const published = getPublishedBySection('printables');
+  const published = getSectionEntries('printables');
   const bySlug = new Map(published.map((entry) => [entry.slug, entry]));
   return HOLIDAY_COLLECTION_SLUGS
     .map((slug) => bySlug.get(slug))

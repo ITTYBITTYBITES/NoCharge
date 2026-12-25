@@ -10,12 +10,12 @@ import { BrandMark } from '../components/Brand';
 import { ArrowIcon, SearchIcon } from '../components/Icons';
 import { DestinationRow, SectionHeading, StatusBadge, TextLink } from '../components/Primitives';
 import { CONTENT_SECTIONS } from '../content/sections';
-import { getFeaturedEntries, getFacets, getPublishedEntries } from '../content/registry';
+import { getFeaturedManifestEntries, getManifestFacets, catalogManifest } from '../content/manifest';
 import { getHomeExperienceCards } from '../content/homeDiscovery';
 
 const tints = ['lime', 'peach', 'blue', 'lilac', 'mint'] as const;
 const sectionDestinations = CONTENT_SECTIONS.map((section, index) => {
-  const count = getFacets().sections.find((facet) => facet.id === section.id)?.count ?? 0;
+  const count = getManifestFacets().sections.find((facet) => facet.id === section.id)?.count ?? 0;
   return {
     number: String(index + 1).padStart(2, '0'),
     kind: section.icon,
@@ -31,7 +31,7 @@ const destinations = [
   {
     number: '06', kind: 'discover' as const, title: 'Discover', href: '/discover/', tint: 'yellow' as const,
     description: 'Filter the complete published library across games, experiences, tools, guides, and printables.',
-    badge: <StatusBadge>{getPublishedEntries().length} entries</StatusBadge>,
+    badge: <StatusBadge>{catalogManifest.length} entries</StatusBadge>,
   },
  ];
 
@@ -56,10 +56,10 @@ function HeroArtwork() {
 
 export function HomePage() {
   const featured = CONTENT_SECTIONS
-    .map((section) => getFeaturedEntries(section.id)[0])
+    .map((section) => getFeaturedManifestEntries(section.id)[0])
     .filter((entry) => entry !== undefined);
   const experienceEntries = getHomeExperienceCards();
-  const libraryCount = getPublishedEntries().length;
+  const libraryCount = catalogManifest.length;
 
   return (
     <div className="page-container home-page">

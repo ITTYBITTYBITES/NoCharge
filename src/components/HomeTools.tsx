@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
-import { getPublishedBySection } from '../content/registry';
+import { getPublishedManifestEntries } from '../content/manifest';
 import { getContentPath } from '../content/sections';
-import { getToolGroups } from '../content/toolDiscovery';
+import { compareForDisplay } from '../lib/localePinning';
 import { ArrowIcon } from './Icons';
 import { SectionHeading } from './Primitives';
 import { ToolPreview } from './ToolPreview';
@@ -14,7 +14,8 @@ const picks = [
 ] as const;
 
 export function HomeTools() {
-  const published = getPublishedBySection('tools');
+  const published = getPublishedManifestEntries('tools');
+  const categories = [...new Set(published.map((tool) => tool.category))].sort(compareForDisplay);
   const tools = picks.flatMap(pick => {
     const entry = published.find(item => item.slug === pick.slug);
     return entry ? [{ ...pick, entry }] : [];
@@ -35,7 +36,7 @@ export function HomeTools() {
       </article>)}
     </div>
     <nav className="home-tools__categories" aria-label="Tool categories">
-      {getToolGroups().map(group => <Link key={group.id} to={`/tools/?${new URLSearchParams({ category: group.category })}#directory-title`}>{group.category}</Link>)}
+      {categories.map(category => <Link key={category} to={`/tools/?${new URLSearchParams({ category })}#directory-title`}>{category}</Link>)}
     </nav>
     <Link className="button button--primary home-printables__cta" to="/tools/">Explore all tools <ArrowIcon /></Link>
   </section>;

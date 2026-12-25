@@ -1,4 +1,4 @@
-import { getPublishedBySection } from './registry';
+import { getSectionEntries } from './catalogCache';
 import { compareForDisplay, foldAsciiCase } from '../lib/localePinning';
 
 const descriptions: Record<string, string> = {
@@ -20,7 +20,7 @@ export function toolCategoryId(category: string): string {
 }
 
 export function getToolGroups() {
-  const tools = getPublishedBySection('tools');
+  const tools = getSectionEntries('tools');
   return [...new Set(tools.map((tool) => tool.category))].sort(compareForDisplay).map((category) => {
     const entries = tools.filter((tool) => tool.category === category).sort((a, b) => compareForDisplay(a.title, b.title));
     return { category, id: toolCategoryId(category), description: descriptions[category] ?? `Explore ${foldAsciiCase(category)} with interactive browser tools.`, entries };

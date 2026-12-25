@@ -1,4 +1,4 @@
-import { getPublishedBySection } from './registry';
+import { getSectionEntries } from './catalogCache';
 import type { PublishedPrintableItem } from './schemas';
 import { compareForDisplay, foldAsciiCase } from '../lib/localePinning';
 
@@ -19,7 +19,7 @@ export function getPrintableCategoryPath(category: string): string {
 
 export function getPrintableCategories(): PrintableCategory[] {
   const groups = new Map<string, PublishedPrintableItem[]>();
-  for (const publishedEntry of getPublishedBySection('printables')) {
+  for (const publishedEntry of getSectionEntries('printables')) {
     if (publishedEntry.kind !== 'printable') continue;
     const entries = groups.get(publishedEntry.category) ?? [];
     entries.push(publishedEntry);

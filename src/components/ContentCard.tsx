@@ -6,9 +6,9 @@ import { Link } from 'react-router';
 import { AdaptiveIcon } from './AdaptiveIcon';
 import { ArcadeGamePreview } from './ArcadeGamePreview';
 import { getContentPath, getSectionDefinition } from '../content/sections';
-import type { PublishedCatalogEntry } from '../content/schemas';
+import type { ContentCardEntry } from '../content/schemas';
 
-export function ContentCard({ entry, compact = false, actionLabel, tagLimit = compact ? 2 : 3 }: { entry: PublishedCatalogEntry; compact?: boolean; actionLabel?: string; tagLimit?: number }) {
+export function ContentCard({ entry, compact = false, actionLabel, tagLimit = compact ? 2 : 3 }: { entry: ContentCardEntry; compact?: boolean; actionLabel?: string; tagLimit?: number }) {
   const section = getSectionDefinition(entry.section);
   return (
     <article

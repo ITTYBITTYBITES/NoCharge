@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { getPublishedBySection } from '../content/registry';
+import { getSectionEntries } from '../content/catalogCache';
 import { getContentPath } from '../content/sections';
 import { ArrowIcon } from './Icons';
 import { SectionHeading } from './Primitives';
@@ -13,7 +13,7 @@ const previewKinds: Readonly<Record<string, ToolPreviewKind>> = {
 };
 
 export function FeaturedToolPreviews() {
-  const featured = getPublishedBySection('tools').flatMap(entry => {
+  const featured = getSectionEntries('tools').flatMap(entry => {
     if (entry.kind !== 'tool' || !entry.featured) return [];
     const preview = previewKinds[entry.slug];
     return preview ? [{ entry, preview }] : [];

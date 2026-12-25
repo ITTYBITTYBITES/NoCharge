@@ -1,6 +1,5 @@
 import { arcadePlayMode } from '../content/arcadeDiscovery';
 import { ShareControl } from '../components/ShareControl';
-import { getContentPath } from '../content/registry';
 import { availabilityLabel } from '../content/experienceAvailability';
 import { Fragment, useEffect, useState } from 'react';
 import { Link } from 'react-router';
@@ -13,8 +12,9 @@ import { trackToolEmbedLoad } from '../integrations/analytics';
 import { useConsent } from '../theme/ConsentProvider';
 import { Breadcrumbs } from '../components/Primitives';
 import { ContentCard } from '../components/ContentCard';
-import { getSectionDefinition } from '../content/sections';
-import { getPublishedBySection, getRelatedEntries } from '../content/registry';
+import { getContentPath, getSectionDefinition } from '../content/sections';
+import { getSectionEntries } from '../content/catalogCache';
+import { getRelatedManifestEntries } from '../content/manifest';
 import type { PublishedCatalogEntry } from '../content/schemas';
 import { InteractiveModuleSlot } from '../modules/InteractiveModuleSlot';
 import { getExperienceTheme } from '../content/experienceThemes';
@@ -89,7 +89,7 @@ function EmbedInstructions({ slug, title }: { slug: string; title: string }) {
 
 export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedCatalogEntry; embed?: boolean }) {
   const section = getSectionDefinition(entry.section);
-  const related = getRelatedEntries(entry, entry.kind === 'tool' && entry.slug === 'sudoku-helper' ? 6 : 3);
+  const related = getRelatedManifestEntries(entry, entry.kind === 'tool' && entry.slug === 'sudoku-helper' ? 6 : 3);
   const published = new Date(`${entry.publishedAt}T12:00:00Z`);
   const updated = new Date(`${entry.updatedAt}T12:00:00Z`);
   const isArcadeGame = entry.kind === 'arcade';
@@ -384,7 +384,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
       )}
 
       {entry.kind === 'tool' && (() => {
-        const siblings = getPublishedBySection('tools').filter((candidate) => candidate.category === entry.category && candidate.id !== entry.id);
+        const siblings = getSectionEntries('tools').filter((candidate) => candidate.category === entry.category && candidate.id !== entry.id);
         return siblings.length > 0 ? <section className="related-content" aria-labelledby="related-category-title"><h2 id="related-category-title">More {entry.category} tools</h2><div className="catalog-grid catalog-grid--related">{siblings.map((sibling) => <ContentCard key={sibling.id} entry={sibling} compact />)}</div></section> : null;
       })()}
       {related.length > 0 && (

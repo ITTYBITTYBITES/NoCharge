@@ -16,7 +16,7 @@ import { ContentCard } from '../components/ContentCard';
 import { ExperienceProductDirectory, type StudioCategoryFilter } from '../components/ExperienceProductDirectory';
 import { EmptyState, PageIntro, SectionHeading } from '../components/Primitives';
 import { getSectionDefinition } from '../content/sections';
-import { getPublishedBySection } from '../content/registry';
+import { getSectionEntries } from '../content/catalogCache';
 import type { ContentSection } from '../content/schemas';
 import { getToolGroups, toolHubFaq } from '../content/toolDiscovery';
 import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
@@ -44,7 +44,7 @@ const studioFilterOptions: readonly {
 export function SectionLandingTemplate({ section, initialCategory, afterIntro }: { section: ContentSection; initialCategory?: string; afterIntro?: ReactNode }) {
   const definition = getSectionDefinition(section);
   const { t, tn } = useT();
-  const entries = getPublishedBySection(section);
+  const entries = getSectionEntries(section);
   const directoryAdSlot = directoryAdSlots[section];
   const categories = uniqueLabels(entries.map(entry => entry.category), categoryLabel);
   const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay);

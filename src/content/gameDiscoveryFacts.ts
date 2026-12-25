@@ -1,5 +1,5 @@
-import { getPublishedEntries } from './registry';
-import type { PublishedCatalogEntry } from './schemas';
+import { catalogManifest } from './manifest';
+import type { ContentCardEntry } from './schemas';
 import { getContentPath } from './sections';
 import { categoryLabel, groupedTags } from './discoveryTaxonomy';
 import { arcadePlayMode } from './arcadeDiscovery';
@@ -25,7 +25,7 @@ export const progressLabels = {
 const countdownMinutes: Readonly<Record<string, number>> = { 'sum-sprint': 1, 'word-tile-rush': 1.5 };
 // Permanent section boundary: HTML5 demos and app showcases remain Experiences,
 // even when locally playable. Quick-pick tools must only recommend Arcade.
-export function getToolGameFacts(entries: readonly PublishedCatalogEntry[] = getPublishedEntries()): ToolGameFact[] {
+export function getToolGameFacts(entries: readonly ContentCardEntry[] = catalogManifest): ToolGameFact[] {
   return entries.flatMap<ToolGameFact>(entry => {
     if (entry.kind !== 'arcade' || entry.section !== 'arcade') return [];
       const pressure = entry.tags.includes('timed') ? 'timed' : entry.tags.includes('untimed') ? 'untimed' : undefined;

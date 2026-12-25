@@ -1,7 +1,7 @@
-import { getPublishedBySection, getPublishedEntries } from './registry';
+import { getPublishedManifestEntries } from './manifest';
 
 /**
- * Editorial order only. Targets, titles and descriptions come from the live registry.
+ * Editorial order only. Targets, titles and descriptions come from the live manifest.
  *
  * The homepage shows one featured Experience card. Yearglass Sanctuary and
  * Barn Road Chronicles: Act 1 keep their published `/experiences/*` pages, but
@@ -9,7 +9,7 @@ import { getPublishedBySection, getPublishedEntries } from './registry';
  */
 export const HOME_FEATURED_SLUGS = ['shattered-foil'] as const;
 export function getHomeHighlights() {
-  const entries = getPublishedEntries();
+  const entries = getPublishedManifestEntries();
   return HOME_FEATURED_SLUGS.flatMap(slug => {
     const entry = entries.find(candidate => candidate.slug === slug);
     return entry ? [entry] : [];
@@ -17,7 +17,7 @@ export function getHomeHighlights() {
 }
 
 export function getRecentlyPlayedArcadeEntries(ids: readonly string[]) {
-  const entries = getPublishedEntries();
+  const entries = getPublishedManifestEntries();
   return [...new Set(ids)].flatMap(id => {
     const entry = entries.find(candidate => candidate.id === id);
     return entry && entry.kind === 'arcade' ? [entry] : [];
@@ -35,6 +35,6 @@ export function getRecentlyPlayedArcadeEntries(ids: readonly string[]) {
 export const HOME_EXPERIENCE_CARD_EXCLUSIONS = ['yearglass-sanctuary', 'barn-road-chronicles'] as const;
 
 export function getHomeExperienceCards() {
-  return getPublishedBySection('experiences')
+  return getPublishedManifestEntries('experiences')
     .filter(entry => !HOME_EXPERIENCE_CARD_EXCLUSIONS.includes(entry.slug as typeof HOME_EXPERIENCE_CARD_EXCLUSIONS[number]));
 }

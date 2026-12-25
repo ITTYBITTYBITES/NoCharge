@@ -1,4 +1,4 @@
-import { getPublishedBySection } from '../content/registry';
+import { getSectionEntries } from '../content/catalogCache';
 import { tagMatches } from '../content/discoveryTaxonomy';
 import { experienceAvailability } from '../content/experienceAvailability';
 import { Link } from 'react-router';
@@ -23,7 +23,7 @@ export function ExperienceProductDirectory({
 }: {
   activeFilter?: StudioCategoryFilter; availability?: string; tag?: string;
 }) {
-  const entries = getPublishedBySection('experiences');
+  const entries = getSectionEntries('experiences');
   const eligible = (slug: string) => entries.some(entry => entry.kind === 'experience' && entry.slug === slug && (availability === 'all' || experienceAvailability(entry) === availability) && tagMatches(entry.tags, tag));
   const products = getPublishedExperienceProducts().filter(product => eligible(product.slug));
   const brcTheme = getExperienceTheme('barn-road-chronicles');

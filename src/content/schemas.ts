@@ -390,6 +390,35 @@ export interface PrintableItem extends CatalogEntryBase<'printables', 'printable
   relatedSlugs: readonly string[];
 }
 
+/**
+ * The light projection of a catalog entry used by cards, search, facets and
+ * related-item resolution. `PublishedCatalogEntry` is always assignable to
+ * this; the committed build-time manifest carries the same shape, so the
+ * homepage, search and navigation never need full sheet bodies or game
+ * payloads.
+ */
+export type ExperiencePresentation = 'interactive-demo' | 'showcase' | 'editorial-mini-site';
+
+export interface ContentCardEntry {
+  readonly id: string;
+  readonly kind: CatalogEntry['kind'];
+  readonly section: ContentSection;
+  readonly category: string;
+  readonly tags: readonly string[];
+  readonly featured: boolean;
+  readonly title: string;
+  readonly slug: string;
+  readonly summary: string;
+  readonly publishedAt: string;
+  readonly updatedAt: string;
+  readonly assetIconId?: AssetIconId | null;
+  readonly presentation?: ExperiencePresentation | null;
+  readonly googlePlayUrl?: string | null;
+}
+
+/** Manifest record: the card projection (dates included) shared by search and sitemaps. */
+export type CatalogManifestEntry = ContentCardEntry;
+
 export type CatalogEntry = ArcadeItem | ExperienceItem | ToolItem | GuideArticle | PrintableItem;
 export type PublishedCatalogEntry = CatalogEntry & Readonly<{ status: 'published' }>;
 export type PublishedPrintableItem = Extract<PublishedCatalogEntry, { kind: 'printable' }>;

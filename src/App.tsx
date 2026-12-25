@@ -1,7 +1,6 @@
 import { stripLocalePrefix, PHASE3_PREFIX_LOCALES } from './i18n/config';
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ElementType } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router';
-import type { PageSEO } from './site';
 import { SiteLayout } from './layouts/SiteLayout';
 import { usePageSEO } from './seo/usePageSEO';
 import { loadArticle } from './content/articleContent';
@@ -10,6 +9,8 @@ import { loadSetupArticle } from './content/setupContent';
 import { useConsent } from './theme/ConsentProvider';
 import { trackPageView } from './integrations/analytics';
 import { registerRoutePrefetch } from './lib/routePrefetch';
+import { warmCatalogsForRouteId } from './content/loaders';
+import type { PageSEO } from './seo/pageSeoTypes';
 import { mainContentHeight } from './lib/routePendingHeight';
 
 export type PageRouteId =
@@ -57,44 +58,52 @@ export type ServerPageComponents = PageComponents;
 
 type PageLoader = () => Promise<{ default: ComponentType }>;
 
+/**
+ * Route loaders warm the route's own section catalog in parallel with the page
+ * chunk (never other sections), so a route render always finds its catalog in
+ * the synchronous cache behind `catalogCache.ts`.
+ */
+const withCatalogWarm = (routeId: PageRouteId, loader: PageLoader): PageLoader =>
+  () => Promise.all([warmCatalogsForRouteId(routeId), loader()]).then(([, result]) => result);
+
 const pageLoaders: Record<PageRouteId, PageLoader> = {
-  home: () => import('./pages/HomePage').then(({ HomePage }) => ({ default: HomePage })),
-  arcadeTrophies: () => import('./pages/ArcadeProgressPages').then(m => ({ default: m.ArcadeTrophyPage })),
-  arcadeSync: () => import('./pages/ArcadeProgressPages').then(m => ({ default: m.ArcadeSyncPage })),
-  arcadeDaily: () => import('./pages/ArcadeDailyPage').then(({ ArcadeDailyPage }) => ({ default: ArcadeDailyPage })),
-  arcadeHub: () => import('./pages/ArcadePage').then(({ ArcadePage }) => ({ default: ArcadePage })),
-  coosShop: () => import('./pages/CoosJointShopPage').then(({ CoosJointShopPage }) => ({ default: CoosJointShopPage })),
-  coosTheater: () => import('./pages/CoosJointTheaterPage').then(({ CoosJointTheaterPage }) => ({ default: CoosJointTheaterPage })),
-  experiencesHub: () => import('./pages/ExperiencesPage').then(({ ExperiencesPage }) => ({ default: ExperiencesPage })),
-  toolsHub: () => import('./pages/ToolsPage').then(({ ToolsPage }) => ({ default: ToolsPage })),
-  guidesHub: () => import('./pages/GuidesPage').then(({ GuidesPage }) => ({ default: GuidesPage })),
-  printablesHub: () => import('./pages/PrintablesHubPage').then(({ PrintablesHubPage }) => ({ default: PrintablesHubPage })),
-  printablesTopic: () => import('./pages/PrintableTopicRoute').then(({ PrintableTopicRoute }) => ({ default: PrintableTopicRoute })),
-  printablesCategory: () => import('./pages/PrintableCategoryRoute').then(({ PrintableCategoryRoute }) => ({ default: PrintableCategoryRoute })),
-  printablesHoliday: () => import('./pages/PrintableHolidayPage').then(({ PrintableHolidayPage }) => ({ default: PrintableHolidayPage })),
-  printableDetail: () => import('./pages/PrintablePageRoute').then(({ PrintablePageRoute }) => ({ default: PrintablePageRoute })),
-  discover: () => import('./pages/DiscoverPage').then(({ DiscoverPage }) => ({ default: DiscoverPage })),
-  shop: () => import('./pages/ShopPage').then(({ ShopPage }) => ({ default: ShopPage })),
-  storefrontBrand: () => import('./pages/StorefrontBrandPage').then(({ StorefrontBrandRoute }) => ({ default: StorefrontBrandRoute })),
-  arcadeCategory: () => import('./pages/ArcadeCategoryRoute').then(({ ArcadeCategoryRoute }) => ({ default: ArcadeCategoryRoute })),
-  arcadeDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="arcade" /> })),
-  experienceDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="experiences" /> })),
-  toolsDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="tools" /> })),
-  toolEmbed: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="tools" embed /> })),
-  guideDetail: () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="guides" /> })),
-  contentAlias: () => import('./pages/AliasRedirectPage').then(({ AliasRedirectPage }) => ({ default: AliasRedirectPage })),
-  notFound: () => import('./pages/NotFoundPage').then(({ NotFoundPage }) => ({ default: NotFoundPage })),
-  search: () => import('./pages/SearchPage').then(({ SearchPage }) => ({ default: SearchPage })),
-  about: () => import('./pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage })),
-  contact: () => import('./pages/ContactPage').then(({ ContactPage }) => ({ default: ContactPage })),
-  advertising: () => import('./pages/AdvertisingPage').then(({ AdvertisingPage }) => ({ default: AdvertisingPage })),
-  articlesHub: () => import('./pages/EditorialHubPages').then(({ ArticlesHubPage }) => ({ default: ArticlesHubPage })),
-  articleDetail: () => import('./pages/ArticlesPage').then(({ ArticlePageRoute }) => ({ default: ArticlePageRoute })),
-  setupHub: () => import('./pages/EditorialHubPages').then(({ QuietSetupHubPage }) => ({ default: QuietSetupHubPage })),
-  setupDetail: () => import('./pages/SetupPage').then(({ SetupPageRoute }) => ({ default: SetupPageRoute })),
-  privacy: () => import('./pages/LegalPages').then(({ LegalPage }) => ({ default: () => <LegalPage kind="privacy" /> })),
-  terms: () => import('./pages/LegalPages').then(({ LegalPage }) => ({ default: () => <LegalPage kind="terms" /> })),
-  appLegal: () => import('./pages/AppLegalPage').then(({ AppLegalPage }) => ({ default: AppLegalPage })),
+  home: withCatalogWarm('home', () => import('./pages/HomePage').then(({ HomePage }) => ({ default: HomePage }))),
+  arcadeTrophies: withCatalogWarm('arcadeTrophies', () => import('./pages/ArcadeProgressPages').then(m => ({ default: m.ArcadeTrophyPage }))),
+  arcadeSync: withCatalogWarm('arcadeSync', () => import('./pages/ArcadeProgressPages').then(m => ({ default: m.ArcadeSyncPage }))),
+  arcadeDaily: withCatalogWarm('arcadeDaily', () => import('./pages/ArcadeDailyPage').then(({ ArcadeDailyPage }) => ({ default: ArcadeDailyPage }))),
+  arcadeHub: withCatalogWarm('arcadeHub', () => import('./pages/ArcadePage').then(({ ArcadePage }) => ({ default: ArcadePage }))),
+  coosShop: withCatalogWarm('coosShop', () => import('./pages/CoosJointShopPage').then(({ CoosJointShopPage }) => ({ default: CoosJointShopPage }))),
+  coosTheater: withCatalogWarm('coosTheater', () => import('./pages/CoosJointTheaterPage').then(({ CoosJointTheaterPage }) => ({ default: CoosJointTheaterPage }))),
+  experiencesHub: withCatalogWarm('experiencesHub', () => import('./pages/ExperiencesPage').then(({ ExperiencesPage }) => ({ default: ExperiencesPage }))),
+  toolsHub: withCatalogWarm('toolsHub', () => import('./pages/ToolsPage').then(({ ToolsPage }) => ({ default: ToolsPage }))),
+  guidesHub: withCatalogWarm('guidesHub', () => import('./pages/GuidesPage').then(({ GuidesPage }) => ({ default: GuidesPage }))),
+  printablesHub: withCatalogWarm('printablesHub', () => import('./pages/PrintablesHubPage').then(({ PrintablesHubPage }) => ({ default: PrintablesHubPage }))),
+  printablesTopic: withCatalogWarm('printablesTopic', () => import('./pages/PrintableTopicRoute').then(({ PrintableTopicRoute }) => ({ default: PrintableTopicRoute }))),
+  printablesCategory: withCatalogWarm('printablesCategory', () => import('./pages/PrintableCategoryRoute').then(({ PrintableCategoryRoute }) => ({ default: PrintableCategoryRoute }))),
+  printablesHoliday: withCatalogWarm('printablesHoliday', () => import('./pages/PrintableHolidayPage').then(({ PrintableHolidayPage }) => ({ default: PrintableHolidayPage }))),
+  printableDetail: withCatalogWarm('printableDetail', () => import('./pages/PrintablePageRoute').then(({ PrintablePageRoute }) => ({ default: PrintablePageRoute }))),
+  discover: withCatalogWarm('discover', () => import('./pages/DiscoverPage').then(({ DiscoverPage }) => ({ default: DiscoverPage }))),
+  shop: withCatalogWarm('shop', () => import('./pages/ShopPage').then(({ ShopPage }) => ({ default: ShopPage }))),
+  storefrontBrand: withCatalogWarm('storefrontBrand', () => import('./pages/StorefrontBrandPage').then(({ StorefrontBrandRoute }) => ({ default: StorefrontBrandRoute }))),
+  arcadeCategory: withCatalogWarm('arcadeCategory', () => import('./pages/ArcadeCategoryRoute').then(({ ArcadeCategoryRoute }) => ({ default: ArcadeCategoryRoute }))),
+  arcadeDetail: withCatalogWarm('arcadeDetail', () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="arcade" /> }))),
+  experienceDetail: withCatalogWarm('experienceDetail', () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="experiences" /> }))),
+  toolsDetail: withCatalogWarm('toolsDetail', () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="tools" /> }))),
+  toolEmbed: withCatalogWarm('toolEmbed', () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="tools" embed /> }))),
+  guideDetail: withCatalogWarm('guideDetail', () => import('./pages/ContentPageRoute').then(({ ContentPageRoute }) => ({ default: () => <ContentPageRoute section="guides" /> }))),
+  contentAlias: withCatalogWarm('contentAlias', () => import('./pages/AliasRedirectPage').then(({ AliasRedirectPage }) => ({ default: AliasRedirectPage }))),
+  notFound: withCatalogWarm('notFound', () => import('./pages/NotFoundPage').then(({ NotFoundPage }) => ({ default: NotFoundPage }))),
+  search: withCatalogWarm('search', () => import('./pages/SearchPage').then(({ SearchPage }) => ({ default: SearchPage }))),
+  about: withCatalogWarm('about', () => import('./pages/AboutPage').then(({ AboutPage }) => ({ default: AboutPage }))),
+  contact: withCatalogWarm('contact', () => import('./pages/ContactPage').then(({ ContactPage }) => ({ default: ContactPage }))),
+  advertising: withCatalogWarm('advertising', () => import('./pages/AdvertisingPage').then(({ AdvertisingPage }) => ({ default: AdvertisingPage }))),
+  articlesHub: withCatalogWarm('articlesHub', () => import('./pages/EditorialHubPages').then(({ ArticlesHubPage }) => ({ default: ArticlesHubPage }))),
+  articleDetail: withCatalogWarm('articleDetail', () => import('./pages/ArticlesPage').then(({ ArticlePageRoute }) => ({ default: ArticlePageRoute }))),
+  setupHub: withCatalogWarm('setupHub', () => import('./pages/EditorialHubPages').then(({ QuietSetupHubPage }) => ({ default: QuietSetupHubPage }))),
+  setupDetail: withCatalogWarm('setupDetail', () => import('./pages/SetupPage').then(({ SetupPageRoute }) => ({ default: SetupPageRoute }))),
+  privacy: withCatalogWarm('privacy', () => import('./pages/LegalPages').then(({ LegalPage }) => ({ default: () => <LegalPage kind="privacy" /> }))),
+  terms: withCatalogWarm('terms', () => import('./pages/LegalPages').then(({ LegalPage }) => ({ default: () => <LegalPage kind="terms" /> }))),
+  appLegal: withCatalogWarm('appLegal', () => import('./pages/AppLegalPage').then(({ AppLegalPage }) => ({ default: AppLegalPage }))),
 };
 
 const clientPageComponents: Record<PageRouteId, ElementType> = {
@@ -356,9 +365,9 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
     hasClientNavigated.current = true;
     initialPath.current = location.pathname;
     let cancelled = false;
-    void import('./site').then(({ getPageSEO }) => {
+    void import('./seo/clientPageSeo').then(({ getClientPageSEO }) => {
       if (cancelled) return;
-      setPageSEO(getPageSEO(location.pathname));
+      setPageSEO(getClientPageSEO(location.pathname));
       setResolvedSeoPath(location.pathname);
     });
     return () => { cancelled = true; };

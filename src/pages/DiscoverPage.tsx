@@ -10,17 +10,17 @@ import { DestinationGlyph } from '../components/Icons';
 import { EmptyState, PageIntro, SectionHeading } from '../components/Primitives';
 import type { ContentSection } from '../content/schemas';
 import { CONTENT_SECTIONS } from '../content/sections';
-import { getFacets, getPublishedEntries } from '../content/registry';
+import { getPublishedManifestEntries, getManifestFacets } from '../content/manifest';
 import { compareForDisplay, compareUpdatedAt } from '../lib/localePinning';
 import { useT } from '../i18n/useT';
 
 export function DiscoverPage() {
-  const entries = getPublishedEntries();
-  const sectionFacets = getFacets();
+  const entries = getPublishedManifestEntries();
+  const sectionFacets = getManifestFacets();
   const { params, update } = useDirectoryQuery();
   const section = sectionFacets.sections.some(item => item.id === params.get('section')) ? params.get('section')! : 'all';
   const sectionEntries = entries.filter(entry => section === 'all' || entry.section === section);
-  const facets = getFacets(undefined, section === 'all' ? undefined : section as ContentSection);
+  const facets = getManifestFacets(section === 'all' ? undefined : section as ContentSection);
   const category = resolveFacet(params.get('category'), facets.categories, 'category');
   const tag = resolveFacet(params.get('tag'), facets.tags, 'tag');
   const featuredOnly = params.get('featured') === '1';

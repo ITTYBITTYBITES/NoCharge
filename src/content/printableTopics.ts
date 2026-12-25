@@ -1,4 +1,4 @@
-import { getPublishedBySection } from './registry';
+import { getSectionEntries } from './catalogCache';
 import { getProposedPrintableLeaf, plannedPrintableLeaves, type PrintableLeafDefinition } from './printableTaxonomy';
 import type { PublishedPrintableItem } from './schemas';
 import { compareForDisplay } from '../lib/localePinning';
@@ -10,7 +10,7 @@ export interface AvailablePrintableTopic extends PrintableLeafDefinition {
 /** Inventory browser only: planned leaves never become public routes automatically. */
 export function getAvailablePrintableTopics(collectionName?: string): AvailablePrintableTopic[] {
   const groups = new Map<string, AvailablePrintableTopic>();
-  for (const entry of getPublishedBySection('printables')) {
+  for (const entry of getSectionEntries('printables')) {
     if (entry.kind !== 'printable' || (collectionName && entry.category !== collectionName)) continue;
     const leaf = entry.leafId ? plannedPrintableLeaves.find(topic => topic.id === entry.leafId) : getProposedPrintableLeaf(entry.slug);
     if (!leaf) continue;

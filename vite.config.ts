@@ -14,6 +14,15 @@ export default defineConfig(({ mode }) => {
     define: { __NOCHARGE_BUILD_ID__: JSON.stringify(buildId.slice(0, 12)) },
     base: env.VITE_BASE_PATH || '/',
     plugins: [react(), {
+      // SSR/prerender/test servers read the synchronous content cache; warm it
+      // once when the dev-server middleware boots so every ssrLoadModule call
+      // shares one warmed graph. Client builds never run this hook.
+      name: 'nocharge-ssr-content-warm',
+      async configureServer(server) {
+        const loaders = await server.ssrLoadModule('/src/content/loaders.ts');
+        await loaders.loadContentCatalogs();
+      },
+    }, {
       name: 'inline-deployment-recovery',
       transformIndexHtml: {
         order: 'pre',
@@ -42,7 +51,7 @@ export default defineConfig(({ mode }) => {
             if (/\/src\/content\/teacher-printables\.ts$/.test(id)) return 'catalog-teacher';
             if (/\/src\/content\/(printables|printable-expansion|empty-category-printables|logic-printables)\.(ts|json)$/.test(id)) return 'catalog-printables';
             if (/\/src\/content\/(arcade-batch|arcade-batch-one|arcade-phase4c|arcade-spatial)\.ts$/.test(id)) return 'catalog-arcade';
-            if (/\/src\/content\/(entries|new-tools|phase3b-tools)\.ts$/.test(id)) return 'catalog-tools';
+            if (/\/src\/content\/(toolEntries|new-tools|phase3b-tools)\.ts$/.test(id)) return 'catalog-tools';
           },
         },
       },

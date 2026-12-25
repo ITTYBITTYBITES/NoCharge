@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { getContentPath } from '../../content/sections';
-import { getPublishedEntries } from '../../content/registry';
+import { catalogManifest } from '../../content/manifest';
 import './Phase3BTools.css';
 
-const pool = getPublishedEntries().map((entry) => ({
+const pool = catalogManifest.map((entry) => ({
   id: entry.id,
   title: entry.title,
   section: entry.section,
