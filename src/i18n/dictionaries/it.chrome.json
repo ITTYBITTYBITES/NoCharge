@@ -145,6 +145,7 @@
   "experience.stage.landscapeTitle": "Passa lo stage in orizzontale",
   "experience.stage.orientationFallback": "Questo dispositivo non può bloccare l’orientamento — lo schermo ruota liberamente.",
   "experience.stage.help": "Aiuto",
+  "experience.stage.menu": "Menu",
   "experience.stage.closeHelp": "Chiudi aiuto",
   "experience.stage.unavailable": "Lo schermo intero del browser non è disponibile. La modalità immersiva resta disponibile.",
   "experience.stage.instructions": "La modalità immersiva mantiene il gioco attivo e usa lo spazio disponibile sullo schermo. Usa Esci dall’esperienza o Escape per tornare alla pagina. Lo schermo intero è facoltativo. Chiudi le finestre del gioco prima di uscire con Escape. Ruota il dispositivo se utile; le colonne di carte lunghe possono scorrere nel tavolo."

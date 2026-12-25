@@ -145,6 +145,7 @@
   "experience.stage.landscapeTitle": "스테이지를 가로 모드로 전환",
   "experience.stage.orientationFallback": "이 기기에서는 화면 방향을 고정할 수 없습니다 — 화면이 자유롭게 회전합니다.",
   "experience.stage.help": "도움말",
+  "experience.stage.menu": "메뉴",
   "experience.stage.closeHelp": "도움말 닫기",
   "experience.stage.unavailable": "브라우저 전체 화면을 사용할 수 없습니다. 몰입 모드는 계속 사용할 수 있습니다.",
   "experience.stage.instructions": "몰입 모드는 게임을 유지하면서 사용 가능한 화면 공간을 활용합니다. 나가기 또는 Escape로 페이지에 돌아갈 수 있습니다. 브라우저 전체 화면은 선택 사항입니다. Escape로 나가기 전에 게임 대화상자를 닫으세요. 필요하면 기기를 회전하세요. 긴 카드 열은 보드 안에서 스크롤할 수 있습니다."

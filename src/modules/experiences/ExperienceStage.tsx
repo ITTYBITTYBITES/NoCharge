@@ -1,5 +1,5 @@
 import { AdSlot } from '../../components/AdSlot';
-import { useCallback, useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
 import { releaseLandscapeLock, requestLandscapeLock, requestOrientationLock } from '../../lib/landscapeLock';
 import './experienceStage.css';
@@ -34,18 +34,29 @@ export interface ExperienceStageProps {
    * preference. A no-op where the platform cannot lock (iOS Safari, desktop).
    */
   landscapeLock?: boolean;
+  /**
+   * Immersive chrome. `toolbar` (default) keeps the full control strip above
+   * the game. `corner-menu` folds that strip into one corner trigger while a
+   * short landscape viewport is immersive, so the game owns the whole screen
+   * and there is no second header. Portrait and every other viewport keep the
+   * strip. Only the Experiences that opt in are affected.
+   */
+  chrome?: 'toolbar' | 'corner-menu';
 }
 
 /** Presentation only: never remounts the game or owns its saves/audio/ad lifecycle. */
-export function ExperienceStage({ title, slug, preview = false, previewCard, fullscreenBanner = 'reserved', landscapeLock = false, children }: PropsWithChildren<ExperienceStageProps>) {
+export function ExperienceStage({ title, slug, preview = false, previewCard, fullscreenBanner = 'reserved', landscapeLock = false, chrome = 'toolbar', children }: PropsWithChildren<ExperienceStageProps>) {
   const { t } = useT();
   const stage = useRef<HTMLDivElement>(null);
   const enter = useRef<HTMLButtonElement>(null);
   const exit = useRef<HTMLButtonElement>(null);
   const helpButton = useRef<HTMLButtonElement>(null);
+  const actionsId = useId();
   const [active, setActive] = useState(false);
   const [native, setNative] = useState(false);
   const [help, setHelp] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
   const helpRef = useRef(false); helpRef.current = help;
   const [notice, setNotice] = useState(false);
   const [orientationNotice, setOrientationNotice] = useState(false);
@@ -118,6 +129,29 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
       window.removeEventListener('orientationchange', sync);
     };
   }, [active]);
+  // Corner-menu chrome applies only to a short landscape immersive viewport,
+  // the same window the Shattered Foil board is laid out for. Portrait never
+  // folds the strip, so the phone-frame controls stay exactly as before.
+  useEffect(() => {
+    if (!active || chrome !== 'corner-menu' || typeof window.matchMedia !== 'function') {
+      setCompact(false);
+      return undefined;
+    }
+    const query = window.matchMedia('(orientation: landscape) and (max-height: 620px)');
+    const sync = () => setCompact(query.matches);
+    sync();
+    query.addEventListener?.('change', sync);
+    return () => query.removeEventListener?.('change', sync);
+  }, [active, chrome]);
+  const corner = active && chrome === 'corner-menu' && compact;
+  useEffect(() => {
+    // Leaving the corner state (or the stage) always closes the menu and its help.
+    if (!corner) { setMenuOpen(false); setHelp(false); }
+  }, [corner]);
+  const toggleMenu = () => {
+    if (menuOpen) setHelp(false);
+    setMenuOpen(!menuOpen);
+  };
   useEffect(() => {
     if (!active || !landscapeLock) return undefined;
     const attempt = () => { if (document.fullscreenElement === stage.current) void requestLandscapeLock(); };
@@ -269,10 +303,11 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
   // `active` is the expanded, viewport-owning state — the Experience equivalent
   // of the Arcade fullscreen stage, and the state the banner policy applies to.
   const showBannerRail = !(active && fullscreenBanner === 'hidden');
-  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} data-preview={!active && preview ? 'true' : undefined} data-experience-fullscreen-banner={fullscreenBanner} data-experience-landscape-lock={landscapeLock ? 'true' : undefined} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined}>
+  return <div ref={stage} className="experience-stage" data-experience-stage={slug} data-immersive={active ? 'on' : 'off'} data-preview={!active && preview ? 'true' : undefined} data-experience-fullscreen-banner={fullscreenBanner} data-experience-landscape-lock={landscapeLock ? 'true' : undefined} data-immersive-chrome={corner ? 'corner-menu' : undefined} data-menu-open={corner && menuOpen ? 'true' : undefined} aria-label={title} role={active ? 'dialog' : 'region'} aria-modal={active ? true : undefined}>
     <div className="experience-stage__toolbar">
       <strong>{title}</strong>
-      <div className="experience-stage__actions">
+      {corner && <button type="button" className="button experience-stage__menu-trigger" aria-expanded={menuOpen} aria-controls={actionsId} onClick={toggleMenu}>{t('experience.stage.menu')}</button>}
+      <div id={actionsId} className="experience-stage__actions" hidden={corner && !menuOpen}>
         {!active ? <button ref={enter} aria-pressed={false} type="button" className="button experience-stage__play-cta" onClick={() => { setNotice(false); setOrientationNotice(false); setActive(true); }}>{t('experience.stage.enter')}</button>
           : <button ref={exit} aria-pressed={true} type="button" className="button button--secondary" onClick={() => void leave()}>{t('experience.stage.exit')}</button>}
         {active && <button type="button" className="button button--secondary experience-stage__orientation" aria-pressed={orientation === 'landscape'} title={t(orientation === 'landscape' ? 'experience.stage.portraitTitle' : 'experience.stage.landscapeTitle')} onClick={() => void toggleOrientation()}><span aria-hidden="true">📱 </span>{t(orientation === 'landscape' ? 'experience.stage.portrait' : 'experience.stage.landscape')}</button>}

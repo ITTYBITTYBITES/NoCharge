@@ -2,6 +2,14 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+
+// Shattered Foil folds its control strip into a corner menu in a short landscape
+// immersive viewport; open that menu before using the strip's controls. A no-op
+// wherever the trigger is not rendered (every other Experience, portrait, desktop).
+async function openStageMenu(stage) {
+  const trigger = stage.getByRole('button', { name: 'Menu', exact: true });
+  if (await trigger.count() && await trigger.isVisible() && (await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
+}
 const server = await preview({ logLevel: 'error', preview: { host: '0.0.0.0', port: 0 } });
 const origin = `http://localhost:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
@@ -92,6 +100,32 @@ try {
           boardHeight: Math.round(boardRect.height),
           cardWidth: Math.round(document.querySelector('.game-card').getBoundingClientRect().width),
           adUnit: [...document.querySelectorAll('[data-ad-slot]')].map(slot => slot.dataset.adUnit || null),
+          // Edge-to-edge immersive geometry: the stage is the viewport, the
+          // frame has no rounded card corners, and the rail never scrolls.
+          stageEdgeToEdge: (() => {
+            const s = document.querySelector('.experience-stage').getBoundingClientRect();
+            return Math.abs(s.left) < 1 && Math.abs(s.top) < 1 && Math.abs(s.width - innerWidth) < 2 && Math.abs(s.height - innerHeight) < 2;
+          })(),
+          boardEdgeToEdge: boardRect.left <= 1 && boardRect.right >= innerWidth - 1,
+          frameRadius: getComputedStyle(frame).borderTopLeftRadius,
+          railOverflowX: top.scrollWidth - top.clientWidth,
+          railKidsInside: (() => {
+            const t = top.getBoundingClientRect();
+            return [...top.children].filter(el => el.getClientRects().length).every(el => {
+              const b = el.getBoundingClientRect();
+              return b.left >= t.left - 1 && b.right <= t.right + 1 && b.right <= innerWidth && b.bottom <= innerHeight;
+            });
+          })(),
+          badgeInsideRail: (() => {
+            const b = document.querySelector('#stockCountBadge').getBoundingClientRect();
+            return b.right <= top.getBoundingClientRect().right + 1 && b.right <= innerWidth;
+          })(),
+          actionsCollapsed: document.querySelector('.experience-stage__actions').getClientRects().length === 0,
+          triggerClearOfHud: (() => {
+            const trigger = document.querySelector('.experience-stage__menu-trigger');
+            return !trigger || hudIcons.getBoundingClientRect().right <= trigger.getBoundingClientRect().left;
+          })(),
+          pageOverflowX: document.documentElement.scrollWidth - innerWidth,
         };
       });
       assert.ok(fit.surfaceOverflow <= 1, 'compact landscape surface never scrolls horizontally');
@@ -111,7 +145,28 @@ try {
       assert.ok(fit.surfaceWidth > 420, 'the live board uses the full landscape width without native fullscreen');
       assert.ok(fit.surfaceWidth >= fit.viewportWidth - 48, 'the board fills the landscape viewport width');
       assert.ok(fit.hudIconsRight <= fit.frameRight + 1, 'the HUD icon strip stays inside the frame');
+      // Edge-to-edge landscape immersive: no card border, radius or inset around
+      // the board, and the rail fits without sideways scrolling or clipping.
+      assert.ok(fit.stageEdgeToEdge, 'the stage owns the whole landscape viewport (100dvw x 100dvh)');
+      assert.ok(fit.boardEdgeToEdge, 'the board runs edge to edge with no side margin');
+      assert.equal(fit.frameRadius, '0px', 'no rounded card corners in landscape immersive');
+      assert.ok(fit.railOverflowX <= 1, 'the foundations/waste/stock rail never scrolls sideways');
+      assert.ok(fit.railKidsInside, 'all four foundations, the waste and the stock sit inside the viewport');
+      assert.ok(fit.badgeInsideRail, 'the draw-pile count is not clipped on the right edge');
+      assert.ok(fit.pageOverflowX <= 1, 'the immersive page has no horizontal overflow');
+      // The stage control strip folds into one corner trigger: nothing sits above
+      // the game, and the trigger never covers the HUD icons.
+      assert.ok(fit.actionsCollapsed, 'the control strip is collapsed behind the corner trigger');
+      assert.ok(fit.triggerClearOfHud, 'the corner trigger does not cover the HUD icons');
+      await stage.getByRole('button', { name: 'Menu', exact: true }).click();
+      const menuInside = await stage.locator('.experience-stage__actions').evaluate(el => [...el.querySelectorAll('button')].map(button => {
+        const b = button.getBoundingClientRect();
+        return b.width > 0 && b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight;
+      }));
+      assert.ok(menuInside.length >= 3 && menuInside.every(Boolean), 'every corner-menu action sits inside the landscape viewport');
+      await stage.getByRole('button', { name: 'Menu', exact: true }).click();
     }
+    await openStageMenu(stage);
     const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
     if (await native.count()) {
       await native.click();
@@ -136,8 +191,10 @@ try {
         assert.ok(nativeBounds.y >= 0 && nativeBounds.y + nativeBounds.height <= 391, 'banner visible in native fullscreen');
         assert.ok(await frame.evaluate(el => el === window.__rotationBanner), 'native fullscreen preserves banner iframe');
       }
+      await openStageMenu(stage);
       await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
     }
+    await openStageMenu(stage);
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('.experience-stage')?.getAttribute('data-immersive') === 'off');
     assert.equal(await surface.isVisible(), slug === 'shattered-foil', 'Back returns Shattered Foil to its inert menu preview');
@@ -146,6 +203,7 @@ try {
     await page.waitForFunction(() => document.querySelector('.experience-stage')?.getAttribute('data-immersive') === 'on');
     assert.equal(await surface.isVisible(), true, 'Play reopens session');
     assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.firstElementChild === window.__sessionSurface), 'Back and Play preserve mounted session');
+    await openStageMenu(stage);
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
   }
   await context.close();
