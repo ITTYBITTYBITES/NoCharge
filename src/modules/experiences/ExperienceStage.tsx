@@ -1,5 +1,5 @@
 import { AdSlot } from '../../components/AdSlot';
-import { useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
 import { releaseLandscapeLock, requestLandscapeLock } from '../../lib/landscapeLock';
 import './experienceStage.css';
@@ -35,6 +35,22 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
   const helpRef = useRef(false); helpRef.current = help;
   const [notice, setNotice] = useState(false);
   const [supported, setSupported] = useState(false);
+  /**
+   * Every exit path runs this: the orientation lock releases synchronously
+   * first (the stuck-sideways state is the dangerous one), then the native
+   * fullscreen exit is attempted. Best-effort everywhere — iOS Safari has no
+   * orientation API and desktop can reject the fullscreen request — and it
+   * never throws, so callers can run it from render-commit and unload hooks.
+   * Resolves `false` when a native fullscreen exit actually failed.
+   */
+  const releaseViewportTraps = useCallback(async (): Promise<boolean> => {
+    try { screen.orientation?.unlock?.(); } catch { /* best effort */ }
+    try { releaseLandscapeLock(); } catch { /* best effort */ }
+    if (document.fullscreenElement === stage.current) {
+      try { await document.exitFullscreen(); } catch { return false; }
+    }
+    return true;
+  }, []);
   useEffect(() => {
     const host = stage.current;
     const legacy = () => setActive(true);
@@ -56,6 +72,23 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
   // this shared stage, so it never reached its orientation lock. Ask for the
   // lock here instead, and re-ask after native fullscreen changes (Android only
   // honours lock() in fullscreen). Everything else resolves as a no-op.
+  // Release the viewport traps on every way out of the experience, not just
+  // the Exit button: unload, backgrounding, and browser/SPA Back. Listeners
+  // exist only while immersive so nothing fires outside a session.
+  useEffect(() => {
+    if (!active) return undefined;
+    const onPageHide = () => { void releaseViewportTraps(); };
+    const onVisibilityChange = () => { if (document.hidden) void releaseViewportTraps(); };
+    const onPopState = () => { void releaseViewportTraps(); setActive(false); };
+    window.addEventListener('pagehide', onPageHide);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('popstate', onPopState, true);
+    return () => {
+      window.removeEventListener('pagehide', onPageHide);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('popstate', onPopState, true);
+    };
+  }, [active, releaseViewportTraps]);
   useEffect(() => {
     if (!active || !landscapeLock) return undefined;
     const attempt = () => { void requestLandscapeLock(); };
@@ -106,6 +139,7 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
     };
     window.addEventListener('keydown', keydown, true);
     return () => {
+      void releaseViewportTraps();
       window.removeEventListener('keydown', keydown, true);
       for (const sibling of siblings) sibling.element.inert = sibling.inert;
       document.documentElement.style.overflow = overflow;
@@ -115,7 +149,7 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
       window.dispatchEvent(new Event('resize'));
       enter.current?.focus({ preventScroll: true });
     };
-  }, [active, slug]);
+  }, [active, slug, releaseViewportTraps]);
   useEffect(() => {
     if (!active) return;
     const host = stage.current;
@@ -147,15 +181,25 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
       host?.style.removeProperty('--experience-viewport-height');
     };
   }, [active]);
+  // Rotate action: ask the platform for portrait (Android honours this in
+  // fullscreen); where it is unsupported or rejected, release the landscape
+  // lock so the device can rotate freely. Never traps the visitor.
+  const rotateToPortrait = useCallback(async () => {
+    try {
+      const orientation = screen.orientation as (ScreenOrientation & { lock?: (orientation: string) => Promise<void> }) | undefined;
+      await orientation?.lock?.('portrait');
+    } catch {
+      try { screen.orientation?.unlock?.(); } catch { /* best effort */ }
+    }
+    window.dispatchEvent(new Event('resize'));
+  }, []);
   // One-tap exit from immersive (and landscape/fullscreen) mode. Both
   // platform calls are best-effort — iOS Safari has no orientation lock and
   // desktop can reject the request — and neither may trap the visitor:
   // the stage always closes, whatever the browser does with them.
   const leave = async () => {
-    try { await screen.orientation?.unlock?.(); } catch { /* best effort */ }
-    if (document.fullscreenElement === stage.current) {
-      try { await document.exitFullscreen(); } catch { setNotice(true); }
-    }
+    const released = await releaseViewportTraps();
+    if (!released) setNotice(true);
     setHelp(false); setActive(false);
   };
   // `active` is the expanded, viewport-owning state — the Experience equivalent
@@ -167,6 +211,7 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
       <div className="experience-stage__actions">
         {!active ? <button ref={enter} aria-pressed={false} type="button" className="button experience-stage__play-cta" onClick={() => { setNotice(false); setActive(true); }}>{t('experience.stage.enter')}</button>
           : <button ref={exit} aria-pressed={true} type="button" className="button button--secondary" onClick={() => void leave()}>{t('experience.stage.exit')}</button>}
+        {active && <button type="button" className="button button--secondary" title={t('experience.stage.portrait')} onClick={() => void rotateToPortrait()}><span aria-hidden="true">📱 </span>{t('experience.stage.portrait')}</button>}
         {active && supported && <button type="button" className="button button--secondary" aria-pressed={native} onClick={async () => {
           try {
             if (document.fullscreenElement === stage.current) await document.exitFullscreen();

@@ -139,6 +139,7 @@
   "home.recent.failed": "Не удалось очистить недавние игры. Проверьте разрешения браузера на данные сайта.",
   "experience.stage.enter": "Играть",
   "experience.stage.exit": "Назад",
+  "experience.stage.portrait": "Книжная",
   "experience.stage.help": "Помощь",
   "experience.stage.closeHelp": "Закрыть помощь",
   "experience.stage.unavailable": "Полноэкранный режим браузера недоступен. Режим погружения остаётся доступным.",

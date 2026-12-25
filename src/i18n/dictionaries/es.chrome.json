@@ -139,6 +139,7 @@
   "home.recent.failed": "No se pudo borrar el historial reciente. Revisa los permisos de datos del sitio en el navegador.",
   "experience.stage.enter": "Jugar",
   "experience.stage.exit": "Volver",
+  "experience.stage.portrait": "Vertical",
   "experience.stage.help": "Ayuda",
   "experience.stage.closeHelp": "Cerrar ayuda",
   "experience.stage.unavailable": "La pantalla completa del navegador no está disponible. El modo inmersivo sigue disponible.",

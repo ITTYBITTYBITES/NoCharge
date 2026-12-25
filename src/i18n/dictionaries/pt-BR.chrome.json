@@ -139,6 +139,7 @@
   "home.recent.failed": "Não foi possível limpar os jogos recentes. Verifique as permissões de dados do site no navegador.",
   "experience.stage.enter": "Jogar",
   "experience.stage.exit": "Voltar",
+  "experience.stage.portrait": "Retrato",
   "experience.stage.help": "Ajuda",
   "experience.stage.closeHelp": "Fechar ajuda",
   "experience.stage.unavailable": "A tela cheia do navegador não está disponível. O modo imersivo continua disponível.",
