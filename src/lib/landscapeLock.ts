@@ -66,3 +66,26 @@ export function releaseLandscapeLock(screenTarget: object = globalThis): void {
 export function resetLandscapeLock(): void {
   lockedByUs = false;
 }
+
+/**
+ * Explicit, gesture-initiated orientation request (the toolbar toggle). Unlike
+ * the preference-gated landscape entry above, this always attempts the lock for
+ * whichever direction the visitor asked for and never reads the stored
+ * preference. Returns the outcome so callers can run their own safe fallback;
+ * it never throws. Android only honours lock() in fullscreen, so callers may
+ * enter fullscreen first and retry — that is the caller's choice, not ours.
+ */
+export async function requestOrientationLock(
+  orientation: 'landscape' | 'portrait',
+  options: { screenTarget?: object } = {},
+): Promise<'locked' | 'unsupported' | 'failed'> {
+  const candidate = orientationOf(options.screenTarget ?? globalThis);
+  if (!candidate?.lock) return 'unsupported';
+  try {
+    await candidate.lock(orientation);
+    lockedByUs = true;
+    return 'locked';
+  } catch {
+    return 'failed';
+  }
+}

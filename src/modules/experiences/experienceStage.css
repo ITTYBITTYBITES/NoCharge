@@ -203,3 +203,4 @@
      background while the new dark Back text is already visible. */
   transition: none;
 }
+.experience-stage__orientation[aria-pressed="true"] { background: var(--action-bg); color: var(--action-text); border-color: var(--action-bg); }
