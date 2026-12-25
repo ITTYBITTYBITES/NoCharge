@@ -2706,6 +2706,7 @@ case "70": { closeVictoryAndRestart(); break; } } }).call(element, event);
       if (audioCtx) audioCtx.close().catch(() => {});
       ['click','change','input'].forEach(type => root.removeEventListener(type, handleAction));
       if (globalThis.document.fullscreenElement === root) globalThis.document.exitFullscreen().catch(() => {});
+      try { globalThis.screen?.orientation?.unlock?.(); } catch (e) {}
     };
 
 }

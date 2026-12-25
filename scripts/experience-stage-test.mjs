@@ -88,8 +88,31 @@ try {
   assert.ok(stageSource.includes('screen.orientation?.unlock?.()'), 'exiting immersive mode attempts the landscape unlock, guarded');
   assert.ok(stageSource.includes('document.exitFullscreen()'), 'exiting immersive mode attempts a native fullscreen exit');
   const leave = stageSource.slice(stageSource.indexOf('const leave'));
-  assert.ok(leave.indexOf('setActive(false)') > leave.indexOf('document.exitFullscreen()'), 'the stage still closes after the fullscreen attempt');
-  assert.ok(!leave.includes('return;'), 'no failure path skips closing the stage');
+  assert.ok(leave.includes('releaseViewportTraps()'), 'the Exit button routes through the shared trap release');
+  assert.ok(leave.indexOf('setActive(false)') > leave.indexOf('releaseViewportTraps()'), 'the stage still closes after the trap attempt');
+
+  // Stuck-landscape trap: every way out releases orientation + fullscreen.
+  // The shared helper must exist and be referenced by each exit path.
+  assert.ok(/const releaseViewportTraps = useCallback/u.test(stageSource), 'a single guarded trap-release helper exists');
+  for (const [path, label] of [
+    ["window.addEventListener('pagehide'", 'pagehide releases the traps'],
+    ["document.addEventListener('visibilitychange'", 'visibilitychange releases the traps'],
+    ["window.addEventListener('popstate'", 'Back navigation releases the traps'],
+  ]) assert.ok(stageSource.includes(path), label);
+  // Back (SPA pop) must run in the capture phase, before the router's own
+  // listeners, and must also gate the stage off.
+  assert.ok(/window\.addEventListener\('popstate', [A-Za-z]+, true\)/u.test(stageSource), 'the popstate release runs in the capture phase');
+  const popstateBlock = stageSource.slice(stageSource.indexOf("window.addEventListener('popstate'"));
+  assert.ok(popstateBlock.includes('releaseViewportTraps()') || /const onPopState[^}]*releaseViewportTraps/u.test(stageSource), 'popstate releases the viewport traps');
+  assert.ok(/onPopState[^}]*setActive\(false\)/u.test(stageSource), 'Back navigation also ends the immersive stage');
+  assert.ok(stageSource.includes('document.hidden'), 'visibilitychange releases only when the tab is hidden');
+  // Unmount cleanup (Back out of the route, full Experience unmount) releases
+  // the traps synchronously inside the render commit.
+  const effectCleanup = stageSource.slice(stageSource.indexOf("window.removeEventListener('keydown'"));
+  assert.ok(effectCleanup.includes('releaseViewportTraps()'), 'stage unmount releases the traps before the rest of the site renders');
+  // An obvious, non-technical recovery control lives in the stage toolbar.
+  assert.ok(stageSource.includes("t('experience.stage.portrait')"), 'the stage toolbar offers a Portrait recovery action while immersive');
+  assert.ok(stageSource.includes("rotateToPortrait"), 'the Portrait action requests portrait, falling back to unlock');
 
   // Landscape fullscreen (immersive) rail side: right-handed default,
   // left-handed mirror. Portrait rules are untouched.

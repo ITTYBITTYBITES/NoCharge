@@ -139,6 +139,7 @@
   "home.recent.failed": "Could not clear recently played. Check your browser’s site-data permissions.",
   "experience.stage.enter": "Play",
   "experience.stage.exit": "Back",
+  "experience.stage.portrait": "Portrait",
   "experience.stage.help": "Help",
   "experience.stage.closeHelp": "Close help",
   "experience.stage.unavailable": "Browser fullscreen is unavailable. Immersive mode is still available.",

@@ -139,6 +139,7 @@
   "home.recent.failed": "Impossibile cancellare i giochi recenti. Controlla le autorizzazioni dei dati del sito nel browser.",
   "experience.stage.enter": "Gioca",
   "experience.stage.exit": "Indietro",
+  "experience.stage.portrait": "Verticale",
   "experience.stage.help": "Aiuto",
   "experience.stage.closeHelp": "Chiudi aiuto",
   "experience.stage.unavailable": "Lo schermo intero del browser non è disponibile. La modalità immersiva resta disponibile.",
