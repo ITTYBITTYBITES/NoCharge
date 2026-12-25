@@ -16,10 +16,10 @@ Status: sections 1–3 are the original audit. Section 4 records what was implem
 
 | Series | Layout | Episodes | Video IDs |
 | --- | --- | --- | --- |
-| 5:00 AM — Pre-Open (`5-am-pre-open`) | multi-episode, numbered 1–5 | 5 | tQfj5i4JHP0, m-U_bMPtzFw, MsNVcdi-aRs, +2 |
-| Parkside (`parkside`) | multi-episode | 5 | opRSy94_vSc, -LOUI2_Ifb8, +3 |
-| Closing Time (`closing-time`) | multi-episode, numbering has gaps (1, 3, …) | 5 | xnqVCN3lkhQ, UAA_OxnJY9s, +3 |
-| Closing Time — Seasonal Specials (`closing-time-seasonal-specials`) | single-block, unnumbered | 3 | Q_CjHtNsenw, VSkMBIo0HSs, +1 |
+| 5:00 AM — Pre-Open (`5-am-pre-open`) | multi-episode, numbered 1–5 | 5 | tQfj5i4JHP0, m-U_bMPtzFw, MsNVcdi-aRs, 7-FCYQpK7hI, eV-I_jgDRlg |
+| Parkside (`parkside`) | multi-episode | 5 | opRSy94_vSc, -LOUI2_Ifb8, CeY5Y9lRxAw, D7huidKef5E, aYEGwFocFsk |
+| Closing Time (`closing-time`) | multi-episode, numbering has gaps (1, 3, 4, 5, 6, 7) | 6 | xnqVCN3lkhQ, UAA_OxnJY9s, z7PSXtRGNVI, vO1QjuiZjkI, 1QRhzI8stSQ, eH9UyWRxDhM |
+| Closing Time — Seasonal Specials (`closing-time-seasonal-specials`) | single-block, unnumbered | 2 | Q_CjHtNsenw, VSkMBIo0HSs |
 
 Embed format: `https://www.youtube-nocookie.com/embed/{id}?autoplay=1&rel=0`. It is generated only after a visitor clicks the poster. The `coos-theater-test` assertion confirms no `bNMkbd4iv-g` (Coos Cafe trailer) on the page.
 
@@ -34,28 +34,52 @@ Embed format: `https://www.youtube-nocookie.com/embed/{id}?autoplay=1&rel=0`. It
 
 | Item | State | Notes |
 | --- | --- | --- |
-| `VideoObject` JSON-LD | Present, 18 entries in the `@graph` | `name`, `description`, `thumbnailUrl` (local WebP), `embedUrl` (nocookie), `url` (on-page anchor), `sameAs` (`youtu.be`). `uploadDate` stays absent (unverified); `duration` appears only where the source file already verified it. |
+| `VideoObject` JSON-LD | Present, 18 entries in the `@graph` | `name`, `description`, `thumbnailUrl` (local WebP), `embedUrl` (nocookie), `url` (on-page anchor), `sameAs` (`youtu.be`), plus channel-verified `uploadDate` (`YYYY-MM-DD`) and `duration` (`PT20S`/`PT24S`) for all 18. |
 | `CreativeWorkSeries` | 4 entries | Matches series count. |
 | `FAQPage` | Present | 3 questions. |
-| Sitemap `<video:video>` entries | Built | `video-sitemap.xml` is generated in `scripts/prerender.mjs` from the verified episode list: one `<url>` for the theater page and one `<video:video>` per short. `sitemap.xml` stays URL-only. |
+| Sitemap `<video:video>` entries | Built | `video-sitemap.xml` is generated in `scripts/prerender.mjs` from the verified episode list: one `<url>` for the theater page and one `<video:video>` per short, each with `video:duration` and `video:publication_date`. `sitemap.xml` stays URL-only. |
 | `robots.txt` | Allows `/`, names both `sitemap.xml` and `video-sitemap.xml` | Does not block the theater or any video route. |
 | `X-Frame-Options` / `frame-ancestors` | Not in repo | Set at the edge. `SECURITY.md` documents `frame-src` including `https://www.youtube-nocookie.com` and the embed-only header exception. Nothing in the repo blocks the embed. |
 | `frame-src` (CSP) | Allows `www.youtube-nocookie.com` | Documented in `SECURITY.md`; the edge config is outside this repo and was not verified live. |
 
 ## 4a. Implemented in this pass
 
-- `src/site.ts` builds each `VideoObject` from the episode record: `thumbnailUrl` is the absolute local poster, `embedUrl` is `https://www.youtube-nocookie.com/embed/<id>` (no autoplay), `url` is the theater-page anchor that owns the video, and `sameAs` records the YouTube watch page. No upload date or runtime is invented; the single verified `PT20S` runtime is the only duration emitted.
+- `src/site.ts` builds each `VideoObject` from the episode record: `thumbnailUrl` is the absolute local poster, `embedUrl` is `https://www.youtube-nocookie.com/embed/<id>` (no autoplay), `url` is the theater-page anchor that owns the video, and `sameAs` records the YouTube watch page.
 - Watch-page eligibility is handled by pointing `url` at the page that actually plays the video rather than at `youtu.be`. The short is playable in place after a click, so no separate watch page has to be invented; `sameAs` keeps the YouTube identity discoverable.
-- `scripts/prerender.mjs` writes `video-sitemap.xml` with `video:thumbnail_loc`, `video:title`, `video:description`, `video:player_loc` (nocookie embed), and `video:duration` only for a verified ISO-8601 runtime. It reuses the same `theaterSeries` list as the page, so an unverified episode cannot appear in either place.
+- `scripts/prerender.mjs` writes `video-sitemap.xml` with `video:thumbnail_loc`, `video:title`, `video:description`, `video:player_loc` (nocookie embed), `video:duration`, and `video:publication_date` whenever the episode record carries a verified runtime or date. It reuses the same `theaterSeries` list as the page, so an unverified episode cannot appear in either place.
 - `public/robots.txt` lists the new sitemap next to the main one.
-- `scripts/coos-theater-test.mjs` pins all of it: one `embedUrl` per episode in the initial HTML, no iframe and no player pre-armed, absolute local thumbnails, one `<url>` with 18 `<video:video>` entries, and no publication dates.
+- `scripts/coos-theater-test.mjs` pins all of it: one `embedUrl` per episode in the initial HTML, no iframe and no player pre-armed, absolute local thumbnails, and one `<url>` with 18 `<video:video>` entries.
+
+## 4b. Channel metadata backfill
+
+All eighteen mapped shorts now carry the `@CoosJoint` channel record's verified publish date and runtime. The values live in one `CHANNEL_METADATA` map in `src/content/coosJointTheater.ts`, keyed by YouTube video ID rather than by local slug, so a retitle cannot separate a record from its dates. The `episode()` helper copies the three fields onto the episode, and both the JSON-LD and `video-sitemap.xml` read them from that single record.
+
+| Publish date (verified) | Count | Video IDs |
+| --- | --- | --- |
+| 2026-11-22 | 6 | Q_CjHtNsenw, VSkMBIo0HSs, vO1QjuiZjkI, z7PSXtRGNVI, UAA_OxnJY9s, xnqVCN3lkhQ |
+| 2026-11-24 | 3 | m-U_bMPtzFw, tQfj5i4JHP0, 1QRhzI8stSQ |
+| 2026-11-25 | 1 | eH9UyWRxDhM |
+| 2026-11-28 | 1 | MsNVcdi-aRs |
+| 2026-11-29 | 7 | eV-I_jgDRlg, 7-FCYQpK7hI, aYEGwFocFsk, D7huidKef5E, CeY5Y9lRxAw, -LOUI2_Ifb8, opRSy94_vSc |
+
+Runtimes: four shorts are `PT20S` (aYEGwFocFsk, D7huidKef5E, CeY5Y9lRxAw, opRSy94_vSc — the four hand-off shorts), the other fourteen are `PT24S`.
+
+Recorded quirks:
+
+- **`eH9UyWRxDhM` (Closing Time #7, Midnight Delivery) published no short description.** The record stores `channelDescription: null`, which is different from "not checked yet", and the page keeps the factual catalog line instead. No scene text is invented for it, and it has no authored `keyBeats`.
+- **`VSkMBIo0HSs` (Leftover Roast) has a channel title with a missing leading "C".** The local display title is unchanged, and the record stays mapped by video ID so the sitemap and schema still match the channel entry.
+- **`MsNVcdi-aRs` (Last Call) is dated one day earlier than the rest of its arcade.** 2026-11-28 against 2026-11-29 for the surrounding pre-open shorts. Kept as the channel reports it.
+- **Date precision is day-level.** Google asks for a W3C datetime in `video:publication_date`, so the sitemap normalizes each verified date to `T00:00:00+00:00`. The JSON-LD `uploadDate` keeps the plain `YYYY-MM-DD` the channel confirms; no time of day is invented anywhere.
+
+Deliberately not added: the two newer shorts (`dUIBplSXCgU`, `I_SDDD0vyaA`) and `Closing Time — Ep. 2`. There is no local poster WebP for any of them, so adding a record would ship a 404 `thumbnail_loc`/`thumbnailUrl`, and Ep. 2 has no verified title. `public/images/coosjoint/theater/` holds exactly 18 posters, one per mapped episode.
 
 ## 5. Remaining owner follow-ups
 
 1. **Identify the sync.** Find the job that the uptime or channel process relies on, record its last successful run, and keep its log retention. If none exists, state so in the owner checklist.
 2. **Source of truth.** Keep `coosJointTheater.ts` as the hand-verified list. Add an entry only after the video is public and the ID checked against the channel page; the page and the video sitemap both follow it automatically.
 3. **Thumbnails.** Keep local posters. Add one unique WebP per episode, named by episode ID, and keep the existing `theater-card` format.
-4. **Remaining schema fields.** `uploadDate` and further `duration` values need channel-verified data. Add them to the source record, and they flow into both the JSON-LD and the sitemap without a code change.
+4. **Remaining schema fields.** Dates and runtimes are backfilled for the eighteen mapped shorts (section 4b). A newly added episode still needs its channel record added to `CHANNEL_METADATA`; until then it ships without a date or runtime rather than with a guess.
 5. **Edge headers.** Confirm `frame-src` and `frame-ancestors` in the live Cloudflare config match `SECURITY.md`. Keep `/experiences/*` ad-free and free of main-site social links.
 6. **Search Console.** Submit `video-sitemap.xml` once the deploy is live and confirm the theater page is reported as a video host page.
-7. **Checks to keep green.** `scripts/coos-theater-test.mjs` (18 unique IDs, no iframe in HTML, no game trailer on the theater, exactly one nocookie `embedUrl` per episode, and the generated video sitemap).
+7. **Checks to keep green.** `scripts/coos-theater-test.mjs` (18 unique IDs, no iframe in HTML, no game trailer on the theater, exactly one nocookie `embedUrl` per episode, the verified date/runtime distribution, the empty-description quirk, and the generated video sitemap).
+8. **Poster gaps.** Before the two newer shorts or `Closing Time — Ep. 2` can join the theater, each needs a local WebP poster in `public/images/coosjoint/theater/` plus a verified title; the catalog, the schema, and the video sitemap all follow from that record.

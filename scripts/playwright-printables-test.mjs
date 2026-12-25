@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { createServer, preview } from 'vite';
 import { ADSTERRA_CREATIVE_PATTERN, isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { isSpeculativePrefetchAbort } from './network-noise.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -175,6 +176,7 @@ try {
       adsterraAbortedRequests.push(`${request.method()} ${requestUrl}`);
       return;
     }
+    if (isSpeculativePrefetchAbort(request, origin)) return;
     failedRequests.push(`${request.method()} ${requestUrl}: ${request.failure()?.errorText ?? 'unknown error'}`);
   });
   page.on('request', (request) => { if (!['GET', 'HEAD'].includes(request.method())) nonGetRequests.push(`${request.method()} ${request.url()}`); });

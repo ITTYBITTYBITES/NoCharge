@@ -4,6 +4,7 @@ import type { AssetIconId } from '../assets/iconIds';
 import { AdaptiveIcon } from './AdaptiveIcon';
 import { ArrowIcon, DestinationGlyph, SparkIcon } from './Icons';
 import { useT } from '../i18n/useT';
+import { sanitizeBreadcrumbTrail } from '../lib/breadcrumbs';
 
 export type SectionKind = 'arcade' | 'apps' | 'tools' | 'guides' | 'printables' | 'discover' | 'shop';
 
@@ -19,11 +20,14 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   const { t } = useT();
+  // Route data reaches this component as-is, so the trail is normalized here as
+  // well: no empty label, no repeated segment, no `//` target, and only the last
+  // crumb is the current page.
+  const trail = sanitizeBreadcrumbTrail(items, { includeHome: true, homeLabel: t('breadcrumb.home') });
   return (
     <nav className="breadcrumbs" aria-label={t('breadcrumb.label')}>
       <ol>
-        <li><Link to="/">{t('breadcrumb.home')}</Link></li>
-        {items.map((item, index) => (
+        {trail.map((item, index) => (
           <li key={`${item.label}-${index}`}>
             {item.href ? <Link to={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}
           </li>

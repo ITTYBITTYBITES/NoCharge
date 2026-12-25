@@ -10,6 +10,7 @@ import { AdSlot } from '../components/AdSlot';
 import { ContentCard } from '../components/ContentCard';
 import { PageIntro, SectionHeading } from '../components/Primitives';
 import { getRelatedEntries } from '../content/registry';
+import { printableSheetLead } from '../content/printableTopicPresentation';
 import { getPublishedPrintableTopics, getPrintableTopicPath } from '../content/printableTopics';
 import { getPrintableCategoryPath } from '../content/printableDiscovery';
 import { gardenPathMazeRows as mazeRows, gardenPathMazeSolutionPath as mazeSolutionPath } from '../content/garden-path-maze';
@@ -651,7 +652,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
         <PageIntro
           eyebrow={`Printables / ${entry.category}`}
           title={entry.title}
-          lead={entry.summary}
+          lead={printableSheetLead(entry)}
           breadcrumb={[{ label: 'Printables', href: '/printables/' }, { label: entry.category, href: getPrintableCategoryPath(entry.category) }, ...(topic ? [{ label: topic.name, href: getPrintableTopicPath(topic.slug) }] : []), { label: entry.title }]}
           status={false}
         />

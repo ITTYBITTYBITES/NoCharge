@@ -4,8 +4,15 @@ export interface TheaterEpisode {
   title: string;
   youtubeVideoId: string;
   posterImage: string;
+  /** Verified channel publish date (`YYYY-MM-DD`); absent until the channel data is checked. */
   publishDate?: string;
+  /** Verified ISO-8601 runtime from the channel record. */
   duration?: string;
+  /**
+   * The channel's own short description. `null` records that the channel
+   * published none, which is different from "not checked yet" (`undefined`).
+   */
+  channelDescription?: string | null;
   synopsis: string;
   keyBeats: string[];
   tags: string[];
@@ -27,20 +34,66 @@ export interface TheaterSeries {
 
 const posterImage = (file: string) => `/images/coosjoint/theater/${file}.webp`;
 
+/**
+ * Verified `@CoosJoint` channel metadata for the eighteen shorts already mapped
+ * on this page, keyed by YouTube video ID rather than by local slug so a retitle
+ * cannot separate a record from its dates. Scene descriptions are still not
+ * verified for most episodes, so no episode-level prose is invented here.
+ *
+ * Quirks recorded from the channel fetch:
+ * - `eH9UyWRxDhM` (Midnight Delivery) published no short description at all.
+ * - `VSkMBIo0HSs` (Leftover Roast) has a channel title missing its leading “C”;
+ *   the local display title stays the readable copy.
+ * - `MsNVcdi-aRs` (Last Call) is dated one day earlier than the rest of its arc.
+ */
+const CHANNEL_METADATA: Record<string, { uploadDate: string; duration: string; channelDescription?: string | null }> = {
+  'eV-I_jgDRlg': { uploadDate: '2026-11-29', duration: 'PT24S' },
+  '7-FCYQpK7hI': { uploadDate: '2026-11-29', duration: 'PT24S' },
+  'aYEGwFocFsk': { uploadDate: '2026-11-29', duration: 'PT20S' },
+  'D7huidKef5E': { uploadDate: '2026-11-29', duration: 'PT20S' },
+  'CeY5Y9lRxAw': { uploadDate: '2026-11-29', duration: 'PT20S' },
+  '-LOUI2_Ifb8': { uploadDate: '2026-11-29', duration: 'PT24S' },
+  'opRSy94_vSc': { uploadDate: '2026-11-29', duration: 'PT20S' },
+  'MsNVcdi-aRs': { uploadDate: '2026-11-28', duration: 'PT24S' },
+  'eH9UyWRxDhM': { uploadDate: '2026-11-25', duration: 'PT24S', channelDescription: null },
+  'm-U_bMPtzFw': { uploadDate: '2026-11-24', duration: 'PT24S' },
+  'tQfj5i4JHP0': { uploadDate: '2026-11-24', duration: 'PT24S' },
+  '1QRhzI8stSQ': { uploadDate: '2026-11-24', duration: 'PT24S' },
+  'Q_CjHtNsenw': { uploadDate: '2026-11-22', duration: 'PT24S' },
+  'VSkMBIo0HSs': { uploadDate: '2026-11-22', duration: 'PT24S' },
+  'vO1QjuiZjkI': { uploadDate: '2026-11-22', duration: 'PT24S' },
+  'z7PSXtRGNVI': { uploadDate: '2026-11-22', duration: 'PT24S' },
+  'UAA_OxnJY9s': { uploadDate: '2026-11-22', duration: 'PT24S' },
+  'xnqVCN3lkhQ': { uploadDate: '2026-11-22', duration: 'PT24S' },
+};
+
+/** Metadata for one verified short, or `undefined` for an unmapped video ID. */
+export function getTheaterChannelMetadata(youtubeVideoId: string) {
+  return CHANNEL_METADATA[youtubeVideoId];
+}
+
 // Channel shelf listings are the source for titles and IDs. Add verified episodes here;
-// publication dates, runtimes and detailed scene descriptions remain unverified.
+// scene descriptions remain unverified beyond the episodes that carry one.
 const episode = (
   id: string,
   title: string,
   youtubeVideoId: string,
   episodeNumber?: number,
   poster?: string,
-): TheaterEpisode => ({
-  id, title, youtubeVideoId, episodeNumber,
-  posterImage: poster ?? posterImage(id),
-  synopsis: `The channel lists this animated short as “${title}”. A detailed scene synopsis is awaiting verification.`,
-  keyBeats: [], tags: ['animated short', "Coo's Joint"],
-});
+): TheaterEpisode => {
+  const metadata = CHANNEL_METADATA[youtubeVideoId];
+  return {
+    id, title, youtubeVideoId, episodeNumber,
+    posterImage: poster ?? posterImage(id),
+    ...(metadata ? {
+      publishDate: metadata.uploadDate,
+      duration: metadata.duration,
+      ...(metadata.channelDescription === null ? { channelDescription: null } : {}),
+    } : {}),
+    synopsis: `The channel lists this animated short as “${title}”. A detailed scene synopsis is awaiting verification.`,
+    keyBeats: [], tags: ['animated short', "Coo's Joint"],
+  };
+};
 export const theaterSeries: TheaterSeries[] = [
   {
     id: 'pre-open', slug: '5-am-pre-open', title: "Coo's Joint: 5:00 AM — Pre-Open",
@@ -58,7 +111,7 @@ export const theaterSeries: TheaterSeries[] = [
     summary: 'The channel describes mornings with Pip Finch at the Terrace Cart and nights with Moss Owl at the Moonrise Pavilion. The five listed shorts move from the morning regular through a hand-off and a lost pen to the arc finale, Last Table.',
     settingNotes: 'Parkside Bistro includes the Terrace Cart and Moonrise Pavilion.', featuredCharacters: ['Pip Finch', 'Moss Owl'],
     catalogNote: 'Detailed scene summaries, dates, runtimes and the full playlist ID need verification.',
-    episodes: [episode('regular', 'The 6:00 AM Regular', 'opRSy94_vSc', 1, posterImage('parkside-6-am-regular')), episode('unmovable-table', 'The Unmovable Table', '-LOUI2_Ifb8', 2, posterImage('parkside-unmovable-table')), { ...episode('handoff', 'The 5:15 AM Hand-Off', 'CeY5Y9lRxAw', 3, posterImage('parkside-5-15-am-hand-off')), duration: 'PT20S', synopsis: 'At 5:15 AM, Moss Owl hands the shift over to Pip Finch. The ledger is balanced, coffee is ready, and Moss has one rule: do not lose the pen.', keyBeats: ['Moss closes the night shift and passes the ledger to Pip.', 'Pip takes over the morning shift with the pen.'], tags: ['Parkside', 'Pip Finch', 'Moss Owl', 'animated short'] }, episode('pen', 'The Pen Comes Home', 'D7huidKef5E', 4, posterImage('parkside-pen-comes-home')), episode('last-table', 'Last Table', 'aYEGwFocFsk', 5, posterImage('parkside-last-table'))],
+    episodes: [episode('regular', 'The 6:00 AM Regular', 'opRSy94_vSc', 1, posterImage('parkside-6-am-regular')), episode('unmovable-table', 'The Unmovable Table', '-LOUI2_Ifb8', 2, posterImage('parkside-unmovable-table')), { ...episode('handoff', 'The 5:15 AM Hand-Off', 'CeY5Y9lRxAw', 3, posterImage('parkside-5-15-am-hand-off')), synopsis: 'At 5:15 AM, Moss Owl hands the shift over to Pip Finch. The ledger is balanced, coffee is ready, and Moss has one rule: do not lose the pen.', keyBeats: ['Moss closes the night shift and passes the ledger to Pip.', 'Pip takes over the morning shift with the pen.'], tags: ['Parkside', 'Pip Finch', 'Moss Owl', 'animated short'] }, episode('pen', 'The Pen Comes Home', 'D7huidKef5E', 4, posterImage('parkside-pen-comes-home')), episode('last-table', 'Last Table', 'aYEGwFocFsk', 5, posterImage('parkside-last-table'))],
   },
   {
     id: 'closing-time', slug: 'closing-time', title: "Coo's Joint: Closing Time",

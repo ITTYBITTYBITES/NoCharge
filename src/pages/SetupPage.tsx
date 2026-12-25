@@ -3,6 +3,7 @@ import { useParams } from 'react-router';
 import { loadSetupArticle, type SetupArticleContent } from '../content/setupContent';
 import { ArticleAdPortals } from '../components/ArticleAdPortals';
 import { injectInlineAdAnchors } from '../lib/articleAdSlots';
+import { AUTHORED_SECTION_HREFS, sanitizeBreadcrumbMarkup } from '../lib/breadcrumbs';
 import { NotFoundPage } from './NotFoundPage';
 
 export function QuietSetupArticle({ article }: { article: SetupArticleContent }) {
@@ -11,8 +12,11 @@ export function QuietSetupArticle({ article }: { article: SetupArticleContent })
   // `<h2>` boundary, so the intro and its actions stay ad-free. The anchor owns
   // the height in the prerendered HTML, which keeps the reading column CLS-free.
   const html = useMemo(
-    () => injectInlineAdAnchors(article.articleHtml, ['setup-detail-inline']),
-    [article.articleHtml],
+    () => sanitizeBreadcrumbMarkup(
+      injectInlineAdAnchors(article.articleHtml, ['setup-detail-inline']),
+      { currentLabel: article.title, sectionHrefs: AUTHORED_SECTION_HREFS },
+    ),
+    [article.articleHtml, article.title],
   );
   return (
     <div className="setup-route" data-quiet-setup-page={article.slug}>

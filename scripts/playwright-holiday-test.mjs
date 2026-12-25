@@ -7,6 +7,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { stubGa4Network } from './ga4-route-stub.mjs';
+import { isSpeculativePrefetchAbort } from './network-noise.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -183,6 +184,9 @@ try {
         });
         page.on('requestfailed', (request) => {
           const errorText = request.failure()?.errorText ?? 'unknown';
+          // A speculative route chunk cancelled by the next navigation is not a
+          // broken asset; a real one still fails with a status >= 400 below.
+          if (isSpeculativePrefetchAbort(request, origin)) return;
           // Same-origin lazy images cancelled while navigating to the next route are expected aborts.
           if (
             errorText === 'net::ERR_ABORTED'

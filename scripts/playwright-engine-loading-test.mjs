@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { createServer, preview } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { isSpeculativePrefetchAbort } from './network-noise.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -123,7 +124,12 @@ try {
         requestedEngineChunks.add(path.posix.basename(url.pathname));
       }
     });
-    page.on('requestfailed', (request) => failedRequests.push({ route, url: request.url(), reason: request.failure()?.errorText ?? 'unknown' }));
+    page.on('requestfailed', (request) => {
+      // A speculative route chunk cancelled by the next navigation is expected;
+      // a broken asset still fails with a status >= 400.
+      if (isSpeculativePrefetchAbort(request, origin)) return;
+      failedRequests.push({ route, url: request.url(), reason: request.failure()?.errorText ?? 'unknown' });
+    });
     page.on('response', (response) => {
       const url = new URL(response.url());
       if (url.origin === origin && response.status() >= 400) {

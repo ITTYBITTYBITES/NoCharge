@@ -9,6 +9,8 @@ import { CONTENT_ALIAS_ROUTE_ID, contentAliases, getContentAlias } from './conte
 import { loadSetupArticle } from './content/setupContent';
 import { useConsent } from './theme/ConsentProvider';
 import { trackPageView } from './integrations/analytics';
+import { registerRoutePrefetch } from './lib/routePrefetch';
+import { mainContentHeight } from './lib/routePendingHeight';
 
 export type PageRouteId =
   | 'home'
@@ -210,10 +212,35 @@ export async function preloadPageForPath(pathname: string): Promise<{ routeId: P
   return { routeId, component };
 }
 
+// The layout installs the listeners; App owns the loaders so both share the
+// module cache (and SiteLayout never has to import App).
+registerRoutePrefetch({
+  resolveRouteId: (pathname) => pageRouteIdForPath(pathname),
+  loadPath: (pathname) => preloadPageForPath(pathname),
+});
+
+/**
+ * Quiet pending state while a route chunk is in flight.
+ *
+ * It replaces the old `Loading page…` sentence, which flashed in place of the
+ * page. The block holds the height the outgoing page had, so the footer does not
+ * jump while the chunk downloads (CLS 0.0000), and a hairline progress rule is
+ * the only paint. Screen readers still hear one polite status message.
+ */
+function RoutePending() {
+  const height = mainContentHeight();
+  return (
+    <div className="route-pending" role="status" aria-live="polite" aria-busy="true" style={height ? { minHeight: height } : undefined}>
+      <span className="route-pending__bar" aria-hidden="true" />
+      <span className="sr-only">Loading page…</span>
+    </div>
+  );
+}
+
 function RoutedPage({ routeId, pageComponents }: { routeId: PageRouteId; pageComponents?: PageComponents }) {
   const Page = pageComponents?.[routeId] ?? clientPageComponents[routeId];
   return (
-    <Suspense fallback={<p className="route-loading" role="status" aria-live="polite">Loading page…</p>}>
+    <Suspense fallback={<RoutePending />}>
       <Page />
     </Suspense>
   );

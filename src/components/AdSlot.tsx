@@ -10,6 +10,7 @@ import {
   resolveAdsterraUnit,
 } from '../integrations/advertising';
 import type { AdSlotId, AdsterraUnitId } from '../integrations/advertising';
+import { acquireAdPreconnect } from '../lib/adPreconnect';
 
 export function AdSlot({ slotId }: { slotId: AdSlotId }) {
   const layout = AD_SLOT_LAYOUTS[slotId];
@@ -21,6 +22,13 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
     '--ad-slot-height-desktop': `${layout.desktopMinHeight}px`,
     '--ad-slot-height-mobile': `${layout.mobileMinHeight}px`,
   } as CSSProperties;
+
+  // Warm the delivery host while this slot is on screen; the tags are removed
+  // again when the last slot unmounts, so an ad-free route never inherits them.
+  useEffect(() => {
+    if (!isActive) return;
+    return acquireAdPreconnect();
+  }, [isActive]);
 
   useEffect(() => {
     if (!isActive) return;
@@ -59,6 +67,10 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
   }, [isActive, layout, slotId]);
 
   const unit = isActive && unitId ? getAdsterraUnit(unitId) : null;
+  // The reserved box exists from the server render; until the measured creative
+  // arrives it shows a quiet block instead of looking broken. Absolute inside
+  // the slot, so it cannot change the reserved height (CLS stays 0.0000).
+  const awaitingCreative = isActive && !unit;
   const labelId = `ad-slot-label-${slotId}`;
 
   return (
@@ -77,9 +89,11 @@ export function AdSlot({ slotId }: { slotId: AdSlotId }) {
       data-ad-unit={unit?.size}
       data-ad-frame-sandbox={unit ? AD_IFRAME_SANDBOX : undefined}
       data-ad-label="Advertisement"
+      data-ad-loading={awaitingCreative ? 'true' : 'false'}
       style={dimensions}
     >
       <span className="ad-slot__label" id={labelId}>Advertisement</span>
+      {awaitingCreative && <span className="ad-slot__placeholder" aria-hidden="true" />}
       {unit && (
         <iframe
           key={unit.size}

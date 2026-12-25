@@ -18,14 +18,37 @@ export function getTeacherTopicDescription(id: string): string { return descript
 export function getPrintableTopicDescription(topic: AvailablePrintableTopic): string {
   return descriptions[topic.id] ?? `Explore ${topic.name.toLowerCase()} on paper. Choose from ${topic.entries.length} ${topic.entries.length === 1 ? 'sheet' : 'sheets'}, including ${topic.entries[0].title}.`;
 }
-/** Listing copy only. Full readiness, safety and task directions remain on each sheet. */
+/**
+ * The reader-facing summary the sheet page itself prints under the title.
+ * Card previews derive from this exact string, so a listing can never quote copy
+ * the sheet does not contain.
+ */
+export function printableSheetLead(entry: PublishedPrintableItem): string {
+  return entry.summary;
+}
+
+/** Longest listing excerpt. Keep it in sync with the card's 180-character budget. */
+export const PRINTABLE_PREVIEW_LIMIT = 180;
+
+const sentenceCase = (value: string) => (/^[a-z]/u.test(value) ? value[0]!.toUpperCase() + value.slice(1) : value);
+
+/**
+ * Listing copy only: a word-boundary prefix of {@link printableSheetLead}.
+ *
+ * It used to swap title-prefixed summaries for `Try: <prompts>`, strip grade and
+ * prerequisite clauses, and drop the reusable-surface sentence, which is why
+ * category cards quoted sentences the sheet page never showed. Now the only
+ * transforms are presentational: the sheet title is dropped from the copy that
+ * sits directly under the card's own `<h3>`, the remaining sentence gets its
+ * first letter capitalized, and the excerpt ends on a word boundary. Every
+ * character that survives is a contiguous run of the sheet's own lead.
+ */
 export function printableActivityPreview(entry: PublishedPrintableItem): string {
-  let text = entry.summary
-    .replace(/^Suggested US grades .*?\(approximate\)\.\s*/u, '')
-    .replace(/\s*Prerequisite:.*$/u, '')
-    .replace(' A reusable local paper surface with no download registration or data collection.', '');
-  if (text.startsWith(`${entry.title}:`) && entry.sheetData?.prompts.length) {
-    text = `Try: ${entry.sheetData.prompts.slice(0, 2).join(' ')}`;
-  }
-  return text.length > 180 ? `${text.slice(0, 177).replace(/\s+\S*$/u, '')}…` : text;
+  const lead = printableSheetLead(entry);
+  const titlePrefix = `${entry.title}: `;
+  const copy = lead.startsWith(titlePrefix) ? sentenceCase(lead.slice(titlePrefix.length)) : lead;
+  if (copy.length <= PRINTABLE_PREVIEW_LIMIT) return copy;
+  const clipped = copy.slice(0, PRINTABLE_PREVIEW_LIMIT - 1);
+  const boundary = clipped.lastIndexOf(' ');
+  return `${(boundary > 40 ? clipped.slice(0, boundary) : clipped).replace(/[,;:.\-–—]$/u, '')}…`;
 }

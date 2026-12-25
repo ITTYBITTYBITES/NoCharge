@@ -20,22 +20,40 @@ try {
     assert.equal(await surface.isVisible(), slug === 'shattered-foil', 'only Shattered Foil previews its menu before Play');
     assert.ok(await surface.evaluate(el => el.inert), 'unlaunched game cannot receive focus');
     await stage.getByRole('button', { name: 'Play', exact: true }).click();
+    // Shattered Foil declares `fullscreenBanner: 'hidden'`: its rail is reserved
+    // in the readable page and unmounted once the stage owns the viewport.
+    const bannerHiddenInPlay = slug === 'shattered-foil';
     const frame = stage.locator('[data-ad-frame]');
-    await frame.waitFor();
-    assert.equal(await frame.getAttribute('data-ad-frame'), '320x50');
-    await frame.evaluate(el => { window.__rotationBanner = el; });
-    await stage.locator('.experience-stage__surface').evaluate(el => { window.__sessionSurface = el.firstElementChild; });
-    for (const viewport of [{ width: 844, height: 320 }, { width: 390, height: 844 }]) {
-      await page.setViewportSize(viewport);
-      await page.waitForFunction(() => {
-        const stage = document.querySelector('.experience-stage');
-        return Math.abs(stage.getBoundingClientRect().height - visualViewport.height) < 2;
-      });
-      assert.ok(await frame.evaluate(el => el === window.__rotationBanner), 'same banner iframe after rotation');
-      const bounds = await frame.boundingBox();
-      assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= viewport.height + 1, 'banner remains inside viewport');
-      if (viewport.width > viewport.height) {
-        assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.clientWidth > 420), 'wide landscape board without native fullscreen');
+    if (bannerHiddenInPlay) {
+      assert.equal(await stage.locator('[data-ad-slot]').count(), 0, `${slug}: the hidden-banner policy drops the stage rail`);
+      assert.equal(await frame.count(), 0, `${slug}: no creative is left mounted behind the hidden rail`);
+      await stage.locator('.experience-stage__surface').evaluate(el => { window.__sessionSurface = el.firstElementChild; });
+      for (const viewport of [{ width: 844, height: 320 }, { width: 390, height: 844 }]) {
+        await page.setViewportSize(viewport);
+        await page.waitForFunction(() => {
+          const stage = document.querySelector('.experience-stage');
+          return Math.abs(stage.getBoundingClientRect().height - visualViewport.height) < 2;
+        });
+        const surfaceBox = await stage.locator('.experience-stage__surface').boundingBox();
+        assert.ok(surfaceBox.height > viewport.height * 0.6, `${slug}: the surface takes the rail's height in ${viewport.width}x${viewport.height}`);
+      }
+    } else {
+      await frame.waitFor();
+      assert.equal(await frame.getAttribute('data-ad-frame'), '320x50');
+      await frame.evaluate(el => { window.__rotationBanner = el; });
+      await stage.locator('.experience-stage__surface').evaluate(el => { window.__sessionSurface = el.firstElementChild; });
+      for (const viewport of [{ width: 844, height: 320 }, { width: 390, height: 844 }]) {
+        await page.setViewportSize(viewport);
+        await page.waitForFunction(() => {
+          const stage = document.querySelector('.experience-stage');
+          return Math.abs(stage.getBoundingClientRect().height - visualViewport.height) < 2;
+        });
+        assert.ok(await frame.evaluate(el => el === window.__rotationBanner), 'same banner iframe after rotation');
+        const bounds = await frame.boundingBox();
+        assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= viewport.height + 1, 'banner remains inside viewport');
+        if (viewport.width > viewport.height) {
+          assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.clientWidth > 420), 'wide landscape board without native fullscreen');
+        }
       }
     }
     await page.setViewportSize({ width: 844, height: 390 });
@@ -68,7 +86,7 @@ try {
           tableauOverflow: tableau.scrollWidth - tableau.clientWidth,
           outerColumnOverflow: Math.round(Math.max(...columns.map(column => column.getBoundingClientRect().right)) - boardRect.right),
           topRowInsideBoard: top.getBoundingClientRect().bottom <= boardRect.bottom + 1,
-          railHeight: Math.round(rail.getBoundingClientRect().height),
+          railHeight: rail ? Math.round(rail.getBoundingClientRect().height) : 0,
           hudIconsRight: Math.round(hudIcons.getBoundingClientRect().right),
           frameRight: Math.round(frame.getBoundingClientRect().right),
           boardHeight: Math.round(boardRect.height),
@@ -82,8 +100,13 @@ try {
       assert.ok(fit.outerColumnOverflow <= 1, 'the outer tableau column is not clipped');
       assert.ok(fit.topRowInsideBoard, 'the foundations rail stays inside the board');
       assert.ok(fit.cardWidth >= 30, 'cards stay tappable in compact landscape');
-      assert.ok(fit.railHeight <= Math.round(fit.viewportHeight * 0.32), 'the banner rail keeps a minority of the height');
-      assert.deepEqual(fit.adUnit, ['320x50'], 'the short landscape rail uses the phone creative');
+      if (bannerHiddenInPlay) {
+        assert.equal(fit.railHeight, 0, 'the hidden-banner policy leaves no rail in short landscape');
+        assert.deepEqual(fit.adUnit, [], 'no creative is reserved while the rail is hidden');
+      } else {
+        assert.ok(fit.railHeight <= Math.round(fit.viewportHeight * 0.32), 'the banner rail keeps a minority of the height');
+        assert.deepEqual(fit.adUnit, ['320x50'], 'the short landscape rail uses the phone creative');
+      }
       assert.ok(fit.boardHeight >= Math.round(fit.viewportHeight * 0.35), 'the board keeps most of the playable height');
       assert.ok(fit.surfaceWidth > 420, 'the live board uses the full landscape width without native fullscreen');
       assert.ok(fit.surfaceWidth >= fit.viewportWidth - 48, 'the board fills the landscape viewport width');
@@ -104,9 +127,15 @@ try {
         assert.ok(await stage.locator('.tableau-grid-row').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'all seven tableau columns fit');
         assert.ok(await stage.locator('.shattered-foil-root .board-area').evaluate(el => el.scrollWidth <= el.clientWidth + 1), 'native fullscreen board never overflows horizontally');
       }
-      const nativeBounds = await frame.boundingBox();
-      assert.ok(nativeBounds.y >= 0 && nativeBounds.y + nativeBounds.height <= 391, 'banner visible in native fullscreen');
-      assert.ok(await frame.evaluate(el => el === window.__rotationBanner), 'native fullscreen preserves banner iframe');
+      if (bannerHiddenInPlay) {
+        assert.equal(await stage.locator('[data-ad-frame]').count(), 0, 'native fullscreen keeps the rail hidden');
+        const nativeStage = await stage.boundingBox();
+        assert.ok(nativeStage.height >= 385, 'the stage fills the fullscreen viewport without the rail');
+      } else {
+        const nativeBounds = await frame.boundingBox();
+        assert.ok(nativeBounds.y >= 0 && nativeBounds.y + nativeBounds.height <= 391, 'banner visible in native fullscreen');
+        assert.ok(await frame.evaluate(el => el === window.__rotationBanner), 'native fullscreen preserves banner iframe');
+      }
       await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
     }
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
@@ -120,5 +149,5 @@ try {
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
   }
   await context.close();
-  console.log('PASS all three Experiences: persistent 320x50 banner visible through rotation, compact non-fullscreen landscape, wide native fullscreen. Ad delivery stubbed; no live inventory claim.');
+  console.log('PASS Experiences: 320x50 banner rotation for Yearglass and Barn Road, Shattered Foil\'s hidden rail through rotation and native fullscreen, compact non-fullscreen landscape, wide native fullscreen. Ad delivery stubbed; no live inventory claim.');
 } finally { await browser.close(); await new Promise(resolve => server.httpServer.close(resolve)); }

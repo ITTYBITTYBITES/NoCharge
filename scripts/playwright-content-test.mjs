@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubGa4Network } from './ga4-route-stub.mjs';
 import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { isSpeculativePrefetchAbort } from './network-noise.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
@@ -139,9 +140,13 @@ let browser;
 const pageErrors = [];
 const consoleErrors = [];
 const failedRequests = [];
+// The current route label is shared by the per-page listeners and the later
+// narrow-phone audit, so it lives at script scope rather than inside the loop.
+let currentRoute = '';
 let routeChecks = 0;
 let routeScrollChecks = 0;
 let responsiveChecks = 0;
+let breadcrumbChecks = 0;
 let interactionChecks = 0;
 let passAndPlayLayoutChecks = 0;
 
@@ -161,6 +166,34 @@ async function expectNoHorizontalOverflow(page, label) {
   assert.equal(state.width, label.includes('mobile') ? 390 : 1440, `${label} viewport is correct`);
   assert.ok(state.html <= state.client + 1 && state.body <= state.client + 1, `${label} has no horizontal overflow (${JSON.stringify(state)})`);
   responsiveChecks += 1;
+}
+
+async function expectBreadcrumbsIntact(page, label) {
+  const trails = await page.evaluate(() => [...document.querySelectorAll('nav.breadcrumbs')].map((nav) => {
+    const items = [...nav.querySelectorAll('li')];
+    return {
+      labels: items.map((item) => (item.textContent ?? '').replace(/\s+/gu, ' ').trim()),
+      hrefs: [...nav.querySelectorAll('a')].map((anchor) => anchor.getAttribute('href') ?? ''),
+      separators: nav.querySelectorAll('.breadcrumbs__separator').length,
+      current: nav.querySelectorAll('[aria-current="page"]').length,
+      currentIsLast: items.at(-1)?.querySelector('[aria-current="page"]') !== null,
+    };
+  }));
+  for (const trail of trails) {
+    assert.equal(trail.separators, 0, `${label} renders no decorative crumb slash (the CSS separator already owns it)`);
+    assert.ok(trail.labels.length >= 1, `${label} renders at least one crumb`);
+    for (const [index, text] of trail.labels.entries()) {
+      assert.ok(text.length > 0 && !/^[\/›»>|]+$/u.test(text), `${label} crumb ${index + 1} carries a real label`);
+      assert.ok(!text.includes('//'), `${label} crumb ${index + 1} prints no doubled slash`);
+      if (index > 0) assert.notEqual(text.toLowerCase(), trail.labels[index - 1].toLowerCase(), `${label} crumb ${index + 1} does not repeat the previous crumb`);
+    }
+    for (const href of trail.hrefs) {
+      assert.ok(href.length > 0 && !href.startsWith('//'), `${label} crumb link "${href}" is a real site path`);
+    }
+    assert.equal(trail.current, 1, `${label} marks exactly one current crumb`);
+    assert.ok(trail.currentIsLast, `${label} marks the last crumb as the current page`);
+  }
+  breadcrumbChecks += 1;
 }
 
 async function expectPageHasNoBrokenLabels(page, route) {
@@ -383,7 +416,7 @@ try {
       const page = await context.newPage();
       page.setDefaultTimeout(8_000);
       page.setDefaultNavigationTimeout(15_000);
-      let currentRoute = '';
+      currentRoute = '';
       page.on('pageerror', (error) => pageErrors.push({ mode, viewport: viewport.name, route: currentRoute, message: error.message }));
       page.on('console', (message) => {
         if (message.type() === 'error') consoleErrors.push({ mode, viewport: viewport.name, route: currentRoute, message: message.text() });
@@ -393,6 +426,9 @@ try {
         // Navigating away can cancel an already-stubbed ad-frame script. This is
         // not a failed site request; keep reporting every other failure.
         if (reason === 'net::ERR_ABORTED' && isAdsterraDeliveryUrl(request.url())) return;
+        // A speculative route chunk cancelled by the next navigation is expected;
+        // a genuinely broken asset still fails with a status >= 400.
+        if (isSpeculativePrefetchAbort(request, origin)) return;
         failedRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: request.url(), reason });
       });
 
@@ -484,6 +520,7 @@ try {
           assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow', 'the Shop route remains noindex');
         }
         await expectNoHorizontalOverflow(page, `${mode}/${viewport.name}/${route.path}`);
+        await expectBreadcrumbsIntact(page, `${mode}/${viewport.name}/${route.path}`);
         await expectPageHasNoBrokenLabels(page, route.path);
 
         if (route.path.startsWith('/arcade/') && route.path !== '/arcade/'
@@ -1413,6 +1450,41 @@ try {
     }
   }
 
+  // Narrow-phone crumb audit: 320px is the tightest supported width, and the
+  // trail must wrap rather than scroll or overflow there.
+  const breadcrumbNarrowRoutes = [
+    '/setup/60-keyboards-and-arrow-key-access/',
+    '/articles/',
+    '/printables/',
+    '/printables/categories/puzzles-logic/',
+    '/printables/acorn-4x4-sudoku/',
+    '/arcade/',
+    '/experiences/coosjoint/theater/',
+    '/guides/',
+  ];
+  currentRoute = 'breadcrumbs at 320px';
+  const narrowContext = await browser.newContext({ viewport: { width: 320, height: 640 }, colorScheme: 'light' });
+  try {
+    const narrowPage = await narrowContext.newPage();
+    for (const route of breadcrumbNarrowRoutes) {
+      currentRoute = `${route} at 320px`;
+      await narrowPage.goto(`${origin}${route}`, { waitUntil: 'domcontentloaded' });
+      await expectBreadcrumbsIntact(narrowPage, `320px/${route}`);
+      const geometry = await narrowPage.evaluate(() => {
+        const nav = document.querySelector('nav.breadcrumbs');
+        return {
+          client: document.documentElement.clientWidth,
+          page: document.documentElement.scrollWidth,
+          trail: nav ? { scroll: nav.scrollWidth, client: nav.clientWidth } : null,
+        };
+      });
+      assert.ok(geometry.page <= geometry.client + 1, `${route} has no horizontal overflow at 320px (${JSON.stringify(geometry)})`);
+      if (geometry.trail) assert.ok(geometry.trail.scroll <= geometry.trail.client + 1, `${route} crumb trail fits its column at 320px (${JSON.stringify(geometry.trail)})`);
+    }
+  } finally {
+    await narrowContext.close();
+  }
+
   assert.deepEqual(pageErrors, [], 'all routes and interactions are free of uncaught page errors');
   assert.deepEqual(consoleErrors, [], 'all routes and interactions are free of browser console errors');
   assert.deepEqual(failedRequests, [], 'all routes and interactions are free of failed network requests');
@@ -1508,7 +1580,7 @@ try {
   ].join('\n');
   await writeFile(path.join(reportDirectory, 'browser-results.md'), markdown);
 
-  console.log(`Content browser checks passed: ${routeChecks} route/theme/viewport visits, ${routeScrollChecks} SPA route-scroll check, ${responsiveChecks} overflow checks, ${interactionChecks} filters/search/module interactions, and ${passAndPlayLayoutChecks} pass-and-play layout assertions across Light, Dark, active Halloween theme, desktop 1440px, and mobile 390px.`);
+  console.log(`Content browser checks passed: ${routeChecks} route/theme/viewport visits, ${routeScrollChecks} SPA route-scroll check, ${responsiveChecks} overflow checks, ${interactionChecks} filters/search/module interactions, and ${passAndPlayLayoutChecks} pass-and-play layout assertions, ${breadcrumbChecks} breadcrumb trails (including 320px) across Light, Dark, active Halloween theme, desktop 1440px, and mobile 390px.`);
   console.log(`Report: ${path.join(reportDirectory, 'browser-results.md')}`);
 } finally {
   await browser?.close();
