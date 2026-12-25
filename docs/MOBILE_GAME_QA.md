@@ -20,8 +20,10 @@ covers shared chrome and the physical-device checks automation cannot complete.
 
 ## Card games (Klondike, FreeCell)
 
-- Scrolling the page with a finger that starts on a card never selects or moves it (card input is native `click`, not `pointerdown`).
+- Scrolling the page with a finger that starts on a card never selects or moves it (card input is native `click`, not `pointerdown`). Drag-to-move is therefore deliberately not offered: a drag that begins on a card is the same gesture as scrolling the tableau, so pointer parity is delivered by tap to select, tap again to send to a foundation, and the labelled destination buttons.
 - Selection then a destination button completes a move; tapping an invalid destination announces why and never strands the selection.
+- Klondike keeps pointer/touch/keyboard parity: tapping the same exposed card twice, double-clicking it, or selecting it and activating its suit foundation all send the card to a foundation, and only the exposed top card is eligible.
+- Klondike's Undo move, New deal and Auto-finish buttons are reachable by Tab and stay disabled in the states that cannot use them (no history, or a board that is not fully exposed).
 - Foundations and free cells stay keyboard-operable (Tab + Enter/Space) and keep visible labels.
 - The shared stage chrome (Pause/Resume, full-screen toggle) never covers the tableau.
 

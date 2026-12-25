@@ -404,11 +404,26 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
         // waste/stock pair on the right, and the tableau below is untouched.
         const railSlots = {
           stock: <button key="stock" data-card-rail-slot="stock" className="phase4c-pile-slot" type="button" aria-label={model.stock.length ? `Stock, ${model.stock.length} cards remaining` : `Recycle waste, ${model.waste.length} card${model.waste.length === 1 ? '' : 's'}`} disabled={disabled} onClick={() => act({ type: 'draw' })}>{model.stock.length ? `Stock · ${model.stock.length}` : 'Recycle waste'}</button>,
-          waste: <button key="waste" data-card-rail-slot="waste" className={`phase4c-pile-slot${model.selection?.pile === 'waste' ? ' is-selected' : ''}`} type="button" aria-label={`Waste ${model.waste.length ? cardName(model.waste.at(-1)) : 'empty'}`} disabled={disabled || !model.waste.length} onClick={() => act({ type: 'select-waste' })}>{model.waste.length ? cardName(model.waste.at(-1)) : 'Waste'}</button>,
+          waste: <button key="waste" data-card-rail-slot="waste" className={`phase4c-pile-slot${model.selection?.pile === 'waste' ? ' is-selected' : ''}`} type="button" aria-label={`Waste ${model.waste.length ? cardName(model.waste.at(-1)) : 'empty'}`} disabled={disabled || !model.waste.length} onClick={() => act(model.selection?.pile === 'waste' ? { type: 'to-foundation', source: 'waste' } : { type: 'select-waste' })}>{model.waste.length ? cardName(model.waste.at(-1)) : 'Waste'}</button>,
           foundations: <div key="foundations" data-card-rail-slot="foundations" className="phase4c-pile-group">{CARD_SUITS.map((suit) => <button className="phase4c-pile-slot" key={suit} type="button" aria-label={`${suit} foundation ${model.foundations[suit].length} cards`} disabled={disabled} onClick={() => act({ type: 'move-foundation', suit })}>{suit} {model.foundations[suit].length || 'A'}</button>)}</div>,
         };
+        const tappedCard = (column: number, cardIndex: number) => model.selection?.pile === 'tableau'
+          && model.selection.index === column && model.selection.cardIndex === cardIndex;
+        const undoSteps = Array.isArray(model.history) ? model.history.length : 0;
         return <>
-          <p className="phase4c-hint">Move exposed cards to build descending alternating-color tableau runs. Foundations grow upward by suit from Ace through King. Draw from the stock on the right; foundations build on the left.</p>
+          <p className="phase4c-hint">Move exposed cards to build descending alternating-color tableau runs. Foundations grow upward by suit from Ace through King. Draw from the stock on the right; foundations build on the left. Tap an exposed card twice to send it straight to its foundation.</p>
+          <div className="phase4c-scoreline">
+            <strong>Score {model.score}</strong>
+            <span>{model.moves} card moves</span>
+            <span>{model.draws} stock draws</span>
+            <span>{undoSteps} undo steps</span>
+          </div>
+          <div className="phase4c-action-row" role="group" aria-label="Solitaire controls">
+            {simpleButton('Undo move', () => act({ type: 'undo' }), { disabled: disabled || undoSteps === 0 })}
+            {simpleButton('New deal', () => act({ type: 'new-deal' }))}
+            {simpleButton('Auto-finish', () => act({ type: 'auto-finish' }))}
+          </div>
+          {model.deadEnd && <p className="phase4c-hint">No legal move remains. Undo a move or deal a new game; the deck is unchanged.</p>}
           <div className="phase4c-pile-row phase4c-pile-row--card-rail" role="group" aria-label="Foundations, waste, and stock" data-card-rail={cardRailName('klondike')}>
             {cardRailOrder('klondike').map((slot) => railSlots[slot])}
             <label className="phase4c-select-label">Draw<select aria-label="Draw mode" value={model.drawMode} disabled={disabled} onChange={(event) => act({ type: 'draw-mode', value: Number(event.target.value) })}><option value="1">1 card</option><option value="3">3 cards</option></select></label>
@@ -416,8 +431,13 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
           <div className="phase4c-tableau phase4c-tableau--7" role="group" aria-label="Seven Klondike tableau columns">
             {model.tableau.map((pile: any[], column: number) => <div className="phase4c-card-column" key={column} aria-label={`Tableau column ${column + 1}`}>
               <strong>Column {column + 1}</strong>
-              {pile.map((card, cardIndex) => <button key={`${column}-${cardIndex}`} className={`phase4c-card${card.faceUp ? cardIsRed(card) ? ' is-red-card' : '' : ' is-face-down'}${model.selection?.pile === 'tableau' && model.selection.index === column && model.selection.cardIndex === cardIndex ? ' is-selected' : ''}`} type="button" aria-label={card.faceUp ? `Select ${cardName(card)}, column ${column + 1}` : `Face-down card, column ${column + 1}`} disabled={disabled} onClick={() => card.faceUp ? act({ type: 'select-tableau', column, cardIndex }) : act({ type: 'flip', column, cardIndex })}>{card.faceUp ? cardName(card) : '▧'}</button>)}
-              {simpleButton(`Move here ${column + 1}`, () => act({ type: 'move-tableau', column }), { disabled: disabled || !model.selection, className: 'phase4c-destination' })}
+              {pile.map((card, cardIndex) => <button key={`${column}-${cardIndex}`} className={`phase4c-card${card.faceUp ? cardIsRed(card) ? ' is-red-card' : '' : ' is-face-down'}${tappedCard(column, cardIndex) ? ' is-selected' : ''}`} type="button" aria-label={card.faceUp ? `Select ${cardName(card)}, column ${column + 1}` : `Face-down card, column ${column + 1}`} disabled={disabled} onClick={() => {
+                if (!card.faceUp) { act({ type: 'flip', column, cardIndex }); return; }
+                // A second tap on the same card is the touch-parity route to a
+                // foundation; the engine still validates rank and suit.
+                act(tappedCard(column, cardIndex) ? { type: 'to-foundation', column, cardIndex } : { type: 'select-tableau', column, cardIndex });
+              }}>{card.faceUp ? cardName(card) : '▧'}</button>)}
+              {simpleButton(`Move here ${column + 1}`, () => act({ type: 'move-tableau', index: column }), { disabled: disabled || !model.selection, className: 'phase4c-destination' })}
             </div>)}
           </div>
         </>;
