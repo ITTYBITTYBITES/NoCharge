@@ -157,7 +157,23 @@ const theaterSchema = {
   '@graph': [
     { '@type': ['WebPage', 'CollectionPage'], '@id': `${theaterUrl}#page`, url: theaterUrl, name: "Coo's Joint Theater", description: theaterDescription, hasPart: theaterSeries.map((series) => ({ '@id': `${theaterUrl}#series-${series.slug}` })) },
     ...theaterSeries.map((series) => ({ '@type': 'CreativeWorkSeries', '@id': `${theaterUrl}#series-${series.slug}`, name: series.title, alternateName: series.alternateNames, description: series.summary, url: `${theaterUrl}#series-${series.slug}`, hasPart: series.episodes.map((episode) => ({ '@id': `${theaterUrl}#episode-${series.slug}-${episode.id}` })) })),
-    ...theaterSeries.flatMap((series) => series.episodes.map((episode) => ({ '@type': 'VideoObject', '@id': `${theaterUrl}#episode-${series.slug}-${episode.id}`, name: episode.title, description: episode.synopsis, url: `https://youtu.be/${episode.youtubeVideoId}`, ...(episode.publishDate ? { uploadDate: episode.publishDate } : {}), ...(episode.duration ? { duration: episode.duration } : {}) }))),
+    // Every short is playable on this page after a click, so `url` is the on-page
+    // anchor that owns it, `embedUrl` is the privacy-preserving player, and
+    // `sameAs` records the YouTube watch page. `thumbnailUrl` reuses the local
+    // WebP poster, so the claim never depends on a remote thumbnail. Upload dates
+    // and runtimes stay absent until the channel data is verified.
+    ...theaterSeries.flatMap((series) => series.episodes.map((episode) => ({
+      '@type': 'VideoObject',
+      '@id': `${theaterUrl}#episode-${series.slug}-${episode.id}`,
+      name: episode.title,
+      description: episode.synopsis,
+      url: `${theaterUrl}#episode-${series.slug}-${episode.id}`,
+      thumbnailUrl: `${SITE_URL}${episode.posterImage}`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${episode.youtubeVideoId}`,
+      sameAs: `https://youtu.be/${episode.youtubeVideoId}`,
+      ...(episode.publishDate ? { uploadDate: episode.publishDate } : {}),
+      ...(episode.duration ? { duration: episode.duration } : {}),
+    }))),
     { '@type': 'FAQPage', mainEntity: theaterFaq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })) },
   ],
 };
