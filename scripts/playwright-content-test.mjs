@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubGa4Network } from './ga4-route-stub.mjs';
 import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { isSpeculativePrefetchAbort } from './network-noise.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sitemap = await readFile(path.join(root, 'dist/sitemap.xml'), 'utf8');
@@ -425,6 +426,9 @@ try {
         // Navigating away can cancel an already-stubbed ad-frame script. This is
         // not a failed site request; keep reporting every other failure.
         if (reason === 'net::ERR_ABORTED' && isAdsterraDeliveryUrl(request.url())) return;
+        // A speculative route chunk cancelled by the next navigation is expected;
+        // a genuinely broken asset still fails with a status >= 400.
+        if (isSpeculativePrefetchAbort(request, origin)) return;
         failedRequests.push({ mode, viewport: viewport.name, route: currentRoute, url: request.url(), reason });
       });
 

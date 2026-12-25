@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { boundedRoute } from './route-timeout.mjs';
+import { isSpeculativePrefetchAbort } from './network-noise.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -421,6 +422,9 @@ try {
           expectedTrailerAborts.push(failed);
           return;
         }
+        // A speculative route chunk cancelled by the next navigation is expected;
+        // a broken asset still fails with a status >= 400.
+        if (isSpeculativePrefetchAbort(request, origin)) return;
         failedRequests.push(failed);
       });
       page.on('request', (request) => {

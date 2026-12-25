@@ -6,6 +6,7 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubGa4Network } from './ga4-route-stub.mjs';
 import { isAdsterraDeliveryUrl, stubAdsterraNetwork } from './adsterra-route-stub.mjs';
+import { isSpeculativePrefetchAbort } from './network-noise.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const viewports = [
@@ -239,6 +240,8 @@ try {
         const stubbedGaScript = request.resourceType() === 'script'
           && /^https:\/\/(?:www\.)?googletagmanager\.com\/gtag\/js(?:\?|$)/iu.test(request.url());
         if (reason === 'net::ERR_ABORTED' && (isAdsterraDeliveryUrl(request.url()) || stubbedGaScript)) return;
+        // Speculative route prefetch cancelled by the next navigation is expected.
+        if (isSpeculativePrefetchAbort(request, origin)) return;
         failedRequests.push({ theme, viewport: viewport.name, route: currentRoute, url: request.url(), reason });
       });
 
