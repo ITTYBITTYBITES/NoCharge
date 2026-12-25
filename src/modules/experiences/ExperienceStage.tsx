@@ -147,9 +147,14 @@ export function ExperienceStage({ title, slug, preview = false, previewCard, ful
       host?.style.removeProperty('--experience-viewport-height');
     };
   }, [active]);
+  // One-tap exit from immersive (and landscape/fullscreen) mode. Both
+  // platform calls are best-effort — iOS Safari has no orientation lock and
+  // desktop can reject the request — and neither may trap the visitor:
+  // the stage always closes, whatever the browser does with them.
   const leave = async () => {
+    try { await screen.orientation?.unlock?.(); } catch { /* best effort */ }
     if (document.fullscreenElement === stage.current) {
-      try { await document.exitFullscreen(); } catch { setNotice(true); return; }
+      try { await document.exitFullscreen(); } catch { setNotice(true); }
     }
     setHelp(false); setActive(false);
   };

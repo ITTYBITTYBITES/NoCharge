@@ -82,6 +82,26 @@ try {
   assert.ok(stageSource.includes("releaseLandscapeLock()"), 'the lock is released on unmount too');
   assert.ok(stageSource.includes("data-experience-banner-policy={fullscreenBanner}"), 'the rendered rail publishes the active policy');
 
+  // One-tap exit: the immersive Exit control must attempt the landscape
+  // unlock and native fullscreen exit, both guarded, and must close the
+  // stage even if the platform refuses either call.
+  assert.ok(stageSource.includes('screen.orientation?.unlock?.()'), 'exiting immersive mode attempts the landscape unlock, guarded');
+  assert.ok(stageSource.includes('document.exitFullscreen()'), 'exiting immersive mode attempts a native fullscreen exit');
+  const leave = stageSource.slice(stageSource.indexOf('const leave'));
+  assert.ok(leave.indexOf('setActive(false)') > leave.indexOf('document.exitFullscreen()'), 'the stage still closes after the fullscreen attempt');
+  assert.ok(!leave.includes('return;'), 'no failure path skips closing the stage');
+
+  // Landscape fullscreen (immersive) rail side: right-handed default,
+  // left-handed mirror. Portrait rules are untouched.
+  const foilCss = await readFile('src/modules/experiences/shatteredFoil.css', 'utf8');
+  const boardArea = foilCss.match(/\.experience-stage\[data-immersive="on"\] \.shattered-foil-root \.board-area \{[^}]*\}/u);
+  assert.ok(boardArea, 'the landscape immersive board rule exists');
+  assert.ok(boardArea[0].includes('flex-direction: row-reverse'), 'right-handed default: the rail sits on the right edge');
+  const leftHanded = foilCss.match(/\.experience-stage\[data-immersive="on"\] \.shattered-foil-root\.left-handed \.board-area \{[^}]*\}/u);
+  assert.ok(leftHanded, 'the left-handed mirror rule exists');
+  assert.ok(leftHanded[0].includes('flex-direction: row'), 'left-handed mode keeps the rail on the left');
+  assert.ok(!leftHanded[0].includes('row-reverse'), 'the left-handed override wins over the default');
+
   console.log('PASS experience stage banner policy and landscape lock');
 } finally {
   await vite.close();
