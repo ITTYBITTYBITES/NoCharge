@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 
 const vite = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom', logLevel: 'error' });
 try {
-  const { theaterSeries } = await vite.ssrLoadModule('/src/content/coosJointTheater.ts');
+  const { theaterSeries, getTheaterChannelMetadata } = await vite.ssrLoadModule('/src/content/coosJointTheater.ts');
   const { ClickToLoadYouTubeTrailer } = await vite.ssrLoadModule('/src/components/ClickToLoadYouTubeTrailer.tsx');
   const { pageRouteIdForPath } = await vite.ssrLoadModule('/src/App.tsx');
   const site = await vite.ssrLoadModule('/src/site.ts');
@@ -53,6 +53,35 @@ try {
     assert.equal(video.uploadDate, episode.publishDate, `${episode.id} never invents an upload date`);
     assert.equal(video.duration, episode.duration, `${episode.id} never invents a runtime`);
   }
+  // Backfilled channel metadata: every mapped short now carries the verified
+  // date and runtime, the sitemap agrees, and no episode invents scene prose.
+  for (const episode of episodes) {
+    const metadata = getTheaterChannelMetadata(episode.youtubeVideoId);
+    assert.ok(metadata, `${episode.id} (${episode.youtubeVideoId}) has verified channel metadata`);
+    assert.match(metadata.uploadDate, /^\d{4}-\d{2}-\d{2}$/u, `${episode.id} upload date is a channel date`);
+    assert.match(metadata.duration, /^PT\d+S$/u, `${episode.id} runtime is ISO 8601`);
+    assert.equal(episode.publishDate, metadata.uploadDate, `${episode.id} carries the verified publish date`);
+    assert.equal(episode.duration, metadata.duration, `${episode.id} carries the verified runtime`);
+  }
+  const dateCounts = episodes.reduce((counts, episode) => {
+    counts.set(episode.publishDate, (counts.get(episode.publishDate) ?? 0) + 1);
+    return counts;
+  }, new Map());
+  assert.deepEqual([...dateCounts.entries()].sort(),
+    [['2026-11-22', 6], ['2026-11-24', 3], ['2026-11-25', 1], ['2026-11-28', 1], ['2026-11-29', 7]],
+    'the verified publish dates keep their exact arc distribution');
+  // Quirks: the one empty channel description, and the title that stays local.
+  const midnightDelivery = episodes.find((episode) => episode.youtubeVideoId === 'eH9UyWRxDhM');
+  assert.equal(midnightDelivery?.channelDescription, null, 'Midnight Delivery records the empty channel description explicitly');
+  assert.match(midnightDelivery?.synopsis ?? '', /^The channel lists this animated short as/u, 'the empty description keeps the factual catalog line, not invented scene text');
+  assert.equal(midnightDelivery?.keyBeats.length, 0, 'the empty description adds no invented beats');
+  assert.equal(getTheaterChannelMetadata('eH9UyWRxDhM').channelDescription, null, 'the metadata map keeps the empty description distinct from unverified');
+  assert.equal(episodes.filter((episode) => episode.channelDescription === null).length, 1, 'only the one short records a published-nothing description');
+  const leftoverRoast = episodes.find((episode) => episode.youtubeVideoId === 'VSkMBIo0HSs');
+  assert.equal(leftoverRoast?.title, 'Thanksgiving Special: Leftover Roast', 'the Leftover Roast display title is unchanged');
+  assert.equal(getTheaterChannelMetadata('VSkMBIo0HSs').uploadDate, '2026-11-22', 'Leftover Roast stays mapped by ID');
+  assert.equal(getTheaterChannelMetadata('not-a-real-id'), undefined, 'an unmapped video ID has no metadata');
+  assert.doesNotMatch(html, /shortDescription|channelDescription/u, 'the raw channel fields never leak into the page');
   assert.equal((html.match(/youtube-nocookie\.com/gu) ?? []).length, episodes.length, 'the only nocookie reference in the initial HTML is one embedUrl per episode');
   assert.doesNotMatch(html, /autoplay/u, 'no player is pre-armed in the initial HTML');
   // The video sitemap is built from the same verified list.
@@ -66,14 +95,16 @@ try {
     assert.ok(videoSitemap.includes(`<video:thumbnail_loc>https://nocharge.net${episode.posterImage}</video:thumbnail_loc>`), `${episode.id} thumbnail_loc reuses the local poster`);
     assert.ok(videoSitemap.includes(`<video:title>${episode.title}</video:title>`), `${episode.id} title is carried into the sitemap`);
   }
-  // Only the one verified runtime appears, and no upload date is published at all.
-  const verifiedSeconds = episodes
-    .map((episode) => /^PT(?:([\d]+)S)$/u.exec(episode.duration ?? '')?.[1])
-    .filter(Boolean);
+  // Every verified runtime and publish date reaches the sitemap, in episode order.
+  const verifiedSeconds = episodes.map((episode) => /^PT(?:([\d]+)S)$/u.exec(episode.duration ?? '')?.[1]).filter(Boolean);
+  assert.equal(verifiedSeconds.length, episodes.length, 'every episode has a verified runtime');
   assert.deepEqual((videoSitemap.match(/<video:duration>(\d+)<\/video:duration>/gu) ?? []),
     verifiedSeconds.map((seconds) => `<video:duration>${seconds}</video:duration>`),
     'the sitemap carries exactly the verified runtimes');
-  assert.doesNotMatch(videoSitemap, /<video:publication_date>/u, 'the sitemap omits unverified upload dates');
+  assert.deepEqual((videoSitemap.match(/<video:publication_date>([^<]+)<\/video:publication_date>/gu) ?? []),
+    episodes.map((episode) => `<video:publication_date>${episode.publishDate}T00:00:00+00:00</video:publication_date>`),
+    'the sitemap normalizes each verified date to UTC midnight in episode order');
+  assert.doesNotMatch(videoSitemap, /<video:publication_date>(?!\d{4}-\d{2}-\d{2}T00:00:00\+00:00)/u, 'no publication date carries an invented time of day');
   const robotsTxt = await readFile('dist/robots.txt', 'utf8');
   assert.ok(robotsTxt.includes('Sitemap: https://nocharge.net/video-sitemap.xml'), 'robots.txt advertises the generated video sitemap');
   let tree;

@@ -10,6 +10,7 @@ import {
   getPublishedEntries,
 } from './content/registry';
 import type { PublishedCatalogEntry } from './content/schemas';
+import { breadcrumbListSchema } from './lib/breadcrumbs';
 import { APP_LEGAL_SLUGS, getAppLegalRecord, type AppLegalKind } from './content/appLegalPolicies';
 import { getPublishedStorefronts, getStorefrontBySlug } from './integrations/storefronts';
 import { canonicalDetailPath, contentAliases } from './content/aliases';
@@ -677,11 +678,13 @@ export const printableTopicPages: PrerenderPage[] = getPublishedPrintableTopics(
   return { path, title, seo: pageSEO(path, title, description, true, {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: topic.name,
     url: new URL(path, SITE_URL).toString(), description, inLanguage: 'en',
-    breadcrumb: { '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Printables', item: new URL('/printables/', SITE_URL).toString() },
-      { '@type': 'ListItem', position: 2, name: getPrintableCategories().find(category => category.slug === topic.collection)!.name, item: new URL(`/printables/categories/${topic.collection}/`, SITE_URL).toString() },
-      { '@type': 'ListItem', position: 3, name: topic.name, item: new URL(path, SITE_URL).toString() },
-    ] },
+    // Positions and names come from the shared sanitizer, so a missing category
+    // record drops that crumb instead of emitting an unnamed position.
+    breadcrumb: breadcrumbListSchema([
+      { label: 'Printables', href: '/printables/' },
+      { label: getPrintableCategories().find(category => category.slug === topic.collection)?.name, href: `/printables/categories/${topic.collection}/` },
+      { label: topic.name, href: path },
+    ], { includeHome: false, canonical: new URL(path, SITE_URL).toString(), siteUrl: SITE_URL }),
     mainEntity: { '@type': 'ItemList', numberOfItems: topic.entries.length,
       itemListElement: topic.entries.map((entry, index) => ({ '@type': 'ListItem', position: index + 1, url: new URL(getContentPath(entry), SITE_URL).toString(), name: entry.title })) },
   }) };
@@ -785,13 +788,12 @@ function quietSetupStructuredData(article: (typeof setupArticleCatalog)[number])
         publisher: organizationReference(),
       },
       {
-        '@type': 'BreadcrumbList',
         '@id': breadcrumbId,
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_HOME_URL },
-          { '@type': 'ListItem', position: 2, name: 'Quiet Setup', item: new URL('/setup/', SITE_URL).toString() },
-          { '@type': 'ListItem', position: 3, name: article.title, item: canonical },
-        ],
+        ...breadcrumbListSchema([
+          { label: 'Home', href: '/' },
+          { label: 'Quiet Setup', href: '/setup/' },
+          { label: article.title, href: article.path },
+        ], { includeHome: false, canonical, siteUrl: SITE_URL }),
       },
     ],
   };

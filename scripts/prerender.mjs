@@ -269,8 +269,17 @@ try {
     const seconds = Number(match[1] ?? 0) * 86_400 + Number(match[2] ?? 0) * 3_600 + Number(match[3] ?? 0) * 60 + Number(match[4] ?? 0);
     return seconds >= 1 && seconds <= 28_800 ? seconds : null;
   };
+  // Google wants a W3C datetime for <video:publication_date>. The channel data is
+  // verified to the day only, so the date is normalized to UTC midnight rather
+  // than inventing a time of day; the same convention is documented in
+  // docs/THEATER-VIDEO-AUDIT.md.
+  const publicationDate = (value) => {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(value)) return null;
+    return `${value}T00:00:00+00:00`;
+  };
   const theaterVideos = theaterSeries.flatMap((series) => series.episodes.map((episode) => {
     const duration = isoDurationSeconds(episode.duration);
+    const published = publicationDate(episode.publishDate);
     return [
       '    <video:video>',
       `      <video:thumbnail_loc>${escapeHtml(new URL(episode.posterImage, site.SITE_URL).href)}</video:thumbnail_loc>`,
@@ -278,7 +287,7 @@ try {
       `      <video:description>${escapeHtml(episode.synopsis)}</video:description>`,
       `      <video:player_loc>${escapeHtml(`https://www.youtube-nocookie.com/embed/${episode.youtubeVideoId}`)}</video:player_loc>`,
       ...(duration ? [`      <video:duration>${duration}</video:duration>`] : []),
-      ...(episode.publishDate ? [`      <video:publication_date>${escapeHtml(episode.publishDate)}</video:publication_date>`] : []),
+      ...(published ? [`      <video:publication_date>${published}</video:publication_date>`] : []),
       '    </video:video>',
     ].join('\n');
   }));
