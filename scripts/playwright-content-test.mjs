@@ -139,6 +139,9 @@ let browser;
 const pageErrors = [];
 const consoleErrors = [];
 const failedRequests = [];
+// The current route label is shared by the per-page listeners and the later
+// narrow-phone audit, so it lives at script scope rather than inside the loop.
+let currentRoute = '';
 let routeChecks = 0;
 let routeScrollChecks = 0;
 let responsiveChecks = 0;
@@ -412,7 +415,7 @@ try {
       const page = await context.newPage();
       page.setDefaultTimeout(8_000);
       page.setDefaultNavigationTimeout(15_000);
-      let currentRoute = '';
+      currentRoute = '';
       page.on('pageerror', (error) => pageErrors.push({ mode, viewport: viewport.name, route: currentRoute, message: error.message }));
       page.on('console', (message) => {
         if (message.type() === 'error') consoleErrors.push({ mode, viewport: viewport.name, route: currentRoute, message: message.text() });
