@@ -4,6 +4,14 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { visibleTextContrast } from './visible-text-contrast.mjs';
+
+// Shattered Foil folds its control strip into a corner menu in a short landscape
+// immersive viewport; open that menu before using the strip's controls. A no-op
+// wherever the trigger is not rendered (every other Experience, portrait, desktop).
+async function openStageMenu(stage) {
+  const trigger = stage.getByRole('button', { name: 'Menu', exact: true });
+  if (await trigger.count() && await trigger.isVisible() && (await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
+}
 const server = await preview({ logLevel: 'error', preview: { host: '0.0.0.0', port: 0 } });
 const origin = `http://localhost:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
@@ -75,6 +83,7 @@ try {
           const done = controls.getByRole('button', { name: 'Flip left/right', exact: true });
           await done.scrollIntoViewIfNeeded();
           await done.click(); await done.click();
+          await openStageMenu(stage);
           const exitBounds = await stage.getByRole('button', { name: 'Back', exact: true }).boundingBox();
           assert.ok(exitBounds.y >= 0 && exitBounds.y + exitBounds.height <= landscape.height, 'exit remains reachable above scrollable content');
         }
@@ -82,6 +91,7 @@ try {
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         await controls.getByRole('button', { name, exact: true }).click();
         assert.equal(await item.getAttribute('data-flip-face'), 'front');
+        await openStageMenu(stage);
         await stage.getByRole('button', { name: 'Back', exact: true }).scrollIntoViewIfNeeded();
         await page.screenshot({ path: `.nocharge-review/rotation/${slug}-${width}-${axis}-${reducedMotion}.png`, fullPage: false });
         await page.setViewportSize(portrait);
@@ -108,9 +118,11 @@ try {
         assert.deepEqual(await ids(), before, 'rotation preserves solitaire deal');
         await page.setViewportSize(portrait); await page.waitForTimeout(250); assert.deepEqual(await ids(), before);
       }
+      await openStageMenu(stage);
       const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
       if (await native.count()) {
         await native.click(); await page.waitForFunction(() => !!document.fullscreenElement);
+        await openStageMenu(stage);
         await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
         await page.waitForFunction(() => !document.fullscreenElement);
         assert.equal(await stage.getAttribute('data-immersive'), 'on');
@@ -118,6 +130,7 @@ try {
         await stage.evaluate(el => { el.requestFullscreen = () => Promise.reject(new Error('denied')); });
         await native.click(); assert.equal(await stage.getAttribute('data-immersive'), 'on');
       }
+      await openStageMenu(stage);
       await stage.getByRole('button', { name: 'Back', exact: true }).click();
       assert.equal(await stage.getAttribute('data-immersive'), 'off');
       assert.equal(await page.locator('html').evaluate(el => el.style.overflow), '');

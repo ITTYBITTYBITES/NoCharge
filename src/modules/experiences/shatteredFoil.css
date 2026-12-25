@@ -1800,3 +1800,32 @@
 @media (orientation: landscape) and (max-height: 620px) {
   .experience-stage[data-immersive="on"] .shattered-foil-root .hud-action-icons { gap: 3px; }
 }
+
+/* ---------------------------------------------------------------------------
+   SHORT LANDSCAPE IMMERSIVE: EDGE-TO-EDGE BOARD
+
+   The Experience module wrapper keeps its card border and 20px radius even
+   when the stage owns the viewport, which read as a rounded card floating in
+   a dark frame. In this state the module, frame and board are the viewport
+   (100dvw x 100dvh). The stage's control strip is a corner menu (see the
+   `chrome` prop), so the game's own HUD is the only header and reserves a
+   gutter for that trigger.
+
+   The foundations/waste/stock rail takes its own gutter: the stock count badge
+   hangs 4px past its slot, and the rail scrolls on overflow, so the badge was
+   clipped on the right and the rail grew a stray bottom scrollbar. The rail
+   and tableau keep min-height: 0 and fit the board height instead.
+   --------------------------------------------------------------------------- */
+@media (orientation: landscape) and (max-height: 620px) {
+  .experience-stage[data-immersive="on"] .shattered-foil-module {
+    border: 0; border-radius: 0; background: transparent; padding: 0; margin: 0;
+    min-width: 0; min-height: 0; height: 100%;
+  }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .app-frame { min-height: 0; }
+  .experience-stage[data-immersive="on"][data-immersive-chrome="corner-menu"] .shattered-foil-root .game-hud {
+    padding-right: 96px;
+  }
+  .experience-stage[data-immersive="on"] .shattered-foil-root .top-grid-row {
+    padding: 4px 6px;
+  }
+}

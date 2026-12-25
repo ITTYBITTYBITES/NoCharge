@@ -2101,15 +2101,28 @@ export function initShatteredFoil(root, onPlay = () => {}) {
           if (scale > 1) scale = 1;
         }
 
+        // Immersive floors keep corner ranks legible, but they must never push a
+        // column past the board (that would scroll the tableau). When the floors
+        // would overflow, the proportional fan is used instead, which fits.
+        var immersive = root.closest('[data-immersive="on"]');
+        var steps = [];
+        var floored = 0;
+        for (var s = 1; s < els.length; s++) {
+          var minimum = pile[s - 1].isFaceUp ? 18 : 8;
+          var step = immersive ? Math.max(minimum, gaps[s - 1] * scale) : gaps[s - 1] * scale;
+          steps.push(step);
+          floored += step;
+        }
+        if (immersive && cardH > 0 && availH > 0 && cardH + floored > availH) {
+          steps = gaps.map(function (gap) { return gap * scale; });
+        }
         var top = 0;
         els[0].style.top = '0px';
         for (var j = 1; j < els.length; j++) {
-          const immersive = root.closest('[data-immersive="on"]');
-          const minimum = pile[j - 1].isFaceUp ? 18 : 8;
-          top += immersive ? Math.max(minimum, gaps[j - 1] * scale) : gaps[j - 1] * scale;
+          top += steps[j - 1];
           els[j].style.top = Math.round(top) + 'px';
         }
-        els[0].parentElement.style.minHeight = root.closest('[data-immersive="on"]') ? Math.ceil(top + cardH) + 'px' : '';
+        els[0].parentElement.style.minHeight = immersive ? Math.ceil(top + cardH) + 'px' : '';
       }
     }
 

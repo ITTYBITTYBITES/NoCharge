@@ -145,6 +145,7 @@
   "experience.stage.landscapeTitle": "Switch the stage to landscape",
   "experience.stage.orientationFallback": "This device can’t lock the rotation — the screen is free to turn.",
   "experience.stage.help": "Help",
+  "experience.stage.menu": "Menu",
   "experience.stage.closeHelp": "Close help",
   "experience.stage.unavailable": "Browser fullscreen is unavailable. Immersive mode is still available.",
   "experience.stage.instructions": "Immersive mode keeps the game running while giving it the available screen area. Use Back or Escape to return to the page. Browser fullscreen is optional. Close an in-game dialog before exiting with Escape. Rotate your device if useful; long card columns may scroll inside the board."

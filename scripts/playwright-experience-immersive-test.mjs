@@ -3,6 +3,14 @@ import { chromium } from 'playwright';
 import { preview } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 import { visibleTextContrast } from './visible-text-contrast.mjs';
+
+// Shattered Foil folds its control strip into a corner menu in a short landscape
+// immersive viewport; open that menu before using the strip's controls. A no-op
+// wherever the trigger is not rendered (every other Experience, portrait, desktop).
+async function openStageMenu(stage) {
+  const trigger = stage.getByRole('button', { name: 'Menu', exact: true });
+  if (await trigger.count() && await trigger.isVisible() && (await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
+}
 const server = await preview({ preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox', '--enable-unsafe-swiftshader'] });
@@ -57,6 +65,7 @@ try {
       const bounds = await stage.boundingBox();
       assert.ok(bounds.width >= viewport.width - 2 && bounds.height >= viewport.height - 2, `${slug}: viewport filled`);
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${slug}: no horizontal page overflow`);
+      await openStageMenu(stage);
       await stage.getByRole('button', { name: 'Back', exact: true }).focus();
       assert.equal(await stage.getByRole('button', { name: 'Back', exact: true }).evaluate(node => node === document.activeElement), true, 'Back is keyboard reachable');
       if (!bannerHiddenInPlay && viewport.width >= 390) await ad.locator('iframe').waitFor({state:'attached'});
@@ -83,6 +92,7 @@ try {
           if (initialUnit === adGeometry.unit) assert.ok(await ad.locator('iframe').evaluate(node => node === window.__originalExperienceAd), 'entry does not reload unchanged creative');
         } else assert.equal(await ad.locator('iframe').count(), 0, 'too narrow: no cropped creative');
       }
+      await openStageMenu(stage);
       await stage.getByRole('button', { name: 'Help', exact: true }).click();
       await stage.getByRole('button', { name: 'Close help', exact: true }).waitFor();
       await p.keyboard.press('Escape');
@@ -94,6 +104,7 @@ try {
       if (cardIds) assert.deepEqual(await stage.locator('.game-card').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-id')).sort()), cardIds, 'rotation preserves the dealt cards');
       // Native fullscreen rejection must preserve a usable immersive session.
       await p.evaluate(() => { HTMLElement.prototype.requestFullscreen = () => Promise.reject(new Error('Unavailable in test')); });
+      await openStageMenu(stage);
       const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
       if (await native.count()) { await native.click(); await stage.locator('.experience-stage__notice[role="status"]').waitFor(); assert.equal(await stage.getAttribute('data-immersive'), 'on'); }
       await p.keyboard.press('Escape');
@@ -140,6 +151,7 @@ try {
       await p.goto(`${origin}/experiences/${slug}/`);
       const stage = p.locator('.experience-stage');
       await stage.getByRole('button', { name: 'Play', exact: true }).click();
+      await openStageMenu(stage);
       const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });
       if (await native.count()) {
         await native.click();
@@ -155,10 +167,12 @@ try {
           const frame = stage.locator('[data-ad-frame]'); await frame.waitFor({ state: 'attached' });
           assert.equal(await frame.evaluate(node => document.fullscreenElement.contains(node)), true, 'native fullscreen includes banner');
         }
+        await openStageMenu(stage);
         await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
         await p.waitForFunction(() => !document.fullscreenElement);
         assert.equal(await stage.getAttribute('data-immersive'), 'on', 'native exit retains immersive mode');
       }
+      await openStageMenu(stage);
       await stage.getByRole('button', { name: 'Back', exact: true }).click();
       if (slug === 'yearglass-sanctuary') assert.ok(await stage.locator('[data-yearglass-preview]').isVisible(), 'preview returns on Back');
     }
@@ -231,6 +245,7 @@ try {
     await p.waitForFunction(() => window.__contexts[0]?.state === 'suspended');
     await p.evaluate(() => { window.dispatchEvent(new Event('focus')); });
     await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
+    await openStageMenu(stage);
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
     assert.equal(await stage.getAttribute('data-immersive'), 'off');
     assert.equal(await surface.isVisible(), true, 'menu preview returns after Back');
@@ -255,6 +270,7 @@ try {
     await setHidden(false);
     await p.waitForFunction(() => window.__contexts[0]?.state === 'running');
     // A second hidden window simulation must not resume music while stage inactive.
+    await openStageMenu(stage);
     await stage.getByRole('button', { name: 'Back', exact: true }).click();
     await p.waitForFunction(() => window.__contexts[0]?.state === 'suspended');
     await p.evaluate(() => { window.dispatchEvent(new Event('focus')); });

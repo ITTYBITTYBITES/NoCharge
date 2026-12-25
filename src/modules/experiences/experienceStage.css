@@ -204,3 +204,39 @@
   transition: none;
 }
 .experience-stage__orientation[aria-pressed="true"] { background: var(--action-bg); color: var(--action-text); border-color: var(--action-bg); }
+
+/* Corner-menu chrome (Shattered Foil, short landscape only; see the
+   `chrome` prop on ExperienceStage). The control strip stops being a header:
+   it floats in the top-right corner as one trigger, and its actions open as a
+   panel on demand. The game keeps the full viewport and nothing sits above it.
+   The `hidden` attribute must win over the flex display of the actions group. */
+.experience-stage__actions[hidden] { display: none !important; }
+.experience-stage[data-immersive="on"][data-immersive-chrome="corner-menu"] { border: 0; border-radius: 0; }
+.experience-stage[data-immersive="on"][data-immersive-chrome="corner-menu"] .experience-stage__toolbar {
+  position: absolute; top: 0; right: 0; z-index: 3; flex: 0 0 auto;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  max-width: 100%; padding: 4px; background: transparent; border: 0;
+}
+.experience-stage[data-immersive="on"][data-immersive-chrome="corner-menu"] .experience-stage__actions {
+  justify-content: flex-end; max-width: min(92vw, 540px); padding: 8px;
+  background: #17212b; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.experience-stage[data-immersive="on"][data-immersive-chrome="corner-menu"] .experience-stage__notice,
+.experience-stage[data-immersive="on"][data-immersive-chrome="corner-menu"] .experience-stage__help {
+  position: absolute; top: 46px; right: 6px; z-index: 3; width: min(360px, 80vw); max-height: 60%; overflow: auto;
+  border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.experience-stage[data-immersive="on"][data-immersive-chrome="corner-menu"] .experience-stage__surface { flex: 1 1 0; min-height: 0; }
+/* The trigger is the one visible control; it keeps the dark pill treatment and
+   must beat the shell's white-pill pin on every .button inside the toolbar. */
+.experience-stage[data-immersive="on"] .experience-stage__toolbar .experience-stage__menu-trigger {
+  min-height: 34px; padding: 4px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: rgba(23, 33, 43, 0.92) !important; background-color: rgba(23, 33, 43, 0.92) !important;
+  color: #fff !important; border: 1px solid rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+}
+.experience-stage[data-immersive="on"] .experience-stage__toolbar .experience-stage__menu-trigger[aria-expanded="true"] {
+  background: #ffffff !important; background-color: #ffffff !important; color: #20252b !important; border-color: #a0afbd !important;
+}
+.experience-stage[data-immersive="on"] .experience-stage__toolbar .experience-stage__menu-trigger:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; }

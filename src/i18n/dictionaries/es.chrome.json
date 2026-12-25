@@ -145,6 +145,7 @@
   "experience.stage.landscapeTitle": "Cambiar el escenario a horizontal",
   "experience.stage.orientationFallback": "Este dispositivo no puede bloquear la orientación; la pantalla puede girar libremente.",
   "experience.stage.help": "Ayuda",
+  "experience.stage.menu": "Menú",
   "experience.stage.closeHelp": "Cerrar ayuda",
   "experience.stage.unavailable": "La pantalla completa del navegador no está disponible. El modo inmersivo sigue disponible.",
   "experience.stage.instructions": "El modo inmersivo mantiene el juego activo y aprovecha el espacio de la pantalla. Usa Salir de la experiencia o Escape para volver a la página. La pantalla completa es opcional. Cierra los diálogos del juego antes de salir con Escape. Gira el dispositivo si resulta útil; las columnas largas de cartas pueden desplazarse dentro del tablero."
