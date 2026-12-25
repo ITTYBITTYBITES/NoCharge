@@ -1191,7 +1191,8 @@
 
        Portrait keeps the 420px phone frame. In landscape the frame goes
        edge to edge, the foundations/stock move into a two-column rail on the
-       left, and the tableau takes the full remaining height.
+       right (right-handed default; left-handed mode keeps it on the left),
+       and the tableau takes the full remaining height.
 
        Card width is capped in vh rather than left at 1fr: a full-width
        landscape grid would make each card enormously wide, and since cards
@@ -1246,18 +1247,21 @@
       }
       .experience-stage[data-immersive="on"] .shattered-foil-root .hud-action-icons::-webkit-scrollbar { display: none; }
 
+      /* Right-handed default: the foundations/waste/stock rail hugs the
+         right edge in landscape fullscreen so the draw pile sits under the
+         dominant hand. Left-handed mode mirrors it back to the left. */
       .experience-stage[data-immersive="on"] .shattered-foil-root .board-area {
         container-type: size;
-        flex-direction: row;
+        flex-direction: row-reverse;
         align-items: stretch;
         gap: 8px;
         padding: 6px 10px 5px;
         min-height: 0;
       }
 
-      /* Foundations + waste + stock become a left rail. Cards are sized in
-         vh so the rail cannot outgrow the short board; the rail scrolls
-         instead of clipping the waste/stock row off the bottom edge. */
+      /* Foundations + waste + stock become a two-column rail. Cards are
+         sized in vh so the rail cannot outgrow the short board; the rail
+         scrolls instead of clipping the waste/stock row off the bottom edge. */
       .experience-stage[data-immersive="on"] .shattered-foil-root .top-grid-row {
         grid-template-columns: repeat(2, minmax(0, min(9.5vh, 10cqw)));
         grid-auto-rows: min-content;
@@ -1273,7 +1277,7 @@
       }
 
       .experience-stage[data-immersive="on"] .shattered-foil-root.left-handed .board-area {
-        flex-direction: row-reverse;
+        flex-direction: row;
       }
 
       .experience-stage[data-immersive="on"] .shattered-foil-root .top-grid-row .grid-spacer {
@@ -1782,8 +1786,9 @@
    SHORT LANDSCAPE: FIT THE BOARD AND THE BANNER RAIL
 
    A phone held in landscape gives the game a wide window and a short board.
-   The board is a row: the foundations/waste/stock rail sits on the left and
-   the tableau takes the full remaining height, with cards capped in vh so a
+   The board is a row: the foundations/waste/stock rail sits on the right
+   (right-handed default) and the tableau takes the full remaining height,
+   with cards capped in vh so a
    long column cannot overflow the short board (and the rail scrolls instead
    of clipping the waste/stock row off the bottom edge). The banner rail under
    the stage drops the non-landscape 40px play buffer inside this viewport;

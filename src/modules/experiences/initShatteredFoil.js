@@ -1201,7 +1201,10 @@ export function initShatteredFoil(root, onPlay = () => {}) {
 
     // --- 4. ACCESSIBILITY & SETTINGS TOGGLES ---
     function toggleLeftHandedMode(isLeftHanded) {
-      document.body.classList.toggle('left-handed', isLeftHanded);
+      // The stylesheet mirrors on `.shattered-foil-root.left-handed`;
+      // toggling document.body made the mirror a no-op.
+      var gameRoot = document.querySelector('.shattered-foil-root');
+      if (gameRoot) gameRoot.classList.toggle('left-handed', isLeftHanded);
       SoundFX.playGlassTap();
     }
 
