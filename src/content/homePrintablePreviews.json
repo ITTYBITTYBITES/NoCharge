@@ -1,0 +1,202 @@
+[
+  {
+    "id": "printable-count-and-compare-small-collections",
+    "slug": "count-and-compare-small-collections",
+    "status": "published",
+    "title": "Count and Compare Small Collections",
+    "summary": "Count and Compare Small Collections: Solve each task and show how you know. Use the answer guide after checking your work.",
+    "section": "printables",
+    "kind": "printable",
+    "category": "Learning & Practice",
+    "leafId": "E01",
+    "tags": [
+      "printable",
+      "teacher resource",
+      "number-sense"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "seo": {
+      "title": "Count and Compare Small Collections printable | NoCharge",
+      "description": "Count and Compare Small Collections: Solve each task and show how you know. Use the answer guide after checking your work."
+    },
+    "relatedSlugs": [
+      "printing-browser-sheets-on-letter-and-a4",
+      "paper-puzzles-without-a-screen"
+    ],
+    "sheetType": "worksheet",
+    "paperSizes": [
+      "letter",
+      "a4"
+    ],
+    "orientation": "portrait",
+    "answerKeyAvailable": true,
+    "instructions": "Solve each task and show how you know. Use the answer guide after checking your work.",
+    "sheetData": {
+      "prompts": [
+        "Count: ● ● ● ● ●",
+        "Count: ▲ ▲ ▲ ▲ ▲ ▲ ▲",
+        "Which collection above has more objects?",
+        "How many more triangles than circles?"
+      ],
+      "responseLines": 2,
+      "answers": [
+        "5",
+        "7",
+        "The triangles: 7 is greater than 5.",
+        "2"
+      ],
+      "example": "Count each mark once. Three marks, ● ● ●, represent 3."
+    }
+  },
+  {
+    "id": "printable-acorn-4x4-sudoku",
+    "slug": "acorn-4x4-sudoku",
+    "status": "published",
+    "title": "Acorn 4×4 Sudoku",
+    "summary": "Acorn 4×4 Sudoku: a compact pencil puzzle with seven starting digits, outlined two-by-two regions, space for notes, and a hidden completed grid for checking.",
+    "section": "printables",
+    "kind": "printable",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "mini-sudoku",
+      "pencil activity"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "seo": {
+      "title": "Acorn 4×4 Sudoku printable | NoCharge Printables",
+      "description": "Acorn 4×4 Sudoku: a compact pencil puzzle with seven starting digits, outlined two-by-two regions, space for notes, and a hidden completed grid for checking."
+    },
+    "relatedSlugs": [
+      "mini-sudoku",
+      "sudoku-helper",
+      "paper-puzzles-without-a-screen"
+    ],
+    "sheetType": "mini-sudoku",
+    "paperSizes": [
+      "letter",
+      "a4"
+    ],
+    "orientation": "portrait",
+    "answerKeyAvailable": true,
+    "instructions": "Fill every row, column, and outlined two-by-two box with 1 through 4 exactly once. Row 3 and the bottom-left box each already hold three given digits, and five blanks follow straight from them, so those two units are the way in. Pencil in candidates only where a cell still has two options.",
+    "sheetData": {
+      "prompts": [
+        "Start where row 3 and the bottom-left box overlap; both already show three digits.",
+        "Two blanks in row 4 settle from the columns above before anything else does."
+      ],
+      "difficulty": "steady",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "4",
+          "1",
+          ""
+        ],
+        [
+          "2",
+          "1",
+          "",
+          "3"
+        ],
+        [
+          "4",
+          "",
+          "2",
+          ""
+        ]
+      ],
+      "answers": [
+        "1 2 3 4 / 3 4 1 2 / 2 1 4 3 / 4 3 2 1"
+      ]
+    }
+  },
+  {
+    "id": "printable-logic-grids-three-friends-and-three-snacks",
+    "slug": "logic-grids-three-friends-and-three-snacks",
+    "title": "Logic Grid Puzzles: Three friends and three snacks",
+    "summary": "At a picnic, each friend chooses one different snack and one different drink. Work out all three picnic orders. Includes three deduction matrices and a separate answer key for checking your reasoning.",
+    "status": "published",
+    "section": "printables",
+    "kind": "printable",
+    "category": "Puzzles & Logic",
+    "leafId": "P04",
+    "tags": [
+      "printable",
+      "logic grids",
+      "deduction",
+      "3 by 3"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-09",
+    "updatedAt": "2026-12-09",
+    "seo": {
+      "title": "Logic Grid Puzzles: Three friends and three snacks printable | NoCharge",
+      "description": "At a picnic, each friend chooses one different snack and one different drink. Work out all three picnic orders. Includes three deduction matrices and a separate answer key for checking your reasoning."
+    },
+    "relatedSlugs": [
+      "paper-puzzles-without-a-screen",
+      "printing-browser-sheets-on-letter-and-a4"
+    ],
+    "sheetType": "worksheet",
+    "paperSizes": [
+      "letter",
+      "a4"
+    ],
+    "orientation": "portrait",
+    "answerKeyAvailable": true,
+    "instructions": "Match one item from each group. Every item is used exactly once. All clues refer to the same complete set of matches. Mark X for an impossible pair and O for a confirmed pair; each row and column of each matrix must contain exactly one O. Carry matches between the three matrices. Check every clue before opening the separate answer key.",
+    "sheetData": {
+      "passage": "At a picnic, each friend chooses one different snack and one different drink. Work out all three picnic orders.",
+      "logicGroups": [
+        {
+          "label": "Friends",
+          "members": [
+            "Ada",
+            "Ben",
+            "Cleo"
+          ]
+        },
+        {
+          "label": "Snacks",
+          "members": [
+            "Apple",
+            "Crackers",
+            "Pear"
+          ]
+        },
+        {
+          "label": "Drinks",
+          "members": [
+            "Juice",
+            "Milk",
+            "Water"
+          ]
+        }
+      ],
+      "prompts": [
+        "“Ada” is not paired with “Pear”.",
+        "“Cleo” is not paired with “Juice”.",
+        "“Pear” is not paired with “Water”.",
+        "“Ada” is not paired with “Apple”.",
+        "“Ben” is not paired with “Juice”.",
+        "“Cleo” is not paired with “Water”."
+      ],
+      "answers": [
+        "Friends: Ada · Snacks: Crackers · Drinks: Juice",
+        "Friends: Ben · Snacks: Apple · Drinks: Water",
+        "Friends: Cleo · Snacks: Pear · Drinks: Milk"
+      ]
+    }
+  }
+]

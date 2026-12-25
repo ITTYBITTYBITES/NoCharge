@@ -1,12 +1,12 @@
 import { getSectionDefinition } from '../content/sections';
-import { getPublishedEntries } from '../content/registry';
-import type { CatalogEntry, PublishedCatalogEntry } from '../content/schemas';
+import { catalogManifest } from '../content/manifest';
+import type { ContentCardEntry } from '../content/schemas';
 import { compareForDisplay, compareUpdatedAt, foldAsciiCase } from '../lib/localePinning';
 
 export interface SearchDocument {
   id: string;
-  kind: PublishedCatalogEntry['kind'];
-  section: PublishedCatalogEntry['section'];
+  kind: ContentCardEntry['kind'];
+  section: ContentCardEntry['section'];
   title: string;
   excerpt: string;
   summary: string;
@@ -21,8 +21,8 @@ export function normalizeSearchText(value: string): string {
   return foldAsciiCase(value.normalize('NFD').replace(/\p{Diacritic}/gu, '')).replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim();
 }
 
-export function createSearchIndex(entries: readonly CatalogEntry[] = getPublishedEntries()): SearchDocument[] {
-  return getPublishedEntries(entries).map((entry) => ({
+export function createSearchIndex(entries: readonly (ContentCardEntry & { status?: 'draft' | 'published' | 'archived' })[] = catalogManifest): SearchDocument[] {
+  return entries.filter((entry) => entry.status === undefined || entry.status === 'published').map((entry) => ({
     id: entry.id,
     kind: entry.kind,
     section: entry.section,
@@ -37,7 +37,7 @@ export function createSearchIndex(entries: readonly CatalogEntry[] = getPublishe
   }));
 }
 
-/** Derived only from published registry records; there is no manually maintained search catalog. */
+/** Derived only from the committed published manifest; there is no manually maintained search catalog. */
 export const searchIndex: readonly SearchDocument[] = createSearchIndex();
 
 function relevance(document: SearchDocument, queryTerms: readonly string[]): number {

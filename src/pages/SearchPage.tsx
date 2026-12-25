@@ -2,14 +2,14 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { ContentCard } from '../components/ContentCard';
 import { PageIntro } from '../components/Primitives';
-import { getFeaturedEntries } from '../content/registry';
+import { getFeaturedManifestEntries } from '../content/manifest';
 import { searchSite } from '../search';
 import { useT } from '../i18n/useT';
 
 export function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
-  const featured = getFeaturedEntries();
+  const featured = getFeaturedManifestEntries();
   const results = searchSite(query);
   const { t, tn } = useT();
 

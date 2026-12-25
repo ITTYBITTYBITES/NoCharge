@@ -1,7 +1,7 @@
 import { categoryLabel, resolveCategory } from './content/discoveryTaxonomy';
 import { coosJointMerch } from './content/coosJointMerch';
 import { getPublishedPrintableTopics, getPrintableTopicPath } from './content/printableTopics';
-import { LOCALES, stripLocalePrefix, isPhase3LocalizedPath } from './i18n/config';
+import { stripLocalePrefix, isPhase3LocalizedPath } from './i18n/config';
 import {
   CONTENT_SECTIONS,
   contentRegistry,
@@ -21,13 +21,15 @@ import { toolHubFaq } from './content/toolDiscovery';
 import { getPrintableCategories } from './content/printableDiscovery';
 import { getHolidayCollectionEntries, HOLIDAY_COLLECTION_PATH } from './content/holidayCollection';
 import { foldAsciiCase } from './lib/localePinning';
+import { SITE_URL } from './siteUrl';
+import { localizedPageSEO } from './seo/localizedPageSEO';
 import { theaterFaq, theaterSeries } from './content/coosJointTheater';
 import { setupArticleCatalog } from './content/setupContent';
 import { NOCHARGE_FACEBOOK_URL } from './siteSocialProfiles';
 export { footerNavigation, primaryNavigation } from './siteNavigation';
 
 export const SITE_NAME = 'NoCharge';
-export const SITE_URL = 'https://nocharge.net';
+export { SITE_URL };
 const SITE_HOME_URL = `${SITE_URL}/`;
 const SITE_ORGANIZATION_ID = `${SITE_HOME_URL}#organization`;
 const SITE_WEBSITE_ID = `${SITE_HOME_URL}#website`;
@@ -42,15 +44,8 @@ function organizationReference() {
   };
 }
 
-export interface PageSEO {
-  title: string;
-  description: string;
-  robots: 'index,follow' | 'noindex,follow' | 'noindex,nofollow';
-  canonical?: string;
-  structuredData?: Record<string, unknown>;
-  /** Set only for permanent one-hop alias documents; the prerenderer inlines it. */
-  redirectTo?: string;
-}
+import type { PageSEO } from './seo/pageSeoTypes';
+export type { PageSEO };
 
 function pageSEO(
   path: string,
@@ -318,11 +313,8 @@ const appLegalPages: PrerenderPage[] = APP_LEGAL_SLUGS.flatMap((slug) =>
   }),
 );
 
-export const NOT_FOUND_SEO: PageSEO = {
-  title: 'Page not found | NoCharge',
-  description: 'The page you are looking for could not be found on NoCharge.',
-  robots: 'noindex,nofollow',
-};
+import { NOT_FOUND_SEO } from './seo/notFoundSeo';
+export { NOT_FOUND_SEO };
 
 export function normalizePath(pathname: string): string {
   const pathOnly = pathname.split(/[?#]/, 1)[0] || '/';
@@ -838,17 +830,7 @@ export const contentAliasPages: PrerenderPage[] = contentAliases.map((alias) => 
   };
 });
 
-/** Interface-localized pages retain English body copy; make that scope explicit. */
-export function localizedPageSEO(base: PageSEO, locale: string, basePath: string): PageSEO {
-  const label = LOCALES.find(item => item.id === locale)?.label;
-  if (!label || locale === 'en') return base;
-  return {
-    ...base,
-    title: `${base.title} — ${label} interface`,
-    description: `${label} interface; page content in English. ${base.description}`,
-    canonical: new URL(`/${locale}${basePath === '/' ? '/' : basePath}`, SITE_URL).toString(),
-  };
-}
+export { localizedPageSEO };
 
 export function getPageSEO(pathname: string): PageSEO {
   const { locale, basePath } = stripLocalePrefix(pathname);

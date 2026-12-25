@@ -17,7 +17,7 @@ function closure(roots) {
 const scripts = [...new Set(Object.values(manifest).map(chunk => chunk.file).filter(file => file.endsWith('.js')))];
 for (const file of scripts) assert.ok((await stat(`dist/${file}`)).size <= 500_000, `${file}: keep the actual 500 kB budget (do not raise Vite's limit)`);
 const bootstrap = closure(['index.html']);
-const home = closure(['index.html', 'src/pages/HomePage.tsx', 'src/site.ts']);
+const home = closure(['index.html', 'src/pages/HomePage.tsx']);
 for (const key of home) {
   assert.ok(!/^src\/modules\/(arcade|tools)\//.test(key), `${key}: no playable engine in home startup`);
   assert.ok(!/\/(es|zh-Hans|ko|pt-BR|hi|ru|it)\.(chrome|tools)\.json$/.test(key), `${key}: unused interface dictionary stays lazy`);
@@ -45,7 +45,51 @@ const lastToken = await readFile('dist/arcade/last-token/index.html', 'utf8');
 assert.ok(lastToken.includes('15, 21, or 27'));
 assert.ok(lastToken.includes('final token loses'));
 assert.ok(lastToken.includes('data-module-id="last-token"'));
-for (const [label, keys] of [['bootstrap', bootstrap], ['home startup including route + SEO', home]]) {
+// Track 4.1 — per-section catalog split. Hydrating a content route must load
+// only that route's catalog chunk (warmed in parallel by the route loader in
+// `src/App.tsx`), never the other sections' catalogs, and never the
+// build-only registry or the prerender-only site module.
+assert.ok(!manifest['src/content/registry.ts'], 'the global registry is build tooling only; it must not be a client chunk');
+assert.ok(!manifest['src/site.ts'], 'the prerender SEO module must not ship to the client');
+for (const section of ['arcade', 'experiences', 'tools', 'guides', 'printables']) {
+  const key = `src/content/catalogs/${section}.ts`;
+  assert.ok(manifest[key]?.isDynamicEntry, `${key} loads only through import()`);
+}
+const catalogKey = /(^|\/)(catalogs|catalog-|teacher-printables)/i;
+const routeClosures = {
+  'bootstrap': bootstrap,
+  'home': home,
+  '/setup/<slug>/': closure(['index.html', 'src/pages/SetupPage.tsx']),
+  '/printables/<slug>/': closure(['index.html', 'src/pages/PrintablePageRoute.tsx']),
+  '/arcade/<slug>/': closure(['index.html', 'src/pages/ContentPageRoute.tsx']),
+  '/experiences/shattered-foil/': closure(['index.html', 'src/pages/ContentPageRoute.tsx']),
+};
+for (const [label, keys] of Object.entries(routeClosures)) {
+  for (const key of keys) assert.ok(!catalogKey.test(key), `${label}: no catalog chunk in the static closure (${key})`);
+}
+// The static closure legitimately contains no catalogs; assert the runtime
+// closure too, allowing exactly the route's own section(s).
+const allowedRuntimeCatalogs = {
+  '/setup/<slug>/': [],
+  '/printables/<slug>/': [/catalogs\/printables/, /catalog-printables/, /catalog-teacher/, /holiday-sudoku/],
+  '/arcade/<slug>/': [/catalogs\/arcade/, /catalog-arcade/],
+  '/experiences/shattered-foil/': [/catalogs\/experiences/],
+};
+for (const [label, allowed] of Object.entries(allowedRuntimeCatalogs)) {
+  const pageKey = label === '/setup/<slug>/' ? 'src/pages/SetupPage.tsx'
+    : label === '/printables/<slug>/' ? 'src/pages/PrintablePageRoute.tsx'
+    : 'src/pages/ContentPageRoute.tsx';
+  const warm = label === '/arcade/<slug>/' ? 'src/content/catalogs/arcade.ts'
+    : label === '/experiences/shattered-foil/' ? 'src/content/catalogs/experiences.ts'
+    : label === '/printables/<slug>/' ? 'src/content/catalogs/printables.ts'
+    : null;
+  const keys = closure(warm ? ['index.html', pageKey, warm] : ['index.html', pageKey]);
+  for (const key of keys) {
+    if (!catalogKey.test(key)) continue;
+    assert.ok(allowed.some(pattern => pattern.test(key)), `${label}: unrelated catalog chunk in the initial route closure (${key})`);
+  }
+}
+for (const [label, keys] of [['bootstrap', bootstrap], ['home startup including route', home]]) {
   let bytes = 0, gzip = 0;
   for (const key of keys) {
     const data = await readFile(`dist/${manifest[key].file}`);
@@ -54,4 +98,4 @@ for (const [label, keys] of [['bootstrap', bootstrap], ['home startup including 
   }
   console.log(`${label}: ${(bytes / 1000).toFixed(2)} kB JS / ${(gzip / 1000).toFixed(2)} kB gzip across ${keys.length} files`);
 }
-console.log(`Bundle budget passed: ${scripts.length} JS chunks <= 500 kB; no engines, unused languages or arcade toast in startup; static text and SEO intact.`);
+console.log(`Bundle budget passed: ${scripts.length} JS chunks <= 500 kB; no engines, unused languages or arcade toast in startup; per-section catalog split intact; static text and SEO intact.`);

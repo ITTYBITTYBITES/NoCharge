@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { getContentPath } from '../content/sections';
-import { getFeaturedEntries } from '../content/registry';
+import { getFeaturedManifestEntries } from '../content/manifest';
 import { searchSite } from '../search';
 import { CloseIcon, SearchIcon } from './Icons';
 import { useT } from '../i18n/useT';
@@ -12,7 +12,7 @@ export function SearchDialog({ open, onClose }: { open: boolean; onClose: () => 
   const inputRef = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
   const results = searchSite(query);
-  const suggestions = getFeaturedEntries().slice(0, 4);
+  const suggestions = getFeaturedManifestEntries().slice(0, 4);
 
   useEffect(() => {
     const dialog = dialogRef.current;

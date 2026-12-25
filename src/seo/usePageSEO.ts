@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import type { PageSEO } from '../site';
+import type { PageSEO } from './pageSeoTypes';
 
 function setMeta(attribute: 'name' | 'property', key: string, content: string): void {
   let element = document.head.querySelector<HTMLMetaElement>(`meta[${attribute}="${key}"]`);

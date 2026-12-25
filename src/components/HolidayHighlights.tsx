@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { HOLIDAY_COLLECTION_PATH } from '../content/holidayCollection';
 import { arcadePlayMode } from '../content/arcadeDiscovery';
-import { getPublishedBySection } from '../content/registry';
+import { getPublishedManifestEntries } from '../content/manifest';
 import type { ContentSection } from '../content/schemas';
 
 /**
@@ -20,7 +20,7 @@ const PATH_PREFIX: Readonly<Record<'printables' | 'arcade' | 'tools', string>> =
 };
 
 function publishedLink(section: ContentSection, slugs: readonly string[]): HolidayLink[] {
-  const entries = getPublishedBySection(section);
+  const entries = getPublishedManifestEntries(section);
   return slugs.flatMap((slug) => {
     const entry = entries.find((candidate) => candidate.slug === slug);
     if (!entry) return [];
@@ -31,7 +31,7 @@ function publishedLink(section: ContentSection, slugs: readonly string[]): Holid
 
 const PRINT_LINKS = publishedLink('printables', ['mazes-circular-ring-route', 'acorn-4x4-sudoku']);
 /** Only games the Arcade actually labels as 2-Player Pass & Play. */
-const PLAY_LINKS = getPublishedBySection('arcade')
+const PLAY_LINKS = getPublishedManifestEntries('arcade')
   .filter((entry) => arcadePlayMode(entry) === '2-Player Pass & Play')
   .slice(0, 3)
   .map((entry) => ({ title: entry.title, href: `/arcade/${entry.slug}/` }));

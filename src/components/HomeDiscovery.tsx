@@ -1,4 +1,4 @@
-import { getPublishedBySection } from '../content/registry';
+import { getPublishedManifestEntries } from '../content/manifest';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { getHomeHighlights, getRecentlyPlayedArcadeEntries } from '../content/homeDiscovery';
@@ -44,7 +44,7 @@ export function RecentReturnLinks({ section }: { section: 'arcade' | 'experience
     window.addEventListener('storage', storage);
     return () => { window.removeEventListener(RECENT_PLAY_EVENT, update); window.removeEventListener('storage', storage); };
   }, [section]);
-  const entries = section === 'arcade' ? getRecentlyPlayedArcadeEntries(ids) : getPublishedBySection('experiences').filter(entry => ids.includes(entry.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+  const entries = section === 'arcade' ? getRecentlyPlayedArcadeEntries(ids) : getPublishedManifestEntries('experiences').filter(entry => ids.includes(entry.id)).sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
   if (!entries.length) return null;
   return <section className="home-recent section-spacing" aria-labelledby="arcade-recent-title" data-recently-played={section}>
     <SectionHeading id="arcade-recent-title" sectionKind={section === 'arcade' ? 'arcade' : 'apps'} eyebrow="On this device" title={section === 'arcade' ? 'Recently Played Arcade' : 'Recently Opened Experiences'}
