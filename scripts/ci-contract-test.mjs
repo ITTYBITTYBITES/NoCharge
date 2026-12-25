@@ -26,9 +26,10 @@ assert.equal(verificationMode('pull_request', { pull_request: { draft: true } })
 assert.equal(verificationMode('pull_request', { pull_request: { draft: false } }), 'full');
 assert.equal(verificationMode('pull_request', {}), 'full', 'missing metadata fails toward full coverage');
 assert.equal(verificationMode('workflow_dispatch', { inputs: { verification: 'fast' } }), 'fast');
+assert.equal(verificationMode('workflow_dispatch', { inputs: { verification: 'full' } }), 'full');
 assert.equal(verificationMode('workflow_dispatch', { inputs: { verification: 'unexpected' } }), 'full');
 assert.equal(verificationMode('schedule'), 'full');
-assert.equal(verificationMode('push'), 'deploy');
+assert.equal(verificationMode('push'), 'full');
 // Exercise the exact existing batch boundaries, including uneven inventories.
 for (const total of [6, 7, 669, 672, 701]) {
   const indices = Array.from({ length: total }, (_, index) => index);
@@ -41,6 +42,10 @@ assert.ok(workflow.includes('HOLIDAY_ROUTE_BATCH: ${{ matrix.shard }}/6'));
 assert.ok(workflow.includes('shard: [1, 2, 3, 4, 5, 6]'));
 assert.ok(workflow.includes('needs: [prepare, smoke, browser, seasonal, edge]'));
 assert.ok(workflow.includes('if: always()'), 'aggregation cannot silently skip a failed dependency');
+assert.match(workflow, /name: Retain previous release bundles\n        if: github\.ref == 'refs\/heads\/main' && \(github\.event_name == 'push' \|\| \(github\.event_name == 'workflow_dispatch' && steps\.mode\.outputs\.mode == 'full'\)\)/u);
+assert.match(workflow, /name: Stage current release bundle snapshot\n        if: github\.ref == 'refs\/heads\/main' && \(github\.event_name == 'push' \|\| \(github\.event_name == 'workflow_dispatch' && steps\.mode\.outputs\.mode == 'full'\)\)/u);
+assert.match(workflow, /name: Save deployed release bundle snapshot[\s\S]*?name: current-release-assets/u);
+assert.ok(workflow.indexOf('name: Deploy to GitHub Pages') < workflow.indexOf('name: Save deployed release bundle snapshot'), 'snapshot is published only after Pages deployment');
 // Execute the actual workflow gate, not a separate reimplementation of it.
 const gate = workflow.match(/run: \|\n(          test "\$PREPARE"[\s\S]*?)          echo "Verification level/u)?.[1];
 assert.ok(gate, 'the stable build gate is available to exercise');
@@ -54,7 +59,7 @@ if (process.platform !== 'win32') {
   }
   assert.ok(succeeds({ MODE: 'fast', BROWSER: 'skipped', SEASONAL: 'skipped', EDGE: 'skipped' }));
   assert.equal(succeeds({ MODE: 'fast', SMOKE: 'failure' }), false);
-  assert.ok(succeeds({ MODE: 'deploy', SMOKE: 'skipped', BROWSER: 'skipped', SEASONAL: 'skipped', EDGE: 'skipped' }));
+  assert.equal(succeeds({ MODE: 'deploy', SMOKE: 'skipped', BROWSER: 'skipped', SEASONAL: 'skipped', EDGE: 'skipped' }), false, 'obsolete deploy-only mode cannot bypass verification');
   assert.equal(succeeds({ MODE: 'unknown' }), false);
 }
 console.log('CI contracts passed: original release coverage preserved, draft/ready/manual modes, complete disjoint seasonal shards and stable aggregate gate.');
@@ -65,14 +70,15 @@ const deployCondition = workflow.match(/\n  deploy:\n(?:    #.*\n)*    if: \$\{\
 assert.ok(deployCondition, 'deployment has an explicit expression');
 assert.match(deployCondition, /!cancelled\(\)/u, 'a status function overrides implicit success() skip propagation');
 function deploys(overrides = {}) {
-  const { cancelled = false, ref = 'refs/heads/main', event = 'push', prepare = 'success', build = 'success', mode = 'deploy' } = overrides;
+  const { cancelled = false, ref = 'refs/heads/main', event = 'push', prepare = 'success', build = 'success', mode = 'full' } = overrides;
   return runInNewContext(deployCondition, {
     cancelled: () => cancelled,
     github: { ref, event_name: event },
     needs: { prepare: { result: prepare, outputs: { mode } }, build: { result: build } },
   }, { timeout: 1000 });
 }
-assert.equal(deploys(), true, 'main push may deploy after the explicit build gate succeeds');
+assert.equal(deploys(), true, 'main push may deploy after the full verification gate succeeds');
+assert.equal(deploys({ mode: 'deploy' }), false, 'deploy-only mode is rejected');
 assert.equal(deploys({ event: 'workflow_dispatch', mode: 'full' }), true);
 for (const job of ['prepare', 'build']) for (const result of ['failure', 'cancelled', 'skipped']) {
   assert.equal(deploys({ [job]: result }), false, `deployment rejects ${job}=${result}`);
