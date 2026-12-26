@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { deploymentCacheHeaders } from '../infra/cloudflare/cache-policy.mjs';
 for (const path of ['/', '/arcade/', '/arcade/index.html', '/experiences/shattered-foil/']) {
   const headers = deploymentCacheHeaders({ 'content-type': 'text/html', 'x-frame-options': 'DENY', 'age': '900' }, path);
@@ -21,6 +21,12 @@ assert.ok(html.includes('<h1') && html.includes('data-prerendered-path="/arcade/
 const source = await readFile('scripts/deployment-recovery-browser.js', 'utf8');
 assert.doesNotMatch(source, /localStorage\.(?:get|set|remove)|\.clear\(|serviceWorker\.register/);
 console.log('PASS deployment freshness contracts: early inline guard, prerender, HTML revalidation, hashed asset immutability, uncacheable missing assets, unchanged security headers. Edge deployment remains owner-managed.');
+
+const testHookSource = await readFile('src/modules/experiences/initShatteredFoil.js', 'utf8');
+assert.match(testHookSource, /import\.meta\.env\.DEV\s*&&\s*\/\[\?&\]sfTest/u, 'sfTest hook requires a Vite development build');
+const productionBundles = await Promise.all((await readdir('dist/assets')).filter(file => file.endsWith('.js')).map(file => readFile(`dist/assets/${file}`, 'utf8')));
+assert.ok(!productionBundles.some(bundle => bundle.includes('__shatteredFoilTest')), 'production bundles do not include the test-only API');
+console.log('PASS Shattered Foil test-hook isolation: sfTest requires DEV and is absent from production bundles.');
 
 // Bounded bundle retention never imports or overwrites old code.
 const { mkdtemp, mkdir, writeFile, rm } = await import('node:fs/promises');
