@@ -1,0 +1,881 @@
+{
+  "schema": 1,
+  "slug": "mandala-garden",
+  "rev": 1,
+  "title": "Mandala Garden",
+  "subject": "botanical",
+  "style": "mandala",
+  "width": 2200,
+  "height": 2200,
+  "regionCount": 173,
+  "hasSeams": true,
+  "webReady": true,
+  "printOnly": false,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 19023
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 19325
+    },
+    {
+      "id": 3,
+      "kind": "panel",
+      "areaPx": 19352
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 19308
+    },
+    {
+      "id": 5,
+      "kind": "panel",
+      "areaPx": 19313
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 18953
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 19159
+    },
+    {
+      "id": 8,
+      "kind": "seam",
+      "areaPx": 98527
+    },
+    {
+      "id": 9,
+      "kind": "panel",
+      "areaPx": 19457
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 27926
+    },
+    {
+      "id": 11,
+      "kind": "panel",
+      "areaPx": 27927
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 19393
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 27841
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 27953
+    },
+    {
+      "id": 15,
+      "kind": "panel",
+      "areaPx": 27856
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 27937
+    },
+    {
+      "id": 17,
+      "kind": "panel",
+      "areaPx": 19473
+    },
+    {
+      "id": 18,
+      "kind": "panel",
+      "areaPx": 19412
+    },
+    {
+      "id": 19,
+      "kind": "panel",
+      "areaPx": 387016
+    },
+    {
+      "id": 20,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 21,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 22,
+      "kind": "panel",
+      "areaPx": 27957
+    },
+    {
+      "id": 23,
+      "kind": "panel",
+      "areaPx": 27973
+    },
+    {
+      "id": 24,
+      "kind": "panel",
+      "areaPx": 19214
+    },
+    {
+      "id": 25,
+      "kind": "panel",
+      "areaPx": 18997
+    },
+    {
+      "id": 26,
+      "kind": "seam",
+      "areaPx": 55672
+    },
+    {
+      "id": 27,
+      "kind": "panel",
+      "areaPx": 6578
+    },
+    {
+      "id": 28,
+      "kind": "panel",
+      "areaPx": 2076
+    },
+    {
+      "id": 29,
+      "kind": "panel",
+      "areaPx": 2051
+    },
+    {
+      "id": 30,
+      "kind": "panel",
+      "areaPx": 6420
+    },
+    {
+      "id": 31,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 32,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 33,
+      "kind": "panel",
+      "areaPx": 19385
+    },
+    {
+      "id": 34,
+      "kind": "panel",
+      "areaPx": 6463
+    },
+    {
+      "id": 35,
+      "kind": "panel",
+      "areaPx": 6456
+    },
+    {
+      "id": 36,
+      "kind": "panel",
+      "areaPx": 19394
+    },
+    {
+      "id": 37,
+      "kind": "panel",
+      "areaPx": 6505
+    },
+    {
+      "id": 38,
+      "kind": "panel",
+      "areaPx": 6504
+    },
+    {
+      "id": 39,
+      "kind": "panel",
+      "areaPx": 2114
+    },
+    {
+      "id": 40,
+      "kind": "panel",
+      "areaPx": 2044
+    },
+    {
+      "id": 41,
+      "kind": "panel",
+      "areaPx": 27852
+    },
+    {
+      "id": 42,
+      "kind": "panel",
+      "areaPx": 28062
+    },
+    {
+      "id": 43,
+      "kind": "panel",
+      "areaPx": 1135
+    },
+    {
+      "id": 44,
+      "kind": "panel",
+      "areaPx": 1141
+    },
+    {
+      "id": 45,
+      "kind": "panel",
+      "areaPx": 6604
+    },
+    {
+      "id": 46,
+      "kind": "panel",
+      "areaPx": 6605
+    },
+    {
+      "id": 47,
+      "kind": "panel",
+      "areaPx": 1145
+    },
+    {
+      "id": 48,
+      "kind": "panel",
+      "areaPx": 1145
+    },
+    {
+      "id": 49,
+      "kind": "panel",
+      "areaPx": 6601
+    },
+    {
+      "id": 50,
+      "kind": "panel",
+      "areaPx": 6601
+    },
+    {
+      "id": 51,
+      "kind": "panel",
+      "areaPx": 1687
+    },
+    {
+      "id": 52,
+      "kind": "panel",
+      "areaPx": 1663
+    },
+    {
+      "id": 53,
+      "kind": "panel",
+      "areaPx": 2131
+    },
+    {
+      "id": 54,
+      "kind": "panel",
+      "areaPx": 2027
+    },
+    {
+      "id": 55,
+      "kind": "panel",
+      "areaPx": 154796
+    },
+    {
+      "id": 56,
+      "kind": "panel",
+      "areaPx": 1699
+    },
+    {
+      "id": 57,
+      "kind": "panel",
+      "areaPx": 1646
+    },
+    {
+      "id": 58,
+      "kind": "panel",
+      "areaPx": 19426
+    },
+    {
+      "id": 59,
+      "kind": "panel",
+      "areaPx": 19473
+    },
+    {
+      "id": 60,
+      "kind": "panel",
+      "areaPx": 1156
+    },
+    {
+      "id": 61,
+      "kind": "panel",
+      "areaPx": 1156
+    },
+    {
+      "id": 62,
+      "kind": "panel",
+      "areaPx": 6555
+    },
+    {
+      "id": 63,
+      "kind": "panel",
+      "areaPx": 6556
+    },
+    {
+      "id": 64,
+      "kind": "panel",
+      "areaPx": 28058
+    },
+    {
+      "id": 65,
+      "kind": "panel",
+      "areaPx": 28107
+    },
+    {
+      "id": 66,
+      "kind": "panel",
+      "areaPx": 1707
+    },
+    {
+      "id": 67,
+      "kind": "panel",
+      "areaPx": 1626
+    },
+    {
+      "id": 68,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 69,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 70,
+      "kind": "panel",
+      "areaPx": 6501
+    },
+    {
+      "id": 71,
+      "kind": "panel",
+      "areaPx": 6501
+    },
+    {
+      "id": 72,
+      "kind": "panel",
+      "areaPx": 2148
+    },
+    {
+      "id": 73,
+      "kind": "panel",
+      "areaPx": 2024
+    },
+    {
+      "id": 74,
+      "kind": "panel",
+      "areaPx": 2677
+    },
+    {
+      "id": 75,
+      "kind": "panel",
+      "areaPx": 920
+    },
+    {
+      "id": 76,
+      "kind": "panel",
+      "areaPx": 896
+    },
+    {
+      "id": 77,
+      "kind": "panel",
+      "areaPx": 1681
+    },
+    {
+      "id": 78,
+      "kind": "panel",
+      "areaPx": 1592
+    },
+    {
+      "id": 79,
+      "kind": "panel",
+      "areaPx": 1160
+    },
+    {
+      "id": 80,
+      "kind": "panel",
+      "areaPx": 2645
+    },
+    {
+      "id": 81,
+      "kind": "panel",
+      "areaPx": 2648
+    },
+    {
+      "id": 82,
+      "kind": "panel",
+      "areaPx": 1160
+    },
+    {
+      "id": 83,
+      "kind": "panel",
+      "areaPx": 19151
+    },
+    {
+      "id": 84,
+      "kind": "panel",
+      "areaPx": 19173
+    },
+    {
+      "id": 85,
+      "kind": "panel",
+      "areaPx": 948
+    },
+    {
+      "id": 86,
+      "kind": "panel",
+      "areaPx": 892
+    },
+    {
+      "id": 87,
+      "kind": "panel",
+      "areaPx": 6575
+    },
+    {
+      "id": 88,
+      "kind": "panel",
+      "areaPx": 6570
+    },
+    {
+      "id": 89,
+      "kind": "panel",
+      "areaPx": 4242
+    },
+    {
+      "id": 90,
+      "kind": "panel",
+      "areaPx": 2677
+    },
+    {
+      "id": 91,
+      "kind": "panel",
+      "areaPx": 2677
+    },
+    {
+      "id": 92,
+      "kind": "panel",
+      "areaPx": 27907
+    },
+    {
+      "id": 93,
+      "kind": "panel",
+      "areaPx": 6417
+    },
+    {
+      "id": 94,
+      "kind": "panel",
+      "areaPx": 6417
+    },
+    {
+      "id": 95,
+      "kind": "panel",
+      "areaPx": 1658
+    },
+    {
+      "id": 96,
+      "kind": "panel",
+      "areaPx": 1570
+    },
+    {
+      "id": 97,
+      "kind": "panel",
+      "areaPx": 27944
+    },
+    {
+      "id": 98,
+      "kind": "panel",
+      "areaPx": 974
+    },
+    {
+      "id": 99,
+      "kind": "panel",
+      "areaPx": 917
+    },
+    {
+      "id": 100,
+      "kind": "panel",
+      "areaPx": 2173
+    },
+    {
+      "id": 101,
+      "kind": "panel",
+      "areaPx": 2049
+    },
+    {
+      "id": 102,
+      "kind": "panel",
+      "areaPx": 2647
+    },
+    {
+      "id": 103,
+      "kind": "panel",
+      "areaPx": 2648
+    },
+    {
+      "id": 104,
+      "kind": "panel",
+      "areaPx": 2673
+    },
+    {
+      "id": 105,
+      "kind": "panel",
+      "areaPx": 1170
+    },
+    {
+      "id": 106,
+      "kind": "panel",
+      "areaPx": 1170
+    },
+    {
+      "id": 107,
+      "kind": "panel",
+      "areaPx": 6500
+    },
+    {
+      "id": 108,
+      "kind": "panel",
+      "areaPx": 6500
+    },
+    {
+      "id": 109,
+      "kind": "panel",
+      "areaPx": 19453
+    },
+    {
+      "id": 110,
+      "kind": "panel",
+      "areaPx": 952
+    },
+    {
+      "id": 111,
+      "kind": "panel",
+      "areaPx": 19453
+    },
+    {
+      "id": 112,
+      "kind": "panel",
+      "areaPx": 976
+    },
+    {
+      "id": 113,
+      "kind": "panel",
+      "areaPx": 1653
+    },
+    {
+      "id": 114,
+      "kind": "panel",
+      "areaPx": 1573
+    },
+    {
+      "id": 115,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 116,
+      "kind": "panel",
+      "areaPx": 6556
+    },
+    {
+      "id": 117,
+      "kind": "panel",
+      "areaPx": 6556
+    },
+    {
+      "id": 118,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 119,
+      "kind": "panel",
+      "areaPx": 28040
+    },
+    {
+      "id": 120,
+      "kind": "panel",
+      "areaPx": 27982
+    },
+    {
+      "id": 121,
+      "kind": "panel",
+      "areaPx": 1156
+    },
+    {
+      "id": 122,
+      "kind": "panel",
+      "areaPx": 1156
+    },
+    {
+      "id": 123,
+      "kind": "panel",
+      "areaPx": 6601
+    },
+    {
+      "id": 124,
+      "kind": "panel",
+      "areaPx": 6601
+    },
+    {
+      "id": 125,
+      "kind": "panel",
+      "areaPx": 2202
+    },
+    {
+      "id": 126,
+      "kind": "panel",
+      "areaPx": 2096
+    },
+    {
+      "id": 127,
+      "kind": "panel",
+      "areaPx": 1619
+    },
+    {
+      "id": 128,
+      "kind": "panel",
+      "areaPx": 1567
+    },
+    {
+      "id": 129,
+      "kind": "panel",
+      "areaPx": 6605
+    },
+    {
+      "id": 130,
+      "kind": "panel",
+      "areaPx": 6605
+    },
+    {
+      "id": 131,
+      "kind": "panel",
+      "areaPx": 19381
+    },
+    {
+      "id": 132,
+      "kind": "panel",
+      "areaPx": 19413
+    },
+    {
+      "id": 133,
+      "kind": "panel",
+      "areaPx": 1597
+    },
+    {
+      "id": 134,
+      "kind": "panel",
+      "areaPx": 1575
+    },
+    {
+      "id": 135,
+      "kind": "panel",
+      "areaPx": 6505
+    },
+    {
+      "id": 136,
+      "kind": "panel",
+      "areaPx": 6505
+    },
+    {
+      "id": 137,
+      "kind": "panel",
+      "areaPx": 6463
+    },
+    {
+      "id": 138,
+      "kind": "panel",
+      "areaPx": 6456
+    },
+    {
+      "id": 139,
+      "kind": "panel",
+      "areaPx": 1145
+    },
+    {
+      "id": 140,
+      "kind": "panel",
+      "areaPx": 1145
+    },
+    {
+      "id": 141,
+      "kind": "panel",
+      "areaPx": 6572
+    },
+    {
+      "id": 142,
+      "kind": "panel",
+      "areaPx": 6420
+    },
+    {
+      "id": 143,
+      "kind": "panel",
+      "areaPx": 27966
+    },
+    {
+      "id": 144,
+      "kind": "panel",
+      "areaPx": 27941
+    },
+    {
+      "id": 145,
+      "kind": "panel",
+      "areaPx": 1135
+    },
+    {
+      "id": 146,
+      "kind": "panel",
+      "areaPx": 1141
+    },
+    {
+      "id": 147,
+      "kind": "panel",
+      "areaPx": 2150
+    },
+    {
+      "id": 148,
+      "kind": "panel",
+      "areaPx": 2221
+    },
+    {
+      "id": 149,
+      "kind": "panel",
+      "areaPx": 19205
+    },
+    {
+      "id": 150,
+      "kind": "panel",
+      "areaPx": 19027
+    },
+    {
+      "id": 151,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 152,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 153,
+      "kind": "panel",
+      "areaPx": 2177
+    },
+    {
+      "id": 154,
+      "kind": "panel",
+      "areaPx": 2203
+    },
+    {
+      "id": 155,
+      "kind": "panel",
+      "areaPx": 28084
+    },
+    {
+      "id": 156,
+      "kind": "panel",
+      "areaPx": 27912
+    },
+    {
+      "id": 157,
+      "kind": "panel",
+      "areaPx": 19410
+    },
+    {
+      "id": 158,
+      "kind": "panel",
+      "areaPx": 19505
+    },
+    {
+      "id": 159,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 160,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 161,
+      "kind": "panel",
+      "areaPx": 27835
+    },
+    {
+      "id": 162,
+      "kind": "panel",
+      "areaPx": 27893
+    },
+    {
+      "id": 163,
+      "kind": "panel",
+      "areaPx": 19395
+    },
+    {
+      "id": 164,
+      "kind": "panel",
+      "areaPx": 19488
+    },
+    {
+      "id": 165,
+      "kind": "panel",
+      "areaPx": 27888
+    },
+    {
+      "id": 166,
+      "kind": "panel",
+      "areaPx": 28049
+    },
+    {
+      "id": 167,
+      "kind": "panel",
+      "areaPx": 19168
+    },
+    {
+      "id": 168,
+      "kind": "panel",
+      "areaPx": 18981
+    },
+    {
+      "id": 169,
+      "kind": "panel",
+      "areaPx": 19321
+    },
+    {
+      "id": 170,
+      "kind": "panel",
+      "areaPx": 19340
+    },
+    {
+      "id": 171,
+      "kind": "panel",
+      "areaPx": 19372
+    },
+    {
+      "id": 172,
+      "kind": "panel",
+      "areaPx": 19352
+    },
+    {
+      "id": 173,
+      "kind": "panel",
+      "areaPx": 19045
+    }
+  ]
+}

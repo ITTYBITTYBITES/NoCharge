@@ -56,7 +56,7 @@ const appPath = basePath && path.startsWith(`${basePath}/`)
 const renderedPath = root.dataset.prerenderedPath;
 const hasMatchingPrerender = Boolean(
   renderedPath
-  && root.querySelector('.site-shell')
+  && root.querySelector('.site-shell, .studio-shell')
   && normalizePath(renderedPath) === normalizePath(appPath),
 );
 
@@ -69,7 +69,7 @@ async function mountApplication(): Promise<void> {
   if (storedLocale && storedLocale !== routeLocale) {
     await loadLocale(storedLocale).catch(() => undefined);
   }
-  if (root.querySelector('.site-shell') && hasMatchingPrerender) {
+  if (root.querySelector('.site-shell, .studio-shell') && hasMatchingPrerender) {
     // Resolve the initial route chunk before hydration. The static HTML remains
     // visible during this request, and the matching component avoids a lazy
     // Suspense boundary suspending against already-rendered server markup.
@@ -86,7 +86,7 @@ void mountApplication().catch(error => {
   // Never erase a readable prerender to retry the same missing lazy chunk.
   // The early, inline guard handles stale assets with a bounded fresh request.
   window.dispatchEvent(new CustomEvent('nocharge:bootstrap-error', { detail: error }));
-  if (!root.querySelector('.site-shell')) {
+  if (!root.querySelector('.site-shell, .studio-shell')) {
     const message = document.createElement('p');
     message.setAttribute('role', 'alert');
     message.textContent = 'NoCharge could not load this page. Please check your connection and reload.';

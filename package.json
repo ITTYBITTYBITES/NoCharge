@@ -24,6 +24,9 @@
     "test:engine-loading-browser": "node scripts/playwright-engine-loading-test.mjs",
     "test:i18n-browser": "node scripts/playwright-i18n-test.mjs",
     "test:ads-placement": "node scripts/ad-placement-test.mjs",
+    "test:studio": "node scripts/studio-isolation-test.mjs",
+    "test:studio-source": "node scripts/studio-isolation-test.mjs --source-only",
+    "test:studio-engine": "node --experimental-strip-types scripts/studio-engine-test.mjs",
     "test:ads-preconnect": "node scripts/ad-preconnect-test.mjs",
     "test:route-prefetch": "node scripts/route-prefetch-test.mjs",
     "test:experience-stage": "node scripts/experience-stage-test.mjs",
@@ -89,6 +92,7 @@
     "test:ad-cls-browser": "node scripts/playwright-ad-cls-test.mjs"
   },
   "dependencies": {
+    "pdf-lib": "^1.17.1",
     "qrcode": "^1.5.4",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

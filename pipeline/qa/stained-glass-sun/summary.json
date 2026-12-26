@@ -1,0 +1,24 @@
+{
+  "slug": "stained-glass-sun",
+  "rev": 1,
+  "webReady": true,
+  "printOnly": false,
+  "regionCount": 75,
+  "seamCount": 24,
+  "speckCount": 13,
+  "speckPx": 13,
+  "speckFraction": 3e-06,
+  "gapPassesUsed": 0,
+  "thresholdMode": "otsu",
+  "diagnostics": {
+    "illumination_range": 0.0,
+    "otsu_level": 0,
+    "otsu_ink_coverage": 0.0667,
+    "escalated": false
+  },
+  "expectedRegions": 75,
+  "expectedSeams": 24,
+  "reasons": [],
+  "width": 2000,
+  "height": 2000
+}

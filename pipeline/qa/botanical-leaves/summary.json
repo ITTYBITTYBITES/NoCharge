@@ -1,0 +1,25 @@
+{
+  "slug": "botanical-leaves",
+  "rev": 1,
+  "webReady": true,
+  "printOnly": false,
+  "regionCount": 66,
+  "seamCount": 5,
+  "speckCount": 16,
+  "speckPx": 19,
+  "speckFraction": 5e-06,
+  "gapPassesUsed": 0,
+  "thresholdMode": "otsu",
+  "diagnostics": {
+    "illumination_range": 0.0,
+    "otsu_level": 0,
+    "otsu_ink_coverage": 0.0489,
+    "escalated": false,
+    "runaway_warning": "largest region exceeds 45% of paper area (diagnostic only)"
+  },
+  "expectedRegions": 66,
+  "expectedSeams": 5,
+  "reasons": [],
+  "width": 2000,
+  "height": 2000
+}

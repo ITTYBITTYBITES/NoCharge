@@ -1,0 +1,535 @@
+/*
+ * NoCharge Studio — scoped stylesheet.
+ *
+ * Isolation contract (docs/studio/architecture.md §2.2):
+ * - Every custom property is a --st-* token defined on .studio-shell.
+ * - Every selector is scoped under .studio-shell.
+ * - This file imports no other stylesheet.
+ */
+
+.studio-shell {
+  --st-paper: #f6f3ec;
+  --st-mat: #18181b;
+  --st-sheet: #ffffff;
+  --st-ink: #18181b;
+  --st-muted: #6b675e;
+  --st-line: #ddd6c7;
+  --st-focus: #7c5c10;
+  --st-serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --st-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --st-radius: 10px;
+  --st-max-width: 68rem;
+
+  background: var(--st-paper);
+  color: var(--st-ink);
+  font-family: var(--st-sans);
+  /* Explicit metrics: the single-entry build serves main-site globals
+     (the main-site global body rule: 16px/1.6) in Studio
+     documents; pinning them here keeps the shell deterministic
+     (architecture.md §2.2, drift-log PR #2 CSS-bleed row). */
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.studio-shell *,
+.studio-shell *::before,
+.studio-shell *::after {
+  box-sizing: border-box;
+}
+
+/* The main-site global stylesheet has an unscoped ::selection (lime).
+   Scope wins
+   by specificity inside the shell. */
+.studio-shell::selection,
+.studio-shell ::selection {
+  background: var(--st-mat);
+  color: var(--st-sheet);
+}
+
+.studio-shell :focus-visible {
+  outline: 3px solid var(--st-focus);
+  outline-offset: 2px;
+}
+
+.studio-shell .studio-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--st-mat);
+  color: var(--st-sheet);
+  padding: 0.6rem 1rem;
+  z-index: 10;
+}
+
+.studio-shell .studio-skip-link:focus-visible {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+.studio-shell .studio-header {
+  border-bottom: 1px solid var(--st-line);
+}
+
+.studio-shell .studio-header__inner,
+.studio-shell .studio-footer__inner,
+.studio-shell .studio-main__inner {
+  margin: 0 auto;
+  max-width: var(--st-max-width);
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+.studio-shell .studio-header__inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  padding-bottom: 0.9rem;
+  padding-top: 0.9rem;
+}
+
+.studio-shell .studio-brand {
+  color: var(--st-ink);
+  font-family: var(--st-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.studio-shell .studio-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.studio-shell .studio-nav__link {
+  color: var(--st-ink);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.studio-shell .studio-nav__link:hover {
+  text-decoration: underline;
+}
+
+.studio-shell .studio-main__inner {
+  padding-bottom: 3rem;
+  padding-top: 2rem;
+}
+
+.studio-shell .studio-eyebrow {
+  color: var(--st-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.studio-shell .studio-title {
+  font-family: var(--st-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin: 0 0 1rem;
+}
+
+.studio-shell .studio-lead {
+  color: var(--st-muted);
+  font-size: 1.1rem;
+  line-height: 1.55;
+  margin: 0 0 1.5rem;
+  max-width: 42rem;
+}
+
+.studio-shell .studio-section-title {
+  font-family: var(--st-serif);
+  font-size: 1.4rem;
+  margin: 2.25rem 0 0.75rem;
+}
+
+.studio-shell .studio-body-copy {
+  line-height: 1.6;
+  margin: 0 0 1rem;
+  max-width: 42rem;
+}
+
+.studio-shell .studio-button {
+  background: var(--st-mat);
+  border-radius: var(--st-radius);
+  color: var(--st-sheet);
+  display: inline-block;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  text-decoration: none;
+}
+
+.studio-shell .studio-button--quiet {
+  background: transparent;
+  border: 1px solid var(--st-ink);
+  color: var(--st-ink);
+}
+
+.studio-shell .studio-continue {
+  align-items: center;
+  background: var(--st-sheet);
+  border: 1px solid var(--st-line);
+  border-radius: var(--st-radius);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  justify-content: space-between;
+  margin: 0 0 1.75rem;
+  padding: 0.9rem 1.15rem;
+}
+
+.studio-shell .studio-continue__label {
+  font-weight: 600;
+  margin: 0;
+}
+
+.studio-shell .studio-continue__meta {
+  color: var(--st-muted);
+  font-size: 0.9rem;
+  margin: 0.15rem 0 0;
+}
+
+.studio-shell .studio-card-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.studio-shell .studio-card {
+  background: var(--st-sheet);
+  border: 1px solid var(--st-line);
+  border-radius: var(--st-radius);
+  padding: 1.1rem;
+}
+
+.studio-shell .studio-card__title {
+  font-family: var(--st-serif);
+  font-size: 1.15rem;
+  margin: 0 0 0.4rem;
+}
+
+.studio-shell .studio-card__meta {
+  color: var(--st-muted);
+  font-size: 0.9rem;
+  margin: 0 0 0.9rem;
+}
+
+.studio-shell .studio-empty {
+  background: var(--st-sheet);
+  border: 1px dashed var(--st-line);
+  border-radius: var(--st-radius);
+  padding: 1.5rem;
+}
+
+.studio-shell .studio-mat {
+  background: var(--st-mat);
+  border-radius: var(--st-radius);
+  padding: clamp(0.75rem, 3vw, 2rem);
+}
+
+.studio-shell .studio-sheet-canvas {
+  align-items: center;
+  aspect-ratio: 1 / 1;
+  background: var(--st-sheet);
+  border-radius: 4px;
+  color: var(--st-muted);
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 1.5rem;
+  text-align: center;
+  width: 100%;
+}
+
+.studio-shell .studio-footer {
+  border-top: 1px solid var(--st-line);
+  color: var(--st-muted);
+  font-size: 0.92rem;
+}
+
+.studio-shell .studio-footer__inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
+  padding-bottom: 1.25rem;
+  padding-top: 1.25rem;
+}
+
+.studio-shell .studio-footer__note {
+  margin: 0;
+}
+
+.studio-shell .studio-footer__links {
+  display: flex;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.studio-shell .studio-footer__links a {
+  color: var(--st-ink);
+}
+
+/* Print: main-site print rules are site-wide (white
+   ground, chrome hidden). Align the shell deliberately instead of
+   fighting !important rules; real sheet printing is the PR #3
+   pdf-lib path (contracts.md §6). */
+@media print {
+  .studio-shell {
+    background: #ffffff;
+    min-height: 0;
+  }
+
+  .studio-shell .studio-header,
+  .studio-shell .studio-footer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-shell .studio-button {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------- workspace */
+
+.studio-shell .studio-notice {
+  background: var(--st-sheet);
+  border: 1px solid var(--st-line);
+  border-radius: var(--st-radius);
+  padding: 0.8rem 1rem;
+}
+
+.studio-shell .studio-notice--warn {
+  border-style: dashed;
+}
+
+.studio-shell .studio-desk {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.studio-shell .studio-toolbar {
+  background: var(--st-sheet);
+  border: 1px solid var(--st-line);
+  border-radius: var(--st-radius);
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.9rem;
+}
+
+.studio-shell .studio-tool-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.studio-shell .studio-tool-label {
+  color: var(--st-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-right: 0.2rem;
+  text-transform: uppercase;
+}
+
+.studio-shell .studio-chip {
+  background: var(--st-sheet);
+  border: 1px solid var(--st-line);
+  border-radius: 999px;
+  color: var(--st-ink);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+}
+
+.studio-shell .studio-chip:hover:not(:disabled) {
+  border-color: var(--st-ink);
+}
+
+.studio-shell .studio-chip[aria-pressed="true"] {
+  background: var(--st-mat);
+  border-color: var(--st-mat);
+  color: var(--st-sheet);
+}
+
+.studio-shell .studio-chip:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.studio-shell .studio-chip--danger {
+  border-color: var(--st-ink);
+  font-weight: 700;
+}
+
+.studio-shell .studio-swatch {
+  border: 1px solid var(--st-line);
+  border-radius: 50%;
+  cursor: pointer;
+  flex: 0 0 auto;
+  height: 2rem;
+  padding: 0;
+  width: 2rem;
+}
+
+.studio-shell .studio-swatch.is-selected {
+  outline: 3px solid var(--st-focus);
+  outline-offset: 2px;
+}
+
+.studio-shell .studio-swatch--recent {
+  height: 1.6rem;
+  width: 1.6rem;
+}
+
+.studio-shell .studio-swatch--custom-wrap {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.studio-shell .studio-swatch--custom-wrap::after {
+  content: "+";
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.studio-shell .studio-swatch--custom {
+  cursor: pointer;
+  height: 100%;
+  opacity: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.studio-shell .studio-stage-mat {
+  overflow: hidden;
+}
+
+.studio-shell .studio-stage-viewport {
+  cursor: crosshair;
+  overflow: hidden;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+}
+
+.studio-shell .studio-stage-scaler {
+  transform-origin: center center;
+  width: 100%;
+}
+
+.studio-shell .studio-stage {
+  background: var(--st-sheet);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.studio-shell .studio-stage__fill,
+.studio-shell .studio-stage__outline {
+  display: block;
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.studio-shell .studio-stage__outline {
+  pointer-events: none;
+}
+
+.studio-shell .studio-stage-hint {
+  color: var(--st-muted);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.studio-shell .studio-sheet-image {
+  background: var(--st-sheet);
+  border-radius: 4px;
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.studio-shell .studio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+.studio-shell .studio-status {
+  color: var(--st-muted);
+  margin: 0.85rem 0 0;
+  min-height: 1.4em;
+}
+
+.studio-shell .studio-share-row {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.studio-shell .studio-share-input {
+  background: var(--st-sheet);
+  border: 1px solid var(--st-line);
+  border-radius: var(--st-radius);
+  flex: 1 1 auto;
+  font: inherit;
+  min-width: 0;
+  padding: 0.5rem 0.7rem;
+}
+
+.studio-shell .studio-fork-offer {
+  margin-top: 1.25rem;
+}
+
+.studio-shell .studio-fork-list {
+  display: grid;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.studio-shell .studio-fork {
+  align-items: center;
+  background: var(--st-sheet);
+  border: 1px solid var(--st-line);
+  border-radius: var(--st-radius);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+}
+
+.studio-shell .studio-fork__actions {
+  display: flex;
+  gap: 0.4rem;
+}

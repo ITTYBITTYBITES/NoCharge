@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "slug": "broken-sun-pilot",
+  "rev": 1,
+  "title": "Broken Sun (pilot)",
+  "subject": "abstract",
+  "style": "stained-glass",
+  "width": 2000,
+  "height": 2000,
+  "regionCount": 22,
+  "hasSeams": false,
+  "webReady": false,
+  "printOnly": true,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 807823
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 134198
+    },
+    {
+      "id": 3,
+      "kind": "panel",
+      "areaPx": 134495
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 96901
+    },
+    {
+      "id": 5,
+      "kind": "panel",
+      "areaPx": 96925
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 134428
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 134591
+    },
+    {
+      "id": 8,
+      "kind": "panel",
+      "areaPx": 97001
+    },
+    {
+      "id": 9,
+      "kind": "panel",
+      "areaPx": 97178
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 39395
+    },
+    {
+      "id": 11,
+      "kind": "panel",
+      "areaPx": 39260
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 39530
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 39395
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 91409
+    },
+    {
+      "id": 15,
+      "kind": "panel",
+      "areaPx": 134265
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 194753
+    },
+    {
+      "id": 17,
+      "kind": "panel",
+      "areaPx": 39260
+    },
+    {
+      "id": 18,
+      "kind": "panel",
+      "areaPx": 39395
+    },
+    {
+      "id": 19,
+      "kind": "panel",
+      "areaPx": 464595
+    },
+    {
+      "id": 20,
+      "kind": "panel",
+      "areaPx": 39530
+    },
+    {
+      "id": 21,
+      "kind": "panel",
+      "areaPx": 39395
+    },
+    {
+      "id": 22,
+      "kind": "panel",
+      "areaPx": 134591
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "slug": "owl-on-branch",
+  "rev": 2,
+  "title": "Owl on a Branch",
+  "subject": "animals",
+  "style": "storybook",
+  "width": 2000,
+  "height": 2000,
+  "regionCount": 16,
+  "hasSeams": true,
+  "webReady": true,
+  "printOnly": false,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 1093
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 58521
+    },
+    {
+      "id": 3,
+      "kind": "panel",
+      "areaPx": 28048
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 1093
+    },
+    {
+      "id": 5,
+      "kind": "panel",
+      "areaPx": 1093
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 9001
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 9001
+    },
+    {
+      "id": 8,
+      "kind": "panel",
+      "areaPx": 233162
+    },
+    {
+      "id": 9,
+      "kind": "panel",
+      "areaPx": 1093
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 21012
+    },
+    {
+      "id": 11,
+      "kind": "panel",
+      "areaPx": 21012
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 10746
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 696
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 103567
+    },
+    {
+      "id": 15,
+      "kind": "seam",
+      "areaPx": 2452
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 24643
+    }
+  ]
+}

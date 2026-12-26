@@ -2,6 +2,7 @@ import { stripLocalePrefix, PHASE3_PREFIX_LOCALES } from './i18n/config';
 import { Fragment, lazy, Suspense, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type ElementType } from 'react';
 import { Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { SiteLayout } from './layouts/SiteLayout';
+import { StudioLayout } from './studio/StudioLayout';
 import { usePageSEO } from './seo/usePageSEO';
 import { loadArticle } from './content/articleContent';
 import { CONTENT_ALIAS_ROUTE_ID, contentAliases, getContentAlias } from './content/aliases';
@@ -50,7 +51,10 @@ export type PageRouteId =
   | 'setupDetail'
   | 'privacy'
   | 'terms'
-  | 'appLegal';
+  | 'appLegal'
+  | 'studioHome'
+  | 'studioHub'
+  | 'studioArtwork';
 
 export type PageComponents = Partial<Record<PageRouteId, ElementType>>;
 /** Server-only component overrides keep every prerender synchronous and complete. */
@@ -104,6 +108,10 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
   privacy: withCatalogWarm('privacy', () => import('./pages/LegalPages').then(({ LegalPage }) => ({ default: () => <LegalPage kind="privacy" /> }))),
   terms: withCatalogWarm('terms', () => import('./pages/LegalPages').then(({ LegalPage }) => ({ default: () => <LegalPage kind="terms" /> }))),
   appLegal: withCatalogWarm('appLegal', () => import('./pages/AppLegalPage').then(({ AppLegalPage }) => ({ default: AppLegalPage }))),
+  // Studio loaders deliberately skip catalog warming (docs/studio/architecture.md §2.4).
+  studioHome: () => import('./studio/routes/StudioHome').then(({ StudioHome }) => ({ default: StudioHome })),
+  studioHub: () => import('./studio/routes/ColorStudioHub').then(({ ColorStudioHub }) => ({ default: ColorStudioHub })),
+  studioArtwork: () => import('./studio/routes/ArtworkWorkspace').then(({ ArtworkWorkspace }) => ({ default: ArtworkWorkspace })),
 };
 
 const clientPageComponents: Record<PageRouteId, ElementType> = {
@@ -144,6 +152,9 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   privacy: lazy(pageLoaders.privacy),
   terms: lazy(pageLoaders.terms),
   appLegal: lazy(pageLoaders.appLegal),
+  studioHome: lazy(pageLoaders.studioHome),
+  studioHub: lazy(pageLoaders.studioHub),
+  studioArtwork: lazy(pageLoaders.studioArtwork),
 };
 
 function normalizePath(pathname: string): string {
@@ -187,6 +198,9 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (/^\/articles\/[^/]+\/$/u.test(route)) return 'articleDetail';
   if (route === '/setup/') return 'setupHub';
   if (/^\/setup\/[^/]+\/$/u.test(route)) return 'setupDetail';
+  if (route === '/studio/') return 'studioHome';
+  if (route === '/studio/color-studio/') return 'studioHub';
+  if (/^\/studio\/color-studio\/art\/[^/]+\/$/u.test(route)) return 'studioArtwork';
   if (/^\/(?:privacy|terms)\/[^/]+\/$/u.test(route)) return 'appLegal';
   if (route === '/privacy/') return 'privacy';
   if (route === '/terms/') return 'terms';
@@ -435,17 +449,32 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/terms/" element={page('terms')} />
       <Route path="/privacy/:appSlug/" element={page('appLegal')} />
       <Route path="/terms/:appSlug/" element={page('appLegal')} />
+      <Route path="/studio/" element={page('studioHome')} />
+      <Route path="/studio/color-studio/" element={page('studioHub')} />
+      <Route path="/studio/color-studio/art/:slug/" element={page('studioArtwork')} />
       <Route path="*" element={page('notFound')} />
       </Routes>
     </>
   );
 }
 
+/** True for any `/studio/…` path (locale prefix stripped), used to branch layouts. */
+export function isStudioPathname(pathname: string): boolean {
+  const { basePath } = stripLocalePrefix(pathname);
+  return basePath.split('/').filter(Boolean)[0] === 'studio';
+}
+
 export function App({ pageComponents }: { pageComponents?: PageComponents } = {}) {
-  return (
-    <SiteLayout>
+  const { pathname } = useLocation();
+  const content = (
+    <>
       <RouteScrollManager />
       <RouteContent pageComponents={pageComponents} />
-    </SiteLayout>
+    </>
   );
+  // Studio is a standalone shell (docs/studio/architecture.md §2.1): it
+  // never renders inside the main site layout or its chrome.
+  return isStudioPathname(pathname)
+    ? <StudioLayout>{content}</StudioLayout>
+    : <SiteLayout>{content}</SiteLayout>;
 }

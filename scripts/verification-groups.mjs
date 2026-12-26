@@ -5,6 +5,7 @@ export const verificationGroups = {
     'npm run build', 'node scripts/foundations-test.mjs',
     'npm run test:calendar', 'npm run test:ambient-mixer',
     'npm run test:vertical-slice', 'npm run test:analytics', 'node scripts/smoke-test.mjs',
+    'npm run test:studio',
     'npm run test:content', 'npm run test:assets',
   ],
   core: [

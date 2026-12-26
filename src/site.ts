@@ -24,6 +24,7 @@ import { foldAsciiCase } from './lib/localePinning';
 import { SITE_URL } from './siteUrl';
 import { localizedPageSEO } from './seo/localizedPageSEO';
 import { theaterFaq, theaterSeries } from './content/coosJointTheater';
+import { STUDIO_ARTWORKS, STUDIO_HUB_INDEXABLE, studioArtworkPath } from './studio/data/studioHubIndex';
 import { setupArticleCatalog } from './content/setupContent';
 import { NOCHARGE_FACEBOOK_URL } from './siteSocialProfiles';
 export { footerNavigation, primaryNavigation } from './siteNavigation';
@@ -312,6 +313,33 @@ const appLegalPages: PrerenderPage[] = APP_LEGAL_SLUGS.flatMap((slug) =>
     };
   }),
 );
+
+/** Studio shell pages (docs/studio/architecture.md §1, §2.5): noindex until the hub passes 12 webReady sheets; artwork pages dynamic-only until the 12-sheet threshold. */
+export const studioPages: PrerenderPage[] = [
+  {
+    path: '/studio/',
+    title: 'NoCharge Studio',
+    seo: pageSEO('/studio/', 'NoCharge Studio | NoCharge', 'NoCharge Studio is a quiet, browser-local coloring desk. Color line-art sheets in your browser with saves that stay on your device — no account and no uploads.'),
+  },
+  {
+    path: '/studio/color-studio/',
+    title: 'Color Studio',
+    seo: pageSEO('/studio/color-studio/', 'Color Studio | NoCharge', 'Color Studio sheets are colored right in the browser and saved on your device, with PDF download and shareable links.', STUDIO_HUB_INDEXABLE),
+  },
+];
+
+/* Artwork pages prerender only once the hub is indexable (>=12 webReady
+   sheets, architecture.md §2.5); below that they stay dynamic-only and the
+   artwork-path SEO branch below serves noindex,follow. */
+export const studioArtworkPages: PrerenderPage[] = STUDIO_HUB_INDEXABLE
+  ? STUDIO_ARTWORKS
+      .filter((artwork) => artwork.webReady)
+      .map((artwork) => ({
+        path: studioArtworkPath(artwork.slug),
+        title: artwork.title,
+        seo: pageSEO(studioArtworkPath(artwork.slug), `${artwork.title} — Color Studio | NoCharge`, `Color ${artwork.title} in the browser with Color Studio. Saves stay on your device, finished sheets download as a PDF.`, true),
+      }))
+  : [];
 
 import { NOT_FOUND_SEO } from './seo/notFoundSeo';
 export { NOT_FOUND_SEO };
@@ -847,6 +875,17 @@ export function getPageSEO(pathname: string): PageSEO {
   const appLegalPage = appLegalPages.find((page) => page.path === normalized);
   if (appLegalPage) return appLegalPage.seo;
 
+  const studioPage = [...studioPages, ...studioArtworkPages].find((page) => page.path === normalized);
+  if (studioPage) return studioPage.seo;
+  if (/^\/studio\/color-studio\/art\/[^/]+\/$/u.test(normalized)) {
+    return {
+      title: 'Color Studio | NoCharge',
+      description: 'Color Studio sheets are colored right in the browser and saved on your device.',
+      robots: 'noindex,follow',
+      canonical: new URL(normalized, SITE_URL).toString(),
+    };
+  }
+
   const contentPage = publishedContentPages.find((page) => page.path === normalized);
   if (contentPage) return contentPage.seo;
 
@@ -884,6 +923,8 @@ export const prerenderPages: PrerenderPage[] = [
   ...editorialHubPages,
   ...articlePrerenderPages,
   ...appLegalPages,
+  ...studioPages,
+  ...studioArtworkPages,
   ...publishedContentPages,
   ...printableCategoryPages,
   ...printableTopicPages,

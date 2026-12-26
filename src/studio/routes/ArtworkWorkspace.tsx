@@ -1,0 +1,1325 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useParams } from 'react-router';
+import {
+  artworkAssetUrl,
+  loadArtworkManifest,
+  type StudioArtworkManifest,
+} from '../data/artworkManifest';
+import { getStudioArtwork } from '../data/studioHubIndex';
+import {
+  buildShareHash,
+  decodeShareToken,
+  encodeShareToken,
+  extractShareToken,
+} from '../engine/codec';
+import { FillHistory } from '../engine/history';
+import {
+  loadLabelMap,
+  outlineUrl,
+  sampleRegion,
+  type LabelMapModel,
+} from '../engine/labelMap';
+import {
+  cssHexToRgb,
+  FIXED_PALETTE,
+  PALETTE_SIZE,
+  paletteEntry,
+  pushRecentSwatch,
+  recentKeyForColorIndex,
+  recentKeyForRgb,
+  resolveColorCss,
+  rgbToCssHex,
+} from '../engine/palette';
+import { canvasToPngBuffer, downloadBlob, exportStudioPdf } from '../engine/pdfExport';
+import {
+  deleteStudioSaves,
+  getStudioSave,
+  listStudioSaves,
+  persistCopyMessage,
+  planForkEvictions,
+  putStudioSave,
+  readPersistState,
+  requestStudioPersist,
+  saveKey,
+  writeBackupPointer,
+  type StudioSaveRecord,
+} from '../engine/storage';
+
+/**
+ * `/studio/color-studio/art/{slug}/` — the coloring desk (PR #3).
+ *
+ * Single-runtime layer stack (contracts.md §3.2): fill canvas below,
+ * the crisp `outline.webp` above it, and hit-testing through the RGB
+ * label map. Press-preview (~70ms) is gated by touch slop (~7px) and
+ * cancelled by a second finger (pinch/pan). Unknown or print-only
+ * slugs never fetch a manifest; a manifest that fails §2.2 validation
+ * fails soft to a read-only line-art view.
+ */
+
+type Tool = 'fill' | 'erase' | 'pick';
+type PaletteChoice =
+  | { readonly kind: 'palette'; readonly index: number }
+  | { readonly kind: 'custom'; readonly rgb: number };
+type LoadState = 'loading' | 'ready' | 'failed' | 'not-ready';
+
+interface Gesture {
+  mode: 'idle' | 'pending' | 'preview' | 'pan' | 'pinch' | 'cancelled';
+  startX: number;
+  startY: number;
+  lastX: number;
+  lastY: number;
+  startRegion: number;
+  timer: number | null;
+  pinchDist: number;
+  pinchScale: number;
+  pinchTx: number;
+  pinchTy: number;
+  pinchCx: number;
+  pinchCy: number;
+}
+
+const PRESS_PREVIEW_MS = 70;
+const TOUCH_SLOP_PX = 7;
+const MIN_SCALE = 1;
+const MAX_SCALE = 4;
+const RECENTS_STORAGE_KEY = 'nc-studio:recents:v1';
+
+function freshGesture(): Gesture {
+  return {
+    mode: 'idle',
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastY: 0,
+    startRegion: 0,
+    timer: null,
+    pinchDist: 0,
+    pinchScale: 1,
+    pinchTx: 0,
+    pinchTy: 0,
+    pinchCx: 0,
+    pinchCy: 0,
+  };
+}
+
+function hexToAbgr(cssHex: string, alpha: number): number {
+  const rgb = cssHexToRgb(cssHex) ?? 0;
+  const r = (rgb >> 16) & 0xff;
+  const g = (rgb >> 8) & 0xff;
+  const b = rgb & 0xff;
+  return ((alpha << 24) | (b << 16) | (g << 8) | r) >>> 0;
+}
+
+function clampScale(scale: number): number {
+  return Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
+}
+
+export function ArtworkWorkspace() {
+  const { slug = '' } = useParams();
+  const hubArtwork = getStudioArtwork(slug);
+  const hubReady = Boolean(hubArtwork?.webReady);
+
+  const [loadState, setLoadState] = useState<LoadState>('loading');
+  const [manifest, setManifest] = useState<StudioArtworkManifest | null>(null);
+  const [model, setModel] = useState<LabelMapModel | null>(null);
+  const [outlineReady, setOutlineReady] = useState(false);
+  const [fillsVersion, setFillsVersion] = useState(0);
+  const [overridesVersion, setOverridesVersion] = useState(0);
+  const [historyVersion, setHistoryVersion] = useState(0);
+  const [tool, setTool] = useState<Tool>('fill');
+  const [choice, setChoice] = useState<PaletteChoice>({ kind: 'palette', index: 9 });
+  const [recents, setRecents] = useState<readonly string[]>([]);
+  const [previewRegion, setPreviewRegion] = useState<number | null>(null);
+  const [view, setView] = useState({ scale: 1, tx: 0, ty: 0 });
+  const [status, setStatus] = useState<string | null>(null);
+  const [banner, setBanner] = useState<string | null>(null);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [forks, setForks] = useState<readonly StudioSaveRecord[]>([]);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [busy, setBusy] = useState<'png' | 'pdf' | null>(null);
+  const [pendingFork, setPendingFork] = useState<{
+    readonly record: StudioSaveRecord;
+    readonly evict: readonly StudioSaveRecord[];
+    readonly copied: boolean;
+  } | null>(null);
+
+  const fillsRef = useRef<Map<number, number>>(new Map());
+  const overridesRef = useRef<Map<number, number>>(new Map());
+  const historyRef = useRef(new FillHistory());
+  const viewportRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const fillCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const outlineImgRef = useRef<HTMLImageElement | null>(null);
+  const imageDataRef = useRef<{ imageData: ImageData; data32: Uint32Array } | null>(null);
+  const pointersRef = useRef(new Map<number, { x: number; y: number }>());
+  const gestureRef = useRef<Gesture>(freshGesture());
+  const viewRef = useRef(view);
+  viewRef.current = view;
+
+  const bumpFills = useCallback(() => setFillsVersion((v) => v + 1), []);
+  const bumpOverrides = useCallback(() => setOverridesVersion((v) => v + 1), []);
+  const bumpHistory = useCallback(() => setHistoryVersion((v) => v + 1), []);
+
+  // ------------------------------------------------------------ loading
+
+  const refreshForks = useCallback(
+    async (forSlug: string, forRev: number) => {
+      const saves = await listStudioSaves();
+      setForks(
+        saves
+          .filter((record) => record.slug === forSlug && record.rev === forRev && record.label !== null)
+          .sort((a, b) => b.updatedAt - a.updatedAt),
+      );
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (!hubReady) {
+      setLoadState('not-ready');
+      return;
+    }
+    let cancelled = false;
+    setLoadState('loading');
+    setBanner(null);
+    void (async () => {
+      let loadedManifest: StudioArtworkManifest;
+      try {
+        loadedManifest = await loadArtworkManifest(slug);
+      } catch {
+        if (!cancelled) setLoadState('failed');
+        return;
+      }
+      if (cancelled) return;
+      if (!loadedManifest.webReady) {
+        setLoadState('not-ready');
+        return;
+      }
+      let loadedModel: LabelMapModel;
+      try {
+        loadedModel = await loadLabelMap(loadedManifest);
+      } catch {
+        if (!cancelled) setLoadState('failed');
+        return;
+      }
+      if (cancelled) return;
+      setManifest(loadedManifest);
+      setModel(loadedModel);
+      setLoadState('ready');
+
+      // Recents (session convenience; stored locally, never uploaded).
+      try {
+        const rawRecents = window.localStorage.getItem(RECENTS_STORAGE_KEY);
+        if (rawRecents) {
+          const parsed = JSON.parse(rawRecents) as unknown;
+          if (Array.isArray(parsed)) {
+            setRecents(parsed.filter((v): v is string => typeof v === 'string').slice(0, 8));
+          }
+        }
+      } catch {
+        // Recents are optional.
+      }
+
+      // Restore precedence: explicit #s= link, else autosave.
+      let restoredFromLink = false;
+      const token = extractShareToken(window.location.hash);
+      if (token) {
+        const decoded = decodeShareToken(token, loadedManifest.regionCount);
+        if (decoded.status === 'too-new') {
+          setBanner(
+            'This link was made with a newer version of Studio than this page understands, so its colors were not applied.',
+          );
+        } else if (decoded.status === 'malformed') {
+          setBanner('This link does not look valid, so its colors were not applied.');
+        } else if (decoded.state.rev !== loadedManifest.rev) {
+          setBanner(
+            `This link was made for an earlier version of this sheet (rev ${decoded.state.rev}), so its colors were not applied. Your saved draft for rev ${loadedManifest.rev} is shown instead.`,
+          );
+        } else {
+          fillsRef.current = new Map(decoded.state.fills);
+          overridesRef.current = new Map(decoded.state.overrides);
+          restoredFromLink = true;
+          if (decoded.droppedUnknownIds > 0) {
+            setBanner(
+              `Some colors in this link referred to regions that no longer exist and were skipped (${decoded.droppedUnknownIds}).`,
+            );
+          }
+        }
+      }
+      if (!restoredFromLink) {
+        const autosave = await getStudioSave(slug, loadedManifest.rev, null);
+        if (!cancelled && autosave) {
+          fillsRef.current = new Map(
+            autosave.fills.filter(([id, ci]) => id >= 1 && id <= loadedManifest.regionCount && ci > 0),
+          );
+          overridesRef.current = new Map(autosave.overrides);
+        }
+      }
+      if (!cancelled) {
+        historyRef.current.clear();
+        bumpFills();
+        bumpOverrides();
+        bumpHistory();
+        void refreshForks(slug, loadedManifest.rev);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [slug, hubReady, bumpFills, bumpOverrides, bumpHistory, refreshForks]);
+
+  // ---------------------------------------------------------- rendering
+
+  const currentFillCss = useCallback((): string | null => {
+    if (choice.kind === 'palette') return resolveColorCss(choice.index, overridesRef.current);
+    return rgbToCssHex(choice.rgb);
+  }, [choice]);
+
+  const currentColorIndex = useCallback((): number => {
+    if (tool === 'erase') return 0;
+    if (choice.kind === 'palette') return choice.index;
+    // Allocate/reuse a palette-override index for the custom color.
+    let existing: number | null = null;
+    for (const [index, value] of overridesRef.current.entries()) {
+      if (value === choice.rgb && index > PALETTE_SIZE) existing = index;
+    }
+    if (existing !== null) return existing;
+    let next = PALETTE_SIZE + 1;
+    while (overridesRef.current.has(next)) next += 1;
+    overridesRef.current.set(next, choice.rgb);
+    bumpOverrides();
+    return next;
+  }, [choice, tool, bumpOverrides]);
+
+  const drawFillLayer = useCallback(() => {
+    const canvas = fillCanvasRef.current;
+    if (!canvas || !model || !manifest) return;
+    if (canvas.width !== manifest.width || canvas.height !== manifest.height) {
+      canvas.width = manifest.width;
+      canvas.height = manifest.height;
+    }
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    if (!imageDataRef.current || imageDataRef.current.data32.length !== model.labels.length) {
+      const created = context.createImageData(manifest.width, manifest.height);
+      imageDataRef.current = {
+        imageData: created,
+        data32: new Uint32Array(created.data.buffer as ArrayBuffer),
+      };
+    }
+    const { imageData, data32 } = imageDataRef.current;
+    const lut = new Uint32Array(manifest.regionCount + 1);
+    for (const [regionId, colorIndex] of fillsRef.current.entries()) {
+      const css = resolveColorCss(colorIndex, overridesRef.current);
+      if (css && regionId >= 1 && regionId <= manifest.regionCount) {
+        lut[regionId] = hexToAbgr(css, 255);
+      }
+    }
+    if (previewRegion !== null && tool === 'fill') {
+      const css = currentFillCss();
+      if (css) lut[previewRegion] = hexToAbgr(css, 150);
+    }
+    const labels = model.labels;
+    for (let i = 0; i < labels.length; i += 1) data32[i] = lut[labels[i]];
+    context.putImageData(imageData, 0, 0);
+  }, [manifest, model, previewRegion, tool, currentFillCss]);
+
+  // Redraw whenever fills, overrides, preview, tool, or choice change.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    drawFillLayer();
+  }, [drawFillLayer, manifest, model, fillsVersion, overridesVersion, historyVersion]);
+
+  // ------------------------------------------------------------ helpers
+
+  const sheetPoint = useCallback(
+    (clientX: number, clientY: number): { x: number; y: number } | null => {
+      const stage = stageRef.current;
+      if (!stage || !manifest) return null;
+      const rect = stage.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return null;
+      const x = Math.floor(((clientX - rect.left) / rect.width) * manifest.width);
+      const y = Math.floor(((clientY - rect.top) / rect.height) * manifest.height);
+      return { x, y };
+    },
+    [manifest],
+  );
+
+  const pushRecent = useCallback((key: string) => {
+    setRecents((previous) => {
+      const next = pushRecentSwatch(previous, key);
+      try {
+        window.localStorage.setItem(RECENTS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Recents are a convenience; failure is invisible.
+      }
+      return next;
+    });
+  }, []);
+
+  const applyChanges = useCallback(
+    (label: string, requested: readonly { regionId: number; after: number }[]): boolean => {
+      const next = new Map(fillsRef.current);
+      const applied = historyRef.current.apply(next, label, requested);
+      if (!applied) return false;
+      fillsRef.current = next;
+      bumpFills();
+      bumpHistory();
+      return true;
+    },
+    [bumpFills, bumpHistory],
+  );
+
+  const commitFill = useCallback(
+    (regionId: number) => {
+      if (!manifest || regionId < 1 || regionId > manifest.regionCount) return;
+      const after = currentColorIndex();
+      const label = tool === 'erase' ? 'Erase region' : 'Fill region';
+      if (applyChanges(label, [{ regionId, after }]) && after > 0) {
+        if (choice.kind === 'palette') pushRecent(recentKeyForColorIndex(choice.index));
+        else pushRecent(recentKeyForRgb(choice.rgb));
+      }
+    },
+    [manifest, currentColorIndex, applyChanges, tool, choice, pushRecent],
+  );
+
+  const pickRegion = useCallback(
+    (regionId: number) => {
+      const colorIndex = fillsRef.current.get(regionId) ?? 0;
+      if (colorIndex === 0) {
+        setStatus('That region is unfilled — the eyedropper picks up a color that is already on the sheet.');
+        return;
+      }
+      const overrideRgb = overridesRef.current.get(colorIndex);
+      const fixed = paletteEntry(colorIndex);
+      if (fixed && overrideRgb === undefined) {
+        setChoice({ kind: 'palette', index: colorIndex });
+        pushRecent(recentKeyForColorIndex(colorIndex));
+        setStatus(`Picked ${fixed.name}.`);
+      } else {
+        const rgb = overrideRgb ?? fixed?.rgb ?? 0;
+        setChoice({ kind: 'custom', rgb });
+        pushRecent(recentKeyForRgb(rgb));
+        setStatus('Picked a custom color.');
+      }
+      setTool('fill');
+    },
+    [pushRecent],
+  );
+
+  const handleUndo = useCallback(() => {
+    const next = new Map(fillsRef.current);
+    const label = historyRef.current.undo(next);
+    if (label) {
+      fillsRef.current = next;
+      bumpFills();
+      bumpHistory();
+      setStatus(`Undid: ${label}.`);
+    }
+  }, [bumpFills, bumpHistory]);
+
+  const handleRedo = useCallback(() => {
+    const next = new Map(fillsRef.current);
+    const label = historyRef.current.redo(next);
+    if (label) {
+      fillsRef.current = next;
+      bumpFills();
+      bumpHistory();
+      setStatus(`Redid: ${label}.`);
+    }
+  }, [bumpFills, bumpHistory]);
+
+  const clampView = useCallback((candidate: { scale: number; tx: number; ty: number }) => {
+    const viewport = viewportRef.current;
+    if (!viewport) return candidate;
+    const rect = viewport.getBoundingClientRect();
+    const slack = 80;
+    const maxTx = Math.max(0, (rect.width * (candidate.scale - 1)) / 2) + slack;
+    const maxTy = Math.max(0, (rect.height * (candidate.scale - 1)) / 2) + slack;
+    return {
+      scale: candidate.scale,
+      tx: Math.min(maxTx, Math.max(-maxTx, candidate.tx)),
+      ty: Math.min(maxTy, Math.max(-maxTy, candidate.ty)),
+    };
+  }, []);
+
+  const zoomBy = useCallback(
+    (factor: number) => {
+      setView((previous) =>
+        clampView({ scale: clampScale(previous.scale * factor), tx: previous.tx, ty: previous.ty }),
+      );
+    },
+    [clampView],
+  );
+
+  // ------------------------------------------------------ pointer input
+
+  const clearGestureTimer = useCallback(() => {
+    const gesture = gestureRef.current;
+    if (gesture.timer !== null) {
+      window.clearTimeout(gesture.timer);
+      gesture.timer = null;
+    }
+  }, []);
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!model || !manifest) return;
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId);
+    } catch {
+      // Capture is an enhancement; tracking still works without it.
+    }
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const gesture = gestureRef.current;
+    if (pointersRef.current.size === 2) {
+      // Second finger: cancel press-preview/tap, enter pinch/pan.
+      clearGestureTimer();
+      setPreviewRegion(null);
+      const [first, second] = [...pointersRef.current.values()];
+      gesture.mode = 'pinch';
+      gesture.pinchDist = Math.max(1, Math.hypot(second.x - first.x, second.y - first.y));
+      gesture.pinchScale = viewRef.current.scale;
+      gesture.pinchTx = viewRef.current.tx;
+      gesture.pinchTy = viewRef.current.ty;
+      gesture.pinchCx = (first.x + second.x) / 2;
+      gesture.pinchCy = (first.y + second.y) / 2;
+      return;
+    }
+    if (pointersRef.current.size > 2) {
+      gesture.mode = 'cancelled';
+      return;
+    }
+    const point = sheetPoint(event.clientX, event.clientY);
+    gesture.mode = 'pending';
+    gesture.startX = event.clientX;
+    gesture.startY = event.clientY;
+    gesture.lastX = event.clientX;
+    gesture.lastY = event.clientY;
+    gesture.startRegion = point ? sampleRegion(model, point.x, point.y) : 0;
+    clearGestureTimer();
+    gesture.timer = window.setTimeout(() => {
+      const current = gestureRef.current;
+      if (current.mode === 'pending') {
+        current.mode = 'preview';
+        if (current.startRegion > 0) setPreviewRegion(current.startRegion);
+      }
+    }, PRESS_PREVIEW_MS);
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!pointersRef.current.has(event.pointerId)) return;
+    pointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    const gesture = gestureRef.current;
+    if (gesture.mode === 'pinch' && pointersRef.current.size >= 2) {
+      const [first, second] = [...pointersRef.current.values()];
+      const dist = Math.max(1, Math.hypot(second.x - first.x, second.y - first.y));
+      const centerX = (first.x + second.x) / 2;
+      const centerY = (first.y + second.y) / 2;
+      setView(
+        clampView({
+          scale: clampScale(gesture.pinchScale * (dist / gesture.pinchDist)),
+          tx: gesture.pinchTx + (centerX - gesture.pinchCx),
+          ty: gesture.pinchTy + (centerY - gesture.pinchCy),
+        }),
+      );
+      return;
+    }
+    if (gesture.mode === 'pending' || gesture.mode === 'preview') {
+      const moved = Math.hypot(event.clientX - gesture.startX, event.clientY - gesture.startY);
+      if (moved > TOUCH_SLOP_PX) {
+        clearGestureTimer();
+        setPreviewRegion(null);
+        gesture.mode = viewRef.current.scale > MIN_SCALE + 0.01 ? 'pan' : 'cancelled';
+      }
+    } else if (gesture.mode === 'pan') {
+      setView((previous) =>
+        clampView({
+          scale: previous.scale,
+          tx: previous.tx + (event.clientX - gesture.lastX),
+          ty: previous.ty + (event.clientY - gesture.lastY),
+        }),
+      );
+    }
+    gesture.lastX = event.clientX;
+    gesture.lastY = event.clientY;
+  };
+
+  const endPointer = (event: React.PointerEvent<HTMLDivElement>, commit: boolean) => {
+    const gesture = gestureRef.current;
+    pointersRef.current.delete(event.pointerId);
+    if (pointersRef.current.size > 0) {
+      if (gesture.mode === 'pinch') gesture.mode = 'cancelled';
+      return;
+    }
+    clearGestureTimer();
+    const shouldCommit =
+      commit && (gesture.mode === 'pending' || gesture.mode === 'preview') && Boolean(model);
+    setPreviewRegion(null);
+    gesture.mode = 'idle';
+    if (shouldCommit && model) {
+      const point = sheetPoint(event.clientX, event.clientY);
+      const regionId = point ? sampleRegion(model, point.x, point.y) : 0;
+      const target = regionId > 0 ? regionId : gesture.startRegion;
+      if (target > 0) {
+        if (tool === 'pick') pickRegion(target);
+        else commitFill(target);
+      }
+    }
+  };
+
+  const onPointerUp = (event: React.PointerEvent<HTMLDivElement>) => endPointer(event, true);
+  const onPointerCancel = (event: React.PointerEvent<HTMLDivElement>) =>
+    endPointer(event, false);
+
+  // Keyboard shortcuts (undo/redo/save) when not typing in a field.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName ?? '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      const modifier = event.metaKey || event.ctrlKey;
+      if (!modifier) return;
+      const key = event.key.toLowerCase();
+      if (key === 'z' && !event.shiftKey) {
+        event.preventDefault();
+        handleUndo();
+      } else if ((key === 'z' && event.shiftKey) || key === 'y') {
+        event.preventDefault();
+        handleRedo();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleUndo, handleRedo]);
+
+  // ------------------------------------------------------------- actions
+
+  const fillAllSeams = useCallback(() => {
+    if (!manifest) return;
+    const after = currentColorIndex();
+    const requested = manifest.regions
+      .filter((region) => region.kind === 'seam')
+      .map((region) => ({ regionId: region.id, after }));
+    if (requested.length === 0) return;
+    const label = tool === 'erase' ? 'Clear all seams' : 'Fill all seams';
+    if (applyChanges(label, requested)) {
+      setStatus(
+        tool === 'erase'
+          ? 'Cleared every seam (one undo step).'
+          : 'Filled every seam (one undo step).',
+      );
+    } else {
+      setStatus('Seams already match the current color — nothing to change.');
+    }
+  }, [manifest, currentColorIndex, applyChanges, tool]);
+
+  const resetSheet = useCallback(() => {
+    const requested = [...fillsRef.current.keys()].map((regionId) => ({
+      regionId,
+      after: 0,
+    }));
+    if (requested.length === 0) {
+      setStatus('This sheet is already blank.');
+    } else if (applyChanges('Reset sheet', requested)) {
+      setStatus('Sheet cleared — undo brings it back.');
+    }
+    setConfirmReset(false);
+  }, [applyChanges]);
+
+  const buildRecord = useCallback(
+    (label: string | null, pinned: boolean): StudioSaveRecord | null => {
+      if (!manifest) return null;
+      return {
+        key: saveKey(manifest.slug, manifest.rev, label),
+        slug: manifest.slug,
+        rev: manifest.rev,
+        title: manifest.title,
+        updatedAt: Date.now(),
+        label,
+        pinned,
+        fills: [...fillsRef.current.entries()].sort((a, b) => a[0] - b[0]),
+        overrides: [...overridesRef.current.entries()].sort((a, b) => a[0] - b[0]),
+      };
+    },
+    [manifest],
+  );
+
+  const shareUrlForState = useCallback(
+    (fills: ReadonlyMap<number, number>, overrides: ReadonlyMap<number, number>, rev: number) => {
+      const token = encodeShareToken({ rev, fills, overrides });
+      return `${window.location.origin}${window.location.pathname}${buildShareHash(token)}`;
+    },
+    [],
+  );
+
+  const copyText = useCallback(async (text: string): Promise<boolean> => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
+  const persistRecord = useCallback(
+    async (record: StudioSaveRecord) => {
+      const stored = await putStudioSave(record);
+      const pointed = writeBackupPointer(record);
+      const persisted = await requestStudioPersist();
+      const state = await readPersistState();
+      const copy = persistCopyMessage({
+        available: stored || pointed,
+        persisted: persisted ?? state.persisted,
+        usage: state.usage,
+        quota: state.quota,
+      });
+      setStatus(copy.message);
+    },
+    [],
+  );
+
+  const handleSaveAutosave = useCallback(async () => {
+    const record = buildRecord(null, false);
+    if (!record) return;
+    await persistRecord(record);
+  }, [buildRecord, persistRecord]);
+
+  const nextForkLabel = useCallback((existing: readonly StudioSaveRecord[]): string => {
+    const labels = new Set(existing.map((record) => record.label));
+    for (const suffix of ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']) {
+      const candidate = `Draft ${suffix}`;
+      if (!labels.has(candidate)) return candidate;
+    }
+    return `Draft ${existing.length + 1}`;
+  }, []);
+
+  const handleSaveFork = useCallback(async () => {
+    if (!manifest) return;
+    const existing = await listStudioSaves();
+    const label = nextForkLabel(
+      existing.filter((r) => r.slug === manifest.slug && r.rev === manifest.rev),
+    );
+    const record = buildRecord(label, false);
+    if (!record) return;
+    const plan = planForkEvictions(existing, manifest.slug, manifest.rev);
+    if (plan.evict.length > 0 && plan.requiresExportOffer) {
+      setPendingFork({ record, evict: plan.evict, copied: false });
+      return;
+    }
+    if (plan.evict.length > 0) await deleteStudioSaves(plan.evict.map((r) => r.key));
+    await persistRecord(record);
+    await refreshForks(manifest.slug, manifest.rev);
+  }, [manifest, buildRecord, nextForkLabel, persistRecord, refreshForks]);
+
+  const confirmPendingFork = useCallback(async () => {
+    if (!pendingFork || !manifest) return;
+    await deleteStudioSaves(pendingFork.evict.map((r) => r.key));
+    await persistRecord(pendingFork.record);
+    setPendingFork(null);
+    await refreshForks(manifest.slug, manifest.rev);
+  }, [pendingFork, manifest, persistRecord, refreshForks]);
+
+  const copyPendingForkLink = useCallback(async () => {
+    if (!pendingFork) return;
+    const oldest = pendingFork.evict[0];
+    const url = shareUrlForState(
+      new Map(oldest.fills),
+      new Map(oldest.overrides),
+      oldest.rev,
+    );
+    setShareUrl(url);
+    const copied = await copyText(url);
+    setPendingFork((previous) =>
+      previous ? { ...previous, copied: previous.copied || copied } : previous,
+    );
+    setStatus(
+      copied
+        ? `Link for “${oldest.label ?? 'oldest copy'}” copied — save the new copy when ready.`
+        : 'Copy the link shown below, then save the new copy.',
+    );
+  }, [pendingFork, shareUrlForState, copyText]);
+
+  const loadRecord = useCallback(
+    (record: StudioSaveRecord) => {
+      if (!manifest) return;
+      fillsRef.current = new Map(
+        record.fills.filter(([id, ci]) => id >= 1 && id <= manifest.regionCount && ci > 0),
+      );
+      overridesRef.current = new Map(record.overrides);
+      historyRef.current.clear();
+      bumpFills();
+      bumpOverrides();
+      bumpHistory();
+      setStatus(`Opened “${record.label ?? 'your saved draft'}”.`);
+    },
+    [manifest, bumpFills, bumpOverrides, bumpHistory],
+  );
+
+  const togglePin = useCallback(
+    async (record: StudioSaveRecord) => {
+      const updated: StudioSaveRecord = { ...record, pinned: !record.pinned };
+      await persistRecord(updated);
+      if (manifest) await refreshForks(manifest.slug, manifest.rev);
+    },
+    [manifest, persistRecord, refreshForks],
+  );
+
+  const deleteFork = useCallback(
+    async (record: StudioSaveRecord) => {
+      await deleteStudioSaves([record.key]);
+      if (manifest) await refreshForks(manifest.slug, manifest.rev);
+      setStatus(`Deleted “${record.label ?? 'copy'}”.`);
+    },
+    [manifest, refreshForks],
+  );
+
+  const handleShare = useCallback(async () => {
+    if (!manifest) return;
+    const url = shareUrlForState(fillsRef.current, overridesRef.current, manifest.rev);
+    setShareUrl(url);
+    const copied = await copyText(url);
+    setStatus(
+      copied
+        ? 'Link copied. It carries this sheet’s colors only — nothing is uploaded anywhere.'
+        : 'Copy the link shown below to share this exact coloring.',
+    );
+  }, [manifest, shareUrlForState, copyText]);
+
+  const compositeCanvas = useCallback((): HTMLCanvasElement | null => {
+    if (!manifest || !fillCanvasRef.current) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = manifest.width;
+    canvas.height = manifest.height;
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, manifest.width, manifest.height);
+    context.drawImage(fillCanvasRef.current, 0, 0);
+    const outline = outlineImgRef.current;
+    if (outline && outlineReady) context.drawImage(outline, 0, 0, manifest.width, manifest.height);
+    return canvas;
+  }, [manifest, outlineReady]);
+
+  const blankCanvas = useCallback((): HTMLCanvasElement | null => {
+    if (!manifest) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = manifest.width;
+    canvas.height = manifest.height;
+    const context = canvas.getContext('2d');
+    if (!context) return null;
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, manifest.width, manifest.height);
+    const outline = outlineImgRef.current;
+    if (outline && outlineReady) context.drawImage(outline, 0, 0, manifest.width, manifest.height);
+    return canvas;
+  }, [manifest, outlineReady]);
+
+  const handleDownloadPng = useCallback(async () => {
+    if (!manifest || busy) return;
+    const canvas = compositeCanvas();
+    if (!canvas) return;
+    setBusy('png');
+    try {
+      const bytes = await canvasToPngBuffer(canvas);
+      downloadBlob(new Blob([bytes], { type: 'image/png' }), `${manifest.slug}.png`);
+      setStatus('PNG downloaded.');
+    } catch {
+      setStatus('PNG download failed — your coloring on this device is unchanged.');
+    } finally {
+      setBusy(null);
+    }
+  }, [manifest, busy, compositeCanvas]);
+
+  const handleDownloadPdf = useCallback(
+    async (mode: 'blank' | 'colored') => {
+      if (!manifest || busy) return;
+      const canvas = mode === 'blank' ? blankCanvas() : compositeCanvas();
+      if (!canvas) return;
+      setBusy('pdf');
+      try {
+        const pagePng = await canvasToPngBuffer(canvas);
+        const pdf = await exportStudioPdf({
+          widthPx: manifest.width,
+          heightPx: manifest.height,
+          pagePng,
+        });
+        downloadBlob(pdf, `${manifest.slug}${mode === 'blank' ? '-blank' : '-colored'}.pdf`);
+        setStatus(mode === 'blank' ? 'Blank outline PDF downloaded.' : 'Colored PDF downloaded.');
+      } catch {
+        setStatus('PDF export failed — your coloring on this device is unchanged. Try the PNG download instead.');
+      } finally {
+        setBusy(null);
+      }
+    },
+    [manifest, busy, blankCanvas, compositeCanvas],
+  );
+
+  // ------------------------------------------------------------- renders
+
+  if (!hubReady || loadState === 'not-ready') {
+    return (
+      <>
+        <p className="studio-eyebrow">Color Studio</p>
+        <h1 className="studio-title" id="studio-artwork-title">
+          This sheet isn’t ready to color yet
+        </h1>
+        <p className="studio-lead">
+          {hubArtwork
+            ? 'This sheet is still being prepared and checked. It will appear here once it is ready.'
+            : 'This sheet is not on the Color Studio shelf yet. Ready sheets are listed in the hub.'}
+        </p>
+        <p>
+          <Link className="studio-button" to="/studio/color-studio/">
+            Back to Color Studio
+          </Link>{' '}
+          {hubArtwork?.printableSlug ? (
+            <Link
+              className="studio-button studio-button--quiet"
+              to={`/printables/${hubArtwork.printableSlug}/`}
+            >
+              Print this sheet
+            </Link>
+          ) : null}
+        </p>
+      </>
+    );
+  }
+
+  if (loadState === 'loading') {
+    return (
+      <>
+        <p className="studio-eyebrow">Color Studio</p>
+        <h1 className="studio-title" id="studio-artwork-title">
+          {hubArtwork?.title ?? 'Coloring sheet'}
+        </h1>
+        <div className="studio-mat">
+          <div className="studio-sheet-canvas" role="status">
+            Setting the desk…
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  if (loadState === 'failed' || !manifest) {
+    return (
+      <>
+        <p className="studio-eyebrow">Color Studio</p>
+        <h1 className="studio-title" id="studio-artwork-title">
+          {hubArtwork?.title ?? 'Coloring sheet'}
+        </h1>
+        <p className="studio-lead">
+          This sheet couldn’t be loaded for coloring, so nothing was guessed or reassigned.
+          The printable outline is still available.
+        </p>
+        <div className="studio-mat">
+          <img
+            className="studio-sheet-image"
+            src={artworkAssetUrl(slug, 'outline.webp')}
+            alt={`${hubArtwork?.title ?? 'Sheet'} outline`}
+          />
+        </div>
+        <p>
+          <Link className="studio-button" to="/studio/color-studio/">
+            Back to Color Studio
+          </Link>
+        </p>
+      </>
+    );
+  }
+
+  const history = historyRef.current;
+  const regionWarning =
+    manifest.regionCount > 800
+      ? 'This sheet has a lot of tiny regions, so it may feel slower on small devices.'
+      : manifest.regionCount >= 500
+        ? 'This is a detailed sheet with many regions; fills may take a moment on small devices.'
+        : null;
+
+  return (
+    <>
+      <p className="studio-eyebrow">Color Studio</p>
+      <h1 className="studio-title" id="studio-artwork-title">
+        {manifest.title}
+      </h1>
+      <p className="studio-lead">
+        Tap a region to fill it. Press and hold a moment to preview, pinch to zoom, and
+        drag to look around when zoomed in.
+      </p>
+      {regionWarning ? (
+        <p className="studio-notice" role="note">
+          {regionWarning}
+        </p>
+      ) : null}
+      {banner ? (
+        <p className="studio-notice studio-notice--warn" role="status">
+          {banner}
+        </p>
+      ) : null}
+
+      <div className="studio-desk">
+        <div className="studio-toolbar" aria-label="Coloring tools">
+          <div className="studio-tool-row" role="group" aria-label="Tools">
+            <button
+              type="button"
+              className="studio-chip"
+              aria-pressed={tool === 'fill'}
+              onClick={() => setTool('fill')}
+            >
+              Fill
+            </button>
+            <button
+              type="button"
+              className="studio-chip"
+              aria-pressed={tool === 'erase'}
+              onClick={() => setTool('erase')}
+            >
+              Erase
+            </button>
+            <button
+              type="button"
+              className="studio-chip"
+              aria-pressed={tool === 'pick'}
+              onClick={() => setTool('pick')}
+            >
+              Eyedropper
+            </button>
+            <button
+              type="button"
+              className="studio-chip"
+              onClick={handleUndo}
+              disabled={!history.canUndo}
+              aria-label={history.peekUndoLabel() ? `Undo ${history.peekUndoLabel()}` : 'Undo'}
+            >
+              Undo
+            </button>
+            <button
+              type="button"
+              className="studio-chip"
+              onClick={handleRedo}
+              disabled={!history.canRedo}
+            >
+              Redo
+            </button>
+            {manifest.hasSeams ? (
+              <button type="button" className="studio-chip" onClick={fillAllSeams}>
+                {tool === 'erase' ? 'Clear all seams' : 'Fill all seams'}
+              </button>
+            ) : null}
+          </div>
+
+          <div className="studio-tool-row studio-palette" role="group" aria-label="Palette">
+            {FIXED_PALETTE.map((entry) => {
+              const selected =
+                tool === 'fill' && choice.kind === 'palette' && choice.index === entry.index;
+              return (
+                <button
+                  key={entry.index}
+                  type="button"
+                  className={`studio-swatch${selected ? ' is-selected' : ''}`}
+                  style={{ backgroundColor: rgbToCssHex(entry.rgb) }}
+                  aria-label={`${entry.name} (color ${entry.index})`}
+                  aria-pressed={selected}
+                  title={entry.name}
+                  onClick={() => {
+                    setChoice({ kind: 'palette', index: entry.index });
+                    setTool('fill');
+                  }}
+                />
+              );
+            })}
+            <label
+              className="studio-swatch studio-swatch--custom-wrap"
+              title="Custom color"
+              style={{
+                backgroundColor:
+                  choice.kind === 'custom' ? rgbToCssHex(choice.rgb) : 'transparent',
+              }}
+            >
+              <input
+                type="color"
+                className="studio-swatch--custom"
+                value={choice.kind === 'custom' ? rgbToCssHex(choice.rgb) : '#7c5c10'}
+                aria-label="Custom color"
+                onChange={(event) => {
+                  const rgb = cssHexToRgb(event.target.value);
+                  if (rgb !== null) {
+                    setChoice({ kind: 'custom', rgb });
+                    setTool('fill');
+                  }
+                }}
+              />
+            </label>
+          </div>
+
+          {recents.length > 0 ? (
+            <div className="studio-tool-row" role="group" aria-label="Recent colors">
+              <span className="studio-tool-label">Recent</span>
+              {recents.map((key) => {
+                let css: string | null = null;
+                let label = 'Recent color';
+                if (key.startsWith('p')) {
+                  const index = Number.parseInt(key.slice(1), 10);
+                  const entry = paletteEntry(index);
+                  if (entry) {
+                    css = rgbToCssHex(entry.rgb);
+                    label = entry.name;
+                  }
+                } else if (key.startsWith('c')) {
+                  const rgb = Number.parseInt(key.slice(1), 10);
+                  if (Number.isInteger(rgb)) {
+                    css = rgbToCssHex(rgb);
+                    label = 'Custom color';
+                  }
+                }
+                if (!css) return null;
+                const selected =
+                  tool === 'fill' &&
+                  ((choice.kind === 'palette' && key === recentKeyForColorIndex(choice.index)) ||
+                    (choice.kind === 'custom' && key === recentKeyForRgb(choice.rgb)));
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    className={`studio-swatch studio-swatch--recent${selected ? ' is-selected' : ''}`}
+                    style={{ backgroundColor: css }}
+                    aria-label={`Recent: ${label}`}
+                    title={label}
+                    onClick={() => {
+                      if (key.startsWith('p')) {
+                        const index = Number.parseInt(key.slice(1), 10);
+                        if (Number.isInteger(index)) {
+                          setChoice({ kind: 'palette', index });
+                          setTool('fill');
+                        }
+                      } else {
+                        const rgb = Number.parseInt(key.slice(1), 10);
+                        if (Number.isInteger(rgb)) {
+                          setChoice({ kind: 'custom', rgb });
+                          setTool('fill');
+                        }
+                      }
+                    }}
+                  />
+                );
+              })}
+            </div>
+          ) : null}
+
+          <div className="studio-tool-row" role="group" aria-label="View and sheet actions">
+            <button type="button" className="studio-chip" onClick={() => zoomBy(1.25)} aria-label="Zoom in">
+              Zoom in
+            </button>
+            <button type="button" className="studio-chip" onClick={() => zoomBy(0.8)} aria-label="Zoom out">
+              Zoom out
+            </button>
+            <button
+              type="button"
+              className="studio-chip"
+              onClick={() => setView({ scale: 1, tx: 0, ty: 0 })}
+            >
+              Fit sheet
+            </button>
+            {confirmReset ? (
+              <>
+                <span className="studio-tool-label">Clear all colors?</span>
+                <button type="button" className="studio-chip studio-chip--danger" onClick={resetSheet}>
+                  Yes, clear
+                </button>
+                <button
+                  type="button"
+                  className="studio-chip"
+                  onClick={() => setConfirmReset(false)}
+                >
+                  Keep colors
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="studio-chip"
+                onClick={() => setConfirmReset(true)}
+              >
+                Reset sheet
+              </button>
+            )}
+          </div>
+        </div>
+
+        <div className="studio-mat studio-stage-mat">
+          <div
+            ref={viewportRef}
+            className="studio-stage-viewport"
+            style={{ touchAction: 'none' }}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerCancel}
+            onContextMenu={(event) => event.preventDefault()}
+          >
+            <div
+              className="studio-stage-scaler"
+              style={{
+                transform: `translate(${view.tx}px, ${view.ty}px) scale(${view.scale})`,
+              }}
+            >
+              <div
+                ref={stageRef}
+                className="studio-stage"
+                style={{ aspectRatio: `${manifest.width} / ${manifest.height}` }}
+                role="application"
+                aria-label={`${manifest.title} coloring area`}
+                aria-describedby="studio-stage-hint"
+              >
+                <canvas ref={fillCanvasRef} className="studio-stage__fill" />
+                <img
+                  ref={outlineImgRef}
+                  className="studio-stage__outline"
+                  src={outlineUrl(slug)}
+                  alt=""
+                  draggable={false}
+                  onLoad={() => setOutlineReady(true)}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <p id="studio-stage-hint" className="studio-stage-hint">
+          {tool === 'pick'
+            ? 'Eyedropper: tap a filled region to pick up its color.'
+            : tool === 'erase'
+              ? 'Erase: tap a region to return it to unfilled.'
+              : 'Tap a region to fill it with the selected color.'}{' '}
+          {manifest.regionCount} regions{manifest.hasSeams ? ' · seam shortcut available' : ''}.
+        </p>
+      </div>
+
+      <div className="studio-actions" aria-label="Save and export">
+        <button type="button" className="studio-button" onClick={handleSaveAutosave}>
+          Save on this device
+        </button>
+        <button type="button" className="studio-button studio-button--quiet" onClick={handleSaveFork}>
+          Save a copy
+        </button>
+        <button type="button" className="studio-button studio-button--quiet" onClick={handleShare}>
+          Copy share link
+        </button>
+        <button
+          type="button"
+          className="studio-button studio-button--quiet"
+          onClick={handleDownloadPng}
+          disabled={busy !== null}
+        >
+          {busy === 'png' ? 'Preparing PNG…' : 'Download PNG'}
+        </button>
+        <button
+          type="button"
+          className="studio-button studio-button--quiet"
+          onClick={() => handleDownloadPdf('blank')}
+          disabled={busy !== null}
+        >
+          {busy === 'pdf' ? 'Preparing PDF…' : 'Blank outline PDF'}
+        </button>
+        <button
+          type="button"
+          className="studio-button studio-button--quiet"
+          onClick={() => handleDownloadPdf('colored')}
+          disabled={busy !== null}
+        >
+          Colored PDF
+        </button>
+      </div>
+
+      {pendingFork ? (
+        <section className="studio-empty studio-fork-offer" aria-labelledby="fork-offer-title">
+          <h2 className="studio-card__title" id="fork-offer-title">
+            Your copies shelf is full
+          </h2>
+          <p className="studio-body-copy">
+            Saving a new copy means removing “{pendingFork.evict[0]?.label ?? 'the oldest copy'}”
+            (this device keeps up to 4 copies per sheet). Copy its share link first so it
+            is not lost, then save the new copy.
+          </p>
+          <p>
+            <button type="button" className="studio-button" onClick={copyPendingForkLink}>
+              Copy link for “{pendingFork.evict[0]?.label ?? 'oldest copy'}”
+            </button>{' '}
+            <button
+              type="button"
+              className="studio-button studio-button--quiet"
+              disabled={!pendingFork.copied}
+              onClick={confirmPendingFork}
+            >
+              I’ve copied it — save the new copy
+            </button>{' '}
+            <button
+              type="button"
+              className="studio-button studio-button--quiet"
+              onClick={() => setPendingFork(null)}
+            >
+              Cancel
+            </button>
+          </p>
+        </section>
+      ) : null}
+
+      {shareUrl ? (
+        <p className="studio-share-row">
+          <label className="studio-tool-label" htmlFor="studio-share-url">
+            Share link
+          </label>{' '}
+          <input
+            id="studio-share-url"
+            className="studio-share-input"
+            type="text"
+            readOnly
+            value={shareUrl}
+            onFocus={(event) => event.currentTarget.select()}
+          />
+        </p>
+      ) : null}
+
+      <p className="studio-status" role="status" aria-live="polite">
+        {status ?? 'Colors save on this device only — nothing is uploaded.'}
+      </p>
+
+      {forks.length > 0 ? (
+        <section aria-labelledby="studio-forks-title">
+          <h2 className="studio-section-title" id="studio-forks-title">
+            Your copies of this sheet
+          </h2>
+          <ul className="studio-fork-list">
+            {forks.map((record) => (
+              <li key={record.key} className="studio-fork">
+                <span>
+                  <strong>{record.label ?? 'Copy'}</strong>{' '}
+                  <span className="studio-continue__meta">
+                    {new Date(record.updatedAt).toLocaleDateString()}
+                    {record.pinned ? ' · pinned' : ''}
+                  </span>
+                </span>
+                <span className="studio-fork__actions">
+                  <button type="button" className="studio-chip" onClick={() => loadRecord(record)}>
+                    Open
+                  </button>
+                  <button type="button" className="studio-chip" onClick={() => togglePin(record)}>
+                    {record.pinned ? 'Unpin' : 'Pin'}
+                  </button>
+                  <button type="button" className="studio-chip" onClick={() => deleteFork(record)}>
+                    Delete
+                  </button>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <p>
+        <Link className="studio-button studio-button--quiet" to="/studio/color-studio/">
+          Back to Color Studio
+        </Link>
+      </p>
+    </>
+  );
+}

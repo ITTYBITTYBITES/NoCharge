@@ -1,0 +1,24 @@
+{
+  "slug": "mandala-garden",
+  "rev": 1,
+  "webReady": true,
+  "printOnly": false,
+  "regionCount": 173,
+  "seamCount": 2,
+  "speckCount": 69,
+  "speckPx": 77,
+  "speckFraction": 1.6e-05,
+  "gapPassesUsed": 0,
+  "thresholdMode": "otsu",
+  "diagnostics": {
+    "illumination_range": 0.0,
+    "otsu_level": 0,
+    "otsu_ink_coverage": 0.0742,
+    "escalated": false
+  },
+  "expectedRegions": 173,
+  "expectedSeams": 2,
+  "reasons": [],
+  "width": 2200,
+  "height": 2200
+}
