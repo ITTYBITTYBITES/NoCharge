@@ -193,6 +193,28 @@ const drift = await readFile(path.join(root, 'docs/studio/drift-log.md'), 'utf8'
 assert.ok((drift.match(/^\| 2026-/gmu) ?? []).length >= 3, 'drift-log records bootstrap + scaffold amendments');
 assert.ok(drift.includes('contract defaults') && drift.includes('PR #1 scaffold (shell)'), 'drift-log names the scaffold batches');
 
+// Polish-pass guards (2026-12-26): silent saves, no archive downloads,
+// viewport-locked desk, Studio-scoped theme, Printable PDF naming.
+for (const [file, source] of studioSources) {
+  assert.ok(!/storage\.persist\(/u.test(source), `${rel(file)} must not request a storage-persistence upgrade`);
+  assert.ok(!/\.zip\b/iu.test(source), `${rel(file)} must not reference archive downloads`);
+}
+assert.ok(studioCss.includes('100dvh'), 'studio.css locks the desk to the dynamic viewport height');
+assert.ok(studioCss.includes('[data-st-theme="dark"]'), 'studio.css scopes dark tokens under the Studio shell attribute');
+assert.ok(studioCss.includes('--st-surface:'), 'studio.css defines the UI surface token (sheet stays --st-sheet white)');
+const themeSource = studioSources.get(path.join(studioDir, 'studioTheme.tsx')) ?? '';
+assert.ok(themeSource.includes('nocharge.studio.theme'), 'Studio theme persists under its scoped localStorage key');
+const layoutSource = studioSources.get(path.join(studioDir, 'StudioLayout.tsx')) ?? '';
+assert.ok(layoutSource.includes('data-st-theme={theme}'), 'shell stamps the Studio-scoped theme attribute');
+const workspaceSource = studioSources.get(path.join(studioDir, 'routes', 'ArtworkWorkspace.tsx')) ?? '';
+assert.ok(workspaceSource.includes('Printable PDF'), 'blank export is labelled Printable PDF');
+assert.ok(workspaceSource.includes('-printable.pdf'), 'printable export filename uses the -printable suffix');
+assert.ok(!workspaceSource.includes('Blank outline PDF'), 'old blank-PDF label is gone');
+assert.ok(!workspaceSource.includes('Colored PDF'), 'colored PDF export was dropped in favor of PNG');
+assert.ok(workspaceSource.includes('ResizeObserver'), 'workspace auto-fits via ResizeObserver');
+const codecSource = studioSources.get(path.join(studioDir, 'engine', 'codec.ts')) ?? '';
+assert.ok(codecSource.includes("'#c='"), 'compact share marker #c= exists alongside legacy #s=');
+
 console.log(`Studio source isolation checks passed for ${studioFiles.length} files (CSS scope, ad boundary, registration seams, Continue probe, source links, locked docs).`);
 
 if (sourceOnly) {

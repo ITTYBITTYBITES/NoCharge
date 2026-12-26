@@ -124,9 +124,11 @@ There is no SVG polygon layer, no path data in `regions.json`, and no
 second geometry path for any device class. Touch and mouse use the same
 lookup.
 
-## 4. `#s=` share codec (versioned RLE / base64url)
+## 4. Share codec (versioned RLE / base64url): `#c=` compact default, `#s=` v1 legacy
 
-Saved/shared color state travels in the URL hash: `#s=<payload>`.
+Saved/shared color state travels in the URL hash. Current links use the
+compact `#c=` marker (v2); `#s=` v1 links remain decodable forever
+(read-only backwards compatibility).
 
 ### 4.1 Format
 
@@ -151,7 +153,12 @@ stream  := plain: (regionIdDelta varint, colorIndex varint)*
   RLE-run entries, branching on flags bit 1. Within a run, region ids are
   consecutive (`first, first+1, …, first+runLength-1`); runs and pairs
   interleave only via the flags-selected form for the whole stream.
-- **Encoder (locked default):** emits **RLE runs over the fixed palette**.
+- **Encoder (locked default, amended by the polish pass):** emits the
+  compact **v2 `#c=`** payload above (used-palette table + shortest of
+  RLE / dense / sparse slot streams). The v1 RLE encoder is retained
+  only as a legacy writer for fixtures/tests; **decoders must keep
+  accepting v1 indefinitely**. (Supersedes the original "emits RLE
+  runs" wording for new links; the v1 format itself is unchanged.)
   A custom/eyedropper color outside the fixed palette is carried as an
   explicit **palette override** (flags bit 0) — `count` then
   `(colorIndex, 0xRRGGBB)` pairs merged over the fixed palette, overrides
@@ -163,6 +170,35 @@ stream  := plain: (regionIdDelta varint, colorIndex varint)*
   version; unknown versions must degrade to "link too new for this
   version" copy, never garbage fills.
 
+### 4.1.1 Compact `#c=` format (v2, current encoder default)
+
+```
+#c=v2.<base64url(payload)>
+payload := version(1 byte = 0x02) rev(varint) mode(varint)
+           usedCount(varint) usedTable stream
+mode    := 0 = RLE runs (delta, slot, runLength)*
+           1 = dense (maxId varint, then one slot varint per region id
+               1..maxId; slot == usedCount means unfilled)
+           2 = sparse pairs (delta, slot)*
+usedTable := per used colorIndex, ascending: code(varint) — 0 means a
+             custom color whose rgb varint follows; otherwise the code
+             is the fixed-palette colorIndex itself
+```
+
+- The used-palette table lists **only colors actually used** in the
+  fills; streams carry 0-based slots into it. The encoder emits
+  whichever of the three stream modes is shortest for the sheet, so
+  dense, sparse, and run-heavy colorings all stay short enough for
+  text messages.
+- Custom colors (table code 0) decode onto fresh override indices
+  above the fixed palette (`PALETTE_SIZE + 1 + ordinal`), so resolved
+  colors are identical to the source state; `paletteOverrides`
+  semantics from §4.1 are unchanged, just table-driven.
+- Decoder accepts v2 (all three modes) **and** v1 plain/RLE; an
+  out-of-range slot, unknown mode, or truncated payload is
+  `malformed`, never garbage fills. `0 = unfilled` remains reserved
+  and is never emitted in either format.
+
 ### 4.2 Validity rules
 
 - The payload's `rev` must match the opened sheet's `rev`. A rev mismatch
@@ -172,7 +208,7 @@ stream  := plain: (regionIdDelta varint, colorIndex varint)*
 - Every decoded region id must exist in the sheet's `regions[]`; unknown
   ids are dropped with the link treated as partially invalid (honest copy,
   not a crash).
-- `#s=` is user data in a URL: it is never sent to a server (hash fragment),
+- `#c=`/`#s=` is user data in a URL: it is never sent to a server (hash fragment),
   never logged by analytics, and never written into PDFs except as the
   user's own fills.
 
@@ -192,7 +228,7 @@ stream  := plain: (regionIdDelta varint, colorIndex varint)*
   per `(slug, rev)`** — 1 autosave (the primary draft, overwritten in
   place) plus up to **4 user-named forks** (e.g. Draft A/B). Creating a
   fork beyond the cap first evicts the least-recently-updated unpinned
-  fork, and the workspace must offer that fork's `#s=` export link before
+  fork, and the workspace must offer that fork's `#c=` export link before
   eviction completes — `#s=` is the durable backup path, local records
   are a convenience cache. Autosave overwrites never count as growth
   toward the cap.
@@ -201,7 +237,7 @@ stream  := plain: (regionIdDelta varint, colorIndex varint)*
   least-recently-updated first (orphaned-rev autosaves before current-rev
   forks). User-named (“pinned”) forks are exempt from pressure eviction;
   the per-sheet cap above still applies to pinned forks and requires the
-  same `#s=` export offer before removing one. Eviction changes honesty
+  same `#c=` export offer before removing one. Eviction changes honesty
   copy (§5.3); it never happens silently mid-edit.
 - The hub `Continue` strip reads only a save index (slug/rev/updatedAt) —
   it must not load fills to decide visibility (architecture.md §4).
@@ -209,29 +245,31 @@ stream  := plain: (regionIdDelta varint, colorIndex varint)*
 ### 5.2 Fallback — `localStorage` backup pointer
 
 - A single pointer record (`nc-studio:backup-pointer:v1`) stores save
-  **metadata + the `#s=` payload** for the most recent (slug, rev) save —
+  **metadata + the compact `#c=` payload** for the most recent (slug, rev) save —
   enough to restore that one save if IndexedDB is unavailable (private
   mode, quota, old browser).
 - The pointer is a fallback, not a second database: it holds one save,
   clearly subordinate to IndexedDB when both exist. IndexedDB wins on
   conflict; the pointer is refreshed on every successful IndexedDB write.
 - If neither store is writable, the workspace still works in-memory and
-  says so (§5.3). `#s=` export remains the portable backup.
+  says so (§5.3). `#c=` export remains the portable backup.
 
-### 5.3 Honesty rules for `navigator.storage.persist()`
+### 5.3 Honesty rules for storage (silent saves)
 
 - **Never** claim a save is permanent, backed up, or synced. There is no
   account and no server copy — ever.
-- Copy tiers, driven by real signals only:
+- **Silent saves (polish-pass amendment):** Studio **never requests a
+  storage-persistence upgrade** from save/fork/copy actions — no
+  permission prompt may interrupt saving. IndexedDB + the
+  `localStorage` backup pointer are written directly and quietly.
+- Copy tiers, driven by real signals only (read-only probes; state
+  reads never prompt):
   - `navigator.storage.persisted() === true` → "Saved on this device."
   - Persist not granted (default) → "Saved on this device. Your browser
     may clear it if storage is low — download a PDF or copy the link to
     keep it safe."
   - `navigator.storage.estimate()` under pressure → proactive warning
     copy before eviction risk, not after data loss.
-- `navigator.storage.persist()` may be *requested* only adjacent to an
-  explicit user save action, and denial must change copy, never block
-  saving. The request result is never presented as a guarantee.
 - Storage failures surface as honest inline copy. Silent catch-and-claim-
   success is a contract violation.
 
@@ -252,6 +290,11 @@ stream  := plain: (regionIdDelta varint, colorIndex varint)*
     full-resolution copy of the sheet resident.
 - PDFs contain **only** the sheet (line art + fills on white). No Studio
   chrome, no watermarks, no ads (monetization-and-compliance.md §3).
+- Export naming (polish pass): colored art downloads as **PNG**
+  (`{slug}.png`); the blank-outline PDF is labelled **Printable PDF**
+  (`{slug}-printable.pdf`). The former colored-PDF export was dropped
+  as redundant with PNG. No archive (`.zip`) download exists in any
+  Studio export path — guarded by `studio-isolation-test.mjs`.
 - Export failure (OOM, worker crash) degrades to honest copy + a
   `print-only` sheet remains printable via its `/printables/` counterpart.
 
@@ -261,14 +304,15 @@ Locked 2026-12-26 (see [`drift-log.md`](./drift-log.md) bootstrap-resolution
 row); changing any locked default is a contract amendment, not an
 implementation detail:
 
-1. **§4 codec** — decoder accepts plain + RLE; encoder defaults to RLE
-   over a fixed `colorIndex` palette, `0 = unfilled`, optional explicit
-   palette overrides for out-of-palette colors.
+1. **§4 codec** — decoder accepts v1 plain + RLE **and** the compact
+   v2 `#c=` table/stream modes; encoder defaults to compact v2 (v1
+   writing is legacy-only), `0 = unfilled`, optional explicit palette
+   overrides for out-of-palette colors.
 2. **§3 region counts** — 24-bit RGB is headroom only; soft QA warning
    ~500 regions, stronger >800, for mobile/Chromebook hit-map and undo.
 3. **§5 retention** — ≤5 auto-managed records per `(slug, rev)` (1
    autosave + ≤4 forks), LRU eviction for unpinned records under
-   pressure, `#s=` export link offered before any cap eviction.
+   pressure, `#c=` export link offered before any cap eviction.
 4. **§2 `printableSlug`** — 0..1 per Studio sheet in v1.
 
 Remaining deferrals (not open assumptions — owned, scheduled work):

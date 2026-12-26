@@ -139,6 +139,70 @@ function fillsToObject(map) {
   assert.equal(codec.extractShareToken('#nothing'), null);
 }
 
+{
+  // Compact #c= (v2): used-palette table + adaptive slot streams.
+  const runs = new Map();
+  for (let i = 1; i <= 40; i += 1) runs.set(i, 5);
+  runs.set(60, 9);
+  const sparse = new Map([[1, 5], [500, 9], [900, 5]]);
+  const denseFills = new Map();
+  for (let i = 1; i <= 75; i += 1) denseFills.set(i, (i % 9) + 1);
+  for (const fills of [runs, sparse, denseFills]) {
+    const state = { rev: 2, fills, overrides: new Map() };
+    const token = codec.encodeCompactShareToken(state);
+    assert.ok(token.startsWith('v2.'), 'compact token carries the v2 prefix');
+    const decoded = codec.decodeShareToken(token);
+    assert.equal(decoded.status, 'ok');
+    assert.deepEqual(fillsToObject(decoded.state.fills), fillsToObject(fills));
+  }
+  // Dense sheets shrink substantially vs the v1 RLE token.
+  const denseState = { rev: 2, fills: denseFills, overrides: new Map() };
+  assert.ok(
+    codec.encodeCompactShareToken(denseState).length <
+      codec.encodeShareToken(denseState).length,
+    'compact token is shorter than v1 for a dense sheet',
+  );
+  // Custom colors travel as code-0 table entries and resolve identically.
+  const customState = {
+    rev: 1,
+    fills: new Map([[10, 29], [11, 3]]),
+    overrides: new Map([[29, 0x123456]]),
+  };
+  const customDecoded = codec.decodeShareToken(codec.encodeCompactShareToken(customState));
+  assert.equal(customDecoded.status, 'ok');
+  assert.equal(
+    palette.resolveColorCss(customDecoded.state.fills.get(10), customDecoded.state.overrides),
+    '#123456',
+  );
+  assert.equal(
+    palette.resolveColorCss(customDecoded.state.fills.get(11), customDecoded.state.overrides),
+    palette.resolveColorCss(3, new Map()),
+  );
+  // Unknown ids beyond the sheet are counted under #c= too.
+  const withUnknown = codec.decodeShareToken(
+    codec.encodeCompactShareToken({ rev: 1, fills: new Map([[2, 4], [999, 4]]), overrides: new Map() }),
+    16,
+  );
+  assert.equal(withUnknown.status, 'ok');
+  assert.equal(withUnknown.droppedUnknownIds, 1);
+  // Out-of-range slot and unknown stream mode are malformed, never garbage.
+  const badSlot = `v2.${Buffer.from([0x02, 1, 2, 1, 5, 1, 9]).toString('base64url')}`;
+  assert.equal(codec.decodeShareToken(badSlot).status, 'malformed');
+  const badMode = `v2.${Buffer.from([0x02, 1, 7, 0]).toString('base64url')}`;
+  assert.equal(codec.decodeShareToken(badMode).status, 'malformed');
+  assert.equal(codec.decodeShareToken('v3.AAAA').status, 'too-new');
+  // Hash helpers: v2 builds #c=, v1 keeps #s=, extraction prefers #c=.
+  const compactToken = codec.encodeCompactShareToken({ rev: 2, fills: new Map([[3, 7]]), overrides: new Map() });
+  assert.ok(codec.buildShareHash(compactToken).startsWith('#c=v2.'));
+  assert.equal(codec.extractShareToken(`#c=${compactToken}`), compactToken);
+  const legacyToken = codec.encodeShareToken({ rev: 2, fills: new Map([[3, 7]]), overrides: new Map() });
+  assert.equal(
+    codec.extractShareToken(`#s=${legacyToken}#c=${compactToken}`),
+    compactToken,
+    'compact marker wins when both are present',
+  );
+}
+
 // ---------------------------------------------------------------- history
 
 {

@@ -1,13 +1,15 @@
 import { Link } from 'react-router';
 import { StudioContinueStrip } from '../ContinueStrip';
+import { artworkAssetUrl } from '../data/artworkManifest';
 import {
   STUDIO_ARTWORKS,
   STUDIO_WEBREADY_COUNT,
 } from '../data/studioHubIndex';
 
-/** `/studio/` landing stub (docs/studio/architecture.md §1). */
+/** `/studio/` landing page (docs/studio/architecture.md §1). */
 export function StudioHome() {
-  const colorableCount = STUDIO_ARTWORKS.filter((artwork) => artwork.webReady).length;
+  const ready = STUDIO_ARTWORKS.filter((artwork) => artwork.webReady);
+  const colorableCount = ready.length;
   return (
     <>
       <p className="studio-eyebrow">NoCharge Studio</p>
@@ -20,6 +22,27 @@ export function StudioHome() {
         your work stays on your device.
       </p>
       <StudioContinueStrip />
+      {ready.length > 0 ? (
+        <ul className="studio-preview-strip" aria-label="Sheets ready to color">
+          {ready.map((artwork) => (
+            <li key={artwork.slug}>
+              <Link
+                className="studio-preview-card"
+                to={`/studio/color-studio/art/${artwork.slug}/`}
+                aria-label={`${artwork.title}: color this sheet`}
+              >
+                <img
+                  src={artworkAssetUrl(artwork.slug, 'outline.webp')}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="studio-preview-card__label">{artwork.title}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <p>
         <Link className="studio-button" to="/studio/color-studio/">
           Open Color Studio
