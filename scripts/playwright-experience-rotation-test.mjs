@@ -17,6 +17,17 @@ const origin = `http://localhost:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
 await mkdir('.nocharge-review/rotation', { recursive: true });
 const errors = [];
+async function waitForStageViewport(page, viewport) {
+  await page.waitForFunction(({ width, height }) => {
+    const stage = document.querySelector('.experience-stage');
+    const bounds = stage?.getBoundingClientRect();
+    return window.innerWidth === width
+      && window.innerHeight === height
+      && bounds != null
+      && Math.abs(bounds.width - width) < 2
+      && Math.abs(bounds.height - visualViewport.height) < 2;
+  }, viewport);
+}
 try {
   for (const reducedMotion of ['reduce', 'no-preference']) for (const width of [320, 390]) {
     const portrait = { width, height: width === 320 ? 700 : 844 }, landscape = { width: portrait.height, height: width };
@@ -114,9 +125,10 @@ try {
         await stage.locator('#btnHeroAction').click();
         const ids = () => stage.locator('.game-card').evaluateAll(nodes => nodes.map(el => el.dataset.id).sort());
         const before = await ids(); assert.ok(before.length > 0);
-        await page.setViewportSize(landscape); await page.waitForTimeout(250);
+        await page.setViewportSize(landscape); await waitForStageViewport(page, landscape);
         assert.deepEqual(await ids(), before, 'rotation preserves solitaire deal');
-        await page.setViewportSize(portrait); await page.waitForTimeout(250); assert.deepEqual(await ids(), before);
+        await page.setViewportSize(portrait); await waitForStageViewport(page, portrait);
+        assert.deepEqual(await ids(), before);
       }
       await openStageMenu(stage);
       const native = stage.getByRole('button', { name: 'Enter full screen', exact: true });

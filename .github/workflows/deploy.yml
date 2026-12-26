@@ -88,6 +88,16 @@ jobs:
         with:
           path: dist
 
+      - name: Save prepare diagnostics
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepare-diagnostics
+          path: .nocharge-review
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
+
   smoke:
     needs: prepare
     if: needs.prepare.outputs.mode != 'deploy'
@@ -114,6 +124,16 @@ jobs:
         run: node scripts/run-verification.mjs
         env:
           CI_VERIFY_GROUP: smoke
+
+      - name: Save smoke diagnostics
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-diagnostics
+          path: .nocharge-review
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
 
   browser:
     needs: prepare
@@ -164,8 +184,9 @@ jobs:
       matrix:
         shard: [1, 2, 3, 4, 5, 6]
     runs-on: ubuntu-latest
-    # The full route/palette matrix can exceed an hour on the heaviest shard.
-    timeout-minutes: 90
+    # Keep the job alive long enough for the verification runner's 2-hour
+    # watchdog to report its timeout and let the diagnostics upload run.
+    timeout-minutes: 130
     steps:
       - uses: actions/checkout@v5
 
