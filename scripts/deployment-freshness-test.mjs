@@ -26,7 +26,7 @@ console.log('PASS deployment freshness contracts: early inline guard, prerender,
 const { mkdtemp, mkdir, writeFile, rm } = await import('node:fs/promises');
 const { tmpdir } = await import('node:os');
 const { join } = await import('node:path');
-const { copyHashedAssets } = await import('./retain-release-assets.mjs');
+const { copyHashedAssets, isSuccessfulMainDeployment } = await import('./retain-release-assets.mjs');
 const temp = await mkdtemp(join(tmpdir(), 'nocharge-retention-'));
 try {
   await mkdir(join(temp, 'old'));
@@ -41,3 +41,13 @@ try {
   await assert.rejects(readFile(join(temp, 'new', 'index.html')));
 } finally { await rm(temp, { recursive: true, force: true }); }
 console.log('PASS previous-release asset copy: hashed files only, no HTML, current files win.');
+
+const successfulDeploy = [{ name: 'deploy', conclusion: 'success' }];
+assert.equal(isSuccessfulMainDeployment({ headBranch: 'main', conclusion: 'success', event: 'push' }, successfulDeploy), true);
+assert.equal(isSuccessfulMainDeployment({ headBranch: 'main', conclusion: 'success', event: 'workflow_dispatch' }, successfulDeploy), true);
+assert.equal(isSuccessfulMainDeployment({ headBranch: 'main', conclusion: 'success', event: 'schedule' }, successfulDeploy), false);
+assert.equal(isSuccessfulMainDeployment({ headBranch: 'main', conclusion: 'success', event: 'workflow_dispatch' }, []), false, 'fast manual runs have no successful deploy job');
+assert.equal(isSuccessfulMainDeployment({ headBranch: 'feature', conclusion: 'success', event: 'push' }, successfulDeploy), false);
+assert.equal(isSuccessfulMainDeployment({ headBranch: 'main', conclusion: 'failure', event: 'push' }, successfulDeploy), false);
+assert.equal(isSuccessfulMainDeployment({ headBranch: 'main', conclusion: 'success', event: 'push' }, [{ name: 'deploy', conclusion: 'skipped' }]), false);
+console.log('PASS previous-release selection: successful deploy job on a successful main push/full manual run only.');

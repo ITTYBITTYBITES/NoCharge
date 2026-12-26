@@ -28,7 +28,7 @@ The build/static checks run once; their exact `dist` output is shared with indep
 
 Local full command: `npm run test:release` or the unchanged `npm test`.
 
-A weekly scheduled main-branch run also performs full coverage without deploying. Manual workflow dispatch offers `fast` or `full` (default full); a fast manual run never deploys. Manual full deployment is restricted to main after the complete gate. Main pushes keep the existing production-build/non-browser-check deployment path.
+A weekly scheduled main-branch run performs full coverage without deploying. Main pushes now run full coverage, and deploy only after smoke, browser, seasonal and edge checks all succeed. Manual workflow dispatch offers `fast` or `full` (default full); fast runs only smoke and never deploy, while full deployment is restricted to main after the complete gate. Pull requests retain draft-fast and ready-full behavior.
 
 ## Guardrails and observability
 

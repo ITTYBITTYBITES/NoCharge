@@ -33,9 +33,9 @@ export const verificationGroups = {
   smoke: ['node scripts/playwright-release-smoke-test.mjs', 'npm run test:immersive-browser'],
 };
 
-/** Drafts get fast feedback; ready PRs and explicit full runs retain release coverage. */
+/** Drafts and manual fast runs get feedback; all other events use full coverage. */
 export function verificationMode(eventName, event = {}) {
   if (eventName === 'pull_request') return event.pull_request?.draft === true ? 'fast' : 'full';
   if (eventName === 'workflow_dispatch') return event.inputs?.verification === 'fast' ? 'fast' : 'full';
-  return eventName === 'push' ? 'deploy' : 'full';
+  return 'full';
 }
