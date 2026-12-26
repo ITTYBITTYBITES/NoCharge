@@ -21,7 +21,22 @@ const original = [
   'npm run test:footer-social-browser',
 ];
 const full = Object.entries(verificationGroups).filter(([name]) => name !== 'smoke').flatMap(([, commands]) => commands);
-assert.deepEqual(full.flatMap(command => expand(command)).sort(), original.flatMap(command => expand(command)).sort(), 'parallel groups retain every original release check including nested browser suites');
+const movedToSmoke = [
+  'node scripts/playwright-experience-banner-rotation-test.mjs',
+  'node scripts/playwright-experience-immersive-test.mjs',
+  'node scripts/playwright-experience-rotation-test.mjs',
+  'node scripts/playwright-shattered-foil-autocomplete-test.mjs',
+];
+assert.deepEqual(
+  full.flatMap(command => expand(command)).sort(),
+  original.flatMap(command => expand(command)).filter(command => !movedToSmoke.includes(command)).sort(),
+  'parallel full groups retain all release checks except immersive checks moved to smoke',
+);
+assert.ok(verificationGroups.smoke.includes('npm run test:immersive-browser'), 'immersive browser coverage remains in smoke');
+assert.ok(!verificationGroups.core.includes('npm run test:immersive-browser'), 'immersive browser suite is not duplicated in core');
+assert.deepEqual(verificationGroups.smoke.flatMap(command => expand(command)).filter(command => movedToSmoke.includes(command)).sort(), movedToSmoke, 'smoke runs the complete immersive suite');
+assert.match((await readFile('.github/workflows/deploy.yml', 'utf8')), /  smoke:\n    needs: prepare\n    if: needs\.prepare\.outputs\.mode != 'deploy'/u, 'fast and full verification modes run smoke');
+assert.match((await readFile('.github/workflows/deploy.yml', 'utf8')), /  browser:\n    needs: prepare\n    if: needs\.prepare\.outputs\.mode == 'full'/u, 'full verification runs core separately from smoke');
 assert.equal(verificationMode('pull_request', { pull_request: { draft: true } }), 'fast');
 assert.equal(verificationMode('pull_request', { pull_request: { draft: false } }), 'full');
 assert.equal(verificationMode('pull_request', {}), 'full', 'missing metadata fails toward full coverage');

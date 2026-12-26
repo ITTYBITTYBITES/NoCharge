@@ -6,9 +6,36 @@ import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 // Shattered Foil folds its control strip into a corner menu in a short landscape
 // immersive viewport; open that menu before using the strip's controls. A no-op
 // wherever the trigger is not rendered (every other Experience, portrait, desktop).
-async function openStageMenu(stage) {
+async function openStageMenu(stage, { required = false } = {}) {
+  const slug = await stage.getAttribute('data-experience-stage');
+  await stage.page().waitForFunction(slug => {
+    return document.querySelector(`[data-experience-stage="${slug}"]`)?.getAttribute('data-immersive') === 'on';
+  }, slug);
+  const corner = stage.locator('[data-immersive-chrome="corner-menu"]');
+  if (required && await corner.count()) {
+    await corner.waitFor({ state: 'attached' });
+  }
   const trigger = stage.getByRole('button', { name: 'Menu', exact: true });
-  if (await trigger.count() && await trigger.isVisible() && (await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
+  if (await trigger.count() && await trigger.isVisible()) {
+    await trigger.waitFor({ state: 'visible' });
+    if ((await trigger.getAttribute('aria-expanded')) !== 'true') await trigger.click();
+    await stage.page().waitForFunction(slug => {
+      const host = document.querySelector(`[data-experience-stage="${slug}"]`);
+      const menu = host?.querySelector('.experience-stage__menu-trigger');
+      return host?.getAttribute('data-immersive-chrome') !== 'corner-menu'
+        || menu?.getAttribute('aria-expanded') === 'true';
+    }, slug);
+  }
+}
+async function leaveStage(stage, { cornerMenu = false } = {}) {
+  await openStageMenu(stage, { required: cornerMenu });
+  const back = stage.getByRole('button', { name: 'Back', exact: true });
+  await back.waitFor({ state: 'visible' });
+  await back.click();
+  const slug = await stage.getAttribute('data-experience-stage');
+  await stage.page().waitForFunction(slug => {
+    return document.querySelector(`[data-experience-stage="${slug}"]`)?.getAttribute('data-immersive') === 'off';
+  }, slug);
 }
 const server = await preview({ logLevel: 'error', preview: { host: '0.0.0.0', port: 0 } });
 const origin = `http://localhost:${server.httpServer.address().port}`;
@@ -194,17 +221,14 @@ try {
       await openStageMenu(stage);
       await stage.getByRole('button', { name: 'Exit full screen', exact: true }).click();
     }
-    await openStageMenu(stage);
-    await stage.getByRole('button', { name: 'Back', exact: true }).click();
-    await page.waitForFunction(() => document.querySelector('.experience-stage')?.getAttribute('data-immersive') === 'off');
+    await leaveStage(stage, { cornerMenu: slug === 'shattered-foil' });
     assert.equal(await surface.isVisible(), slug === 'shattered-foil', 'Back returns Shattered Foil to its inert menu preview');
     assert.equal(await surface.evaluate(el => el.inert), true, 'Back always hides play controls from input');
     await stage.getByRole('button', { name: 'Play', exact: true }).click();
     await page.waitForFunction(() => document.querySelector('.experience-stage')?.getAttribute('data-immersive') === 'on');
     assert.equal(await surface.isVisible(), true, 'Play reopens session');
     assert.ok(await stage.locator('.experience-stage__surface').evaluate(el => el.firstElementChild === window.__sessionSurface), 'Back and Play preserve mounted session');
-    await openStageMenu(stage);
-    await stage.getByRole('button', { name: 'Back', exact: true }).click();
+    await leaveStage(stage, { cornerMenu: slug === 'shattered-foil' });
   }
   await context.close();
   console.log('PASS Experiences: 320x50 banner rotation for Yearglass and Barn Road, Shattered Foil\'s hidden rail through rotation and native fullscreen, compact non-fullscreen landscape, wide native fullscreen. Ad delivery stubbed; no live inventory claim.');
