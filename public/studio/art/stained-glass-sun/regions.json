@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "slug": "stained-glass-sun",
+  "rev": 1,
+  "title": "Stained Glass Sun",
+  "subject": "abstract",
+  "style": "stained-glass",
+  "width": 2000,
+  "height": 2000,
+  "regionCount": 75,
+  "hasSeams": true,
+  "webReady": true,
+  "printOnly": false,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 63285
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 68586
+    },
+    {
+      "id": 3,
+      "kind": "seam",
+      "areaPx": 3735
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 68513
+    },
+    {
+      "id": 5,
+      "kind": "seam",
+      "areaPx": 3589
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 63595
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 47285
+    },
+    {
+      "id": 8,
+      "kind": "panel",
+      "areaPx": 52587
+    },
+    {
+      "id": 9,
+      "kind": "seam",
+      "areaPx": 3736
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 52480
+    },
+    {
+      "id": 11,
+      "kind": "seam",
+      "areaPx": 3589
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 47528
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 31436
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 36399
+    },
+    {
+      "id": 15,
+      "kind": "seam",
+      "areaPx": 3737
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 36439
+    },
+    {
+      "id": 17,
+      "kind": "seam",
+      "areaPx": 3590
+    },
+    {
+      "id": 18,
+      "kind": "panel",
+      "areaPx": 68678
+    },
+    {
+      "id": 19,
+      "kind": "panel",
+      "areaPx": 63471
+    },
+    {
+      "id": 20,
+      "kind": "panel",
+      "areaPx": 31445
+    },
+    {
+      "id": 21,
+      "kind": "panel",
+      "areaPx": 52679
+    },
+    {
+      "id": 22,
+      "kind": "panel",
+      "areaPx": 47435
+    },
+    {
+      "id": 23,
+      "kind": "panel",
+      "areaPx": 15846
+    },
+    {
+      "id": 24,
+      "kind": "panel",
+      "areaPx": 21120
+    },
+    {
+      "id": 25,
+      "kind": "seam",
+      "areaPx": 3967
+    },
+    {
+      "id": 26,
+      "kind": "seam",
+      "areaPx": 3807
+    },
+    {
+      "id": 27,
+      "kind": "panel",
+      "areaPx": 21131
+    },
+    {
+      "id": 28,
+      "kind": "panel",
+      "areaPx": 15787
+    },
+    {
+      "id": 29,
+      "kind": "panel",
+      "areaPx": 31380
+    },
+    {
+      "id": 30,
+      "kind": "panel",
+      "areaPx": 36664
+    },
+    {
+      "id": 31,
+      "kind": "panel",
+      "areaPx": 21400
+    },
+    {
+      "id": 32,
+      "kind": "panel",
+      "areaPx": 15748
+    },
+    {
+      "id": 33,
+      "kind": "panel",
+      "areaPx": 55986
+    },
+    {
+      "id": 34,
+      "kind": "panel",
+      "areaPx": 1201
+    },
+    {
+      "id": 35,
+      "kind": "panel",
+      "areaPx": 1201
+    },
+    {
+      "id": 36,
+      "kind": "seam",
+      "areaPx": 3570
+    },
+    {
+      "id": 37,
+      "kind": "seam",
+      "areaPx": 3573
+    },
+    {
+      "id": 38,
+      "kind": "seam",
+      "areaPx": 3574
+    },
+    {
+      "id": 39,
+      "kind": "seam",
+      "areaPx": 3790
+    },
+    {
+      "id": 40,
+      "kind": "seam",
+      "areaPx": 3571
+    },
+    {
+      "id": 41,
+      "kind": "panel",
+      "areaPx": 68444
+    },
+    {
+      "id": 42,
+      "kind": "panel",
+      "areaPx": 52448
+    },
+    {
+      "id": 43,
+      "kind": "panel",
+      "areaPx": 36431
+    },
+    {
+      "id": 44,
+      "kind": "panel",
+      "areaPx": 21154
+    },
+    {
+      "id": 45,
+      "kind": "seam",
+      "areaPx": 3790
+    },
+    {
+      "id": 46,
+      "kind": "seam",
+      "areaPx": 3574
+    },
+    {
+      "id": 47,
+      "kind": "seam",
+      "areaPx": 3573
+    },
+    {
+      "id": 48,
+      "kind": "panel",
+      "areaPx": 15819
+    },
+    {
+      "id": 49,
+      "kind": "panel",
+      "areaPx": 31410
+    },
+    {
+      "id": 50,
+      "kind": "panel",
+      "areaPx": 47429
+    },
+    {
+      "id": 51,
+      "kind": "panel",
+      "areaPx": 63427
+    },
+    {
+      "id": 52,
+      "kind": "panel",
+      "areaPx": 15784
+    },
+    {
+      "id": 53,
+      "kind": "panel",
+      "areaPx": 21125
+    },
+    {
+      "id": 54,
+      "kind": "seam",
+      "areaPx": 3965
+    },
+    {
+      "id": 55,
+      "kind": "panel",
+      "areaPx": 21210
+    },
+    {
+      "id": 56,
+      "kind": "seam",
+      "areaPx": 3966
+    },
+    {
+      "id": 57,
+      "kind": "panel",
+      "areaPx": 15779
+    },
+    {
+      "id": 58,
+      "kind": "panel",
+      "areaPx": 31444
+    },
+    {
+      "id": 59,
+      "kind": "panel",
+      "areaPx": 36471
+    },
+    {
+      "id": 60,
+      "kind": "panel",
+      "areaPx": 47527
+    },
+    {
+      "id": 61,
+      "kind": "panel",
+      "areaPx": 52551
+    },
+    {
+      "id": 62,
+      "kind": "seam",
+      "areaPx": 3737
+    },
+    {
+      "id": 63,
+      "kind": "panel",
+      "areaPx": 36484
+    },
+    {
+      "id": 64,
+      "kind": "seam",
+      "areaPx": 3737
+    },
+    {
+      "id": 65,
+      "kind": "panel",
+      "areaPx": 31373
+    },
+    {
+      "id": 66,
+      "kind": "panel",
+      "areaPx": 63596
+    },
+    {
+      "id": 67,
+      "kind": "panel",
+      "areaPx": 68619
+    },
+    {
+      "id": 68,
+      "kind": "seam",
+      "areaPx": 3735
+    },
+    {
+      "id": 69,
+      "kind": "panel",
+      "areaPx": 52503
+    },
+    {
+      "id": 70,
+      "kind": "seam",
+      "areaPx": 3737
+    },
+    {
+      "id": 71,
+      "kind": "panel",
+      "areaPx": 47392
+    },
+    {
+      "id": 72,
+      "kind": "seam",
+      "areaPx": 3736
+    },
+    {
+      "id": 73,
+      "kind": "seam",
+      "areaPx": 3736
+    },
+    {
+      "id": 74,
+      "kind": "panel",
+      "areaPx": 68500
+    },
+    {
+      "id": 75,
+      "kind": "panel",
+      "areaPx": 63393
+    }
+  ]
+}

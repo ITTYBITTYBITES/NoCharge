@@ -82,6 +82,9 @@ async function serverPageComponentsFor(routeId: PageRouteId, pathname: string): 
       return { terms: () => <LegalPage kind="terms" /> };
     }
     case 'appLegal': return { appLegal: (await import('./pages/AppLegalPage')).AppLegalPage };
+    case 'studioHome': return { studioHome: (await import('./studio/routes/StudioHome')).StudioHome };
+    case 'studioHub': return { studioHub: (await import('./studio/routes/ColorStudioHub')).ColorStudioHub };
+    case 'studioArtwork': return { studioArtwork: (await import('./studio/routes/ArtworkWorkspace')).ArtworkWorkspace };
   }
 }
 

@@ -1,0 +1,24 @@
+{
+  "slug": "owl-on-branch",
+  "rev": 2,
+  "webReady": true,
+  "printOnly": false,
+  "regionCount": 16,
+  "seamCount": 1,
+  "speckCount": 2,
+  "speckPx": 2,
+  "speckFraction": 0.0,
+  "gapPassesUsed": 0,
+  "thresholdMode": "otsu",
+  "diagnostics": {
+    "illumination_range": 0.0,
+    "otsu_level": 0,
+    "otsu_ink_coverage": 0.0298,
+    "escalated": false
+  },
+  "expectedRegions": 16,
+  "expectedSeams": 1,
+  "reasons": [],
+  "width": 2000,
+  "height": 2000
+}

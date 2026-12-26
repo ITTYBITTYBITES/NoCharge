@@ -222,15 +222,20 @@ try {
           url.searchParams.set('previewEvent', event.id);
           const response = await page.goto(url.href, { waitUntil: 'domcontentloaded' });
           assert.equal(response?.status(), 200, `${route} returns HTTP 200 (${event.id}, ${mode}, ${viewport.name})`);
-          await page.waitForFunction(({ eventId, theme }) => {
+          await page.waitForFunction(({ eventId, theme, route }) => {
             const rootElement = document.documentElement;
+            if (rootElement.dataset.event !== eventId || rootElement.dataset.theme !== theme) return false;
+            // Studio renders a standalone shell (docs/studio/architecture.md
+            // §2.1) with no main-site header/seasonal control by design;
+            // the event/theme bootstrap still applies to its documents.
+            if (route.startsWith('/studio/')) {
+              return Boolean(document.querySelector('.studio-shell'));
+            }
             const seasonalSelect = document.querySelector('select[aria-label="Seasonal theme preference"]');
             const seasonalControl = document.querySelector('.seasonal-control');
-            return rootElement.dataset.event === eventId
-              && rootElement.dataset.theme === theme
-              && seasonalSelect?.value === 'auto'
+            return seasonalSelect?.value === 'auto'
               && seasonalControl?.getAttribute('data-active') === 'true';
-          }, { eventId: event.id, theme: mode });
+          }, { eventId: event.id, theme: mode, route });
           if (!['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/'].includes(route) && /^\/(?:arcade|experiences|tools)\/[^/]+\/$/u.test(route)) {
             if (staticExperienceRoutes.has(route)) {
               const slug = route.split('/')[2];

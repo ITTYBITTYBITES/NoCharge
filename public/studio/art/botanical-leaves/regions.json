@@ -1,0 +1,346 @@
+{
+  "schema": 1,
+  "slug": "botanical-leaves",
+  "rev": 1,
+  "title": "Botanical Leaves",
+  "subject": "botanical",
+  "style": "botanical",
+  "width": 2000,
+  "height": 2000,
+  "regionCount": 66,
+  "hasSeams": true,
+  "webReady": true,
+  "printOnly": false,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 2767710
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 6509
+    },
+    {
+      "id": 3,
+      "kind": "panel",
+      "areaPx": 6510
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 243
+    },
+    {
+      "id": 5,
+      "kind": "panel",
+      "areaPx": 6237
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 8029
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 6509
+    },
+    {
+      "id": 8,
+      "kind": "panel",
+      "areaPx": 6510
+    },
+    {
+      "id": 9,
+      "kind": "panel",
+      "areaPx": 250
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 245
+    },
+    {
+      "id": 11,
+      "kind": "panel",
+      "areaPx": 6237
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 214
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 217
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 1385
+    },
+    {
+      "id": 15,
+      "kind": "panel",
+      "areaPx": 4448
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 6509
+    },
+    {
+      "id": 17,
+      "kind": "panel",
+      "areaPx": 6509
+    },
+    {
+      "id": 18,
+      "kind": "panel",
+      "areaPx": 219
+    },
+    {
+      "id": 19,
+      "kind": "panel",
+      "areaPx": 6967
+    },
+    {
+      "id": 20,
+      "kind": "seam",
+      "areaPx": 3713
+    },
+    {
+      "id": 21,
+      "kind": "panel",
+      "areaPx": 7688
+    },
+    {
+      "id": 22,
+      "kind": "seam",
+      "areaPx": 3434
+    },
+    {
+      "id": 23,
+      "kind": "panel",
+      "areaPx": 6970
+    },
+    {
+      "id": 24,
+      "kind": "seam",
+      "areaPx": 3416
+    },
+    {
+      "id": 25,
+      "kind": "panel",
+      "areaPx": 6608
+    },
+    {
+      "id": 26,
+      "kind": "panel",
+      "areaPx": 6796
+    },
+    {
+      "id": 27,
+      "kind": "panel",
+      "areaPx": 7350
+    },
+    {
+      "id": 28,
+      "kind": "panel",
+      "areaPx": 3460
+    },
+    {
+      "id": 29,
+      "kind": "panel",
+      "areaPx": 7441
+    },
+    {
+      "id": 30,
+      "kind": "panel",
+      "areaPx": 6591
+    },
+    {
+      "id": 31,
+      "kind": "panel",
+      "areaPx": 6670
+    },
+    {
+      "id": 32,
+      "kind": "panel",
+      "areaPx": 6691
+    },
+    {
+      "id": 33,
+      "kind": "panel",
+      "areaPx": 7359
+    },
+    {
+      "id": 34,
+      "kind": "panel",
+      "areaPx": 6630
+    },
+    {
+      "id": 35,
+      "kind": "panel",
+      "areaPx": 9176
+    },
+    {
+      "id": 36,
+      "kind": "panel",
+      "areaPx": 4957
+    },
+    {
+      "id": 37,
+      "kind": "panel",
+      "areaPx": 10064
+    },
+    {
+      "id": 38,
+      "kind": "seam",
+      "areaPx": 4647
+    },
+    {
+      "id": 39,
+      "kind": "panel",
+      "areaPx": 9303
+    },
+    {
+      "id": 40,
+      "kind": "panel",
+      "areaPx": 8930
+    },
+    {
+      "id": 41,
+      "kind": "panel",
+      "areaPx": 8410
+    },
+    {
+      "id": 42,
+      "kind": "panel",
+      "areaPx": 4437
+    },
+    {
+      "id": 43,
+      "kind": "panel",
+      "areaPx": 9222
+    },
+    {
+      "id": 44,
+      "kind": "panel",
+      "areaPx": 9849
+    },
+    {
+      "id": 45,
+      "kind": "seam",
+      "areaPx": 4530
+    },
+    {
+      "id": 46,
+      "kind": "panel",
+      "areaPx": 8443
+    },
+    {
+      "id": 47,
+      "kind": "panel",
+      "areaPx": 8992
+    },
+    {
+      "id": 48,
+      "kind": "panel",
+      "areaPx": 8402
+    },
+    {
+      "id": 49,
+      "kind": "panel",
+      "areaPx": 9260
+    },
+    {
+      "id": 50,
+      "kind": "panel",
+      "areaPx": 8474
+    },
+    {
+      "id": 51,
+      "kind": "panel",
+      "areaPx": 9411
+    },
+    {
+      "id": 52,
+      "kind": "panel",
+      "areaPx": 5133
+    },
+    {
+      "id": 53,
+      "kind": "panel",
+      "areaPx": 10345
+    },
+    {
+      "id": 54,
+      "kind": "panel",
+      "areaPx": 4803
+    },
+    {
+      "id": 55,
+      "kind": "panel",
+      "areaPx": 9521
+    },
+    {
+      "id": 56,
+      "kind": "panel",
+      "areaPx": 9219
+    },
+    {
+      "id": 57,
+      "kind": "panel",
+      "areaPx": 8959
+    },
+    {
+      "id": 58,
+      "kind": "panel",
+      "areaPx": 4733
+    },
+    {
+      "id": 59,
+      "kind": "panel",
+      "areaPx": 9852
+    },
+    {
+      "id": 60,
+      "kind": "panel",
+      "areaPx": 10093
+    },
+    {
+      "id": 61,
+      "kind": "panel",
+      "areaPx": 4792
+    },
+    {
+      "id": 62,
+      "kind": "panel",
+      "areaPx": 9040
+    },
+    {
+      "id": 63,
+      "kind": "panel",
+      "areaPx": 9273
+    },
+    {
+      "id": 64,
+      "kind": "panel",
+      "areaPx": 8986
+    },
+    {
+      "id": 65,
+      "kind": "panel",
+      "areaPx": 9918
+    },
+    {
+      "id": 66,
+      "kind": "panel",
+      "areaPx": 9054
+    }
+  ]
+}

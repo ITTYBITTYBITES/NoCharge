@@ -145,7 +145,7 @@ try {
   assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, site.prerenderPages.length, 'redirect ledger records the current complete prerender route count');
   assert.equal(redirectPlan.currentV2Snapshot.baseLocaleCanonicalSitemapUrls, site.indexablePaths.length, 'redirect ledger records the unlocalized canonical path inventory');
   assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1 + 36 + 12, 'the follow-up adds one guide, the 36 planner starter sheets, and 12 dice/design sheets after PR #134');
-  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36 + 12, 'the prerender inventory grows by one page after PR #134, the 36 planner starter sheets, and 12 dice/design sheets');
+  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36 + 12 + site.studioPages.length, 'the prerender inventory grows by one page after PR #134, the 36 planner starter sheets, 12 dice/design sheets, and the noindex Studio shell pages');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsExactV2Route, 285, 'the current audit retains 285 exact live-path matches');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsProposedRedirect, 59, 'the current path ledger contains 59 proposed redirects');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsWithoutRouteOrProposedRedirect, 19, 'the only live paths lacking both a V2 route and redirect are the 19 explicit retirements');
@@ -1350,6 +1350,16 @@ try {
             if (!fragmentIds.has(fragmentId)) missingFragments.push(`${sourceRoute} -> ${pathname}${url.hash}`);
           }
         }
+        continue;
+      }
+      // Studio artwork routes are dynamic-only below the 12-sheet
+      // indexable threshold (docs/studio/architecture.md §2.5): linked
+      // from the hub but intentionally not prerendered until then. Once
+      // prerendered (studioArtworkPages), they resolve normally above.
+      if (
+        /^\/studio\/color-studio\/art\/[^/]+\/$/u.test(pathname) &&
+        !site.studioArtworkPages.some((page) => page.path === pathname)
+      ) {
         continue;
       }
       if (pathname.endsWith('/')) {
