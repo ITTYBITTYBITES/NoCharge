@@ -4,8 +4,8 @@
  * Primary store: IndexedDB `nocharge-studio` v1, `saves` store holding
  * the per-(slug, rev) autosave plus labeled Colorway Forks. Fallback:
  * the single `localStorage` backup pointer
- * (`nc-studio:backup-pointer:v1`) carrying metadata + the `#s=`
- * payload for the most recent save. Eviction rules are locked:
+ * (`nc-studio:backup-pointer:v1`) carrying metadata + the compact
+ * `#c=` payload for the most recent save. Eviction rules are locked:
  * at most 5 auto-managed records per (slug, rev) — 1 autosave + up to
  * 4 forks — with LRU eviction of unpinned records under pressure and
  * an `#s=` export offered before any cap eviction of a pinned fork.
@@ -14,7 +14,7 @@
  * Node; every browser API is guarded so importing never throws.
  */
 
-import { encodeShareToken } from './codec';
+import { encodeCompactShareToken } from './codec';
 
 export const MAX_RECORDS_PER_SHEET_REV = 5;
 
@@ -316,7 +316,7 @@ export function writeBackupPointer(record: StudioSaveRecord): boolean {
       rev: record.rev,
       title: record.title,
       updatedAt: record.updatedAt,
-      payload: encodeShareToken({
+      payload: encodeCompactShareToken({
         rev: record.rev,
         fills: new Map(record.fills),
         overrides: new Map(record.overrides),
@@ -354,28 +354,14 @@ export function readBackupPointer(): StudioBackupPointer | null {
   }
 }
 
-// ------------------------------------------------------------ persist()
+// ------------------------------------------------- storage state (read-only)
 
 /**
- * Request persistent storage. Call ONLY adjacent to an explicit user
- * save action (contracts §5.3); denial changes copy, never blocks.
+ * Read-only storage state for honest save copy. Studio never requests
+ * a storage-persistence upgrade (polish pass: save/fork actions stay
+ * completely silent — no permission prompts); `persisted()` here is
+ * only a status read, and `estimate()` only gauges pressure.
  */
-export async function requestStudioPersist(): Promise<boolean | null> {
-  if (typeof navigator === 'undefined' || !navigator.storage) return null;
-  try {
-    if (typeof navigator.storage.persisted === 'function') {
-      const already = await navigator.storage.persisted();
-      if (already) return true;
-    }
-    if (typeof navigator.storage.persist === 'function') {
-      return await navigator.storage.persist();
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
 export async function readPersistState(): Promise<PersistCopyInput> {
   if (typeof navigator === 'undefined' || !navigator.storage) {
     return { available: false, persisted: null };

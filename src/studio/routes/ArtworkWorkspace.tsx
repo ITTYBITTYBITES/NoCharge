@@ -9,7 +9,7 @@ import { getStudioArtwork } from '../data/studioHubIndex';
 import {
   buildShareHash,
   decodeShareToken,
-  encodeShareToken,
+  encodeCompactShareToken,
   extractShareToken,
 } from '../engine/codec';
 import { FillHistory } from '../engine/history';
@@ -31,6 +31,7 @@ import {
   rgbToCssHex,
 } from '../engine/palette';
 import { canvasToPngBuffer, downloadBlob, exportStudioPdf } from '../engine/pdfExport';
+import { useStudioTheme } from '../studioTheme';
 import {
   deleteStudioSaves,
   getStudioSave,
@@ -39,7 +40,6 @@ import {
   planForkEvictions,
   putStudioSave,
   readPersistState,
-  requestStudioPersist,
   saveKey,
   writeBackupPointer,
   type StudioSaveRecord,
@@ -116,6 +116,7 @@ function clampScale(scale: number): number {
 
 export function ArtworkWorkspace() {
   const { slug = '' } = useParams();
+  const { theme: studioTheme, toggleTheme } = useStudioTheme();
   const hubArtwork = getStudioArtwork(slug);
   const hubReady = Boolean(hubArtwork?.webReady);
 
@@ -137,6 +138,8 @@ export function ArtworkWorkspace() {
   const [forks, setForks] = useState<readonly StudioSaveRecord[]>([]);
   const [confirmReset, setConfirmReset] = useState(false);
   const [busy, setBusy] = useState<'png' | 'pdf' | null>(null);
+  const [fitSize, setFitSize] = useState<{ width: number; height: number } | null>(null);
+  const [exportOpen, setExportOpen] = useState(false);
   const [pendingFork, setPendingFork] = useState<{
     readonly record: StudioSaveRecord;
     readonly evict: readonly StudioSaveRecord[];
@@ -147,6 +150,7 @@ export function ArtworkWorkspace() {
   const overridesRef = useRef<Map<number, number>>(new Map());
   const historyRef = useRef(new FillHistory());
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const exportMenuRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const fillCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const outlineImgRef = useRef<HTMLImageElement | null>(null);
@@ -220,7 +224,7 @@ export function ArtworkWorkspace() {
         // Recents are optional.
       }
 
-      // Restore precedence: explicit #s= link, else autosave.
+      // Restore precedence: explicit #c=/#s= link, else autosave.
       let restoredFromLink = false;
       const token = extractShareToken(window.location.hash);
       if (token) {
@@ -452,6 +456,68 @@ export function ArtworkWorkspace() {
     [clampView],
   );
 
+  const fitSheet = useCallback(() => {
+    setView({ scale: 1, tx: 0, ty: 0 });
+  }, []);
+
+  // Auto-fit: measure the actual stage container and size the sheet
+  // to fit entirely inside it (centered, unclipped). Runs on mount
+  // and on every container resize; while the view is at fit scale the
+  // sheet simply follows the container size.
+  useEffect(() => {
+    if (!manifest) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const measure = (containerWidth: number, containerHeight: number) => {
+      const availableWidth = containerWidth - 8;
+      const availableHeight = containerHeight - 8;
+      if (availableWidth <= 0 || availableHeight <= 0) return;
+      const width = Math.min(
+        availableWidth,
+        availableHeight * (manifest.width / manifest.height),
+      );
+      const next = {
+        width: Math.floor(width),
+        height: Math.floor(width * (manifest.height / manifest.width)),
+      };
+      setFitSize((previous) =>
+        previous && previous.width === next.width && previous.height === next.height
+          ? previous
+          : next,
+      );
+    };
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver((entries) => {
+        const rect = entries[0]?.contentRect;
+        if (rect) measure(rect.width, rect.height);
+      });
+      observer.observe(viewport);
+      return () => observer.disconnect();
+    }
+    const onResize = () => {
+      const rect = viewport.getBoundingClientRect();
+      measure(rect.width, rect.height);
+    };
+    onResize();
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [manifest]);
+
+  // Export menu: close on outside click while open.
+  useEffect(() => {
+    if (!exportOpen) return;
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        exportMenuRef.current &&
+        !exportMenuRef.current.contains(event.target as Node)
+      ) {
+        setExportOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, [exportOpen]);
+
   // ------------------------------------------------------ pointer input
 
   const clearGestureTimer = useCallback(() => {
@@ -646,7 +712,7 @@ export function ArtworkWorkspace() {
 
   const shareUrlForState = useCallback(
     (fills: ReadonlyMap<number, number>, overrides: ReadonlyMap<number, number>, rev: number) => {
-      const token = encodeShareToken({ rev, fills, overrides });
+      const token = encodeCompactShareToken({ rev, fills, overrides });
       return `${window.location.origin}${window.location.pathname}${buildShareHash(token)}`;
     },
     [],
@@ -661,15 +727,18 @@ export function ArtworkWorkspace() {
     }
   }, []);
 
+  // Silent by design (polish pass): saves/forks write IndexedDB +
+  // the localStorage backup pointer only. No storage-persistence
+  // upgrade is requested, so no permission prompt can interrupt saving;
+  // the copy tiers below read state only.
   const persistRecord = useCallback(
     async (record: StudioSaveRecord) => {
       const stored = await putStudioSave(record);
       const pointed = writeBackupPointer(record);
-      const persisted = await requestStudioPersist();
       const state = await readPersistState();
       const copy = persistCopyMessage({
         available: stored || pointed,
-        persisted: persisted ?? state.persisted,
+        persisted: state.persisted,
         usage: state.usage,
         quota: state.quota,
       });
@@ -818,6 +887,7 @@ export function ArtworkWorkspace() {
     if (!manifest || busy) return;
     const canvas = compositeCanvas();
     if (!canvas) return;
+    setExportOpen(false);
     setBusy('png');
     try {
       const bytes = await canvasToPngBuffer(canvas);
@@ -830,35 +900,34 @@ export function ArtworkWorkspace() {
     }
   }, [manifest, busy, compositeCanvas]);
 
-  const handleDownloadPdf = useCallback(
-    async (mode: 'blank' | 'colored') => {
-      if (!manifest || busy) return;
-      const canvas = mode === 'blank' ? blankCanvas() : compositeCanvas();
-      if (!canvas) return;
-      setBusy('pdf');
-      try {
-        const pagePng = await canvasToPngBuffer(canvas);
-        const pdf = await exportStudioPdf({
-          widthPx: manifest.width,
-          heightPx: manifest.height,
-          pagePng,
-        });
-        downloadBlob(pdf, `${manifest.slug}${mode === 'blank' ? '-blank' : '-colored'}.pdf`);
-        setStatus(mode === 'blank' ? 'Blank outline PDF downloaded.' : 'Colored PDF downloaded.');
-      } catch {
-        setStatus('PDF export failed — your coloring on this device is unchanged. Try the PNG download instead.');
-      } finally {
-        setBusy(null);
-      }
-    },
-    [manifest, busy, blankCanvas, compositeCanvas],
-  );
+  const handleDownloadPrintablePdf = useCallback(async () => {
+    if (!manifest || busy) return;
+    const canvas = blankCanvas();
+    if (!canvas) return;
+    setExportOpen(false);
+    setBusy('pdf');
+    try {
+      const pagePng = await canvasToPngBuffer(canvas);
+      const pdf = await exportStudioPdf({
+        widthPx: manifest.width,
+        heightPx: manifest.height,
+        pagePng,
+      });
+      downloadBlob(pdf, `${manifest.slug}-printable.pdf`);
+      setStatus('Printable PDF downloaded.');
+    } catch {
+      setStatus('Printable PDF export failed — your coloring on this device is unchanged. Try the PNG download instead.');
+    } finally {
+      setBusy(null);
+    }
+  }, [manifest, busy, blankCanvas]);
 
   // ------------------------------------------------------------- renders
 
   if (!hubReady || loadState === 'not-ready') {
     return (
-      <>
+      <div className="studio-workspace">
+        <div className="studio-workspace__fallback">
         <p className="studio-eyebrow">Color Studio</p>
         <h1 className="studio-title" id="studio-artwork-title">
           This sheet isn’t ready to color yet
@@ -881,13 +950,15 @@ export function ArtworkWorkspace() {
             </Link>
           ) : null}
         </p>
-      </>
+        </div>
+      </div>
     );
   }
 
   if (loadState === 'loading') {
     return (
-      <>
+      <div className="studio-workspace">
+        <div className="studio-workspace__fallback">
         <p className="studio-eyebrow">Color Studio</p>
         <h1 className="studio-title" id="studio-artwork-title">
           {hubArtwork?.title ?? 'Coloring sheet'}
@@ -897,13 +968,15 @@ export function ArtworkWorkspace() {
             Setting the desk…
           </div>
         </div>
-      </>
+        </div>
+      </div>
     );
   }
 
   if (loadState === 'failed' || !manifest) {
     return (
-      <>
+      <div className="studio-workspace">
+        <div className="studio-workspace__fallback">
         <p className="studio-eyebrow">Color Studio</p>
         <h1 className="studio-title" id="studio-artwork-title">
           {hubArtwork?.title ?? 'Coloring sheet'}
@@ -924,7 +997,8 @@ export function ArtworkWorkspace() {
             Back to Color Studio
           </Link>
         </p>
-      </>
+        </div>
+      </div>
     );
   }
 
@@ -937,28 +1011,112 @@ export function ArtworkWorkspace() {
         : null;
 
   return (
-    <>
-      <p className="studio-eyebrow">Color Studio</p>
-      <h1 className="studio-title" id="studio-artwork-title">
-        {manifest.title}
-      </h1>
-      <p className="studio-lead">
-        Tap a region to fill it. Press and hold a moment to preview, pinch to zoom, and
-        drag to look around when zoomed in.
-      </p>
+    <div className="studio-workspace">
+      <div className="studio-workbar">
+        <Link className="studio-chip studio-chip--link studio-chip--sm" to="/studio/color-studio/">
+          ← Color Studio
+        </Link>
+        <span className="studio-workbar__title" id="studio-artwork-title">
+          {manifest.title}
+        </span>
+        <button
+          type="button"
+          className="studio-chip studio-chip--sm"
+          onClick={handleUndo}
+          disabled={!history.canUndo}
+          aria-label={history.peekUndoLabel() ? `Undo ${history.peekUndoLabel()}` : 'Undo'}
+        >
+          Undo
+        </button>
+        <button
+          type="button"
+          className="studio-chip studio-chip--sm"
+          onClick={handleRedo}
+          disabled={!history.canRedo}
+          aria-label="Redo"
+        >
+          Redo
+        </button>
+        <button
+          type="button"
+          className="studio-chip studio-chip--primary studio-chip--sm"
+          onClick={handleSaveAutosave}
+        >
+          Save
+        </button>
+        <button type="button" className="studio-chip studio-chip--sm" onClick={handleSaveFork}>
+          Save a copy
+        </button>
+        <button
+          type="button"
+          className="studio-chip studio-chip--sm"
+          onClick={handleShare}
+          aria-label="Copy share link"
+        >
+          Share
+        </button>
+        <div className="studio-menu" ref={exportMenuRef}>
+          <button
+            type="button"
+            className="studio-chip studio-chip--sm"
+            onClick={() => setExportOpen((open) => !open)}
+            aria-haspopup="menu"
+            aria-expanded={exportOpen}
+            disabled={busy !== null}
+          >
+            Export ▾
+          </button>
+          {exportOpen ? (
+            <div className="studio-menu__list" role="menu" aria-label="Export">
+              <button
+                type="button"
+                className="studio-chip studio-chip--sm"
+                role="menuitem"
+                onClick={handleDownloadPng}
+                disabled={busy !== null}
+              >
+                {busy === 'png' ? 'Preparing PNG…' : 'Download PNG'}
+              </button>
+              <button
+                type="button"
+                className="studio-chip studio-chip--sm"
+                role="menuitem"
+                onClick={handleDownloadPrintablePdf}
+                disabled={busy !== null}
+              >
+                {busy === 'pdf' ? 'Preparing PDF…' : 'Printable PDF'}
+              </button>
+            </div>
+          ) : null}
+        </div>
+        <button
+          type="button"
+          className="studio-chip studio-chip--sm"
+          onClick={toggleTheme}
+          aria-pressed={studioTheme === 'dark'}
+          aria-label={`Switch Studio to ${studioTheme === 'dark' ? 'light' : 'dark'} theme`}
+          title={`Studio theme: ${studioTheme}`}
+        >
+          {studioTheme === 'dark' ? 'Light' : 'Dark'}
+        </button>
+      </div>
+
       {regionWarning ? (
-        <p className="studio-notice" role="note">
+        <p className="studio-notice studio-worknotice" role="note">
           {regionWarning}
         </p>
       ) : null}
       {banner ? (
-        <p className="studio-notice studio-notice--warn" role="status">
+        <p className="studio-notice studio-notice--warn studio-worknotice" role="status">
           {banner}
         </p>
       ) : null}
+      <p className="studio-workstatus" role="status" aria-live="polite">
+        {status ?? 'Colors save on this device only — nothing is uploaded.'}
+      </p>
 
-      <div className="studio-desk">
-        <div className="studio-toolbar" aria-label="Coloring tools">
+      <div className="studio-workspace__body">
+        <div className="studio-controls" aria-label="Coloring tools">
           <div className="studio-tool-row" role="group" aria-label="Tools">
             <button
               type="button"
@@ -984,23 +1142,6 @@ export function ArtworkWorkspace() {
             >
               Eyedropper
             </button>
-            <button
-              type="button"
-              className="studio-chip"
-              onClick={handleUndo}
-              disabled={!history.canUndo}
-              aria-label={history.peekUndoLabel() ? `Undo ${history.peekUndoLabel()}` : 'Undo'}
-            >
-              Undo
-            </button>
-            <button
-              type="button"
-              className="studio-chip"
-              onClick={handleRedo}
-              disabled={!history.canRedo}
-            >
-              Redo
-            </button>
             {manifest.hasSeams ? (
               <button type="button" className="studio-chip" onClick={fillAllSeams}>
                 {tool === 'erase' ? 'Clear all seams' : 'Fill all seams'}
@@ -1008,7 +1149,7 @@ export function ArtworkWorkspace() {
             ) : null}
           </div>
 
-          <div className="studio-tool-row studio-palette" role="group" aria-label="Palette">
+          <div className="studio-palette-grid" role="group" aria-label="Palette">
             {FIXED_PALETTE.map((entry) => {
               const selected =
                 tool === 'fill' && choice.kind === 'palette' && choice.index === entry.index;
@@ -1113,11 +1254,7 @@ export function ArtworkWorkspace() {
             <button type="button" className="studio-chip" onClick={() => zoomBy(0.8)} aria-label="Zoom out">
               Zoom out
             </button>
-            <button
-              type="button"
-              className="studio-chip"
-              onClick={() => setView({ scale: 1, tx: 0, ty: 0 })}
-            >
+            <button type="button" className="studio-chip" onClick={fitSheet}>
               Fit sheet
             </button>
             {confirmReset ? (
@@ -1144,9 +1281,19 @@ export function ArtworkWorkspace() {
               </button>
             )}
           </div>
+
+          <p id="studio-stage-hint" className="studio-stage-hint">
+            {tool === 'pick'
+              ? 'Eyedropper: tap a filled region to pick up its color.'
+              : tool === 'erase'
+                ? 'Erase: tap a region to return it to unfilled.'
+                : 'Tap a region to fill it with the selected color.'}{' '}
+            Press and hold to preview; pinch to zoom, drag to look around when zoomed in.{' '}
+            {manifest.regionCount} regions{manifest.hasSeams ? ' · seam shortcut available' : ''}.
+          </p>
         </div>
 
-        <div className="studio-mat studio-stage-mat">
+        <div className="studio-stage-area">
           <div
             ref={viewportRef}
             className="studio-stage-viewport"
@@ -1160,7 +1307,9 @@ export function ArtworkWorkspace() {
             <div
               className="studio-stage-scaler"
               style={{
+                aspectRatio: `${manifest.width} / ${manifest.height}`,
                 transform: `translate(${view.tx}px, ${view.ty}px) scale(${view.scale})`,
+                width: fitSize ? fitSize.width : '100%',
               }}
             >
               <div
@@ -1184,142 +1333,99 @@ export function ArtworkWorkspace() {
             </div>
           </div>
         </div>
-        <p id="studio-stage-hint" className="studio-stage-hint">
-          {tool === 'pick'
-            ? 'Eyedropper: tap a filled region to pick up its color.'
-            : tool === 'erase'
-              ? 'Erase: tap a region to return it to unfilled.'
-              : 'Tap a region to fill it with the selected color.'}{' '}
-          {manifest.regionCount} regions{manifest.hasSeams ? ' · seam shortcut available' : ''}.
-        </p>
       </div>
 
-      <div className="studio-actions" aria-label="Save and export">
-        <button type="button" className="studio-button" onClick={handleSaveAutosave}>
-          Save on this device
-        </button>
-        <button type="button" className="studio-button studio-button--quiet" onClick={handleSaveFork}>
-          Save a copy
-        </button>
-        <button type="button" className="studio-button studio-button--quiet" onClick={handleShare}>
-          Copy share link
-        </button>
-        <button
-          type="button"
-          className="studio-button studio-button--quiet"
-          onClick={handleDownloadPng}
-          disabled={busy !== null}
-        >
-          {busy === 'png' ? 'Preparing PNG…' : 'Download PNG'}
-        </button>
-        <button
-          type="button"
-          className="studio-button studio-button--quiet"
-          onClick={() => handleDownloadPdf('blank')}
-          disabled={busy !== null}
-        >
-          {busy === 'pdf' ? 'Preparing PDF…' : 'Blank outline PDF'}
-        </button>
-        <button
-          type="button"
-          className="studio-button studio-button--quiet"
-          onClick={() => handleDownloadPdf('colored')}
-          disabled={busy !== null}
-        >
-          Colored PDF
-        </button>
-      </div>
+      {pendingFork || shareUrl || forks.length > 0 ? (
+        <div className="studio-workpanel">
+          {pendingFork ? (
+            <section className="studio-fork-offer" aria-labelledby="fork-offer-title">
+              <h2 className="studio-card__title" id="fork-offer-title">
+                Your copies shelf is full
+              </h2>
+              <p className="studio-body-copy">
+                Saving a new copy means removing “{pendingFork.evict[0]?.label ?? 'the oldest copy'}”
+                (this device keeps up to 4 copies per sheet). Copy its share link first so it
+                is not lost, then save the new copy.
+              </p>
+              <p>
+                <button type="button" className="studio-button" onClick={copyPendingForkLink}>
+                  Copy link for “{pendingFork.evict[0]?.label ?? 'oldest copy'}”
+                </button>{' '}
+                <button
+                  type="button"
+                  className="studio-button studio-button--quiet"
+                  disabled={!pendingFork.copied}
+                  onClick={confirmPendingFork}
+                >
+                  I’ve copied it — save the new copy
+                </button>{' '}
+                <button
+                  type="button"
+                  className="studio-button studio-button--quiet"
+                  onClick={() => setPendingFork(null)}
+                >
+                  Cancel
+                </button>
+              </p>
+            </section>
+          ) : null}
 
-      {pendingFork ? (
-        <section className="studio-empty studio-fork-offer" aria-labelledby="fork-offer-title">
-          <h2 className="studio-card__title" id="fork-offer-title">
-            Your copies shelf is full
-          </h2>
-          <p className="studio-body-copy">
-            Saving a new copy means removing “{pendingFork.evict[0]?.label ?? 'the oldest copy'}”
-            (this device keeps up to 4 copies per sheet). Copy its share link first so it
-            is not lost, then save the new copy.
-          </p>
-          <p>
-            <button type="button" className="studio-button" onClick={copyPendingForkLink}>
-              Copy link for “{pendingFork.evict[0]?.label ?? 'oldest copy'}”
-            </button>{' '}
-            <button
-              type="button"
-              className="studio-button studio-button--quiet"
-              disabled={!pendingFork.copied}
-              onClick={confirmPendingFork}
-            >
-              I’ve copied it — save the new copy
-            </button>{' '}
-            <button
-              type="button"
-              className="studio-button studio-button--quiet"
-              onClick={() => setPendingFork(null)}
-            >
-              Cancel
-            </button>
-          </p>
-        </section>
+          {shareUrl ? (
+            <>
+              <p className="studio-share-row">
+                <label className="studio-tool-label" htmlFor="studio-share-url">
+                  Share link
+                </label>{' '}
+                <input
+                  id="studio-share-url"
+                  className="studio-share-input"
+                  type="text"
+                  readOnly
+                  value={shareUrl}
+                  onFocus={(event) => event.currentTarget.select()}
+                />
+              </p>
+              <p className="studio-share-note">
+                Tip: link previews in texts and chats show this sheet’s static preview
+                image, not your live canvas colors — the link itself carries your
+                coloring, and opening it shows the filled sheet.
+              </p>
+            </>
+          ) : null}
+
+          {forks.length > 0 ? (
+            <section aria-labelledby="studio-forks-title">
+              <h2 className="studio-section-title" id="studio-forks-title" style={{ marginTop: 0 }}>
+                Your copies of this sheet
+              </h2>
+              <ul className="studio-fork-list">
+                {forks.map((record) => (
+                  <li key={record.key} className="studio-fork">
+                    <span>
+                      <strong>{record.label ?? 'Copy'}</strong>{' '}
+                      <span className="studio-continue__meta">
+                        {new Date(record.updatedAt).toLocaleDateString()}
+                        {record.pinned ? ' · pinned' : ''}
+                      </span>
+                    </span>
+                    <span className="studio-fork__actions">
+                      <button type="button" className="studio-chip" onClick={() => loadRecord(record)}>
+                        Open
+                      </button>
+                      <button type="button" className="studio-chip" onClick={() => togglePin(record)}>
+                        {record.pinned ? 'Unpin' : 'Pin'}
+                      </button>
+                      <button type="button" className="studio-chip" onClick={() => deleteFork(record)}>
+                        Delete
+                      </button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+        </div>
       ) : null}
-
-      {shareUrl ? (
-        <p className="studio-share-row">
-          <label className="studio-tool-label" htmlFor="studio-share-url">
-            Share link
-          </label>{' '}
-          <input
-            id="studio-share-url"
-            className="studio-share-input"
-            type="text"
-            readOnly
-            value={shareUrl}
-            onFocus={(event) => event.currentTarget.select()}
-          />
-        </p>
-      ) : null}
-
-      <p className="studio-status" role="status" aria-live="polite">
-        {status ?? 'Colors save on this device only — nothing is uploaded.'}
-      </p>
-
-      {forks.length > 0 ? (
-        <section aria-labelledby="studio-forks-title">
-          <h2 className="studio-section-title" id="studio-forks-title">
-            Your copies of this sheet
-          </h2>
-          <ul className="studio-fork-list">
-            {forks.map((record) => (
-              <li key={record.key} className="studio-fork">
-                <span>
-                  <strong>{record.label ?? 'Copy'}</strong>{' '}
-                  <span className="studio-continue__meta">
-                    {new Date(record.updatedAt).toLocaleDateString()}
-                    {record.pinned ? ' · pinned' : ''}
-                  </span>
-                </span>
-                <span className="studio-fork__actions">
-                  <button type="button" className="studio-chip" onClick={() => loadRecord(record)}>
-                    Open
-                  </button>
-                  <button type="button" className="studio-chip" onClick={() => togglePin(record)}>
-                    {record.pinned ? 'Unpin' : 'Pin'}
-                  </button>
-                  <button type="button" className="studio-chip" onClick={() => deleteFork(record)}>
-                    Delete
-                  </button>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-
-      <p>
-        <Link className="studio-button studio-button--quiet" to="/studio/color-studio/">
-          Back to Color Studio
-        </Link>
-      </p>
-    </>
+    </div>
   );
 }
