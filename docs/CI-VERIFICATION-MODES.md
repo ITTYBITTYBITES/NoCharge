@@ -35,7 +35,10 @@ A weekly scheduled main-branch run performs full coverage without deploying. Mai
 - GitHub draft PRs cannot merge. A green draft development run must not be represented as a full release result.
 - Before merging a substantial pass, require the current PR SHA's **ready-for-review full run**, not a previous SHA or a manual fast run. Do not mark it ready merely to make it mergeable before full checks complete.
 - Existing branch protection settings are not modified by this patch. The stable `build` check is retained; repository administrators should keep it required.
-- `scripts/ci-contract-test.mjs` expands nested npm scripts and checks that grouped release coverage contains the exact original checks. It also tests verification modes and disjoint shard boundaries for uneven inventories.
+- `scripts/verification-groups.mjs` is the canonical verification manifest for the workflow, local runner and contracts. The workflow reads its job groups and seasonal shard list as generated job outputs; the contract checks that every manifest group is routed exactly once and that all referenced commands exist.
+- The static group includes `foundations-test.mjs`; core browser coverage includes bundle-loading, recent-hubs and theme-state checks, which had previously been outside the CI groups.
+- The Shattered Foil `?sfTest=1` seam is compiled only in Vite development mode; its browser contract runs against Vite's dev server, and the production freshness test confirms the API is absent from built bundles.
+- Chromium browser binaries are cached by runner OS and the `package-lock.json` hash (which pins Playwright); each job still installs Chromium's OS dependencies, and downloads the browser only on a cache miss.
 - Each command now logs duration and exit status and adds timing to the GitHub job summary. Job names expose which group or shard is still running.
 - Failure diagnostics and per-shard seasonal reports are uploaded as short-lived artifacts. No successful test result is cached across different commits; only npm downloads and the current run's built artifact are reused.
 - No contrast threshold, ad-spacing assertion, gameplay rule, or runtime storage contract is weakened.
@@ -46,4 +49,4 @@ Draft updates no longer pay for the full matrix. Full release wall-clock time is
 
 ## Pass 2 scope
 
-This CI change is the first part of Pass 2. The shared immersive shell is now implemented. `npm run test:immersive-browser` runs in draft smoke and full core verification: three Experiences, portrait/landscape/desktop, both themes, five solitaire modes, eight localized toolbars, engine identity, rejected fullscreen, keyboard exit and route cleanup. Full current-commit CI and device review are still required before release. New Experience banner placements and Google HTML5 activation remain outside this pass.
+This CI change is the first part of Pass 2. The shared immersive shell is now implemented. `npm run test:immersive-browser` runs in smoke for both fast and full modes (and is not duplicated in the core matrix): three Experiences, portrait/landscape/desktop, both themes, five solitaire modes, eight localized toolbars, engine identity, rejected fullscreen, keyboard exit and route cleanup. Full current-commit CI and device review are still required before release. New Experience banner placements and Google HTML5 activation remain outside this pass.

@@ -3,21 +3,13 @@ import { spawn } from 'node:child_process';
 
 // Run the same ordered verification suite while surfacing the failing command
 // and recent output as an Actions annotation when remote log downloads fail.
-const defaultCommands = [
-  ['node', 'scripts/ci-contract-test.mjs'],
-  ['npm', 'run', 'build'], ['npm', 'run', 'test:calendar'], ['npm', 'run', 'test:ambient-mixer'],
-  ['npm', 'run', 'test:vertical-slice'], ['npm', 'run', 'test:analytics'], ['npm', 'run', 'test:ambient-mixer-browser'],
-  ['node', 'scripts/smoke-test.mjs'], ['npm', 'run', 'test:content'],
-  ['npm', 'run', 'test:assets'], ['npm', 'run', 'test:assets-browser'], ['npm', 'run', 'test:content-browser'], ['npm', 'run', 'test:edge-headers'],
-  ['npm', 'run', 'test:playwright'],
-];
 const group = process.env.CI_VERIFY_GROUP;
 if (group && !Object.hasOwn(verificationGroups, group)) throw new Error(`Unknown verification group: ${group}`);
 const fast = process.argv.includes('--fast');
 if (process.argv.slice(2).some(arg => arg !== '--fast')) throw new Error('Supported option: --fast (omit for full verification)');
 if (group && fast) throw new Error('Choose a CI group or --fast, not both');
 const selected = fast ? [...verificationGroups.static, ...verificationGroups.smoke] : group ? verificationGroups[group] : null;
-const commands = selected ? selected.map(command => command.split(' ')) : defaultCommands;
+const commands = (selected ?? Object.values(verificationGroups).flat()).map(command => command.split(' '));
 const suiteStarted = Date.now();
 for (const [command, ...args] of commands) {
   console.log(`\n--- ${command} ${args.join(' ')} ---`);
