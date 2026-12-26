@@ -2,7 +2,8 @@
 export const verificationGroups = {
   static: [
     'node scripts/ci-contract-test.mjs',
-    'npm run build', 'npm run test:calendar', 'npm run test:ambient-mixer',
+    'npm run build', 'node scripts/foundations-test.mjs',
+    'npm run test:calendar', 'npm run test:ambient-mixer',
     'npm run test:vertical-slice', 'npm run test:analytics', 'node scripts/smoke-test.mjs',
     'npm run test:content', 'npm run test:assets',
   ],
@@ -13,9 +14,11 @@ export const verificationGroups = {
     'npm run test:arcade-preview-browser',
     'npm run test:arcade-audit-browser',
     'node scripts/playwright-deployment-recovery-test.mjs',
+    'node scripts/playwright-bundle-loading-test.mjs',
     'npm run test:ambient-mixer-browser', 'npm run test:assets-browser',
     'npm run test:home-discovery-browser', 'npm run test:footer-social-browser', 'npm run test:spatial-puzzles-browser',
     'node scripts/playwright-content-test.mjs', 'npm run test:engine-loading-browser',
+    'npm run test:recent-hubs-browser', 'npm run test:theme-state-browser',
     'npm run test:arcade-fullscreen-browser',
     'npm run test:solitaire-layout-browser',
   ],
@@ -32,6 +35,17 @@ export const verificationGroups = {
   holiday: ['npm run test:playwright'],
   smoke: ['node scripts/playwright-release-smoke-test.mjs', 'npm run test:immersive-browser'],
 };
+
+/** Job routing and matrix values shared with the Actions workflow and contracts. */
+export const verificationJobs = {
+  static: 'static',
+  smoke: 'smoke',
+  browser: ['core', 'advertising', 'printables', 'localization'],
+  seasonal: 'holiday',
+  edge: 'edge',
+};
+
+export const seasonalShards = [1, 2, 3, 4, 5, 6];
 
 /** Drafts and manual fast runs get feedback; all other events use full coverage. */
 export function verificationMode(eventName, event = {}) {

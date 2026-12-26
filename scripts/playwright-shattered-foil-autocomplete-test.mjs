@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
-import { preview } from 'vite';
+import { createServer } from 'vite';
 import { stubAdsterraNetwork } from './adsterra-route-stub.mjs';
 
 /**
@@ -35,7 +35,8 @@ const BLOCKED = { mode: 'klondike', foundations: [[], [], [], []], tableau: [['A
 const STOCK_LEFT = { ...CASCADE, stock: ['KH'] };
 const STAGE_EVENT = 'nocharge:experience-stage-active';
 
-const server = await preview({ preview: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+const server = await createServer({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' });
+await server.listen();
 const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
 const browser = await chromium.launch({
   executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined,

@@ -2889,10 +2889,9 @@ case "72": { toggleAutoFinish(this.checked); break; } } }).call(element, event);
         root.querySelectorAll('.modal-overlay.open').forEach(modal => closeModal(modal.id));
       }
     });
-    // Browser-test seam. Inert unless the page URL carries ?sfTest=1, so normal
-    // visitors never reach it. It loads a hand-built position so the
-    // Auto-Complete path can be checked without playing a full deal.
-    if (/[?&]sfTest=1(?:&|$)/.test(location.search)) {
+    // Browser-test seam is enabled only in Vite's non-production dev server.
+    // The query flag alone cannot expose test hooks in a production Pages build.
+    if (import.meta.env.DEV && /[?&]sfTest=1(?:&|$)/.test(location.search)) {
       const SUIT_CODES = { S: 0, H: 1, D: 2, C: 3 };
       globalThis.__shatteredFoilTest = {
         load(spec) {
@@ -2931,7 +2930,7 @@ case "72": { toggleAutoFinish(this.checked); break; } } }).call(element, event);
       disposed = true;
       cleanup.forEach(fn => fn());
       stopAutoComplete();
-      delete globalThis.__shatteredFoilTest;
+      if (import.meta.env.DEV) delete globalThis.__shatteredFoilTest;
       timers.forEach(id => { globalThis.clearTimeout(id); globalThis.clearInterval(id); });
       frames.forEach(id => globalThis.cancelAnimationFrame(id));
       if (audioCtx) audioCtx.close().catch(() => {});

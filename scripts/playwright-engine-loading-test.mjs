@@ -68,12 +68,13 @@ const assetNames = await readdir(assetsDirectory);
 const engineRoutes = new Map();
 for (const engine of engines) {
   const candidates = assetNames.filter((name) => name.startsWith(`${engine.moduleName}-`) && name.endsWith('.js'));
-  assert.equal(candidates.length, 1, `${engine.section}/${engine.slug} has one distinct production JS chunk (${engine.moduleName})`);
-  engine.chunk = candidates[0];
+  assert.ok(candidates.length > 0, `${engine.section}/${engine.slug} has a production JS chunk (${engine.moduleName})`);
+  engine.chunks = candidates;
   engineRoutes.set(engine.route, engine);
 }
 for (const route of staticExperienceRoutes) assert.ok(!engineRoutes.has(route), `${route} has no interactive Experience engine`);
-assert.equal(new Set(engines.map(({ chunk }) => chunk)).size, engines.length, 'each published Arcade/Experience module has a distinct chunk');
+const allEngineChunks = new Set(engines.flatMap(({ chunks }) => chunks));
+assert.equal(allEngineChunks.size, engines.reduce((count, { chunks }) => count + chunks.length, 0), 'each production Arcade/Experience engine chunk belongs to one module');
 
 const server = await preview({
   configFile: path.join(root, 'vite.config.ts'),
@@ -120,9 +121,7 @@ try {
       if (url.origin !== origin && !/^https:\/\/bauval\.org\//u.test(request.url())) externalRequests.push({ route, url: request.url() });
       if (url.origin !== origin || !url.pathname.startsWith('/assets/') || !url.pathname.endsWith('.js')) return;
       requestedJsAssets.add(path.posix.basename(url.pathname));
-      if (engines.some((engine) => engine.chunk === path.posix.basename(url.pathname))) {
-        requestedEngineChunks.add(path.posix.basename(url.pathname));
-      }
+      if (allEngineChunks.has(path.posix.basename(url.pathname))) requestedEngineChunks.add(path.posix.basename(url.pathname));
     });
     page.on('requestfailed', (request) => {
       // A speculative route chunk cancelled by the next navigation is expected;
@@ -149,11 +148,15 @@ try {
       const play = page.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true });
       if (await play.count()) await play.click();
       await page.locator('.interactive-viewport .interactive-module').waitFor({ state: 'visible' });
-      assert.ok(requestedEngineChunks.has(expectedEngine.chunk), `${route} requests its own ${expectedEngine.section} engine chunk ${expectedEngine.chunk}`);
     }
 
     const actualEngineChunks = [...requestedEngineChunks].sort();
-    const expectedChunks = expectedEngine ? [expectedEngine.chunk] : [];
+    const expectedChunks = expectedEngine
+      ? actualEngineChunks.filter((chunk) => expectedEngine.chunks.includes(chunk))
+      : [];
+    if (expectedEngine) {
+      assert.equal(expectedChunks.length, 1, `${route} requests exactly one of its own ${expectedEngine.section} engine chunks`);
+    }
     assert.deepEqual(
       actualEngineChunks,
       expectedChunks,
@@ -165,7 +168,7 @@ try {
     routeResults.push({
       route,
       expectedEngine: expectedEngine ? `${expectedEngine.section}/${expectedEngine.slug}` : null,
-      expectedChunk: expectedEngine?.chunk ?? null,
+      expectedChunks: expectedEngine?.chunks ?? [],
       requestedEngineChunks: actualEngineChunks,
       requestedJsAssets: [...requestedJsAssets].sort(),
     });

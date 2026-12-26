@@ -31,6 +31,13 @@ jobs:
     timeout-minutes: 30
     outputs:
       mode: ${{ steps.mode.outputs.mode }}
+      static_group: ${{ steps.mode.outputs.static_group }}
+      smoke_group: ${{ steps.mode.outputs.smoke_group }}
+      browser_groups: ${{ steps.mode.outputs.browser_groups }}
+      seasonal_shards: ${{ steps.mode.outputs.seasonal_shards }}
+      seasonal_group: ${{ steps.mode.outputs.seasonal_group }}
+      seasonal_shard_count: ${{ steps.mode.outputs.seasonal_shard_count }}
+      edge_group: ${{ steps.mode.outputs.edge_group }}
     steps:
       - uses: actions/checkout@v5
 
@@ -44,9 +51,16 @@ jobs:
         run: |
           node --input-type=module <<'JS'
           import { readFileSync, appendFileSync } from 'node:fs';
-          import { verificationMode } from './scripts/verification-groups.mjs';
+          import { seasonalShards, verificationJobs, verificationMode } from './scripts/verification-groups.mjs';
           const mode = verificationMode(process.env.GITHUB_EVENT_NAME, JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')));
           appendFileSync(process.env.GITHUB_OUTPUT, `mode=${mode}\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `static_group=${verificationJobs.static}\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `smoke_group=${verificationJobs.smoke}\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `browser_groups=${JSON.stringify(verificationJobs.browser)}\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `seasonal_shards=${JSON.stringify(seasonalShards)}\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `seasonal_group=${verificationJobs.seasonal}\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `seasonal_shard_count=${seasonalShards.length}\n`);
+          appendFileSync(process.env.GITHUB_OUTPUT, `edge_group=${verificationJobs.edge}\n`);
           appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Verification: ${mode}\nDraft PRs use development smoke checks. Ready PRs run complete release coverage.\n`);
           JS
 
@@ -55,7 +69,7 @@ jobs:
       - name: Build once and run non-browser checks
         run: node scripts/run-verification.mjs
         env:
-          CI_VERIFY_GROUP: static
+          CI_VERIFY_GROUP: ${{ steps.mode.outputs.static_group }}
 
       # GitHub Pages replaces the whole site. Retain one successful release's
       # hashed bundles so already-open tabs can still resolve their lazy chunks.
@@ -118,12 +132,21 @@ jobs:
           name: verified-site
           path: dist
 
-      - run: npx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - run: npx playwright install-deps chromium
+
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
 
       - name: Representative development browser checks
         run: node scripts/run-verification.mjs
         env:
-          CI_VERIFY_GROUP: smoke
+          CI_VERIFY_GROUP: ${{ needs.prepare.outputs.smoke_group }}
 
       - name: Save smoke diagnostics
         if: failure() || cancelled()
@@ -141,7 +164,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [core, advertising, printables, localization]
+        group: ${{ fromJSON(needs.prepare.outputs.browser_groups) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -159,7 +182,16 @@ jobs:
           name: verified-site
           path: dist
 
-      - run: npx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - run: npx playwright install-deps chromium
+
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
 
       - name: Browser regression group
         run: node scripts/run-verification.mjs
@@ -182,7 +214,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: ${{ fromJSON(needs.prepare.outputs.seasonal_shards) }}
     runs-on: ubuntu-latest
     # Keep the job alive long enough for the verification runner's 2-hour
     # watchdog to report its timeout and let the diagnostics upload run.
@@ -202,13 +234,22 @@ jobs:
           name: verified-site
           path: dist
 
-      - run: npx playwright install --with-deps chromium
+      - uses: actions/cache@v4
+        id: playwright-cache
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
 
-      - name: Full seasonal matrix, route shard ${{ matrix.shard }}/6
+      - run: npx playwright install-deps chromium
+
+      - if: steps.playwright-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+
+      - name: Full seasonal matrix, route shard ${{ matrix.shard }}/${{ needs.prepare.outputs.seasonal_shard_count }}
         run: node scripts/run-verification.mjs
         env:
-          CI_VERIFY_GROUP: holiday
-          HOLIDAY_ROUTE_BATCH: ${{ matrix.shard }}/6
+          CI_VERIFY_GROUP: ${{ needs.prepare.outputs.seasonal_group }}
+          HOLIDAY_ROUTE_BATCH: ${{ matrix.shard }}/${{ needs.prepare.outputs.seasonal_shard_count }}
 
       - name: Save seasonal diagnostics
         if: always()
@@ -228,7 +269,10 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - run: node scripts/check-edge-headers.mjs
+      - name: Run edge verification group
+        run: node scripts/run-verification.mjs
+        env:
+          CI_VERIFY_GROUP: ${{ needs.prepare.outputs.edge_group }}
 
   # Preserve the existing stable check name. A green draft check is explicitly
   # development-only; ready_for_review triggers the full current-commit gate.

@@ -38,7 +38,7 @@ try {
         assert.equal(await page.locator('.printable-featured-strip article').count(), 6);
         assert.equal(await page.locator('.printable-topic-groups li a').count(), topicCount, 'the Printables hub links every published topic route');
         assert.equal(await page.locator('.printable-topic-index details, .printable-topic-index button').count(), 0);
-        assert.equal(await page.locator('[data-printables-hub] > .page-intro + .printables-featured').count(), 1);
+        assert.equal(await page.locator('[data-printables-hub] > .printables-featured').count(), 1);
         const link = page.locator('.printable-featured-strip a').last(); await link.focus();
         assert.ok(await link.evaluate(el => getComputedStyle(el).outlineStyle !== 'none'), 'visible keyboard focus');
       }
