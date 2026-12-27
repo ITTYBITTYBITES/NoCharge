@@ -26,6 +26,8 @@
 - [Mazes for a quiet evening](https://nocharge.net/guides/mazes-for-a-quiet-evening/): Route choice, pacing, dead-end marks, and when to open the answer key.
 - [4×4 mini Sudoku with kids or a classroom](https://nocharge.net/guides/mini-4x4-sudoku-with-kids-and-classrooms/): Running a set, starting clues, erasable pencil notes, and answer-key checks.
 - [Winter and holiday printables for flexible, screen-free activity](https://nocharge.net/guides/winter-holiday-printable-activities/): Choose evergreen seasonal mazes, mini Sudoku, and open-ended paper activities, then prepare readable Letter or A4 copies.
+- [How to solve a nonogram on paper](https://nocharge.net/guides/how-to-solve-nonograms-on-paper/): Reading clues, marking certain squares, and checking a guess before committing.
+- [Word searches for classrooms and travel: choosing a grid](https://nocharge.net/guides/word-search-classroom-and-travel-guide/): Grid size, reading directions, vocabulary checks, and a separate answer key.
 - [How to Plan a Game Level on Paper Before Opening Your Engine](https://nocharge.net/guides/how-to-plan-a-game-level-on-paper/): Paper-first workflow from the one-page design document through top-down, isometric, and measured movement planning.
 - [Pacing a Level with a Beat Chart and Tension Curve](https://nocharge.net/guides/pacing-a-level-with-a-beat-chart/): Splitting a level into beats, drawing a tension curve, and using loops and sightlines.
 - [Designing Fair Combat Arenas, Stealth Patrols, and Puzzles](https://nocharge.net/guides/designing-fair-combat-arenas-stealth-and-puzzles/): Readable arenas, patrol loops, lock-and-key chains, puzzle dependencies, and reward placement.

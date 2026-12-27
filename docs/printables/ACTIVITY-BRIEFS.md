@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 384 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 422 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -236,7 +236,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-01 — Flower Garden 5×5 Nonogram
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/flower-garden-nonogram/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Flower Garden 5×5 Nonogram activity; do not regenerate or rename it.
@@ -246,7 +246,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-02 — Nonograms: 5x5 full-line starter
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-5x5-full-line-starter/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 5x5 full-line starter
@@ -256,7 +256,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-03 — Nonograms: 5x5 overlap starter
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-5x5-overlap-starter/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 5x5 overlap starter
@@ -266,7 +266,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-04 — Nonograms: 5x5 separated runs
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-5x5-separated-runs/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 5x5 separated runs
@@ -276,7 +276,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-05 — Nonograms: 5x5 edge-led deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-5x5-edge-led-deductions/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 5x5 edge-led deductions
@@ -286,7 +286,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-06 — Nonograms: 5x5 cross-checking practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-5x5-cross-checking-practice/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 5x5 cross-checking practice
@@ -296,7 +296,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-07 — Nonograms: 6x6 two-run rows
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-6x6-two-run-rows/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 two-run rows
@@ -306,7 +306,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-08 — Nonograms: 6x6 empty-line deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-6x6-empty-line-deductions/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 empty-line deductions
@@ -316,7 +316,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-09 — Nonograms: 6x6 alternating clue lengths
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-6x6-alternating-clue-lengths/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 alternating clue lengths
@@ -326,7 +326,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-10 — Nonograms: 6x6 asymmetric silhouette
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-6x6-asymmetric-silhouette/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 asymmetric silhouette
@@ -336,7 +336,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-11 — Nonograms: 6x6 center overlap
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-6x6-center-overlap/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 center overlap
@@ -346,7 +346,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-12 — Nonograms: 8x8 three-run practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-8x8-three-run-practice/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 8x8 three-run practice
@@ -356,7 +356,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-13 — Nonograms: 8x8 border-led puzzle
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-8x8-border-led-puzzle/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 8x8 border-led puzzle
@@ -366,7 +366,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-14 — Nonograms: 8x8 sparse silhouette
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-8x8-sparse-silhouette/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 8x8 sparse silhouette
@@ -376,7 +376,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-15 — Nonograms: 8x8 intersecting overlaps
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-8x8-intersecting-overlaps/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 8x8 intersecting overlaps
@@ -386,7 +386,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-16 — Nonograms: 8x8 empty-cell reasoning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-8x8-empty-cell-reasoning/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 8x8 empty-cell reasoning
@@ -396,7 +396,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-17 — Nonograms: 10x10 framed silhouette
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-10x10-framed-silhouette/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 10x10 framed silhouette
@@ -406,7 +406,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-18 — Nonograms: 10x10 many short runs
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-10x10-many-short-runs/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 10x10 many short runs
@@ -416,7 +416,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-19 — Nonograms: 10x10 long-run overlaps
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-10x10-long-run-overlaps/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 10x10 long-run overlaps
@@ -426,7 +426,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 #### P02-20 — Nonograms: 10x10 asymmetric object
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/nonograms-10x10-asymmetric-object/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 10x10 asymmetric object
@@ -2193,7 +2193,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-01 — Space Word Search
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/space-word-search/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Review and retain the existing Space Word Search activity; do not regenerate or rename it.
@@ -2203,7 +2203,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-02 — Word Searches: Garden tool vocabulary
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-garden-tool-vocabulary/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Garden tool vocabulary
@@ -2213,7 +2213,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-03 — Word Searches: Woodland animal names
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-woodland-animal-names/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Woodland animal names
@@ -2223,7 +2223,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-04 — Word Searches: Ocean habitat words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-ocean-habitat-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Ocean habitat words
@@ -2233,7 +2233,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-05 — Word Searches: Weather observation words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-weather-observation-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Weather observation words
@@ -2243,7 +2243,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-06 — Word Searches: Night sky vocabulary
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-night-sky-vocabulary/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Night sky vocabulary
@@ -2253,7 +2253,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-07 — Word Searches: Musical instrument names
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-musical-instrument-names/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Musical instrument names
@@ -2263,7 +2263,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-08 — Word Searches: Kitchen utensil words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-kitchen-utensil-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Kitchen utensil words
@@ -2273,7 +2273,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-09 — Word Searches: Library vocabulary
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-library-vocabulary/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Library vocabulary
@@ -2283,7 +2283,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-10 — Word Searches: Everyday transport words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-everyday-transport-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Everyday transport words
@@ -2293,7 +2293,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-11 — Word Searches: Geometric shape names
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-geometric-shape-names/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Geometric shape names
@@ -2303,7 +2303,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-12 — Word Searches: Tree and leaf words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-tree-and-leaf-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Tree and leaf words
@@ -2313,7 +2313,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-13 — Word Searches: Birdwatching vocabulary
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-birdwatching-vocabulary/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Birdwatching vocabulary
@@ -2323,7 +2323,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-14 — Word Searches: Camping equipment words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-camping-equipment-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Camping equipment words
@@ -2333,7 +2333,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-15 — Word Searches: Friendly community places
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-friendly-community-places/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Friendly community places
@@ -2343,7 +2343,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-16 — Word Searches: Theater backstage vocabulary
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-theater-backstage-vocabulary/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Theater backstage vocabulary
@@ -2353,7 +2353,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-17 — Word Searches: Board-game vocabulary
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-board-game-vocabulary/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Board-game vocabulary
@@ -2363,7 +2363,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-18 — Word Searches: Building material words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-building-material-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Building material words
@@ -2373,7 +2373,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-19 — Word Searches: River landscape words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-river-landscape-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** River landscape words
@@ -2383,7 +2383,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 #### W01-20 — Word Searches: Desert habitat words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-searches-desert-habitat-words/`.
 - **Audience:** families, teachers, libraries.
 - **Task:** Desert habitat words

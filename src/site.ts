@@ -501,9 +501,17 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
   if (entry.kind === 'guide') {
     const webpageId = `${canonical}#webpage`;
     const articleId = `${canonical}#article`;
+    const faq = entry.faq ?? [];
     return {
       '@context': 'https://schema.org',
       '@graph': [
+        ...(faq.length ? [{
+          '@type': 'FAQPage',
+          '@id': `${canonical}#faq`,
+          url: canonical,
+          isPartOf: { '@id': webpageId },
+          mainEntity: faq.map((item) => ({ '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer } })),
+        }] : []),
         {
           '@type': 'WebPage',
           '@id': webpageId,

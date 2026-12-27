@@ -307,9 +307,16 @@ export interface GuideSection {
   steps?: readonly string[];
 }
 
+export interface GuideFAQ {
+  question: string;
+  answer: string;
+}
+
 export interface GuideArticle extends CatalogEntryBase<'guides', 'guide'> {
   sections: readonly GuideSection[];
   relatedSlugs: readonly string[];
+  /** Optional short FAQ; rendered on the page and mirrored as FAQPage JSON-LD. */
+  faq?: readonly GuideFAQ[];
 }
 
 export type PrintableSheetType =

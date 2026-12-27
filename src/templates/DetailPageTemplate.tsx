@@ -181,7 +181,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
         <div className="guide-layout">
           <nav className="guide-toc" aria-label="On this page">
             <h2>On this page</h2>
-            <ol>{entry.sections.map((sectionItem) => <li key={sectionItem.heading}><a href={`#${anchorFor(sectionItem.heading)}`}>{sectionItem.heading}</a></li>)}</ol>
+            <ol>{entry.sections.map((sectionItem) => <li key={sectionItem.heading}><a href={`#${anchorFor(sectionItem.heading)}`}>{sectionItem.heading}</a></li>)}{entry.faq?.length ? <li><a href="#guide-faq">Frequently asked questions</a></li> : null}</ol>
           </nav>
           <div className="guide-article-body">
             {entry.sections.map((sectionItem, index) => (
@@ -197,6 +197,19 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
                 {index === guideAdBreaks.late && <AdSlot slotId="guides-detail-late-editorial" />}
               </Fragment>
             ))}
+            {entry.faq?.length ? (
+              <section id="guide-faq" aria-labelledby="guide-faq-title">
+                <h2 id="guide-faq-title">Frequently asked questions</h2>
+                <dl className="guide-faq">
+                  {entry.faq.map((item) => (
+                    <div key={item.question}>
+                      <dt>{item.question}</dt>
+                      <dd>{item.answer}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ) : null}
           </div>
         </div>
       ) : entry.kind === 'experience' && entry.presentation === 'showcase' ? (

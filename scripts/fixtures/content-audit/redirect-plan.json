@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 528,
+    "publishedDetailRoutes": 568,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
-      "guides": 19,
-      "printables": 447
+      "guides": 21,
+      "printables": 485
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -97,7 +97,9 @@
       "how-to-plan-a-game-level-on-paper",
       "pacing-a-level-with-a-beat-chart",
       "designing-fair-combat-arenas-stealth-and-puzzles",
-      "how-to-run-a-playtest-pass-and-polish-checklist"
+      "how-to-run-a-playtest-pass-and-polish-checklist",
+      "how-to-solve-nonograms-on-paper",
+      "word-search-classroom-and-travel-guide"
     ],
     "publishedPrintableSlugs": [
       "word-ladders-three-letter-four-step-chain",
@@ -546,7 +548,45 @@
       "event-planners-event-materials-inventory",
       "event-planners-host-handoff-checklist",
       "event-planners-event-contingency-worksheet",
-      "event-planners-post-event-feedback-summary"
+      "event-planners-post-event-feedback-summary",
+      "nonograms-10x10-asymmetric-object",
+      "nonograms-10x10-framed-silhouette",
+      "nonograms-10x10-long-run-overlaps",
+      "nonograms-10x10-many-short-runs",
+      "nonograms-5x5-cross-checking-practice",
+      "nonograms-5x5-edge-led-deductions",
+      "nonograms-5x5-full-line-starter",
+      "nonograms-5x5-overlap-starter",
+      "nonograms-5x5-separated-runs",
+      "nonograms-6x6-alternating-clue-lengths",
+      "nonograms-6x6-asymmetric-silhouette",
+      "nonograms-6x6-center-overlap",
+      "nonograms-6x6-empty-line-deductions",
+      "nonograms-6x6-two-run-rows",
+      "nonograms-8x8-border-led-puzzle",
+      "nonograms-8x8-empty-cell-reasoning",
+      "nonograms-8x8-intersecting-overlaps",
+      "nonograms-8x8-sparse-silhouette",
+      "nonograms-8x8-three-run-practice",
+      "word-searches-birdwatching-vocabulary",
+      "word-searches-board-game-vocabulary",
+      "word-searches-building-material-words",
+      "word-searches-camping-equipment-words",
+      "word-searches-desert-habitat-words",
+      "word-searches-everyday-transport-words",
+      "word-searches-friendly-community-places",
+      "word-searches-garden-tool-vocabulary",
+      "word-searches-geometric-shape-names",
+      "word-searches-kitchen-utensil-words",
+      "word-searches-library-vocabulary",
+      "word-searches-musical-instrument-names",
+      "word-searches-night-sky-vocabulary",
+      "word-searches-ocean-habitat-words",
+      "word-searches-river-landscape-words",
+      "word-searches-theater-backstage-vocabulary",
+      "word-searches-tree-and-leaf-words",
+      "word-searches-weather-observation-words",
+      "word-searches-woodland-animal-names"
     ],
     "publishedExperienceSlugs": [
       "barn-road-chronicles",
@@ -557,9 +597,9 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 907,
-    "baseLocaleCanonicalSitemapUrls": 879,
-    "canonicalSitemapUrls": 928,
+    "prerenderedPages": 947,
+    "baseLocaleCanonicalSitemapUrls": 919,
+    "canonicalSitemapUrls": 968,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 289,
     "quietSetupAmazonSearchUrls": 111,

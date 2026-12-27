@@ -17,21 +17,10 @@ import { gardenPathMazeRows as mazeRows, gardenPathMazeSolutionPath as mazeSolut
 import { foldAsciiCase } from '../lib/localePinning';
 import { printableDifficultyLabel, readSudokuDifficulty } from '../lib/printableDifficulty';
 import type { PrintableItem, PrintablePaperSize, PublishedPrintableItem } from '../content/schemas';
+import type { NonogramActivity, WordDirection, WordSearchActivity } from '../content/paperActivities';
 import { LevelDesignWorksheet } from './LevelDesignWorksheet';
 import { LevelDesignSheetLinks } from '../components/LevelDesignSheetLinks';
 
-const nonogramRows = ['01010', '01110', '11111', '01110', '00100'] as const;
-const wordSearchRows = [
-  'STARBSJA',
-  'MIZQHYPG',
-  'OOFCOMET',
-  'OULCTKBS',
-  'NARIZQHY',
-  'PGBOFWNE',
-  'VRDULCTK',
-  'OSJARIZQ',
-] as const;
-const wordSearchWords = ['STAR', 'MOON', 'ORBIT', 'COMET'] as const;
 const multiplicationProblems = [[7, 8], [6, 9], [12, 4], [8, 8], [9, 7], [11, 5], [6, 12], [3, 9], [4, 8], [7, 6], [12, 7], [9, 9]] as const;
 const pixelSailRows = [
   '11111111',
@@ -70,36 +59,36 @@ function answerGrid(rows: readonly (readonly string[])[], label: string) {
   );
 }
 
-function clueRuns(line: string): number[] {
-  const runs: number[] = [];
-  let length = 0;
-  for (const cell of line) {
-    if (cell === '1') length += 1;
-    else if (length > 0) { runs.push(length); length = 0; }
-  }
-  if (length > 0) runs.push(length);
-  return runs.length ? runs : [0];
-}
+const DIRECTION_TEXT: Readonly<Record<WordDirection, string>> = {
+  E: 'left to right', W: 'right to left', S: 'top to bottom', N: 'bottom to top',
+  SE: 'diagonally down and to the right', SW: 'diagonally down and to the left',
+  NE: 'diagonally up and to the right', NW: 'diagonally up and to the left',
+};
 
-function NonogramDrawing({ solution = false }: { solution?: boolean }) {
-  const cell = 58;
-  const left = 130;
-  const top = 145;
-  const size = 5;
-  const width = left + cell * size + 50;
-  const height = top + cell * size + 35;
-  const columns = Array.from({ length: size }, (_, column) => nonogramRows.map((row) => row[column]!).join(''));
+/** Static SVG drawn from authored clues; the solution overlay is the verified bitmap. */
+function NonogramDrawing({ activity, solution = false }: { activity: NonogramActivity; solution?: boolean }) {
+  const size = activity.solution.length;
+  const cell = size <= 5 ? 44 : size <= 8 ? 34 : 28;
+  const longestRowClue = Math.max(...activity.rows.map(clue => (clue.length ? clue : [0]).join(' ').length));
+  const tallestColumnClue = Math.max(...activity.columns.map(clue => clue.length || 1));
+  const left = Math.max(60, longestRowClue * 9 + 22);
+  const top = tallestColumnClue * 24 + 16;
+  const width = left + cell * size + 12;
+  const height = top + cell * size + 12;
+  const describe = (clues: readonly (readonly number[])[]) => clues.map(clue => (clue.length ? clue.join(' ') : '0')).join('; ');
+  const label = `${size} by ${size} nonogram. Row clues, top to bottom: ${describe(activity.rows)}. Column clues, left to right: ${describe(activity.columns)}.`;
+  const regionLines = Array.from({ length: size - 1 }, (_, index) => index + 1).filter(index => size > 5 && index % 5 === 0);
   return (
-    <svg className={`printable-nonogram-svg${solution ? ' printable-nonogram-svg--answer' : ''}`} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={solution ? 'Completed flower nonogram grid' : 'Blank flower nonogram grid with row and column clues'}>
-      <title>{solution ? 'Flower nonogram answer' : 'Flower nonogram puzzle'}</title>
-      <desc>Five rows and five columns. Row clues are one and one, three, five, three, and one. Column clues are one, four, four, four, and one.</desc>
-      {columns.map((line, column) => clueRuns(line).map((run, index, runs) => (
-        <text key={`col-${column}-${index}`} x={left + column * cell + cell / 2} y={top - (runs.length - index - 1) * 24 - 10} textAnchor="middle" className="printable-svg-clue">{run}</text>
+    <svg className={`printable-nonogram-svg${solution ? ' printable-nonogram-svg--answer' : ''}`} viewBox={`0 0 ${width} ${height}`} role="img" aria-label={solution ? `Finished ${size} by ${size} nonogram picture` : label}>
+      <title>{solution ? 'Nonogram answer' : 'Nonogram puzzle'}</title>
+      <desc>{label}</desc>
+      {activity.columns.flatMap((clue, column) => (clue.length ? clue : [0]).map((run, index, runs) => (
+        <text key={`col-${column}-${index}`} x={left + column * cell + cell / 2} y={top - (runs.length - index - 1) * 24 - 8} textAnchor="middle" className="printable-svg-clue">{run}</text>
       )))}
-      {nonogramRows.map((row, rowIndex) => (
-        <text key={`row-${rowIndex}`} x={left - 18} y={top + rowIndex * cell + cell / 2 + 6} textAnchor="end" className="printable-svg-clue">{clueRuns(row).join(' ')}</text>
+      {activity.rows.map((clue, rowIndex) => (
+        <text key={`row-${rowIndex}`} x={left - 10} y={top + rowIndex * cell + cell / 2 + 6} textAnchor="end" className="printable-svg-clue">{(clue.length ? clue : [0]).join(' ')}</text>
       ))}
-      {solution && nonogramRows.flatMap((row, rowIndex) => [...row].map((value, columnIndex) => value === '1' ? (
+      {solution && activity.solution.flatMap((row, rowIndex) => [...row].map((value, columnIndex) => value === '#' ? (
         <rect key={`fill-${rowIndex}-${columnIndex}`} x={left + columnIndex * cell + 3} y={top + rowIndex * cell + 3} width={cell - 6} height={cell - 6} className="printable-svg-solution-cell" />
       ) : null))}
       <rect x={left} y={top} width={cell * size} height={cell * size} className="printable-svg-grid-outline" />
@@ -109,53 +98,57 @@ function NonogramDrawing({ solution = false }: { solution?: boolean }) {
           <line x1={left} y1={top + (index + 1) * cell} x2={left + size * cell} y2={top + (index + 1) * cell} className="printable-svg-grid-line" />
         </g>
       ))}
-      {Array.from({ length: size - 1 }, (_, index) => index === 1 ? (
+      {regionLines.map(index => (
         <g key={`region-${index}`}>
-          <line x1={left + (index + 1) * cell} y1={top} x2={left + (index + 1) * cell} y2={top + size * cell} className="printable-svg-region-line" />
-          <line x1={left} y1={top + (index + 1) * cell} x2={left + size * cell} y2={top + (index + 1) * cell} className="printable-svg-region-line" />
+          <line x1={left + index * cell} y1={top} x2={left + index * cell} y2={top + size * cell} className="printable-svg-region-line" />
+          <line x1={left} y1={top + index * cell} x2={left + size * cell} y2={top + index * cell} className="printable-svg-region-line" />
         </g>
-      ) : null)}
+      ))}
     </svg>
   );
 }
 
-function NonogramSheet({ showAnswerKey }: { showAnswerKey: boolean }) {
+function NonogramSheet({ activity, prompts, showAnswerKey }: { activity: NonogramActivity; prompts: readonly string[]; showAnswerKey: boolean }) {
   return (
     <>
       <section className="printable-activity" aria-labelledby="nonogram-puzzle-title">
-        <h3 id="nonogram-puzzle-title">Use the clues to find the flower</h3>
-        <p>Numbers show consecutive filled cells. Leave at least one empty cell between separate runs.</p>
-        <div className="printable-vector-frame"><NonogramDrawing /></div>
-        <p className="printable-small-note">Fill a square when a clue proves it belongs to a run; use a light X for a confirmed empty square.</p>
+        <h3 id="nonogram-puzzle-title">Use the clues to uncover the picture</h3>
+        <p>Row numbers read left to right and column numbers read top to bottom. Each number is one run of filled squares, and runs are separated by at least one empty square.</p>
+        <ol className="printable-authored-prompts">{prompts.map(prompt => <li key={prompt}><p>{prompt}</p></li>)}</ol>
+        <div className="printable-vector-frame"><NonogramDrawing activity={activity} /></div>
+        <p className="printable-small-note">Fill a square when a clue proves it; use a light X for a confirmed empty square.</p>
       </section>
       <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-labelledby="nonogram-answer-title">
         <h3 id="nonogram-answer-title">Answer key</h3>
-        <p>The filled cells form a simple flower. The clues—not the picture—are the solving rules.</p>
-        <div className="printable-vector-frame"><NonogramDrawing solution /></div>
+        <p>{activity.tier === 'trial-check' ? 'This picture needs one checked guess; the finished grid is below.' : 'The clues alone reach the finished grid below, with no guessing.'}</p>
+        <div className="printable-vector-frame"><NonogramDrawing activity={activity} solution /></div>
       </section>
     </>
   );
 }
 
-function WordSearchSheet({ found, onFoundChange, showAnswerKey }: {
+function WordSearchSheet({ activity, prompts, found, onFoundChange, showAnswerKey }: {
+  activity: WordSearchActivity;
+  prompts: readonly string[];
   found: ReadonlySet<string>;
   onFoundChange: (word: string, checked: boolean) => void;
   showAnswerKey: boolean;
 }) {
+  const dense = activity.size >= 13;
   return (
     <>
       <section className="printable-activity" aria-labelledby="word-search-puzzle-title">
-        <h3 id="word-search-puzzle-title">Find the four hidden words</h3>
-        <p>Words run in a straight horizontal, vertical, or diagonal line; they may read in either direction.</p>
+        <h3 id="word-search-puzzle-title">Find the {activity.words.length} hidden words</h3>
+        <ol className="printable-authored-prompts">{prompts.map(prompt => <li key={prompt}><p>{prompt}</p></li>)}</ol>
         <div className="printable-word-search-layout">
-          <table className="printable-grid printable-word-grid" aria-label="Space word search letter grid">
-            <tbody>{wordSearchRows.map((row, rowIndex) => (
+          <table className={`printable-grid printable-word-grid${dense ? ' printable-word-grid--dense' : ''}`} aria-label={`${activity.size} by ${activity.size} letter grid`}>
+            <tbody>{activity.grid.map((row, rowIndex) => (
               <tr key={rowIndex}>{[...row].map((letter, columnIndex) => <td key={columnIndex} aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}, ${letter}`}>{letter}</td>)}</tr>
             ))}</tbody>
           </table>
           <div className="printable-word-list">
             <h4>Word list</h4>
-            <ul>{wordSearchWords.map((word) => (
+            <ul>{activity.words.map(({ word }) => (
               <li key={word}>
                 <label className={found.has(word) ? 'is-found' : undefined}>
                   <input type="checkbox" checked={found.has(word)} onChange={(event) => onFoundChange(word, event.target.checked)} aria-label={`Mark ${word} as found`} />
@@ -171,10 +164,9 @@ function WordSearchSheet({ found, onFoundChange, showAnswerKey }: {
         <h3 id="word-search-answer-title">Answer key</h3>
         <p>Coordinates are row and column numbers, starting from the upper-left corner of the grid.</p>
         <ul className="printable-answer-list">
-          <li><strong>STAR:</strong> row 1, columns 1–4, left to right.</li>
-          <li><strong>MOON:</strong> column 1, rows 2–5, top to bottom.</li>
-          <li><strong>ORBIT:</strong> row 8, column 1 to row 4, column 5, diagonally up and right.</li>
-          <li><strong>COMET:</strong> row 3, columns 4–8, left to right.</li>
+          {activity.words.map(placement => (
+            <li key={placement.word}><strong>{placement.word}:</strong> row {placement.row}, column {placement.column}, {DIRECTION_TEXT[placement.direction]}.</li>
+          ))}
         </ul>
       </section>
     </>
@@ -526,6 +518,9 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   if (entry.sheetData?.levelDesign) {
     return <LevelDesignWorksheet spec={entry.sheetData.levelDesign} prompts={entry.sheetData.prompts} title={entry.title} />;
   }
+  const puzzleActivity = entry.sheetData?.activity;
+  if (puzzleActivity?.type === 'nonogram') return <NonogramSheet activity={puzzleActivity} prompts={entry.sheetData?.prompts ?? []} showAnswerKey={showAnswerKey} />;
+  if (puzzleActivity?.type === 'word-search') return <WordSearchSheet activity={puzzleActivity} prompts={entry.sheetData?.prompts ?? []} found={foundWords} onFoundChange={onWordFoundChange} showAnswerKey={showAnswerKey} />;
   if (entry.sheetData) {
     const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, logicGroups, activity, layout, difficulty, responseLines = 1 } = entry.sheetData;
     const difficultyReading = difficulty ? readSudokuDifficulty(grid) : null;
@@ -579,8 +574,6 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   switch (entry.sheetType) {
     case 'worksheet': return null; // Publication validation requires authored worksheet data.
     case 'sudoku': case 'mini-sudoku': return null; // Publication validation requires authored grids.
-    case 'nonogram': return <NonogramSheet showAnswerKey={showAnswerKey} />;
-    case 'word-search': return <WordSearchSheet found={foundWords} onFoundChange={onWordFoundChange} showAnswerKey={showAnswerKey} />;
     case 'math-practice': return <MultiplicationSheet showAnswerKey={showAnswerKey} />;
     case 'reading-log': return <ReadingLogSheet />;
     case 'maze': return <MazeSheet showAnswerKey={showAnswerKey} />;
@@ -604,7 +597,8 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
   const topic = getPublishedPrintableTopics().find(candidate => candidate.entries.some(sheet => sheet.id === entry.id));
   const related = getRelatedManifestEntries(entry, 4);
   const { locale } = useT();
-  const wordSearchProgress = `${foundWords.size} of ${wordSearchWords.length} words marked found.`;
+  const wordSearchCount = entry.sheetData?.activity?.type === 'word-search' ? entry.sheetData.activity.words.length : 0;
+  const wordSearchProgress = `${foundWords.size} of ${wordSearchCount} words marked found.`;
   const lastTrackedPrint = useRef<{ key: string; at: number } | null>(null);
 
   const handlePrint = () => {

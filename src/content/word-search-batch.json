@@ -1,0 +1,1950 @@
+[
+  {
+    "leafId": "W01",
+    "slotId": "W01-01",
+    "slug": "space-word-search",
+    "title": "Space Word Search",
+    "summary": "Find six space words in a large-print 12×12 grid. Words run in all eight directions, and the word list sits beside the puzzle.",
+    "featured": true,
+    "tier": "challenge",
+    "instructions": "Words run in all eight directions. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run in all eight directions: across, down, diagonally, and backwards.",
+      "The longest word is ROCKET (6 letters)."
+    ],
+    "answers": [
+      "STAR: row 2, column 6, diagonally down and to the left.",
+      "MOON: row 11, column 11, right to left.",
+      "ORBIT: row 8, column 3, top to bottom.",
+      "COMET: row 2, column 5, diagonally down and to the left.",
+      "ROCKET: row 6, column 5, top to bottom.",
+      "PLANET: row 10, column 11, right to left."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "challenge",
+      "size": 12,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N",
+        "SE",
+        "SW",
+        "NE",
+        "NW"
+      ],
+      "grid": [
+        "KKYJMXKIECEI",
+        "MWEMCSQGKPMZ",
+        "TBGOTEIYVLHG",
+        "YFMAPADQAKOT",
+        "HERSIWHELHXN",
+        "TFYHRQYZHHOR",
+        "EHCKOOJYAUSL",
+        "UFOXCSEDEREE",
+        "ODRFKGXQPAOK",
+        "ZMBGETENALPZ",
+        "RGIATAMNOOMU",
+        "VKTIMNWBZAQH"
+      ],
+      "words": [
+        {
+          "word": "STAR",
+          "row": 2,
+          "column": 6,
+          "direction": "SW"
+        },
+        {
+          "word": "MOON",
+          "row": 11,
+          "column": 11,
+          "direction": "W"
+        },
+        {
+          "word": "ORBIT",
+          "row": 8,
+          "column": 3,
+          "direction": "S"
+        },
+        {
+          "word": "COMET",
+          "row": 2,
+          "column": 5,
+          "direction": "SW"
+        },
+        {
+          "word": "ROCKET",
+          "row": 6,
+          "column": 5,
+          "direction": "S"
+        },
+        {
+          "word": "PLANET",
+          "row": 10,
+          "column": 11,
+          "direction": "W"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-02",
+    "slug": "word-searches-garden-tool-vocabulary",
+    "title": "Garden Tools Word Search",
+    "summary": "A 10×10 starter with six garden tools, all running forward: left to right, top to bottom, or diagonally down and right.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Words run forward only. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; top to bottom; diagonally down and to the right.",
+      "The longest word is TROWEL (6 letters)."
+    ],
+    "answers": [
+      "RAKE: row 8, column 1, left to right.",
+      "HOE: row 6, column 5, diagonally down and to the right.",
+      "SPADE: row 3, column 9, top to bottom.",
+      "TROWEL: row 3, column 3, left to right.",
+      "HOSE: row 10, column 6, left to right.",
+      "FORK: row 10, column 1, left to right."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "starter",
+      "size": 10,
+      "directions": [
+        "E",
+        "S",
+        "SE"
+      ],
+      "grid": [
+        "BNCKVOGACB",
+        "WBNRGNITJG",
+        "UFTROWELSY",
+        "GZHPFUAHPY",
+        "HHVQBKMRAG",
+        "MGKMHDEADE",
+        "YYLNNOLAEG",
+        "RAKEONEZIC",
+        "YOHFDDABCZ",
+        "FORKOHOSEV"
+      ],
+      "words": [
+        {
+          "word": "RAKE",
+          "row": 8,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "HOE",
+          "row": 6,
+          "column": 5,
+          "direction": "SE"
+        },
+        {
+          "word": "SPADE",
+          "row": 3,
+          "column": 9,
+          "direction": "S"
+        },
+        {
+          "word": "TROWEL",
+          "row": 3,
+          "column": 3,
+          "direction": "E"
+        },
+        {
+          "word": "HOSE",
+          "row": 10,
+          "column": 6,
+          "direction": "E"
+        },
+        {
+          "word": "FORK",
+          "row": 10,
+          "column": 1,
+          "direction": "E"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-03",
+    "slug": "word-searches-woodland-animal-names",
+    "title": "Woodland Animal Word Search",
+    "summary": "A 12×12 search for seven woodland animals. Words read across or down in either direction.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Words run across or down, forwards or backwards. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; right to left; top to bottom; bottom to top.",
+      "The longest word is BADGER (6 letters)."
+    ],
+    "answers": [
+      "FOX: row 2, column 6, right to left.",
+      "OWL: row 6, column 6, left to right.",
+      "DEER: row 9, column 7, right to left.",
+      "BADGER: row 4, column 10, top to bottom.",
+      "MOLE: row 1, column 1, left to right.",
+      "WOLF: row 10, column 2, left to right.",
+      "BEAVER: row 7, column 9, bottom to top."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "standard",
+      "size": 12,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N"
+      ],
+      "grid": [
+        "MOLEBDEOIRMU",
+        "WLTXOFYVRPKU",
+        "VTYDDFARECLG",
+        "BCBQHQPYVBUS",
+        "POCWQUNPAABV",
+        "HBOJNOWLEDCY",
+        "RJAGFMXEBGLW",
+        "YFGMMNHRUEOU",
+        "VLCREEDEGROM",
+        "GWOLFMIPMNTQ",
+        "LRHJNYQKDANF",
+        "YVZAOQLGLEIE"
+      ],
+      "words": [
+        {
+          "word": "FOX",
+          "row": 2,
+          "column": 6,
+          "direction": "W"
+        },
+        {
+          "word": "OWL",
+          "row": 6,
+          "column": 6,
+          "direction": "E"
+        },
+        {
+          "word": "DEER",
+          "row": 9,
+          "column": 7,
+          "direction": "W"
+        },
+        {
+          "word": "BADGER",
+          "row": 4,
+          "column": 10,
+          "direction": "S"
+        },
+        {
+          "word": "MOLE",
+          "row": 1,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "WOLF",
+          "row": 10,
+          "column": 2,
+          "direction": "E"
+        },
+        {
+          "word": "BEAVER",
+          "row": 7,
+          "column": 9,
+          "direction": "N"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-04",
+    "slug": "word-searches-ocean-habitat-words",
+    "title": "Ocean Habitat Word Search",
+    "summary": "A 14×14 search for eight ocean habitat words in every direction, with the list printed next to the grid.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Words run in all eight directions. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run in all eight directions: across, down, diagonally, and backwards.",
+      "The longest word is DOLPHIN (7 letters)."
+    ],
+    "answers": [
+      "REEF: row 4, column 14, bottom to top.",
+      "KELP: row 7, column 5, diagonally up and to the left.",
+      "CORAL: row 14, column 4, left to right.",
+      "TIDE: row 5, column 7, diagonally up and to the left.",
+      "SHELL: row 9, column 8, left to right.",
+      "CRAB: row 13, column 13, bottom to top.",
+      "DOLPHIN: row 4, column 11, diagonally down and to the left.",
+      "SQUID: row 6, column 12, bottom to top."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "challenge",
+      "size": 14,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N",
+        "SE",
+        "SW",
+        "NE",
+        "NW"
+      ],
+      "grid": [
+        "RHBHFWDBGSYMOF",
+        "BNXEREEODAMDUE",
+        "VSYHDWNZJHCIRE",
+        "XPHEYIUSEVDUKR",
+        "PILIFRTEBOEQSL",
+        "HIOEEPGRLDBSUH",
+        "RDHQKNQPXNBYTU",
+        "QCHEGZHZWTHRIK",
+        "CRXWMINSHELLHU",
+        "NCDGNSCAHSMNBA",
+        "FGWQOKHXFMUCAS",
+        "PZSCXPQNBRLTRM",
+        "RVYERWLABDDCCK",
+        "PUSCORALRZBROY"
+      ],
+      "words": [
+        {
+          "word": "REEF",
+          "row": 4,
+          "column": 14,
+          "direction": "N"
+        },
+        {
+          "word": "KELP",
+          "row": 7,
+          "column": 5,
+          "direction": "NW"
+        },
+        {
+          "word": "CORAL",
+          "row": 14,
+          "column": 4,
+          "direction": "E"
+        },
+        {
+          "word": "TIDE",
+          "row": 5,
+          "column": 7,
+          "direction": "NW"
+        },
+        {
+          "word": "SHELL",
+          "row": 9,
+          "column": 8,
+          "direction": "E"
+        },
+        {
+          "word": "CRAB",
+          "row": 13,
+          "column": 13,
+          "direction": "N"
+        },
+        {
+          "word": "DOLPHIN",
+          "row": 4,
+          "column": 11,
+          "direction": "SW"
+        },
+        {
+          "word": "SQUID",
+          "row": 6,
+          "column": 12,
+          "direction": "N"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-05",
+    "slug": "word-searches-weather-observation-words",
+    "title": "Weather Words Word Search",
+    "summary": "A 10×10 starter for weather words. Each word runs forward, which makes it a good first search for younger solvers.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Words run forward only. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; top to bottom; diagonally down and to the right.",
+      "The longest word is CLOUD (5 letters)."
+    ],
+    "answers": [
+      "RAIN: row 2, column 10, top to bottom.",
+      "SNOW: row 5, column 9, top to bottom.",
+      "WIND: row 10, column 2, left to right.",
+      "CLOUD: row 6, column 8, top to bottom.",
+      "FROST: row 1, column 2, diagonally down and to the right.",
+      "HAIL: row 7, column 10, top to bottom."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "starter",
+      "size": 10,
+      "directions": [
+        "E",
+        "S",
+        "SE"
+      ],
+      "grid": [
+        "JFLZQJAWTI",
+        "MORTXHQQVR",
+        "DIUOSVHZYA",
+        "HDDZSBKBSI",
+        "RRDBCTTOSN",
+        "YDFNBRDCNE",
+        "BIUASMKLOH",
+        "XBWYFSSOWA",
+        "NIMDZDYUEI",
+        "TWINDHMDKL"
+      ],
+      "words": [
+        {
+          "word": "RAIN",
+          "row": 2,
+          "column": 10,
+          "direction": "S"
+        },
+        {
+          "word": "SNOW",
+          "row": 5,
+          "column": 9,
+          "direction": "S"
+        },
+        {
+          "word": "WIND",
+          "row": 10,
+          "column": 2,
+          "direction": "E"
+        },
+        {
+          "word": "CLOUD",
+          "row": 6,
+          "column": 8,
+          "direction": "S"
+        },
+        {
+          "word": "FROST",
+          "row": 1,
+          "column": 2,
+          "direction": "SE"
+        },
+        {
+          "word": "HAIL",
+          "row": 7,
+          "column": 10,
+          "direction": "S"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-06",
+    "slug": "word-searches-night-sky-vocabulary",
+    "title": "Night Sky Word Search",
+    "summary": "A 14×14 night sky search with eight vocabulary words, including several longer words that cross the grid.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Words run in all eight directions. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run in all eight directions: across, down, diagonally, and backwards.",
+      "The longest word is ECLIPSE (7 letters)."
+    ],
+    "answers": [
+      "ECLIPSE: row 12, column 6, left to right.",
+      "ZENITH: row 7, column 5, bottom to top.",
+      "METEOR: row 2, column 12, right to left.",
+      "GALAXY: row 11, column 3, diagonally up and to the right.",
+      "DUSK: row 1, column 10, left to right.",
+      "AURORA: row 7, column 14, bottom to top.",
+      "NEBULA: row 7, column 9, diagonally down and to the left.",
+      "CRATER: row 8, column 12, diagonally up and to the left."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "challenge",
+      "size": 14,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N",
+        "SE",
+        "SW",
+        "NE",
+        "NW"
+      ],
+      "grid": [
+        "CKZQKDOJCDUSKH",
+        "GIUJHLROETEMSA",
+        "MQDBTDRLISEKHR",
+        "ZEQXIIBEZJKMXO",
+        "MOHRNBJWTEZIOR",
+        "APYYEXOYHAJXAU",
+        "FPMSZAXKNKRTKA",
+        "ZYCVAANEAJSCEV",
+        "LSRMLIBGJHFRBU",
+        "BERAQUTKXNGOJQ",
+        "PNGHLPFQCJNHWM",
+        "AZRAHECLIPSETR",
+        "SSUNZWAZLEIVIV",
+        "ICQYCDCAPDRLQV"
+      ],
+      "words": [
+        {
+          "word": "ECLIPSE",
+          "row": 12,
+          "column": 6,
+          "direction": "E"
+        },
+        {
+          "word": "ZENITH",
+          "row": 7,
+          "column": 5,
+          "direction": "N"
+        },
+        {
+          "word": "METEOR",
+          "row": 2,
+          "column": 12,
+          "direction": "W"
+        },
+        {
+          "word": "GALAXY",
+          "row": 11,
+          "column": 3,
+          "direction": "NE"
+        },
+        {
+          "word": "DUSK",
+          "row": 1,
+          "column": 10,
+          "direction": "E"
+        },
+        {
+          "word": "AURORA",
+          "row": 7,
+          "column": 14,
+          "direction": "N"
+        },
+        {
+          "word": "NEBULA",
+          "row": 7,
+          "column": 9,
+          "direction": "SW"
+        },
+        {
+          "word": "CRATER",
+          "row": 8,
+          "column": 12,
+          "direction": "NW"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-07",
+    "slug": "word-searches-musical-instrument-names",
+    "title": "Musical Instrument Word Search",
+    "summary": "A 12×12 search for eight instrument names. Words read across or down, forwards or backwards.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Words run across or down, forwards or backwards. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; right to left; top to bottom; bottom to top.",
+      "The longest word is VIOLIN (6 letters)."
+    ],
+    "answers": [
+      "VIOLIN: row 7, column 1, left to right.",
+      "FLUTE: row 4, column 10, top to bottom.",
+      "DRUM: row 6, column 7, bottom to top.",
+      "PIANO: row 8, column 5, top to bottom.",
+      "OBOE: row 1, column 3, top to bottom.",
+      "TUBA: row 8, column 12, top to bottom.",
+      "HARP: row 11, column 2, bottom to top.",
+      "CELLO: row 10, column 9, bottom to top."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "standard",
+      "size": 12,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N"
+      ],
+      "grid": [
+        "WHOWBAREVZQZ",
+        "CEBNAFGFZTQX",
+        "YZOLKBMVTBOP",
+        "OQEMJNUVFFZL",
+        "ANDMMGRQELCV",
+        "ASUHKHDIOUVT",
+        "VIOLINIZLTIZ",
+        "YPCBPFATLELT",
+        "NRNLIZODELNU",
+        "HAOAAWMDCESB",
+        "SHZANKHYESUA",
+        "TFDSOECWHMDS"
+      ],
+      "words": [
+        {
+          "word": "VIOLIN",
+          "row": 7,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "FLUTE",
+          "row": 4,
+          "column": 10,
+          "direction": "S"
+        },
+        {
+          "word": "DRUM",
+          "row": 6,
+          "column": 7,
+          "direction": "N"
+        },
+        {
+          "word": "PIANO",
+          "row": 8,
+          "column": 5,
+          "direction": "S"
+        },
+        {
+          "word": "OBOE",
+          "row": 1,
+          "column": 3,
+          "direction": "S"
+        },
+        {
+          "word": "TUBA",
+          "row": 8,
+          "column": 12,
+          "direction": "S"
+        },
+        {
+          "word": "HARP",
+          "row": 11,
+          "column": 2,
+          "direction": "N"
+        },
+        {
+          "word": "CELLO",
+          "row": 10,
+          "column": 9,
+          "direction": "N"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-08",
+    "slug": "word-searches-kitchen-utensil-words",
+    "title": "Kitchen Utensil Word Search",
+    "summary": "A 10×10 search for seven kitchen utensils, with forward-only words for a quick warm-up.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Words run forward only. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; top to bottom; diagonally down and to the right.",
+      "The longest word is SPATULA (7 letters)."
+    ],
+    "answers": [
+      "LADLE: row 4, column 3, diagonally down and to the right.",
+      "SPATULA: row 9, column 1, left to right.",
+      "WHISK: row 3, column 4, left to right.",
+      "GRATER: row 3, column 3, diagonally down and to the right.",
+      "TONGS: row 10, column 4, left to right.",
+      "SIEVE: row 4, column 10, top to bottom.",
+      "SKEWER: row 2, column 4, left to right."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "starter",
+      "size": 10,
+      "directions": [
+        "E",
+        "S",
+        "SE"
+      ],
+      "grid": [
+        "HPTVCNVGTY",
+        "CLQSKEWERW",
+        "PIGWHISKTN",
+        "SOLRFPYUIS",
+        "ZMLAAETYMI",
+        "QHWZDTAKKE",
+        "IRPRSLELUV",
+        "KXAEDKERPE",
+        "SPATULAJSF",
+        "DIKTONGSWV"
+      ],
+      "words": [
+        {
+          "word": "LADLE",
+          "row": 4,
+          "column": 3,
+          "direction": "SE"
+        },
+        {
+          "word": "SPATULA",
+          "row": 9,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "WHISK",
+          "row": 3,
+          "column": 4,
+          "direction": "E"
+        },
+        {
+          "word": "GRATER",
+          "row": 3,
+          "column": 3,
+          "direction": "SE"
+        },
+        {
+          "word": "TONGS",
+          "row": 10,
+          "column": 4,
+          "direction": "E"
+        },
+        {
+          "word": "SIEVE",
+          "row": 4,
+          "column": 10,
+          "direction": "S"
+        },
+        {
+          "word": "SKEWER",
+          "row": 2,
+          "column": 4,
+          "direction": "E"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-09",
+    "slug": "word-searches-library-vocabulary",
+    "title": "Library Words Word Search",
+    "summary": "A 12×12 search for eight library words. Use it before a reading session to name the parts of a library.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Words run across or down, forwards or backwards. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; right to left; top to bottom; bottom to top.",
+      "The longest word is BOOKMARK (8 letters)."
+    ],
+    "answers": [
+      "CATALOG: row 2, column 8, top to bottom.",
+      "SHELF: row 9, column 7, bottom to top.",
+      "INDEX: row 2, column 5, right to left.",
+      "AUTHOR: row 1, column 1, left to right.",
+      "BOOKMARK: row 2, column 9, top to bottom.",
+      "ATLAS: row 3, column 6, top to bottom.",
+      "JOURNAL: row 6, column 1, top to bottom.",
+      "ARCHIVE: row 8, column 11, bottom to top."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "standard",
+      "size": 12,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N"
+      ],
+      "grid": [
+        "AUTHORDBXHZZ",
+        "XEDNIEUCBSET",
+        "VVYELAMAOSVB",
+        "MFHWMTFTOKIV",
+        "GFDZPLFAKJHJ",
+        "JPGAAALLMLCQ",
+        "OJNHXSEOANRH",
+        "UBOMNPHGREAN",
+        "RGKHTBSGKJMR",
+        "NNOMFKMMEOOS",
+        "AXBARNWGINGS",
+        "LPMJZEHJDKHF"
+      ],
+      "words": [
+        {
+          "word": "CATALOG",
+          "row": 2,
+          "column": 8,
+          "direction": "S"
+        },
+        {
+          "word": "SHELF",
+          "row": 9,
+          "column": 7,
+          "direction": "N"
+        },
+        {
+          "word": "INDEX",
+          "row": 2,
+          "column": 5,
+          "direction": "W"
+        },
+        {
+          "word": "AUTHOR",
+          "row": 1,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "BOOKMARK",
+          "row": 2,
+          "column": 9,
+          "direction": "S"
+        },
+        {
+          "word": "ATLAS",
+          "row": 3,
+          "column": 6,
+          "direction": "S"
+        },
+        {
+          "word": "JOURNAL",
+          "row": 6,
+          "column": 1,
+          "direction": "S"
+        },
+        {
+          "word": "ARCHIVE",
+          "row": 8,
+          "column": 11,
+          "direction": "N"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-10",
+    "slug": "word-searches-everyday-transport-words",
+    "title": "Everyday Transport Word Search",
+    "summary": "A 10×10 search for seven ways to get around, with forward-only words and a short list.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Words run forward only. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; top to bottom; diagonally down and to the right.",
+      "The longest word is SCOOTER (7 letters)."
+    ],
+    "answers": [
+      "BUS: row 4, column 1, left to right.",
+      "TRAM: row 6, column 1, diagonally down and to the right.",
+      "FERRY: row 5, column 1, left to right.",
+      "TAXI: row 9, column 5, left to right.",
+      "TRAIN: row 2, column 5, left to right.",
+      "BIKE: row 3, column 6, left to right.",
+      "SCOOTER: row 1, column 1, left to right."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "starter",
+      "size": 10,
+      "directions": [
+        "E",
+        "S",
+        "SE"
+      ],
+      "grid": [
+        "SCOOTERTLI",
+        "DUIFTRAINX",
+        "QSQHZBIKEV",
+        "BUSOGRTAIT",
+        "FERRYOUDEI",
+        "TPCEWUWADT",
+        "WRCMKNENQP",
+        "FTAYUHWVVO",
+        "XVHMTAXIZB",
+        "TYRWFYTRTI"
+      ],
+      "words": [
+        {
+          "word": "BUS",
+          "row": 4,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "TRAM",
+          "row": 6,
+          "column": 1,
+          "direction": "SE"
+        },
+        {
+          "word": "FERRY",
+          "row": 5,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "TAXI",
+          "row": 9,
+          "column": 5,
+          "direction": "E"
+        },
+        {
+          "word": "TRAIN",
+          "row": 2,
+          "column": 5,
+          "direction": "E"
+        },
+        {
+          "word": "BIKE",
+          "row": 3,
+          "column": 6,
+          "direction": "E"
+        },
+        {
+          "word": "SCOOTER",
+          "row": 1,
+          "column": 1,
+          "direction": "E"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-11",
+    "slug": "word-searches-geometric-shape-names",
+    "title": "Geometric Shapes Word Search",
+    "summary": "A 14×14 search for eight shape names, with directions that include diagonals in both directions.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Words run in all eight directions. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run in all eight directions: across, down, diagonally, and backwards.",
+      "The longest word is TRIANGLE (8 letters)."
+    ],
+    "answers": [
+      "CIRCLE: row 7, column 4, bottom to top.",
+      "SQUARE: row 7, column 1, diagonally down and to the right.",
+      "TRIANGLE: row 12, column 5, bottom to top.",
+      "RHOMBUS: row 11, column 8, bottom to top.",
+      "OVAL: row 12, column 14, bottom to top.",
+      "PENTAGON: row 9, column 12, bottom to top.",
+      "HEXAGON: row 8, column 13, top to bottom.",
+      "CUBE: row 9, column 11, diagonally down and to the left."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "challenge",
+      "size": 14,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N",
+        "SE",
+        "SW",
+        "NE",
+        "NW"
+      ],
+      "grid": [
+        "HFRRRCHOTIVRFK",
+        "VVYECTEKSGUNXR",
+        "MZWLWKARQXLOLK",
+        "YFFCIUPNOZMGPX",
+        "TVLREZPSTIFAIR",
+        "AFJILQLULZBTFC",
+        "SXKCGBQBOWONTX",
+        "MQPANCQMZVMEHF",
+        "LAUOAVOOBJCPEL",
+        "VFKAIVDHGUWMXA",
+        "VRVKRJWRBVFSAV",
+        "EKSMTEZEWETLGO",
+        "FUYXIKPHITJSOS",
+        "MPRYPSMIUVHCNV"
+      ],
+      "words": [
+        {
+          "word": "CIRCLE",
+          "row": 7,
+          "column": 4,
+          "direction": "N"
+        },
+        {
+          "word": "SQUARE",
+          "row": 7,
+          "column": 1,
+          "direction": "SE"
+        },
+        {
+          "word": "TRIANGLE",
+          "row": 12,
+          "column": 5,
+          "direction": "N"
+        },
+        {
+          "word": "RHOMBUS",
+          "row": 11,
+          "column": 8,
+          "direction": "N"
+        },
+        {
+          "word": "OVAL",
+          "row": 12,
+          "column": 14,
+          "direction": "N"
+        },
+        {
+          "word": "PENTAGON",
+          "row": 9,
+          "column": 12,
+          "direction": "N"
+        },
+        {
+          "word": "HEXAGON",
+          "row": 8,
+          "column": 13,
+          "direction": "S"
+        },
+        {
+          "word": "CUBE",
+          "row": 9,
+          "column": 11,
+          "direction": "SW"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-12",
+    "slug": "word-searches-tree-and-leaf-words",
+    "title": "Tree and Leaf Word Search",
+    "summary": "A 12×12 search for eight tree and leaf words, useful with a nature walk or a leaf-identification sheet.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Words run across or down, forwards or backwards. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; right to left; top to bottom; bottom to top.",
+      "The longest word is WILLOW (6 letters)."
+    ],
+    "answers": [
+      "MAPLE: row 11, column 3, left to right.",
+      "OAK: row 10, column 1, bottom to top.",
+      "BIRCH: row 1, column 11, top to bottom.",
+      "WILLOW: row 7, column 10, right to left.",
+      "ASPEN: row 12, column 2, bottom to top.",
+      "CEDAR: row 12, column 5, right to left.",
+      "LEAF: row 4, column 6, left to right.",
+      "ROOT: row 12, column 8, bottom to top."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "standard",
+      "size": 12,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N"
+      ],
+      "grid": [
+        "JORJKUPHPWBA",
+        "MMNQJDYRQPIQ",
+        "QDWFIHVVRGRR",
+        "DXBDOLEAFWCT",
+        "QDISZDCNZAHU",
+        "GUYSHGSPTSBM",
+        "TIGIWOLLIWBG",
+        "KNDLIYCFGBRW",
+        "AEVQSCSTSMJU",
+        "OPNRZPUOSWVF",
+        "TSMAPLEOHKNV",
+        "RADECVSRWOJU"
+      ],
+      "words": [
+        {
+          "word": "MAPLE",
+          "row": 11,
+          "column": 3,
+          "direction": "E"
+        },
+        {
+          "word": "OAK",
+          "row": 10,
+          "column": 1,
+          "direction": "N"
+        },
+        {
+          "word": "BIRCH",
+          "row": 1,
+          "column": 11,
+          "direction": "S"
+        },
+        {
+          "word": "WILLOW",
+          "row": 7,
+          "column": 10,
+          "direction": "W"
+        },
+        {
+          "word": "ASPEN",
+          "row": 12,
+          "column": 2,
+          "direction": "N"
+        },
+        {
+          "word": "CEDAR",
+          "row": 12,
+          "column": 5,
+          "direction": "W"
+        },
+        {
+          "word": "LEAF",
+          "row": 4,
+          "column": 6,
+          "direction": "E"
+        },
+        {
+          "word": "ROOT",
+          "row": 12,
+          "column": 8,
+          "direction": "N"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-13",
+    "slug": "word-searches-birdwatching-vocabulary",
+    "title": "Birdwatching Word Search",
+    "summary": "A 14×14 search for eight birdwatching words, including the longer word MIGRATE.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Words run in all eight directions. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run in all eight directions: across, down, diagonally, and backwards.",
+      "The longest word is FEATHER (7 letters)."
+    ],
+    "answers": [
+      "PERCH: row 6, column 9, bottom to top.",
+      "FEATHER: row 5, column 1, diagonally down and to the right.",
+      "MIGRATE: row 1, column 8, diagonally down and to the left.",
+      "NEST: row 8, column 10, diagonally up and to the right.",
+      "WING: row 8, column 14, right to left.",
+      "BEAK: row 11, column 8, left to right.",
+      "FLOCK: row 6, column 8, top to bottom.",
+      "TALON: row 10, column 1, top to bottom."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "challenge",
+      "size": 14,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N",
+        "SE",
+        "SW",
+        "NE",
+        "NW"
+      ],
+      "grid": [
+        "DWACJIXMKXFIDB",
+        "OCJECMISHSFZIU",
+        "AZKJLGBKCFLHUW",
+        "UNNPREDDRDADMP",
+        "FZJAKOTTEPUETQ",
+        "ZETROXWFPJFSBX",
+        "KEASSTCLLMERGH",
+        "DPPTXUPOENGNIW",
+        "GVKYHEUCRNMPHP",
+        "TGCFGECKAPQOQS",
+        "ATNRLIRBEAKZGO",
+        "LSZFVXWTFHWIGS",
+        "OIEZUZIGWJLDQH",
+        "NWYWFFZHHBOSNH"
+      ],
+      "words": [
+        {
+          "word": "PERCH",
+          "row": 6,
+          "column": 9,
+          "direction": "N"
+        },
+        {
+          "word": "FEATHER",
+          "row": 5,
+          "column": 1,
+          "direction": "SE"
+        },
+        {
+          "word": "MIGRATE",
+          "row": 1,
+          "column": 8,
+          "direction": "SW"
+        },
+        {
+          "word": "NEST",
+          "row": 8,
+          "column": 10,
+          "direction": "NE"
+        },
+        {
+          "word": "WING",
+          "row": 8,
+          "column": 14,
+          "direction": "W"
+        },
+        {
+          "word": "BEAK",
+          "row": 11,
+          "column": 8,
+          "direction": "E"
+        },
+        {
+          "word": "FLOCK",
+          "row": 6,
+          "column": 8,
+          "direction": "S"
+        },
+        {
+          "word": "TALON",
+          "row": 10,
+          "column": 1,
+          "direction": "S"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-14",
+    "slug": "word-searches-camping-equipment-words",
+    "title": "Camping Gear Word Search",
+    "summary": "A 12×12 search for eight camping items. Pack-list practice that stays on paper.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Words run across or down, forwards or backwards. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; right to left; top to bottom; bottom to top.",
+      "The longest word is COMPASS (7 letters)."
+    ],
+    "answers": [
+      "TENT: row 1, column 7, right to left.",
+      "STOVE: row 2, column 4, top to bottom.",
+      "COMPASS: row 2, column 3, top to bottom.",
+      "LANTERN: row 9, column 1, bottom to top.",
+      "HATCHET: row 3, column 11, top to bottom.",
+      "CANTEEN: row 7, column 10, right to left.",
+      "TARP: row 1, column 12, top to bottom.",
+      "MAP: row 12, column 10, bottom to top."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "standard",
+      "size": 12,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N"
+      ],
+      "grid": [
+        "UGUTNETMEVDT",
+        "HLCSEFWVTRRA",
+        "NCOTANJEDMHR",
+        "RKMOQYGCLDAP",
+        "ESPVXCOWJZTG",
+        "TYAERTJWDZCF",
+        "NKSNEETNACHC",
+        "AISEKNUFRGEL",
+        "LBHOWHOGWITW",
+        "KYHBWCDCXPFT",
+        "QFSFPFTQAAFX",
+        "YVDSTSWKTMDH"
+      ],
+      "words": [
+        {
+          "word": "TENT",
+          "row": 1,
+          "column": 7,
+          "direction": "W"
+        },
+        {
+          "word": "STOVE",
+          "row": 2,
+          "column": 4,
+          "direction": "S"
+        },
+        {
+          "word": "COMPASS",
+          "row": 2,
+          "column": 3,
+          "direction": "S"
+        },
+        {
+          "word": "LANTERN",
+          "row": 9,
+          "column": 1,
+          "direction": "N"
+        },
+        {
+          "word": "HATCHET",
+          "row": 3,
+          "column": 11,
+          "direction": "S"
+        },
+        {
+          "word": "CANTEEN",
+          "row": 7,
+          "column": 10,
+          "direction": "W"
+        },
+        {
+          "word": "TARP",
+          "row": 1,
+          "column": 12,
+          "direction": "S"
+        },
+        {
+          "word": "MAP",
+          "row": 12,
+          "column": 10,
+          "direction": "N"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-15",
+    "slug": "word-searches-friendly-community-places",
+    "title": "Community Places Word Search",
+    "summary": "A 12×12 search for eight places in a neighbourhood, a useful starting point for a map or a local walk.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Words run across or down, forwards or backwards. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; right to left; top to bottom; bottom to top.",
+      "The longest word is LIBRARY (7 letters)."
+    ],
+    "answers": [
+      "LIBRARY: row 7, column 11, bottom to top.",
+      "PARK: row 4, column 1, top to bottom.",
+      "BAKERY: row 8, column 3, bottom to top.",
+      "CLINIC: row 12, column 8, right to left.",
+      "MARKET: row 4, column 5, top to bottom.",
+      "SCHOOL: row 4, column 7, top to bottom.",
+      "MUSEUM: row 10, column 10, right to left.",
+      "CAFE: row 2, column 2, top to bottom."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "standard",
+      "size": 12,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N"
+      ],
+      "grid": [
+        "PMJVTMZGQYYD",
+        "RCVLFONFMCRI",
+        "OAYBVLUJVVAN",
+        "PFRMMISFHBRO",
+        "AEEMATCYXLBA",
+        "RNKIRSHZHGIS",
+        "KFAIKGOIMXLP",
+        "LQBUEZOQWMTP",
+        "WMTETELUWDFA",
+        "TQZYMUESUMXO",
+        "AEICPUJVPFRO",
+        "GUCINILCUNXS"
+      ],
+      "words": [
+        {
+          "word": "LIBRARY",
+          "row": 7,
+          "column": 11,
+          "direction": "N"
+        },
+        {
+          "word": "PARK",
+          "row": 4,
+          "column": 1,
+          "direction": "S"
+        },
+        {
+          "word": "BAKERY",
+          "row": 8,
+          "column": 3,
+          "direction": "N"
+        },
+        {
+          "word": "CLINIC",
+          "row": 12,
+          "column": 8,
+          "direction": "W"
+        },
+        {
+          "word": "MARKET",
+          "row": 4,
+          "column": 5,
+          "direction": "S"
+        },
+        {
+          "word": "SCHOOL",
+          "row": 4,
+          "column": 7,
+          "direction": "S"
+        },
+        {
+          "word": "MUSEUM",
+          "row": 10,
+          "column": 10,
+          "direction": "W"
+        },
+        {
+          "word": "CAFE",
+          "row": 2,
+          "column": 2,
+          "direction": "S"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-16",
+    "slug": "word-searches-theater-backstage-vocabulary",
+    "title": "Backstage Theater Word Search",
+    "summary": "A 14×14 search for eight backstage terms, with the longer words crossing the grid in every direction.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Words run in all eight directions. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run in all eight directions: across, down, diagonally, and backwards.",
+      "The longest word is SPOTLIGHT (9 letters)."
+    ],
+    "answers": [
+      "CURTAIN: row 8, column 9, bottom to top.",
+      "CUE: row 6, column 3, bottom to top.",
+      "WINGS: row 1, column 3, diagonally down and to the right.",
+      "PROMPT: row 14, column 8, bottom to top.",
+      "SPOTLIGHT: row 6, column 6, top to bottom.",
+      "SCRIM: row 14, column 13, right to left.",
+      "RIGGING: row 7, column 8, diagonally up and to the left.",
+      "SCENE: row 5, column 5, diagonally down and to the left."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "challenge",
+      "size": 14,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N",
+        "SE",
+        "SW",
+        "NE",
+        "NW"
+      ],
+      "grid": [
+        "DGWYSYBDKDTQJR",
+        "KRNIEWCKNTOOYV",
+        "QVYINZPVIPKPZG",
+        "TQEQGGJZAVVMQE",
+        "PKUZSGSJTANPTL",
+        "JJCCTSIQRLQJHE",
+        "ZOEJVPJRUQTRCT",
+        "UNTRQOIFCQRQTO",
+        "EXPUATDTEKUVTH",
+        "LDOAZLCPXJVGKT",
+        "JZTCGIFMJZZHYP",
+        "ZYPXMGGOAJGSPS",
+        "LAXLAHSRUWOLRK",
+        "DXLQUTAPMIRCSM"
+      ],
+      "words": [
+        {
+          "word": "CURTAIN",
+          "row": 8,
+          "column": 9,
+          "direction": "N"
+        },
+        {
+          "word": "CUE",
+          "row": 6,
+          "column": 3,
+          "direction": "N"
+        },
+        {
+          "word": "WINGS",
+          "row": 1,
+          "column": 3,
+          "direction": "SE"
+        },
+        {
+          "word": "PROMPT",
+          "row": 14,
+          "column": 8,
+          "direction": "N"
+        },
+        {
+          "word": "SPOTLIGHT",
+          "row": 6,
+          "column": 6,
+          "direction": "S"
+        },
+        {
+          "word": "SCRIM",
+          "row": 14,
+          "column": 13,
+          "direction": "W"
+        },
+        {
+          "word": "RIGGING",
+          "row": 7,
+          "column": 8,
+          "direction": "NW"
+        },
+        {
+          "word": "SCENE",
+          "row": 5,
+          "column": 5,
+          "direction": "SW"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-17",
+    "slug": "word-searches-board-game-vocabulary",
+    "title": "Board Game Word Search",
+    "summary": "A 10×10 search for eight board-game words. Keep the rules sheet nearby for a quick game-night warm-up.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Words run forward only. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; top to bottom; diagonally down and to the right.",
+      "The longest word is TOKEN (5 letters)."
+    ],
+    "answers": [
+      "DICE: row 1, column 6, top to bottom.",
+      "TOKEN: row 5, column 1, left to right.",
+      "BOARD: row 6, column 4, top to bottom.",
+      "PAWN: row 3, column 7, left to right.",
+      "TURN: row 4, column 7, left to right.",
+      "DECK: row 5, column 6, top to bottom.",
+      "SCORE: row 9, column 1, left to right.",
+      "RULES: row 9, column 6, left to right."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "starter",
+      "size": 10,
+      "directions": [
+        "E",
+        "S",
+        "SE"
+      ],
+      "grid": [
+        "KIHIBDQTXO",
+        "TWTRHIUTHN",
+        "NWFDHCPAWN",
+        "MUXKUETURN",
+        "TOKENDYUMV",
+        "CCEBFECIUC",
+        "DQNOSCKQYM",
+        "NLDAJKSLXY",
+        "SCORERULES",
+        "XGIDTKIZHV"
+      ],
+      "words": [
+        {
+          "word": "DICE",
+          "row": 1,
+          "column": 6,
+          "direction": "S"
+        },
+        {
+          "word": "TOKEN",
+          "row": 5,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "BOARD",
+          "row": 6,
+          "column": 4,
+          "direction": "S"
+        },
+        {
+          "word": "PAWN",
+          "row": 3,
+          "column": 7,
+          "direction": "E"
+        },
+        {
+          "word": "TURN",
+          "row": 4,
+          "column": 7,
+          "direction": "E"
+        },
+        {
+          "word": "DECK",
+          "row": 5,
+          "column": 6,
+          "direction": "S"
+        },
+        {
+          "word": "SCORE",
+          "row": 9,
+          "column": 1,
+          "direction": "E"
+        },
+        {
+          "word": "RULES",
+          "row": 9,
+          "column": 6,
+          "direction": "E"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-18",
+    "slug": "word-searches-building-material-words",
+    "title": "Building Materials Word Search",
+    "summary": "A 12×12 search for eight building materials, with longer words such as CONCRETE and PLASTER.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Words run across or down, forwards or backwards. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run left to right; right to left; top to bottom; bottom to top.",
+      "The longest word is CONCRETE (8 letters)."
+    ],
+    "answers": [
+      "BRICK: row 11, column 10, bottom to top.",
+      "MORTAR: row 6, column 9, top to bottom.",
+      "TIMBER: row 3, column 5, left to right.",
+      "GRAVEL: row 11, column 7, right to left.",
+      "CONCRETE: row 1, column 12, top to bottom.",
+      "PLASTER: row 5, column 10, right to left.",
+      "STONE: row 7, column 1, top to bottom.",
+      "SLATE: row 7, column 7, right to left."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "standard",
+      "size": 12,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N"
+      ],
+      "grid": [
+        "GGJORATRXHHC",
+        "DTQOMETFAFHO",
+        "WIDGTIMBERYN",
+        "FKBQSSUFZJUC",
+        "YQQRETSALPBR",
+        "MXWXAZICMFZE",
+        "SNETALSOOKDT",
+        "TVTPDUURRCEE",
+        "OETRHZLWTICI",
+        "NPGXLGXFARNY",
+        "ELEVARGDRBAU",
+        "EPGVWJBTMMEP"
+      ],
+      "words": [
+        {
+          "word": "BRICK",
+          "row": 11,
+          "column": 10,
+          "direction": "N"
+        },
+        {
+          "word": "MORTAR",
+          "row": 6,
+          "column": 9,
+          "direction": "S"
+        },
+        {
+          "word": "TIMBER",
+          "row": 3,
+          "column": 5,
+          "direction": "E"
+        },
+        {
+          "word": "GRAVEL",
+          "row": 11,
+          "column": 7,
+          "direction": "W"
+        },
+        {
+          "word": "CONCRETE",
+          "row": 1,
+          "column": 12,
+          "direction": "S"
+        },
+        {
+          "word": "PLASTER",
+          "row": 5,
+          "column": 10,
+          "direction": "W"
+        },
+        {
+          "word": "STONE",
+          "row": 7,
+          "column": 1,
+          "direction": "S"
+        },
+        {
+          "word": "SLATE",
+          "row": 7,
+          "column": 7,
+          "direction": "W"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-19",
+    "slug": "word-searches-river-landscape-words",
+    "title": "River Landscape Word Search",
+    "summary": "A 14×14 search for eight river landscape words in every direction, with a short list of common terms.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Words run in all eight directions. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run in all eight directions: across, down, diagonally, and backwards.",
+      "The longest word is CURRENT (7 letters)."
+    ],
+    "answers": [
+      "DELTA: row 6, column 5, diagonally up and to the right.",
+      "BANK: row 9, column 11, diagonally up and to the left.",
+      "RAPIDS: row 6, column 10, diagonally up and to the left.",
+      "CURRENT: row 1, column 6, left to right.",
+      "ISLAND: row 3, column 13, top to bottom.",
+      "BEND: row 12, column 3, diagonally up and to the right.",
+      "POOL: row 5, column 7, diagonally up and to the left.",
+      "MEADOW: row 8, column 8, right to left."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "challenge",
+      "size": 14,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N",
+        "SE",
+        "SW",
+        "NE",
+        "NW"
+      ],
+      "grid": [
+        "JLIXSCURRENTGR",
+        "VVTLGDNPAVOYOU",
+        "BKFGODITTHVZIT",
+        "FGCWEOLPOCUNSO",
+        "NWUNFEPBAGBOLZ",
+        "OLZMDRTKMRWGAZ",
+        "DCJTWJBCNKLBNP",
+        "GJWODAEMRAAHDM",
+        "DGERBDROUIBODZ",
+        "ZSUXNVMIYRHLQK",
+        "LOHEVYWHIYDVTR",
+        "FJBAWRYIYYUTHP",
+        "OMSKPUWLTZVBSO",
+        "VEAJAKHULBULJE"
+      ],
+      "words": [
+        {
+          "word": "DELTA",
+          "row": 6,
+          "column": 5,
+          "direction": "NE"
+        },
+        {
+          "word": "BANK",
+          "row": 9,
+          "column": 11,
+          "direction": "NW"
+        },
+        {
+          "word": "RAPIDS",
+          "row": 6,
+          "column": 10,
+          "direction": "NW"
+        },
+        {
+          "word": "CURRENT",
+          "row": 1,
+          "column": 6,
+          "direction": "E"
+        },
+        {
+          "word": "ISLAND",
+          "row": 3,
+          "column": 13,
+          "direction": "S"
+        },
+        {
+          "word": "BEND",
+          "row": 12,
+          "column": 3,
+          "direction": "NE"
+        },
+        {
+          "word": "POOL",
+          "row": 5,
+          "column": 7,
+          "direction": "NW"
+        },
+        {
+          "word": "MEADOW",
+          "row": 8,
+          "column": 8,
+          "direction": "W"
+        }
+      ]
+    }
+  },
+  {
+    "leafId": "W01",
+    "slotId": "W01-20",
+    "slug": "word-searches-desert-habitat-words",
+    "title": "Desert Habitat Word Search",
+    "summary": "A 14×14 search for eight desert habitat words, including the longest list in this set.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Words run in all eight directions. Circle each word as you find it and check it off in the list. The answer key lists where each word starts and which way it runs.",
+    "prompts": [
+      "Words run in all eight directions: across, down, diagonally, and backwards.",
+      "The longest word is SANDSTORM (9 letters)."
+    ],
+    "answers": [
+      "DUNE: row 5, column 9, left to right.",
+      "CACTUS: row 11, column 9, diagonally up and to the right.",
+      "MESA: row 10, column 14, right to left.",
+      "OASIS: row 8, column 3, bottom to top.",
+      "SCORPION: row 3, column 5, top to bottom.",
+      "LIZARD: row 5, column 4, top to bottom.",
+      "SANDSTORM: row 10, column 6, bottom to top.",
+      "CANYON: row 9, column 12, diagonally up and to the left."
+    ],
+    "activity": {
+      "type": "word-search",
+      "tier": "challenge",
+      "size": 14,
+      "directions": [
+        "E",
+        "W",
+        "S",
+        "N",
+        "SE",
+        "SW",
+        "NE",
+        "NW"
+      ],
+      "grid": [
+        "RKUVGDNTCMCXFB",
+        "ZSNAKMZUJKDZJD",
+        "XLYVSRHZBVYVJU",
+        "MYSHCONDQXQDEZ",
+        "DZILOTLODUNEJA",
+        "VWSIRSLUYTFMIS",
+        "CKAZPDACLNLZUK",
+        "KTOAINHREKATWA",
+        "OCZROADKZICCZS",
+        "UOMDNSKLAAASEM",
+        "TWLQHUXSCAWLVQ",
+        "CTWAAMDTISNUGY",
+        "ZUTXVZTYRBOLAX",
+        "LFQGTHHVNYZLZL"
+      ],
+      "words": [
+        {
+          "word": "DUNE",
+          "row": 5,
+          "column": 9,
+          "direction": "E"
+        },
+        {
+          "word": "CACTUS",
+          "row": 11,
+          "column": 9,
+          "direction": "NE"
+        },
+        {
+          "word": "MESA",
+          "row": 10,
+          "column": 14,
+          "direction": "W"
+        },
+        {
+          "word": "OASIS",
+          "row": 8,
+          "column": 3,
+          "direction": "N"
+        },
+        {
+          "word": "SCORPION",
+          "row": 3,
+          "column": 5,
+          "direction": "S"
+        },
+        {
+          "word": "LIZARD",
+          "row": 5,
+          "column": 4,
+          "direction": "S"
+        },
+        {
+          "word": "SANDSTORM",
+          "row": 10,
+          "column": 6,
+          "direction": "N"
+        },
+        {
+          "word": "CANYON",
+          "row": 9,
+          "column": 12,
+          "direction": "NW"
+        }
+      ]
+    }
+  }
+]
