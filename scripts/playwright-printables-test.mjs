@@ -410,14 +410,14 @@ try {
       }
 
       if (sheetInfo.path.endsWith('/space-word-search/')) {
-        assert.equal(await page.locator('.printable-word-grid tr').count(), 8, 'word search has eight letter rows');
-        assert.equal(await page.locator('.printable-word-grid tr').first().locator('td').count(), 8, 'word search has eight columns');
-        assert.ok((await page.locator('.printable-activity').innerText()).includes('horizontal, vertical, or diagonal'), 'word-search directions are visible to users');
+        assert.equal(await page.locator('.printable-word-grid tr').count(), 12, 'word search has twelve letter rows');
+        assert.equal(await page.locator('.printable-word-grid tr').first().locator('td').count(), 12, 'word search has twelve columns');
+        assert.ok((await page.locator('.printable-activity').innerText()).includes('all eight directions'), 'word-search directions are visible to users');
         const foundWord = page.getByRole('checkbox', { name: 'Mark STAR as found' });
         await foundWord.check();
-        assert.ok((await page.locator('.printable-controls-note').innerText()).includes('1 of 4 words marked found'), 'word-search progress updates locally');
+        assert.ok((await page.locator('.printable-controls-note').innerText()).includes('1 of 6 words marked found'), 'word-search progress updates locally');
         await foundWord.uncheck();
-        assert.ok((await page.locator('.printable-controls-note').innerText()).includes('0 of 4 words marked found'), 'word-search progress reverses when unchecked');
+        assert.ok((await page.locator('.printable-controls-note').innerText()).includes('0 of 6 words marked found'), 'word-search progress reverses when unchecked');
         interactionChecks += 2;
 
         await page.evaluate(() => {

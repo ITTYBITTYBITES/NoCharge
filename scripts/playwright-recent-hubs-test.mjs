@@ -39,8 +39,12 @@ try {
         assert.equal(await page.locator('.printable-topic-groups li a').count(), topicCount, 'the Printables hub links every published topic route');
         assert.equal(await page.locator('.printable-topic-index details, .printable-topic-index button').count(), 0);
         assert.equal(await page.locator('[data-printables-hub] > .printables-featured').count(), 1);
-        assert.equal(await page.locator('[data-printable-kit]').count(), 2, 'the Printables hub renders both curated kits');
-        assert.equal(await page.locator('[data-printable-kit] .printable-kit__links a').count(), 3, 'each kit links its companion guide and collection');
+        assert.equal(await page.locator('[data-printable-kit]').count(), 4, 'the Printables hub renders all four curated kits');
+        // Each kit links its companion guide; only the holiday kit also links a collection page.
+        const expectedKitLinks = { 'game-night': 1, winter: 2, 'nonogram-starter': 1, 'word-search-kit': 1 };
+        for (const [kitId, linkCount] of Object.entries(expectedKitLinks)) {
+          assert.equal(await page.locator(`[data-printable-kit="${kitId}"] .printable-kit__links a`).count(), linkCount, `${kitId} kit links its companion guide${linkCount > 1 ? ' and collection' : ''}`);
+        }
         await page.emulateMedia({ media: 'print' });
         for (const selector of ['[data-printables-hub] .catalog-filters', '[data-printables-hub] .printable-featured-strip', '[data-printables-hub] .printables-featured .label-note', '[data-printables-hub] .printable-search-controls', '[data-printables-hub] .printable-topic-groups']) {
           assert.equal(await page.locator(selector).count(), 1, `${selector} exists on screen`);
