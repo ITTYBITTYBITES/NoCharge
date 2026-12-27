@@ -832,7 +832,8 @@
 .ld-ruler__minor { stroke-width: .8 !important; }
 
 /* On-screen cross-links: hidden on paper. */
-.printable-level-links { display: grid; gap: 10px; margin: 18px 0 0; padding: 16px 18px; border: 1px solid #d3d8d2; border-radius: 6px; background: #fbfcfa; font-size: 14px; line-height: 1.45; }
+.printable-level-links { display: grid; gap: 10px; margin: 18px 0 0; padding: 16px 18px; border: 1px solid #d3d8d2; border-radius: 6px; background: #fbfcfa; color: #161a17; font-size: 14px; line-height: 1.45; }
+.printable-level-links a, .level-design-phase a, .level-design-guides a { color: #1d4f8c; }
 .printable-level-links h2 { margin: 0; font-size: 16px; }
 .printable-level-links ul { display: grid; gap: 6px; margin: 0; padding-left: 1.2em; }
 .printable-level-links__nav { display: flex; flex-wrap: wrap; gap: 8px 16px; }
@@ -893,10 +894,10 @@
 .level-design-hub-intro { display: grid; gap: 14px; }
 .level-design-hub-intro > h2 { margin: 0; }
 .level-design-phases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.level-design-phase { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid #d3d8d2; border-radius: 6px; background: #fbfcfa; }
+.level-design-phase { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid #d3d8d2; border-radius: 6px; background: #fbfcfa; color: #161a17; }
 .level-design-phase h3, .level-design-guides h3 { margin: 0; font-size: 16px; }
 .level-design-phase p { margin: 0; font-size: 14px; line-height: 1.45; }
 .level-design-phase ul, .level-design-guides ul { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 14px; }
-.level-design-guides { display: grid; gap: 6px; }
+.level-design-guides { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid #d3d8d2; border-radius: 6px; background: #fbfcfa; color: #161a17; }
 @media (max-width: 640px) { .level-design-phases { grid-template-columns: minmax(0, 1fr); } }
 @media print { .level-design-hub-intro { display: none !important; } }
