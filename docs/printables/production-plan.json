@@ -12259,15 +12259,15 @@
         },
         {
           "id": "A05-20",
-          "title": "Symmetry & Pattern Design: Map a pattern rule with symbols",
-          "slug": "symmetry-pattern-design-map-a-pattern-rule-with-symbols",
-          "canonicalPath": "/printables/symmetry-pattern-design-map-a-pattern-rule-with-symbols/",
-          "action": "create-original",
-          "brief": "Map a pattern rule with symbols",
-          "format": "construction grid and brief",
-          "answerPolicy": "review-guide",
-          "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "title": "Creature Sprite Workshop",
+          "slug": "creature-sprite-workshop",
+          "canonicalPath": "/printables/creature-sprite-workshop/",
+          "action": "retain-and-review",
+          "brief": "Review and retain the existing Creature Sprite Workshop activity; do not regenerate or rename it.",
+          "format": "level grid and playtest brief",
+          "answerPolicy": "open-ended",
+          "acceptance": "Retained at its canonical URL; reviewed against the level design brief; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "existing-live-reviewed"
         }
       ]
     },
@@ -13330,15 +13330,15 @@
         },
         {
           "id": "A09-20",
-          "title": "Map Design & Spatial Planning: Two routes and tradeoffs map",
-          "slug": "map-design-two-routes-and-tradeoffs-map",
-          "canonicalPath": "/printables/map-design-two-routes-and-tradeoffs-map/",
-          "action": "create-original",
-          "brief": "Two routes and tradeoffs map",
-          "format": "map grid and legend",
+          "title": "Bridge Route Blueprint",
+          "slug": "bridge-route-blueprint",
+          "canonicalPath": "/printables/bridge-route-blueprint/",
+          "action": "retain-and-review",
+          "brief": "Review and retain the existing Bridge Route Blueprint activity; do not regenerate or rename it.",
+          "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Retained at its canonical URL; reviewed against the level design brief; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "existing-live-reviewed"
         }
       ]
     },
@@ -13365,7 +13365,7 @@
       "keywordHypothesis": "free printable game level design",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "A10-01",
@@ -13373,35 +13373,35 @@
           "slug": "one-room-puzzle-map",
           "canonicalPath": "/printables/one-room-puzzle-map/",
           "action": "retain-and-review",
-          "brief": "Review and retain the existing One Room Puzzle Map activity; do not regenerate or rename it.",
+          "brief": "Overhauled in place; retain the existing One Room Puzzle Map activity; do not regenerate or rename it.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "acceptance": "Overhauled as a structured worksheet with a labelled grid, checklist and print styles; slug and URL unchanged; no answer-key toggle.",
+          "status": "existing-live-reviewed"
         },
         {
           "id": "A10-02",
-          "title": "Creature Sprite Workshop",
-          "slug": "creature-sprite-workshop",
-          "canonicalPath": "/printables/creature-sprite-workshop/",
-          "action": "retain-and-review",
-          "brief": "Review and retain the existing Creature Sprite Workshop activity; do not regenerate or rename it.",
+          "title": "Beat Chart & Pacing Curve",
+          "slug": "beat-chart-pacing-curve",
+          "canonicalPath": "/printables/beat-chart-pacing-curve/",
+          "action": "create-original",
+          "brief": "Plan a level as eight numbered beats with a tension curve and a pacing checklist.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-03",
-          "title": "Bridge Route Blueprint",
-          "slug": "bridge-route-blueprint",
-          "canonicalPath": "/printables/bridge-route-blueprint/",
-          "action": "retain-and-review",
-          "brief": "Review and retain the existing Bridge Route Blueprint activity; do not regenerate or rename it.",
+          "title": "One-Page Level Design Document",
+          "slug": "level-design-document-one-page",
+          "canonicalPath": "/printables/level-design-document-one-page/",
+          "action": "create-original",
+          "brief": "A one-page level design document for the player verb, twist, goal, and landmarks.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-04",
@@ -13409,203 +13409,203 @@
           "slug": "game-level-design-grid",
           "canonicalPath": "/printables/game-level-design-grid/",
           "action": "retain-and-review",
-          "brief": "Review and retain the existing Grid Game Level Designer activity; do not regenerate or rename it.",
+          "brief": "Overhauled in place; retain the existing Grid Game Level Designer activity; do not regenerate or rename it.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "acceptance": "Overhauled as a structured worksheet with a labelled grid, checklist and print styles; slug and URL unchanged; no answer-key toggle.",
+          "status": "existing-live-reviewed"
         },
         {
           "id": "A10-05",
-          "title": "Game Level Design: One-room key puzzle map",
-          "slug": "game-level-design-one-room-key-puzzle-map",
-          "canonicalPath": "/printables/game-level-design-one-room-key-puzzle-map/",
+          "title": "Blockout & Greybox Checklist",
+          "slug": "blockout-greybox-checklist",
+          "canonicalPath": "/printables/blockout-greybox-checklist/",
           "action": "create-original",
-          "brief": "One-room key puzzle map",
+          "brief": "A scale-checked greybox checklist with a ruler, room-block table and twelve checks.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-06",
-          "title": "Game Level Design: Bridge route blueprint",
-          "slug": "game-level-design-bridge-route-blueprint",
-          "canonicalPath": "/printables/game-level-design-bridge-route-blueprint/",
+          "title": "Top-Down Graph Sketch Sheet",
+          "slug": "top-down-graph-sketch-sheet",
+          "canonicalPath": "/printables/top-down-graph-sketch-sheet/",
           "action": "create-original",
-          "brief": "Bridge route blueprint",
+          "brief": "A 14 by 14 top-down graph with start, goal, wall, hazard, door and reward symbols.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-07",
-          "title": "Game Level Design: Single-screen obstacle course",
-          "slug": "game-level-design-single-screen-obstacle-course",
-          "canonicalPath": "/printables/game-level-design-single-screen-obstacle-course/",
+          "title": "Isometric Room & Elevation Grid",
+          "slug": "isometric-room-elevation-grid",
+          "canonicalPath": "/printables/isometric-room-elevation-grid/",
           "action": "create-original",
-          "brief": "Single-screen obstacle course",
+          "brief": "An isometric floor grid for height levels with a height table and elevation frames.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-08",
-          "title": "Game Level Design: Two-route risk and reward level",
-          "slug": "game-level-design-two-route-risk-and-reward-level",
-          "canonicalPath": "/printables/game-level-design-two-route-risk-and-reward-level/",
+          "title": "Encounter & Combat Arena Planner",
+          "slug": "encounter-combat-arena-planner",
+          "canonicalPath": "/printables/encounter-combat-arena-planner/",
           "action": "create-original",
-          "brief": "Two-route risk and reward level",
+          "brief": "A 12 by 12 arena grid with spawns, cover, chokepoints and a wave telegraph table.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-09",
-          "title": "Game Level Design: Tutorial level with one mechanic",
-          "slug": "game-level-design-tutorial-level-with-one-mechanic",
-          "canonicalPath": "/printables/game-level-design-tutorial-level-with-one-mechanic/",
+          "title": "Sightline, Framing & Landmark Sheet",
+          "slug": "sightline-framing-landmark-sheet",
+          "canonicalPath": "/printables/sightline-framing-landmark-sheet/",
           "action": "create-original",
-          "brief": "Tutorial level with one mechanic",
+          "brief": "Six camera frames and a sightline table for entrance, route and goal views.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-10",
-          "title": "Game Level Design: Resource-limited escape level",
-          "slug": "game-level-design-resource-limited-escape-level",
-          "canonicalPath": "/printables/game-level-design-resource-limited-escape-level/",
+          "title": "Spatial Flow & Loop Diagram",
+          "slug": "spatial-flow-loop-diagram",
+          "canonicalPath": "/printables/spatial-flow-loop-diagram/",
           "action": "create-original",
-          "brief": "Resource-limited escape level",
+          "brief": "Eight room nodes and a link table for open, locked and one-way connections.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-11",
-          "title": "Game Level Design: Switch and door logic level",
-          "slug": "game-level-design-switch-and-door-logic-level",
-          "canonicalPath": "/printables/game-level-design-switch-and-door-logic-level/",
+          "title": "Lock & Key Progression Matrix",
+          "slug": "lock-key-progression-matrix",
+          "canonicalPath": "/printables/lock-key-progression-matrix/",
           "action": "create-original",
-          "brief": "Switch and door logic level",
+          "brief": "A matrix pairing each lock with its key or ability, its location and its stage.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-12",
-          "title": "Game Level Design: Nonviolent stealth route level",
-          "slug": "game-level-design-nonviolent-stealth-route-level",
-          "canonicalPath": "/printables/game-level-design-nonviolent-stealth-route-level/",
+          "title": "Environmental Storytelling Board",
+          "slug": "environmental-storytelling-board",
+          "canonicalPath": "/printables/environmental-storytelling-board/",
           "action": "create-original",
-          "brief": "Nonviolent stealth route level",
+          "brief": "Four environmental clues placed in the order the player meets them.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-13",
-          "title": "Game Level Design: Platform jump spacing sketch",
-          "slug": "game-level-design-platform-jump-spacing-sketch",
-          "canonicalPath": "/printables/game-level-design-platform-jump-spacing-sketch/",
+          "title": "Risk-Reward & Loot Placement Sheet",
+          "slug": "risk-reward-loot-placement-sheet",
+          "canonicalPath": "/printables/risk-reward-loot-placement-sheet/",
           "action": "create-original",
-          "brief": "Platform jump spacing sketch",
+          "brief": "A 10 by 10 placement grid and reward table pairing optional loot with risk.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-14",
-          "title": "Game Level Design: Tile-pushing room sketch",
-          "slug": "game-level-design-tile-pushing-room-sketch",
-          "canonicalPath": "/printables/game-level-design-tile-pushing-room-sketch/",
+          "title": "Player Metrics & Jump Reach Reference",
+          "slug": "player-metrics-jump-reach-reference",
+          "canonicalPath": "/printables/player-metrics-jump-reach-reference/",
           "action": "create-original",
-          "brief": "Tile-pushing room sketch",
+          "brief": "A reference for player height, jump, step and reach values with a test table.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-15",
-          "title": "Game Level Design: Top-down collection route",
-          "slug": "game-level-design-top-down-collection-route",
-          "canonicalPath": "/printables/game-level-design-top-down-collection-route/",
+          "title": "Puzzle Dependency Chart",
+          "slug": "puzzle-dependency-chart",
+          "canonicalPath": "/printables/puzzle-dependency-chart/",
           "action": "create-original",
-          "brief": "Top-down collection route",
+          "brief": "Eight puzzle nodes and a table for inputs, outputs, optional steps and hints.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-16",
-          "title": "Game Level Design: Checkpoint placement study",
-          "slug": "game-level-design-checkpoint-placement-study",
-          "canonicalPath": "/printables/game-level-design-checkpoint-placement-study/",
+          "title": "Stealth Patrol & Vision Cone Planner",
+          "slug": "stealth-patrol-vision-cone-planner",
+          "canonicalPath": "/printables/stealth-patrol-vision-cone-planner/",
           "action": "create-original",
-          "brief": "Checkpoint placement study",
+          "brief": "A 14 by 10 graph for guard patrol loops, vision cones and noise traps.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-17",
-          "title": "Game Level Design: Difficulty progression strip",
-          "slug": "game-level-design-difficulty-progression-strip",
-          "canonicalPath": "/printables/game-level-design-difficulty-progression-strip/",
+          "title": "Lighting, Mood & Color Script Strip",
+          "slug": "lighting-mood-color-script-strip",
+          "canonicalPath": "/printables/lighting-mood-color-script-strip/",
           "action": "create-original",
-          "brief": "Difficulty progression strip",
+          "brief": "A six-frame lighting and colour script with a grayscale readability check.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-18",
-          "title": "Game Level Design: Enemy-free exploration level",
-          "slug": "game-level-design-enemy-free-exploration-level",
-          "canonicalPath": "/printables/game-level-design-enemy-free-exploration-level/",
+          "title": "Audio Zones & Ambience Cue Sheet",
+          "slug": "audio-zones-ambience-cue-sheet",
+          "canonicalPath": "/printables/audio-zones-ambience-cue-sheet/",
           "action": "create-original",
-          "brief": "Enemy-free exploration level",
+          "brief": "A zone grid and cue table for ambience loops, music layers and one-shot cues.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-19",
-          "title": "Game Level Design: Cooperative two-player room",
-          "slug": "game-level-design-cooperative-two-player-room",
-          "canonicalPath": "/printables/game-level-design-cooperative-two-player-room/",
+          "title": "Playtest Heat-Map & Friction Log",
+          "slug": "playtest-heat-map-friction-log",
+          "canonicalPath": "/printables/playtest-heat-map-friction-log/",
           "action": "create-original",
-          "brief": "Cooperative two-player room",
+          "brief": "A 12 by 12 heat-map grid and friction log with one fix to try per problem.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         },
         {
           "id": "A10-20",
-          "title": "Game Level Design: Accessible cue redesign exercise",
-          "slug": "game-level-design-accessible-cue-redesign-exercise",
-          "canonicalPath": "/printables/game-level-design-accessible-cue-redesign-exercise/",
+          "title": "Polish Pass & QA Sign-Off Sheet",
+          "slug": "polish-pass-qa-sign-off-sheet",
+          "canonicalPath": "/printables/polish-pass-qa-sign-off-sheet/",
           "action": "create-original",
-          "brief": "Accessible cue redesign exercise",
+          "brief": "A polish checklist, owner table and sign-off block for a finished level.",
           "format": "level grid and playtest brief",
           "answerPolicy": "open-ended",
-          "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
+          "status": "implemented"
         }
       ]
     },
@@ -16651,9 +16651,9 @@
       "category": "Art & Design",
       "sheetType": "level-design",
       "canonicalPath": "/printables/creature-sprite-workshop/",
-      "targetCategoryId": "A10",
+      "targetCategoryId": "A05",
       "decision": "retain-and-review",
-      "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
+      "reason": "Moved from the Game Level Design hub to Symmetry & Pattern Design; canonical URL preserved."
     },
     {
       "slug": "repeating-border-lab",
@@ -16671,9 +16671,9 @@
       "category": "Art & Design",
       "sheetType": "level-design",
       "canonicalPath": "/printables/bridge-route-blueprint/",
-      "targetCategoryId": "A10",
+      "targetCategoryId": "A09",
       "decision": "retain-and-review",
-      "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
+      "reason": "Moved from the Game Level Design hub to Map Design & Spatial Planning; canonical URL preserved."
     },
     {
       "slug": "treasure-island-grid",
@@ -16916,6 +16916,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 366,
-  "remainingNewActivities": 782
+  "implementedNewActivities": 384,
+  "remainingNewActivities": 764
 }

@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 506,
+    "publishedDetailRoutes": 528,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
-      "guides": 15,
-      "printables": 429
+      "guides": 19,
+      "printables": 447
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -93,7 +93,11 @@
       "game-night-kit",
       "mazes-for-a-quiet-evening",
       "mini-4x4-sudoku-with-kids-and-classrooms",
-      "winter-holiday-printable-activities"
+      "winter-holiday-printable-activities",
+      "how-to-plan-a-game-level-on-paper",
+      "pacing-a-level-with-a-beat-chart",
+      "designing-fair-combat-arenas-stealth-and-puzzles",
+      "how-to-run-a-playtest-pass-and-polish-checklist"
     ],
     "publishedPrintableSlugs": [
       "word-ladders-three-letter-four-step-chain",
@@ -392,6 +396,24 @@
       "caesar-cipher-cryptogram",
       "pixel-sail-color-by-number",
       "game-level-design-grid",
+      "beat-chart-pacing-curve",
+      "level-design-document-one-page",
+      "blockout-greybox-checklist",
+      "top-down-graph-sketch-sheet",
+      "isometric-room-elevation-grid",
+      "encounter-combat-arena-planner",
+      "sightline-framing-landmark-sheet",
+      "spatial-flow-loop-diagram",
+      "lock-key-progression-matrix",
+      "environmental-storytelling-board",
+      "risk-reward-loot-placement-sheet",
+      "player-metrics-jump-reach-reference",
+      "puzzle-dependency-chart",
+      "stealth-patrol-vision-cone-planner",
+      "lighting-mood-color-script-strip",
+      "audio-zones-ambience-cue-sheet",
+      "playtest-heat-map-friction-log",
+      "polish-pass-qa-sign-off-sheet",
       "dots-and-boxes-pass-and-play",
       "fleet-grid-battleship",
       "ultimate-tic-tac-toe-board",
@@ -535,9 +557,9 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 885,
-    "baseLocaleCanonicalSitemapUrls": 857,
-    "canonicalSitemapUrls": 906,
+    "prerenderedPages": 907,
+    "baseLocaleCanonicalSitemapUrls": 879,
+    "canonicalSitemapUrls": 928,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 289,
     "quietSetupAmazonSearchUrls": 111,
