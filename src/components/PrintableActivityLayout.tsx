@@ -94,7 +94,7 @@ function MazeActivityLayout({ activity, solution = false }: { activity: MazeActi
 /** Static pencil surfaces. No input state, network access, or generated puzzles. */
 export function PrintableActivityLayout({ activity: a, solution = false }: { activity: PaperActivity; solution?: boolean }) {
   // Nonograms and word searches render from their own components on the sheet page.
-  if (a.type === 'nonogram' || a.type === 'word-search') return null;
+  if (a.type === 'nonogram' || a.type === 'word-search' || a.type === 'dots-and-boxes' || a.type === 'tic-tac-toe') return null; // Rendered by the sheet page.
   if (a.type === 'maze') return <MazeActivityLayout activity={a} solution={solution} />;
   if (a.type === 'form') return <div className="paper-form">{a.sections.map(section => <table key={section.heading} className="paper-table"><caption>{section.heading}</caption><thead><tr>{section.columns.map(c => <th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{Array.from({ length: section.rows }, (_, r) => <tr key={r}>{section.columns.map((c, i) => i === 0 && section.labels ? <th scope="row" key={c}>{section.labels[r]}</th> : <td key={c}> </td>)}</tr>)}</tbody></table>)}</div>;
   if (a.type === 'panels') return <div className="paper-panels" style={{ gridTemplateColumns: `repeat(${a.columns}, minmax(0, 1fr))` }}>{a.captions.map((caption, i) => <div className="paper-panel" key={caption}><strong>{i + 1}. {caption}</strong><div className="paper-panel__drawing" /><p>Action / dialogue / notes:</p><div className="printable-response-line" /></div>)}</div>;

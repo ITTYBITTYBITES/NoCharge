@@ -17,7 +17,8 @@ import { gardenPathMazeRows as mazeRows, gardenPathMazeSolutionPath as mazeSolut
 import { foldAsciiCase } from '../lib/localePinning';
 import { printableDifficultyLabel, readSudokuDifficulty } from '../lib/printableDifficulty';
 import type { PrintableItem, PrintablePaperSize, PublishedPrintableItem } from '../content/schemas';
-import type { NonogramActivity, WordDirection, WordSearchActivity } from '../content/paperActivities';
+import type { DotsBoxesActivity, DotsEdge, NonogramActivity, TicTacToeActivity, WordDirection, WordSearchActivity } from '../content/paperActivities';
+import { dotsBoardGeometry } from '../content/paperActivities';
 import { LevelDesignWorksheet } from './LevelDesignWorksheet';
 import { LevelDesignSheetLinks } from '../components/LevelDesignSheetLinks';
 
@@ -339,29 +340,119 @@ function LevelDesignSheet() {
   );
 }
 
-function DotsAndBoxesSheet() {
-  const columns = ['A', 'B', 'C', 'D', 'E', 'F'];
+const DOTS_VARIANT_TEXT: Readonly<Record<DotsBoxesActivity['variant'], string>> = {
+  classic: 'Classic rules: completing a box claims it, and the same player draws again.',
+  'chain-bonus': 'Chain bonus: completing a box claims it and draws again; each run of two or more boxes claimed in one turn adds +1.',
+  team: 'Team play: two teams of two; each team totals its own boxes and draws alternate within the team.',
+};
+
+/** Dots and the lines already drawn; lettered candidate lines are dashed so they can be compared. */
+function DotsBoardDiagram({ activity }: { activity: DotsBoxesActivity }) {
+  const geometry = dotsBoardGeometry(activity.mask);
+  const step = 44, pad = 24;
+  const width = geometry.columns * step + pad * 2, height = geometry.rows * step + pad * 2;
+  const x = (column: number) => pad + column * step;
+  const y = (row: number) => pad + row * step;
+  const segment = (edge: DotsEdge) => (edge.orientation === 'h'
+    ? { x1: x(edge.column), y1: y(edge.row), x2: x(edge.column + 1), y2: y(edge.row) }
+    : { x1: x(edge.column), y1: y(edge.row), x2: x(edge.column), y2: y(edge.row + 1) });
+  const middle = (edge: DotsEdge) => (edge.orientation === 'h'
+    ? { x: x(edge.column) + step / 2, y: y(edge.row) }
+    : { x: x(edge.column), y: y(edge.row) + step / 2 });
   return (
-    <section className="printable-activity" aria-labelledby="dots-and-boxes-title">
-      <h3 id="dots-and-boxes-title">Claim the most boxes</h3>
-      <p>Six dots in each direction create a five-by-five board. Draw one edge between neighboring dots per turn.</p>
-      <div className="printable-answer-grid-wrap">
-        <table className="printable-dots-boxes-grid" aria-label="Six by six Dots and Boxes dot board">
-          <thead><tr><th scope="col">Row</th>{columns.map((column) => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-          <tbody>{Array.from({ length: 6 }, (_, rowIndex) => (
-            <tr key={rowIndex}>
-              <th scope="row">{rowIndex + 1}</th>
-              {columns.map((column) => <td key={column} aria-label={`Empty dot at row ${rowIndex + 1}, column ${column}`}><span aria-hidden="true" /></td>)}
-            </tr>
+    <svg className="printable-dots-diagram" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${geometry.rows} by ${geometry.columns} box Dots and Boxes board${activity.drawn.length ? ', with lines already drawn' : ''}`}>
+      {geometry.dots.map(dot => <circle key={`${dot.row}-${dot.column}`} cx={x(dot.column)} cy={y(dot.row)} r="3.4" fill="#111" />)}
+      {activity.drawn.map(edge => <line key={`${edge.orientation}${edge.row},${edge.column}`} {...segment(edge)} stroke="#111" strokeWidth="5" strokeLinecap="round" />)}
+      {(activity.candidates ?? []).map(({ label, edge }) => {
+        const point = middle(edge);
+        return (
+          <g key={label}>
+            <line {...segment(edge)} stroke="#111" strokeWidth="2" strokeDasharray="5 4" />
+            <circle cx={point.x} cy={point.y} r="10" fill="#fff" stroke="#111" strokeWidth="1.5" />
+            <text x={point.x} y={point.y + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#111">{label}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+function DotsTracker({ activity, boxCount }: { activity: DotsBoxesActivity; boxCount: number }) {
+  const rounds = Array.from({ length: activity.rounds }, (_, index) => index + 1);
+  if (activity.tracker === 'score-rounds') {
+    return (
+      <>
+        <table className="printable-dots-table" aria-label="Score by round">
+          <thead><tr><th scope="col">Player</th>{rounds.map(round => <th key={round} scope="col">Round {round}</th>)}<th scope="col">Total</th></tr></thead>
+          <tbody>{['Player A', 'Player B'].map(name => (
+            <tr key={name}><th scope="row">{name}</th>{rounds.map(round => <td key={round} aria-label={`${name}, round ${round}`} />)}<td /></tr>
           ))}</tbody>
         </table>
+        <p className="printable-small-note">Redraw a fresh copy of the board for each round, and write the boxes each player claims.</p>
+      </>
+    );
+  }
+  if (activity.tracker === 'match-of-three') {
+    return (
+      <table className="printable-dots-table" aria-label="Match of three games">
+        <thead><tr><th scope="col">Game</th>{rounds.map(game => <th key={game} scope="col">Game {game}</th>)}</tr></thead>
+        <tbody>
+          {['Boxes, Player A', 'Boxes, Player B', 'Game winner'].map(label => (
+            <tr key={label}><th scope="row">{label}</th>{rounds.map(game => <td key={game} aria-label={`${label}, game ${game}`} />)}</tr>
+          ))}
+        </tbody>
+      </table>
+    );
+  }
+  if (activity.tracker === 'team-par') {
+    const par = boxCount / 2;
+    return (
+      <table className="printable-dots-table" aria-label={`Team scores against par ${par}`}>
+        <thead><tr><th scope="col">Team</th>{rounds.map(round => <th key={round} scope="col">Round {round}</th>)}<th scope="col">Total</th><th scope="col">Par {Number.isInteger(par) ? par : par.toFixed(1)}</th></tr></thead>
+        <tbody>{['Team A', 'Team B'].map(name => (
+          <tr key={name}><th scope="row">{name}</th>{rounds.map(round => <td key={round} aria-label={`${name}, round ${round}`} />)}<td /><td /></tr>
+        ))}</tbody>
+      </table>
+    );
+  }
+  if (activity.tracker === 'explain') {
+    return <div className="printable-dots-lines" aria-label="Written answers">{[0, 1, 2].map(line => <div key={line} className="printable-response-line" />)}</div>;
+  }
+  if (activity.tracker === 'design') {
+    return (
+      <div className="printable-dots-lines" aria-label="Design notes">
+        <p><strong>Board name</strong><span className="printable-writing-line" /></p>
+        <p><strong>Box count</strong><span className="printable-writing-line" /></p>
+        <p><strong>Special rule</strong><span className="printable-writing-line" /></p>
       </div>
-      <div className="printable-two-player-scores">
-        <p><strong>Player A</strong><span className="printable-writing-line" aria-label="Player A score line" /></p>
-        <p><strong>Player B</strong><span className="printable-writing-line" aria-label="Player B score line" /></p>
-      </div>
-      <p className="printable-small-note">Close a box to claim it and take another turn. Count initials when the board is full.</p>
-    </section>
+    );
+  }
+  return null;
+}
+
+function DotsBoxesSheet({ activity, prompts, answers, showAnswerKey }: {
+  activity: DotsBoxesActivity;
+  prompts: readonly string[];
+  answers: readonly string[] | undefined;
+  showAnswerKey: boolean;
+}) {
+  const geometry = dotsBoardGeometry(activity.mask);
+  const boxCount = geometry.boxes.length;
+  return (
+    <>
+      <section className="printable-activity printable-dots-activity" aria-labelledby="dots-boxes-activity-title">
+        <h3 id="dots-boxes-activity-title">{activity.heading}</h3>
+        <p className="printable-dots-meta">{`${geometry.rows} × ${geometry.columns} boxes · ${boxCount} boxes in all · Tier: ${activity.tier}`}</p>
+        <p className="printable-dots-meta">{DOTS_VARIANT_TEXT[activity.variant]}</p>
+        <ol className="printable-authored-prompts">{prompts.map(prompt => <li key={prompt}><p>{prompt}</p></li>)}</ol>
+        <div className="printable-vector-frame"><DotsBoardDiagram activity={activity} /></div>
+        <DotsTracker activity={activity} boxCount={boxCount} />
+      </section>
+      {answers && <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-labelledby="dots-boxes-answer-title">
+        <h3 id="dots-boxes-answer-title">Answer key</h3>
+        <ol>{answers.map(answer => <li key={answer}>{answer}</li>)}</ol>
+      </section>}
+    </>
   );
 }
 
@@ -400,37 +491,128 @@ function BattleshipSheet() {
   );
 }
 
-function UltimateTicTacToeSheet() {
+const TTT_FORMAT_TEXT: Readonly<Record<TicTacToeActivity['format'], string>> = {
+  multi: 'Each board is one game. Play them in order and record every result in the tally.',
+  ultimate: 'Nine small boards make one large game. Your move sends your opponent to the board with the matching number.',
+  alignment: 'Use a fresh copy of this board for each game, or erase between games, and record every result in the tally.',
+  position: 'Each board shows a position and the player to move. Find the move the prompt asks for, then check the answer key.',
+};
+
+function ticTacToeRules(activity: TicTacToeActivity): string {
+  const line = `Win with ${activity.winLength} in a row on the ${activity.size} by ${activity.size} board.`;
+  const misere = activity.misere ? ' Misère: the player who completes a line loses, and the other player wins.' : '';
+  const blitz = activity.blitzSeconds ? ` Blitz: every move must be made within ${activity.blitzSeconds} seconds.` : '';
+  return `${TTT_FORMAT_TEXT[activity.format]} ${line}${misere}${blitz}`;
+}
+
+function TicTacToeBoardGrid({ cells, size, label }: { cells: readonly string[]; size: number; label: string }) {
   return (
-    <section className="printable-activity" aria-labelledby="ultimate-tic-tac-toe-title">
-      <h3 id="ultimate-tic-tac-toe-title">Win three small boards in a row</h3>
-      <p>Each nine-cell region is one tic-tac-toe board. Your move sends the next player to the matching small board.</p>
-      <div className="printable-answer-grid-wrap">
-        <table className="printable-grid printable-ultimate-grid" aria-label="Ultimate Tic-Tac-Toe nine by nine play board">
-          <tbody>{Array.from({ length: 9 }, (_, rowIndex) => (
-            <tr key={rowIndex}>{Array.from({ length: 9 }, (_, columnIndex) => (
-              <td
-                key={columnIndex}
-                className={`${columnIndex % 3 === 2 && columnIndex < 8 ? 'is-ultimate-box-right ' : ''}${rowIndex % 3 === 2 && rowIndex < 8 ? 'is-ultimate-box-bottom' : ''}`.trim()}
-                aria-label={`Mini-board row ${Math.floor(rowIndex / 3) + 1}, column ${Math.floor(columnIndex / 3) + 1}; cell ${rowIndex % 3 + 1}, ${columnIndex % 3 + 1}`}
-              />
-            ))}</tr>
-          ))}</tbody>
-        </table>
-      </div>
+    <table className={`printable-grid printable-ttt-grid${size === 3 ? '' : ` printable-ttt-grid--${size}`}`} aria-label={`${label}, ${size} by ${size}`}>
+      <tbody>{cells.map((row, rowIndex) => (
+        <tr key={rowIndex}>{[...row].map((cell, columnIndex) => (
+          <td key={columnIndex} aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}: ${cell === '.' ? 'empty' : cell}`}>{cell === '.' ? '' : cell}</td>
+        ))}</tr>
+      ))}</tbody>
+    </table>
+  );
+}
+
+function TicTacToePanel({ activity }: { activity: TicTacToeActivity }) {
+  if (activity.panel === 'tally') {
+    const rows = activity.format === 'multi' ? activity.boards.length : 6;
+    return (
+      <table className="printable-ttt-table" aria-label="Game tally with running margin">
+        <caption>Tally: write X, O, or draw for each game. Margin is X wins minus O wins.</caption>
+        <thead><tr><th scope="col">Game</th><th scope="col">Result</th><th scope="col">X wins</th><th scope="col">O wins</th><th scope="col">Margin (X − O)</th></tr></thead>
+        <tbody>{Array.from({ length: rows }, (_, index) => (
+          <tr key={index}><th scope="row">{index + 1}</th><td /><td /><td /><td /></tr>
+        ))}</tbody>
+      </table>
+    );
+  }
+  if (activity.panel === 'macro') {
+    return (
       <div className="printable-ultimate-tracker">
-        <strong>Mini-board status tracker</strong>
+        <strong>Macro tracker: write W (won) or D (drawn) on each mini-board</strong>
         <table aria-label="Nine mini-board status tracker">
-          <tbody>{Array.from({ length: 3 }, (_, rowIndex) => (
-            <tr key={rowIndex}>{Array.from({ length: 3 }, (_, columnIndex) => {
-              const number = rowIndex * 3 + columnIndex + 1;
+          <tbody>{Array.from({ length: 3 }, (_, row) => (
+            <tr key={row}>{Array.from({ length: 3 }, (_, column) => {
+              const number = row * 3 + column + 1;
               return <td key={number} aria-label={`Mini-board ${number} status blank`}><span>{number}</span></td>;
             })}</tr>
           ))}</tbody>
         </table>
       </div>
-      <p className="printable-small-note">Mark won or drawn mini-boards in the tracker. If a player is sent to a finished board, they choose any unfinished one.</p>
-    </section>
+    );
+  }
+  if (activity.panel === 'routing') {
+    return (
+      <table className="printable-ttt-table printable-ttt-routing" aria-label="Routing chart: the board each cell sends your opponent to">
+        <caption>Routing chart: for each cell you play, write the board number it sends your opponent to.</caption>
+        <tbody>{Array.from({ length: 3 }, (_, row) => (
+          <tr key={row}>{Array.from({ length: 3 }, (_, column) => {
+            const number = row * 3 + column + 1;
+            return <td key={number}><span>Cell {number}</span><span className="printable-writing-line" aria-label={`Cell ${number} sends to board`} /></td>;
+          })}</tr>
+        ))}</tbody>
+      </table>
+    );
+  }
+  if (activity.panel === 'blitz') {
+    return (
+      <table className="printable-ttt-table" aria-label="Blitz move log">
+        <caption>Blitz log: mark ✓ when the move was made within {activity.blitzSeconds ?? 10} seconds, or late.</caption>
+        <thead><tr><th scope="col">Move</th><th scope="col">Player</th><th scope="col">Cell played</th><th scope="col">On time</th></tr></thead>
+        <tbody>{Array.from({ length: 10 }, (_, index) => (
+          <tr key={index}><th scope="row">{index + 1}</th><td /><td /><td /></tr>
+        ))}</tbody>
+      </table>
+    );
+  }
+  if (activity.panel === 'design') {
+    return (
+      <div className="printable-dots-lines" aria-label="Variant design notes">
+        <p><strong>Variant name</strong><span className="printable-writing-line" /></p>
+        <p><strong>Win length</strong><span className="printable-writing-line" /></p>
+        <p><strong>New rule</strong><span className="printable-writing-line" /></p>
+        <p><strong>Test result</strong><span className="printable-writing-line" /></p>
+      </div>
+    );
+  }
+  return null;
+}
+
+function TicTacToeSheet({ activity, prompts, answers, showAnswerKey }: {
+  activity: TicTacToeActivity;
+  prompts: readonly string[];
+  answers: readonly string[] | undefined;
+  showAnswerKey: boolean;
+}) {
+  const count = activity.boards.length;
+  // Five or more boards use smaller grids in five columns, so a nine-board sheet still fits one Letter or A4 page.
+  const compact = count >= 5;
+  const columns = count === 1 ? 1 : count === 2 || count === 4 ? 2 : count === 3 ? 3 : 5;
+  return (
+    <>
+      <section className="printable-activity printable-tic-tac-toe" aria-labelledby="tic-tac-toe-activity-title">
+        <h3 id="tic-tac-toe-activity-title">{activity.heading}</h3>
+        <p className="printable-ttt-rules">{ticTacToeRules(activity)}</p>
+        <ol className="printable-authored-prompts">{prompts.map(prompt => <li key={prompt}><p>{prompt}</p></li>)}</ol>
+        <div className={`printable-ttt-boards${compact ? ' printable-ttt-boards--compact' : ''}${count === 1 ? ' printable-ttt-boards--single' : ''}`} style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}>
+          {activity.boards.map(board => (
+            <figure key={board.label} className="printable-ttt-board">
+              <figcaption>{board.label}{board.toMove ? ` · ${board.toMove} to move` : ''}</figcaption>
+              <TicTacToeBoardGrid cells={board.cells} size={activity.size} label={board.label} />
+            </figure>
+          ))}
+        </div>
+        <TicTacToePanel activity={activity} />
+      </section>
+      {answers && <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-labelledby="tic-tac-toe-answer-title">
+        <h3 id="tic-tac-toe-answer-title">Answer key</h3>
+        <ol>{answers.map(answer => <li key={answer}>{answer}</li>)}</ol>
+      </section>}
+    </>
   );
 }
 
@@ -521,6 +703,8 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   const puzzleActivity = entry.sheetData?.activity;
   if (puzzleActivity?.type === 'nonogram') return <NonogramSheet activity={puzzleActivity} prompts={entry.sheetData?.prompts ?? []} showAnswerKey={showAnswerKey} />;
   if (puzzleActivity?.type === 'word-search') return <WordSearchSheet activity={puzzleActivity} prompts={entry.sheetData?.prompts ?? []} found={foundWords} onFoundChange={onWordFoundChange} showAnswerKey={showAnswerKey} />;
+  if (puzzleActivity?.type === 'dots-and-boxes') return <DotsBoxesSheet activity={puzzleActivity} prompts={entry.sheetData?.prompts ?? []} answers={entry.sheetData?.answers} showAnswerKey={showAnswerKey} />;
+  if (puzzleActivity?.type === 'tic-tac-toe') return <TicTacToeSheet activity={puzzleActivity} prompts={entry.sheetData?.prompts ?? []} answers={entry.sheetData?.answers} showAnswerKey={showAnswerKey} />;
   if (entry.sheetData) {
     const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, logicGroups, activity, layout, difficulty, responseLines = 1 } = entry.sheetData;
     const difficultyReading = difficulty ? readSudokuDifficulty(grid) : null;
@@ -579,9 +763,10 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
     case 'maze': return <MazeSheet showAnswerKey={showAnswerKey} />;
     case 'color-by-number': return <ColorByNumberSheet showAnswerKey={showAnswerKey} />;
     case 'level-design': return <LevelDesignSheet />;
-    case 'dots-and-boxes': return <DotsAndBoxesSheet />;
+    case 'dots-and-boxes': return null; // Publication validation requires authored activity data.
     case 'battleship': return <BattleshipSheet />;
-    case 'ultimate-tic-tac-toe': return <UltimateTicTacToeSheet />;
+    case 'ultimate-tic-tac-toe': return null; // Publication validation requires authored activity data.
+    case 'tic-tac-toe': return null; // Publication validation requires authored activity data.
     case 'hangman': return <HangmanSheet />;
     case 'scorecard': return <ScorecardSheet />;
     case 'cryptogram': return <CryptogramSheet showAnswerKey={showAnswerKey} />;

@@ -39,9 +39,9 @@ try {
         assert.equal(await page.locator('.printable-topic-groups li a').count(), topicCount, 'the Printables hub links every published topic route');
         assert.equal(await page.locator('.printable-topic-index details, .printable-topic-index button').count(), 0);
         assert.equal(await page.locator('[data-printables-hub] > .printables-featured').count(), 1);
-        assert.equal(await page.locator('[data-printable-kit]').count(), 4, 'the Printables hub renders all four curated kits');
+        assert.equal(await page.locator('[data-printable-kit]').count(), 6, 'the Printables hub renders all six curated kits');
         // Each kit links its companion guide; only the holiday kit also links a collection page.
-        const expectedKitLinks = { 'game-night': 1, winter: 2, 'nonogram-starter': 1, 'word-search-kit': 1 };
+        const expectedKitLinks = { 'game-night': 1, winter: 2, 'nonogram-starter': 1, 'word-search-kit': 1, 'dots-and-boxes': 1, 'tic-tac-toe-alignment': 1 };
         for (const [kitId, linkCount] of Object.entries(expectedKitLinks)) {
           assert.equal(await page.locator(`[data-printable-kit="${kitId}"] .printable-kit__links a`).count(), linkCount, `${kitId} kit links its companion guide${linkCount > 1 ? ' and collection' : ''}`);
         }

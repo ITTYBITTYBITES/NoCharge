@@ -1,0 +1,970 @@
+[
+  {
+    "slotId": "T01-01",
+    "slug": "dots-and-boxes-pass-and-play",
+    "title": "Dots & Boxes Pass-and-Play",
+    "summary": "A two-player 5×5 box board with clear turn notes and room to record each player’s score. Take turns drawing one edge and claim a box by closing its fourth side.",
+    "featured": true,
+    "tier": "standard",
+    "instructions": "Two players share the board and alternate drawing one horizontal or vertical edge between neighboring dots. The player who draws a box’s fourth side writes their initial inside it and takes another turn. When every box is claimed, count initials; the larger total wins.",
+    "prompts": [
+      "Write each round’s box count for Player A and Player B in the score table.",
+      "Round 2 and 3 switch which player draws first.",
+      "The winner is the player with more boxes across all three rounds."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "classic",
+      "heading": "Claim the most boxes",
+      "mask": [
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 3
+    }
+  },
+  {
+    "slotId": "T01-02",
+    "slug": "dots-and-boxes-3x3-box-first-game",
+    "title": "Dots & Boxes: 3×3-Box First Game",
+    "summary": "A 3×3-box travel board with nine boxes, a two-round score table, and one turn rule for a first game that fits on a single sheet.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Players alternate drawing one line between neighboring dots. Completing a box claims it and gives you another line. Play two rounds, swapping the first player, and add the boxes each player claimed.",
+    "prompts": [
+      "Round 1: Player A draws first. Round 2: Player B draws first.",
+      "Write the boxes each player claims in the round row, then total them in the final column.",
+      "The round ends when all nine boxes are claimed; the higher total wins the match."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "starter",
+      "variant": "classic",
+      "heading": "Nine boxes, two quick rounds",
+      "mask": [
+        "###",
+        "###",
+        "###"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-03",
+    "slug": "dots-and-boxes-4x4-box-short-game",
+    "title": "Dots & Boxes: 4×4-Box Short Game",
+    "summary": "A 4×4-box short game with a chain-bonus rule and a score table that keeps box counts and bonus points on separate lines.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Play the classic rule with one addition: when a single turn claims two or more boxes in a row, the player earns a +1 chain bonus. Play two rounds and total boxes plus bonuses.",
+    "prompts": [
+      "A chain is a run of two or more boxes claimed in one turn; record one bonus per chain.",
+      "Write box counts in the Boxes row and bonus points in the Bonus row.",
+      "Score = boxes + bonuses. Compare the totals after round 2."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "chain-bonus",
+      "heading": "Chain bonus on a 4×4 board",
+      "mask": [
+        "####",
+        "####",
+        "####",
+        "####"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-04",
+    "slug": "dots-and-boxes-5x5-box-standard-game",
+    "title": "Dots & Boxes: 5×5-Box Standard Game",
+    "summary": "A team version of the 5×5 standard game for two pairs of players, with a par line that shows what an even split of the 25 boxes looks like.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Two teams of two take turns, one line at a time. Partners on a team may discuss each move, but they alternate lines with their teammate. Claiming a box gives the same team another line. Record each team’s boxes against par.",
+    "prompts": [
+      "Par is half of the 25 boxes, which is 12.5. Write each team’s boxes in its row.",
+      "Partners alternate lines within a team; write the initial of the partner who drew each line.",
+      "The team with more boxes wins; a tie shares the win."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "team",
+      "heading": "Teams of two on a 5×5 board",
+      "mask": [
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####"
+      ],
+      "drawn": [],
+      "tracker": "team-par",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-05",
+    "slug": "dots-and-boxes-long-narrow-corridor-board",
+    "title": "Dots & Boxes: Long Narrow Corridor Board",
+    "summary": "A narrow two-by-seven corridor board where long chains form quickly. Record each round and watch where the first safe line disappears.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Play the classic rules on a narrow corridor of 14 boxes. Every turn you can claim a box or make a line that gives one away. Play two rounds and record the boxes each player claims.",
+    "prompts": [
+      "Find the first line that gives a box away; that choice decides who runs out of safe moves.",
+      "Write each round’s box count in the score table.",
+      "Each round uses the full 14-box corridor, so a round’s box total is at most 14."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "classic",
+      "heading": "A 2×7 corridor of 14 boxes",
+      "mask": [
+        "#######",
+        "#######"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-06",
+    "slug": "dots-and-boxes-wide-shallow-board",
+    "title": "Dots & Boxes: Wide Shallow Board",
+    "summary": "A wide, shallow 3×8 board with 24 boxes, a chain bonus, and a two-round score table for families who want a longer evening game.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Use the chain-bonus rule: claim boxes as usual, and add one bonus point for each run of two or more boxes claimed in one turn. Play two rounds on the 3×8 board.",
+    "prompts": [
+      "The board has 24 boxes: count three rows of eight before you start.",
+      "Record each chain bonus next to the turn that earned it.",
+      "Round totals are boxes plus bonuses. Compare them after round 2."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "chain-bonus",
+      "heading": "Three rows of eight boxes",
+      "mask": [
+        "########",
+        "########",
+        "########"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-07",
+    "slug": "dots-and-boxes-l-shaped-board",
+    "title": "Dots & Boxes: L-Shaped Board",
+    "summary": "A nine-box L-shaped board where the bend changes which lines are safe. Score two rounds and compare how each arm fills in.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Play the classic rules on the L-shaped board of nine boxes. Only dots inside or on the edge of the L can be joined. Record each round in the score table.",
+    "prompts": [
+      "Count before you play: three boxes stand above the corner and six run along the foot, including the corner.",
+      "Check that no line starts outside the L; only dots around the shape are used.",
+      "The round is over when all nine boxes are claimed."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "starter",
+      "variant": "classic",
+      "heading": "An L-shaped board of nine boxes",
+      "mask": [
+        "#.....",
+        "#.....",
+        "#.....",
+        "######"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-08",
+    "slug": "dots-and-boxes-cross-shaped-board",
+    "title": "Dots & Boxes: Cross-Shaped Board",
+    "summary": "A thirteen-box cross on a 5×5 grid. Its arms create short chains and a centre that is easy to claim late, so plan each line.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Play the classic rules on the cross-shaped board. Only boxes inside the cross exist. Play three rounds and record each player’s boxes after every round.",
+    "prompts": [
+      "Count the boxes row by row: 1, 3, 5, 3, 1, which makes 13 in all.",
+      "Note which line gives away a short arm before you draw in the centre.",
+      "Each round uses the same 13 boxes, so three rounds total at most 39 boxes."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "challenge",
+      "variant": "classic",
+      "heading": "A cross of thirteen boxes",
+      "mask": [
+        "..#..",
+        ".###.",
+        "#####",
+        ".###.",
+        "..#.."
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 3
+    }
+  },
+  {
+    "slotId": "T01-09",
+    "slug": "dots-and-boxes-ring-shaped-board-with-blocked-center",
+    "title": "Dots & Boxes: Ring-Shaped Board with Blocked Center",
+    "summary": "A sixteen-box ring with a blocked centre. Lines never cross the middle, so every chain runs around the outside and bonuses come quickly.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Play the chain-bonus rules on the ring. The middle three-by-three is blocked: no line may be drawn inside the ring. Record boxes and bonuses over three rounds.",
+    "prompts": [
+      "Lines cannot enter the blocked centre; draw only on the outer ring of boxes.",
+      "Each run of two or more boxes claimed in one turn scores +1 bonus.",
+      "Each round has 16 boxes; bonuses are added on top of the box count."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "challenge",
+      "variant": "chain-bonus",
+      "heading": "A ring of sixteen boxes around a blocked centre",
+      "mask": [
+        "#####",
+        "#...#",
+        "#...#",
+        "#...#",
+        "#####"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 3
+    }
+  },
+  {
+    "slotId": "T01-10",
+    "slug": "dots-and-boxes-two-region-connected-board",
+    "title": "Dots & Boxes: Two-Region Connected Board",
+    "summary": "Two blocks of boxes joined only by a full bottom row. Claims in the bridge row decide which block stays open, so watch the connection.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Play the classic rules on the two-region board. The two upper blocks connect only through the full bottom row, which is the bridge. Record each round in the table.",
+    "prompts": [
+      "The bridge row is the full bottom row of seven boxes; the upper blocks have six boxes between them.",
+      "Before you claim a bridge box, check which block it leaves cut off.",
+      "Each round has 19 boxes; bonuses do not change that count."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "classic",
+      "heading": "Two blocks joined by one full row",
+      "mask": [
+        "###.###",
+        "###.###",
+        "#######"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-11",
+    "slug": "dots-and-boxes-stepped-outline-board",
+    "title": "Dots & Boxes: Stepped Outline Board",
+    "summary": "A 6×6 stepped outline with twenty-one boxes. Each step makes its own short chain, so the chain bonus matters from the first turn.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Play the chain-bonus rules on the stepped board. Each row is one box longer than the row above it. Play three rounds and record boxes and bonuses separately.",
+    "prompts": [
+      "Count the staircase: row 1 has one box, row 6 has six, so the board holds 21 boxes.",
+      "Look for steps where two claims would form a chain of three.",
+      "Each round has 21 boxes; add the bonuses on top to get the round total."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "challenge",
+      "variant": "chain-bonus",
+      "heading": "A staircase of twenty-one boxes",
+      "mask": [
+        "#.....",
+        "##....",
+        "###...",
+        "####..",
+        "#####.",
+        "######"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 3
+    }
+  },
+  {
+    "slotId": "T01-12",
+    "slug": "dots-and-boxes-symmetric-notched-board",
+    "title": "Dots & Boxes: Symmetric Notched Board",
+    "summary": "A 6×6 board with matching notches at top and bottom: thirty-two boxes that look the same when turned over, so mirror moves are easy to spot.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Play the classic rules on the symmetric notched board of 32 boxes. The notches at top and bottom are mirror images. Play three rounds and record each player’s boxes.",
+    "prompts": [
+      "Count the boxes row by row: 4, 6, 6, 6, 6, 4.",
+      "Notice that a line and its mirror-image line can change who has the extra turn.",
+      "Record three rounds; the totals should not exceed 32 boxes per round."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "challenge",
+      "variant": "classic",
+      "heading": "A notched 6×6 with a mirror-image outline",
+      "mask": [
+        "##..##",
+        "######",
+        "######",
+        "######",
+        "######",
+        "##..##"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 3
+    }
+  },
+  {
+    "slotId": "T01-13",
+    "slug": "dots-and-boxes-asymmetric-notched-board",
+    "title": "Dots & Boxes: Asymmetric Notched Board",
+    "summary": "A five-by-six board with notches on opposite sides. The shape is not symmetric, so copying a move from one side does not work.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Play the chain-bonus rules on the asymmetric board of 28 boxes. Notches are on different sides, so a mirror-copy strategy does not work. Play two rounds.",
+    "prompts": [
+      "Count the boxes row by row: 6, 5, 6, 5, 6.",
+      "Before you play, mark the two notches and note which edge each one leaves open.",
+      "Record each round with its bonus points and boxes."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "challenge",
+      "variant": "chain-bonus",
+      "heading": "Notches on different sides",
+      "mask": [
+        "######",
+        "#####.",
+        "######",
+        ".#####",
+        "######"
+      ],
+      "drawn": [],
+      "tracker": "score-rounds",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-14",
+    "slug": "dots-and-boxes-four-corner-extension-board",
+    "title": "Dots & Boxes: Four-Corner Extension Board",
+    "summary": "A central block with a two-box extension at each corner: twenty-four boxes that reward teamwork on the corner chains.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Two teams of two alternate lines. Partners discuss each move but alternate who draws. Claiming a box keeps the turn with the same team. Record each team’s boxes against par over two rounds.",
+    "prompts": [
+      "Par is half of 24 boxes, which is 12. Write each team’s score against it.",
+      "Each corner extension has two boxes; check corner chains before you draw there.",
+      "Each round has 24 boxes; the team total cannot exceed 24 per round."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "challenge",
+      "variant": "team",
+      "heading": "Four corners extend a central block",
+      "mask": [
+        "##..##",
+        ".####.",
+        ".####.",
+        ".####.",
+        ".####.",
+        "##..##"
+      ],
+      "drawn": [],
+      "tracker": "team-par",
+      "rounds": 2
+    }
+  },
+  {
+    "slotId": "T01-15",
+    "slug": "dots-and-boxes-two-player-match-of-three-board",
+    "title": "Dots & Boxes: Two-Player Match of Three",
+    "summary": "A 4×4 two-player match: play three games and record the winner of each in a match table, so the best-of-three result stays on paper.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Play three separate 4×4 games. Each game is won by the player with more boxes. Record each game’s winner in the match table; the player who wins two games takes the match.",
+    "prompts": [
+      "Games 1 and 3: Player A starts. Game 2: Player B starts.",
+      "Write each game’s final box counts, then mark the winner.",
+      "The match is decided after the first player wins two games."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "classic",
+      "heading": "Three games, one winner",
+      "mask": [
+        "####",
+        "####",
+        "####",
+        "####"
+      ],
+      "drawn": [],
+      "tracker": "match-of-three",
+      "rounds": 3
+    }
+  },
+  {
+    "slotId": "T01-16",
+    "slug": "dots-and-boxes-chain-recognition-practice-position",
+    "title": "Dots & Boxes: Chain Recognition Practice Position",
+    "summary": "A 4×4 practice position with lines already drawn. Find every box with three sides, count the safe lines, and check your reading against the answer key.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "The lines already drawn are part of the puzzle. Answer each prompt on paper: list the boxes you can claim now, count the safe lines, and then use the answer key to check.",
+    "prompts": [
+      "List every box that has three sides drawn. Those boxes can be claimed now.",
+      "Count the lines that give no box away; these are the safe moves.",
+      "Write one sentence explaining which claim you would make first."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "challenge",
+      "variant": "classic",
+      "heading": "Find the claimable boxes",
+      "mask": [
+        "####",
+        "####",
+        "####",
+        "####"
+      ],
+      "drawn": [
+        {
+          "orientation": "h",
+          "row": 0,
+          "column": 3
+        },
+        {
+          "orientation": "h",
+          "row": 1,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 1,
+          "column": 2
+        },
+        {
+          "orientation": "h",
+          "row": 2,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 2,
+          "column": 3
+        },
+        {
+          "orientation": "h",
+          "row": 4,
+          "column": 0
+        },
+        {
+          "orientation": "h",
+          "row": 4,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 4,
+          "column": 3
+        },
+        {
+          "orientation": "v",
+          "row": 1,
+          "column": 2
+        },
+        {
+          "orientation": "v",
+          "row": 1,
+          "column": 4
+        },
+        {
+          "orientation": "v",
+          "row": 2,
+          "column": 1
+        },
+        {
+          "orientation": "v",
+          "row": 2,
+          "column": 2
+        },
+        {
+          "orientation": "v",
+          "row": 2,
+          "column": 3
+        },
+        {
+          "orientation": "v",
+          "row": 3,
+          "column": 2
+        },
+        {
+          "orientation": "v",
+          "row": 3,
+          "column": 3
+        }
+      ],
+      "tracker": "explain",
+      "rounds": 0
+    },
+    "answers": [
+      "Boxes with three sides: row 2, column 2; row 3, column 2. Claim each by drawing its fourth side.",
+      "Safe moves (no box gets a third side): 14."
+    ]
+  },
+  {
+    "slotId": "T01-17",
+    "slug": "dots-and-boxes-safe-move-comparison-position",
+    "title": "Dots & Boxes: Safe Move Comparison Position",
+    "summary": "A 3×3 practice position with four lettered candidate lines. Decide which ones are safe, then check the reasoning against the answer key.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Four candidate lines are labelled A to D on the board. For each letter, decide whether drawing that line gives a box to the opponent. Write one reason per letter, then check the key.",
+    "prompts": [
+      "For each letter, decide if drawing it leaves every touched box with at most two sides.",
+      "Circle the letters that are safe for you to draw.",
+      "Write one sentence explaining the riskiest candidate."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "classic",
+      "heading": "Compare four lettered lines",
+      "mask": [
+        "###",
+        "###",
+        "###"
+      ],
+      "drawn": [
+        {
+          "orientation": "h",
+          "row": 1,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 2,
+          "column": 0
+        },
+        {
+          "orientation": "v",
+          "row": 0,
+          "column": 0
+        },
+        {
+          "orientation": "v",
+          "row": 0,
+          "column": 2
+        },
+        {
+          "orientation": "v",
+          "row": 1,
+          "column": 0
+        },
+        {
+          "orientation": "v",
+          "row": 2,
+          "column": 3
+        }
+      ],
+      "tracker": "explain",
+      "rounds": 0,
+      "candidates": [
+        {
+          "label": "A",
+          "edge": {
+            "orientation": "v",
+            "row": 1,
+            "column": 1
+          }
+        },
+        {
+          "label": "B",
+          "edge": {
+            "orientation": "v",
+            "row": 0,
+            "column": 3
+          }
+        },
+        {
+          "label": "C",
+          "edge": {
+            "orientation": "h",
+            "row": 1,
+            "column": 0
+          }
+        },
+        {
+          "label": "D",
+          "edge": {
+            "orientation": "v",
+            "row": 2,
+            "column": 2
+          }
+        }
+      ]
+    },
+    "answers": [
+      "A: gives a box away. It gives row 2, column 1 a third side.",
+      "B: safe. Every box it touches still has at most one drawn side.",
+      "C: gives a box away. It gives row 2, column 1 a third side.",
+      "D: safe. Every box it touches still has at most one drawn side."
+    ]
+  },
+  {
+    "slotId": "T01-18",
+    "slug": "dots-and-boxes-endgame-chain-practice-position",
+    "title": "Dots & Boxes: Endgame Chain Practice Position",
+    "summary": "A 5×5 endgame position where no safe line remains. Count the undrawn lines and decide which move gives away the fewest boxes.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "The board is in an endgame: every line left gives a box away. Use the prompts to count the remaining lines and decide what the best sacrifice is, then compare with the answer key.",
+    "prompts": [
+      "Count the lines that are still undrawn across the board.",
+      "Check whether any line gives no box away; if none does, every move is a sacrifice.",
+      "Write the line you would give away first and how many boxes it opens."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "challenge",
+      "variant": "classic",
+      "heading": "No safe lines remain",
+      "mask": [
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####"
+      ],
+      "drawn": [
+        {
+          "orientation": "h",
+          "row": 0,
+          "column": 0
+        },
+        {
+          "orientation": "h",
+          "row": 0,
+          "column": 2
+        },
+        {
+          "orientation": "h",
+          "row": 0,
+          "column": 3
+        },
+        {
+          "orientation": "h",
+          "row": 0,
+          "column": 4
+        },
+        {
+          "orientation": "h",
+          "row": 1,
+          "column": 0
+        },
+        {
+          "orientation": "h",
+          "row": 1,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 1,
+          "column": 3
+        },
+        {
+          "orientation": "h",
+          "row": 2,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 2,
+          "column": 2
+        },
+        {
+          "orientation": "h",
+          "row": 3,
+          "column": 0
+        },
+        {
+          "orientation": "h",
+          "row": 3,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 3,
+          "column": 2
+        },
+        {
+          "orientation": "h",
+          "row": 3,
+          "column": 3
+        },
+        {
+          "orientation": "h",
+          "row": 4,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 5,
+          "column": 0
+        },
+        {
+          "orientation": "h",
+          "row": 5,
+          "column": 1
+        },
+        {
+          "orientation": "h",
+          "row": 5,
+          "column": 2
+        },
+        {
+          "orientation": "h",
+          "row": 5,
+          "column": 3
+        },
+        {
+          "orientation": "h",
+          "row": 5,
+          "column": 4
+        },
+        {
+          "orientation": "v",
+          "row": 0,
+          "column": 2
+        },
+        {
+          "orientation": "v",
+          "row": 0,
+          "column": 5
+        },
+        {
+          "orientation": "v",
+          "row": 1,
+          "column": 0
+        },
+        {
+          "orientation": "v",
+          "row": 1,
+          "column": 4
+        },
+        {
+          "orientation": "v",
+          "row": 1,
+          "column": 5
+        },
+        {
+          "orientation": "v",
+          "row": 2,
+          "column": 0
+        },
+        {
+          "orientation": "v",
+          "row": 2,
+          "column": 4
+        },
+        {
+          "orientation": "v",
+          "row": 2,
+          "column": 5
+        },
+        {
+          "orientation": "v",
+          "row": 3,
+          "column": 0
+        },
+        {
+          "orientation": "v",
+          "row": 3,
+          "column": 3
+        },
+        {
+          "orientation": "v",
+          "row": 3,
+          "column": 5
+        },
+        {
+          "orientation": "v",
+          "row": 4,
+          "column": 0
+        },
+        {
+          "orientation": "v",
+          "row": 4,
+          "column": 3
+        },
+        {
+          "orientation": "v",
+          "row": 4,
+          "column": 5
+        }
+      ],
+      "tracker": "explain",
+      "rounds": 0
+    },
+    "answers": [
+      "Safe moves: 0. Undrawn lines: 27. Every remaining line gives a box to the opponent, so the first player to move here must give one away."
+    ]
+  },
+  {
+    "slotId": "T01-19",
+    "slug": "dots-and-boxes-partner-explain-your-move-board",
+    "title": "Dots & Boxes: Partner Explain-Your-Move Board",
+    "summary": "A 4×4 partner board with a starting position. One partner names a safe line and the other explains why it is safe before the line is drawn.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Two partners share one board. The first partner chooses a safe line and the second explains why it is safe. Swap roles after each turn, and write each explanation on the lines below.",
+    "prompts": [
+      "Choose a safe line that gives no box away and say which boxes it touches.",
+      "The listening partner checks the explanation and draws the line if it is correct.",
+      "Write one reason per turn on the response lines."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "team",
+      "heading": "Name the move and say why",
+      "mask": [
+        "####",
+        "####",
+        "####",
+        "####"
+      ],
+      "drawn": [
+        {
+          "orientation": "h",
+          "row": 0,
+          "column": 0
+        },
+        {
+          "orientation": "h",
+          "row": 0,
+          "column": 2
+        },
+        {
+          "orientation": "h",
+          "row": 3,
+          "column": 2
+        },
+        {
+          "orientation": "h",
+          "row": 4,
+          "column": 3
+        },
+        {
+          "orientation": "v",
+          "row": 0,
+          "column": 2
+        },
+        {
+          "orientation": "v",
+          "row": 1,
+          "column": 0
+        },
+        {
+          "orientation": "v",
+          "row": 1,
+          "column": 1
+        },
+        {
+          "orientation": "v",
+          "row": 2,
+          "column": 0
+        }
+      ],
+      "tracker": "explain",
+      "rounds": 0
+    }
+  },
+  {
+    "slotId": "T01-20",
+    "slug": "dots-and-boxes-design-a-connected-dot-board",
+    "title": "Dots & Boxes: Design a Connected Dot Board",
+    "summary": "A 5×5 dot template for designing your own board. Outline a connected shape, count its boxes, and write the rules you would use to play it.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Use the dot template to outline your own board. Join dots around the boxes you want, keep every box connected through a shared side, then count the boxes and write the rules.",
+    "prompts": [
+      "Outline a shape on the dots; keep every box connected through a shared side.",
+      "Write the box count and the number of dots you used.",
+      "Name one rule that makes your board different from a standard square board."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "dots-and-boxes",
+      "tier": "standard",
+      "variant": "classic",
+      "heading": "Outline a connected board",
+      "mask": [
+        "#####",
+        "#####",
+        "#####",
+        "#####",
+        "#####"
+      ],
+      "drawn": [],
+      "tracker": "design",
+      "rounds": 0
+    }
+  }
+]

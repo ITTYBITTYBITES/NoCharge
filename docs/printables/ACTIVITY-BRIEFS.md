@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 422 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 460 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -10445,7 +10445,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-01 — Dots & Boxes Pass-and-Play
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/dots-and-boxes-pass-and-play/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Review and retain the existing Dots & Boxes Pass-and-Play activity; do not regenerate or rename it.
@@ -10455,7 +10455,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-02 — Dots & Boxes: 3x3-box first game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-3x3-box-first-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** 3x3-box first game
@@ -10465,7 +10465,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-03 — Dots & Boxes: 4x4-box short game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-4x4-box-short-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** 4x4-box short game
@@ -10475,7 +10475,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-04 — Dots & Boxes: 5x5-box standard game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-5x5-box-standard-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** 5x5-box standard game
@@ -10485,7 +10485,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-05 — Dots & Boxes: Long narrow corridor board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-long-narrow-corridor-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Long narrow corridor board
@@ -10495,7 +10495,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-06 — Dots & Boxes: Wide shallow board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-wide-shallow-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Wide shallow board
@@ -10505,7 +10505,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-07 — Dots & Boxes: L-shaped board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-l-shaped-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** L-shaped board
@@ -10515,7 +10515,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-08 — Dots & Boxes: Cross-shaped board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-cross-shaped-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Cross-shaped board
@@ -10525,7 +10525,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-09 — Dots & Boxes: Ring-shaped board with blocked center
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-ring-shaped-board-with-blocked-center/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Ring-shaped board with blocked center
@@ -10535,7 +10535,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-10 — Dots & Boxes: Two-region connected board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-two-region-connected-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Two-region connected board
@@ -10545,7 +10545,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-11 — Dots & Boxes: Stepped outline board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-stepped-outline-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Stepped outline board
@@ -10555,7 +10555,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-12 — Dots & Boxes: Symmetric notched board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-symmetric-notched-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Symmetric notched board
@@ -10565,7 +10565,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-13 — Dots & Boxes: Asymmetric notched board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-asymmetric-notched-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Asymmetric notched board
@@ -10575,7 +10575,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-14 — Dots & Boxes: Four-corner extension board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-four-corner-extension-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Four-corner extension board
@@ -10585,7 +10585,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-15 — Dots & Boxes: Two-player match of three board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-two-player-match-of-three-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Two-player match of three board
@@ -10595,7 +10595,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-16 — Dots & Boxes: Chain recognition practice position
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-chain-recognition-practice-position/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Chain recognition practice position
@@ -10605,7 +10605,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-17 — Dots & Boxes: Safe move comparison position
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-safe-move-comparison-position/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Safe move comparison position
@@ -10615,7 +10615,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-18 — Dots & Boxes: Endgame chain practice position
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-endgame-chain-practice-position/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Endgame chain practice position
@@ -10625,7 +10625,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-19 — Dots & Boxes: Partner explain-your-move board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-partner-explain-your-move-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Partner explain-your-move board
@@ -10635,7 +10635,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 #### T01-20 — Dots & Boxes: Design a connected dot board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dots-and-boxes-design-a-connected-dot-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Design a connected dot board
@@ -10651,7 +10651,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-01 — Ultimate Tic-Tac-Toe Board
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/ultimate-tic-tac-toe-board/`.
 - **Audience:** families, group-hosts.
 - **Task:** Review and retain the existing Ultimate Tic-Tac-Toe Board activity; do not regenerate or rename it.
@@ -10661,7 +10661,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-02 — Tic-Tac-Toe & Alignment Games: Classic three-game match sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-classic-three-game-match-sheet/`.
 - **Audience:** families, group-hosts.
 - **Task:** Classic three-game match sheet
@@ -10671,7 +10671,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-03 — Tic-Tac-Toe & Alignment Games: Classic five-game match sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-classic-five-game-match-sheet/`.
 - **Audience:** families, group-hosts.
 - **Task:** Classic five-game match sheet
@@ -10681,7 +10681,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-04 — Tic-Tac-Toe & Alignment Games: Classic nine-game match sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-classic-nine-game-match-sheet/`.
 - **Audience:** families, group-hosts.
 - **Task:** Classic nine-game match sheet
@@ -10691,7 +10691,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-05 — Tic-Tac-Toe & Alignment Games: Find an immediate win
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-find-an-immediate-win/`.
 - **Audience:** families, group-hosts.
 - **Task:** Find an immediate win
@@ -10701,7 +10701,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-06 — Tic-Tac-Toe & Alignment Games: Block an immediate loss
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-block-an-immediate-loss/`.
 - **Audience:** families, group-hosts.
 - **Task:** Block an immediate loss
@@ -10711,7 +10711,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-07 — Tic-Tac-Toe & Alignment Games: Recognize a fork
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-recognize-a-fork/`.
 - **Audience:** families, group-hosts.
 - **Task:** Recognize a fork
@@ -10721,7 +10721,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-08 — Tic-Tac-Toe & Alignment Games: Defend against a fork
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-defend-against-a-fork/`.
 - **Audience:** families, group-hosts.
 - **Task:** Defend against a fork
@@ -10731,7 +10731,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-09 — Tic-Tac-Toe & Alignment Games: Compare center and corner openings
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-compare-center-and-corner-openings/`.
 - **Audience:** families, group-hosts.
 - **Task:** Compare center and corner openings
@@ -10741,7 +10741,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-10 — Tic-Tac-Toe & Alignment Games: Complete a draw position
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-complete-a-draw-position/`.
 - **Audience:** families, group-hosts.
 - **Task:** Complete a draw position
@@ -10751,7 +10751,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-11 — Tic-Tac-Toe & Alignment Games: Explain a forced result
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-explain-a-forced-result/`.
 - **Audience:** families, group-hosts.
 - **Task:** Explain a forced result
@@ -10761,7 +10761,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-12 — Tic-Tac-Toe & Alignment Games: 4x4 connect-three board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-4x4-connect-three-board/`.
 - **Audience:** families, group-hosts.
 - **Task:** 4x4 connect-three board
@@ -10771,7 +10771,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-13 — Tic-Tac-Toe & Alignment Games: 4x4 connect-four board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-4x4-connect-four-board/`.
 - **Audience:** families, group-hosts.
 - **Task:** 4x4 connect-four board
@@ -10781,7 +10781,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-14 — Tic-Tac-Toe & Alignment Games: 5x5 connect-four board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-5x5-connect-four-board/`.
 - **Audience:** families, group-hosts.
 - **Task:** 5x5 connect-four board
@@ -10791,7 +10791,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-15 — Tic-Tac-Toe & Alignment Games: Misere alignment board with explicit rules
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-misere-alignment-board-with-explicit-rules/`.
 - **Audience:** families, group-hosts.
 - **Task:** Misere alignment board with explicit rules
@@ -10801,7 +10801,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-16 — Tic-Tac-Toe & Alignment Games: Ultimate board introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-ultimate-board-introduction/`.
 - **Audience:** families, group-hosts.
 - **Task:** Ultimate board introduction
@@ -10811,7 +10811,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-17 — Tic-Tac-Toe & Alignment Games: Ultimate board with routing reminder
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-ultimate-board-with-routing-reminder/`.
 - **Audience:** families, group-hosts.
 - **Task:** Ultimate board with routing reminder
@@ -10821,7 +10821,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-18 — Tic-Tac-Toe & Alignment Games: Ultimate match record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-ultimate-match-record/`.
 - **Audience:** families, group-hosts.
 - **Task:** Ultimate match record
@@ -10831,7 +10831,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-19 — Tic-Tac-Toe & Alignment Games: Cooperative draw challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-cooperative-draw-challenge/`.
 - **Audience:** families, group-hosts.
 - **Task:** Cooperative draw challenge
@@ -10841,7 +10841,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 #### T02-20 — Tic-Tac-Toe & Alignment Games: Create an alignment variant
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tic-tac-toe-create-an-alignment-variant/`.
 - **Audience:** families, group-hosts.
 - **Task:** Create an alignment variant

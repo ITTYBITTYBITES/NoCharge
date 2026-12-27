@@ -724,4 +724,255 @@ export const printableGuides: readonly GuideArticle[] = [
       },
     ],
   },
+  {
+    id: "guide-dots-and-boxes-paper-game",
+    slug: "dots-and-boxes-paper-game-guide",
+    status: "published",
+    title: "Dots & Boxes on paper: board sizes, scoring, and house rules",
+    summary: "Choose a board size, keep score by round, and pick a house rule: classic, chain bonus, or team play. Pairs with the Dots & Boxes Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: ["dots and boxes", "two player", "score sheet", "printable"],
+    featured: false,
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    seo: {
+      title: "Dots & Boxes on paper: sizes, scoring and house rules | NoCharge Guides",
+      description: "Pick a Dots & Boxes board size, keep score by round, and choose classic, chain-bonus or team rules. Practical guidance with printable sheets.",
+    },
+    sections: [
+      {
+        heading: "Start with the board size",
+        paragraphs: [
+          "A Dots & Boxes board is a grid of dots. Each box is a square with a dot at every corner, and every line joins two neighbouring dots. A 3×3-box board has nine boxes and 24 lines; a 5×5-box board has 25 boxes and 60 lines. Small boards finish in minutes, so they suit a first game or a travel evening. Large boards hold longer chains and reward patient planning.",
+          "Shaped boards change the game. An L-shape, a cross, or a ring makes some lines dead ends and others long corridors, so the same counting rules lead to different strategies. The kit covers square boards, narrow corridors, notched outlines, and a blocked centre, so you can match the board to the time you have.",
+          "Choose the paper size before you print: US Letter or A4, as offered in the paper-size control on the sheet. Keep the scale at 100 percent and turn off any fit-to-page option, because scaling changes the spacing between dots and makes lines harder to judge. After printing, measure one box with a ruler. If the box is not square, the page has been stretched, and a fresh print is better than playing on a distorted board.",
+          "Black-and-white printing is enough. The dots and lines are dark, the score tables use thin rules, and the answer key sits in its own section that stays hidden until you show it. When you print a practice position, keep a clean copy of the same board as well, so you can try the position again after you have checked the key.",
+        ],
+        table: {
+          caption: "Board sizes in this kit",
+          headers: ["Board", "Boxes", "Sheet to print"],
+          rows: [
+            ["3×3 travel", "9", "Dots & Boxes: 3×3-Box First Game"],
+            ["4×4", "16", "Dots & Boxes: 4×4-Box Short Game"],
+            ["5×5 standard", "25", "Dots & Boxes Pass-and-Play"],
+            ["2×7 corridor", "14", "Dots & Boxes: Long Narrow Corridor Board"],
+            ["Cross", "13", "Dots & Boxes: Cross-Shaped Board"],
+            ["Symmetric notched 6×6", "32", "Dots & Boxes: Symmetric Notched Board"],
+          ],
+        },
+        links: [
+          { label: "Dots & Boxes: 3×3-Box First Game", path: "/printables/dots-and-boxes-3x3-box-first-game/" },
+          { label: "Dots & Boxes: Symmetric Notched Board", path: "/printables/dots-and-boxes-symmetric-notched-board/" },
+        ],
+      },
+      {
+        heading: "Keep score by round",
+        paragraphs: [
+          "Use the score table on each sheet. Write the boxes each player claims in one row per round, then add the rounds in the total column. A round is one full board, so redraw the board or use a fresh printed copy for every round. Two or three rounds take about as long as one long game, and they even out the luck of who starts.",
+          "The match-of-three sheet uses a different tracker. Each column is one complete game with its own winner, so it suits a best-of-three match between two players. Count wins rather than boxes, and stop as soon as one player has two game wins.",
+          "Record chain bonuses on their own line. When the boxes and the bonuses are separate, a score that looks wrong is quick to check, and nobody has to re-count the whole board.",
+        ],
+      },
+      {
+        heading: "Choose a house rule",
+        paragraphs: [
+          "Classic rules: a player who completes a box writes an initial inside it and draws again. The game ends when every box is claimed, and the larger total wins. Classic play is the reference for every other variant in the kit.",
+          "Chain bonus: the same turn rules, with one addition. Each run of two or more boxes claimed in a single turn adds one bonus point. Chains reward planning, because a player who gives away the right box at the right moment can set up a long run for the opponent to take.",
+          "Team play: two teams of two take turns, one line at a time. Partners may discuss each move, but the line is drawn by whichever partner's turn it is. Each team totals its own boxes, and par is half the boxes on the board, so a team above par has won more than its share.",
+        ],
+        steps: [
+          "Agree on the house rule before the first line is drawn.",
+          "Choose the first player by coin or dice, and note who starts each round.",
+          "Write each player's initial on the score table before play begins.",
+        ],
+      },
+      {
+        heading: "Practice the decisions",
+        paragraphs: [
+          "Two practice sheets give the decisions a name. The chain recognition position has lines already drawn. List every box with three sides, then count the safe lines, which are the lines that hand no box to the opponent. The safe move comparison shows four lettered candidate lines and asks which ones are safe.",
+          "The endgame practice has no safe line left. Count the remaining lines, then choose the sacrifice that gives away the fewest boxes, because the opponent will take whatever you open. Answer keys stay hidden until you open them, so you can try each position on paper first.",
+        ],
+        links: [
+          { label: "Chain recognition practice position", path: "/printables/dots-and-boxes-chain-recognition-practice-position/" },
+          { label: "Safe move comparison position", path: "/printables/dots-and-boxes-safe-move-comparison-position/" },
+          { label: "Endgame chain practice position", path: "/printables/dots-and-boxes-endgame-chain-practice-position/" },
+        ],
+      },
+      {
+        heading: "Teach the first game",
+        paragraphs: [
+          "Start with the 3×3 travel board and the classic rules. Play the first turn together, and point out which line closes a box and why the same player draws again. Then let each player take a turn alone while the other checks the count. Once the classic rules feel automatic, add the chain bonus on a 4×4 board.",
+          "Explain the chain bonus with a concrete example. A chain is only a run of boxes claimed in one turn, so a player who claims one box and then stops earns no bonus. Teach the safe-move idea last, because it is the hardest to see at first. Ask each player to name one line that gives no box away before they draw it, and the idea will come quickly.",
+          "Keep the first game short. Two rounds on a small board make a complete evening, and the score table shows who improved between rounds. Longer boards and team play can follow once everyone is comfortable with turns, claims, and the difference between a safe line and a line that gives a box away.",
+        ],
+      },
+    ],
+    relatedSlugs: [
+      "dots-and-boxes-pass-and-play",
+      "dots-and-boxes-3x3-box-first-game",
+      "dots-and-boxes-4x4-box-short-game",
+      "dots-and-boxes-5x5-box-standard-game",
+      "dots-and-boxes-chain-recognition-practice-position",
+      "dots-and-boxes-safe-move-comparison-position",
+      "printing-browser-sheets-on-letter-and-a4",
+      "tournament-bracket",
+    ],
+    faq: [
+      {
+        question: "How many lines does a board need?",
+        answer: "Every pair of neighbouring dots that borders a box is one line. A 3×3-box board has 24 lines, and a 5×5-box board has 60, so the count grows quickly with size.",
+      },
+      {
+        question: "What is a safe move?",
+        answer: "A safe move is a line that does not give any box a third side. When no safe line remains, the player to move has to give a box away.",
+      },
+      {
+        question: "Who should go first in round two?",
+        answer: "Switch the first player each round, as the sheets say, so neither player always opens the game.",
+      },
+      {
+        question: "Do I need an account or an internet connection to play?",
+        answer: "No. A printed sheet and a pencil are enough. The answer keys are on the page and can be shown or hidden in the browser before you print.",
+      },
+    ],
+  },
+  {
+    id: "guide-tic-tac-toe-alignment-games",
+    slug: "tic-tac-toe-alignment-games-guide",
+    status: "published",
+    title: "Tic-tac-toe and alignment games on paper: tallies, puzzles, and variants",
+    summary: "Run a multi-game tic-tac-toe match with win margins, solve position sheets, and choose a 4×4 or 5×5 alignment board, misère rule, or Ultimate layout. Pairs with the Tic-Tac-Toe & Alignment Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: ["tic tac toe", "alignment game", "misere", "ultimate", "printable"],
+    featured: false,
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    seo: {
+      title: "Tic-tac-toe and alignment games on paper | NoCharge Guides",
+      description: "Run a tic-tac-toe match with win margins, solve position sheets, and pick a 4×4 or 5×5 alignment, misère or Ultimate board. Practical guidance with printable sheets.",
+    },
+    sections: [
+      {
+        heading: "Run a match with a running margin",
+        paragraphs: [
+          "A match sheet has one board for each game, so the boards are the games. Record each result as X, O, or draw, then write the running totals and the margin. The margin is X wins minus O wins. A margin of zero is a tie, and a positive or negative margin shows who leads and by how much at any point in the session.",
+          "The starting player alternates. On the three-game sheet, X starts games one and three and O starts game two. Keep the order the sheet shows, so each player gets the same number of first moves across the match.",
+        ],
+        table: {
+          caption: "Match sheets in this kit",
+          headers: ["Sheet", "Boards", "What to keep"],
+          rows: [
+            ["Classic three-game", "3", "Result, running totals and margin for each game"],
+            ["Classic five-game", "5", "First to three wins takes the match"],
+            ["Classic nine-game", "9", "Wins, draws and the final margin"],
+          ],
+        },
+        links: [
+          { label: "Classic Three-Game Match Sheet", path: "/printables/tic-tac-toe-classic-three-game-match-sheet/" },
+          { label: "Classic Nine-Game Match Sheet", path: "/printables/tic-tac-toe-classic-nine-game-match-sheet/" },
+        ],
+      },
+      {
+        heading: "Solve before you guess",
+        paragraphs: [
+          "Position sheets name one skill each. A win position asks for the cell that completes three in a row now. A block position asks for the cell that stops an opponent's line. A fork position asks for the move that creates two threats at once, so the opponent can block only one. A defend position asks you to stop a fork that is coming next turn.",
+          "Some positions are about the result rather than one move. A draw position asks which moves keep the game level, and a forced-result position asks for the moves that win by force and why. Write one sentence for each answer, then check the key. Several positions have more than one correct cell, so the key lists every correct cell.",
+          "Openings are worth comparing directly. After a centre opening, O holds the draw with any corner. After a corner opening, only the centre holds the draw, so the centre-and-corner sheet shows how much the first move narrows the reply.",
+        ],
+        links: [
+          { label: "Find an Immediate Win", path: "/printables/tic-tac-toe-find-an-immediate-win/" },
+          { label: "Recognize a Fork", path: "/printables/tic-tac-toe-recognize-a-fork/" },
+          { label: "Defend Against a Fork", path: "/printables/tic-tac-toe-defend-against-a-fork/" },
+        ],
+      },
+      {
+        heading: "Choose an alignment board",
+        paragraphs: [
+          "Alignment games keep the same idea and change the board or the win length. A 4×4 board with three in a row is quick and friendly for children. A 4×4 board with four in a row is harder, because every line must cross most of the grid. A 5×5 board with four in a row opens the middle and gives many more lines to threaten.",
+          "A misère board flips the goal: the player who completes three in a row loses. Read the rule aloud before the first move, and write the winner as the player who did not complete the line. The Ultimate layout uses nine small boards, and the cell you play chooses the board your opponent must use next.",
+        ],
+        table: {
+          caption: "Alignment boards in this kit",
+          headers: ["Board", "Win with", "Sheet"],
+          rows: [
+            ["3×3", "Three in a row", "Classic three-, five- and nine-game sheets"],
+            ["4×4", "Three in a row", "4×4 Connect-Three Board"],
+            ["4×4", "Four in a row", "4×4 Connect-Four Board"],
+            ["5×5", "Four in a row", "5×5 Connect-Four Board"],
+            ["4×4 misère", "Completing three loses", "Misère Alignment Board"],
+            ["Nine small boards", "Three small boards in a row", "Ultimate Tic-Tac-Toe Board"],
+          ],
+        },
+      },
+      {
+        heading: "Play the Ultimate layout and the blitz challenge",
+        paragraphs: [
+          "On the routing sheet, write the board number that each move sends your opponent to. If that board is already finished, the opponent may choose any unfinished board. Check the chart before each turn, so a forced move is never missed.",
+          "The cooperative blitz challenge gives each move a ten-second limit. Both players try to draw all three boards, and a late move is marked in the log. The pair succeeds only with three draws and no late moves, so the clock matters as much as the position.",
+        ],
+        steps: [
+          "Print the nine-board sheet and the macro tracker at Letter or A4.",
+          "Agree who plays X and who plays O, then choose the first player.",
+          "Play the first move in any cell, and note the board it sends your opponent to.",
+          "Mark each finished mini-board in the macro tracker before the next move.",
+        ],
+        links: [
+          { label: "Ultimate Tic-Tac-Toe Board", path: "/printables/ultimate-tic-tac-toe-board/" },
+          { label: "Ultimate Board with Routing Reminder", path: "/printables/tic-tac-toe-ultimate-board-with-routing-reminder/" },
+        ],
+      },
+      {
+        heading: "Teach the rules in two minutes",
+        paragraphs: [
+          "Start with the three-game sheet and state the win rule once: three marks in a row, across, down, or diagonally, ends the game. Show a full board with no line to make the draw rule concrete. Then play game one together, narrating each move, so everyone sees how a threat appears and gets blocked.",
+          "Keep the starting player visible. Write the starter's initial next to each game number before the game begins. When the starter is clear, nobody argues about whose turn it is, and the match moves faster.",
+        ],
+      },
+      {
+        heading: "Keep the margin honest",
+        paragraphs: [
+          "The margin is simple arithmetic, but it is easy to write in the wrong column. Put X wins in the X column and O wins in the O column, then subtract. A draw leaves both totals unchanged and the margin unchanged too. Check the margin after every game rather than only at the end, because one error carries forward through every later row.",
+          "For a misère match, record the winner as the player who did not complete the line. The tally columns stay the same, so the margin still reads as X wins minus O wins, and the rule note on the sheet reminds players which result counts.",
+        ],
+      },
+      {
+        heading: "Use the blitz clock fairly",
+        paragraphs: [
+          "A blitz sheet works best with one shared timer. Set ten seconds per move and say the count aloud, or use a phone timer that both players can see. Mark a late move in the log without arguing about it, then continue the game. The clock is a rule of the game, not a judgement about either player.",
+          "The cooperative draw challenge asks both players to aim for the same result. Plan a few lines before the timer starts, then trust the plan under pressure. The team succeeds only when all three boards finish as draws and the log has no late moves.",
+        ],
+      },
+    ],
+    relatedSlugs: [
+      "ultimate-tic-tac-toe-board",
+      "tic-tac-toe-classic-three-game-match-sheet",
+      "tic-tac-toe-find-an-immediate-win",
+      "tic-tac-toe-misere-alignment-board-with-explicit-rules",
+      "tic-tac-toe-cooperative-draw-challenge",
+      "printing-browser-sheets-on-letter-and-a4",
+      "tournament-bracket",
+    ],
+    faq: [
+      {
+        question: "Why does the tally keep a margin as well as totals?",
+        answer: "The margin shows the lead after every game. A session can stop at any point and still have a clear leader, and a tie shows as a margin of zero.",
+      },
+      {
+        question: "Does every position have one correct answer?",
+        answer: "Not always. Several positions have more than one correct cell. The answer key lists every correct cell, so you can compare your reasoning with all of them.",
+      },
+      {
+        question: "What does misère change?",
+        answer: "In misère play, completing a line loses. Strategy shifts, because a player who can see a winning cell may need to avoid it. Read the misère rule aloud before the first move.",
+      },
+      {
+        question: "Can I print the Ultimate sheet on A4?",
+        answer: "Yes. Choose A4 in the paper-size control before you print. The nine boards and the macro tracker are laid out to fit one page in either size.",
+      },
+    ],
+  },
 ];

@@ -638,7 +638,7 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
   } else if (candidate.kind === 'printable') {
     const printable = candidate as PrintableItem;
     if (candidate.status === 'published') {
-      if (!['sudoku', 'nonogram', 'word-search', 'math-practice', 'reading-log', 'mini-sudoku', 'maze', 'color-by-number', 'level-design', 'dots-and-boxes', 'battleship', 'ultimate-tic-tac-toe', 'hangman', 'scorecard', 'cryptogram', 'worksheet'].includes(printable.sheetType)) {
+      if (!['sudoku', 'nonogram', 'word-search', 'math-practice', 'reading-log', 'mini-sudoku', 'maze', 'color-by-number', 'level-design', 'dots-and-boxes', 'battleship', 'ultimate-tic-tac-toe', 'tic-tac-toe', 'hangman', 'scorecard', 'cryptogram', 'worksheet'].includes(printable.sheetType)) {
         issue('invalid-content', 'published printables require a registered sheet type.');
       }
       if (!Array.isArray(printable.paperSizes) || !printable.paperSizes.includes('letter') || !printable.paperSizes.includes('a4')

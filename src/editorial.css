@@ -476,6 +476,51 @@
 .printable-ultimate-tracker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; color: var(--printable-ink); font-size: 9px; }
 .printable-ultimate-tracker table { border-collapse: collapse; }
 .printable-ultimate-tracker td { width: 31px; height: 28px; border: 1px solid #89928b; color: var(--printable-muted); font-size: 8px; text-align: center; }
+
+/* Paper, ink and link colours are fixed for every sheet, so a seasonal or dark palette cannot lower contrast. */
+.printable-sheet { color-scheme: light; background: #fff; color: #111; --printable-ink: #111; --printable-muted: #3b423e; }
+.printable-sheet a, .printable-sheet a:visited { color: #0b4f8a; text-decoration: underline; }
+.printable-sheet .printable-activity, .printable-sheet .printable-answer-key { background: #fff; color: #111; }
+
+/* Dots & Boxes sheets: the board is dots and lines only, so it prints cleanly at Letter and A4. */
+.printable-dots-diagram { display: block; width: min(100%, 290px); height: auto; margin: 0 auto; color: #111; }
+.printable-dots-meta { margin: 0; color: #111; font-size: 10px; font-weight: 700; }
+.printable-dots-table, .printable-ttt-table { width: 100%; border-collapse: collapse; table-layout: fixed; color: #111; font-size: 10px; }
+.printable-dots-table th, .printable-dots-table td, .printable-ttt-table th, .printable-ttt-table td { border: 1.5px solid #111; height: 26px; padding: 2px 4px; text-align: center; }
+.printable-dots-table th, .printable-ttt-table th { font-weight: 800; }
+.printable-dots-table caption, .printable-ttt-table caption { caption-side: top; padding-bottom: 4px; text-align: left; font-size: 10px; font-weight: 700; color: #111; }
+.printable-dots-lines { display: grid; gap: 10px; color: #111; font-size: 11px; }
+.printable-dots-lines p { display: flex; align-items: end; gap: 8px; margin: 0; }
+.printable-dots-lines .printable-writing-line { flex: 1; border-bottom: 1px solid #111; min-height: 18px; }
+
+/* Tic-Tac-Toe & Alignment sheets: boards use a heavy grid so they stay legible in black and white. */
+.printable-ttt-rules { margin: 0; color: #111; font-size: 11px; line-height: 1.5; }
+.printable-ttt-boards { display: grid; gap: 14px 18px; justify-items: center; }
+.printable-ttt-board { display: grid; justify-items: center; gap: 4px; margin: 0; break-inside: avoid; }
+.printable-ttt-board figcaption { color: #111; font-size: 10px; font-weight: 800; }
+.printable-ttt-grid { width: 100%; max-width: 132px; border-collapse: collapse; table-layout: fixed; color: #111; }
+.printable-ttt-grid td { height: 44px; border: 2px solid #111; font-size: 20px; font-weight: 800; text-align: center; padding: 0; }
+.printable-ttt-grid--4 { max-width: 160px; }
+.printable-ttt-grid--4 td { height: 40px; font-size: 17px; border-width: 1.5px; }
+.printable-ttt-grid--5 { max-width: 170px; }
+.printable-ttt-grid--5 td { height: 34px; font-size: 14px; border-width: 1px; }
+.printable-ttt-boards--compact { gap: 8px 10px; }
+.printable-ttt-boards--compact .printable-ttt-board figcaption { font-size: 9px; }
+.printable-ttt-boards--compact .printable-ttt-grid { max-width: 100px; }
+.printable-ttt-boards--compact .printable-ttt-grid td { height: 26px; font-size: 15px; border-width: 1.5px; }
+@media (max-width: 640px) {
+  .printable-ttt-boards:not(.printable-ttt-boards--single) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .printable-ttt-board { min-width: 0; }
+}
+.printable-ttt-routing td { height: 46px; }
+.printable-tic-tac-toe .printable-authored-prompts li, .printable-dots-activity .printable-authored-prompts li { margin-block: 0.35rem; }
+.printable-ttt-table th, .printable-ttt-table td { height: 22px; }
+.printable-ttt-routing td span:first-child { display: block; font-size: 9px; font-weight: 700; }
+.printable-ttt-routing .printable-writing-line { display: block; margin-top: 4px; border-bottom: 1px solid #111; min-height: 16px; }
+@media print {
+  .printable-dots-activity, .printable-tic-tac-toe { break-inside: avoid-page; }
+  .printable-ttt-board { break-inside: avoid; }
+}
 .printable-hangman-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .printable-hangman-category { display: flex; align-items: end; gap: 8px; margin: 0; color: var(--printable-ink); font-size: 10px; }
 .printable-hangman-category .printable-writing-line { flex: 1; }

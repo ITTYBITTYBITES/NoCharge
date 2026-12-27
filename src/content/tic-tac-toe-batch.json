@@ -1,0 +1,1282 @@
+[
+  {
+    "slotId": "T02-01",
+    "slug": "ultimate-tic-tac-toe-board",
+    "title": "Ultimate Tic-Tac-Toe Board",
+    "summary": "Nine small tic-tac-toe boards combine into one larger strategy game. Use the macro tracker for won mini-boards and follow the forced-board rule as play unfolds.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Two players alternate X and O in any open cell. Your move sends your opponent to the small board in the matching position; if that board is already won or drawn, they may choose any unfinished board. Win a small board with three in a row, then win the large game by taking three small boards in a row. Mark each finished mini-board in the tracker.",
+    "prompts": [
+      "Mark each won or drawn mini-board in the macro tracker with W or D.",
+      "Write the mini-board number a move sends your opponent to, next to the cell you played.",
+      "Win the match by taking three mini-boards in a row across, down, or diagonally."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "ultimate",
+      "panel": "macro",
+      "heading": "Win three small boards in a row",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Mini-board 1",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 2",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 3",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 4",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 5",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 6",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 7",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 8",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 9",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-02",
+    "slug": "tic-tac-toe-classic-three-game-match-sheet",
+    "title": "Tic-Tac-Toe & Alignment Games: Classic Three-Game Match Sheet",
+    "summary": "Three blank 3×3 boards for a short tic-tac-toe match, with a running tally that shows each game result and the lead after every game.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Play three games on the three boards, one game per board. X starts game 1 and game 3; O starts game 2. Record each result in the tally and keep the margin (X wins minus O wins) after every game.",
+    "prompts": [
+      "Three in a row across, down, or diagonally wins a game; a full board with no line is a draw.",
+      "After each game, write the running X and O totals and the margin (X minus O).",
+      "The match winner is the player with more game wins; a margin of zero is a tie."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "multi",
+      "panel": "tally",
+      "heading": "Three games, one running margin",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Game 1",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 2",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 3",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-03",
+    "slug": "tic-tac-toe-classic-five-game-match-sheet",
+    "title": "Tic-Tac-Toe & Alignment Games: Classic Five-Game Match Sheet",
+    "summary": "Five blank 3×3 boards for a best-of-five tic-tac-toe match, with a margin row that shows the lead after each game.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Play five games in order on the five boards. Players alternate who starts each game, beginning with X in game 1. Record the winner of each game and the margin after it. The first player to three game wins takes the match.",
+    "prompts": [
+      "Game order: X starts games 1, 3 and 5; O starts games 2 and 4.",
+      "Write each game result, then the margin (X wins minus O wins) after it.",
+      "Stop as soon as one player has three wins; mark the remaining boards as not played."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "multi",
+      "panel": "tally",
+      "heading": "Five games with a running margin",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Game 1",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 2",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 3",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 4",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 5",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-04",
+    "slug": "tic-tac-toe-classic-nine-game-match-sheet",
+    "title": "Tic-Tac-Toe & Alignment Games: Classic Nine-Game Match Sheet",
+    "summary": "Nine blank 3×3 boards for a full nine-game tic-tac-toe session with a tally that tracks wins, draws and the margin after every game.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Play all nine games on the boards in order. X starts odd-numbered games and O starts even-numbered games. Record each result in the tally and keep the running margin, then compare the totals at the end.",
+    "prompts": [
+      "Odd games: X starts. Even games: O starts.",
+      "Write each result in the tally and count draws separately from wins.",
+      "The margin after game nine tells you the overall lead; a margin of zero means a tie."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "multi",
+      "panel": "tally",
+      "heading": "Nine boards, nine games, one margin",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Game 1",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 2",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 3",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 4",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 5",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 6",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 7",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 8",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 9",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-05",
+    "slug": "tic-tac-toe-find-an-immediate-win",
+    "title": "Tic-Tac-Toe & Alignment Games: Find an Immediate Win",
+    "summary": "Four 3×3 positions where the player to move has a winning cell. Find it, mark it, and check your reading with the answer key.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Each board shows a position and whose turn it is. Find every cell where the player to move completes three in a row right now. Mark it on the board, then compare with the answer key.",
+    "prompts": [
+      "Find the cell that completes three in a row for the player to move.",
+      "Check each row, column, and diagonal that already holds two of that player’s marks.",
+      "Write the row and column of the winning cell for each board."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "position",
+      "panel": "none",
+      "heading": "Spot the winning cell",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Position 1",
+          "toMove": "X",
+          "cells": [
+            "XXO",
+            "XO.",
+            "..O"
+          ]
+        },
+        {
+          "label": "Position 2",
+          "toMove": "X",
+          "cells": [
+            ".OX",
+            "XX.",
+            "O.O"
+          ]
+        },
+        {
+          "label": "Position 3",
+          "toMove": "X",
+          "cells": [
+            "OOX",
+            "XX.",
+            ".O."
+          ]
+        },
+        {
+          "label": "Position 4",
+          "toMove": "X",
+          "cells": [
+            "X.O",
+            "OO.",
+            ".XX"
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "Position 1: X wins at row 3, column 1.",
+      "Position 2: X wins at row 2, column 3.",
+      "Position 3: X wins at row 2, column 3; row 3, column 1.",
+      "Position 4: X wins at row 3, column 1."
+    ]
+  },
+  {
+    "slotId": "T02-06",
+    "slug": "tic-tac-toe-block-an-immediate-loss",
+    "title": "Tic-Tac-Toe & Alignment Games: Block an Immediate Loss",
+    "summary": "Four 3×3 positions where the opponent threatens to win next move. Block the threat before you try anything else.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "On each board, the opponent has one open line of two. Block it by placing your mark on the empty cell that completes their line. Check your answer against the key.",
+    "prompts": [
+      "Look for any line where the opponent already has two marks and one empty cell.",
+      "Block that cell before you try to build your own line.",
+      "Write the row and column of the block for each board."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "position",
+      "panel": "none",
+      "heading": "Stop the three-in-a-row",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Position 1",
+          "toMove": "O",
+          "cells": [
+            "X..",
+            ".X.",
+            ".O."
+          ]
+        },
+        {
+          "label": "Position 2",
+          "toMove": "X",
+          "cells": [
+            "OX.",
+            "O.X",
+            "..."
+          ]
+        },
+        {
+          "label": "Position 3",
+          "toMove": "X",
+          "cells": [
+            "X.O",
+            "..O",
+            ".X."
+          ]
+        },
+        {
+          "label": "Position 4",
+          "toMove": "X",
+          "cells": [
+            "..X",
+            "OX.",
+            "O.."
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "Position 1: O must block at row 3, column 3.",
+      "Position 2: X must block at row 3, column 1.",
+      "Position 3: X must block at row 3, column 3.",
+      "Position 4: X must block at row 1, column 1."
+    ]
+  },
+  {
+    "slotId": "T02-07",
+    "slug": "tic-tac-toe-recognize-a-fork",
+    "title": "Tic-Tac-Toe & Alignment Games: Recognize a Fork",
+    "summary": "Four 3×3 positions where one move creates two separate winning threats. Recognize the fork and explain why the opponent cannot block both.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Neither player can win on the next move. Find the cell that creates two different winning cells for the player to move, so the opponent can block only one. Check the key for the fork cells.",
+    "prompts": [
+      "Check whether any move creates two open lines with two marks each.",
+      "Write the fork cell for each board.",
+      "Explain in one sentence why the opponent cannot block both threats."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "position",
+      "panel": "none",
+      "heading": "Find the fork",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Position 1",
+          "toMove": "X",
+          "cells": [
+            ".O.",
+            ".XO",
+            ".X."
+          ]
+        },
+        {
+          "label": "Position 2",
+          "toMove": "X",
+          "cells": [
+            "...",
+            "..X",
+            "XOO"
+          ]
+        },
+        {
+          "label": "Position 3",
+          "toMove": "X",
+          "cells": [
+            "XOX",
+            "..O",
+            "..."
+          ]
+        },
+        {
+          "label": "Position 4",
+          "toMove": "X",
+          "cells": [
+            "X..",
+            "O..",
+            "X.O"
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "Position 1: X creates two threats at row 3, column 1; row 3, column 3.",
+      "Position 2: X creates two threats at row 2, column 1; row 2, column 2.",
+      "Position 3: X creates two threats at row 2, column 2; row 3, column 1.",
+      "Position 4: X creates two threats at row 1, column 3."
+    ]
+  },
+  {
+    "slotId": "T02-08",
+    "slug": "tic-tac-toe-defend-against-a-fork",
+    "title": "Tic-Tac-Toe & Alignment Games: Defend Against a Fork",
+    "summary": "Four 3×3 positions where the opponent threatens a fork next move. Find the defences that stop it, and check which moves fail.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "The opponent can create two threats with one move if you do nothing. Find every move that stops the fork without losing, and compare your choice with the answer key.",
+    "prompts": [
+      "Find the cell where the opponent would create a fork if you pass.",
+      "Check that your move stops the fork and does not leave an immediate loss.",
+      "Write the defending cells for each board."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "position",
+      "panel": "none",
+      "heading": "Prevent the fork",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Position 1",
+          "toMove": "O",
+          "cells": [
+            "X..",
+            ".X.",
+            "..O"
+          ]
+        },
+        {
+          "label": "Position 2",
+          "toMove": "O",
+          "cells": [
+            "..X",
+            "...",
+            ".XO"
+          ]
+        },
+        {
+          "label": "Position 3",
+          "toMove": "X",
+          "cells": [
+            "...",
+            "X..",
+            "OOX"
+          ]
+        },
+        {
+          "label": "Position 4",
+          "toMove": "O",
+          "cells": [
+            "OX.",
+            "...",
+            "X.."
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "Position 1: O stops X’s fork only at row 1, column 3; row 3, column 1.",
+      "Position 2: O stops X’s fork only at row 1, column 2; row 2, column 2.",
+      "Position 3: X stops O’s fork only at row 1, column 2; row 1, column 3; row 2, column 2; row 2, column 3.",
+      "Position 4: O stops X’s fork only at row 2, column 2; row 3, column 2."
+    ]
+  },
+  {
+    "slotId": "T02-09",
+    "slug": "tic-tac-toe-compare-center-and-corner-openings",
+    "title": "Tic-Tac-Toe & Alignment Games: Compare Center and Corner Openings",
+    "summary": "Two openings side by side: X in the centre and X in a corner. Compare O’s best replies and see why the centre opening limits O more.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Each board starts with one X and O to move. Compare the replies and decide which O moves keep the game level. Write one sentence on each opening and check the key.",
+    "prompts": [
+      "For each opening, list the replies that keep the game a draw.",
+      "Count how many of O’s replies lose on each board.",
+      "Write one sentence comparing the two openings."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "position",
+      "panel": "none",
+      "heading": "Centre or corner first",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Centre opening",
+          "toMove": "O",
+          "cells": [
+            "...",
+            ".X.",
+            "..."
+          ]
+        },
+        {
+          "label": "Corner opening",
+          "toMove": "O",
+          "cells": [
+            "X..",
+            "...",
+            "..."
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "Centre opening: O’s best replies are row 1, column 1; row 1, column 3; row 3, column 1; row 3, column 3; with perfect play the game is a draw.",
+      "Corner opening: O’s best replies are row 2, column 2; with perfect play the game is a draw."
+    ]
+  },
+  {
+    "slotId": "T02-10",
+    "slug": "tic-tac-toe-complete-a-draw-position",
+    "title": "Tic-Tac-Toe & Alignment Games: Complete a Draw Position",
+    "summary": "Four 3×3 positions where careful play ends in a draw. Pick the moves that keep the draw and avoid the ones that lose.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Each board has a draw with correct play, but some moves lose. Mark every move that keeps the draw, then compare with the answer key.",
+    "prompts": [
+      "Find the moves that keep the game a draw; other moves lose.",
+      "Check each candidate by looking for an opponent line you would allow.",
+      "Write the drawing cells for each board."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "position",
+      "panel": "none",
+      "heading": "Keep the draw",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Position 1",
+          "toMove": "O",
+          "cells": [
+            "..X",
+            "...",
+            ".XO"
+          ]
+        },
+        {
+          "label": "Position 2",
+          "toMove": "O",
+          "cells": [
+            "O..",
+            "OXX",
+            "XOX"
+          ]
+        },
+        {
+          "label": "Position 3",
+          "toMove": "O",
+          "cells": [
+            "XXO",
+            ".O.",
+            "X.."
+          ]
+        },
+        {
+          "label": "Position 4",
+          "toMove": "O",
+          "cells": [
+            "O..",
+            ".XX",
+            "..."
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "Position 1: O keeps the draw at row 1, column 2; row 2, column 2; other moves lose.",
+      "Position 2: O keeps the draw at row 1, column 3; other moves lose.",
+      "Position 3: O keeps the draw at row 2, column 1; other moves lose.",
+      "Position 4: O keeps the draw at row 2, column 1; other moves lose."
+    ]
+  },
+  {
+    "slotId": "T02-11",
+    "slug": "tic-tac-toe-explain-a-forced-result",
+    "title": "Tic-Tac-Toe & Alignment Games: Explain a Forced Result",
+    "summary": "Three 3×3 positions where the player to move forces a win. Find the winning moves and write the reason in your own words.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Each board has a forced win for the player to move. Find the moves that force the win, then write one short explanation for each board.",
+    "prompts": [
+      "Find each move that forces a win.",
+      "Write the threat that the winning move creates.",
+      "Explain in two sentences why the opponent cannot stop it."
+    ],
+    "answerKeyAvailable": true,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "position",
+      "panel": "none",
+      "heading": "Explain the forced win",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Position 1",
+          "toMove": "X",
+          "cells": [
+            "XOX",
+            "O.O",
+            ".X."
+          ]
+        },
+        {
+          "label": "Position 2",
+          "toMove": "X",
+          "cells": [
+            ".XO",
+            "..O",
+            "..X"
+          ]
+        },
+        {
+          "label": "Position 3",
+          "toMove": "X",
+          "cells": [
+            "OX.",
+            "OXX",
+            "..O"
+          ]
+        }
+      ]
+    },
+    "answers": [
+      "Position 1: X forces a win at row 2, column 2.",
+      "Position 2: X forces a win at row 2, column 1; row 2, column 2; row 3, column 1; row 3, column 2.",
+      "Position 3: X forces a win at row 3, column 1; row 3, column 2."
+    ]
+  },
+  {
+    "slotId": "T02-12",
+    "slug": "tic-tac-toe-4x4-connect-three-board",
+    "title": "Tic-Tac-Toe & Alignment Games: 4×4 Connect-Three Board",
+    "summary": "A 4×4 alignment board where three in a row wins. More lines fit on the grid than on 3×3, so every move opens new options.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Players alternate X and O. Three in a row across, down, or diagonally wins. The board holds 16 cells; record each game in the tally and keep the running margin.",
+    "prompts": [
+      "Three in a row wins; any run of three inside a longer line also counts.",
+      "Write each game result and the margin (X wins minus O wins) below the board.",
+      "If the board fills with no line, the game is a draw."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "alignment",
+      "panel": "tally",
+      "heading": "Three in a row on a 4×4 board",
+      "size": 4,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Play 1",
+          "cells": [
+            "....",
+            "....",
+            "....",
+            "...."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-13",
+    "slug": "tic-tac-toe-4x4-connect-four-board",
+    "title": "Tic-Tac-Toe & Alignment Games: 4×4 Connect-Four Board",
+    "summary": "A 4×4 board where four in a row wins: the full row, column, or diagonal across the whole grid. Track each game and the margin.",
+    "featured": false,
+    "tier": "standard",
+    "instructions": "Players alternate X and O. Four in a row across, down, or diagonally on the 4×4 board wins. Record each game in the tally and keep the margin after every game.",
+    "prompts": [
+      "Four in a row across the full board is the only way to win on this grid.",
+      "Write each result in the tally and the margin after it.",
+      "A full board with no four in a row is a draw."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "alignment",
+      "panel": "tally",
+      "heading": "Four in a row on a 4×4 board",
+      "size": 4,
+      "winLength": 4,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Play 1",
+          "cells": [
+            "....",
+            "....",
+            "....",
+            "...."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-14",
+    "slug": "tic-tac-toe-5x5-connect-four-board",
+    "title": "Tic-Tac-Toe & Alignment Games: 5×5 Connect-Four Board",
+    "summary": "A 5×5 alignment board where four in a row wins. The extra row and column allow many four-cell lines that cross the middle.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Players alternate X and O on the 5×5 grid. Four in a row across, down, or diagonally wins. Record each game in the tally and keep the margin.",
+    "prompts": [
+      "Four in a row wins; a run of five contains four, so it also wins.",
+      "Write each result and the margin after it.",
+      "A full board with no four in a row is a draw."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "alignment",
+      "panel": "tally",
+      "heading": "Four in a row on a 5×5 board",
+      "size": 5,
+      "winLength": 4,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Play 1",
+          "cells": [
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            "....."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-15",
+    "slug": "tic-tac-toe-misere-alignment-board-with-explicit-rules",
+    "title": "Tic-Tac-Toe & Alignment Games: Misère Alignment Board with Explicit Rules",
+    "summary": "A 4×4 misère board: the player who completes three in a row loses. Read the explicit rules, then track wins and margins.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Misère reverses the goal. Players alternate X and O; the player who completes three in a row loses, and the other player wins. Record each game in the tally and keep the margin.",
+    "prompts": [
+      "Misère: completing three in a row loses the game for the player who completes it.",
+      "Write each result, marking the winner as the player who did not complete a line.",
+      "A full board with no completed line is a draw."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "alignment",
+      "panel": "tally",
+      "heading": "Misère: the line-maker loses",
+      "size": 4,
+      "winLength": 3,
+      "misere": true,
+      "boards": [
+        {
+          "label": "Play 1",
+          "cells": [
+            "....",
+            "....",
+            "....",
+            "...."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-16",
+    "slug": "tic-tac-toe-ultimate-board-introduction",
+    "title": "Tic-Tac-Toe & Alignment Games: Ultimate Board Introduction",
+    "summary": "An introduction to Ultimate tic-tac-toe on nine small boards, with a macro tracker and step-by-step first moves.",
+    "featured": false,
+    "tier": "starter",
+    "instructions": "Two players alternate on nine small boards. The cell you pick chooses the board your opponent must play on next. Win three small boards in a row to win the large game.",
+    "prompts": [
+      "Your first move can go anywhere; after that, the cell you pick sends your opponent to the matching board.",
+      "Mark each won or drawn mini-board in the macro tracker.",
+      "Win by taking three mini-boards in a row across, down, or diagonally."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "ultimate",
+      "panel": "macro",
+      "heading": "Nine boards, one large game",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Mini-board 1",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 2",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 3",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 4",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 5",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 6",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 7",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 8",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 9",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-17",
+    "slug": "tic-tac-toe-ultimate-board-with-routing-reminder",
+    "title": "Tic-Tac-Toe & Alignment Games: Ultimate Board with Routing Reminder",
+    "summary": "Nine Ultimate tic-tac-toe boards with a routing chart that records where each move sends your opponent, so forced moves are never missed.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Play Ultimate tic-tac-toe on nine boards. Your move in a cell sends your opponent to the board with the same number. Use the routing chart to note each send, and follow the finished-board rule.",
+    "prompts": [
+      "Write the board number each move sends your opponent to in the routing chart.",
+      "If a sent board is already finished, the opponent may choose any unfinished board.",
+      "Check the routing chart before each turn so no forced board is missed."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "ultimate",
+      "panel": "routing",
+      "heading": "Follow the routing chart",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Mini-board 1",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 2",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 3",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 4",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 5",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 6",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 7",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 8",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 9",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-18",
+    "slug": "tic-tac-toe-ultimate-match-record",
+    "title": "Tic-Tac-Toe & Alignment Games: Ultimate Match Record",
+    "summary": "A match record for Ultimate tic-tac-toe, with mini-board results and a running margin after each large game.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Play Ultimate tic-tac-toe, then record the outcome of the large game. Write each mini-board result and the running margin (X large wins minus O large wins) in the match record.",
+    "prompts": [
+      "Write W, L, or D for each mini-board you finish.",
+      "Record the large-game winner and the running margin after each match.",
+      "The margin changes by one for each large-game win."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "ultimate",
+      "panel": "tally",
+      "heading": "Record each Ultimate match",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Mini-board 1",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 2",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 3",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 4",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 5",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 6",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 7",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 8",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Mini-board 9",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "slotId": "T02-19",
+    "slug": "tic-tac-toe-cooperative-draw-challenge",
+    "title": "Tic-Tac-Toe & Alignment Games: Cooperative Draw Challenge",
+    "summary": "A cooperative blitz challenge on three 3×3 boards: both players aim for a draw, and every move must land within 10 seconds.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Both players try to finish all three boards as draws. Each move must be made within 10 seconds; mark any late move in the blitz column. The pair succeeds only if every board is a draw and no move is late.",
+    "prompts": [
+      "Set a 10-second clock for each move, using a phone timer or a shared count.",
+      "Mark late moves in the blitz column; a late move ends that board as a team loss.",
+      "Success means three draws with no late moves."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "multi",
+      "panel": "blitz",
+      "heading": "Blitz draws: 10 seconds a move",
+      "size": 3,
+      "winLength": 3,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Game 1",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 2",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        },
+        {
+          "label": "Game 3",
+          "cells": [
+            "...",
+            "...",
+            "..."
+          ]
+        }
+      ],
+      "blitzSeconds": 10
+    }
+  },
+  {
+    "slotId": "T02-20",
+    "slug": "tic-tac-toe-create-an-alignment-variant",
+    "title": "Tic-Tac-Toe & Alignment Games: Create an Alignment Variant",
+    "summary": "A blank 5×5 board for designing your own alignment variant. Choose a win length, write the rules, and test two quick games before you print copies.",
+    "featured": false,
+    "tier": "challenge",
+    "instructions": "Choose the win length (3, 4 or 5), write the rules in the design box, and test the variant in two quick games. Record what changed and whether a draw became easier or harder.",
+    "prompts": [
+      "Choose a win length from 3 to 5 and write it in the design box.",
+      "Write one rule that changes how a player wins or draws.",
+      "Play two test games and note whether the variant was balanced."
+    ],
+    "answerKeyAvailable": false,
+    "activity": {
+      "type": "tic-tac-toe",
+      "format": "alignment",
+      "panel": "design",
+      "heading": "Design a new alignment rule",
+      "size": 5,
+      "winLength": 4,
+      "misere": false,
+      "boards": [
+        {
+          "label": "Design 1",
+          "cells": [
+            ".....",
+            ".....",
+            ".....",
+            ".....",
+            "....."
+          ]
+        }
+      ]
+    }
+  }
+]

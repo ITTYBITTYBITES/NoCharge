@@ -130,6 +130,8 @@
 - [Winter and holiday printables for flexible, screen-free activity](https://nocharge.net/guides/winter-holiday-printable-activities/): choose an evergreen mix of seasonal mazes, four-by-four Sudoku, and open-ended pages; prepare comfortable group activities and readable Letter or A4 copies.
 - [How to solve a nonogram on paper](https://nocharge.net/guides/how-to-solve-nonograms-on-paper/): reading row and column clues, marking certain squares, and checking a guess against every line before you commit.
 - [Word searches for classrooms and travel: choosing a grid](https://nocharge.net/guides/word-search-classroom-and-travel-guide/): choosing a grid size and reading directions, using the word list as a vocabulary check, and keeping the answer key separate.
+- [Dots & Boxes on paper: board sizes, scoring, and house rules](https://nocharge.net/guides/dots-and-boxes-paper-game-guide/): board sizes, round scoring, classic, chain-bonus and team house rules, and practice positions.
+- [Tic-tac-toe and alignment games on paper: tallies, puzzles, and variants](https://nocharge.net/guides/tic-tac-toe-alignment-games-guide/): match tallies with win margins, solved position sheets, 4×4 and 5×5 alignment boards, misère and Ultimate layouts.
 
 ## Additional Published Guides
 

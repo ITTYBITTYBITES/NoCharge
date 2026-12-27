@@ -71,6 +71,40 @@ export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
       'word-searches-camping-equipment-words',
     ],
   },
+  {
+    id: 'dots-and-boxes',
+    title: 'Dots & Boxes Kit',
+    summary: 'Print-ready Dots & Boxes boards from a 3×3 travel game to a shaped board with a practice position. Score tables, classic, chain-bonus and team rules are included. The companion guide explains sizes, scoring and house rules.',
+    guideSlug: 'dots-and-boxes-paper-game-guide',
+    sheetSlugs: [
+      'dots-and-boxes-pass-and-play',
+      'dots-and-boxes-3x3-box-first-game',
+      'dots-and-boxes-4x4-box-short-game',
+      'dots-and-boxes-5x5-box-standard-game',
+      'dots-and-boxes-two-player-match-of-three-board',
+      'dots-and-boxes-chain-recognition-practice-position',
+      'dots-and-boxes-safe-move-comparison-position',
+      'dots-and-boxes-partner-explain-your-move-board',
+    ],
+  },
+  {
+    id: 'tic-tac-toe-alignment',
+    title: 'Tic-Tac-Toe & Alignment Kit',
+    summary: 'Multi-game tic-tac-toe match sheets with win margins, solved position puzzles, 4×4 and misère alignment boards, a nine-board Ultimate layout, and a blitz challenge. The companion guide explains tallies, positions and variants.',
+    guideSlug: 'tic-tac-toe-alignment-games-guide',
+    sheetSlugs: [
+      'tic-tac-toe-classic-three-game-match-sheet',
+      'tic-tac-toe-classic-five-game-match-sheet',
+      'tic-tac-toe-find-an-immediate-win',
+      'tic-tac-toe-block-an-immediate-loss',
+      'tic-tac-toe-recognize-a-fork',
+      'tic-tac-toe-4x4-connect-three-board',
+      'tic-tac-toe-4x4-connect-four-board',
+      'tic-tac-toe-misere-alignment-board-with-explicit-rules',
+      'ultimate-tic-tac-toe-board',
+      'tic-tac-toe-cooperative-draw-challenge',
+    ],
+  },
 ];
 
 /** How many sheets a kit card lists inline before pointing at the full collection. */
