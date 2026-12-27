@@ -454,4 +454,274 @@ export const printableGuides: readonly GuideArticle[] = [
       },
     ],
   },
+  {
+    id: "guide-how-to-solve-nonograms-on-paper",
+    slug: "how-to-solve-nonograms-on-paper",
+    status: "published",
+    title: "How to solve a nonogram on paper",
+    summary: "Read row and column clues, mark the certain squares first, and check a guess against every line before you commit. Pairs with the Nonogram Starter Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: [
+      "nonogram",
+      "picture logic",
+      "printable",
+      "puzzle guide",
+    ],
+    featured: false,
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    seo: {
+      title: "How to solve a nonogram on paper | NoCharge Guides",
+      description: "Read nonogram clues, mark certain squares first, and check a guess on paper. A practical guide with starter printable sheets.",
+    },
+    sections: [
+      {
+        heading: "Read the clues before you fill anything",
+        paragraphs: [
+          "Each row clue lists runs of filled squares from left to right, and each column clue lists runs from top to bottom. A run is a block of consecutive filled squares, and runs are separated by at least one empty square. A single 0 means the line is empty, so every square in that row or column is confirmed empty from the start.",
+          "Start with the longest clue on the sheet. A clue of 5 in a 5-square line fills the whole line. A clue of 4 in a 5-square line must cover the three middle squares, because whichever way the run sits, it crosses those cells. Mark those certain squares before you look at any other line.",
+          "Add up the minimum room each clue needs: the filled squares plus one empty square between runs. When that total equals the line length, the solution is forced and you can fill the line at once. This quick sum is the fastest way to spot the lines that can be fixed first.",
+        ],
+        links: [
+          {
+            label: "5×5 starter: Dot in a Frame",
+            path: "/printables/nonograms-5x5-full-line-starter/",
+          },
+          {
+            label: "5×5 starter: Balloon",
+            path: "/printables/nonograms-5x5-overlap-starter/",
+          },
+        ],
+      },
+      {
+        heading: "Mark certain empty squares with a cross",
+        paragraphs: [
+          "Mark a square with a light X once a clue proves it stays empty. Crosses stop you from re-checking the same square, and they keep the picture readable in pencil, because a filled square and a crossed square look different even on a photocopy.",
+          "Work across rows and columns in turn. A square fixed by its row can settle a column clue, and that new fact can unlock a row that looked stuck. Cycle through all the rows, then all the columns, and stop when a full pass changes nothing.",
+          "Keep the first pass light. A faint pencil mark is easier to change than a hard inked one. When the grid is nearly complete, check each row and column against its clue from start to finish; the clue list is the final authority, not the picture you expect to see.",
+        ],
+        links: [
+          {
+            label: "5×5 Tree (separated runs)",
+            path: "/printables/nonograms-5x5-separated-runs/",
+          },
+          {
+            label: "5×5 Window Panes (edge-led)",
+            path: "/printables/nonograms-5x5-edge-led-deductions/",
+          },
+        ],
+      },
+      {
+        heading: "Check a guess before you commit",
+        paragraphs: [
+          "When no line is fully fixed, pick one unknown square and test it in pencil. Follow the clues for that row and column, and then the lines that cross them. If any clue fails, erase the guess and try the other choice. Keep the guess only when every line still matches its clue after the check.",
+          "Some sheets are solvable by lines alone; others need one checked guess. Each sheet says which kind it is in its instructions, and the answer key confirms the finished grid. Use the guess method only after a full pass with the simple rules, so a guess is the last resort rather than the first move.",
+          "A checked guess is sound because each sheet in this kit has exactly one solution. If a guess leads to a contradiction, the opposite choice must be correct, so you never need to guess blindly. Note the square you tested and the line that broke; that note shows why the answer is what it is.",
+        ],
+        links: [
+          {
+            label: "5×5 Cross-Check Path (one checked guess)",
+            path: "/printables/nonograms-5x5-cross-checking-practice/",
+          },
+          {
+            label: "8×8 Stepping Stones (one checked guess)",
+            path: "/printables/nonograms-8x8-empty-cell-reasoning/",
+          },
+        ],
+      },
+      {
+        heading: "Work through the sheets in order",
+        paragraphs: [
+          "Begin with the 5×5 starters, which have short clue lists and simple runs. Each one drills the habit of reading a clue from both ends of a line. Move to the 6×6 and 8×8 sheets when you can finish a starter without the answer key, since the larger grids add more overlaps and more empty lines to reason about.",
+          "Print the sheet at Letter or A4 size with the answer key kept hidden. Solve it with a pencil and an eraser, then reveal the key on screen or print it on its own page to compare. A wrong grid usually comes from one misread clue, so check the clues for the row and column where your grid first disagrees with the key.",
+        ],
+        links: [
+          {
+            label: "Flower Garden 5×5 (the first sheet in the kit)",
+            path: "/printables/flower-garden-nonogram/",
+          },
+        ],
+      },
+      {
+        heading: "Common mistakes and how to correct them",
+        paragraphs: [
+          "The most frequent error is reading a column clue as if it ran left to right. Column clues run from the top of the grid downward, so the first number is the topmost run. Before you fill a column, trace one finger down the clue and confirm which run sits closest to the top edge. Swapping the order of two numbers produces a grid that looks plausible but fails every column that uses those runs.",
+          "A second common slip is forgetting the gap between runs. Two runs of 2 in a 5-square line need at least five squares together: two filled, one empty, two filled. Solvers who skip the gap often place the runs flush against each other and then find that the row cannot hold the second run. Write the minimum length beside each clue to make the gap visible.",
+          "Erasing too early causes trouble too. When a fill turns out wrong, erase only the squares that depend on it, then rerun the lines that touched them. Clearing a whole row because one square is wrong throws away confirmed information, and the next pass has to rebuild it. Keep the crosses where they are unless the clue that produced them has changed.",
+          "Finally, do not trust a finished picture until every clue has been checked. A grid can look like a flower, a tree or a star while one column still reads 2 2 instead of 1 3. Run down each clue once more after the last fill. The check takes a minute and catches the errors that the eye misses.",
+        ],
+        links: [
+          { label: "Nonogram Starter Kit sheets", path: "/printables/nonograms-5x5-full-line-starter/" },
+        ],
+      },
+    ],
+    relatedSlugs: [
+      "nonogram-clue-calculator",
+      "paper-puzzles-without-a-screen",
+      "flower-garden-nonogram",
+      "nonograms-5x5-full-line-starter",
+      "nonograms-5x5-overlap-starter",
+      "nonograms-5x5-separated-runs",
+      "nonograms-5x5-edge-led-deductions",
+      "nonograms-5x5-cross-checking-practice",
+      "nonograms-8x8-empty-cell-reasoning",
+    ],
+    faq: [
+      {
+        question: "Does every sheet have one answer?",
+        answer: "Yes. Each sheet was generated from a picture, and a separate solver confirmed that exactly one grid matches all of its clues.",
+      },
+      {
+        question: "What do I do when I get stuck?",
+        answer: "Look for the longest clue and any empty lines first. If nothing is certain, use the checked-guess method above instead of filling squares at random.",
+      },
+      {
+        question: "When should I open the answer key?",
+        answer: "After you have tried. The answer key sits in its own section that stays hidden until you show it on screen or print it.",
+      },
+      {
+        question: "Can I print these on A4?",
+        answer: "Yes. Each nonogram sheet offers Letter and A4 paper sizes in the paper-size control before you print.",
+      },
+    ],
+  },
+  {
+    id: "guide-word-search-classroom-and-travel",
+    slug: "word-search-classroom-and-travel-guide",
+    status: "published",
+    title: "Word searches for classrooms and travel: choosing a grid",
+    summary: "Choose a word search by grid size and allowed directions, use the word list as a quick vocabulary check, and keep the answer key separate. Pairs with the Word Search Classroom & Travel Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: [
+      "word search",
+      "vocabulary",
+      "classroom",
+      "printable",
+    ],
+    featured: false,
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    seo: {
+      title: "Word searches for classrooms and travel | NoCharge Guides",
+      description: "Pick a word search by grid size and direction, use the word list as a vocabulary check, and print a separate answer key. Practical guidance with starter sheets.",
+    },
+    sections: [
+      {
+        heading: "Match the grid to the solver",
+        paragraphs: [
+          "Starter sheets are 10×10, and their words run only forward: left to right, top to bottom, or diagonally down and to the right. A learner who is new to word searches needs only one scanning direction, so the grid stays readable and the search does not turn into a guessing exercise.",
+          "Standard sheets are 12×12, and words read across or down, forwards or backwards. That adds a second reading direction on each row and column, which suits a group that has already finished a starter and can scan a grid in a steady pattern.",
+          "Challenge sheets allow all eight directions. The space search is 12×12; the ocean, sky, shape, bird, theater, river and desert sheets use 14×14 grids. Each sheet states its directions in its instructions, so a learner always knows which lines to check.",
+        ],
+        links: [
+          {
+            label: "Garden Tools (starter, 10×10)",
+            path: "/printables/word-searches-garden-tool-vocabulary/",
+          },
+          {
+            label: "Woodland Animals (standard, 12×12)",
+            path: "/printables/word-searches-woodland-animal-names/",
+          },
+          {
+            label: "Space Word Search (challenge, 12×12)",
+            path: "/printables/space-word-search/",
+          },
+        ],
+      },
+      {
+        heading: "Use the word list as a quick vocabulary check",
+        paragraphs: [
+          "Before the search, read the list aloud and ask what each word means. Learners who know the words find them faster, and the reading turns into a short vocabulary warm-up rather than a silent scan. In a classroom, pair each word with a quick definition on the board.",
+          "After the search, ask learners to use two of the words in sentences, or to sort the list into groups. The Library Words sheet works well as a glossary check, and the Everyday Transport sheet suits a sorting task that groups vehicles by how they move.",
+          "Each listed word appears exactly once in its grid, so finding it means the match is real rather than a chance fill. If a learner finds a plausible match somewhere else, check it letter by letter against the list; the answer key gives the one correct placement.",
+        ],
+        links: [
+          {
+            label: "Library Words (standard, 12×12)",
+            path: "/printables/word-searches-library-vocabulary/",
+          },
+          {
+            label: "Everyday Transport (starter, 10×10)",
+            path: "/printables/word-searches-everyday-transport-words/",
+          },
+        ],
+      },
+      {
+        heading: "Keep the answer key separate",
+        paragraphs: [
+          "The answer key lists each word with its starting row, column and direction. Coordinates count from the upper-left corner, so a learner can check one word without rescanning the whole grid, and a teacher can point to a single placement during feedback.",
+          "Print the answer key on its own sheet so the puzzle copy stays clean for the next group. Keep one copy of each key with the lesson plan, and reuse the puzzle sheet, since the grid prints the same way every time.",
+          "On screen, the word list has a checkbox for each word, and the page reports how many words are marked found. Those marks live only on the page and are not saved, so use paper copies when a record of progress matters.",
+        ],
+        links: [
+          {
+            label: "Camping Gear (standard, 12×12)",
+            path: "/printables/word-searches-camping-equipment-words/",
+          },
+        ],
+      },
+      {
+        heading: "Choose a sheet for travel",
+        paragraphs: [
+          "A travel copy should be short and quiet. A 10×10 starter with a short word list fits on one side of a folded page and is easy to finish during a journey. When space is tight, pick the sheet with fewer words and bring a pencil rather than a pen, so corrections stay simple.",
+          "Camping and transport themes suit a trip because the words connect to the journey itself. Before you leave, read the list together and ask which items are already packed. Afterwards, the same list becomes a quick checklist for the next outing.",
+          "Pack a spare copy of the answer key separately from the puzzle, so a missed word on the road never spoils the game for the other passengers. Clip the two sheets together in a folder, label each one, and keep the pencil in the same pocket, so nothing is lost at the first rest stop.",
+        ],
+        links: [
+          {
+            label: "Camping Gear word search",
+            path: "/printables/word-searches-camping-equipment-words/",
+          },
+          {
+            label: "Everyday Transport word search",
+            path: "/printables/word-searches-everyday-transport-words/",
+          },
+        ],
+      },
+      {
+        heading: "Set up a word search for a group",
+        paragraphs: [
+          "Before printing for a group, decide what the search is for. A warm-up that introduces a topic works best with a starter grid and a short list of familiar words. A review that checks recall suits a standard grid with a longer list, and a challenge that rewards careful scanning suits the eight-direction sheets with unfamiliar vocabulary.",
+          "Count the words on the list before you print. A list of six to eight words fits comfortably on a 10×10 or 12×12 grid, and a list of ten or more words usually needs the larger 14×14 layout. If a group finishes too quickly, switch to a sheet with more directions rather than adding words by hand, because a hand-added word is easy to misplace and hard to verify.",
+          "Give each learner a pencil with a clear eraser, and ask them to draw a line through each word once it is found rather than circling every letter. Lines are quicker to read back and make it obvious which words remain. Pair learners who finish early with someone still searching, and ask the early finisher to explain how they found the first word, not to hand over the answers.",
+          "Use the answer key at the end, not during the search. Reveal the key in small groups so the discussion covers why the words were hard to spot, such as a word hidden across a row boundary or a word read backwards. A short debrief often teaches more than the search itself.",
+        ],
+        links: [
+          { label: "Garden Tools starter sheet", path: "/printables/word-searches-garden-tool-vocabulary/" },
+        ],
+      },
+    ],
+    relatedSlugs: [
+      "word-scoring",
+      "paper-puzzles-without-a-screen",
+      "space-word-search",
+      "word-searches-garden-tool-vocabulary",
+      "word-searches-woodland-animal-names",
+      "word-searches-library-vocabulary",
+      "word-searches-everyday-transport-words",
+      "word-searches-camping-equipment-words",
+    ],
+    faq: [
+      {
+        question: "Which grid should I start with?",
+        answer: "Start with a 10×10 starter sheet for younger solvers or first-time searchers. Move to a 12×12 standard sheet when a word list feels easy.",
+      },
+      {
+        question: "Do starter sheets hide words backwards?",
+        answer: "Starter sheets declare forward-only directions, so a solver who scans backwards finds no extra matches. Each sheet lists its directions in the instructions.",
+      },
+      {
+        question: "Are the words checked?",
+        answer: "Yes. Each word was placed by a generator, and the random letters were checked so every listed word appears exactly once in its grid. A basic screen also blocks offensive letter sequences in the random letters.",
+      },
+      {
+        question: "Can I skip the on-screen checklist?",
+        answer: "Yes. On paper, circle each word and cross it off the list; the on-screen checkboxes are optional.",
+      },
+    ],
+  },
 ];

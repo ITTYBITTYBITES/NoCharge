@@ -7,6 +7,8 @@ import { levelDesignPrintables } from './printable-level-design';
 import { mazePrintables } from './maze-batch';
 import type { PrintableItem } from './schemas';
 import { holidaySudokuPrintables } from './holiday-sudoku';
+import { nonogramPrintables } from './nonogram-batch';
+import { wordSearchPrintables } from './word-search-batch';
 
 const PUBLISHED_ON = '2026-12-08';
 
@@ -19,6 +21,8 @@ export const printableEntries: readonly PrintableItem[] = [
   ...levelDesignPrintables,
   ...mazePrintables,
   ...holidaySudokuPrintables,
+  ...nonogramPrintables,
+  ...wordSearchPrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',
@@ -55,30 +59,6 @@ export const printableEntries: readonly PrintableItem[] = [
       ],
       answers: ['1 2 3 4 5 6 / 4 5 6 1 2 3 / 2 3 4 5 6 1 / 5 6 1 2 3 4 / 3 4 5 6 1 2 / 6 1 2 3 4 5'],
     },
-  },
-  {
-    id: 'printable-flower-garden-nonogram',
-    slug: 'flower-garden-nonogram',
-    status: 'published',
-    title: 'Flower Garden 5×5 Nonogram',
-    summary: 'Use the row and column clues to uncover a small flower picture. Mark filled squares and empty Xs with a pencil; the outline stays readable in monochrome.',
-    section: 'printables',
-    kind: 'printable',
-    category: 'Puzzles & Logic',
-    tags: ['nonogram', 'picture logic', 'logic puzzle', 'printable', '5x5'],
-    featured: true,
-    publishedAt: PUBLISHED_ON,
-    updatedAt: PUBLISHED_ON,
-    seo: {
-      title: 'Flower Garden 5×5 Nonogram printable | NoCharge Printables',
-      description: 'Solve a printable 5×5 flower nonogram from row and column clues. Includes Letter and A4 layouts and a browser-only answer reveal.',
-    },
-    relatedSlugs: ['nonogram', 'nonogram-clue-calculator', 'paper-puzzles-without-a-screen'],
-    sheetType: 'nonogram',
-    paperSizes: ['letter', 'a4'],
-    orientation: 'portrait',
-    answerKeyAvailable: true,
-    instructions: 'Each clue gives the lengths of consecutive filled cells in that line, in order, with at least one empty square between separate runs. Mark a filled square or an empty X; do not guess from the picture theme.',
   },
   {
     id: 'printable-mini-4x4-sudoku',
@@ -138,30 +118,6 @@ export const printableEntries: readonly PrintableItem[] = [
     orientation: 'portrait',
     answerKeyAvailable: true,
     instructions: 'Start at the marked gate and follow only the open white corridors to the greenhouse. Do not cross a shaded wall cell. Trace your route lightly first; the answer key stays separate and hidden until requested.',
-  },
-  {
-    id: 'printable-space-word-search',
-    slug: 'space-word-search',
-    status: 'published',
-    title: 'Space Word Search',
-    summary: 'Find four space words in a large-print letter grid. Words run horizontally, vertically, or diagonally, forward or backward, and the word list is printed beside the puzzle.',
-    section: 'printables',
-    kind: 'printable',
-    category: 'Words & Language',
-    tags: ['word search', 'vocabulary', 'space', 'large print', 'printable'],
-    featured: true,
-    publishedAt: PUBLISHED_ON,
-    updatedAt: PUBLISHED_ON,
-    seo: {
-      title: 'Space Word Search printable | NoCharge Printables',
-      description: 'A free large-print space word search with four hidden words, Letter and A4 page sizing, and an optional solution overlay.',
-    },
-    relatedSlugs: ['word-search', 'word-scoring', 'paper-puzzles-without-a-screen'],
-    sheetType: 'word-search',
-    paperSizes: ['letter', 'a4'],
-    orientation: 'portrait',
-    answerKeyAvailable: true,
-    instructions: 'Search the grid for each word in the list. Words appear in a straight horizontal, vertical, or diagonal line, forwards or backwards; circle the full word and cross it off when found.',
   },
   {
     id: 'printable-caesar-cipher-cryptogram',

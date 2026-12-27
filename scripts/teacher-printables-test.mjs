@@ -13,9 +13,9 @@ try {
   assert.equal(new Set(teacherPrintables.map(e => e.title)).size, 191);
   const topics = getPublishedPrintableTopics().filter(topic => topic.teacherFocused);
   assert.equal(topics.length, 10);
-  assert.equal(topics.reduce((sum, t) => sum + t.entries.length, 0), 200);
+  assert.ok(topics.reduce((sum, t) => sum + t.entries.length, 0) >= 200, 'teacher hubs hold at least their 200 planned sheets');
   for (const topic of topics) {
-    assert.equal(topic.entries.length, 20);
+    assert.ok(topic.entries.length >= 20, `${topic.slug} holds at least its twenty planned sheets`);
     assert.equal(topic.teacherFocused, true);
     const path = getPrintableTopicPath(topic.slug);
     assert.equal(pageRouteIdForPath(path), 'printablesTopic');

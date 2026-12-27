@@ -144,8 +144,8 @@ try {
   assert.equal(redirectPlan.currentV2Snapshot.publishedDetailRoutes, registry.getPublishedEntries().length, 'redirect ledger is synchronized with the live V2 registry count');
   assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, site.prerenderPages.length, 'redirect ledger records the current complete prerender route count');
   assert.equal(redirectPlan.currentV2Snapshot.baseLocaleCanonicalSitemapUrls, site.indexablePaths.length, 'redirect ledger records the unlocalized canonical path inventory');
-  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1 + 36 + 12 + 4 + 18, 'the follow-up adds one guide, the 36 planner starter sheets, 12 dice/design sheets, and the Game Level Design guides and sheets (4 guides, 18 printables)');
-  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36 + 12 + 4 + 18 + site.studioPages.length, 'the prerender inventory grows by one page after PR #134, the 36 planner starter sheets, 12 dice/design sheets, and the noindex Studio shell pages');
+  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1 + 36 + 12 + 4 + 18 + 2 + 38, 'the follow-up adds one guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets (4 guides, 18 printables), and the Nonogram and Word Search overhaul (2 kit guides, 38 net new printable sheets after the two inline records were replaced)');
+  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36 + 12 + 4 + 18 + 2 + 38 + site.studioPages.length, 'the prerender inventory grows by one page after PR #134, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design routes, the Nonogram and Word Search overhaul (2 guides, 38 net sheets), and the noindex Studio shell pages');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsExactV2Route, 285, 'the current audit retains 285 exact live-path matches');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsProposedRedirect, 59, 'the current path ledger contains 59 proposed redirects');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsWithoutRouteOrProposedRedirect, 19, 'the only live paths lacking both a V2 route and redirect are the 19 explicit retirements');
@@ -250,7 +250,7 @@ try {
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
   assert.ok(sitemapPaths.length > 0, 'the canonical sitemap retains published canonical routes');
-  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1 + 36 + 12 + 4 + 18, 'the guide, the 36 planner starter sheets, 12 dice/design sheets, and the Game Level Design guides and sheets add canonical sitemap URLs after PR #134');
+  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1 + 36 + 12 + 4 + 18 + 2 + 38, 'the guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets, and the Nonogram and Word Search overhaul (2 guides, 38 net sheets) add canonical sitemap URLs after PR #134');
   assert.equal(new Set(sitemapPaths).size, sitemapPaths.length, 'the canonical sitemap has no duplicate routes');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
@@ -1161,31 +1161,34 @@ try {
     assert.ok(sudokuHelperHtml.includes(`href="${relatedPath}"`), `Sudoku Helper renders related link ${relatedPath}`);
   }
 
-  const spaceWordSearch = htmlEntities(prerenderedHtml.get('/printables/space-word-search/'));
-  const wordGridMarkup = spaceWordSearch.match(/<table class="printable-grid printable-word-grid"[^>]*>([\s\S]*?)<\/table>/u)?.[1];
+  const spaceWordSearch = htmlEntities(prerenderedHtml.get('/printables/space-word-search/')).replaceAll('<!-- -->', '');
+  const wordGridMarkup = spaceWordSearch.match(/<table class="printable-grid printable-word-grid[^"]*"[^>]*>([\s\S]*?)<\/table>/u)?.[1];
   assert.ok(wordGridMarkup, 'Space Word Search prerenders its actual local letter grid');
   const wordGrid = [...wordGridMarkup.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gu)].map(([, rowMarkup]) =>
     [...rowMarkup.matchAll(/<td[^>]*>([A-Z])<\/td>/gu)].map(([, letter]) => letter),
   );
-  assert.equal(wordGrid.length, 8, 'Space Word Search has eight rows');
-  assert.ok(wordGrid.every((row) => row.length === 8), 'Space Word Search has eight letters in each row');
-  const readWord = (row, column, rowStep, columnStep, length) => Array.from({ length }, (_, index) =>
-    wordGrid[row + rowStep * index]?.[column + columnStep * index] ?? '',
-  ).join('');
-  const wordAnswers = [
-    { word: 'STAR', row: 0, column: 0, rowStep: 0, columnStep: 1, coordinates: 'row 1, columns 1–4, left to right' },
-    { word: 'MOON', row: 1, column: 0, rowStep: 1, columnStep: 0, coordinates: 'column 1, rows 2–5, top to bottom' },
-    { word: 'ORBIT', row: 7, column: 0, rowStep: -1, columnStep: 1, coordinates: 'row 8, column 1 to row 4, column 5, diagonally up and right' },
-    { word: 'COMET', row: 2, column: 3, rowStep: 0, columnStep: 1, coordinates: 'row 3, columns 4–8, left to right' },
-  ];
-  for (const answer of wordAnswers) {
-    assert.equal(readWord(answer.row, answer.column, answer.rowStep, answer.columnStep, answer.word.length), answer.word,
-      `${answer.word} is present at its answer-key coordinates`);
-    assert.ok(spaceWordSearch.includes(`<strong>${answer.word}:</strong> ${answer.coordinates}`),
-      `${answer.word} answer-key direction and coordinates match the grid`);
+  assert.equal(wordGrid.length, 12, 'Space Word Search prints a 12 by 12 grid');
+  assert.ok(wordGrid.every((row) => row.length === 12), 'Space Word Search has twelve letters in each row');
+  // Answer-key coordinates are 1-based (row, column from the upper-left corner); each word must read exactly there.
+  const vectorByDirection = { E: [0, 1], W: [0, -1], S: [1, 0], N: [-1, 0], SE: [1, 1], SW: [1, -1], NE: [-1, 1], NW: [-1, -1] };
+  const textByDirection = {
+    E: 'left to right', W: 'right to left', S: 'top to bottom', N: 'bottom to top',
+    SE: 'diagonally down and to the right', SW: 'diagonally down and to the left',
+    NE: 'diagonally up and to the right', NW: 'diagonally up and to the left',
+  };
+  const answerKey = spaceWordSearch.match(/<ul class="printable-answer-list">([\s\S]*?)<\/ul>/u)?.[1] ?? '';
+  const answerItems = [...answerKey.matchAll(/<li><strong>([A-Z]+):<\/strong> row (\d+), column (\d+), ([^<]+?)\.<\/li>/gu)]
+    .map(([, word, row, column, text]) => ({ word, row: Number(row), column: Number(column), text }));
+  assert.equal(answerItems.length, 6, 'the answer key lists all six space words');
+  for (const item of answerItems) {
+    const direction = Object.keys(textByDirection).find((key) => textByDirection[key] === item.text);
+    assert.ok(direction, `${item.word} answer-key direction is a known reading direction`);
+    const [rowStep, columnStep] = vectorByDirection[direction];
+    const read = Array.from({ length: item.word.length }, (_, index) =>
+      wordGrid[item.row - 1 + rowStep * index]?.[item.column - 1 + columnStep * index] ?? '').join('');
+    assert.equal(read, item.word, `${item.word} is present at its answer-key coordinates and direction`);
   }
-  assert.ok(spaceWordSearch.includes('horizontal, vertical, or diagonal') && spaceWordSearch.includes('either direction'),
-    'Space Word Search directions explain horizontal, vertical, diagonal, and reverse reading');
+  assert.ok(spaceWordSearch.includes('Words run in all eight directions'), 'Space Word Search states that words run in all eight directions');
 
   const printableStyles = await readFile(path.join(root, 'src/editorial.css'), 'utf8');
   const printRules = printableStyles.slice(printableStyles.indexOf('@media print {'));

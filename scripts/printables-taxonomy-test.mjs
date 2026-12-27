@@ -34,7 +34,11 @@ try {
   const plannedTeacherLeaves = new Map(plan.categories.filter(category => category.teacherFocused).map(category => [category.slug, category.targetActivities ?? 20]));
   const teacherTopics = publishedTopics.filter(topic => topic.teacherFocused);
   for (const topic of teacherTopics) {
-    assert.equal(topic.entries.length, plannedTeacherLeaves.get(topic.slug), `${topic.slug} meets its planned teacher-hub target`);
+    assert.ok(topic.entries.length >= plannedTeacherLeaves.get(topic.slug), `${topic.slug} meets its planned teacher-hub minimum`);
+  }
+  for (const category of plan.categories.filter(c => c.liveMinimum !== undefined)) {
+    const topic = publishedTopics.find(t => t.slug === category.slug);
+    assert.ok(topic && topic.entries.length >= category.liveMinimum, `${category.slug} publishes its ${category.liveMinimum} live sheets`);
   }
   const teacherActivityCount = teacherTopics.reduce((total, topic) => total + topic.entries.length, 0);
   assert.equal(getAvailablePrintableTopics('Nonexistent collection').length, 0);

@@ -1,0 +1,1703 @@
+[
+  {
+    "leafId": "P02",
+    "slotId": "P02-01",
+    "slug": "flower-garden-nonogram",
+    "title": "Flower Garden 5×5 Nonogram",
+    "summary": "Use the row and column clues to uncover a small flower picture. Mark filled squares and empty Xs with a pencil; the outline stays readable in monochrome.",
+    "featured": true,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 5 in row 3; start there.",
+      "The longest column clue is 4 in column 2."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "columns": [
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ]
+      ],
+      "solution": [
+        ".#.#.",
+        ".###.",
+        "#####",
+        ".###.",
+        "..#.."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-02",
+    "slug": "nonograms-5x5-full-line-starter",
+    "title": "Dot in a Frame 5×5 Nonogram",
+    "summary": "A 5×5 starter with a full outer frame and one centre dot. The whole edge rows and columns come first.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 5 in row 1; start there.",
+      "The longest column clue is 5 in column 1."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "columns": [
+        [
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "solution": [
+        "#####",
+        "#...#",
+        "#.#.#",
+        "#...#",
+        "#####"
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-03",
+    "slug": "nonograms-5x5-overlap-starter",
+    "title": "Balloon 5×5 Nonogram",
+    "summary": "A 5×5 balloon with a three-cell middle row. Long clues overlap the centre, so some squares are certain before you check the rest.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 5 in row 2; start there.",
+      "The longest column clue is 5 in column 3."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          3
+        ],
+        [
+          1
+        ]
+      ],
+      "columns": [
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "solution": [
+        ".###.",
+        "#####",
+        "#.#.#",
+        ".###.",
+        "..#.."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-04",
+    "slug": "nonograms-5x5-separated-runs",
+    "title": "Tree 5×5 Nonogram",
+    "summary": "A 5×5 tree with a full crown row and a one-column trunk. Keep the single-square runs apart when you fill the trunk.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 5 in row 3; start there.",
+      "The longest column clue is 5 in column 3."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "columns": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "solution": [
+        "..#..",
+        ".###.",
+        "#####",
+        "..#..",
+        "..#.."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-05",
+    "slug": "nonograms-5x5-edge-led-deductions",
+    "title": "Window Panes 5×5 Nonogram",
+    "summary": "A 5×5 window with full top and bottom rows. The edge clues fix the frame before you place the inner panes.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 5 in row 1; start there.",
+      "The longest column clue is 5 in column 1."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          5
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          5
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "columns": [
+        [
+          5
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          5
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          5
+        ]
+      ],
+      "solution": [
+        "#####",
+        "#.#.#",
+        "#####",
+        "#.#.#",
+        "#####"
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-06",
+    "slug": "nonograms-5x5-cross-checking-practice",
+    "title": "Cross-Check Path 5×5 Nonogram",
+    "summary": "A 5×5 path that the row and column clues alone do not finish. Test a guess against both clue sets before you commit to it.",
+    "featured": false,
+    "tier": "trial-check",
+    "instructions": "The clues alone need one checked guess; confirm each guess against every row and column. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 3 in row 4; start there.",
+      "The longest column clue is 3 in column 1."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "trial-check",
+      "rows": [
+        [
+          1,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ]
+      ],
+      "columns": [
+        [
+          3
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "solution": [
+        "..#.#",
+        "...##",
+        "##..#",
+        "###..",
+        "###.."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-07",
+    "slug": "nonograms-6x6-two-run-rows",
+    "title": "Mushroom 6×6 Nonogram",
+    "summary": "A 6×6 mushroom whose cap rows hold two runs each. Place each cap run from both ends of its row.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 6 in row 3; start there.",
+      "The longest column clue is 6 in column 3."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          2
+        ],
+        [
+          2
+        ],
+        [
+          4
+        ]
+      ],
+      "columns": [
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "solution": [
+        "..##..",
+        ".####.",
+        "######",
+        "..##..",
+        "..##..",
+        ".####."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-08",
+    "slug": "nonograms-6x6-empty-line-deductions",
+    "title": "Sailboat 6×6 Nonogram",
+    "summary": "A 6×6 sailboat with an empty top row. Zero clues clear whole lines first, which narrows the sail and hull.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 6 in row 4; start there.",
+      "The longest column clue is 5 in column 3."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ]
+      ],
+      "columns": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "solution": [
+        "......",
+        "..#...",
+        "..##..",
+        "######",
+        ".#####",
+        "..###."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-09",
+    "slug": "nonograms-6x6-alternating-clue-lengths",
+    "title": "Star 6×6 Nonogram",
+    "summary": "A 6×6 star with clue lengths that alternate between short and long. Compare each long run with the short runs beside it.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 5 in row 3; start there.",
+      "The longest column clue is 5 in column 3."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "columns": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          1
+        ],
+        []
+      ],
+      "solution": [
+        "..#...",
+        ".###..",
+        "#####.",
+        ".###..",
+        "..#...",
+        "......"
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-10",
+    "slug": "nonograms-6x6-asymmetric-silhouette",
+    "title": "Kite 6×6 Nonogram",
+    "summary": "A 6×6 kite with a tail on one side only. Mirror-copying either half of the grid will not solve it.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 5 in row 3; start there.",
+      "The longest column clue is 5 in column 3."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1
+        ]
+      ],
+      "columns": [
+        [
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          3
+        ],
+        []
+      ],
+      "solution": [
+        "..#...",
+        ".###..",
+        "#####.",
+        "..###.",
+        "..#.#.",
+        ".#...."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-11",
+    "slug": "nonograms-6x6-center-overlap",
+    "title": "Heart 6×6 Nonogram",
+    "summary": "A 6×6 heart with long centre rows. The overlap in those rows fixes the middle squares before the edges.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 6 in row 2; start there.",
+      "The longest column clue is 5 in column 3."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          2,
+          2
+        ],
+        [
+          6
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        []
+      ],
+      "columns": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ]
+      ],
+      "solution": [
+        ".##.##",
+        "######",
+        "######",
+        ".####.",
+        "..##..",
+        "......"
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-12",
+    "slug": "nonograms-8x8-three-run-practice",
+    "title": "Garden Bird 8×8 Nonogram",
+    "summary": "An 8×8 garden bird with several rows of three-cell runs. Check each three-run clue against the neighbouring rows.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 6 in row 5; start there.",
+      "The longest column clue is 8 in column 4."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "columns": [
+        [
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          8
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "solution": [
+        "..##....",
+        ".####...",
+        "##.###..",
+        "#.####..",
+        "######..",
+        ".####.#.",
+        "..##.###",
+        "...##..."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-13",
+    "slug": "nonograms-8x8-border-led-puzzle",
+    "title": "Window Frame 8×8 Nonogram",
+    "summary": "An 8×8 window with a filled border. The edge clues lock the frame, and the inner panes follow from it.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 8 in row 1; start there.",
+      "The longest column clue is 8 in column 1."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          8
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          8
+        ]
+      ],
+      "columns": [
+        [
+          8
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          4,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          8
+        ]
+      ],
+      "solution": [
+        "########",
+        "#......#",
+        "#.####.#",
+        "#.#..#.#",
+        "#.#..#.#",
+        "#.####.#",
+        "#......#",
+        "########"
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-14",
+    "slug": "nonograms-8x8-sparse-silhouette",
+    "title": "Pine Tree 8×8 Nonogram",
+    "summary": "An 8×8 pine tree on a sparse grid. Empty rows and columns around the tree become useful clues.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 5 in row 4; start there.",
+      "The longest column clue is 4 in column 3."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [],
+        [
+          1
+        ],
+        [
+          3
+        ],
+        [
+          5
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [],
+        []
+      ],
+      "columns": [
+        [],
+        [
+          1
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          4
+        ],
+        [
+          1
+        ],
+        [],
+        []
+      ],
+      "solution": [
+        "........",
+        "...#....",
+        "..###...",
+        ".#####..",
+        "..###...",
+        "..#.#...",
+        "........",
+        "........"
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-15",
+    "slug": "nonograms-8x8-intersecting-overlaps",
+    "title": "Padlock 8×8 Nonogram",
+    "summary": "An 8×8 padlock whose shackle and body cross the same rows and columns. Each solved line helps the next one.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 6 in row 8; start there.",
+      "The longest column clue is 5 in column 1."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [],
+        [
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          1
+        ],
+        [
+          6
+        ]
+      ],
+      "columns": [
+        [
+          5
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        []
+      ],
+      "solution": [
+        "........",
+        ".#####..",
+        "#.....#.",
+        "#.###.#.",
+        "#.#...#.",
+        "#.#####.",
+        "#.......",
+        ".######."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-16",
+    "slug": "nonograms-8x8-empty-cell-reasoning",
+    "title": "Stepping Stones 8×8 Nonogram",
+    "summary": "An 8×8 scatter of stones that needs trial and check. Test one cell, follow the clues, and keep it only if no line breaks.",
+    "featured": false,
+    "tier": "trial-check",
+    "instructions": "The clues alone need one checked guess; confirm each guess against every row and column. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 3 in row 2; start there.",
+      "The longest column clue is 4 in column 8."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "trial-check",
+      "rows": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          2
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3
+        ]
+      ],
+      "columns": [
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          3
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "solution": [
+        ".#....##",
+        "###.##..",
+        ".....##.",
+        "##...#.#",
+        "....#.##",
+        "##.##..#",
+        "...#...#",
+        "..###..."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-17",
+    "slug": "nonograms-10x10-framed-silhouette",
+    "title": "Framed Lantern 10×10 Nonogram",
+    "summary": "A 10×10 lantern inside a full frame. The frame gives the first complete lines; the lantern needs careful inner runs.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 10 in row 1; start there.",
+      "The longest column clue is 9 in column 1."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          10
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          6,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          2,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          6,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          10
+        ],
+        []
+      ],
+      "columns": [
+        [
+          9
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          5,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          9
+        ]
+      ],
+      "solution": [
+        "##########",
+        "#........#",
+        "#.######.#",
+        "#.#....#.#",
+        "#.#.##.#.#",
+        "#.#....#.#",
+        "#.######.#",
+        "#........#",
+        "##########",
+        ".........."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-18",
+    "slug": "nonograms-10x10-many-short-runs",
+    "title": "Checkerboard Stripes 10×10 Nonogram",
+    "summary": "A 10×10 striped pattern with many one-cell runs. Count each gap carefully in every row and column.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 10 in row 5; start there.",
+      "The longest column clue is 3 in column 2."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          10
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "columns": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1,
+          1
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3,
+          1,
+          1
+        ]
+      ],
+      "solution": [
+        "#.#.#.#.#.",
+        ".#.#.#.#.#",
+        "#.#.#.#.#.",
+        ".#.#.#.#.#",
+        "##########",
+        ".#.#.#.#.#",
+        "#.#.#.#.#.",
+        ".#.#.#.#.#",
+        "#.#.#.#.#.",
+        ".#.#.#.#.#"
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-19",
+    "slug": "nonograms-10x10-long-run-overlaps",
+    "title": "Hand Bell 10×10 Nonogram",
+    "summary": "A 10×10 bell with long rows that overlap near the middle. The widest rows are the best place to start.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 10 in row 3; start there.",
+      "The longest column clue is 7 in column 4."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          10
+        ],
+        [
+          10
+        ],
+        [
+          8
+        ],
+        [
+          6
+        ],
+        [
+          4
+        ],
+        [
+          2
+        ],
+        [],
+        []
+      ],
+      "columns": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          7
+        ],
+        [
+          6
+        ],
+        [
+          5
+        ],
+        [
+          4
+        ],
+        [
+          3
+        ],
+        [
+          2
+        ]
+      ],
+      "solution": [
+        "..##......",
+        ".####.....",
+        "##########",
+        "##########",
+        ".########.",
+        "..######..",
+        "...####...",
+        "....##....",
+        "..........",
+        ".........."
+      ]
+    }
+  },
+  {
+    "leafId": "P02",
+    "slotId": "P02-20",
+    "slug": "nonograms-10x10-asymmetric-object",
+    "title": "Mug with Handle 10×10 Nonogram",
+    "summary": "A 10×10 mug with its handle on one side. The picture is not symmetric, so each clue has to be checked on its own.",
+    "featured": false,
+    "tier": "line-logic",
+    "instructions": "Row and column clues alone solve it, with no guessing. Fill a square only when a clue proves it; mark proven empty squares with a light X. The answer key shows the finished picture on its own page.",
+    "prompts": [
+      "The longest row clue is 9 in row 7; start there.",
+      "The longest column clue is 6 in column 1."
+    ],
+    "answers": [
+      "The picture has one solution; the answer key shows it."
+    ],
+    "activity": {
+      "type": "nonogram",
+      "tier": "line-logic",
+      "rows": [
+        [
+          1
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          9
+        ],
+        [],
+        [],
+        []
+      ],
+      "columns": [
+        [
+          6
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ],
+      "solution": [
+        ".........#",
+        "#######.##",
+        "#.....#..#",
+        "#.....###.",
+        "#.....#...",
+        "#.....###.",
+        "#########.",
+        "..........",
+        "..........",
+        ".........."
+      ]
+    }
+  }
+]

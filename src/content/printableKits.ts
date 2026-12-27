@@ -43,6 +43,34 @@ export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
     sheetSlugs: HOLIDAY_COLLECTION_SLUGS,
     collectionPath: HOLIDAY_COLLECTION_PATH,
   },
+  {
+    id: 'nonogram-starter',
+    title: 'Nonogram Starter Kit',
+    summary: 'Six 5×5 picture-logic sheets, from a full-frame starter to a cross-check puzzle that needs one checked guess. The companion guide explains how to read clues and check a guess.',
+    guideSlug: 'how-to-solve-nonograms-on-paper',
+    sheetSlugs: [
+      'flower-garden-nonogram',
+      'nonograms-5x5-full-line-starter',
+      'nonograms-5x5-overlap-starter',
+      'nonograms-5x5-separated-runs',
+      'nonograms-5x5-edge-led-deductions',
+      'nonograms-5x5-cross-checking-practice',
+    ],
+  },
+  {
+    id: 'word-search-kit',
+    title: 'Word Search Classroom & Travel Kit',
+    summary: 'Six word searches on everyday themes: two 10×10 forward-only starters, three 12×12 grids that read across or down, and the 12×12 space search with all eight directions. The companion guide explains how to choose a grid.',
+    guideSlug: 'word-search-classroom-and-travel-guide',
+    sheetSlugs: [
+      'space-word-search',
+      'word-searches-garden-tool-vocabulary',
+      'word-searches-woodland-animal-names',
+      'word-searches-library-vocabulary',
+      'word-searches-everyday-transport-words',
+      'word-searches-camping-equipment-words',
+    ],
+  },
 ];
 
 /** How many sheets a kit card lists inline before pointing at the full collection. */

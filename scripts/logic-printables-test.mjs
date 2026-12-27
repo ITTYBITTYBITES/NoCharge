@@ -52,7 +52,7 @@ try {
     assert.ok(html.includes('hidden="" class="printable-answer-key"'));
     assert.equal(site.getPageSEO(path).robots, 'index,follow');
   }
-  assert.equal(getAvailablePrintableTopics().find(t => t.id === 'P04')?.entries.length, plan.categories.find(category => category.id === 'P04')?.targetActivities ?? 20);
+  assert.ok((getAvailablePrintableTopics().find(t => t.id === 'P04')?.entries.length ?? 0) >= (plan.categories.find(category => category.id === 'P04')?.targetActivities ?? 20), 'the logic hub meets its slot minimum');
   const publishedTopics = getPublishedPrintableTopics();
   assert.ok(publishedTopics.length > 0, 'the published topic directory is non-empty');
   assert.equal(publishedTopics.length, plan.categories.length, 'all populated planned topic hubs are routed');

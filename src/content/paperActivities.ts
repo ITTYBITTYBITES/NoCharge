@@ -18,6 +18,27 @@ export type MazeActivity = MazeBoard & {
   coordinates?: boolean;
   companion?: MazeBoard;
 };
+export type NonogramTier = 'line-logic' | 'trial-check';
+/** Picture-logic sheet. `solution` is the bitmap ('#' filled, '.' empty); clues are derived from it and must match. */
+export type NonogramActivity = {
+  type: 'nonogram';
+  tier: NonogramTier;
+  rows: readonly (readonly number[])[];
+  columns: readonly (readonly number[])[];
+  solution: readonly string[];
+};
+export type WordDirection = 'E' | 'W' | 'S' | 'N' | 'SE' | 'SW' | 'NE' | 'NW';
+export type WordSearchTier = 'starter' | 'standard' | 'challenge';
+/** Letter grid with coordinates for each word (1-based row and column, read from its first letter). */
+export type WordSearchActivity = {
+  type: 'word-search';
+  tier: WordSearchTier;
+  size: number;
+  directions: readonly WordDirection[];
+  grid: readonly string[];
+  words: readonly { word: string; row: number; column: number; direction: WordDirection }[];
+};
+
 export type PaperActivity =
   | { type: 'kakuro'; across: readonly number[]; down: readonly number[] }
   | { type: 'futoshiki'; grid: readonly (readonly string[])[]; inequalities: readonly { a: CellPosition; b: CellPosition; sign: '<' | '>' }[] }
@@ -26,6 +47,8 @@ export type PaperActivity =
   | { type: 'loop'; clues: readonly (readonly (number | null)[])[] }
   | { type: 'crossword'; grid: readonly (readonly string[])[]; clues: readonly { number: number; direction: 'Across' | 'Down'; text: string; row: number; column: number; answer: string }[] }
   | MazeActivity
+  | NonogramActivity
+  | WordSearchActivity
   | { type: 'workspace'; style: 'square' | 'coordinate' | 'dots' | 'ruled' | 'cornell' | 'handwriting'; caption: string; sample?: string }
   | { type: 'panels'; captions: readonly string[]; columns: 1 | 2 | 3 }
   | { type: 'bracket'; players: 4 | 8 }
@@ -56,6 +79,55 @@ function validMazeBoard(grid: unknown, topology: unknown, start: unknown, finish
 }
 
 /** Shape guards are also publication gates; maze route semantics are exhaustively checked in release tests. */
+const WORD_VECTORS: Readonly<Record<WordDirection, readonly [number, number]>> = {
+  E: [0, 1], W: [0, -1], S: [1, 0], N: [-1, 0], SE: [1, 1], SW: [1, -1], NE: [-1, 1], NW: [-1, -1],
+};
+
+/** Run lengths of filled ('#') cells, read left to right or top to bottom. */
+export function nonogramRuns(line: string): number[] {
+  const runs: number[] = [];
+  let count = 0;
+  for (const cell of line) {
+    if (cell === '#') count += 1;
+    else if (count) { runs.push(count); count = 0; }
+  }
+  if (count) runs.push(count);
+  return runs;
+}
+
+function validNonogram(a: Record<string, unknown>): boolean {
+  const solution = a.solution;
+  if (a.tier !== 'line-logic' && a.tier !== 'trial-check') return false;
+  if (!Array.isArray(solution) || solution.length < 5 || solution.length > 10) return false;
+  const n = solution.length;
+  const rows = solution as string[];
+  if (!rows.every(row => typeof row === 'string' && row.length === n && /^[#.]+$/u.test(row))) return false;
+  const columns = Array.from({ length: n }, (_, c) => rows.map(row => row[c]).join(''));
+  const matches = (clues: unknown, lines: readonly string[]) => Array.isArray(clues) && clues.length === lines.length
+    && lines.every((line, index) => JSON.stringify(clues[index]) === JSON.stringify(nonogramRuns(line)));
+  return matches(a.rows, rows) && matches(a.columns, columns);
+}
+
+function validWordSearch(a: Record<string, unknown>): boolean {
+  const { size, grid, directions, words } = a as { size: unknown; grid: unknown; directions: unknown; words: unknown };
+  if (a.tier !== 'starter' && a.tier !== 'standard' && a.tier !== 'challenge') return false;
+  if (!Number.isInteger(size) || Number(size) < 10 || Number(size) > 14) return false;
+  if (!Array.isArray(grid) || grid.length !== size || !grid.every(row => typeof row === 'string' && row.length === size && /^[A-Z]+$/u.test(row))) return false;
+  if (!Array.isArray(directions) || directions.length < 1 || !directions.every(d => typeof d === 'string' && d in WORD_VECTORS)) return false;
+  if (!Array.isArray(words) || words.length < 1 || words.length > 12) return false;
+  const letters = grid as string[];
+  return words.every((p: { word?: unknown; row?: unknown; column?: unknown; direction?: unknown }) => {
+    if (typeof p.word !== 'string' || !/^[A-Z]{2,}$/u.test(p.word) || !Number.isInteger(p.row) || !Number.isInteger(p.column)) return false;
+    if (typeof p.direction !== 'string' || !(p.direction in WORD_VECTORS) || !directions.includes(p.direction)) return false;
+    const [dr, dc] = WORD_VECTORS[p.direction as WordDirection];
+    const row = Number(p.row) - 1, column = Number(p.column) - 1;
+    return [...p.word].every((letter, i) => {
+      const r = row + dr * i, c = column + dc * i;
+      return r >= 0 && r < letters.length && c >= 0 && c < letters.length && letters[r][c] === letter;
+    });
+  });
+}
+
 export function isPaperActivity(value: unknown): value is PaperActivity {
   if (!value || typeof value !== 'object') return false;
   const a = value as Record<string, unknown>;
@@ -110,6 +182,8 @@ export function isPaperActivity(value: unknown): value is PaperActivity {
     case 'bracket': return a.players === 4 || a.players === 8;
     case 'round-robin': return Array.isArray(a.participants) && [3, 4].includes(a.participants.length) && a.participants.every(text) && new Set(a.participants).size === a.participants.length && Array.isArray(a.rounds) && a.rounds.length === 3 && a.rounds.every(round => Array.isArray(round) && round.length >= 1 && round.length <= 2 && round.every(pair => Array.isArray(pair) && pair.length === 2 && pair[0] !== pair[1] && pair.every(p => (a.participants as string[]).includes(p))));
     case 'form': return Array.isArray(a.sections) && a.sections.length >= 1 && a.sections.length <= 4 && a.sections.every((s: Record<string, unknown>) => s && text(s.heading) && Array.isArray(s.columns) && s.columns.length >= 1 && s.columns.length <= 7 && s.columns.every(text) && integer(s.rows, 1, 10) && (s.labels === undefined || Array.isArray(s.labels) && s.labels.length === s.rows && s.labels.every(text)));
+    case 'nonogram': return validNonogram(a);
+    case 'word-search': return validWordSearch(a);
     default: return false;
   }
 }
