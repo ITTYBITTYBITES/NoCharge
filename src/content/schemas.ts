@@ -333,6 +333,7 @@ export type PrintableSheetType =
   | 'dots-and-boxes'
   | 'battleship'
   | 'ultimate-tic-tac-toe'
+  | 'tic-tac-toe'
   | 'hangman'
   | 'scorecard'
   | 'cryptogram';

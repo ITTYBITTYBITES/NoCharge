@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchDate": "2026-12-09",
-  "status": "teacher-batch-empty-category-starters-maze-batch-and-p02-w01-batches-implemented-remainder-backlog",
+  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog",
   "targetLeafCategories": 60,
   "targetActivitiesPerLeaf": 20,
   "targetActivities": 1210,
@@ -13635,7 +13635,7 @@
       "keywordHypothesis": "free printable dots & boxes",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T01-01",
@@ -13647,7 +13647,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T01-02",
@@ -13659,7 +13659,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-03",
@@ -13671,7 +13671,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-04",
@@ -13683,7 +13683,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-05",
@@ -13695,7 +13695,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-06",
@@ -13707,7 +13707,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-07",
@@ -13719,7 +13719,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-08",
@@ -13731,7 +13731,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-09",
@@ -13743,7 +13743,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-10",
@@ -13755,7 +13755,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-11",
@@ -13767,7 +13767,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-12",
@@ -13779,7 +13779,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-13",
@@ -13791,7 +13791,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-14",
@@ -13803,7 +13803,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-15",
@@ -13815,7 +13815,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-16",
@@ -13827,7 +13827,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-17",
@@ -13839,7 +13839,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-18",
@@ -13851,7 +13851,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-19",
@@ -13863,7 +13863,7 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T01-20",
@@ -13875,9 +13875,10 @@
           "format": "playable dot board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T02",
@@ -13901,7 +13902,7 @@
       "keywordHypothesis": "free printable tic-tac-toe & alignment games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T02-01",
@@ -13913,7 +13914,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T02-02",
@@ -13925,7 +13926,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-03",
@@ -13937,7 +13938,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-04",
@@ -13949,7 +13950,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-05",
@@ -13961,7 +13962,7 @@
           "format": "playable alignment board",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-06",
@@ -13973,7 +13974,7 @@
           "format": "playable alignment board",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-07",
@@ -13985,7 +13986,7 @@
           "format": "playable alignment board",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-08",
@@ -13997,7 +13998,7 @@
           "format": "playable alignment board",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-09",
@@ -14009,7 +14010,7 @@
           "format": "playable alignment board",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-10",
@@ -14021,7 +14022,7 @@
           "format": "playable alignment board",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-11",
@@ -14033,7 +14034,7 @@
           "format": "playable alignment board",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-12",
@@ -14045,7 +14046,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-13",
@@ -14057,7 +14058,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-14",
@@ -14069,7 +14070,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-15",
@@ -14081,7 +14082,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-16",
@@ -14093,7 +14094,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-17",
@@ -14105,7 +14106,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-18",
@@ -14117,7 +14118,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-19",
@@ -14129,7 +14130,7 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T02-20",
@@ -14141,9 +14142,10 @@
           "format": "playable alignment board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T03",
@@ -16918,6 +16920,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 422,
-  "remainingNewActivities": 726
+  "implementedNewActivities": 460,
+  "remainingNewActivities": 688
 }

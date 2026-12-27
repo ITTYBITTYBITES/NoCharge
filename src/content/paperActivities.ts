@@ -39,6 +39,66 @@ export type WordSearchActivity = {
   words: readonly { word: string; row: number; column: number; direction: WordDirection }[];
 };
 
+export type DotsBoxesTier = 'starter' | 'standard' | 'challenge';
+export type DotsBoxesVariant = 'classic' | 'chain-bonus' | 'team';
+export type DotsBoxesTracker = 'score-rounds' | 'match-of-three' | 'team-par' | 'explain' | 'design' | 'none';
+export type DotsEdge = { orientation: 'h' | 'v'; row: number; column: number };
+/**
+ * Dots & Boxes board. `mask` rows use '#' for a playable box and '.' for empty space; dots are drawn at every corner
+ * of a playable box. `drawn` lists edges already on the board for practice positions (none for blank play sheets).
+ */
+export type DotsBoxesActivity = {
+  type: 'dots-and-boxes';
+  tier: DotsBoxesTier;
+  variant: DotsBoxesVariant;
+  heading: string;
+  mask: readonly string[];
+  drawn: readonly DotsEdge[];
+  tracker: DotsBoxesTracker;
+  rounds: number;
+  /** Labelled undrawn edges for comparison exercises (A, B, C, D). */
+  candidates?: readonly { label: string; edge: DotsEdge }[];
+};
+export type TicTacToeFormat = 'multi' | 'ultimate' | 'position' | 'alignment';
+export type TicTacToePanel = 'tally' | 'macro' | 'routing' | 'blitz' | 'design' | 'none';
+/** `cells` has one string per row, using '.' for empty, 'X' and 'O'. `toMove` is set on practice positions only. */
+export type TicTacToeBoard = { label: string; toMove?: 'X' | 'O'; cells: readonly string[] };
+export type TicTacToeActivity = {
+  type: 'tic-tac-toe';
+  format: TicTacToeFormat;
+  panel: TicTacToePanel;
+  heading: string;
+  size: number;
+  winLength: number;
+  misere: boolean;
+  blitzSeconds?: number;
+  boards: readonly TicTacToeBoard[];
+};
+
+/** Shared geometry for Dots & Boxes: dots, edges, and boxes derived from the mask. Used by the renderer and validators. */
+export function dotsBoardGeometry(mask: readonly string[]) {
+  const rows = mask.length, columns = mask[0]?.length ?? 0;
+  const playable = (r: number, c: number) => r >= 0 && c >= 0 && r < rows && c < columns && mask[r][c] === '#';
+  const edges: DotsEdge[] = [];
+  const index = new Map<string, number>();
+  const add = (orientation: 'h' | 'v', row: number, column: number) => {
+    index.set(`${orientation}${row},${column}`, edges.length);
+    edges.push({ orientation, row, column });
+  };
+  for (let r = 0; r <= rows; r++) for (let c = 0; c < columns; c++) if (playable(r - 1, c) || playable(r, c)) add('h', r, c);
+  for (let r = 0; r < rows; r++) for (let c = 0; c <= columns; c++) if (playable(r, c - 1) || playable(r, c)) add('v', r, c);
+  const boxes: { row: number; column: number; edgeIds: number[] }[] = [];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < columns; c++) {
+    if (!playable(r, c)) continue;
+    boxes.push({ row: r, column: c, edgeIds: [index.get(`h${r},${c}`)!, index.get(`h${r + 1},${c}`)!, index.get(`v${r},${c}`)!, index.get(`v${r},${c + 1}`)!] });
+  }
+  const dots: { row: number; column: number }[] = [];
+  for (let r = 0; r <= rows; r++) for (let c = 0; c <= columns; c++) {
+    if (playable(r - 1, c - 1) || playable(r - 1, c) || playable(r, c - 1) || playable(r, c)) dots.push({ row: r, column: c });
+  }
+  return { rows, columns, edges, index, boxes, dots };
+}
+
 export type PaperActivity =
   | { type: 'kakuro'; across: readonly number[]; down: readonly number[] }
   | { type: 'futoshiki'; grid: readonly (readonly string[])[]; inequalities: readonly { a: CellPosition; b: CellPosition; sign: '<' | '>' }[] }
@@ -53,7 +113,65 @@ export type PaperActivity =
   | { type: 'panels'; captions: readonly string[]; columns: 1 | 2 | 3 }
   | { type: 'bracket'; players: 4 | 8 }
   | { type: 'round-robin'; participants: readonly string[]; rounds: readonly (readonly (readonly [string, string])[])[] }
-  | { type: 'form'; sections: readonly { heading: string; columns: readonly string[]; rows: number; labels?: readonly string[] }[] };
+  | { type: 'form'; sections: readonly { heading: string; columns: readonly string[]; rows: number; labels?: readonly string[] }[] }
+  | DotsBoxesActivity
+  | TicTacToeActivity;
+
+function validDotsBoxes(a: Record<string, unknown>): boolean {
+  const { tier, variant, heading, mask, drawn, tracker, rounds, candidates } = a as Record<string, unknown>;
+  if (tier !== 'starter' && tier !== 'standard' && tier !== 'challenge') return false;
+  if (variant !== 'classic' && variant !== 'chain-bonus' && variant !== 'team') return false;
+  if (typeof heading !== 'string' || heading.trim().length < 12) return false;
+  if (!Array.isArray(mask) || mask.length < 1 || mask.length > 7) return false;
+  const width = (mask[0] as string).length;
+  if (!mask.every(row => typeof row === 'string' && row.length === width && width >= 1 && width <= 8 && /^[#.]+$/u.test(row))) return false;
+  if (!mask.some(row => row.includes('#'))) return false;
+  const geometry = dotsBoardGeometry(mask as string[]);
+  if (geometry.boxes.length > 40) return false;
+  if (!Array.isArray(drawn)) return false;
+  const seen = new Set<number>();
+  for (const edge of drawn as DotsEdge[]) {
+    const id = geometry.index.get(`${edge?.orientation}${edge?.row},${edge?.column}`);
+    if (id === undefined || seen.has(id)) return false;
+    seen.add(id);
+  }
+  // A practice position may not start with a box already closed.
+  if (geometry.boxes.some(box => box.edgeIds.every(id => seen.has(id)))) return false;
+  if (candidates !== undefined && (!Array.isArray(candidates) || candidates.length < 2 || candidates.length > 4)) return false;
+  if (candidates !== undefined) {
+    const labels = new Set<string>();
+    for (const candidate of candidates as { label: unknown; edge: DotsEdge }[]) {
+      const id = geometry.index.get(`${candidate?.edge?.orientation}${candidate?.edge?.row},${candidate?.edge?.column}`);
+      if (typeof candidate?.label !== 'string' || !/^[A-D]$/u.test(candidate.label) || labels.has(candidate.label) || id === undefined || seen.has(id)) return false;
+      labels.add(candidate.label);
+    }
+  }
+  if (!['score-rounds', 'match-of-three', 'team-par', 'explain', 'design', 'none'].includes(String(tracker))) return false;
+  return Number.isInteger(rounds) && Number(rounds) >= 0 && Number(rounds) <= 6;
+}
+
+function validTicTacToe(a: Record<string, unknown>): boolean {
+  const { format, panel, heading, size, winLength, misere, blitzSeconds, boards } = a as Record<string, unknown>;
+  if (!['multi', 'ultimate', 'position', 'alignment'].includes(String(format))) return false;
+  if (!['tally', 'macro', 'routing', 'blitz', 'design', 'none'].includes(String(panel))) return false;
+  if (typeof heading !== 'string' || heading.trim().length < 12) return false;
+  if (!Number.isInteger(size) || Number(size) < 3 || Number(size) > 5) return false;
+  if (!Number.isInteger(winLength) || Number(winLength) < 3 || Number(winLength) > Number(size)) return false;
+  if (typeof misere !== 'boolean') return false;
+  if (blitzSeconds !== undefined && (!Number.isInteger(blitzSeconds) || Number(blitzSeconds) < 3 || Number(blitzSeconds) > 60)) return false;
+  if (!Array.isArray(boards) || boards.length < 1 || boards.length > 9) return false;
+  if (format === 'ultimate' && (boards.length !== 9 || size !== 3 || winLength !== 3)) return false;
+  if (format === 'alignment' && boards.length !== 1) return false;
+  if (format === 'position' && (boards.length < 1 || boards.length > 6)) return false;
+  return boards.every((board: unknown) => {
+    const b = board as { label?: unknown; toMove?: unknown; cells?: unknown };
+    if (typeof b.label !== 'string' || b.label.trim().length === 0) return false;
+    if (b.toMove !== undefined && b.toMove !== 'X' && b.toMove !== 'O') return false;
+    if ((format === 'position') !== (b.toMove !== undefined)) return false;
+    return Array.isArray(b.cells) && b.cells.length === Number(size)
+      && b.cells.every(row => typeof row === 'string' && row.length === Number(size) && /^[.XO]+$/u.test(row));
+  });
+}
 
 function validMazeBoard(grid: unknown, topology: unknown, start: unknown, finish: unknown, route: unknown): boolean {
   if (!Array.isArray(grid) || grid.length < 5 || grid.length > 21 || grid.some(row => typeof row !== 'string' || row.length < 5 || row.length > 21 || row.length !== grid[0]?.length)) return false;
@@ -167,6 +285,8 @@ export function isPaperActivity(value: unknown): value is PaperActivity {
       if (maze.companion !== undefined && !validMazeBoard(maze.companion.grid, maze.topology, maze.companion.start, maze.companion.finish, maze.companion.route)) return false;
       return true;
     }
+    case 'dots-and-boxes': return validDotsBoxes(a);
+    case 'tic-tac-toe': return validTicTacToe(a);
     case 'kakuro': return Array.isArray(a.across) && Array.isArray(a.down) && [a.across, a.down].every(sums => sums.length >= 2 && sums.length <= 4 && sums.every(n => integer(n, 3, 30)));
     case 'futoshiki': return matrix(a.grid) && a.grid.length === 4 && a.grid.every(row => row.length === 4 && row.every(c => c === '' || /^[1-4]$/.test(c))) && Array.isArray(a.inequalities) && a.inequalities.length > 0 && a.inequalities.every((v: { a?: unknown; b?: unknown; sign?: unknown }) => {
       const pos = (p: unknown): p is number[] => Array.isArray(p) && p.length === 2 && p.every(n => integer(n, 0, 3));

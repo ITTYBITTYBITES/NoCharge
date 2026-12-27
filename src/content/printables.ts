@@ -9,6 +9,8 @@ import type { PrintableItem } from './schemas';
 import { holidaySudokuPrintables } from './holiday-sudoku';
 import { nonogramPrintables } from './nonogram-batch';
 import { wordSearchPrintables } from './word-search-batch';
+import { dotsBoxesPrintables } from './dots-boxes-batch';
+import { ticTacToePrintables } from './tic-tac-toe-batch';
 
 const PUBLISHED_ON = '2026-12-08';
 
@@ -23,6 +25,8 @@ export const printableEntries: readonly PrintableItem[] = [
   ...holidaySudokuPrintables,
   ...nonogramPrintables,
   ...wordSearchPrintables,
+  ...dotsBoxesPrintables,
+  ...ticTacToePrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',
@@ -220,30 +224,6 @@ export const printableEntries: readonly PrintableItem[] = [
     },
   },
   {
-    id: 'printable-dots-and-boxes-pass-and-play',
-    slug: 'dots-and-boxes-pass-and-play',
-    status: 'published',
-    title: 'Dots & Boxes Pass-and-Play',
-    summary: 'A two-player 5×5 box board with clear turn notes and room to record each player’s score. Take turns drawing one edge and claim a box by closing its fourth side.',
-    section: 'printables',
-    kind: 'printable',
-    category: 'Tabletop & Game Night',
-    tags: ['dots and boxes', 'two player', 'pass and play', 'board game', 'printable'],
-    featured: true,
-    publishedAt: PUBLISHED_ON,
-    updatedAt: PUBLISHED_ON,
-    seo: {
-      title: 'Dots & Boxes Pass-and-Play printable | NoCharge Printables',
-      description: 'Print a two-player 5×5 Dots & Boxes board on Letter or A4 paper, track box scores, and play without an account or network connection.',
-    },
-    relatedSlugs: ['dots-and-boxes', 'tournament-bracket', 'classroom-workshop-timeboxing'],
-    sheetType: 'dots-and-boxes',
-    paperSizes: ['letter', 'a4'],
-    orientation: 'portrait',
-    answerKeyAvailable: false,
-    instructions: 'Two players share the board and alternate drawing one horizontal or vertical edge between neighboring dots. The player who draws a box’s fourth side writes their initial inside it and takes another turn. When every box is claimed, count initials; the larger total wins.',
-  },
-  {
     id: 'printable-fleet-grid-battleship',
     slug: 'fleet-grid-battleship',
     status: 'published',
@@ -266,30 +246,6 @@ export const printableEntries: readonly PrintableItem[] = [
     orientation: 'portrait',
     answerKeyAvailable: false,
     instructions: 'Print one copy per player. Secretly place a carrier (5 cells), battleship (4), cruiser (3), submarine (3), and destroyer (2) horizontally or vertically without overlap on the Fleet grid. Call a letter and number on your turn; mark the Shot tracker, report hit or miss, and keep each fleet hidden. The first player to find every opposing ship wins.',
-  },
-  {
-    id: 'printable-ultimate-tic-tac-toe-board',
-    slug: 'ultimate-tic-tac-toe-board',
-    status: 'published',
-    title: 'Ultimate Tic-Tac-Toe Board',
-    summary: 'Nine small tic-tac-toe boards combine into one larger strategy game. Use the macro tracker for won mini-boards and follow the forced-board rule as play unfolds.',
-    section: 'printables',
-    kind: 'printable',
-    category: 'Tabletop & Game Night',
-    tags: ['ultimate tic tac toe', 'two player', 'strategy', 'grid game', 'printable'],
-    featured: false,
-    publishedAt: PUBLISHED_ON,
-    updatedAt: PUBLISHED_ON,
-    seo: {
-      title: 'Ultimate Tic-Tac-Toe Board printable | NoCharge Printables',
-      description: 'Print a 9-board Ultimate Tic-Tac-Toe sheet with a macro win tracker, clear forced-board rules, and Letter or A4 sizing.',
-    },
-    relatedSlugs: ['tic-tac-toe', 'tournament-bracket', 'classroom-workshop-timeboxing'],
-    sheetType: 'ultimate-tic-tac-toe',
-    paperSizes: ['letter', 'a4'],
-    orientation: 'portrait',
-    answerKeyAvailable: false,
-    instructions: 'Two players alternate X and O in any open cell. Your move sends your opponent to the small board in the matching position; if that board is already won or drawn, they may choose any unfinished board. Win a small board with three in a row, then win the large game by taking three small boards in a row. Mark each finished mini-board in the tracker.',
   },
   {
     id: 'printable-two-player-hangman',

@@ -11,13 +11,13 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 568,
+    "publishedDetailRoutes": 608,
     "publishedCounts": {
       "arcade": 32,
       "experiences": 7,
       "tools": 23,
-      "guides": 21,
-      "printables": 485
+      "guides": 23,
+      "printables": 523
     },
     "publishedArcadeSlugs": [
       "pattern-pairs",
@@ -99,7 +99,9 @@
       "designing-fair-combat-arenas-stealth-and-puzzles",
       "how-to-run-a-playtest-pass-and-polish-checklist",
       "how-to-solve-nonograms-on-paper",
-      "word-search-classroom-and-travel-guide"
+      "word-search-classroom-and-travel-guide",
+      "dots-and-boxes-paper-game-guide",
+      "tic-tac-toe-alignment-games-guide"
     ],
     "publishedPrintableSlugs": [
       "word-ladders-three-letter-four-step-chain",
@@ -586,7 +588,45 @@
       "word-searches-theater-backstage-vocabulary",
       "word-searches-tree-and-leaf-words",
       "word-searches-weather-observation-words",
-      "word-searches-woodland-animal-names"
+      "word-searches-woodland-animal-names",
+      "dots-and-boxes-3x3-box-first-game",
+      "dots-and-boxes-4x4-box-short-game",
+      "dots-and-boxes-5x5-box-standard-game",
+      "dots-and-boxes-long-narrow-corridor-board",
+      "dots-and-boxes-wide-shallow-board",
+      "dots-and-boxes-l-shaped-board",
+      "dots-and-boxes-cross-shaped-board",
+      "dots-and-boxes-ring-shaped-board-with-blocked-center",
+      "dots-and-boxes-two-region-connected-board",
+      "dots-and-boxes-stepped-outline-board",
+      "dots-and-boxes-symmetric-notched-board",
+      "dots-and-boxes-asymmetric-notched-board",
+      "dots-and-boxes-four-corner-extension-board",
+      "dots-and-boxes-two-player-match-of-three-board",
+      "dots-and-boxes-chain-recognition-practice-position",
+      "dots-and-boxes-safe-move-comparison-position",
+      "dots-and-boxes-endgame-chain-practice-position",
+      "dots-and-boxes-partner-explain-your-move-board",
+      "dots-and-boxes-design-a-connected-dot-board",
+      "tic-tac-toe-classic-three-game-match-sheet",
+      "tic-tac-toe-classic-five-game-match-sheet",
+      "tic-tac-toe-classic-nine-game-match-sheet",
+      "tic-tac-toe-find-an-immediate-win",
+      "tic-tac-toe-block-an-immediate-loss",
+      "tic-tac-toe-recognize-a-fork",
+      "tic-tac-toe-defend-against-a-fork",
+      "tic-tac-toe-compare-center-and-corner-openings",
+      "tic-tac-toe-complete-a-draw-position",
+      "tic-tac-toe-explain-a-forced-result",
+      "tic-tac-toe-4x4-connect-three-board",
+      "tic-tac-toe-4x4-connect-four-board",
+      "tic-tac-toe-5x5-connect-four-board",
+      "tic-tac-toe-misere-alignment-board-with-explicit-rules",
+      "tic-tac-toe-ultimate-board-introduction",
+      "tic-tac-toe-ultimate-board-with-routing-reminder",
+      "tic-tac-toe-ultimate-match-record",
+      "tic-tac-toe-cooperative-draw-challenge",
+      "tic-tac-toe-create-an-alignment-variant"
     ],
     "publishedExperienceSlugs": [
       "barn-road-chronicles",
@@ -597,9 +637,9 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 947,
-    "baseLocaleCanonicalSitemapUrls": 919,
-    "canonicalSitemapUrls": 968,
+    "prerenderedPages": 987,
+    "baseLocaleCanonicalSitemapUrls": 959,
+    "canonicalSitemapUrls": 1008,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 289,
     "quietSetupAmazonSearchUrls": 111,
