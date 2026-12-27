@@ -39,6 +39,14 @@ try {
         assert.equal(await page.locator('.printable-topic-groups li a').count(), topicCount, 'the Printables hub links every published topic route');
         assert.equal(await page.locator('.printable-topic-index details, .printable-topic-index button').count(), 0);
         assert.equal(await page.locator('[data-printables-hub] > .printables-featured').count(), 1);
+        assert.equal(await page.locator('[data-printable-kit]').count(), 2, 'the Printables hub renders both curated kits');
+        assert.equal(await page.locator('[data-printable-kit] .printable-kit__links a').count(), 3, 'each kit links its companion guide and collection');
+        await page.emulateMedia({ media: 'print' });
+        for (const selector of ['[data-printables-hub] .catalog-filters', '[data-printables-hub] .printable-featured-strip', '[data-printables-hub] .printables-featured .label-note', '[data-printables-hub] .printable-search-controls', '[data-printables-hub] .printable-topic-groups']) {
+          assert.equal(await page.locator(selector).count(), 1, `${selector} exists on screen`);
+          assert.equal(await page.locator(selector).first().isVisible(), false, `${selector} is hidden in print`);
+        }
+        await page.emulateMedia({ media: 'screen' });
         const link = page.locator('.printable-featured-strip a').last(); await link.focus();
         assert.ok(await link.evaluate(el => getComputedStyle(el).outlineStyle !== 'none'), 'visible keyboard focus');
       }

@@ -40,6 +40,21 @@ const vite = await createServer({
   logLevel: 'error',
 });
 
+/** Registry-derived inventory bullets for public/llms-full.txt. Replaces the hand-typed counts. */
+function registryInventoryLines({ entries, categories, topics, kits, prerenderedRoutes, sitemapUrls, articles, setup }) {
+  const count = (kind) => entries.filter((entry) => entry.kind === kind).length;
+  const total = entries.length;
+  const kitSheets = kits.reduce((sum, kit) => sum + kit.sheets.length, 0);
+  return [
+    `- **${total} published registry details:** ${count('arcade')} Arcade games, ${count('experience')} App Experiences, ${count('tool')} Tools, ${count('guide')} Guides, and ${count('printable')} Printables.`,
+    `- Printables are grouped into ${categories.length} collections and ${topics.length} topics. ${kits.length} curated kits place ${kitSheets} sheet links beside their companion guides or collections.`,
+    `- Each of the **${count('arcade')} Arcade games** has a decorative inline SVG card preview; all **${count('tool')} Tools** have an approved registry-backed icon.`,
+    `- **${prerenderedRoutes} prerender route records** are in the base route inventory.`,
+    `- The sitemap lists **${sitemapUrls} canonical URLs**, including localized URLs for the seven non-English locales.`,
+    `- Articles (${articles} details) and Quiet Setup (${setup} details) are separate editorial catalogs and are not included in the ${total} registry-detail total.`,
+  ].join('\n');
+}
+
 const escapeHtml = (value = '') => value
   .replaceAll('&', '&amp;')
   .replaceAll('"', '&quot;')
@@ -210,6 +225,8 @@ try {
   await writeFile(path.join(dist, 'feeds/catalog.json'), JSON.stringify({ version: 1, title: 'NoCharge catalog', home_page_url: `${ORIGIN}/`, items: catalog }, null, 2) + '\n');
 
   // Generate the public LLM directory from the same published registry as the pages.
+  const kitModule = await vite.ssrLoadModule('/src/content/printableKits.ts');
+  const printableKits = kitModule.getPrintableKits();
   const [{ getPrintableCategories }, { getPublishedPrintableTopics, getPrintableTopicPath }] = await Promise.all([
     vite.ssrLoadModule('/src/content/printableDiscovery.ts'),
     vite.ssrLoadModule('/src/content/printableTopics.ts'),
@@ -231,12 +248,17 @@ try {
     `## Tools\n\n${entryLines('tools')}`,
     `## Guides\n\n${entryLines('guides')}`,
     `## Printables topics\n\n${topicLines}`,
+    `## Printable kits\n\n${printableKits.map((kit) => {
+      const href = new URL(kit.collectionPath ?? (kit.guide ? registry.getContentPath(kit.guide) : `/printables/`), ORIGIN).href;
+      const guide = kit.guide ? ` Companion guide: ${new URL(registry.getContentPath(kit.guide), ORIGIN).href}.` : '';
+      return `- [${cleanLine(kit.title)} kit](${href}): ${kit.sheets.length} printable ${kit.sheets.length === 1 ? 'sheet' : 'sheets'}.${guide}`;
+    }).join('\n')}`,
     '## More\n\n- [Full reference](https://nocharge.net/llms-full.txt): Extended product and platform details.\n- [Printables](https://nocharge.net/printables/): Browse printable activities.\n- [Privacy](https://nocharge.net/privacy/): Local storage, advertising and analytics information.',
   ].join('\n\n') + '\n';
   await writeFile(path.join(dist, 'llms.txt'), llms, 'utf8');
 
   const llmsFullBase = await readFile(path.join(root, 'public/llms-full.txt'), 'utf8');
-  await writeFile(path.join(dist, 'llms-full.txt'), `${llmsFullBase.trimEnd()}\n\n## Published Printables by Category\n\n${printableDirectory}\n`, 'utf8');
+  // Written after the sitemap below, once the canonical URL count is known.
 
   const allSitemapPaths = [...site.indexablePaths];
   for (const loc of ['es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it']) {
@@ -262,6 +284,20 @@ try {
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
   await writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
   console.log(`  generated sitemap.xml (${allSitemapPaths.length} indexable URL${allSitemapPaths.length === 1 ? '' : 's'})`);
+  const articleCount = JSON.parse(await readFile(path.join(root, 'src/content/articlesCatalog.json'), 'utf8')).length;
+  const setupCount = JSON.parse(await readFile(path.join(root, 'src/content/setupCatalog.json'), 'utf8')).length;
+  const inventory = registryInventoryLines({
+    entries,
+    categories: getPrintableCategories(),
+    topics,
+    kits: printableKits,
+    prerenderedRoutes: site.prerenderPages.length,
+    sitemapUrls: allSitemapPaths.length,
+    articles: articleCount,
+    setup: setupCount,
+  });
+  if (!llmsFullBase.includes('{{REGISTRY_INVENTORY}}')) throw new Error('public/llms-full.txt must contain the {{REGISTRY_INVENTORY}} token');
+  await writeFile(path.join(dist, 'llms-full.txt'), `${llmsFullBase.replace('{{REGISTRY_INVENTORY}}', inventory).trimEnd()}\n\n## Published Printables by Category\n\n${printableDirectory}\n`, 'utf8');
 
   // Video sitemap: one <url> for the theater page, one <video:video> per verified
   // short. It is generated from the same hand-checked list as the page, so an

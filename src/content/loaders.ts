@@ -75,7 +75,7 @@ const ROUTE_CATALOGS: Readonly<Record<string, readonly ContentSection[]>> = {
   toolEmbed: ['tools'],
   guidesHub: ['guides'],
   guideDetail: ['guides'],
-  printablesHub: ['printables'],
+  printablesHub: ['printables', 'guides'],
   printablesTopic: ['printables'],
   printablesCategory: ['printables'],
   printablesHoliday: ['printables'],

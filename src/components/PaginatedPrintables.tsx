@@ -4,6 +4,8 @@ import { categoryLabel, categoryMatches, tagLabel, tagMatches, uniqueLabels } fr
 import { DiscoveryTagOptions } from './DiscoveryTagOptions';
 import { PrintableSheetCard } from './PrintableSheetCard';
 import { filterPrintableEntries } from '../content/printableSearch';
+import { getPublishedPrintableTopics } from '../content/printableTopics';
+import { getPrintableKitNamesForSlug } from '../content/printableKits';
 import { useEffect, useId, useRef, useState } from 'react';
 import { ContentCard } from './ContentCard';
 import type { PublishedPrintableItem } from '../content/schemas';
@@ -21,6 +23,7 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
   const isHub = catalogId === 'all-printables';
   const { params, update } = useDirectoryQuery();
   const categories = isHub ? uniqueLabels(entries.map(entry => entry.category), categoryLabel) : [];
+  const topicCount = isHub ? getPublishedPrintableTopics().length : 0;
   const tags = isHub ? uniqueLabels(entries.flatMap(entry => [...entry.tags]), tagLabel) : [];
   const category = isHub ? resolveFacet(params.get('category'), categories, 'category') : 'all';
   const tag = isHub ? resolveFacet(params.get('tag'), tags, 'tag') : 'all';
@@ -62,7 +65,7 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
     container.current?.scrollIntoView({ block: 'start', behavior: 'auto' });
   };
   return <div id={isHub ? "printables-filter-results" : undefined} className="paginated-printables" data-printable-catalog={catalogId} ref={container} tabIndex={-1}>
-    {isHub && <div className="catalog-filters" aria-label="Filter printables">
+    {isHub && <div className="catalog-filters">
       <label><span>Category</span><select aria-label="Filter printables by category" value={category} onChange={event => { setPage(1); update({ category: event.target.value === 'all' ? null : event.target.value }); }}><option value="all">All categories</option>{categories.map(value => <option key={value} value={value}>{value}</option>)}</select></label>
       <label><span>Tag</span><select aria-label="Filter printables by tag" value={tag} onChange={event => { setPage(1); update({ tag: event.target.value === 'all' ? null : event.target.value }); }}><option value="all">All tags</option><DiscoveryTagOptions tags={tags} /></select></label>
     </div>}
@@ -73,12 +76,12 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
         {hasQuery && <button type="button" className="button button--secondary" onClick={() => updateQuery('')}>Clear search</button>}
       </div>
       <p id={`${gridId}-help`}>{searchOnly ? 'Search printable titles, descriptions and tags only—not games or tools.' : 'Search within this printable collection.'} Search runs on this device; no new search-tracking events are sent.</p>
-      <noscript>Search needs JavaScript. Browse the collection links and sheets below instead.</noscript>
+      <noscript>{isHub ? `Search needs JavaScript. This page lists the ${categories.length} collections and ${topicCount} topics; each topic page lists its sheets.` : 'Search needs JavaScript. Browse the collection links and sheets below instead.'}</noscript>
     </div>
     {showResults && <>
     <p className="printable-results-count" role="status">{enhanced ? `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PRINTABLE_PAGE_SIZE, filtered.length)} of ${filtered.length} sheets${hasQuery ? ' matching your search' : ''}` : `${filtered.length} sheets`}</p>
     {filtered.length === 0 && <p>No matching sheets. Try fewer words or clear your search.</p>}
-    <div id={gridId} className="catalog-grid">{visible.map(entry => concise ? <PrintableSheetCard key={entry.id} entry={entry} showPreview /> : <ContentCard key={entry.id} entry={entry} />)}</div>
+    <div id={gridId} className="catalog-grid">{visible.map(entry => concise ? <PrintableSheetCard key={entry.id} entry={entry} showPreview /> : <ContentCard key={entry.id} entry={entry} kitNames={entry.section === 'printables' ? getPrintableKitNamesForSlug(entry.slug) : []} />)}</div>
     {enhanced && totalPages > 1 && <nav className="printable-pagination" aria-label="Printable result pages" aria-controls={gridId}>
       <button type="button" className="button button--secondary" disabled={currentPage === 1} onClick={() => go(currentPage - 1)}>← Previous</button>
       {Array.from({ length: totalPages }, (_, i) => i + 1).map(number => (

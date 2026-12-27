@@ -19,8 +19,8 @@ import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
 import { toolHubFaq } from './content/toolDiscovery';
 import { getPrintableCategories, getPrintableCategoryPath } from './content/printableDiscovery';
+import { getPrintableKits } from './content/printableKits';
 import { getHolidayCollectionEntries, HOLIDAY_COLLECTION_PATH } from './content/holidayCollection';
-import { foldAsciiCase } from './lib/localePinning';
 import { SITE_URL } from './siteUrl';
 import { localizedPageSEO } from './seo/localizedPageSEO';
 import { theaterFaq, theaterSeries } from './content/coosJointTheater';
@@ -77,6 +77,12 @@ function experienceApplicationCategory(entry: Extract<PublishedCatalogEntry, { k
   return entry.slug === 'profivue' ? 'FinanceApplication' : 'UtilitiesApplication';
 }
 
+/** Hub copy from live registry counts, shared by the meta description and the directory JSON-LD. */
+function printablesHubDescription(sheetCount: number): string {
+  const section = CONTENT_SECTIONS.find((candidate) => candidate.id === 'printables');
+  return `${section?.description ?? ''} Browse ${sheetCount} printable ${sheetCount === 1 ? 'sheet' : 'sheets'} in ${getPrintableCategories().length} collections and ${getPublishedPrintableTopics().length} topics.`.trim();
+}
+
 function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Record<string, unknown> {
   const canonical = new URL(section.path, SITE_URL).toString();
   const base = {
@@ -121,6 +127,39 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
       }),
     },
   };
+  if (section.id === 'printables') {
+    const { '@context': _printablesContext, ...printablesCollection } = directory;
+    printablesCollection.description = printablesHubDescription(entries.length);
+    const breadcrumb = breadcrumbListSchema([{ label: 'Printables', href: section.path }], { includeHome: true, canonical, siteUrl: SITE_URL });
+    const kitNodes = getPrintableKits().map((kit) => ({
+      '@type': 'CollectionPage',
+      '@id': `${canonical}#kit-${kit.id}`,
+      url: `${canonical}#kit-${kit.id}`,
+      name: `${kit.title} printable kit`,
+      description: kit.summary,
+      inLanguage: 'en',
+      isPartOf: { '@id': `${canonical}#directory` },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: kit.sheets.length,
+        itemListOrder: 'https://schema.org/ItemListUnordered',
+        itemListElement: kit.sheets.map((sheet, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          url: new URL(getContentPath(sheet), SITE_URL).toString(),
+          name: sheet.title,
+        })),
+      },
+    }));
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        printablesCollection,
+        ...(breadcrumb ? [{ ...breadcrumb, '@id': `${canonical}#breadcrumb` }] : []),
+        ...kitNodes,
+      ],
+    };
+  }
   if (section.id !== 'tools') return directory;
   const { '@context': _context, ...collection } = directory;
   return { '@context': 'https://schema.org', '@graph': [collection, {
@@ -133,7 +172,9 @@ const sectionPages = CONTENT_SECTIONS.map((section) => {
   const count = getPublishedBySection(section.id).length;
   const description = section.id === 'experiences'
     ? 'Play Barn Road Chronicles: Act 1 locally, explore Coo\'s Joint: Coffee Idle and The 2-Second Witness, and review ProfiVue and RideSide utilities from ITTYBITTYBITES.'
-    : `${section.description} Browse ${count} published ${count === 1 ? 'entry' : 'entries'} in the ${section.title} directory.`;
+    : section.id === 'printables'
+      ? printablesHubDescription(count)
+      : `${section.description} Browse ${count} published ${count === 1 ? 'entry' : 'entries'} in the ${section.title} directory.`;
   return {
     path: section.path,
     title: section.title,
@@ -729,7 +770,7 @@ export const printableCategoryPages: PrerenderPage[] = getPrintableCategories().
   const path = category.path;
   const canonical = new URL(path, SITE_URL).toString();
   const title = `${category.name} printables | NoCharge`;
-  const description = `Browse ${category.entries.length} browser-ready printable ${category.entries.length === 1 ? 'sheet' : 'sheets'} in ${foldAsciiCase(category.name)}. Choose US Letter or A4, then print or save a clean PDF from your browser.`;
+  const description = `Browse ${category.entries.length} browser-ready printable ${category.entries.length === 1 ? 'sheet' : 'sheets'} in ${category.name}. Choose US Letter or A4, then print or save a clean PDF from your browser.`;
   return {
     path,
     title,

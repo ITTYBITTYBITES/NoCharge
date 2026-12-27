@@ -972,7 +972,12 @@ try {
     const section = registry.CONTENT_SECTIONS.find((candidate) => candidate.id === sectionId);
     const directoryData = section && structuredDataByPath.get(section.path);
     const entries = registry.getPublishedBySection(sectionId);
-    const collection = sectionId === 'tools' ? graphNodes(directoryData, 'CollectionPage')[0] : directoryData;
+    // Tools and printables publish a @graph; the directory node is the one whose @id ends in #directory.
+    const collection = sectionId === 'tools'
+      ? graphNodes(directoryData, 'CollectionPage')[0]
+      : sectionId === 'printables'
+        ? graphNodes(directoryData, 'CollectionPage').find((node) => String(node['@id']).endsWith('#directory'))
+        : directoryData;
     const itemList = collection?.mainEntity;
     assert.ok(collection && itemList, `${sectionId} directory has registry-derived collection JSON-LD`);
     assert.equal(collection['@type'], 'CollectionPage', `${sectionId} directory retains CollectionPage semantics`);
@@ -1011,6 +1016,45 @@ try {
   assert.ok(printablesHubHtml.includes('Choose, adjust, print.'), 'the printables hub explains the browser-only print workflow');
   assert.ok(printablesHubHtml.includes('US Letter or A4'), 'the printables hub visibly documents both paper sizes');
   assert.ok(printablesHubHtml.includes('data-ad-slot="printables-hub-footer"'), 'the printables hub has its approved footer placement');
+  const printableKits = await vite.ssrLoadModule('/src/content/printableKits.ts');
+  const printableGuideLinks = await vite.ssrLoadModule('/src/content/printableGuideLinks.ts');
+  assert.deepEqual(printableKits.getPrintableKitIssues(), [], 'every printable kit sheet and companion guide resolves in the published registry');
+  assert.equal(printablesHubHtml.includes('id="printable-kits"'), true, 'the printables hub renders its kit section');
+  assert.equal((printablesHubHtml.match(/data-printable-kit=/gu) ?? []).length, printableKits.PRINTABLE_KIT_DEFINITIONS.length, 'every kit definition renders on the printables hub');
+  assert.equal(printablesHubHtml.includes('catalog-grid'), false, 'the printables hub keeps its sheet grid off the server-rendered page');
+  const hubGuides = printableGuideLinks.getPrintableRelatedGuides();
+  assert.ok(hubGuides.length > 0 && hubGuides.every((guide) => guide.kind === 'guide'), 'printable guides are derived from published guides only');
+  const hubGuideCount = Math.min(3, hubGuides.length);
+  assert.ok(printablesHubHtml.replace(/<!-- -->/gu, '').includes(`Showing ${hubGuideCount} of ${hubGuides.length} printable guides.`), 'the printables hub states how many of its printable guides it shows');
+  const hubStructured = structuredDataByPath.get('/printables/');
+  const hubBreadcrumb = graphNodes(hubStructured, 'BreadcrumbList')[0];
+  assert.ok(hubBreadcrumb, 'the printables hub has BreadcrumbList structured data');
+  assert.equal(hubBreadcrumb.itemListElement.at(-1).name, 'Printables', 'the hub breadcrumb ends at Printables');
+  assert.equal(hubBreadcrumb.itemListElement.at(-1).item, 'https://nocharge.net/printables/', 'the hub breadcrumb targets the canonical hub');
+  const hubCollection = graphNodes(hubStructured, 'CollectionPage').find((node) => node['@id'] === 'https://nocharge.net/printables/#directory');
+  assert.ok(hubCollection, 'the printables hub keeps its #directory CollectionPage');
+  const printableTopicsModule = await vite.ssrLoadModule('/src/content/printableTopics.ts');
+  assert.ok(hubCollection.description.includes(`${printableCategories.length} collections and ${printableTopicsModule.getPublishedPrintableTopics().length} topics`), 'the hub description uses the live collection and topic counts');
+  for (const kit of printableKits.getPrintableKits()) {
+    const kitNode = graphNodes(hubStructured, 'CollectionPage').find((node) => node['@id'] === `https://nocharge.net/printables/#kit-${kit.id}`);
+    assert.ok(kitNode, `${kit.title} kit has a CollectionPage node`);
+    assert.equal(kitNode.isPartOf['@id'], 'https://nocharge.net/printables/#directory', `${kit.title} kit belongs to the printables directory`);
+    assert.equal(kitNode.mainEntity.numberOfItems, kit.sheets.length, `${kit.title} kit ItemList count matches its sheets`);
+  }
+  for (const category of printableCategories) {
+    assert.ok(site.getPageSEO(category.path).description.includes(`in ${category.name}.`), `${category.name} description uses its display name`);
+  }
+  const generatedLlmsFull = await readFile(path.join(dist, 'llms-full.txt'), 'utf8');
+  const sourceLlmsFull = await readFile(path.join(root, 'public', 'llms-full.txt'), 'utf8');
+  const generatedLlms = await readFile(path.join(dist, 'llms.txt'), 'utf8');
+  const publishedRegistry = registry.getPublishedEntries(registry.contentRegistry);
+  const kindCount = (kind) => publishedRegistry.filter((entry) => entry.kind === kind).length;
+  assert.equal(generatedLlmsFull.includes('{{REGISTRY_INVENTORY}}'), false, 'the generated llms-full.txt has no unexpanded inventory token');
+  assert.equal(sourceLlmsFull.includes('528'), false, 'public llms-full.txt keeps no hand-typed registry totals');
+  assert.ok(generatedLlmsFull.includes(`- **${publishedRegistry.length} published registry details:** ${kindCount('arcade')} Arcade games, ${kindCount('experience')} App Experiences, ${kindCount('tool')} Tools, ${kindCount('guide')} Guides, and ${kindCount('printable')} Printables.`), 'llms-full.txt registry totals match the published registry');
+  assert.ok(generatedLlmsFull.includes(`The sitemap lists **${sitemapPaths.length} canonical URLs**`), 'llms-full.txt sitemap count matches the generated sitemap');
+  assert.ok(generatedLlms.includes('## Printable kits\n'), 'llms.txt lists the printable kits section');
+  for (const kit of printableKits.getPrintableKits()) assert.ok(generatedLlms.includes(`[${kit.title} kit]`), `llms.txt lists the ${kit.title} kit`);
   for (const category of printableCategories) {
     const categoryHtml = htmlEntities(prerenderedHtml.get(category.path));
     assert.ok(categoryHtml, `printable category is prerendered: ${category.path}`);

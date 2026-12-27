@@ -901,3 +901,25 @@
 .level-design-guides { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid #d3d8d2; border-radius: 6px; background: #fbfcfa; color: #161a17; }
 @media (max-width: 640px) { .level-design-phases { grid-template-columns: minmax(0, 1fr); } }
 @media print { .level-design-hub-intro { display: none !important; } }
+
+/* Printables hub kits: curated sets of existing sheets with companion guides. */
+.printable-kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.printable-kit { min-width: 0; padding: 20px; border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); }
+.printable-kit h3 { margin: 8px 0 0; font-size: 20px; }
+.printable-kit ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.printable-kit li + li { border-top: 1px solid var(--border-soft); }
+.printable-kit li a { display: flex; align-items: center; min-height: 44px; padding-block: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.printable-kit__links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 0; }
+.printable-kit__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.printable-kit-badge { display: inline-flex; align-items: center; width: fit-content; margin: 0; padding: 2px 10px; border: 1px solid var(--border-medium); border-radius: 99px; background: var(--surface-muted); color: var(--ink); font-size: 12px; font-weight: 750; letter-spacing: .02em; }
+.printable-kit-badge--sheet { margin-bottom: 6px; }
+@media (max-width: 680px) {
+  .printable-kit-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Printables hub print scope: filters, featured strip and its helper note stay on screen only. */
+@media print {
+  [data-printables-hub] .catalog-filters,
+  [data-printables-hub] .printables-featured .label-note,
+  [data-printables-hub] .printable-featured-strip { display: none !important; }
+}
