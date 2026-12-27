@@ -20,7 +20,7 @@
 - [Arcade](https://nocharge.net/arcade/): Browser puzzle, word, board, and memory games playable locally.
 - [Tools](https://nocharge.net/tools/): Local-first browser utilities.
 - [Guides](https://nocharge.net/guides/): Original guides on local-first browser workflows, accessible interface contrast, and printing or solving paper activities.
-- [Printables](https://nocharge.net/printables/): Browser-composed US Letter/A4 sheets across six categories: number and logic puzzles, word ciphers, pixel coloring, maze and level design, two-player board games, multiplayer scorecards, practice, and reading logs. Hidden answer keys stay out of print unless requested and then begin on a separate page; the sheets link to related Arcade games, Tools, and Guides.
+- [Printables](https://nocharge.net/printables/): Browser-composed US Letter/A4 sheets across six collections: Learning & Practice, Puzzles & Logic, Planning & Logs, Art & Design, Tabletop & Game Night, and Words & Language. Hidden answer keys stay out of print unless requested and then begin on a separate page; the sheets link to related Arcade games, Tools, and Guides.
 - [Print browser worksheets on US Letter or A4](https://nocharge.net/guides/printing-browser-sheets-on-letter-and-a4/): Page-size selection, print-preview checks, and readable margins.
 - [A calm way to solve paper puzzles without a screen](https://nocharge.net/guides/paper-puzzles-without-a-screen/): Flexible pencil strategies for logic puzzles, word searches, practice sheets, and logs.
 - [Mazes for a quiet evening](https://nocharge.net/guides/mazes-for-a-quiet-evening/): Route choice, pacing, dead-end marks, and when to open the answer key.

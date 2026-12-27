@@ -8,7 +8,7 @@ try {
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   assert.match(text, /^# NoCharge\n\n> .+/u);
   assert.equal((text.match(/^# /gmu) || []).length, 1);
-  for (const section of ['Arcade', 'App Experiences', 'Tools', 'Guides', 'Printables topics']) assert.ok(text.includes(`## ${section}\n`));
+  for (const section of ['Arcade', 'App Experiences', 'Tools', 'Guides', 'Printables topics', 'Printable kits']) assert.ok(text.includes(`## ${section}\n`));
   const links = [...text.matchAll(/\]\(([^)]+)\)/gu)].map(match => match[1]);
   assert.ok(links.length > 100);
   for (const link of links) {

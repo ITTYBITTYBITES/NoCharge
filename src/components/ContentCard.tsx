@@ -8,7 +8,7 @@ import { ArcadeGamePreview } from './ArcadeGamePreview';
 import { getContentPath, getSectionDefinition } from '../content/sections';
 import type { ContentCardEntry } from '../content/schemas';
 
-export function ContentCard({ entry, compact = false, actionLabel, tagLimit = compact ? 2 : 3 }: { entry: ContentCardEntry; compact?: boolean; actionLabel?: string; tagLimit?: number }) {
+export function ContentCard({ entry, compact = false, actionLabel, tagLimit = compact ? 2 : 3, kitNames = [] }: { entry: ContentCardEntry; compact?: boolean; actionLabel?: string; tagLimit?: number; /** Printable kit titles this sheet belongs to; rendered as a Kit label. */ kitNames?: readonly string[] }) {
   const section = getSectionDefinition(entry.section);
   return (
     <article
@@ -26,6 +26,7 @@ export function ContentCard({ entry, compact = false, actionLabel, tagLimit = co
         {entry.kind === 'experience' && entry.featured && <span className="catalog-card__featured">Featured</span>}
         {entry.kind === 'arcade' && <><span aria-hidden="true">·</span><span>{arcadePlayMode(entry)}</span></>}
       </div>
+      {kitNames.length > 0 && <p className="printable-kit-badge printable-kit-badge--sheet">Kit: {kitNames.join(' · ')}</p>}
       <h3><Link className="catalog-card__title-link" to={getContentPath(entry)}>
         {entry.assetIconId && <AdaptiveIcon iconId={entry.assetIconId} size={32} className="catalog-card__icon" />}
         <span>{entry.title}</span>

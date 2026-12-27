@@ -1,0 +1,93 @@
+import { getSectionEntries } from './catalogCache';
+import { HOLIDAY_COLLECTION_PATH, HOLIDAY_COLLECTION_SLUGS } from './holidayCollection';
+import type { PublishedCatalogEntry, PublishedPrintableItem } from './schemas';
+
+/**
+ * Curated kits are slug lists over sheets and guides that already exist, in the
+ * same spirit as the winter collection: nothing here mints a printable, asset or
+ * guide. `getPrintableKitIssues()` reports every slug that no longer resolves, and
+ * the content registry test fails on any issue, so a renamed or unpublished sheet
+ * cannot silently shrink a kit.
+ */
+export interface PrintableKitDefinition {
+  readonly id: string;
+  readonly title: string;
+  readonly summary: string;
+  /** Companion guide slug (published guides section). */
+  readonly guideSlug: string;
+  readonly sheetSlugs: readonly string[];
+  /** Optional full-collection page that lists every sheet in the kit. */
+  readonly collectionPath?: string;
+}
+
+export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
+  {
+    id: 'game-night',
+    title: 'Game Night',
+    summary: 'Scorecards, brackets, a round-robin schedule and a match record for a table of players. Follow the companion guide to print, set up, play and score.',
+    guideSlug: 'game-night-kit',
+    sheetSlugs: [
+      'game-night-scorecard',
+      'tournament-brackets-four-player-single-elimination',
+      'tournament-brackets-eight-player-single-elimination',
+      'round-robin-schedules-four-participant-single-round-robin',
+      'best-of-five-match-sheet',
+      'game-night-tie-break-record',
+    ],
+  },
+  {
+    id: 'winter',
+    title: 'Winter & holiday',
+    summary: 'Mazes, mini sudoku, writing prompts, journal pages and one scorecard for slow December evenings. The companion guide explains how to choose and print them.',
+    guideSlug: 'winter-holiday-printable-activities',
+    sheetSlugs: HOLIDAY_COLLECTION_SLUGS,
+    collectionPath: HOLIDAY_COLLECTION_PATH,
+  },
+];
+
+/** How many sheets a kit card lists inline before pointing at the full collection. */
+export const PRINTABLE_KIT_INLINE_LIMIT = 6;
+
+export interface PrintableKit extends PrintableKitDefinition {
+  readonly sheets: readonly PublishedPrintableItem[];
+  readonly guide: PublishedCatalogEntry | undefined;
+}
+
+function printableEntries(): readonly PublishedPrintableItem[] {
+  return getSectionEntries('printables').filter((entry): entry is PublishedPrintableItem => entry.kind === 'printable');
+}
+
+/** Sheet lookup works with printables alone, so sheet cards on any printable route can read it. */
+export function getPrintableKitNamesForSlug(slug: string): readonly string[] {
+  return PRINTABLE_KIT_DEFINITIONS
+    .filter(kit => kit.sheetSlugs.includes(slug))
+    .map(kit => kit.title);
+}
+
+/** Hub-only resolver: it also reads the guides section, which the hub route warms. */
+export function getPrintableKits(): readonly PrintableKit[] {
+  const sheetBySlug = new Map(printableEntries().map(entry => [entry.slug, entry]));
+  const guideBySlug = new Map(getSectionEntries('guides').map(entry => [entry.slug, entry]));
+  return PRINTABLE_KIT_DEFINITIONS.map(kit => ({
+    ...kit,
+    sheets: kit.sheetSlugs.map(slug => sheetBySlug.get(slug)).filter((entry): entry is PublishedPrintableItem => Boolean(entry)),
+    guide: guideBySlug.get(kit.guideSlug),
+  }));
+}
+
+/** Returns human-readable problems; an empty array means every kit resolves. */
+export function getPrintableKitIssues(): string[] {
+  const issues: string[] = [];
+  const sheets = new Set(printableEntries().map(entry => entry.slug));
+  const guides = new Set(getSectionEntries('guides').map(entry => entry.slug));
+  const kitIds = new Set<string>();
+  for (const kit of PRINTABLE_KIT_DEFINITIONS) {
+    if (kitIds.has(kit.id)) issues.push(`kit id ${kit.id} is duplicated`);
+    kitIds.add(kit.id);
+    if (new Set(kit.sheetSlugs).size !== kit.sheetSlugs.length) issues.push(`kit ${kit.id} repeats a sheet slug`);
+    if (!kit.sheetSlugs.length) issues.push(`kit ${kit.id} has no sheets`);
+    for (const slug of kit.sheetSlugs) if (!sheets.has(slug)) issues.push(`kit ${kit.id} sheet ${slug} is not a published printable`);
+    if (!guides.has(kit.guideSlug)) issues.push(`kit ${kit.id} guide ${kit.guideSlug} is not a published guide`);
+  }
+  return issues;
+}

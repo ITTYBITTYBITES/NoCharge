@@ -2,13 +2,9 @@
 
 > Canonical site: `https://nocharge.net/`. Publisher for Experience apps and games: `ITTYBITTYBITES`. Published Experience detail pages use `https://nocharge.net/experiences/{slug}/` as their canonical routes. Repository records do not verify current DNS or separately managed edge behavior for legacy subdomains.
 
-## Current site inventory (2026-12-19)
+## Current site inventory
 
-- **528 published registry details:** 32 Arcade games, 7 App Experiences, 23 Tools, 19 Guides, and 447 Printables.
-- Each of the **32 Arcade games** has a decorative inline SVG card preview; all **23 Tools** have an approved registry-backed icon.
-- **907 prerendered pages** are in the current base route inventory.
-- The sitemap lists **858 canonical URLs:** 809 base URLs plus 49 localized URLs (seven paths in each of seven non-English locales).
-- Articles (48 details) and Quiet Setup (210 details) are separate editorial catalogs and are not included in the 458 registry-detail total.
+{{REGISTRY_INVENTORY}}
 - Shared interface chrome supports English, Spanish, Simplified Chinese, Korean, Brazilian Portuguese, Hindi, Russian, and Italian. Most page-body content remains English.
 
 ## 1. Coo's Joint: Coffee Idle (`https://nocharge.net/experiences/coosjoint/`)

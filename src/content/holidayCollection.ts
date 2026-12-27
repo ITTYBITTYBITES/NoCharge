@@ -10,7 +10,7 @@ import type { PublishedPrintableItem } from './schemas';
 export const HOLIDAY_COLLECTION_PATH = '/printables/holiday/';
 
 /** Slow-evening sheets: mazes, sudokus, writing prompts, journals, one scorecard. */
-const HOLIDAY_COLLECTION_SLUGS = [
+export const HOLIDAY_COLLECTION_SLUGS = [
   'mazes-circular-ring-route',
   'mazes-spiral-branch-route',
   'mazes-rectangular-garden-route',
