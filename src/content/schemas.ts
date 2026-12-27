@@ -360,6 +360,23 @@ export type PrintableDifficulty = 'starter' | 'steady' | 'considered';
 export const PRINTABLE_DIFFICULTIES: readonly PrintableDifficulty[] = ['starter', 'steady', 'considered'];
 
 /** A published, local HTML/SVG sheet with no server-side generation or storage. */
+/** Authored blocks for the Game Level Design worksheet family (rendered by LevelDesignWorksheet). */
+export type LevelDesignPhase = 'Concept' | 'Blockout' | 'Encounter and puzzle' | 'Polish and playtest';
+export type LevelDesignGridStyle = 'square' | 'dot' | 'isometric' | 'graph';
+export type LevelDesignBlock =
+  | { kind: 'grid'; title: string; hint: string; style: LevelDesignGridStyle; cols: number; rows: number; legend?: readonly { symbol: string; label: string }[] }
+  | { kind: 'table'; title: string; hint: string; columns: readonly string[]; rows: readonly string[] }
+  | { kind: 'checklist'; title: string; hint: string; items: readonly string[]; columns: 1 | 2 }
+  | { kind: 'curve'; title: string; hint: string; xLabel: string; yLabel: string; beats: readonly string[] }
+  | { kind: 'frames'; title: string; hint: string; captions: readonly string[] }
+  | { kind: 'nodes'; title: string; hint: string; labels: readonly string[] }
+  | { kind: 'ruler'; title: string; hint: string; units: string; ticks: number };
+export interface LevelDesignSpec {
+  phase: LevelDesignPhase;
+  blocks: readonly LevelDesignBlock[];
+  tips: readonly string[];
+}
+
 export interface PrintableItem extends CatalogEntryBase<'printables', 'printable'> {
   /** Stable primary topic ID, independent of collection labels and canonical URLs. */
   leafId?: string;
@@ -381,6 +398,8 @@ export interface PrintableItem extends CatalogEntryBase<'printables', 'printable
     responseLines?: number;
     grid?: readonly (readonly string[])[];
     answers?: readonly string[];
+    /** Structured design worksheet; overrides the generic grid/prompt rendering when present. */
+    levelDesign?: LevelDesignSpec;
   };
   sheetType: PrintableSheetType;
   paperSizes: readonly PrintablePaperSize[];

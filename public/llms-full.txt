@@ -4,9 +4,9 @@
 
 ## Current site inventory (2026-12-19)
 
-- **458 published registry details:** 32 Arcade games, 7 App Experiences, 23 Tools, 15 Guides, and 381 Printables.
+- **528 published registry details:** 32 Arcade games, 7 App Experiences, 23 Tools, 19 Guides, and 447 Printables.
 - Each of the **32 Arcade games** has a decorative inline SVG card preview; all **23 Tools** have an approved registry-backed icon.
-- **835 prerendered pages** are in the current base route inventory.
+- **907 prerendered pages** are in the current base route inventory.
 - The sitemap lists **858 canonical URLs:** 809 base URLs plus 49 localized URLs (seven paths in each of seven non-English locales).
 - Articles (48 details) and Quiet Setup (210 details) are separate editorial catalogs and are not included in the 458 registry-detail total.
 - Shared interface chrome supports English, Spanish, Simplified Chinese, Korean, Brazilian Portuguese, Hindi, Russian, and Italian. Most page-body content remains English.
@@ -93,7 +93,25 @@
 - **Space Word Search** (`https://nocharge.net/printables/space-word-search/`): large-print letter grid with four horizontal, vertical, or diagonal words, local checkboxes, and an optional coordinate key; cross-links to browser Word Search and Word Scoring.
 - **Small Clues Caesar Cipher** (`https://nocharge.net/printables/caesar-cipher-cryptogram/`): beginner three-letter shift cryptogram with a pencil mapping strip and a hidden answer page; cross-links to Word Loom and Word Counter.
 - **Pixel Sail Color by Number** (`https://nocharge.net/printables/pixel-sail-color-by-number/`): low-ink 8×8 numbered art grid with a four-color legend and optional completed color key; cross-links to Tile Garden and Zoom Visualizer.
-- **Grid Game Level Designer** (`https://nocharge.net/printables/game-level-design-grid/`): blank 10×10 map-planning grid with start, goal, obstacle, and collectible symbols; cross-links to Beacon Lattice and Zoom Visualizer.
+- **Grid Game Level Designer** (`https://nocharge.net/printables/game-level-design-grid/`): structured 12×12 graph level grid with start, goal, wall, item, and route symbols, a route-check table, and a checklist; part of the Game Level Design set.
+- **Beat Chart & Pacing Curve** (`https://nocharge.net/printables/beat-chart-pacing-curve/`): eight-beat tension curve with a beat table and pacing checks; cross-links to its companion guide and phase neighbours.
+- **One-Page Level Design Document** (`https://nocharge.net/printables/level-design-document-one-page/`): one-page design fields for the player verb, twist, goal, and landmarks; cross-links to its companion guide and phase neighbours.
+- **Blockout & Greybox Checklist** (`https://nocharge.net/printables/blockout-greybox-checklist/`): scale ruler, room-block table, and twelve greybox checks; cross-links to its companion guide and phase neighbours.
+- **Top-Down Graph Sketch Sheet** (`https://nocharge.net/printables/top-down-graph-sketch-sheet/`): 14×14 top-down graph with start, goal, wall, hazard, door, and reward symbols; cross-links to its companion guide and phase neighbours.
+- **Isometric Room & Elevation Grid** (`https://nocharge.net/printables/isometric-room-elevation-grid/`): isometric floor grid with height levels, a height table, and elevation frames; cross-links to its companion guide and phase neighbours.
+- **Encounter & Combat Arena Planner** (`https://nocharge.net/printables/encounter-combat-arena-planner/`): 12×12 arena grid with spawns, cover, chokepoints, and a wave telegraph table; cross-links to its companion guide and phase neighbours.
+- **Sightline, Framing & Landmark Sheet** (`https://nocharge.net/printables/sightline-framing-landmark-sheet/`): six camera frames and a sightline table; cross-links to its companion guide and phase neighbours.
+- **Spatial Flow & Loop Diagram** (`https://nocharge.net/printables/spatial-flow-loop-diagram/`): eight room nodes and a link table for open, locked, and one-way connections; cross-links to its companion guide and phase neighbours.
+- **Lock & Key Progression Matrix** (`https://nocharge.net/printables/lock-key-progression-matrix/`): lock, key, and progression-stage tables with ordering checks; cross-links to its companion guide and phase neighbours.
+- **Environmental Storytelling Board** (`https://nocharge.net/printables/environmental-storytelling-board/`): four environmental clues with an implication and conclusion table; cross-links to its companion guide and phase neighbours.
+- **Risk-Reward & Loot Placement Sheet** (`https://nocharge.net/printables/risk-reward-loot-placement-sheet/`): 10×10 placement grid and reward table pairing value with risk; cross-links to its companion guide and phase neighbours.
+- **Player Metrics & Jump Reach Reference** (`https://nocharge.net/printables/player-metrics-jump-reach-reference/`): player movement values, a reach ruler, and a test results table; cross-links to its companion guide and phase neighbours.
+- **Puzzle Dependency Chart** (`https://nocharge.net/printables/puzzle-dependency-chart/`): puzzle nodes and a table of inputs, outputs, skips, and hint locations; cross-links to its companion guide and phase neighbours.
+- **Stealth Patrol & Vision Cone Planner** (`https://nocharge.net/printables/stealth-patrol-vision-cone-planner/`): 14×10 graph for patrol loops, vision cones, hidden spots, and noise traps; cross-links to its companion guide and phase neighbours.
+- **Lighting, Mood & Color Script Strip** (`https://nocharge.net/printables/lighting-mood-color-script-strip/`): six-frame lighting script with a grayscale readability check; cross-links to its companion guide and phase neighbours.
+- **Audio Zones & Ambience Cue Sheet** (`https://nocharge.net/printables/audio-zones-ambience-cue-sheet/`): 10×8 zone grid and cue table for ambience, music, and one-shot sounds; cross-links to its companion guide and phase neighbours.
+- **Playtest Heat-Map & Friction Log** (`https://nocharge.net/printables/playtest-heat-map-friction-log/`): 12×12 heat-map grid and friction log with one fix per problem; cross-links to its companion guide and phase neighbours.
+- **Polish Pass & QA Sign-Off Sheet** (`https://nocharge.net/printables/polish-pass-qa-sign-off-sheet/`): polish checklist, owner table, and sign-off block; cross-links to its companion guide and phase neighbours.
 - **Dots & Boxes Pass-and-Play** (`https://nocharge.net/printables/dots-and-boxes-pass-and-play/`): two-player 5×5 box board with score lines; cross-links to browser Dots & Boxes and Tournament Bracket.
 - **Fleet Grid Battleship** (`https://nocharge.net/printables/fleet-grid-battleship/`): two-player 8×8 Battleship-style sheet with separate fleet and shot grids; print one copy per player and keep fleets secret.
 - **Ultimate Tic-Tac-Toe Board** (`https://nocharge.net/printables/ultimate-tic-tac-toe-board/`): nine linked mini-boards and a macro status tracker; cross-links to browser Tic-Tac-Toe and Tournament Bracket.
@@ -106,6 +124,10 @@
 ## Supporting Printable Guides
 
 - [Print browser worksheets on US Letter or A4](https://nocharge.net/guides/printing-browser-sheets-on-letter-and-a4/): choosing paper size, checking print preview, and preserving readable margins.
+- [How to Plan a Game Level on Paper Before Opening Your Engine](https://nocharge.net/guides/how-to-plan-a-game-level-on-paper/): paper-first workflow from the one-page design document through top-down, isometric, and measured movement planning.
+- [Pacing a Level with a Beat Chart and Tension Curve](https://nocharge.net/guides/pacing-a-level-with-a-beat-chart/): splitting a level into beats, drawing a tension curve, and using loops and sightlines.
+- [Designing Fair Combat Arenas, Stealth Patrols, and Puzzles](https://nocharge.net/guides/designing-fair-combat-arenas-stealth-and-puzzles/): readable arenas, patrol loops, lock-and-key chains, puzzle dependencies, and reward placement.
+- [How to Run a Playtest Pass and Polish Checklist](https://nocharge.net/guides/how-to-run-a-playtest-pass-and-polish-checklist/): greybox checks, silent playtest sessions, friction logging, polish, and QA sign-off.
 - [A calm way to solve paper puzzles without a screen](https://nocharge.net/guides/paper-puzzles-without-a-screen/): pencil strategies for Sudoku, nonograms, word searches, practice pages, and a flexible reading log.
 - [Mazes for a quiet evening](https://nocharge.net/guides/mazes-for-a-quiet-evening/): route choice, pacing, dead-end marks, and when to open the answer key.
 - [4×4 mini Sudoku with kids or a classroom](https://nocharge.net/guides/mini-4x4-sudoku-with-kids-and-classrooms/): running a set, starting clues, erasable pencil notes, and answer-key checks.

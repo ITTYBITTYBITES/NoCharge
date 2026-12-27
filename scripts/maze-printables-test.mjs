@@ -121,8 +121,9 @@ try {
   assert.deepEqual(p03.activities.slice(1).map(activity => activity.id), batch.map(record => record.slotId));
   assert.ok(p03.activities.slice(1).every(activity => activity.status === 'implemented'), 'every new P03 slot is marked implemented only after its path check');
   // The T08/T10 dice and game-design batch moved twelve more briefs to implemented.
-  assert.equal(plan.implementedNewActivities, 366);
-  assert.equal(plan.remainingNewActivities, 782);
+  // The Game Level Design hub (A10) then implemented eighteen more briefs; Creature Sprite Workshop and Bridge Route Blueprint moved to A05 and A09.
+  assert.equal(plan.implementedNewActivities, 384);
+  assert.equal(plan.remainingNewActivities, 764);
 
   const p03Topic = getPublishedPrintableTopics().find(topic => topic.id === 'P03');
   assert.ok(p03Topic, 'the P03 topic is present in the published topic browser');

@@ -17,6 +17,8 @@ import { gardenPathMazeRows as mazeRows, gardenPathMazeSolutionPath as mazeSolut
 import { foldAsciiCase } from '../lib/localePinning';
 import { printableDifficultyLabel, readSudokuDifficulty } from '../lib/printableDifficulty';
 import type { PrintableItem, PrintablePaperSize, PublishedPrintableItem } from '../content/schemas';
+import { LevelDesignWorksheet } from './LevelDesignWorksheet';
+import { LevelDesignSheetLinks } from '../components/LevelDesignSheetLinks';
 
 const nonogramRows = ['01010', '01110', '11111', '01110', '00100'] as const;
 const wordSearchRows = [
@@ -521,6 +523,9 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   foundWords: ReadonlySet<string>;
   onWordFoundChange: (word: string, checked: boolean) => void;
 }) {
+  if (entry.sheetData?.levelDesign) {
+    return <LevelDesignWorksheet spec={entry.sheetData.levelDesign} prompts={entry.sheetData.prompts} title={entry.title} />;
+  }
   if (entry.sheetData) {
     const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, logicGroups, activity, layout, difficulty, responseLines = 1 } = entry.sheetData;
     const difficultyReading = difficulty ? readSudokuDifficulty(grid) : null;
@@ -704,6 +709,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
       <AdSlot slotId="printables-detail-below-sheet" />
 
       <div className="printable-page__after" data-print-controls>
+        <LevelDesignSheetLinks slug={entry.slug} />
         <p className="printable-page__note">These sheets are built from local HTML and vector artwork. The selected paper size, checked words, and answer-key preference stay in this page; writing on a printed copy never travels back to NoCharge.</p>
         <section className="printable-page__related" aria-labelledby="printable-related-title">
           <SectionHeading id="printable-related-title" eyebrow="Keep exploring" title="Related printables, games, tools, and guides." />

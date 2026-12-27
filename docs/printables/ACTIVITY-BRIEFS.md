@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 366 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 384 new activities are implemented; the 74 empty-category starters, teacher batch and P03 maze batch are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -9394,15 +9394,15 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (not routed). Audien
 - **Answer guide:** review-guide.
 - **Acceptance:** Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A05-20 — Symmetry & Pattern Design: Map a pattern rule with symbols
+#### A05-20 — Creature Sprite Workshop
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/symmetry-pattern-design-map-a-pattern-rule-with-symbols/`.
+- **Action / status:** retain-and-review; existing-live-reviewed.
+- **Canonical path:** `/printables/creature-sprite-workshop/`.
 - **Audience:** families, makers, teachers.
-- **Task:** Map a pattern rule with symbols
-- **Format/instructions contract:** construction grid and brief. Focus on constructing and checking line work, reflection, rotation, and repeating units, not on coloring pre-drawn pictures.
-- **Answer guide:** review-guide.
-- **Acceptance:** Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Task:** Review and retain the existing Creature Sprite Workshop activity; do not regenerate or rename it.
+- **Format/instructions contract:** level grid and playtest brief. Focus on constructing and checking line work, reflection, rotation, and repeating units, not on coloring pre-drawn pictures.
+- **Answer guide:** open-ended.
+- **Acceptance:** Retained at its canonical URL; reviewed against the level design brief; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 ### A06 — Drawing & Observation Prompts
 
@@ -10218,15 +10218,15 @@ Proposed hub: `/printables/topics/map-design/` (not routed). Audiences: makers, 
 - **Answer guide:** open-ended.
 - **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A09-20 — Map Design & Spatial Planning: Two routes and tradeoffs map
+#### A09-20 — Bridge Route Blueprint
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/map-design-two-routes-and-tradeoffs-map/`.
+- **Action / status:** retain-and-review; existing-live-reviewed.
+- **Canonical path:** `/printables/bridge-route-blueprint/`.
 - **Audience:** makers, families, students.
-- **Task:** Two routes and tradeoffs map
-- **Format/instructions contract:** map grid and legend. Create original maps with legends, routes, coordinates, and constraints; avoid copying proprietary maps and separate fictional maps from authoritative navigation.
+- **Task:** Review and retain the existing Bridge Route Blueprint activity; do not regenerate or rename it.
+- **Format/instructions contract:** level grid and playtest brief. Create original maps with legends, routes, coordinates, and constraints; avoid copying proprietary maps and separate fictional maps from authoritative navigation.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Retained at its canonical URL; reviewed against the level design brief; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 ### A10 — Game Level Design
 
@@ -10236,203 +10236,203 @@ Proposed hub: `/printables/topics/game-level-design/` (not routed). Audiences: m
 
 #### A10-01 — One Room Puzzle Map
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/one-room-puzzle-map/`.
 - **Audience:** makers, students, families.
-- **Task:** Review and retain the existing One Room Puzzle Map activity; do not regenerate or rename it.
+- **Task:** Overhauled in place; retain the existing One Room Puzzle Map activity; do not regenerate or rename it.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Overhauled as a structured worksheet with a labelled grid, checklist and print styles; slug and URL unchanged; no answer-key toggle. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-02 — Creature Sprite Workshop
+#### A10-02 — Beat Chart & Pacing Curve
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
-- **Canonical path:** `/printables/creature-sprite-workshop/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/beat-chart-pacing-curve/`.
 - **Audience:** makers, students, families.
-- **Task:** Review and retain the existing Creature Sprite Workshop activity; do not regenerate or rename it.
+- **Task:** Plan a level as eight numbered beats with a tension curve and a pacing checklist.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-03 — Bridge Route Blueprint
+#### A10-03 — One-Page Level Design Document
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
-- **Canonical path:** `/printables/bridge-route-blueprint/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/level-design-document-one-page/`.
 - **Audience:** makers, students, families.
-- **Task:** Review and retain the existing Bridge Route Blueprint activity; do not regenerate or rename it.
+- **Task:** A one-page level design document for the player verb, twist, goal, and landmarks.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### A10-04 — Grid Game Level Designer
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/game-level-design-grid/`.
 - **Audience:** makers, students, families.
-- **Task:** Review and retain the existing Grid Game Level Designer activity; do not regenerate or rename it.
+- **Task:** Overhauled in place; retain the existing Grid Game Level Designer activity; do not regenerate or rename it.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Overhauled as a structured worksheet with a labelled grid, checklist and print styles; slug and URL unchanged; no answer-key toggle. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-05 — Game Level Design: One-room key puzzle map
+#### A10-05 — Blockout & Greybox Checklist
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-one-room-key-puzzle-map/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/blockout-greybox-checklist/`.
 - **Audience:** makers, students, families.
-- **Task:** One-room key puzzle map
+- **Task:** A scale-checked greybox checklist with a ruler, room-block table and twelve checks.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-06 — Game Level Design: Bridge route blueprint
+#### A10-06 — Top-Down Graph Sketch Sheet
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-bridge-route-blueprint/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/top-down-graph-sketch-sheet/`.
 - **Audience:** makers, students, families.
-- **Task:** Bridge route blueprint
+- **Task:** A 14 by 14 top-down graph with start, goal, wall, hazard, door and reward symbols.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-07 — Game Level Design: Single-screen obstacle course
+#### A10-07 — Isometric Room & Elevation Grid
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-single-screen-obstacle-course/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/isometric-room-elevation-grid/`.
 - **Audience:** makers, students, families.
-- **Task:** Single-screen obstacle course
+- **Task:** An isometric floor grid for height levels with a height table and elevation frames.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-08 — Game Level Design: Two-route risk and reward level
+#### A10-08 — Encounter & Combat Arena Planner
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-two-route-risk-and-reward-level/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/encounter-combat-arena-planner/`.
 - **Audience:** makers, students, families.
-- **Task:** Two-route risk and reward level
+- **Task:** A 12 by 12 arena grid with spawns, cover, chokepoints and a wave telegraph table.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-09 — Game Level Design: Tutorial level with one mechanic
+#### A10-09 — Sightline, Framing & Landmark Sheet
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-tutorial-level-with-one-mechanic/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/sightline-framing-landmark-sheet/`.
 - **Audience:** makers, students, families.
-- **Task:** Tutorial level with one mechanic
+- **Task:** Six camera frames and a sightline table for entrance, route and goal views.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-10 — Game Level Design: Resource-limited escape level
+#### A10-10 — Spatial Flow & Loop Diagram
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-resource-limited-escape-level/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/spatial-flow-loop-diagram/`.
 - **Audience:** makers, students, families.
-- **Task:** Resource-limited escape level
+- **Task:** Eight room nodes and a link table for open, locked and one-way connections.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-11 — Game Level Design: Switch and door logic level
+#### A10-11 — Lock & Key Progression Matrix
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-switch-and-door-logic-level/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/lock-key-progression-matrix/`.
 - **Audience:** makers, students, families.
-- **Task:** Switch and door logic level
+- **Task:** A matrix pairing each lock with its key or ability, its location and its stage.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-12 — Game Level Design: Nonviolent stealth route level
+#### A10-12 — Environmental Storytelling Board
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-nonviolent-stealth-route-level/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/environmental-storytelling-board/`.
 - **Audience:** makers, students, families.
-- **Task:** Nonviolent stealth route level
+- **Task:** Four environmental clues placed in the order the player meets them.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-13 — Game Level Design: Platform jump spacing sketch
+#### A10-13 — Risk-Reward & Loot Placement Sheet
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-platform-jump-spacing-sketch/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/risk-reward-loot-placement-sheet/`.
 - **Audience:** makers, students, families.
-- **Task:** Platform jump spacing sketch
+- **Task:** A 10 by 10 placement grid and reward table pairing optional loot with risk.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-14 — Game Level Design: Tile-pushing room sketch
+#### A10-14 — Player Metrics & Jump Reach Reference
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-tile-pushing-room-sketch/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/player-metrics-jump-reach-reference/`.
 - **Audience:** makers, students, families.
-- **Task:** Tile-pushing room sketch
+- **Task:** A reference for player height, jump, step and reach values with a test table.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-15 — Game Level Design: Top-down collection route
+#### A10-15 — Puzzle Dependency Chart
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-top-down-collection-route/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/puzzle-dependency-chart/`.
 - **Audience:** makers, students, families.
-- **Task:** Top-down collection route
+- **Task:** Eight puzzle nodes and a table for inputs, outputs, optional steps and hints.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-16 — Game Level Design: Checkpoint placement study
+#### A10-16 — Stealth Patrol & Vision Cone Planner
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-checkpoint-placement-study/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/stealth-patrol-vision-cone-planner/`.
 - **Audience:** makers, students, families.
-- **Task:** Checkpoint placement study
+- **Task:** A 14 by 10 graph for guard patrol loops, vision cones and noise traps.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-17 — Game Level Design: Difficulty progression strip
+#### A10-17 — Lighting, Mood & Color Script Strip
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-difficulty-progression-strip/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/lighting-mood-color-script-strip/`.
 - **Audience:** makers, students, families.
-- **Task:** Difficulty progression strip
+- **Task:** A six-frame lighting and colour script with a grayscale readability check.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-18 — Game Level Design: Enemy-free exploration level
+#### A10-18 — Audio Zones & Ambience Cue Sheet
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-enemy-free-exploration-level/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/audio-zones-ambience-cue-sheet/`.
 - **Audience:** makers, students, families.
-- **Task:** Enemy-free exploration level
+- **Task:** A zone grid and cue table for ambience loops, music layers and one-shot cues.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-19 — Game Level Design: Cooperative two-player room
+#### A10-19 — Playtest Heat-Map & Friction Log
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-cooperative-two-player-room/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/playtest-heat-map-friction-log/`.
 - **Audience:** makers, students, families.
-- **Task:** Cooperative two-player room
+- **Task:** A 12 by 12 heat-map grid and friction log with one fix to try per problem.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### A10-20 — Game Level Design: Accessible cue redesign exercise
+#### A10-20 — Polish Pass & QA Sign-Off Sheet
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/game-level-design-accessible-cue-redesign-exercise/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/polish-pass-qa-sign-off-sheet/`.
 - **Audience:** makers, students, families.
-- **Task:** Accessible cue redesign exercise
+- **Task:** A polish checklist, owner table and sign-off block for a finished level.
 - **Format/instructions contract:** level grid and playtest brief. Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 - **Answer guide:** open-ended.
-- **Acceptance:** Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
+- **Acceptance:** Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 
 ## Tabletop & Game Night
@@ -12537,9 +12537,9 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 | /printables/mirror-tile-studio/ | A05 | retain-and-review |
 | /printables/four-tone-landscape/ | A06 | retain-and-review |
 | /printables/tiny-town-street-plan/ | A09 | retain-and-review |
-| /printables/creature-sprite-workshop/ | A10 | retain-and-review |
+| /printables/creature-sprite-workshop/ | A05 | retain-and-review |
 | /printables/repeating-border-lab/ | A05 | retain-and-review |
-| /printables/bridge-route-blueprint/ | A10 | retain-and-review |
+| /printables/bridge-route-blueprint/ | A09 | retain-and-review |
 | /printables/treasure-island-grid/ | A09 | retain-and-review |
 | /printables/cooperative-goal-scorecard/ | T05 | retain-and-review |
 | /printables/trick-taking-round-ledger/ | T05 | retain-and-review |

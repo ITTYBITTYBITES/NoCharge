@@ -18,7 +18,7 @@ import articlesCatalog from './content/articlesCatalog.json';
 import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
 import { toolHubFaq } from './content/toolDiscovery';
-import { getPrintableCategories } from './content/printableDiscovery';
+import { getPrintableCategories, getPrintableCategoryPath } from './content/printableDiscovery';
 import { getHolidayCollectionEntries, HOLIDAY_COLLECTION_PATH } from './content/holidayCollection';
 import { foldAsciiCase } from './lib/localePinning';
 import { SITE_URL } from './siteUrl';
@@ -27,6 +27,7 @@ import { theaterFaq, theaterSeries } from './content/coosJointTheater';
 import { STUDIO_ARTWORKS, STUDIO_HUB_INDEXABLE, studioArtworkPath } from './studio/data/studioHubIndex';
 import { setupArticleCatalog } from './content/setupContent';
 import { NOCHARGE_FACEBOOK_URL } from './siteSocialProfiles';
+import { LEVEL_DESIGN_TOPIC_SLUG } from './content/level-design-workflow';
 export { footerNavigation, primaryNavigation } from './siteNavigation';
 
 export const SITE_NAME = 'NoCharge';
@@ -624,6 +625,7 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
   if (entry.kind === 'printable') {
     const webpageId = `${canonical}#webpage`;
     const creativeWorkId = `${canonical}#creativework`;
+    const printableTopicForEntry = getPublishedPrintableTopics().find(topic => topic.entries.some(sheet => sheet.id === entry.id));
     return {
       '@context': 'https://schema.org',
       '@graph': [
@@ -655,6 +657,17 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
           creator: organizationReference(),
           mainEntityOfPage: { '@id': webpageId },
           isPartOf: { '@id': SITE_WEBSITE_ID },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${canonical}#breadcrumb`,
+          // Same trail the sheet renders in PageIntro: Home, Printables, category, topic, sheet.
+          ...breadcrumbListSchema([
+            { label: 'Printables', href: '/printables/' },
+            { label: entry.category, href: getPrintableCategoryPath(entry.category) },
+            ...(printableTopicForEntry ? [{ label: printableTopicForEntry.name, href: getPrintableTopicPath(printableTopicForEntry.slug) }] : []),
+            { label: entry.title, href: `/printables/${entry.slug}/` },
+          ], { includeHome: true, canonical, siteUrl: SITE_URL }),
         },
       ],
     };
@@ -694,7 +707,9 @@ export const publishedContentPages: PrerenderPage[] = getPublishedEntries(conten
 export const printableTopicPages: PrerenderPage[] = getPublishedPrintableTopics().map(topic => {
   const path = getPrintableTopicPath(topic.slug);
   const title = `${topic.name}: ${topic.entries.length} printable ${topic.entries.length === 1 ? 'sheet' : 'sheets'} | NoCharge`;
-  const description = `Browse ${topic.entries.length} ${topic.name.toLowerCase()} printable ${topic.entries.length === 1 ? 'sheet' : 'sheets'} with clear instructions and answer guides where useful. Print on Letter or A4, with no account or upload.`;
+  const description = topic.slug === LEVEL_DESIGN_TOPIC_SLUG
+    ? 'Plan a level on paper with free Letter and A4 sheets: beat charts, top-down and isometric grids, encounter arenas, puzzle chains and playtest logs.'
+    : `Browse ${topic.entries.length} ${topic.name.toLowerCase()} printable ${topic.entries.length === 1 ? 'sheet' : 'sheets'} with clear instructions and answer guides where useful. Print on Letter or A4, with no account or upload.`;
   return { path, title, seo: pageSEO(path, title, description, true, {
     '@context': 'https://schema.org', '@type': 'CollectionPage', name: topic.name,
     url: new URL(path, SITE_URL).toString(), description, inLanguage: 'en',

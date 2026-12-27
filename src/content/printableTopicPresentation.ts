@@ -10,6 +10,7 @@ const descriptions: Record<string, string> = {
   E07: 'Read original short passages, notices, letters and a poem, then answer questions using text evidence. The guides distinguish direct answers from supported interpretations.',
   E08: 'Edit original sentences, check agreement and punctuation, and revise for clarity. The guides allow alternative grammatical wording where appropriate.',
   E09: 'Plan low-risk observations, record measurements and distinguish evidence from inference. Some sheets use fictional datasets; hands-on tasks include safety and limitation prompts.',
+  A10: 'Plan a playable level on paper: a beat chart and one-page design document first, then top-down and isometric grids, encounter arenas, puzzle chains, and playtest logs. Work through the four phases in order.',
   E10: 'Plan lessons, stations, group tasks and reflections using practical writing spaces. Use group labels, avoid personal records, and adapt the prompts to your setting.',
 };
 export function getTeacherTopicDescription(id: string): string { return descriptions[id] ?? ''; }

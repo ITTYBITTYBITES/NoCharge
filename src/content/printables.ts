@@ -3,6 +3,7 @@ import { emptyCategoryPrintables } from './empty-category-printables';
 import { logicPrintables } from './logic-printables';
 import { teacherPrintables } from './teacher-printables';
 import { expandedPrintables } from './printable-expansion';
+import { levelDesignPrintables } from './printable-level-design';
 import { mazePrintables } from './maze-batch';
 import type { PrintableItem } from './schemas';
 import { holidaySudokuPrintables } from './holiday-sudoku';
@@ -15,6 +16,7 @@ export const printableEntries: readonly PrintableItem[] = [
   ...emptyCategoryPrintables,
   ...logicPrintables,
   ...expandedPrintables,
+  ...levelDesignPrintables,
   ...mazePrintables,
   ...holidaySudokuPrintables,
   ...teacherPrintables,
@@ -232,6 +234,34 @@ export const printableEntries: readonly PrintableItem[] = [
     orientation: 'portrait',
     answerKeyAvailable: false,
     instructions: 'Sketch a small level in the blank 10×10 grid. Mark a start and goal, add walls or obstacles with one consistent symbol, and leave at least one playable route between them. Add a collectible or optional shortcut, then ask another person to test whether the instructions are clear.',
+    sheetData: {
+      prompts: [
+        'Mark a start (S) and a goal (G) on opposite sides of the grid.',
+        'Draw walls (#) with one consistent symbol, and leave at least one open route.',
+        'Add one optional item (★) on a shortcut, then trace the route with a finger.',
+      ],
+      levelDesign: {
+        phase: 'Blockout',
+        blocks: [
+          { kind: 'grid', title: 'Level grid', hint: 'Draw walls on the lines. Use the symbol key in the legend, and keep one meaning per symbol.', style: 'square', cols: 12, rows: 12, legend: [
+            { symbol: 'S', label: 'Start' }, { symbol: 'G', label: 'Goal' }, { symbol: '#', label: 'Wall' }, { symbol: '★', label: 'Item' }, { symbol: '→', label: 'Route' },
+          ] },
+          { kind: 'table', title: 'Route check', hint: 'Trace each check on the grid. Write the fix in the last column when a check fails.', columns: ['Route check', 'Pass or fix', 'Note'], rows: ['Start reaches the goal', 'Optional shortcut works', 'Item is reachable', 'A tester can read the symbols'] },
+          { kind: 'checklist', title: 'Level checks', hint: 'Tick a box only after tracing the route with a pencil.', columns: 2, items: [
+            'Start and goal are on opposite sides',
+            'Every wall uses the same symbol',
+            'One open route connects start to goal',
+            'The shortcut or item is optional',
+            'Someone else traced the route without help',
+          ] },
+        ],
+        tips: [
+          'Use one symbol per meaning. A tester should never have to guess what a mark is.',
+          'Make the route wide enough for the player on the grid, not just for your pencil.',
+          'Ask someone else to trace the route before you add a second one.',
+        ],
+      },
+    },
   },
   {
     id: 'printable-dots-and-boxes-pass-and-play',
