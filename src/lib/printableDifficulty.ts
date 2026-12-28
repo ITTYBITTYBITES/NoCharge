@@ -25,7 +25,14 @@ function boxShape(size: number): readonly [number, number] | null {
   return null;
 }
 
-function candidatesFor(grid: readonly (readonly string[])[], row: number, column: number): number[] {
+/** Cell region test: standard boxes, or the authored irregular regions when a jigsaw map is supplied. */
+function regionTest(size: number, regions?: readonly (readonly string[])[]): (r1: number, c1: number, r2: number, c2: number) => boolean {
+  if (regions) return (r1, c1, r2, c2) => regions[r1]?.[c1] === regions[r2]?.[c2];
+  const [boxRows, boxCols] = boxShape(size) ?? [0, 0];
+  return (r1, c1, r2, c2) => Math.floor(r1 / boxRows) === Math.floor(r2 / boxRows) && Math.floor(c1 / boxCols) === Math.floor(c2 / boxCols);
+}
+
+function candidatesFor(grid: readonly (readonly string[])[], row: number, column: number, sameRegion: (r1: number, c1: number, r2: number, c2: number) => boolean): number[] {
   const size = grid.length;
   const used = new Set<number>();
   for (let index = 0; index < size; index += 1) {
@@ -34,11 +41,9 @@ function candidatesFor(grid: readonly (readonly string[])[], row: number, column
     if (across) used.add(across);
     if (down) used.add(down);
   }
-  const [boxRows, boxCols] = boxShape(size) ?? [0, 0];
-  const startRow = Math.floor(row / boxRows) * boxRows;
-  const startColumn = Math.floor(column / boxCols) * boxCols;
-  for (let r = startRow; r < startRow + boxRows; r += 1) {
-    for (let c = startColumn; c < startColumn + boxCols; c += 1) {
+  for (let r = 0; r < size; r += 1) {
+    for (let c = 0; c < size; c += 1) {
+      if (!sameRegion(row, column, r, c)) continue;
       const value = Number(grid[r]?.[c]);
       if (value) used.add(value);
     }
@@ -59,10 +64,12 @@ export interface SudokuDifficultyReading {
  * square sudoku with a supported box shape, so callers can validate instead of
  * guessing a tier.
  */
-export function readSudokuDifficulty(grid: readonly (readonly string[])[] | undefined): SudokuDifficultyReading | null {
-  if (!grid?.length || !boxShape(grid.length)) return null;
+export function readSudokuDifficulty(grid: readonly (readonly string[])[] | undefined, regions?: readonly (readonly string[])[]): SudokuDifficultyReading | null {
+  if (!grid?.length || (!regions && !boxShape(grid.length))) return null;
   const size = grid.length;
   if (grid.some((row) => row.length !== size)) return null;
+  if (regions && (regions.length !== size || regions.some((row) => row.length !== size))) return null;
+  const sameRegion = regionTest(size, regions);
   let immediatePlacements = 0;
   let emptyCells = 0;
   let givenCells = 0;
@@ -70,7 +77,7 @@ export function readSudokuDifficulty(grid: readonly (readonly string[])[] | unde
     for (let column = 0; column < size; column += 1) {
       if (grid[row]?.[column]) { givenCells += 1; continue; }
       emptyCells += 1;
-      if (candidatesFor(grid, row, column).length === 1) immediatePlacements += 1;
+      if (candidatesFor(grid, row, column, sameRegion).length === 1) immediatePlacements += 1;
     }
   }
   if (!emptyCells) return null;

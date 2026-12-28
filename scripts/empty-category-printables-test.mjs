@@ -117,7 +117,8 @@ for (const r of records) {
     assert.ok(won,'Cooperative route can be completed within the turn budget');
   }
 }
-assert.equal(solved,12,'All twelve numeric/graph puzzle instances independently solved');
+// Kakuro, futoshiki and binary sheets moved to the Prompt 4 batch; scripts/p01-p05-p06-p07-batch-test.mjs re-solves them.
+assert.equal(solved,6,'All six numeric/graph puzzle instances independently solved');
 const vite=await createServer({server:{middlewareMode:true},optimizeDeps:{noDiscovery:true},logLevel:'error'});
 try {
   const {emptyCategoryPrintables}=await vite.ssrLoadModule('/src/content/empty-category-printables.ts');

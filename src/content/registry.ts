@@ -334,24 +334,35 @@ function collectPublicText(entry: CatalogEntry): string[] {
   return text.filter((value): value is string => typeof value === 'string');
 }
 
-/** Sudoku printables must ship a complete, valid answer key whose digits match every given. */
+/** Sudoku printables must ship a complete, valid answer key whose digits match every given. Standard boxes cover 4×4, 6×6 and 9×9; an authored region map replaces the boxes for jigsaw sheets. */
 export function sudokuPuzzleIssue(printable: PrintableItem): string | undefined {
   const grid = printable.sheetData?.grid;
   const answers = printable.sheetData?.answers;
+  const regions = printable.sheetData?.regions;
   if (!grid || !answers?.length) return 'sudoku printables require an authored grid and answer key.';
   const size = grid.length;
-  const [boxRows, boxCols] = size === 4 ? [2, 2] : size === 6 ? [2, 3] : [0, 0];
-  if (!boxRows) return 'sudoku grids must be 4×4 or 6×6.';
   if (grid.some(row => row.length !== size)) return 'sudoku grids must be square.';
+  const boxShape = size === 4 ? [2, 2] : size === 6 ? [2, 3] : size === 9 ? [3, 3] : undefined;
+  if (!regions && !boxShape) return 'sudoku grids must be 4×4, 6×6 or 9×9.';
+  if (regions && (regions.length !== size || regions.some(row => row.length !== size))) return 'sudoku region maps must match the grid size.';
   const solution = answers.join(' / ').split(' / ').map(row => row.trim().split(/\s+/));
   const digits = Array.from({ length: size }, (_, i) => String(i + 1)).join();
   const isFull = (cells: string[]) => cells.length === size && [...cells].sort().join() === digits;
   if (solution.length !== size || solution.some(row => !isFull(row))) return 'sudoku answer key must be a complete grid of digits 1 to N.';
   const columns = Array.from({ length: size }, (_, c) => solution.map(row => row[c]));
   if (columns.some(column => !isFull(column))) return 'sudoku answer key columns must each contain every digit once.';
-  for (let r = 0; r < size; r += boxRows) for (let c = 0; c < size; c += boxCols) {
-    const box = solution.slice(r, r + boxRows).flatMap(row => row.slice(c, c + boxCols));
-    if (!isFull(box)) return 'sudoku answer key boxes must each contain every digit once.';
+  if (regions) {
+    const labels = [...new Set(regions.flat())];
+    for (const label of labels) {
+      const cells = solution.flatMap((row, r) => row.filter((_, c) => regions[r][c] === label));
+      if (!isFull(cells)) return 'sudoku answer key regions must each contain every digit once.';
+    }
+  } else {
+    const [boxRows, boxCols] = boxShape!;
+    for (let r = 0; r < size; r += boxRows) for (let c = 0; c < size; c += boxCols) {
+      const box = solution.slice(r, r + boxRows).flatMap(row => row.slice(c, c + boxCols));
+      if (!isFull(box)) return 'sudoku answer key boxes must each contain every digit once.';
+    }
   }
   if (grid.some((row, r) => row.some((value, c) => value !== '' && value !== solution[r][c]))) return 'sudoku givens must match the answer key.';
   return undefined;
@@ -661,7 +672,7 @@ function validateOne(entry: CatalogEntry, index: number): RegistryIssue[] {
           if (!PRINTABLE_DIFFICULTIES.includes(difficulty)) issue('invalid-content', 'authored puzzle difficulty must name a registered tier.');
           // A tier is a claim about the puzzle, so it is recomputed from the grid
           // rather than trusted: a mislabelled sheet fails publication.
-          const reading = readSudokuDifficulty(grid);
+          const reading = readSudokuDifficulty(grid, printable.sheetData?.regions);
           if (!reading) issue('invalid-content', 'a difficulty tier requires an authored sudoku grid.');
           else if (reading.difficulty !== difficulty) issue('invalid-content', `authored difficulty ${difficulty} does not match the grid reading ${reading.difficulty}.`);
         }

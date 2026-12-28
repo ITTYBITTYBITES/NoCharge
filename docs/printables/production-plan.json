@@ -172,7 +172,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-02",
@@ -184,7 +184,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-03",
@@ -196,7 +196,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-04",
@@ -208,7 +208,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-05",
@@ -220,7 +220,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-06",
@@ -232,7 +232,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-07",
@@ -244,7 +244,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-08",
@@ -256,7 +256,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-09",
@@ -268,7 +268,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-10",
@@ -280,7 +280,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "P01-11",
@@ -340,7 +340,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-16",
@@ -352,7 +352,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-17",
@@ -364,7 +364,7 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-18",
@@ -376,19 +376,19 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-19",
-          "title": "Sudoku: 6x6 two-stage deductions",
-          "slug": "sudoku-6x6-two-stage-deductions",
-          "canonicalPath": "/printables/sudoku-6x6-two-stage-deductions/",
+          "title": "Sudoku: 9x9 classic, easy to hard",
+          "slug": "sudoku-9x9-classic-easy-to-hard",
+          "canonicalPath": "/printables/sudoku-9x9-classic-easy-to-hard/",
           "action": "create-original",
-          "brief": "6x6 two-stage deductions",
+          "brief": "9x9 classic, easy to hard",
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P01-20",
@@ -400,9 +400,10 @@
           "format": "number grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "P02",
@@ -1385,7 +1386,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-04",
@@ -1397,7 +1398,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-05",
@@ -1409,7 +1410,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-06",
@@ -1421,7 +1422,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-07",
@@ -1433,7 +1434,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-08",
@@ -1445,7 +1446,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-09",
@@ -1457,7 +1458,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-10",
@@ -1469,7 +1470,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-11",
@@ -1481,7 +1482,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-12",
@@ -1493,7 +1494,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-13",
@@ -1505,7 +1506,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-14",
@@ -1517,7 +1518,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-15",
@@ -1529,7 +1530,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-16",
@@ -1541,7 +1542,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-17",
@@ -1553,7 +1554,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-18",
@@ -1565,7 +1566,7 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-19",
@@ -1577,21 +1578,22 @@
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P05-20",
-          "title": "Kakuro: Three-grid cross-sum sampler",
-          "slug": "kakuro-three-grid-cross-sum-sampler",
-          "canonicalPath": "/printables/kakuro-three-grid-cross-sum-sampler/",
+          "title": "Kakuro: Mixed-size cross-sum sampler",
+          "slug": "kakuro-mixed-size-cross-sum-sampler",
+          "canonicalPath": "/printables/kakuro-mixed-size-cross-sum-sampler/",
           "action": "create-original",
-          "brief": "Three-grid cross-sum sampler",
+          "brief": "Mixed-size cross-sum sampler",
           "format": "cross-sum grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "P06",
@@ -1651,7 +1653,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-04",
@@ -1663,7 +1665,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-05",
@@ -1675,7 +1677,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-06",
@@ -1687,7 +1689,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-07",
@@ -1699,7 +1701,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-08",
@@ -1711,7 +1713,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-09",
@@ -1723,7 +1725,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-10",
@@ -1735,7 +1737,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-11",
@@ -1747,7 +1749,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-12",
@@ -1759,7 +1761,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-13",
@@ -1771,7 +1773,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-14",
@@ -1783,7 +1785,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-15",
@@ -1795,7 +1797,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-16",
@@ -1807,7 +1809,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-17",
@@ -1819,7 +1821,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-18",
@@ -1831,7 +1833,7 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-19",
@@ -1843,21 +1845,22 @@
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P06-20",
-          "title": "Futoshiki: Three-grid inequality sampler",
-          "slug": "futoshiki-three-grid-inequality-sampler",
-          "canonicalPath": "/printables/futoshiki-three-grid-inequality-sampler/",
+          "title": "Futoshiki: Mixed-size inequality sampler",
+          "slug": "futoshiki-mixed-size-inequality-sampler",
+          "canonicalPath": "/printables/futoshiki-mixed-size-inequality-sampler/",
           "action": "create-original",
-          "brief": "Three-grid inequality sampler",
+          "brief": "Mixed-size inequality sampler",
           "format": "inequality grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "P07",
@@ -1917,7 +1920,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-04",
@@ -1929,7 +1932,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-05",
@@ -1941,7 +1944,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-06",
@@ -1953,7 +1956,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-07",
@@ -1965,7 +1968,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-08",
@@ -1977,7 +1980,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-09",
@@ -1989,7 +1992,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-10",
@@ -2001,7 +2004,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-11",
@@ -2013,7 +2016,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-12",
@@ -2025,7 +2028,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-13",
@@ -2037,7 +2040,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-14",
@@ -2049,7 +2052,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-15",
@@ -2061,7 +2064,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-16",
@@ -2073,7 +2076,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-17",
@@ -2085,7 +2088,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-18",
@@ -2097,7 +2100,7 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-19",
@@ -2109,21 +2112,22 @@
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P07-20",
-          "title": "Binary Logic Puzzles: Three-grid binary sampler",
-          "slug": "binary-puzzles-three-grid-binary-sampler",
-          "canonicalPath": "/printables/binary-puzzles-three-grid-binary-sampler/",
+          "title": "Binary Logic Puzzles: Mixed-size sampler",
+          "slug": "binary-puzzles-mixed-size-sampler",
+          "canonicalPath": "/printables/binary-puzzles-mixed-size-sampler/",
           "action": "create-original",
-          "brief": "Three-grid binary sampler",
+          "brief": "Mixed-size sampler",
           "format": "binary grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "P08",
@@ -16924,6 +16928,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 536,
-  "remainingNewActivities": 612
+  "implementedNewActivities": 596,
+  "remainingNewActivities": 552
 }

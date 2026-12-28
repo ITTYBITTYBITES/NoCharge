@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 536 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 596 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -30,7 +30,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-01 — Acorn 4×4 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/acorn-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Acorn 4×4 Sudoku activity; do not regenerate or rename it.
@@ -40,7 +40,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-02 — Birch 4×4 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/birch-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Birch 4×4 Sudoku activity; do not regenerate or rename it.
@@ -50,7 +50,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-03 — Cedar 4×4 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/cedar-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Cedar 4×4 Sudoku activity; do not regenerate or rename it.
@@ -60,7 +60,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-04 — Dahlia 4×4 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/dahlia-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Dahlia 4×4 Sudoku activity; do not regenerate or rename it.
@@ -70,7 +70,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-05 — Elm 4×4 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/elm-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Elm 4×4 Sudoku activity; do not regenerate or rename it.
@@ -80,7 +80,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-06 — Fern 4×4 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/fern-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Fern 4×4 Sudoku activity; do not regenerate or rename it.
@@ -90,7 +90,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-07 — Grove 4×4 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/grove-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Grove 4×4 Sudoku activity; do not regenerate or rename it.
@@ -100,7 +100,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-08 — Hazel 4×4 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/hazel-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Hazel 4×4 Sudoku activity; do not regenerate or rename it.
@@ -110,7 +110,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-09 — Moonlit 6×6 Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/moonlit-6x6-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Moonlit 6×6 Sudoku activity; do not regenerate or rename it.
@@ -120,7 +120,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-10 — Pocket 4×4 Mini Sudoku
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/mini-4x4-sudoku/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Pocket 4×4 Mini Sudoku activity; do not regenerate or rename it.
@@ -170,7 +170,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-15 — Sudoku: 4x4 mixed-region practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/sudoku-4x4-mixed-region-practice/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 4x4 mixed-region practice
@@ -180,7 +180,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-16 — Sudoku: 6x6 two-by-three introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/sudoku-6x6-two-by-three-introduction/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 two-by-three introduction
@@ -190,7 +190,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-17 — Sudoku: 6x6 region scanning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/sudoku-6x6-region-scanning/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 region scanning
@@ -200,7 +200,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 #### P01-18 — Sudoku: 6x6 hidden singles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/sudoku-6x6-hidden-singles/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 hidden singles
@@ -208,19 +208,19 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### P01-19 — Sudoku: 6x6 two-stage deductions
+#### P01-19 — Sudoku: 9x9 classic, easy to hard
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/sudoku-6x6-two-stage-deductions/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/sudoku-9x9-classic-easy-to-hard/`.
 - **Audience:** puzzle-solvers, families, libraries.
-- **Task:** 6x6 two-stage deductions
+- **Task:** 9x9 classic, easy to hard
 - **Format/instructions contract:** number grid. Provide independently solved Sudoku with explicit region dimensions, real difficulty review, and a separate completed grid.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
 #### P01-20 — Sudoku: 6x6 balanced clue layout
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/sudoku-6x6-balanced-clue-layout/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** 6x6 balanced clue layout
@@ -974,7 +974,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-03 — Kakuro: Distinct-digit sum practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-distinct-digit-sum-practice/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Distinct-digit sum practice
@@ -984,7 +984,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-04 — Kakuro: 5x5 crossing starter
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-5x5-crossing-starter/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 crossing starter
@@ -994,7 +994,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-05 — Kakuro: 5x5 short-run grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-5x5-short-run-grid/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 short-run grid
@@ -1004,7 +1004,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-06 — Kakuro: 5x5 edge crossing grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-5x5-edge-crossing-grid/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 edge crossing grid
@@ -1014,7 +1014,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-07 — Kakuro: 5x5 mixed sums
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-5x5-mixed-sums/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 mixed sums
@@ -1024,7 +1024,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-08 — Kakuro: 6x6 two-cell focus
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-6x6-two-cell-focus/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 two-cell focus
@@ -1034,7 +1034,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-09 — Kakuro: 6x6 three-cell focus
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-6x6-three-cell-focus/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 three-cell focus
@@ -1044,7 +1044,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-10 — Kakuro: 6x6 mixed-run focus
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-6x6-mixed-run-focus/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 mixed-run focus
@@ -1054,7 +1054,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-11 — Kakuro: 6x6 asymmetric grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-6x6-asymmetric-grid/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 asymmetric grid
@@ -1064,7 +1064,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-12 — Kakuro: 7x7 low-sum combinations
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-7x7-low-sum-combinations/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 7x7 low-sum combinations
@@ -1074,7 +1074,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-13 — Kakuro: 7x7 high-sum combinations
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-7x7-high-sum-combinations/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 7x7 high-sum combinations
@@ -1084,7 +1084,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-14 — Kakuro: 7x7 forced crossing digits
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-7x7-forced-crossing-digits/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 7x7 forced crossing digits
@@ -1094,7 +1094,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-15 — Kakuro: 7x7 mixed combinations
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-7x7-mixed-combinations/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 7x7 mixed combinations
@@ -1104,7 +1104,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-16 — Kakuro: 8x8 long-run introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-8x8-long-run-introduction/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 long-run introduction
@@ -1114,7 +1114,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-17 — Kakuro: 8x8 alternating run lengths
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-8x8-alternating-run-lengths/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 alternating run lengths
@@ -1124,7 +1124,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-18 — Kakuro: 8x8 sparse crossing structure
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-8x8-sparse-crossing-structure/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 sparse crossing structure
@@ -1134,7 +1134,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 #### P05-19 — Kakuro: 8x8 dense crossing structure
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/kakuro-8x8-dense-crossing-structure/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 dense crossing structure
@@ -1142,12 +1142,12 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### P05-20 — Kakuro: Three-grid cross-sum sampler
+#### P05-20 — Kakuro: Mixed-size cross-sum sampler
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/kakuro-three-grid-cross-sum-sampler/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/kakuro-mixed-size-cross-sum-sampler/`.
 - **Audience:** puzzle-solvers, adult-learners.
-- **Task:** Three-grid cross-sum sampler
+- **Task:** Mixed-size cross-sum sampler
 - **Format/instructions contract:** cross-sum grid. Implement cross-sum digits 1–9 with no repeat within a run; verify sums, crossings, and a single complete solution.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
@@ -1180,7 +1180,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-03 — Futoshiki: 4x4 column chains
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-4x4-column-chains/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 column chains
@@ -1190,7 +1190,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-04 — Futoshiki: 4x4 edge constraints
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-4x4-edge-constraints/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 edge constraints
@@ -1200,7 +1200,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-05 — Futoshiki: 4x4 central constraints
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-4x4-central-constraints/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 central constraints
@@ -1210,7 +1210,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-06 — Futoshiki: 4x4 sparse givens
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-4x4-sparse-givens/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 sparse givens
@@ -1220,7 +1220,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-07 — Futoshiki: 4x4 mixed comparisons
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-4x4-mixed-comparisons/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 mixed comparisons
@@ -1230,7 +1230,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-08 — Futoshiki: 5x5 first Latin square
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-5x5-first-latin-square/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 first Latin square
@@ -1240,7 +1240,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-09 — Futoshiki: 5x5 horizontal chains
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-5x5-horizontal-chains/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 horizontal chains
@@ -1250,7 +1250,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-10 — Futoshiki: 5x5 vertical chains
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-5x5-vertical-chains/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 vertical chains
@@ -1260,7 +1260,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-11 — Futoshiki: 5x5 crossing chains
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-5x5-crossing-chains/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 crossing chains
@@ -1270,7 +1270,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-12 — Futoshiki: 5x5 few numeral givens
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-5x5-few-numeral-givens/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 few numeral givens
@@ -1280,7 +1280,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-13 — Futoshiki: 5x5 asymmetric constraints
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-5x5-asymmetric-constraints/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 asymmetric constraints
@@ -1290,7 +1290,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-14 — Futoshiki: 5x5 corner-led deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-5x5-corner-led-deductions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 corner-led deductions
@@ -1300,7 +1300,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-15 — Futoshiki: 6x6 row exclusions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-6x6-row-exclusions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 row exclusions
@@ -1310,7 +1310,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-16 — Futoshiki: 6x6 column exclusions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-6x6-column-exclusions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 column exclusions
@@ -1320,7 +1320,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-17 — Futoshiki: 6x6 long inequality chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-6x6-long-inequality-chain/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 long inequality chain
@@ -1330,7 +1330,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-18 — Futoshiki: 6x6 disconnected clue groups
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-6x6-disconnected-clue-groups/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 disconnected clue groups
@@ -1340,7 +1340,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 #### P06-19 — Futoshiki: 6x6 mixed deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/futoshiki-6x6-mixed-deductions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 mixed deductions
@@ -1348,12 +1348,12 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### P06-20 — Futoshiki: Three-grid inequality sampler
+#### P06-20 — Futoshiki: Mixed-size inequality sampler
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/futoshiki-three-grid-inequality-sampler/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/futoshiki-mixed-size-inequality-sampler/`.
 - **Audience:** puzzle-solvers, adult-learners.
-- **Task:** Three-grid inequality sampler
+- **Task:** Mixed-size inequality sampler
 - **Format/instructions contract:** inequality grid. Use a Latin square and explicitly drawn inequality constraints; test all rows, columns, comparisons, and uniqueness.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
@@ -1386,7 +1386,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-03 — Binary Logic Puzzles: 4x4 row comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-4x4-row-comparison/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 row comparison
@@ -1396,7 +1396,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-04 — Binary Logic Puzzles: 4x4 column comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-4x4-column-comparison/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 column comparison
@@ -1406,7 +1406,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-05 — Binary Logic Puzzles: 4x4 mixed starter
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-4x4-mixed-starter/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 mixed starter
@@ -1416,7 +1416,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-06 — Binary Logic Puzzles: 6x6 paired symbols
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-6x6-paired-symbols/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 paired symbols
@@ -1426,7 +1426,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-07 — Binary Logic Puzzles: 6x6 separated identical symbols
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-6x6-separated-identical-symbols/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 separated identical symbols
@@ -1436,7 +1436,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-08 — Binary Logic Puzzles: 6x6 row balancing
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-6x6-row-balancing/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 row balancing
@@ -1446,7 +1446,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-09 — Binary Logic Puzzles: 6x6 column balancing
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-6x6-column-balancing/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 column balancing
@@ -1456,7 +1456,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-10 — Binary Logic Puzzles: 6x6 row uniqueness
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-6x6-row-uniqueness/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 row uniqueness
@@ -1466,7 +1466,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-11 — Binary Logic Puzzles: 6x6 column uniqueness
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-6x6-column-uniqueness/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 column uniqueness
@@ -1476,7 +1476,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-12 — Binary Logic Puzzles: 6x6 edge-led reasoning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-6x6-edge-led-reasoning/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 edge-led reasoning
@@ -1486,7 +1486,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-13 — Binary Logic Puzzles: 8x8 balanced clue spread
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-8x8-balanced-clue-spread/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 balanced clue spread
@@ -1496,7 +1496,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-14 — Binary Logic Puzzles: 8x8 sparse center
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-8x8-sparse-center/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 sparse center
@@ -1506,7 +1506,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-15 — Binary Logic Puzzles: 8x8 dense center
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-8x8-dense-center/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 dense center
@@ -1516,7 +1516,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-16 — Binary Logic Puzzles: 8x8 mixed line comparisons
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-8x8-mixed-line-comparisons/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 mixed line comparisons
@@ -1526,7 +1526,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-17 — Binary Logic Puzzles: 8x8 asymmetric givens
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-8x8-asymmetric-givens/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 asymmetric givens
@@ -1536,7 +1536,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-18 — Binary Logic Puzzles: 10x10 longer line reasoning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-10x10-longer-line-reasoning/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 10x10 longer line reasoning
@@ -1546,7 +1546,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 #### P07-19 — Binary Logic Puzzles: 10x10 mixed deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/binary-puzzles-10x10-mixed-deductions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 10x10 mixed deductions
@@ -1554,12 +1554,12 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.
 
-#### P07-20 — Binary Logic Puzzles: Three-grid binary sampler
+#### P07-20 — Binary Logic Puzzles: Mixed-size sampler
 
-- **Action / status:** create-original; brief-only-not-built.
-- **Canonical path:** `/printables/binary-puzzles-three-grid-binary-sampler/`.
+- **Action / status:** create-original; implemented.
+- **Canonical path:** `/printables/binary-puzzles-mixed-size-sampler/`.
 - **Audience:** puzzle-solvers, adult-learners.
-- **Task:** Three-grid binary sampler
+- **Task:** Mixed-size sampler
 - **Format/instructions contract:** binary grid. State the exact rules: equal counts in each line, no three identical adjacent symbols, and distinct completed rows and columns; verify uniqueness.
 - **Answer guide:** unique-solution.
 - **Acceptance:** Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it. All production and print gates in IA-AND-WIREFRAMES.md also apply.

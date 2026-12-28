@@ -1194,4 +1194,204 @@ export const printableGuides: readonly GuideArticle[] = [
       },
     ],
   },
+  {
+    id: "guide-sudoku-and-binary-kit",
+    slug: "sudoku-and-binary-kit-guide",
+    status: "published",
+    title: "Sudoku and binary puzzles on paper: grid sizes, regions and checking",
+    summary: "Pick a grid size, solve sudoku by elimination, read irregular regions and apply the three binary rules. Practical guidance for the Sudoku & Binary Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: ["sudoku", "binary puzzles", "takuzu", "logic", "printable"],
+    featured: false,
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    seo: {
+      title: "Sudoku and binary puzzles on paper: sizes, regions and checks | NoCharge Guides",
+      description: "Choose a sudoku grid size, solve by elimination, read irregular regions and apply the three binary puzzle rules. Practical printable guidance.",
+    },
+    sections: [
+      {
+        heading: "Choose a grid size",
+        paragraphs: [
+          "Grid size sets the length of the search. A 4x4 sudoku has sixteen cells and four digits, so most of it can be solved by scanning. A 9x9 sudoku has eighty-one cells and nine digits, and it rewards a steady routine rather than quick guesses. Start with the size that matches the time you have, then move up one size when the smaller grids feel easy.",
+          "Every sudoku size uses the same question: which digit can go in this cell? The size changes the box shape, which changes how many cells each digit must fit into. The box is the part of the grid that the heavy lines outline. In a 4x4 grid the boxes are two cells by two cells. In a 6x6 grid they are two rows by three columns. In a 9x9 grid they are three by three.",
+          "Binary puzzles use an even grid, so each row and column can hold the same number of zeros and ones. Four, six, eight and ten cells per side are the sizes in this kit. A larger binary grid does not add a new rule. It adds more rows and columns to check, so the rule checks take longer.",
+        ],
+        table: {
+          caption: "Sizes in the Sudoku & Binary Kit",
+          headers: ["Puzzle", "Grid", "Box or rule", "Sheet type"],
+          rows: [
+            ["Sudoku", "4x4", "2x2 boxes", "Starter with a 4x4 region map"],
+            ["Sudoku", "6x6", "2x3 boxes", "Introduction and hidden singles"],
+            ["Sudoku", "9x9", "3x3 boxes", "Classic, easy to hard"],
+            ["Binary", "4x4", "Equal zeros and ones", "Introduction sheet"],
+            ["Binary", "6x6 to 10x10", "Three rules per line", "Paired symbols and longer lines"],
+          ],
+        },
+      },
+      {
+        heading: "Solve a sudoku by elimination",
+        steps: [
+          "List the digits that each row, column and box already contains. Write small candidate digits in the corner of each empty cell.",
+          "Look for a row, column or box that is missing only one digit. Place it, then cross that digit out of the other cells in the same line and box.",
+          "Look for a cell with only one candidate left. A cell can hold just one digit, so this is a forced placement.",
+          "Look for a digit that fits in only one cell of a row, column or box. That is a hidden single, and it can be placed even when the cell has other candidates.",
+          "When the sheet stalls, stop and check the candidates in one row at a time before you try a guess. A guess is safe only when you can erase it cleanly.",
+        ],
+        paragraphs: [
+          "The steps above work on every sudoku sheet in the kit, from the smallest starter to the classic 9x9. The difference between grid sizes is how many candidates each cell starts with. A 4x4 cell may start with four candidates, while a 9x9 cell may start with nine. Narrowing candidates is the same skill at every size, and it is the skill this guide asks you to practise.",
+          "Work from the most complete line. A row with five givens has only one blank left, so it solves quickly and gives you a digit for its column and box at the same time. Finishing one line often unlocks the next, and that chain is the main reason a sudoku feels like a sequence rather than a pile of blanks.",
+        ],
+        links: [
+          { label: "Sudoku: 6x6 introduction to two-by-three boxes", path: "/printables/sudoku-6x6-two-by-three-introduction/" },
+          { label: "Sudoku: 9x9 classic, easy to hard", path: "/printables/sudoku-9x9-classic-easy-to-hard/" },
+        ],
+      },
+      {
+        heading: "Read irregular regions",
+        paragraphs: [
+          "Some sudoku sheets replace the square boxes with irregular regions. The heavy lines show the regions, and each region must hold every digit once, just as a box does. Regions are not always the same shape, so read the outlines before you begin. A region can wrap around a corner or run along a single row for part of its length.",
+          "The rule is the same for the rows and columns. A region shape changes which cells share a constraint, so the first step on a jigsaw sheet is to mark the regions in pencil. Trace each region with a finger or a pencil, count its cells, and confirm that each region has as many cells as the grid is wide. A region with the wrong count means the sheet was misread, not that the puzzle is broken.",
+          "Once the regions are clear, use them exactly as you would use boxes. A digit that is missing from a region can be placed only in a cell that also sits in an empty row and column for that digit. The region test often produces the first placement on a jigsaw sheet, so look there before you test the rows.",
+        ],
+      },
+      {
+        heading: "Apply the three binary rules",
+        paragraphs: [
+          "A binary puzzle asks you to fill every blank with a zero or a one. Three rules hold at once. Each row and each column must contain the same number of zeros and ones. No three cells in a line may be the same digit in a row. And no two rows may match, and no two columns may match. The first two rules are checked one line at a time, and the third rule is checked across the whole grid.",
+          "Start with the lines that already hold half of one digit. If a row already has its full set of zeros, every remaining cell in that row must be a one. The same logic applies to columns. This is the fastest first step, because it turns several blanks into placements with no guessing.",
+          "The no-three rule catches many mistakes. When two equal digits sit side by side, the cell next to them must be the other digit. Test each blank by asking whether it would create three equal digits in a row or column. If the answer is yes, the cell must take the other value.",
+          "The duplicate rule is the last check. Once most of the grid is filled, compare the finished rows and then the finished columns. Two identical rows break the puzzle, so a near-complete grid with two matching lines usually has a single wrong cell somewhere above or beside them.",
+        ],
+      },
+      {
+        heading: "Check your work and use the answer key",
+        steps: [
+          "Read each row and each column once after you finish. Confirm that every digit appears the right number of times.",
+          "For sudoku, check each box or region against the digits 1 to the grid size.",
+          "For binary, confirm the no-three rule and the no-duplicate rule before you open the answer key.",
+          "Open the answer key only after you have finished, or when you are stuck on one specific line.",
+        ],
+        paragraphs: [
+          "The answer key is printed on the same sheet, so it is easy to peek. Use it as a checker rather than a shortcut. Read one row of the key, find the cell where your answer differs, and then reason about why the digit must change. If you can explain the difference, you have learned the rule that the puzzle was testing.",
+          "A sheet that you solved with one wrong digit is not a failure. Erase the digit that caused the trouble, then return to the last line that you filled correctly. Most wrong entries show up within two or three placements of the mistake, so the search for the error is short.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Do I need to guess on a sudoku sheet?",
+        answer: "Most sheets in the kit solve without guessing. When a sheet stalls, look for a hidden single first. Use a guess only when you can erase it cleanly and when you have written the digit in pencil.",
+      },
+      {
+        question: "What makes a binary puzzle different from sudoku?",
+        answer: "Binary puzzles use only zeros and ones, and each line must hold equal counts of each digit. The no-three rule and the no-duplicate rule add structure that sudoku does not use, so the reasoning looks different even though the goal is the same.",
+      },
+      {
+        question: "Can I print the sheets on A4 paper?",
+        answer: "Yes. Every sudoku and binary sheet fits one US Letter page and one A4 page. Choose the paper size in the print dialog and keep the scale at one hundred percent.",
+      },
+    ],
+    relatedSlugs: ["paper-puzzles-without-a-screen", "printing-browser-sheets-on-letter-and-a4"],
+  },
+  {
+    id: "guide-kakuro-and-futoshiki-kit",
+    slug: "kakuro-and-futoshiki-kit-guide",
+    status: "published",
+    title: "Kakuro and futoshiki on paper: sums, signs and checking a grid",
+    summary: "Read kakuro cross-sums, follow futoshiki inequality signs and check a finished grid. Practical guidance for the Kakuro & Futoshiki Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: ["kakuro", "futoshiki", "cross sums", "logic", "printable"],
+    featured: false,
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    seo: {
+      title: "Kakuro and futoshiki on paper: sums, signs and checks | NoCharge Guides",
+      description: "Read kakuro cross-sums, follow futoshiki inequality signs and check a finished grid. Practical printable guidance with answer-key steps.",
+    },
+    sections: [
+      {
+        heading: "Read a kakuro clue",
+        paragraphs: [
+          "A kakuro grid looks like a crossword made of numbers. Black cells hold the clues, and white cells hold the digits you write. Each clue cell is split by a diagonal line. The sum in the top right corner is the total of the white run to its right, and the sum in the bottom left is the total of the white run below it. A run is any unbroken line of white cells that starts beside or under a clue.",
+          "Every run must total the clue, and no digit may repeat inside one run. The digits are 1 to 9, so a run of two cells can total anything from three to seventeen, and a run of three cells totals at least six. Short runs are easier to decode, because a small sum allows only a few combinations of digits.",
+          "Begin with the clues that have the fewest cells. A two-cell clue with a sum of four can hold only one and three, or three and one. A two-cell clue with a sum of seventeen must hold eight and nine. Work outward from the short runs, because the digits you place there limit the longer runs that cross them.",
+        ],
+        table: {
+          caption: "Kakuro sums for short runs",
+          headers: ["Run length", "Smallest total", "Largest total", "Example"],
+          rows: [
+            ["2 cells", "3 (1+2)", "17 (8+9)", "A total of 4 means 1 and 3"],
+            ["3 cells", "6 (1+2+3)", "24 (7+8+9)", "A total of 6 means 1, 2 and 3"],
+            ["4 cells", "10 (1+2+3+4)", "30 (6+7+8+9)", "A total of 10 means 1, 2, 3 and 4"],
+          ],
+        },
+      },
+      {
+        heading: "Solve crossing runs in order",
+        steps: [
+          "List every run with its sum and its length. Write the list in the margin before you write any digits.",
+          "Solve the two-cell runs first. Each one has a small set of digit pairs, so the candidates are easy to narrow.",
+          "Where two runs cross, a digit that works for one run must also work for the other. Use that crossing to rule out pairs.",
+          "Fill the longest runs last. By then most of their cells are fixed, and the remaining sum shows which digits are left.",
+          "Check each run for repeated digits before you move on. A run with two identical digits is invalid, even when the sum is correct.",
+        ],
+        paragraphs: [
+          "Kakuro rewards a patient record. Keep a small list of the digit pairs and triples that total each sum, and cross them out as the grid fills. The list is the same for every grid, so it becomes a fast reference after the first few sheets.",
+          "The sheets in this kit use grids from three cells to eight cells per side. A larger grid has more runs, but each run is still checked the same way. Scale your method with the grid rather than trying to solve a larger sheet in a single pass.",
+        ],
+        links: [
+          { label: "Kakuro: 5x5 crossing starter", path: "/printables/kakuro-5x5-crossing-starter/" },
+          { label: "Kakuro: 8x8 long-run introduction", path: "/printables/kakuro-8x8-long-run-introduction/" },
+        ],
+      },
+      {
+        heading: "Follow futoshiki inequality signs",
+        paragraphs: [
+          "A futoshiki is a Latin square: each digit from 1 to the grid size appears once in every row and once in every column. The extra clues are signs between neighbouring cells. A less-than sign means the cell on the left, or the cell above, is the smaller digit. A greater-than sign means it is the larger digit. The sign always points at the smaller value, so a glance at the sign tells you which way the inequality runs.",
+          "Signs between two cells in a row are written across the gap, and signs between two cells in a column are written in the gap below the upper cell. A vertical sign is turned a quarter turn so that it still points toward the smaller cell. Check the direction of each sign before you use it, because a reversed reading is the most common cause of a wrong answer.",
+          "Start with the cells that have the most signs. A cell that must be smaller than a neighbour cannot hold the largest digit, and a cell that must be larger than a neighbour cannot hold the smallest. Those two facts alone can rule out several candidates. Combine the signs with the Latin-square rule, which says that a digit cannot repeat in a row or column.",
+        ],
+      },
+      {
+        heading: "Check a finished grid",
+        steps: [
+          "Read each row and each column. Confirm that every digit from 1 to the grid size appears exactly once.",
+          "For each futoshiki sign, confirm that the smaller digit sits on the side the sign points to.",
+          "For each kakuro clue, add the digits in the run and confirm that the total matches the clue.",
+          "Confirm that no kakuro run repeats a digit, even when its total is correct.",
+        ],
+        paragraphs: [
+          "The answer key lists each solved row, so you can compare a line at a time. If one row differs, look at the signs and runs that cross it before you change anything else. The mistake usually sits in a cell that two constraints share.",
+          "When you finish a kakuro or futoshiki sheet, write the total or the sign beside each solved cell in a light pencil mark. Those marks make a second check quick, and they show where a mistake would have crept in if you were solving a larger grid next time.",
+        ],
+      },
+      {
+        heading: "Use the answer key and print the sheets",
+        paragraphs: [
+          "The answer key is printed on the same page, below the grid, so it is easy to read after you finish. Use the key to check a single line, not as a shortcut for the whole sheet. Solving the puzzle is the skill the sheet is training, and the key is there to confirm your reasoning.",
+          "Every kakuro and futoshiki sheet in the kit is designed for one US Letter page and one A4 page. Print in black and white, keep the scale at one hundred percent, and use a sharp pencil so that the diagonal lines in the clue cells stay clear. A printed sum is easier to read when the paper is flat and the margins are not cut off.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Which sum does the kakuro clue give?",
+        answer: "The top right sum is the run to the right of the clue, and the bottom left sum is the run below it. A clue with only one sum points only one way.",
+      },
+      {
+        question: "Can a kakuro run repeat a digit?",
+        answer: "No. Every white cell in one run holds a different digit from 1 to 9. A run can total the clue and still be wrong if it repeats a digit.",
+      },
+      {
+        question: "What does a futoshiki sign point to?",
+        answer: "A sign always points to the smaller digit. A less-than sign means the cell it touches on the left, or above, is smaller than its partner on the right, or below.",
+      },
+    ],
+    relatedSlugs: ["paper-puzzles-without-a-screen", "how-to-solve-nonograms-on-paper"],
+  },
 ];

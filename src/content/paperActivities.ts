@@ -125,12 +125,34 @@ export interface LetterBankActivity {
   players: readonly string[];
 }
 
+/** Kakuro: '#' marks a black cell and '' a white cell. A clue sits in a black cell: `across` sums the white run to its right, `down` the run below. */
+export interface KakuroClue { row: number; column: number; across?: number; down?: number }
+export interface KakuroActivity {
+  type: 'kakuro';
+  grid: readonly (readonly string[])[];
+  clues: readonly KakuroClue[];
+  /** Answer-key grid: the solved digits, with '#' kept on black cells. */
+  solution?: readonly (readonly string[])[];
+}
+export interface FutoshikiActivity {
+  type: 'futoshiki';
+  grid: readonly (readonly string[])[];
+  inequalities: readonly { a: CellPosition; b: CellPosition; sign: '<' | '>' }[];
+  solution?: readonly (readonly string[])[];
+}
+export interface BinaryActivity {
+  type: 'binary';
+  grid: readonly (readonly string[])[];
+  solution?: readonly (readonly string[])[];
+}
+
 export type PaperActivity =
   | FleetGridActivity
   | LetterBankActivity
-  | { type: 'kakuro'; across: readonly number[]; down: readonly number[] }
-  | { type: 'futoshiki'; grid: readonly (readonly string[])[]; inequalities: readonly { a: CellPosition; b: CellPosition; sign: '<' | '>' }[] }
-  | { type: 'binary' | 'number-path'; grid: readonly (readonly string[])[] }
+  | KakuroActivity
+  | FutoshikiActivity
+  | BinaryActivity
+  | { type: 'number-path'; grid: readonly (readonly string[])[] }
   | { type: 'bridges'; size: number; islands: readonly { x: number; y: number; degree: number }[] }
   | { type: 'loop'; clues: readonly (readonly (number | null)[])[] }
   | { type: 'crossword'; grid: readonly (readonly string[])[]; clues: readonly { number: number; direction: 'Across' | 'Down'; text: string; row: number; column: number; answer: string }[] }
@@ -274,6 +296,109 @@ function validWordSearch(a: Record<string, unknown>): boolean {
   });
 }
 
+/** Shared checks for the grid-based logic leaves. Solutions are checked against the rules; uniqueness is tested offline. */
+const isDigitGrid = (grid: unknown, n: number, digits: (c: string) => boolean): grid is string[][] =>
+  Array.isArray(grid) && grid.length === n && grid.every(row => Array.isArray(row) && row.length === n && row.every(c => typeof c === 'string' && digits(c)));
+
+function validKakuro(a: Record<string, unknown>): boolean {
+  const grid = a.grid as string[][] | undefined;
+  if (!Array.isArray(grid) || grid.length < 3 || grid.length > 8) return false;
+  const n = grid.length;
+  if (!isDigitGrid(grid, n, c => c === '#' || c === '')) return false;
+  const black = (r: number, c: number) => grid[r]?.[c] === '#';
+  if (!Array.isArray(a.clues) || a.clues.length === 0) return false;
+  const seen = new Set<string>();
+  const sumOk = (v: unknown) => Number.isInteger(v) && (v as number) >= 3 && (v as number) <= 45;
+  for (const clue of a.clues as KakuroClue[]) {
+    if (!clue || !Number.isInteger(clue.row) || !Number.isInteger(clue.column)) return false;
+    const { row, column } = clue;
+    if (row < 0 || column < 0 || row >= n || column >= n || !black(row, column)) return false;
+    const key = `${row},${column}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    if (clue.across === undefined && clue.down === undefined) return false;
+    if (clue.across !== undefined && (!sumOk(clue.across) || column + 1 >= n || black(row, column + 1))) return false;
+    if (clue.down !== undefined && (!sumOk(clue.down) || row + 1 >= n || black(row + 1, column))) return false;
+  }
+  // Every white cell must lie in one across run and one down run, each at least two cells long, and each run must be clued.
+  for (let r = 0; r < n; r += 1) for (let c = 0; c < n; c += 1) {
+    if (black(r, c)) continue;
+    const runStart = (rr: number, cc: number, dr: number, dc: number) => { let x = rr, y = cc; while (x - dr >= 0 && y - dc >= 0 && !black(x - dr, y - dc)) { x -= dr; y -= dc; } return [x, y]; };
+    const [ar, ac] = runStart(r, c, 0, 1);
+    const [dr, dc] = runStart(r, c, 1, 0);
+    const clueAcross = (a.clues as KakuroClue[]).find(k => k.row === ar && k.column === ac - 1);
+    const clueDown = (a.clues as KakuroClue[]).find(k => k.row === dr - 1 && k.column === dc);
+    if (!clueAcross || clueAcross.across === undefined || !clueDown || clueDown.down === undefined) return false;
+    const runLength = (sr: number, sc: number, rr: number, cc: number) => { let len = 0; for (let x = sr, y = sc; x < n && y < n && !black(x, y); x += rr, y += cc) len += 1; return len; };
+    if (runLength(ar, ac, 0, 1) < 2 || runLength(dr, dc, 1, 0) < 2) return false;
+  }
+  if (a.solution !== undefined) {
+    const solution = a.solution as string[][];
+    if (!isDigitGrid(solution, n, c => c === '#' || /^[1-9]$/.test(c))) return false;
+    for (let r = 0; r < n; r += 1) for (let c = 0; c < n; c += 1) if ((solution[r][c] === '#') !== black(r, c)) return false;
+    for (const clue of a.clues as KakuroClue[]) {
+      for (const dir of ['across', 'down'] as const) {
+        if (clue[dir] === undefined) continue;
+        const [dr, dc] = dir === 'across' ? [0, 1] : [1, 0];
+        const digits: string[] = [];
+        for (let r = clue.row + dr, c = clue.column + dc; r < n && c < n && !black(r, c); r += dr, c += dc) digits.push(solution[r][c]);
+        if (new Set(digits).size !== digits.length) return false;
+        if (digits.reduce((sum, d) => sum + Number(d), 0) !== clue[dir]) return false;
+      }
+    }
+  }
+  return true;
+}
+
+function validFutoshiki(a: Record<string, unknown>): boolean {
+  const grid = a.grid as string[][] | undefined;
+  if (!Array.isArray(grid) || grid.length < 4 || grid.length > 6) return false;
+  const n = grid.length;
+  if (!isDigitGrid(grid, n, c => c === '' || (/^[1-9]$/.test(c) && Number(c) <= n))) return false;
+  if (!Array.isArray(a.inequalities) || a.inequalities.length === 0) return false;
+  const inside = (p: unknown): p is CellPosition => Array.isArray(p) && p.length === 2 && p.every(x => Number.isInteger(x) && x >= 0 && x < n);
+  const pairs = new Set<string>();
+  for (const v of a.inequalities as { a?: unknown; b?: unknown; sign?: unknown }[]) {
+    if (!v || !inside(v.a) || !inside(v.b) || Math.abs(v.a[0] - v.b[0]) + Math.abs(v.a[1] - v.b[1]) !== 1) return false;
+    if (v.sign !== '<' && v.sign !== '>') return false;
+    const key = [`${v.a[0]},${v.a[1]}`, `${v.b[0]},${v.b[1]}`].sort().join('|');
+    if (pairs.has(key)) return false;
+    pairs.add(key);
+  }
+  if (a.solution !== undefined) {
+    const solution = a.solution as string[][];
+    if (!isDigitGrid(solution, n, c => /^[1-9]$/.test(c) && Number(c) <= n)) return false;
+    for (let r = 0; r < n; r += 1) for (let c = 0; c < n; c += 1) {
+      if (grid[r][c] && grid[r][c] !== solution[r][c]) return false;
+      if (new Set(solution[r]).size !== n || new Set(solution.map(row => row[c])).size !== n) return false;
+    }
+    for (const v of a.inequalities as { a: CellPosition; b: CellPosition; sign: '<' | '>' }[]) {
+      const x = Number(solution[v.a[0]][v.a[1]]), y = Number(solution[v.b[0]][v.b[1]]);
+      if (v.sign === '<' ? !(x < y) : !(x > y)) return false;
+    }
+  }
+  return true;
+}
+
+function validBinary(a: Record<string, unknown>): boolean {
+  const grid = a.grid as string[][] | undefined;
+  if (!Array.isArray(grid) || ![4, 6, 8, 10].includes(grid.length)) return false;
+  const n = grid.length;
+  if (!isDigitGrid(grid, n, c => c === '' || c === '0' || c === '1')) return false;
+  if (a.solution !== undefined) {
+    const solution = a.solution as string[][];
+    if (!isDigitGrid(solution, n, c => c === '0' || c === '1')) return false;
+    const half = n / 2;
+    const lineOk = (line: string[]) => line.filter(x => x === '0').length === half
+      && !line.some((x, i) => i < n - 2 && x === line[i + 1] && x === line[i + 2]);
+    const cols = Array.from({ length: n }, (_, c) => solution.map(row => row[c]));
+    if (!solution.every(lineOk) || !cols.every(lineOk)) return false;
+    if (new Set(solution.map(row => row.join(''))).size !== n || new Set(cols.map(col => col.join(''))).size !== n) return false;
+    for (let r = 0; r < n; r += 1) for (let c = 0; c < n; c += 1) if (grid[r][c] && grid[r][c] !== solution[r][c]) return false;
+  }
+  return true;
+}
+
 export function isPaperActivity(value: unknown): value is PaperActivity {
   if (!value || typeof value !== 'object') return false;
   const a = value as Record<string, unknown>;
@@ -315,12 +440,9 @@ export function isPaperActivity(value: unknown): value is PaperActivity {
     }
     case 'dots-and-boxes': return validDotsBoxes(a);
     case 'tic-tac-toe': return validTicTacToe(a);
-    case 'kakuro': return Array.isArray(a.across) && Array.isArray(a.down) && [a.across, a.down].every(sums => sums.length >= 2 && sums.length <= 4 && sums.every(n => integer(n, 3, 30)));
-    case 'futoshiki': return matrix(a.grid) && a.grid.length === 4 && a.grid.every(row => row.length === 4 && row.every(c => c === '' || /^[1-4]$/.test(c))) && Array.isArray(a.inequalities) && a.inequalities.length > 0 && a.inequalities.every((v: { a?: unknown; b?: unknown; sign?: unknown }) => {
-      const pos = (p: unknown): p is number[] => Array.isArray(p) && p.length === 2 && p.every(n => integer(n, 0, 3));
-      return v && pos(v.a) && pos(v.b) && Math.abs(v.a[0] - v.b[0]) + Math.abs(v.a[1] - v.b[1]) === 1 && (v.sign === '<' || v.sign === '>');
-    });
-    case 'binary': return matrix(a.grid) && a.grid.length === 4 && a.grid.every(row => row.length === 4 && row.every(c => c === '' || c === '0' || c === '1'));
+    case 'kakuro': return validKakuro(a);
+    case 'futoshiki': return validFutoshiki(a);
+    case 'binary': return validBinary(a);
     case 'number-path': return matrix(a.grid) && [3, 4].includes(a.grid.length) && a.grid.every(row => row.length === (a.grid as string[][]).length && row.every(c => c === '' || integer(Number(c), 1, (a.grid as string[][]).length ** 2)));
     case 'bridges': return integer(a.size, 3, 9) && Array.isArray(a.islands) && a.islands.length >= 4 && a.islands.length <= 9 && a.islands.every((i: { x?: unknown; y?: unknown; degree?: unknown }) => i && integer(i.x, 0, Number(a.size) - 1) && integer(i.y, 0, Number(a.size) - 1) && integer(i.degree, 1, 8)) && new Set(a.islands.map((i: {x: number; y: number}) => `${i.x},${i.y}`)).size === a.islands.length;
     case 'loop': return Array.isArray(a.clues) && a.clues.length === 3 && a.clues.every(row => Array.isArray(row) && row.length === 3 && row.every(n => n === null || integer(n, 0, 3)));

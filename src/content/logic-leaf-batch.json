@@ -1,0 +1,10711 @@
+[
+  {
+    "leafId": "P01",
+    "slotId": "P01-15",
+    "slug": "sudoku-4x4-mixed-region-practice",
+    "title": "Sudoku: 4x4 mixed-region practice",
+    "sheetType": "sudoku",
+    "summary": "4x4 mixed-region practice: a 4×4 sudoku with 10 given digits, a starter starting point, and irregular regions in place of boxes.",
+    "instructions": "Fill every blank with a digit from 1 to 4. Each row and each column must hold every digit once, and so must each irregular region. Given digits stay where they are.",
+    "prompts": [
+      "Row 2 has 3 given digits; it still needs 3.",
+      "Work through the rows and columns with the fewest blanks first, then check each box or region."
+    ],
+    "grid": [
+      [
+        "",
+        "1",
+        "",
+        ""
+      ],
+      [
+        "1",
+        "2",
+        "",
+        "4"
+      ],
+      [
+        "2",
+        "",
+        "4",
+        "1"
+      ],
+      [
+        "",
+        "4",
+        "1",
+        "2"
+      ]
+    ],
+    "answers": [
+      "4 1 2 3",
+      "1 2 3 4",
+      "2 3 4 1",
+      "3 4 1 2"
+    ],
+    "regions": [
+      [
+        "C",
+        "B",
+        "A",
+        "A"
+      ],
+      [
+        "C",
+        "B",
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "D",
+        "B",
+        "A"
+      ],
+      [
+        "C",
+        "D",
+        "D",
+        "D"
+      ]
+    ],
+    "difficulty": "starter"
+  },
+  {
+    "leafId": "P01",
+    "slotId": "P01-16",
+    "slug": "sudoku-6x6-two-by-three-introduction",
+    "title": "Sudoku: 6x6 two-by-three introduction",
+    "sheetType": "sudoku",
+    "summary": "6x6 two-by-three introduction: a 6×6 sudoku with 17 given digits, a starter starting point, and 2×3 boxes marked with heavy lines.",
+    "instructions": "Fill every blank with a digit from 1 to 6. Each row and each column must hold every digit once, and so must each box. Given digits stay where they are.",
+    "prompts": [
+      "Row 1 has 4 given digits; it still needs 2, 5.",
+      "Work through the rows and columns with the fewest blanks first, then check each box or region."
+    ],
+    "grid": [
+      [
+        "4",
+        "6",
+        "1",
+        "",
+        "3",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "6",
+        ""
+      ],
+      [
+        "1",
+        "",
+        "",
+        "5",
+        "2",
+        ""
+      ],
+      [
+        "",
+        "",
+        "2",
+        "",
+        "",
+        "3"
+      ],
+      [
+        "2",
+        "",
+        "6",
+        "",
+        "",
+        "4"
+      ],
+      [
+        "5",
+        "4",
+        "3",
+        "",
+        "1",
+        ""
+      ]
+    ],
+    "answers": [
+      "4 6 1 2 3 5",
+      "3 2 5 4 6 1",
+      "1 3 4 5 2 6",
+      "6 5 2 1 4 3",
+      "2 1 6 3 5 4",
+      "5 4 3 6 1 2"
+    ],
+    "difficulty": "starter"
+  },
+  {
+    "leafId": "P01",
+    "slotId": "P01-17",
+    "slug": "sudoku-6x6-region-scanning",
+    "title": "Sudoku: 6x6 region scanning",
+    "sheetType": "sudoku",
+    "summary": "6x6 region scanning: a 6×6 sudoku with 17 given digits, a steady starting point, and 2×3 boxes marked with heavy lines.",
+    "instructions": "Fill every blank with a digit from 1 to 6. Each row and each column must hold every digit once, and so must each box. Given digits stay where they are.",
+    "prompts": [
+      "Row 5 has 4 given digits; it still needs 1, 6.",
+      "Work through the rows and columns with the fewest blanks first, then check each box or region."
+    ],
+    "grid": [
+      [
+        "",
+        "",
+        "4",
+        "",
+        "1",
+        "5"
+      ],
+      [
+        "6",
+        "1",
+        "",
+        "2",
+        "",
+        ""
+      ],
+      [
+        "1",
+        "",
+        "",
+        "3",
+        "",
+        ""
+      ],
+      [
+        "",
+        "3",
+        "",
+        "1",
+        "",
+        "6"
+      ],
+      [
+        "2",
+        "4",
+        "",
+        "5",
+        "",
+        "3"
+      ],
+      [
+        "",
+        "6",
+        "3",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "answers": [
+      "3 2 4 6 1 5",
+      "6 1 5 2 3 4",
+      "1 5 6 3 4 2",
+      "4 3 2 1 5 6",
+      "2 4 1 5 6 3",
+      "5 6 3 4 2 1"
+    ],
+    "difficulty": "steady"
+  },
+  {
+    "leafId": "P01",
+    "slotId": "P01-18",
+    "slug": "sudoku-6x6-hidden-singles",
+    "title": "Sudoku: 6x6 hidden singles",
+    "sheetType": "sudoku",
+    "summary": "6x6 hidden singles: a 6×6 sudoku with 10 given digits, a considered starting point, and 2×3 boxes marked with heavy lines.",
+    "instructions": "Fill every blank with a digit from 1 to 6. Each row and each column must hold every digit once, and so must each box. Given digits stay where they are.",
+    "prompts": [
+      "Row 1 has 3 given digits; it still needs 2, 3, 6.",
+      "Work through the rows and columns with the fewest blanks first, then check each box or region."
+    ],
+    "grid": [
+      [
+        "5",
+        "4",
+        "",
+        "",
+        "1",
+        ""
+      ],
+      [
+        "6",
+        "",
+        "",
+        "",
+        "",
+        "5"
+      ],
+      [
+        "3",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "",
+        "1",
+        "",
+        "",
+        "5",
+        "3"
+      ],
+      [
+        "",
+        "",
+        "",
+        "2",
+        "",
+        ""
+      ]
+    ],
+    "answers": [
+      "5 4 3 6 1 2",
+      "6 2 1 3 4 5",
+      "3 5 4 1 2 6",
+      "1 6 2 5 3 4",
+      "2 1 6 4 5 3",
+      "4 3 5 2 6 1"
+    ],
+    "difficulty": "considered"
+  },
+  {
+    "leafId": "P01",
+    "slotId": "P01-19",
+    "slug": "sudoku-9x9-classic-easy-to-hard",
+    "title": "Sudoku: 9x9 classic, easy to hard",
+    "sheetType": "sudoku",
+    "summary": "9x9 classic, easy to hard: a 9×9 sudoku with 41 given digits, a steady starting point, and 3×3 boxes marked with heavy lines.",
+    "instructions": "Fill every blank with a digit from 1 to 9. Each row and each column must hold every digit once, and so must each box. Given digits stay where they are.",
+    "prompts": [
+      "Row 3 has 6 given digits; it still needs 2, 4, 9.",
+      "Work through the rows and columns with the fewest blanks first, then check each box or region."
+    ],
+    "grid": [
+      [
+        "5",
+        "1",
+        "9",
+        "",
+        "",
+        "",
+        "",
+        "4",
+        "3"
+      ],
+      [
+        "2",
+        "",
+        "",
+        "",
+        "",
+        "8",
+        "",
+        "",
+        "1"
+      ],
+      [
+        "3",
+        "8",
+        "",
+        "5",
+        "1",
+        "",
+        "",
+        "7",
+        "6"
+      ],
+      [
+        "1",
+        "4",
+        "",
+        "2",
+        "7",
+        "",
+        "9",
+        "3",
+        ""
+      ],
+      [
+        "",
+        "5",
+        "",
+        "",
+        "8",
+        "",
+        "7",
+        "",
+        ""
+      ],
+      [
+        "",
+        "9",
+        "2",
+        "",
+        "",
+        "",
+        "6",
+        "1",
+        "8"
+      ],
+      [
+        "",
+        "",
+        "1",
+        "",
+        "",
+        "5",
+        "",
+        "6",
+        ""
+      ],
+      [
+        "",
+        "2",
+        "6",
+        "",
+        "9",
+        "4",
+        "",
+        "5",
+        "7"
+      ],
+      [
+        "4",
+        "3",
+        "",
+        "",
+        "2",
+        "",
+        "",
+        "8",
+        ""
+      ]
+    ],
+    "answers": [
+      "5 1 9 7 6 2 8 4 3",
+      "2 6 7 3 4 8 5 9 1",
+      "3 8 4 5 1 9 2 7 6",
+      "1 4 8 2 7 6 9 3 5",
+      "6 5 3 9 8 1 7 2 4",
+      "7 9 2 4 5 3 6 1 8",
+      "9 7 1 8 3 5 4 6 2",
+      "8 2 6 1 9 4 3 5 7",
+      "4 3 5 6 2 7 1 8 9"
+    ],
+    "difficulty": "steady"
+  },
+  {
+    "leafId": "P01",
+    "slotId": "P01-20",
+    "slug": "sudoku-6x6-balanced-clue-layout",
+    "title": "Sudoku: 6x6 balanced clue layout",
+    "sheetType": "sudoku",
+    "summary": "6x6 balanced clue layout: a 6×6 sudoku with 16 given digits, a steady starting point, and 2×3 boxes marked with heavy lines.",
+    "instructions": "Fill every blank with a digit from 1 to 6. Each row and each column must hold every digit once, and so must each box. Given digits stay where they are.",
+    "prompts": [
+      "Row 1 has 4 given digits; it still needs 2, 4.",
+      "Work through the rows and columns with the fewest blanks first, then check each box or region."
+    ],
+    "grid": [
+      [
+        "",
+        "6",
+        "3",
+        "1",
+        "",
+        "5"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "4",
+        ""
+      ],
+      [
+        "",
+        "2",
+        "",
+        "",
+        "",
+        "3"
+      ],
+      [
+        "5",
+        "",
+        "1",
+        "4",
+        "",
+        ""
+      ],
+      [
+        "",
+        "1",
+        "5",
+        "",
+        "3",
+        ""
+      ],
+      [
+        "",
+        "4",
+        "6",
+        "2",
+        "",
+        ""
+      ]
+    ],
+    "answers": [
+      "4 6 3 1 2 5",
+      "1 5 2 3 4 6",
+      "6 2 4 5 1 3",
+      "5 3 1 4 6 2",
+      "2 1 5 6 3 4",
+      "3 4 6 2 5 1"
+    ],
+    "difficulty": "steady"
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-01",
+    "slug": "kakuro-two-cell-sums-introduction",
+    "title": "Kakuro: Two-cell sums introduction",
+    "summary": "Two-cell sums introduction: a 3×3 cross-sum grid with 4 white cells, 4 clued runs and a longest run of 2 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 2-cell across run beside the clue in row 2, column 1, sums to 12.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 7 · 5",
+      "Row 3: 9 · 8"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          ""
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 16
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 13
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 12
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 17
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "7",
+          "5"
+        ],
+        [
+          "#",
+          "9",
+          "8"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-02",
+    "slug": "kakuro-three-cell-sums-introduction",
+    "title": "Kakuro: Three-cell sums introduction",
+    "summary": "Three-cell sums introduction: a 4×4 cross-sum grid with 8 white cells, 6 clued runs and a longest run of 3 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 3-cell across run beside the clue in row 2, column 1, sums to 16.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 4 · 9 · 3",
+      "Row 3: 1 · 4 · 2",
+      "Row 4: 2 · 3"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 7
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 16
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "down": 5
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 16
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 7
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "across": 5
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "4",
+          "9",
+          "3"
+        ],
+        [
+          "#",
+          "1",
+          "4",
+          "2"
+        ],
+        [
+          "#",
+          "2",
+          "3",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-03",
+    "slug": "kakuro-distinct-digit-sum-practice",
+    "title": "Kakuro: Distinct-digit sum practice",
+    "summary": "Distinct-digit sum practice: a 4×4 cross-sum grid with 7 white cells, 6 clued runs and a longest run of 3 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 3-cell down run beside the clue in row 1, column 3, sums to 22.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 9 · 8",
+      "Row 3: 5 · 9 · 6",
+      "Row 4: 5 · 3"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "",
+          ""
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 14
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 22
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 17
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "down": 9
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 20
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "across": 8
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "9",
+          "8",
+          "#"
+        ],
+        [
+          "#",
+          "5",
+          "9",
+          "6"
+        ],
+        [
+          "#",
+          "#",
+          "5",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-04",
+    "slug": "kakuro-5x5-crossing-starter",
+    "title": "Kakuro: 5x5 crossing starter",
+    "summary": "5x5 crossing starter: a 5×5 cross-sum grid with 8 white cells, 6 clued runs and a longest run of 3 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 3-cell across run beside the clue in row 2, column 2, sums to 15.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 9 · 4 · 2",
+      "Row 3: 7 · 1 · 3",
+      "Row 4: 6 · 1",
+      "Row 5: no white cells"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 2,
+          "down": 16
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "down": 11
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "down": 6
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "across": 15
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "across": 11
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "across": 7
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "9",
+          "4",
+          "2"
+        ],
+        [
+          "#",
+          "#",
+          "7",
+          "1",
+          "3"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "6",
+          "1"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-05",
+    "slug": "kakuro-5x5-short-run-grid",
+    "title": "Kakuro: 5x5 short-run grid",
+    "summary": "5x5 short-run grid: a 5×5 cross-sum grid with 8 white cells, 8 clued runs and a longest run of 2 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 2-cell across run beside the clue in row 2, column 1, sums to 4.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 3 · 1",
+      "Row 3: 9 · 3",
+      "Row 4: 9 · 5",
+      "Row 5: 1 · 3"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 12
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 4
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 4
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 12
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "down": 10
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "down": 8
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "across": 14
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "across": 4
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "3",
+          "1",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "9",
+          "3",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "9",
+          "5"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "1",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-06",
+    "slug": "kakuro-5x5-edge-crossing-grid",
+    "title": "Kakuro: 5x5 edge crossing grid",
+    "summary": "5x5 edge crossing grid: a 5×5 cross-sum grid with 9 white cells, 8 clued runs and a longest run of 3 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 3-cell across run beside the clue in row 3, column 2, sums to 13.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 5 · 9",
+      "Row 3: 5 · 1 · 7",
+      "Row 4: 3 · 9",
+      "Row 5: 5 · 1"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 3,
+          "down": 6
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "down": 16
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "across": 14,
+          "down": 15
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "across": 13,
+          "down": 8
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "across": 12
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 6
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "5",
+          "9"
+        ],
+        [
+          "#",
+          "#",
+          "5",
+          "1",
+          "7"
+        ],
+        [
+          "#",
+          "3",
+          "9",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "5",
+          "1",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-07",
+    "slug": "kakuro-5x5-mixed-sums",
+    "title": "Kakuro: 5x5 mixed sums",
+    "summary": "5x5 mixed sums: a 5×5 cross-sum grid with 8 white cells, 7 clued runs and a longest run of 4 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 4-cell across run beside the clue in row 3, column 1, sums to 29.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 3 · 1",
+      "Row 3: 9 · 5 · 7 · 8",
+      "Row 4: 7 · 3",
+      "Row 5: no white cells"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 3,
+          "down": 10
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "down": 9
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "down": 16
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "across": 4,
+          "down": 8
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 29
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "across": 10
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "3",
+          "1"
+        ],
+        [
+          "#",
+          "9",
+          "5",
+          "7",
+          "8"
+        ],
+        [
+          "#",
+          "7",
+          "3",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-08",
+    "slug": "kakuro-6x6-two-cell-focus",
+    "title": "Kakuro: 6x6 two-cell focus",
+    "summary": "6x6 two-cell focus: a 6×6 cross-sum grid with 12 white cells, 12 clued runs and a longest run of 2 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 2-cell across run beside the clue in row 2, column 1, sums to 11.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 9 · 2",
+      "Row 3: 4 · 1 · 1 · 3",
+      "Row 4: 9 · 8",
+      "Row 5: 3 · 1",
+      "Row 6: 5 · 9"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 13
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 3
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 11
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "down": 10
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "down": 11
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 5
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "across": 4
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "down": 8
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "down": 10
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "across": 17
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 4
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "across": 14
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "9",
+          "2",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "4",
+          "1",
+          "#",
+          "1",
+          "3"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "9",
+          "8"
+        ],
+        [
+          "#",
+          "3",
+          "1",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "5",
+          "9",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-09",
+    "slug": "kakuro-6x6-three-cell-focus",
+    "title": "Kakuro: 6x6 three-cell focus",
+    "summary": "6x6 three-cell focus: a 6×6 cross-sum grid with 14 white cells, 13 clued runs and a longest run of 3 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 3-cell down run beside the clue in row 1, column 4, sums to 14.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 7 · 2",
+      "Row 3: 9 · 5",
+      "Row 4: 7 · 5",
+      "Row 5: 1 · 5 · 1 · 2",
+      "Row 6: 5 · 9 · 6 · 9"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 2,
+          "down": 16
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "down": 14
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "across": 9
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "across": 14
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "down": 12
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "down": 6
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "across": 12,
+          "down": 14
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "down": 11
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 6
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "across": 3
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "across": 14
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "across": 15
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "7",
+          "2",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "9",
+          "5",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "7",
+          "5",
+          "#"
+        ],
+        [
+          "#",
+          "1",
+          "5",
+          "#",
+          "1",
+          "2"
+        ],
+        [
+          "#",
+          "5",
+          "9",
+          "#",
+          "6",
+          "9"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-10",
+    "slug": "kakuro-6x6-mixed-run-focus",
+    "title": "Kakuro: 6x6 mixed-run focus",
+    "summary": "6x6 mixed-run focus: a 6×6 cross-sum grid with 15 white cells, 12 clued runs and a longest run of 5 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 5-cell down run beside the clue in row 1, column 3, sums to 28.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 7 · 6 · 7 · 9",
+      "Row 3: 3 · 5 · 1 · 2 · 7",
+      "Row 4: 7 · 2",
+      "Row 5: 1 · 8",
+      "Row 6: 4 · 2"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 10
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 28
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "down": 9
+        },
+        {
+          "row": 0,
+          "column": 5,
+          "down": 16
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 13
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "across": 16,
+          "down": 3
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 18
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "across": 9,
+          "down": 5
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 9
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "across": 6
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "7",
+          "6",
+          "#",
+          "7",
+          "9"
+        ],
+        [
+          "#",
+          "3",
+          "5",
+          "1",
+          "2",
+          "7"
+        ],
+        [
+          "#",
+          "#",
+          "7",
+          "2",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "1",
+          "8",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "4",
+          "2",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-11",
+    "slug": "kakuro-6x6-asymmetric-grid",
+    "title": "Kakuro: 6x6 asymmetric grid",
+    "summary": "6x6 asymmetric grid: a 6×6 cross-sum grid with 12 white cells, 10 clued runs and a longest run of 4 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 4-cell across run beside the clue in row 3, column 2, sums to 30.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 2 · 1",
+      "Row 3: 7 · 9 · 8 · 6",
+      "Row 4: 6 · 1 · 9 · 5",
+      "Row 5: 9 · 5",
+      "Row 6: no white cells"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 3,
+          "down": 11
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "down": 18
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "across": 3,
+          "down": 13
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "down": 11
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "across": 30,
+          "down": 15
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "across": 7
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "across": 14
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 14
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "2",
+          "1",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "7",
+          "9",
+          "8",
+          "6"
+        ],
+        [
+          "#",
+          "6",
+          "1",
+          "#",
+          "9",
+          "5"
+        ],
+        [
+          "#",
+          "9",
+          "5",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-12",
+    "slug": "kakuro-7x7-low-sum-combinations",
+    "title": "Kakuro: 7x7 low-sum combinations",
+    "summary": "7x7 low-sum combinations: a 7×7 cross-sum grid with 17 white cells, 13 clued runs and a longest run of 5 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 5-cell across run beside the clue in row 3, column 2, sums to 24.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 1 · 3",
+      "Row 3: 6 · 2 · 3 · 4 · 9",
+      "Row 4: 2 · 4 · 8 · 9",
+      "Row 5: 1 · 3",
+      "Row 6: 1 · 3",
+      "Row 7: 2 · 9"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 5,
+          "down": 5
+        },
+        {
+          "row": 0,
+          "column": 6,
+          "down": 12
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "down": 16
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "down": 10
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "across": 4,
+          "down": 12
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "across": 24,
+          "down": 3
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "across": 23
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 4
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "down": 12
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "across": 4
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "across": 11
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "1",
+          "3"
+        ],
+        [
+          "#",
+          "#",
+          "6",
+          "2",
+          "3",
+          "4",
+          "9"
+        ],
+        [
+          "#",
+          "2",
+          "4",
+          "8",
+          "9",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "1",
+          "3",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "1",
+          "3",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "2",
+          "9",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-13",
+    "slug": "kakuro-7x7-high-sum-combinations",
+    "title": "Kakuro: 7x7 high-sum combinations",
+    "summary": "7x7 high-sum combinations: a 7×7 cross-sum grid with 18 white cells, 15 clued runs and a longest run of 5 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 5-cell down run beside the clue in row 2, column 4, sums to 31.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 3 · 1 · 7 · 9",
+      "Row 3: 9 · 5 · 1 · 2 · 8",
+      "Row 4: 8 · 1 · 6",
+      "Row 5: 9 · 5",
+      "Row 6: 2 · 7",
+      "Row 7: 4 · 6"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 12
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 6
+        },
+        {
+          "row": 0,
+          "column": 5,
+          "down": 15
+        },
+        {
+          "row": 0,
+          "column": 6,
+          "down": 17
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 4
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "down": 31
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "across": 16
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 15
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "across": 10,
+          "down": 6
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "across": 15
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "across": 14,
+          "down": 6
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "across": 9
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "across": 10
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "3",
+          "1",
+          "#",
+          "#",
+          "7",
+          "9"
+        ],
+        [
+          "#",
+          "9",
+          "5",
+          "1",
+          "#",
+          "2",
+          "8"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "8",
+          "1",
+          "6",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "9",
+          "5",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "2",
+          "7",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "4",
+          "6",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-14",
+    "slug": "kakuro-7x7-forced-crossing-digits",
+    "title": "Kakuro: 7x7 forced crossing digits",
+    "summary": "7x7 forced crossing digits: a 7×7 cross-sum grid with 16 white cells, 14 clued runs and a longest run of 3 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 3-cell down run beside the clue in row 1, column 6, sums to 15.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 1 · 7",
+      "Row 3: 1 · 5 · 3",
+      "Row 4: 3 · 4 · 9",
+      "Row 5: 3 · 1",
+      "Row 6: 7 · 4 · 2 · 1",
+      "Row 7: 1 · 3"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          ""
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 5,
+          "down": 15
+        },
+        {
+          "row": 0,
+          "column": 6,
+          "down": 10
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "across": 8,
+          "down": 5
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "across": 9,
+          "down": 8
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "across": 16,
+          "down": 10
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "across": 4
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "down": 3
+        },
+        {
+          "row": 4,
+          "column": 6,
+          "down": 4
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "across": 11
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "across": 3
+        },
+        {
+          "row": 6,
+          "column": 4,
+          "across": 4
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "1",
+          "7"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "1",
+          "5",
+          "3"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "3",
+          "4",
+          "9",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "3",
+          "1",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "7",
+          "4",
+          "#",
+          "2",
+          "1"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "1",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-15",
+    "slug": "kakuro-7x7-mixed-combinations",
+    "title": "Kakuro: 7x7 mixed combinations",
+    "summary": "7x7 mixed combinations: a 7×7 cross-sum grid with 15 white cells, 12 clued runs and a longest run of 4 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 4-cell down run beside the clue in row 3, column 6, sums to 20.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: no white cells",
+      "Row 3: no white cells",
+      "Row 4: 5 · 1 · 7 · 9",
+      "Row 5: 4 · 3 · 8 · 3 · 8",
+      "Row 6: 2 · 8 · 1 · 5",
+      "Row 7: 7 · 9"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 2,
+          "column": 1,
+          "down": 9
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "down": 4
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "down": 20
+        },
+        {
+          "row": 2,
+          "column": 6,
+          "down": 22
+        },
+        {
+          "row": 3,
+          "column": 0,
+          "across": 6
+        },
+        {
+          "row": 3,
+          "column": 3,
+          "down": 10
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "across": 16
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 15
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "across": 11,
+          "down": 15
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "across": 16
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "across": 16
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "5",
+          "1",
+          "#",
+          "#",
+          "7",
+          "9"
+        ],
+        [
+          "#",
+          "4",
+          "3",
+          "8",
+          "#",
+          "3",
+          "8"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "2",
+          "8",
+          "1",
+          "5"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "7",
+          "9",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-16",
+    "slug": "kakuro-8x8-long-run-introduction",
+    "title": "Kakuro: 8x8 long-run introduction",
+    "summary": "8x8 long-run introduction: a 8×8 cross-sum grid with 20 white cells, 17 clued runs and a longest run of 5 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 5-cell across run beside the clue in row 7, column 3, sums to 21.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 7 · 9",
+      "Row 3: 9 · 8",
+      "Row 4: no white cells",
+      "Row 5: 9 · 4",
+      "Row 6: 7 · 1 · 6 · 2 · 6",
+      "Row 7: 5 · 3 · 1 · 4 · 8",
+      "Row 8: 1 · 9 · 8 · 7"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          "#",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          ""
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 16
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 17
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 16
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 17
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "down": 16
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "down": 5
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 13
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "down": 12
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "down": 3
+        },
+        {
+          "row": 4,
+          "column": 6,
+          "down": 18
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "across": 14
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "across": 8,
+          "down": 12
+        },
+        {
+          "row": 5,
+          "column": 7,
+          "down": 15
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "across": 21
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "across": 10
+        },
+        {
+          "row": 7,
+          "column": 5,
+          "across": 15
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "7",
+          "9",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "9",
+          "8",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "9",
+          "4",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "7",
+          "1",
+          "6",
+          "#",
+          "2",
+          "6",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "5",
+          "3",
+          "1",
+          "4",
+          "8"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "1",
+          "9",
+          "#",
+          "8",
+          "7"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-17",
+    "slug": "kakuro-8x8-alternating-run-lengths",
+    "title": "Kakuro: 8x8 alternating run lengths",
+    "summary": "8x8 alternating run lengths: a 8×8 cross-sum grid with 18 white cells, 15 clued runs and a longest run of 4 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 4-cell across run beside the clue in row 4, column 3, sums to 23.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: no white cells",
+      "Row 3: 2 · 5",
+      "Row 4: 6 · 5 · 9 · 3",
+      "Row 5: 5 · 8 · 7 · 1",
+      "Row 6: 4 · 3",
+      "Row 7: 8 · 1 · 2 · 4",
+      "Row 8: 4 · 9"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 1,
+          "column": 4,
+          "down": 7
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "down": 21
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "across": 7,
+          "down": 14
+        },
+        {
+          "row": 2,
+          "column": 6,
+          "down": 4
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "across": 23,
+          "down": 9
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "across": 13,
+          "down": 12
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "across": 8
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "across": 7
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "down": 6
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "down": 13
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "across": 15
+        },
+        {
+          "row": 7,
+          "column": 2,
+          "across": 13
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "2",
+          "5",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "6",
+          "5",
+          "9",
+          "3",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "5",
+          "8",
+          "#",
+          "7",
+          "1",
+          "#"
+        ],
+        [
+          "#",
+          "4",
+          "3",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "8",
+          "1",
+          "2",
+          "4",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "4",
+          "9",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-18",
+    "slug": "kakuro-8x8-sparse-crossing-structure",
+    "title": "Kakuro: 8x8 sparse crossing structure",
+    "summary": "8x8 sparse crossing structure: a 8×8 cross-sum grid with 20 white cells, 16 clued runs and a longest run of 5 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 5-cell down run beside the clue in row 1, column 4, sums to 30.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 6 · 2 · 1",
+      "Row 3: 7 · 8 · 4",
+      "Row 4: 6 · 9 · 2 · 5 · 7",
+      "Row 5: 1 · 5 · 1 · 3",
+      "Row 6: 3 · 1 · 8",
+      "Row 7: 4 · 9",
+      "Row 8: no white cells"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "",
+          ""
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 3,
+          "down": 30
+        },
+        {
+          "row": 0,
+          "column": 4,
+          "down": 10
+        },
+        {
+          "row": 0,
+          "column": 5,
+          "down": 7
+        },
+        {
+          "row": 1,
+          "column": 2,
+          "across": 9
+        },
+        {
+          "row": 2,
+          "column": 2,
+          "across": 19,
+          "down": 7
+        },
+        {
+          "row": 2,
+          "column": 6,
+          "down": 6
+        },
+        {
+          "row": 2,
+          "column": 7,
+          "down": 10
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "across": 15
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "across": 14
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "across": 6
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "down": 5
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "across": 4,
+          "down": 17
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "across": 12
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "across": 13
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "6",
+          "2",
+          "1",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "7",
+          "8",
+          "4",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "6",
+          "9",
+          "#",
+          "2",
+          "5",
+          "7"
+        ],
+        [
+          "#",
+          "#",
+          "1",
+          "5",
+          "#",
+          "#",
+          "1",
+          "3"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "3",
+          "1",
+          "8",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "4",
+          "9",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-19",
+    "slug": "kakuro-8x8-dense-crossing-structure",
+    "title": "Kakuro: 8x8 dense crossing structure",
+    "summary": "8x8 dense crossing structure: a 8×8 cross-sum grid with 19 white cells, 16 clued runs and a longest run of 3 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 3-cell down run beside the clue in row 1, column 4, sums to 14.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 1 · 7",
+      "Row 3: 3 · 2 · 9",
+      "Row 4: 5 · 3",
+      "Row 5: 5 · 3 · 9",
+      "Row 6: 8 · 4 · 4 · 7",
+      "Row 7: 3 · 6 · 2",
+      "Row 8: 8 · 9"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "",
+          "",
+          "#",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 2,
+          "down": 4
+        },
+        {
+          "row": 0,
+          "column": 3,
+          "down": 14
+        },
+        {
+          "row": 1,
+          "column": 1,
+          "across": 8
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "down": 17
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "across": 14
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "across": 8
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "down": 7
+        },
+        {
+          "row": 3,
+          "column": 6,
+          "down": 16
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "down": 23
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "across": 17,
+          "down": 6
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "across": 12,
+          "down": 11
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "across": 11
+        },
+        {
+          "row": 6,
+          "column": 0,
+          "across": 11
+        },
+        {
+          "row": 7,
+          "column": 0,
+          "across": 17
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "1",
+          "7",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "3",
+          "2",
+          "9",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "5",
+          "3",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "5",
+          "3",
+          "9",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "8",
+          "4",
+          "#",
+          "4",
+          "7",
+          "#"
+        ],
+        [
+          "#",
+          "3",
+          "6",
+          "2",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "8",
+          "9",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P05",
+    "slotId": "P05-20",
+    "slug": "kakuro-mixed-size-cross-sum-sampler",
+    "title": "Kakuro: Mixed-size cross-sum sampler",
+    "summary": "Mixed-size cross-sum sampler: a 6×6 cross-sum grid with 12 white cells, 11 clued runs and a longest run of 4 cells; one solution.",
+    "instructions": "Write digits 1–9 in the white cells. An arrow beside a clue sums the white run it points to: → for the row, ↓ for the column. A digit may not repeat inside one run.",
+    "prompts": [
+      "The 4-cell across run beside the clue in row 5, column 1, sums to 28.",
+      "Check every row total, every column total, and the no-repeat rule before you finish."
+    ],
+    "answers": [
+      "Row 1: no white cells",
+      "Row 2: 5 · 2",
+      "Row 3: 3 · 1",
+      "Row 4: 1 · 7",
+      "Row 5: 5 · 6 · 8 · 9",
+      "Row 6: 1 · 8"
+    ],
+    "activity": {
+      "type": "kakuro",
+      "grid": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "",
+          "",
+          "#"
+        ],
+        [
+          "#",
+          "",
+          "",
+          "#",
+          "#",
+          "#"
+        ]
+      ],
+      "clues": [
+        {
+          "row": 0,
+          "column": 1,
+          "down": 8
+        },
+        {
+          "row": 0,
+          "column": 2,
+          "down": 3
+        },
+        {
+          "row": 1,
+          "column": 0,
+          "across": 7
+        },
+        {
+          "row": 2,
+          "column": 0,
+          "across": 4
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "down": 9
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "down": 16
+        },
+        {
+          "row": 3,
+          "column": 1,
+          "down": 6
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "across": 8,
+          "down": 14
+        },
+        {
+          "row": 4,
+          "column": 0,
+          "across": 28
+        },
+        {
+          "row": 5,
+          "column": 0,
+          "across": 9
+        }
+      ],
+      "solution": [
+        [
+          "#",
+          "#",
+          "#",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "5",
+          "2",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "3",
+          "1",
+          "#",
+          "#",
+          "#"
+        ],
+        [
+          "#",
+          "#",
+          "#",
+          "1",
+          "7",
+          "#"
+        ],
+        [
+          "#",
+          "5",
+          "6",
+          "8",
+          "9",
+          "#"
+        ],
+        [
+          "#",
+          "1",
+          "8",
+          "#",
+          "#",
+          "#"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-01",
+    "slug": "futoshiki-4x4-inequality-orientation",
+    "title": "Futoshiki: 4x4 inequality orientation",
+    "summary": "4x4 inequality orientation: a 4×4 futoshiki with 4 exact < and > signs and 3 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–4 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 3 1 2 4",
+      "Row 2: 2 3 4 1",
+      "Row 3: 1 4 3 2",
+      "Row 4: 4 2 1 3"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "4",
+          ""
+        ],
+        [
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "3"
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            1
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        [
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        [
+          "1",
+          "4",
+          "3",
+          "2"
+        ],
+        [
+          "4",
+          "2",
+          "1",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-02",
+    "slug": "futoshiki-4x4-row-chains",
+    "title": "Futoshiki: 4x4 row chains",
+    "summary": "4x4 row chains: a 4×4 futoshiki with 6 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–4 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 1 4 2 3",
+      "Row 2: 2 1 3 4",
+      "Row 3: 3 2 4 1",
+      "Row 4: 4 3 1 2"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            0,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            1,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            0
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            1
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "1",
+          "4",
+          "2",
+          "3"
+        ],
+        [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        [
+          "3",
+          "2",
+          "4",
+          "1"
+        ],
+        [
+          "4",
+          "3",
+          "1",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-03",
+    "slug": "futoshiki-4x4-column-chains",
+    "title": "Futoshiki: 4x4 column chains",
+    "summary": "4x4 column chains: a 4×4 futoshiki with 6 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–4 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 1 2 4 3",
+      "Row 2: 3 4 2 1",
+      "Row 3: 2 3 1 4",
+      "Row 4: 4 1 3 2"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "1",
+          "2",
+          "4",
+          "3"
+        ],
+        [
+          "3",
+          "4",
+          "2",
+          "1"
+        ],
+        [
+          "2",
+          "3",
+          "1",
+          "4"
+        ],
+        [
+          "4",
+          "1",
+          "3",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-04",
+    "slug": "futoshiki-4x4-edge-constraints",
+    "title": "Futoshiki: 4x4 edge constraints",
+    "summary": "4x4 edge constraints: a 4×4 futoshiki with 6 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–4 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 1 2 3 4",
+      "Row 2: 4 1 2 3",
+      "Row 3: 2 3 4 1",
+      "Row 4: 3 4 1 2"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            0,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            1,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            1
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        [
+          "4",
+          "1",
+          "2",
+          "3"
+        ],
+        [
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        [
+          "3",
+          "4",
+          "1",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-05",
+    "slug": "futoshiki-4x4-central-constraints",
+    "title": "Futoshiki: 4x4 central constraints",
+    "summary": "4x4 central constraints: a 4×4 futoshiki with 4 exact < and > signs and 2 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–4 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 2 1 3 4",
+      "Row 2: 4 2 1 3",
+      "Row 3: 1 3 4 2",
+      "Row 4: 3 4 2 1"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "2",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "4",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            1
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        [
+          "4",
+          "2",
+          "1",
+          "3"
+        ],
+        [
+          "1",
+          "3",
+          "4",
+          "2"
+        ],
+        [
+          "3",
+          "4",
+          "2",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-06",
+    "slug": "futoshiki-4x4-sparse-givens",
+    "title": "Futoshiki: 4x4 sparse givens",
+    "summary": "4x4 sparse givens: a 4×4 futoshiki with 6 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–4 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 4 3 2 1",
+      "Row 2: 1 2 4 3",
+      "Row 3: 3 4 1 2",
+      "Row 4: 2 1 3 4"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            0,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            1,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "4",
+          "3",
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "4",
+          "3"
+        ],
+        [
+          "3",
+          "4",
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "1",
+          "3",
+          "4"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-07",
+    "slug": "futoshiki-4x4-mixed-comparisons",
+    "title": "Futoshiki: 4x4 mixed comparisons",
+    "summary": "4x4 mixed comparisons: a 4×4 futoshiki with 5 exact < and > signs and 1 given digit; the Latin square has one solution.",
+    "instructions": "Place 1–4 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 3 1 2 4",
+      "Row 2: 1 2 4 3",
+      "Row 3: 4 3 1 2",
+      "Row 4: 2 4 3 1"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "3",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            1
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "3",
+          "1",
+          "2",
+          "4"
+        ],
+        [
+          "1",
+          "2",
+          "4",
+          "3"
+        ],
+        [
+          "4",
+          "3",
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "4",
+          "3",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-08",
+    "slug": "futoshiki-5x5-first-latin-square",
+    "title": "Futoshiki: 5x5 first Latin square",
+    "summary": "5x5 first Latin square: a 5×5 futoshiki with 5 exact < and > signs and 7 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–5 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 5 3 2 4 1",
+      "Row 2: 2 4 1 3 5",
+      "Row 3: 4 1 3 5 2",
+      "Row 4: 3 2 5 1 4",
+      "Row 5: 1 5 4 2 3"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "4",
+          "1"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "3",
+          "",
+          ""
+        ],
+        [
+          "",
+          "2",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "",
+          "4",
+          "2",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            0,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            4
+          ],
+          "b": [
+            1,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            3
+          ],
+          "b": [
+            1,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            3
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            1
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "5",
+          "3",
+          "2",
+          "4",
+          "1"
+        ],
+        [
+          "2",
+          "4",
+          "1",
+          "3",
+          "5"
+        ],
+        [
+          "4",
+          "1",
+          "3",
+          "5",
+          "2"
+        ],
+        [
+          "3",
+          "2",
+          "5",
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "5",
+          "4",
+          "2",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-09",
+    "slug": "futoshiki-5x5-horizontal-chains",
+    "title": "Futoshiki: 5x5 horizontal chains",
+    "summary": "5x5 horizontal chains: a 5×5 futoshiki with 11 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–5 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 2 3 1 5 4",
+      "Row 2: 3 4 5 1 2",
+      "Row 3: 1 5 4 2 3",
+      "Row 4: 4 1 2 3 5",
+      "Row 5: 5 2 3 4 1"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            3
+          ],
+          "b": [
+            0,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            3
+          ],
+          "b": [
+            1,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            4
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            1
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            3
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "2",
+          "3",
+          "1",
+          "5",
+          "4"
+        ],
+        [
+          "3",
+          "4",
+          "5",
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "5",
+          "4",
+          "2",
+          "3"
+        ],
+        [
+          "4",
+          "1",
+          "2",
+          "3",
+          "5"
+        ],
+        [
+          "5",
+          "2",
+          "3",
+          "4",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-10",
+    "slug": "futoshiki-5x5-vertical-chains",
+    "title": "Futoshiki: 5x5 vertical chains",
+    "summary": "5x5 vertical chains: a 5×5 futoshiki with 5 exact < and > signs and 6 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–5 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 2 3 4 1 5",
+      "Row 2: 3 5 2 4 1",
+      "Row 3: 5 2 1 3 4",
+      "Row 4: 1 4 5 2 3",
+      "Row 5: 4 1 3 5 2"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "2",
+          "3",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "2",
+          "4",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "3"
+        ],
+        [
+          "",
+          "1",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "2",
+          "3",
+          "4",
+          "1",
+          "5"
+        ],
+        [
+          "3",
+          "5",
+          "2",
+          "4",
+          "1"
+        ],
+        [
+          "5",
+          "2",
+          "1",
+          "3",
+          "4"
+        ],
+        [
+          "1",
+          "4",
+          "5",
+          "2",
+          "3"
+        ],
+        [
+          "4",
+          "1",
+          "3",
+          "5",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-11",
+    "slug": "futoshiki-5x5-crossing-chains",
+    "title": "Futoshiki: 5x5 crossing chains",
+    "summary": "5x5 crossing chains: a 5×5 futoshiki with 6 exact < and > signs and 3 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–5 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 5 4 1 3 2",
+      "Row 2: 1 5 4 2 3",
+      "Row 3: 3 2 5 4 1",
+      "Row 4: 2 1 3 5 4",
+      "Row 5: 4 3 2 1 5"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "5",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "3"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "5",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            0
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            4,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            4,
+            0
+          ],
+          "b": [
+            4,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            3
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "5",
+          "4",
+          "1",
+          "3",
+          "2"
+        ],
+        [
+          "1",
+          "5",
+          "4",
+          "2",
+          "3"
+        ],
+        [
+          "3",
+          "2",
+          "5",
+          "4",
+          "1"
+        ],
+        [
+          "2",
+          "1",
+          "3",
+          "5",
+          "4"
+        ],
+        [
+          "4",
+          "3",
+          "2",
+          "1",
+          "5"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-12",
+    "slug": "futoshiki-5x5-few-numeral-givens",
+    "title": "Futoshiki: 5x5 few numeral givens",
+    "summary": "5x5 few numeral givens: a 5×5 futoshiki with 5 exact < and > signs and 5 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–5 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 4 3 5 1 2",
+      "Row 2: 3 1 4 2 5",
+      "Row 3: 2 5 1 3 4",
+      "Row 4: 5 2 3 4 1",
+      "Row 5: 1 4 2 5 3"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "4",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "4",
+          "2",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "4",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            3
+          ],
+          "b": [
+            0,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            4,
+            2
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "4",
+          "3",
+          "5",
+          "1",
+          "2"
+        ],
+        [
+          "3",
+          "1",
+          "4",
+          "2",
+          "5"
+        ],
+        [
+          "2",
+          "5",
+          "1",
+          "3",
+          "4"
+        ],
+        [
+          "5",
+          "2",
+          "3",
+          "4",
+          "1"
+        ],
+        [
+          "1",
+          "4",
+          "2",
+          "5",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-13",
+    "slug": "futoshiki-5x5-asymmetric-constraints",
+    "title": "Futoshiki: 5x5 asymmetric constraints",
+    "summary": "5x5 asymmetric constraints: a 5×5 futoshiki with 10 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–5 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 3 2 4 5 1",
+      "Row 2: 5 1 2 4 3",
+      "Row 3: 2 5 1 3 4",
+      "Row 4: 1 4 3 2 5",
+      "Row 5: 4 3 5 1 2"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            0,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            1,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            4
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            4
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            4,
+            0
+          ],
+          "b": [
+            4,
+            1
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "3",
+          "2",
+          "4",
+          "5",
+          "1"
+        ],
+        [
+          "5",
+          "1",
+          "2",
+          "4",
+          "3"
+        ],
+        [
+          "2",
+          "5",
+          "1",
+          "3",
+          "4"
+        ],
+        [
+          "1",
+          "4",
+          "3",
+          "2",
+          "5"
+        ],
+        [
+          "4",
+          "3",
+          "5",
+          "1",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-14",
+    "slug": "futoshiki-5x5-corner-led-deductions",
+    "title": "Futoshiki: 5x5 corner-led deductions",
+    "summary": "5x5 corner-led deductions: a 5×5 futoshiki with 12 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–5 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 4 2 5 3 1",
+      "Row 2: 2 1 3 4 5",
+      "Row 3: 1 5 4 2 3",
+      "Row 4: 5 3 2 1 4",
+      "Row 5: 3 4 1 5 2"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            2
+          ],
+          "b": [
+            0,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            3
+          ],
+          "b": [
+            0,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            3
+          ],
+          "b": [
+            1,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            4
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            4,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            4,
+            0
+          ],
+          "b": [
+            4,
+            1
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "4",
+          "2",
+          "5",
+          "3",
+          "1"
+        ],
+        [
+          "2",
+          "1",
+          "3",
+          "4",
+          "5"
+        ],
+        [
+          "1",
+          "5",
+          "4",
+          "2",
+          "3"
+        ],
+        [
+          "5",
+          "3",
+          "2",
+          "1",
+          "4"
+        ],
+        [
+          "3",
+          "4",
+          "1",
+          "5",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-15",
+    "slug": "futoshiki-6x6-row-exclusions",
+    "title": "Futoshiki: 6x6 row exclusions",
+    "summary": "6x6 row exclusions: a 6×6 futoshiki with 19 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–6 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 1 3 4 6 2 5",
+      "Row 2: 2 4 6 5 1 3",
+      "Row 3: 3 5 1 2 6 4",
+      "Row 4: 5 1 2 3 4 6",
+      "Row 5: 6 2 3 4 5 1",
+      "Row 6: 4 6 5 1 3 2"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            0,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            4
+          ],
+          "b": [
+            0,
+            5
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            4
+          ],
+          "b": [
+            1,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            1,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            2,
+            5
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            3
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            4
+          ],
+          "b": [
+            3,
+            5
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            3
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            5,
+            0
+          ],
+          "b": [
+            5,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            5,
+            2
+          ],
+          "b": [
+            5,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            5,
+            4
+          ],
+          "b": [
+            5,
+            5
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "1",
+          "3",
+          "4",
+          "6",
+          "2",
+          "5"
+        ],
+        [
+          "2",
+          "4",
+          "6",
+          "5",
+          "1",
+          "3"
+        ],
+        [
+          "3",
+          "5",
+          "1",
+          "2",
+          "6",
+          "4"
+        ],
+        [
+          "5",
+          "1",
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        [
+          "6",
+          "2",
+          "3",
+          "4",
+          "5",
+          "1"
+        ],
+        [
+          "4",
+          "6",
+          "5",
+          "1",
+          "3",
+          "2"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-16",
+    "slug": "futoshiki-6x6-column-exclusions",
+    "title": "Futoshiki: 6x6 column exclusions",
+    "summary": "6x6 column exclusions: a 6×6 futoshiki with 14 exact < and > signs and 6 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–6 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 3 6 1 5 2 4",
+      "Row 2: 5 4 3 2 6 1",
+      "Row 3: 2 3 6 4 1 5",
+      "Row 4: 1 5 2 3 4 6",
+      "Row 5: 4 1 5 6 3 2",
+      "Row 6: 6 2 4 1 5 3"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "5",
+          "",
+          ""
+        ],
+        [
+          "5",
+          "",
+          "3",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "5",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "2"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "3"
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            3
+          ],
+          "b": [
+            1,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            5
+          ],
+          "b": [
+            1,
+            5
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            3,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            5
+          ],
+          "b": [
+            3,
+            5
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            3
+          ],
+          "b": [
+            4,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            4
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            4,
+            1
+          ],
+          "b": [
+            5,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            5,
+            2
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "3",
+          "6",
+          "1",
+          "5",
+          "2",
+          "4"
+        ],
+        [
+          "5",
+          "4",
+          "3",
+          "2",
+          "6",
+          "1"
+        ],
+        [
+          "2",
+          "3",
+          "6",
+          "4",
+          "1",
+          "5"
+        ],
+        [
+          "1",
+          "5",
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        [
+          "4",
+          "1",
+          "5",
+          "6",
+          "3",
+          "2"
+        ],
+        [
+          "6",
+          "2",
+          "4",
+          "1",
+          "5",
+          "3"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-17",
+    "slug": "futoshiki-6x6-long-inequality-chain",
+    "title": "Futoshiki: 6x6 long inequality chain",
+    "summary": "6x6 long inequality chain: a 6×6 futoshiki with 12 exact < and > signs and 4 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–6 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 6 3 4 1 5 2",
+      "Row 2: 1 2 6 5 3 4",
+      "Row 3: 2 4 3 6 1 5",
+      "Row 4: 5 1 2 4 6 3",
+      "Row 5: 3 5 1 2 4 6",
+      "Row 6: 4 6 5 3 2 1"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "6",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "3",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "5",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            3
+          ],
+          "b": [
+            0,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            4
+          ],
+          "b": [
+            1,
+            5
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            1
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            2
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            3
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            4
+          ],
+          "b": [
+            3,
+            5
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            3
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            5,
+            1
+          ],
+          "b": [
+            5,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            5,
+            4
+          ],
+          "b": [
+            5,
+            5
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "6",
+          "3",
+          "4",
+          "1",
+          "5",
+          "2"
+        ],
+        [
+          "1",
+          "2",
+          "6",
+          "5",
+          "3",
+          "4"
+        ],
+        [
+          "2",
+          "4",
+          "3",
+          "6",
+          "1",
+          "5"
+        ],
+        [
+          "5",
+          "1",
+          "2",
+          "4",
+          "6",
+          "3"
+        ],
+        [
+          "3",
+          "5",
+          "1",
+          "2",
+          "4",
+          "6"
+        ],
+        [
+          "4",
+          "6",
+          "5",
+          "3",
+          "2",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-18",
+    "slug": "futoshiki-6x6-disconnected-clue-groups",
+    "title": "Futoshiki: 6x6 disconnected clue groups",
+    "summary": "6x6 disconnected clue groups: a 6×6 futoshiki with 11 exact < and > signs and 3 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–6 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 4 6 2 5 3 1",
+      "Row 2: 1 2 5 6 4 3",
+      "Row 3: 6 1 4 3 2 5",
+      "Row 4: 5 3 6 2 1 4",
+      "Row 5: 3 5 1 4 6 2",
+      "Row 6: 2 4 3 1 5 6"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "6",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "2"
+        ],
+        [
+          "",
+          "",
+          "",
+          "1",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            1,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            1
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            2
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            2,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            4
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            1
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            1
+          ],
+          "b": [
+            4,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            0
+          ],
+          "b": [
+            5,
+            0
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            4,
+            3
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "4",
+          "6",
+          "2",
+          "5",
+          "3",
+          "1"
+        ],
+        [
+          "1",
+          "2",
+          "5",
+          "6",
+          "4",
+          "3"
+        ],
+        [
+          "6",
+          "1",
+          "4",
+          "3",
+          "2",
+          "5"
+        ],
+        [
+          "5",
+          "3",
+          "6",
+          "2",
+          "1",
+          "4"
+        ],
+        [
+          "3",
+          "5",
+          "1",
+          "4",
+          "6",
+          "2"
+        ],
+        [
+          "2",
+          "4",
+          "3",
+          "1",
+          "5",
+          "6"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-19",
+    "slug": "futoshiki-6x6-mixed-deductions",
+    "title": "Futoshiki: 6x6 mixed deductions",
+    "summary": "6x6 mixed deductions: a 6×6 futoshiki with 6 exact < and > signs and 9 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–6 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 3 2 6 1 5 4",
+      "Row 2: 4 3 5 6 2 1",
+      "Row 3: 1 5 3 4 6 2",
+      "Row 4: 6 4 2 5 1 3",
+      "Row 5: 5 1 4 2 3 6",
+      "Row 6: 2 6 1 3 4 5"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "5",
+          ""
+        ],
+        [
+          "4",
+          "",
+          "",
+          "6",
+          "",
+          "1"
+        ],
+        [
+          "",
+          "",
+          "3",
+          "",
+          "",
+          ""
+        ],
+        [
+          "6",
+          "",
+          "",
+          "",
+          "",
+          "3"
+        ],
+        [
+          "",
+          "",
+          "",
+          "2",
+          "3",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            0
+          ],
+          "b": [
+            0,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            4
+          ],
+          "b": [
+            0,
+            5
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            5
+          ],
+          "b": [
+            1,
+            5
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            1
+          ],
+          "b": [
+            4,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            3,
+            4
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "sign": "<"
+        }
+      ],
+      "solution": [
+        [
+          "3",
+          "2",
+          "6",
+          "1",
+          "5",
+          "4"
+        ],
+        [
+          "4",
+          "3",
+          "5",
+          "6",
+          "2",
+          "1"
+        ],
+        [
+          "1",
+          "5",
+          "3",
+          "4",
+          "6",
+          "2"
+        ],
+        [
+          "6",
+          "4",
+          "2",
+          "5",
+          "1",
+          "3"
+        ],
+        [
+          "5",
+          "1",
+          "4",
+          "2",
+          "3",
+          "6"
+        ],
+        [
+          "2",
+          "6",
+          "1",
+          "3",
+          "4",
+          "5"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P06",
+    "slotId": "P06-20",
+    "slug": "futoshiki-mixed-size-inequality-sampler",
+    "title": "Futoshiki: Mixed-size inequality sampler",
+    "summary": "Mixed-size inequality sampler: a 5×5 futoshiki with 14 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "instructions": "Place 1–5 once in each row and each column. A < or > sign between two cells is exact: < means the cell on the left, or above, is smaller; > means it is larger.",
+    "prompts": [
+      "Mark the digits each row still needs before comparing the signs.",
+      "Check every < and > sign against the finished row and column."
+    ],
+    "answers": [
+      "Row 1: 3 5 2 4 1",
+      "Row 2: 4 1 5 2 3",
+      "Row 3: 5 3 4 1 2",
+      "Row 4: 2 4 1 3 5",
+      "Row 5: 1 2 3 5 4"
+    ],
+    "activity": {
+      "type": "futoshiki",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "inequalities": [
+        {
+          "a": [
+            0,
+            1
+          ],
+          "b": [
+            1,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            0,
+            3
+          ],
+          "b": [
+            1,
+            3
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            1,
+            0
+          ],
+          "b": [
+            2,
+            0
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            1,
+            4
+          ],
+          "b": [
+            2,
+            4
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            0
+          ],
+          "b": [
+            2,
+            1
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            1
+          ],
+          "b": [
+            2,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            2,
+            2
+          ],
+          "b": [
+            3,
+            2
+          ],
+          "sign": ">"
+        },
+        {
+          "a": [
+            2,
+            3
+          ],
+          "b": [
+            3,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            0
+          ],
+          "b": [
+            3,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            3,
+            3
+          ],
+          "b": [
+            3,
+            4
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            0
+          ],
+          "b": [
+            4,
+            1
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            1
+          ],
+          "b": [
+            4,
+            2
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            2
+          ],
+          "b": [
+            4,
+            3
+          ],
+          "sign": "<"
+        },
+        {
+          "a": [
+            4,
+            3
+          ],
+          "b": [
+            4,
+            4
+          ],
+          "sign": ">"
+        }
+      ],
+      "solution": [
+        [
+          "3",
+          "5",
+          "2",
+          "4",
+          "1"
+        ],
+        [
+          "4",
+          "1",
+          "5",
+          "2",
+          "3"
+        ],
+        [
+          "5",
+          "3",
+          "4",
+          "1",
+          "2"
+        ],
+        [
+          "2",
+          "4",
+          "1",
+          "3",
+          "5"
+        ],
+        [
+          "1",
+          "2",
+          "3",
+          "5",
+          "4"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-01",
+    "slug": "binary-puzzles-4x4-equal-count-introduction",
+    "title": "Binary Logic Puzzles: 4x4 equal-count introduction",
+    "summary": "4x4 equal-count introduction: a 4×4 binary grid with 6 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 2 zeros and 2 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 2 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 1 0",
+      "Row 2: 1 1 0 0",
+      "Row 3: 0 0 1 1",
+      "Row 4: 0 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "0",
+          "",
+          "1",
+          "1"
+        ],
+        [
+          "",
+          "1",
+          "",
+          "1"
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-02",
+    "slug": "binary-puzzles-4x4-no-three-introduction",
+    "title": "Binary Logic Puzzles: 4x4 no-three introduction",
+    "summary": "4x4 no-three introduction: a 4×4 binary grid with 5 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 2 zeros and 2 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 2 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 1 0 0",
+      "Row 2: 0 0 1 1",
+      "Row 3: 0 1 1 0",
+      "Row 4: 1 0 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "0",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "",
+          "1"
+        ],
+        [
+          "",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "1",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-03",
+    "slug": "binary-puzzles-4x4-row-comparison",
+    "title": "Binary Logic Puzzles: 4x4 row comparison",
+    "summary": "4x4 row comparison: a 4×4 binary grid with 6 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 2 zeros and 2 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 2 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 1 0 0",
+      "Row 2: 1 0 0 1",
+      "Row 3: 0 1 1 0",
+      "Row 4: 0 0 1 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          ""
+        ],
+        [
+          "",
+          "",
+          "1",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-04",
+    "slug": "binary-puzzles-4x4-column-comparison",
+    "title": "Binary Logic Puzzles: 4x4 column comparison",
+    "summary": "4x4 column comparison: a 4×4 binary grid with 5 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 2 zeros and 2 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 2 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 1 0",
+      "Row 2: 1 0 0 1",
+      "Row 3: 0 1 0 1",
+      "Row 4: 0 1 1 0"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "",
+          "1"
+        ],
+        [
+          "",
+          "1",
+          "1",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-05",
+    "slug": "binary-puzzles-4x4-mixed-starter",
+    "title": "Binary Logic Puzzles: 4x4 mixed starter",
+    "summary": "4x4 mixed starter: a 4×4 binary grid with 5 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 2 zeros and 2 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 2 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 0 1",
+      "Row 2: 0 1 0 1",
+      "Row 3: 1 0 1 0",
+      "Row 4: 0 1 1 0"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "0",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "0",
+          "",
+          "",
+          "0"
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-06",
+    "slug": "binary-puzzles-6x6-paired-symbols",
+    "title": "Binary Logic Puzzles: 6x6 paired symbols",
+    "summary": "6x6 paired symbols: a 6×6 binary grid with 14 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 3 zeros and 3 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 3 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 0 1 1 0 1 0",
+      "Row 2: 1 1 0 0 1 0",
+      "Row 3: 0 0 1 1 0 1",
+      "Row 4: 1 1 0 1 0 0",
+      "Row 5: 0 0 1 0 1 1",
+      "Row 6: 1 0 0 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "1",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "",
+          "",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "1",
+          "",
+          "",
+          "1",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-07",
+    "slug": "binary-puzzles-6x6-separated-identical-symbols",
+    "title": "Binary Logic Puzzles: 6x6 separated identical symbols",
+    "summary": "6x6 separated identical symbols: a 6×6 binary grid with 14 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 3 zeros and 3 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 3 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 1 1 0 0",
+      "Row 2: 0 1 1 0 1 0",
+      "Row 3: 1 0 0 1 0 1",
+      "Row 4: 0 0 1 0 1 1",
+      "Row 5: 1 1 0 0 1 0",
+      "Row 6: 0 1 0 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "1",
+          "",
+          "",
+          "",
+          "0",
+          "0"
+        ],
+        [
+          "",
+          "1",
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "",
+          "0",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "1",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "1",
+          "",
+          "",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-08",
+    "slug": "binary-puzzles-6x6-row-balancing",
+    "title": "Binary Logic Puzzles: 6x6 row balancing",
+    "summary": "6x6 row balancing: a 6×6 binary grid with 13 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 3 zeros and 3 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 3 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 0 1 0 1",
+      "Row 2: 0 1 0 1 0 1",
+      "Row 3: 0 1 1 0 1 0",
+      "Row 4: 1 0 1 1 0 0",
+      "Row 5: 0 1 0 0 1 1",
+      "Row 6: 1 0 1 0 1 0"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "0",
+          "",
+          "1",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "",
+          "1",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "",
+          "0",
+          "1",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "0",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-09",
+    "slug": "binary-puzzles-6x6-column-balancing",
+    "title": "Binary Logic Puzzles: 6x6 column balancing",
+    "summary": "6x6 column balancing: a 6×6 binary grid with 13 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 3 zeros and 3 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 3 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 0 1 0 0 1 1",
+      "Row 2: 1 1 0 1 0 0",
+      "Row 3: 0 0 1 1 0 1",
+      "Row 4: 0 0 1 0 1 1",
+      "Row 5: 1 1 0 0 1 0",
+      "Row 6: 1 0 1 1 0 0"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "0",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "1"
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "0",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-10",
+    "slug": "binary-puzzles-6x6-row-uniqueness",
+    "title": "Binary Logic Puzzles: 6x6 row uniqueness",
+    "summary": "6x6 row uniqueness: a 6×6 binary grid with 12 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 3 zeros and 3 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 3 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 0 0 1 0 1 1",
+      "Row 2: 1 1 0 1 0 0",
+      "Row 3: 1 0 0 1 1 0",
+      "Row 4: 0 1 1 0 0 1",
+      "Row 5: 1 0 1 0 1 0",
+      "Row 6: 0 1 0 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "0",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "1",
+          "1",
+          ""
+        ],
+        [
+          "0",
+          "",
+          "",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "1",
+          "",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "",
+          "",
+          "",
+          "1"
+        ]
+      ],
+      "solution": [
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-11",
+    "slug": "binary-puzzles-6x6-column-uniqueness",
+    "title": "Binary Logic Puzzles: 6x6 column uniqueness",
+    "summary": "6x6 column uniqueness: a 6×6 binary grid with 12 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 3 zeros and 3 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 3 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 1 1 0 0",
+      "Row 2: 0 0 1 1 0 1",
+      "Row 3: 0 1 0 0 1 1",
+      "Row 4: 1 1 0 1 0 0",
+      "Row 5: 0 0 1 0 1 1",
+      "Row 6: 1 1 0 0 1 0"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "0",
+          "",
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "",
+          "0",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "1",
+          "",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "1",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-12",
+    "slug": "binary-puzzles-6x6-edge-led-reasoning",
+    "title": "Binary Logic Puzzles: 6x6 edge-led reasoning",
+    "summary": "6x6 edge-led reasoning: a 6×6 binary grid with 14 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 3 zeros and 3 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 3 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 1 1 0 0",
+      "Row 2: 0 0 1 0 1 1",
+      "Row 3: 1 1 0 0 1 0",
+      "Row 4: 1 0 0 1 0 1",
+      "Row 5: 0 1 1 0 1 0",
+      "Row 6: 0 1 0 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "0",
+          "0",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "",
+          "1",
+          "0"
+        ],
+        [
+          "",
+          "0",
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "1",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "1"
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-13",
+    "slug": "binary-puzzles-8x8-balanced-clue-spread",
+    "title": "Binary Logic Puzzles: 8x8 balanced clue spread",
+    "summary": "8x8 balanced clue spread: a 8×8 binary grid with 26 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 4 zeros and 4 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 4 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 0 1 0 0 1 1 0 1",
+      "Row 2: 1 0 1 1 0 0 1 0",
+      "Row 3: 0 1 0 0 1 0 1 1",
+      "Row 4: 1 1 0 0 1 1 0 0",
+      "Row 5: 0 0 1 1 0 1 0 1",
+      "Row 6: 0 0 1 0 1 0 1 1",
+      "Row 7: 1 1 0 1 0 0 1 0",
+      "Row 8: 1 0 1 1 0 1 0 0"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "1",
+          "",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "0",
+          "",
+          "",
+          "",
+          "1",
+          "0",
+          "",
+          "1"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "1",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "1",
+          "",
+          "",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "",
+          "0"
+        ]
+      ],
+      "solution": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-14",
+    "slug": "binary-puzzles-8x8-sparse-center",
+    "title": "Binary Logic Puzzles: 8x8 sparse center",
+    "summary": "8x8 sparse center: a 8×8 binary grid with 22 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 4 zeros and 4 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 4 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 0 1 0 0 1 1 0 1",
+      "Row 2: 1 0 0 1 0 0 1 1",
+      "Row 3: 0 0 1 1 0 1 1 0",
+      "Row 4: 1 1 0 0 1 0 0 1",
+      "Row 5: 1 0 1 0 1 1 0 0",
+      "Row 6: 0 1 0 1 0 0 1 1",
+      "Row 7: 0 1 1 0 1 0 1 0",
+      "Row 8: 1 0 1 1 0 1 0 0"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "0",
+          "",
+          "1",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "1"
+        ],
+        [
+          "0",
+          "",
+          "1",
+          "",
+          "0",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "",
+          "",
+          "0",
+          "",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "",
+          "1",
+          "",
+          "1",
+          "0",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "1",
+          "",
+          "",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-15",
+    "slug": "binary-puzzles-8x8-dense-center",
+    "title": "Binary Logic Puzzles: 8x8 dense center",
+    "summary": "8x8 dense center: a 8×8 binary grid with 30 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 4 zeros and 4 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 4 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 0 1 0 0 1 1 0 1",
+      "Row 2: 1 1 0 0 1 1 0 0",
+      "Row 3: 1 0 1 1 0 0 1 0",
+      "Row 4: 0 1 1 0 0 1 0 1",
+      "Row 5: 1 0 0 1 1 0 1 0",
+      "Row 6: 1 1 0 0 1 0 1 0",
+      "Row 7: 0 0 1 1 0 1 0 1",
+      "Row 8: 0 0 1 1 0 0 1 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "",
+          "0",
+          "",
+          "",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "",
+          "0",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "0",
+          "1",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "1",
+          "1",
+          "0",
+          "1",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "0",
+          "",
+          "0",
+          "1",
+          ""
+        ],
+        [
+          "0",
+          "0",
+          "",
+          "",
+          "0",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "1"
+        ]
+      ],
+      "solution": [
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-16",
+    "slug": "binary-puzzles-8x8-mixed-line-comparisons",
+    "title": "Binary Logic Puzzles: 8x8 mixed line comparisons",
+    "summary": "8x8 mixed line comparisons: a 8×8 binary grid with 26 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 4 zeros and 4 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 4 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 0 1 1 0 1 0",
+      "Row 2: 1 0 1 1 0 1 0 0",
+      "Row 3: 0 1 1 0 0 1 0 1",
+      "Row 4: 1 1 0 0 1 0 1 0",
+      "Row 5: 0 0 1 1 0 0 1 1",
+      "Row 6: 1 1 0 1 0 1 0 0",
+      "Row 7: 0 0 1 0 1 0 1 1",
+      "Row 8: 0 1 0 0 1 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "",
+          "",
+          "0",
+          "",
+          "1",
+          "0",
+          "",
+          "0"
+        ],
+        [
+          "1",
+          "",
+          "1",
+          "",
+          "",
+          "1",
+          "0",
+          ""
+        ],
+        [
+          "0",
+          "",
+          "1",
+          "0",
+          "0",
+          "1",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "0",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "",
+          "",
+          "0",
+          "",
+          "1"
+        ],
+        [
+          "1",
+          "",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "0",
+          "0",
+          "",
+          "1",
+          "0",
+          "1"
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-17",
+    "slug": "binary-puzzles-8x8-asymmetric-givens",
+    "title": "Binary Logic Puzzles: 8x8 asymmetric givens",
+    "summary": "8x8 asymmetric givens: a 8×8 binary grid with 26 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 4 zeros and 4 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 4 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 0 0 1 1 0 0 1 1",
+      "Row 2: 0 0 1 0 1 0 1 1",
+      "Row 3: 1 1 0 0 1 1 0 0",
+      "Row 4: 1 1 0 1 0 0 1 0",
+      "Row 5: 0 0 1 1 0 1 0 1",
+      "Row 6: 0 1 1 0 1 1 0 0",
+      "Row 7: 1 1 0 0 1 0 1 0",
+      "Row 8: 1 0 0 1 0 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "0",
+          "0",
+          "",
+          "",
+          "",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "1",
+          "0",
+          "1",
+          "",
+          "1",
+          "1"
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "",
+          "1",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "",
+          "",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "0",
+          "",
+          "",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "",
+          "",
+          "",
+          "1",
+          "",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "",
+          "0",
+          "",
+          "",
+          "1",
+          "",
+          "1"
+        ]
+      ],
+      "solution": [
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-18",
+    "slug": "binary-puzzles-10x10-longer-line-reasoning",
+    "title": "Binary Logic Puzzles: 10x10 longer line reasoning",
+    "summary": "10x10 longer line reasoning: a 10×10 binary grid with 44 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 5 zeros and 5 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 5 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 0 0 1 1 0 0 1 0 1",
+      "Row 2: 0 1 1 0 0 1 1 0 0 1",
+      "Row 3: 1 1 0 1 0 1 0 0 1 0",
+      "Row 4: 0 0 1 0 1 0 1 1 0 1",
+      "Row 5: 1 1 0 0 1 1 0 0 1 0",
+      "Row 6: 1 0 0 1 0 0 1 1 0 1",
+      "Row 7: 0 0 1 1 0 1 1 0 1 0",
+      "Row 8: 0 1 1 0 1 0 0 1 1 0",
+      "Row 9: 1 0 0 1 1 0 1 0 0 1",
+      "Row 10: 0 1 1 0 0 1 0 1 1 0"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "1",
+          "",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "0",
+          "1"
+        ],
+        [
+          "",
+          "",
+          "1",
+          "0",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "1"
+        ],
+        [
+          "1",
+          "",
+          "",
+          "1",
+          "",
+          "",
+          "0",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "",
+          "0",
+          "1",
+          "0",
+          "1",
+          "",
+          "",
+          "",
+          "0",
+          "1"
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "0",
+          "",
+          "1",
+          "",
+          "0",
+          "1",
+          ""
+        ],
+        [
+          "",
+          "",
+          "0",
+          "1",
+          "",
+          "0",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "1",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "0",
+          "",
+          "",
+          "",
+          "1",
+          "0",
+          "",
+          "1",
+          "1",
+          ""
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "",
+          "0",
+          "",
+          "",
+          "1",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-19",
+    "slug": "binary-puzzles-10x10-mixed-deductions",
+    "title": "Binary Logic Puzzles: 10x10 mixed deductions",
+    "summary": "10x10 mixed deductions: a 10×10 binary grid with 48 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 5 zeros and 5 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 5 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 0 0 1 0 0 1 1 0 1 1",
+      "Row 2: 0 1 0 0 1 0 1 0 1 1",
+      "Row 3: 1 0 1 1 0 1 0 1 0 0",
+      "Row 4: 1 1 0 1 1 0 0 1 0 0",
+      "Row 5: 0 0 1 0 1 0 1 0 1 1",
+      "Row 6: 0 0 1 1 0 1 1 0 1 0",
+      "Row 7: 1 1 0 1 0 1 0 1 0 0",
+      "Row 8: 0 1 0 0 1 0 1 1 0 1",
+      "Row 9: 1 0 1 1 0 1 0 0 1 0",
+      "Row 10: 1 1 0 0 1 0 0 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "0",
+          "",
+          "1",
+          "0",
+          "0",
+          "1",
+          "",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "",
+          "",
+          "0",
+          "",
+          "1",
+          "",
+          "1",
+          "",
+          "1",
+          "1"
+        ],
+        [
+          "",
+          "",
+          "",
+          "1",
+          "0",
+          "1",
+          "0",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "",
+          "",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "0",
+          "",
+          "",
+          "1",
+          "",
+          "",
+          "1",
+          "0",
+          "1",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "",
+          "1",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "1",
+          "1",
+          "",
+          "1",
+          "",
+          "",
+          "",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "",
+          "0",
+          "1",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "1",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  },
+  {
+    "leafId": "P07",
+    "slotId": "P07-20",
+    "slug": "binary-puzzles-mixed-size-sampler",
+    "title": "Binary Logic Puzzles: Mixed-size sampler",
+    "summary": "Mixed-size sampler: a 6×6 binary grid with 15 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "instructions": "Fill every blank with 0 or 1. Each row and each column holds 3 zeros and 3 ones. Never place three equal digits side by side. No two rows match, and no two columns match.",
+    "prompts": [
+      "Start with the line that already holds 3 of one digit.",
+      "Test each blank by asking whether it would create three equal digits in a row or column."
+    ],
+    "answers": [
+      "Row 1: 1 1 0 0 1 0",
+      "Row 2: 0 0 1 0 1 1",
+      "Row 3: 1 1 0 1 0 0",
+      "Row 4: 1 0 0 1 0 1",
+      "Row 5: 0 1 1 0 1 0",
+      "Row 6: 0 0 1 1 0 1"
+    ],
+    "activity": {
+      "type": "binary",
+      "grid": [
+        [
+          "1",
+          "",
+          "0",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "0",
+          "",
+          "0",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "0",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "",
+          "0",
+          "",
+          "0",
+          "1"
+        ],
+        [
+          "",
+          "1",
+          "",
+          "",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "",
+          "",
+          "",
+          ""
+        ]
+      ],
+      "solution": [
+        [
+          "1",
+          "1",
+          "0",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "0",
+          "1",
+          "1"
+        ],
+        [
+          "1",
+          "1",
+          "0",
+          "1",
+          "0",
+          "0"
+        ],
+        [
+          "1",
+          "0",
+          "0",
+          "1",
+          "0",
+          "1"
+        ],
+        [
+          "0",
+          "1",
+          "1",
+          "0",
+          "1",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "1",
+          "1",
+          "0",
+          "1"
+        ]
+      ]
+    }
+  }
+]
