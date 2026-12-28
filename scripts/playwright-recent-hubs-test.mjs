@@ -43,7 +43,8 @@ try {
         assert.equal(await page.locator('[data-printable-kit]').count(), 0, 'the Printables hub no longer embeds full kit cards');
         assert.equal(await page.locator('[data-printable-kits-callout]').count(), 1, 'the Printables hub renders one kits callout');
         assert.equal(await page.locator('[data-printable-kits-link]').getAttribute('href'), '/printables/kits/', 'the kits callout links to the kits subpage');
-        assert.match(await page.locator('[data-printable-kits-link]').innerText(), /Browse 8 printable kits/u, 'the kits callout states the live kit count');
+        // Ten live kits: the count matches PRINTABLE_KIT_DEFINITIONS in src/content/printableKits.ts.
+        assert.match(await page.locator('[data-printable-kits-link]').innerText(), /Browse 10 printable kits/u, 'the kits callout states the live kit count');
         await page.emulateMedia({ media: 'print' });
         for (const selector of ['[data-printables-hub] .catalog-filters', '[data-printables-hub] .printable-featured-strip', '[data-printables-hub] .printables-featured .label-note', '[data-printables-hub] .printable-search-controls', '[data-printables-hub] .printable-topic-groups']) {
           assert.equal(await page.locator(selector).count(), 1, `${selector} exists on screen`);
@@ -77,7 +78,7 @@ try {
         assert.equal(await page.locator('.daily-card__spotlight').count(), 1);
       }
       if (route === '/printables/kits/') {
-        assert.equal(await page.locator('[data-printable-kit]').count(), 8, 'the kits subpage renders all eight curated kits');
+        assert.equal(await page.locator('[data-printable-kit]').count(), 10, 'the kits subpage renders all ten curated kits');
         // Each kit links its companion guide; only the holiday kit also links a collection page.
         const expectedKitLinks = { 'game-night': 1, winter: 2, 'nonogram-starter': 1, 'word-search-kit': 1, 'dots-and-boxes': 1, 'tic-tac-toe-alignment': 1, 'sketchbook-warm-up': 1, 'fleet-night': 1 };
         for (const [kitId, linkCount] of Object.entries(expectedKitLinks)) {

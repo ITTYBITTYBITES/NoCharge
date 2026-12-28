@@ -57,9 +57,12 @@ try {
   // SSR/no-JavaScript visitors can read the clues and use all matrices.
   const noJS = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
   const staticPage = await noJS.newPage();
-  await staticPage.goto(`http://localhost:4195/printables/${puzzles[0].slug}/`);
+  // The first sheet that prints a cell grid (bridges and other SVG sheets are skipped; the kakuro seeds now live in the logic batch).
+  const gridPuzzle = puzzles.find(p => Array.isArray(p.activity?.grid) && !['maze', 'fleet-grid', 'letter-bank', 'dots-and-boxes', 'tic-tac-toe'].includes(p.activity.type));
+  assert.ok(gridPuzzle, 'the empty-category batch still has a cell-grid sheet for the no-JS check');
+  await staticPage.goto(`http://localhost:4195/printables/${gridPuzzle.slug}/`);
   assert.equal(await staticPage.locator('.paper-cell-grid').count(), 1);
-  assert.equal(await staticPage.locator('.printable-authored-prompts > li').count(), puzzles[0].prompts.length);
+  assert.equal(await staticPage.locator('.printable-authored-prompts > li').count(), gridPuzzle.prompts.length);
   await noJS.close();
   assert.deepEqual(errors, []);
   console.log(`Empty-category browser: ${puzzles.length} sheets at 320/390/1440, ${pdfCount} Letter/A4 PDFs with exact page sizes/counts, answer toggle, print control, no-JS and no page errors passed.`);
