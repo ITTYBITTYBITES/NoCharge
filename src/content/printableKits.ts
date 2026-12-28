@@ -105,10 +105,38 @@ export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
       'tic-tac-toe-cooperative-draw-challenge',
     ],
   },
+  {
+    id: 'sketchbook-warm-up',
+    title: 'Sketchbook Warm-Up Kit',
+    summary: 'Six short drawing sheets for a daily warm-up: three-angle observation, shape building, silhouettes, pencil values, texture and movement. The companion guide explains sheet choice, a ten-minute session and a review checklist.',
+    guideSlug: 'sketchbook-warm-up-kit-guide',
+    sheetSlugs: [
+      'drawing-prompts-observe-one-object-from-three-angles',
+      'drawing-prompts-draw-an-object-using-basic-shapes',
+      'drawing-prompts-compare-two-object-silhouettes',
+      'drawing-prompts-explore-four-pencil-values',
+      'drawing-prompts-draw-texture-without-outlining-every-detail',
+      'drawing-prompts-show-movement-in-three-sketches',
+    ],
+  },
+  {
+    id: 'fleet-night',
+    title: 'Fleet Night Kit',
+    summary: 'Fleet-grid sheets from a 5x5 first game to a two-player mirrored pack, a no-touching variant and a hidden-obstacle board. The companion guide explains board sizes, fair fleets, shot tracking and teaching a new player.',
+    guideSlug: 'fleet-grid-games-guide',
+    sheetSlugs: [
+      'fleet-grid-battleship',
+      'fleet-games-5x5-first-fleet-game',
+      'fleet-games-8x8-standard-coordinate-game',
+      'fleet-games-no-touching-fleet-variant',
+      'fleet-games-two-player-mirrored-board-pack',
+      'fleet-games-hidden-obstacle-fleet-variant',
+    ],
+  },
 ];
 
-/** How many sheets a kit card lists inline before pointing at the full collection. */
-export const PRINTABLE_KIT_INLINE_LIMIT = 6;
+/** The kits directory is a screen-only subpage; the hub links to it with a live count. */
+export const PRINTABLE_KITS_PATH = '/printables/kits/';
 
 export interface PrintableKit extends PrintableKitDefinition {
   readonly sheets: readonly PublishedPrintableItem[];

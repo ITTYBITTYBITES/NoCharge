@@ -4815,7 +4815,7 @@
       "keywordHypothesis": "free printable poetry writing & noticing",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W08-01",
@@ -4827,7 +4827,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W08-02",
@@ -4839,7 +4839,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-03",
@@ -4851,7 +4851,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-04",
@@ -4863,7 +4863,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-05",
@@ -4875,7 +4875,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-06",
@@ -4887,7 +4887,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-07",
@@ -4899,7 +4899,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-08",
@@ -4911,7 +4911,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-09",
@@ -4923,7 +4923,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-10",
@@ -4935,7 +4935,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-11",
@@ -4947,7 +4947,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-12",
@@ -4959,7 +4959,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-13",
@@ -4971,7 +4971,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-14",
@@ -4983,7 +4983,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-15",
@@ -4995,7 +4995,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-16",
@@ -5007,7 +5007,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-17",
@@ -5019,7 +5019,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-18",
@@ -5031,7 +5031,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-19",
@@ -5043,7 +5043,7 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W08-20",
@@ -5055,9 +5055,10 @@
           "format": "poetry organizer",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W09",
@@ -12297,7 +12298,7 @@
       "keywordHypothesis": "free printable drawing & observation prompts",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "A06-01",
@@ -12309,7 +12310,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "A06-02",
@@ -12321,7 +12322,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-03",
@@ -12333,7 +12334,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-04",
@@ -12345,7 +12346,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-05",
@@ -12357,7 +12358,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-06",
@@ -12369,7 +12370,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-07",
@@ -12381,7 +12382,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-08",
@@ -12393,7 +12394,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-09",
@@ -12405,7 +12406,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-10",
@@ -12417,7 +12418,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-11",
@@ -12429,7 +12430,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-12",
@@ -12441,7 +12442,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-13",
@@ -12453,7 +12454,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-14",
@@ -12465,7 +12466,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-15",
@@ -12477,7 +12478,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-16",
@@ -12489,7 +12490,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-17",
@@ -12501,7 +12502,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-18",
@@ -12513,7 +12514,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-19",
@@ -12525,7 +12526,7 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A06-20",
@@ -12537,9 +12538,10 @@
           "format": "original drawing brief",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "A07",
@@ -14170,7 +14172,7 @@
       "keywordHypothesis": "free printable fleet grid games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T03-01",
@@ -14182,7 +14184,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T03-02",
@@ -14194,7 +14196,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-03",
@@ -14206,7 +14208,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-04",
@@ -14218,7 +14220,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-05",
@@ -14230,7 +14232,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-06",
@@ -14242,7 +14244,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-07",
@@ -14254,7 +14256,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-08",
@@ -14266,7 +14268,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-09",
@@ -14278,7 +14280,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-10",
@@ -14290,7 +14292,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-11",
@@ -14302,7 +14304,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-12",
@@ -14314,7 +14316,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-13",
@@ -14326,7 +14328,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-14",
@@ -14338,7 +14340,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-15",
@@ -14350,7 +14352,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-16",
@@ -14362,7 +14364,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-17",
@@ -14374,7 +14376,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-18",
@@ -14386,7 +14388,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-19",
@@ -14398,7 +14400,7 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T03-20",
@@ -14410,9 +14412,10 @@
           "format": "paired coordinate boards",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T04",
@@ -14438,7 +14441,7 @@
       "keywordHypothesis": "free printable hangman & letter guessing games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T04-01",
@@ -14450,7 +14453,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T04-02",
@@ -14462,7 +14465,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-03",
@@ -14474,7 +14477,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-04",
@@ -14486,7 +14489,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-05",
@@ -14498,7 +14501,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-06",
@@ -14510,7 +14513,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-07",
@@ -14522,7 +14525,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-08",
@@ -14534,7 +14537,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-09",
@@ -14546,7 +14549,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-10",
@@ -14558,7 +14561,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-11",
@@ -14570,7 +14573,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-12",
@@ -14582,7 +14585,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-13",
@@ -14594,7 +14597,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-14",
@@ -14606,7 +14609,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-15",
@@ -14618,7 +14621,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-16",
@@ -14630,7 +14633,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-17",
@@ -14642,7 +14645,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-18",
@@ -14654,7 +14657,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-19",
@@ -14666,7 +14669,7 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T04-20",
@@ -14678,9 +14681,10 @@
           "format": "letter guessing board",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T05",
@@ -16582,7 +16586,7 @@
     {
       "slug": "poetry-noticing-log",
       "title": "Poetry Noticing Log",
-      "category": "Planning & Logs",
+      "category": "Words & Language",
       "sheetType": "reading-log",
       "canonicalPath": "/printables/poetry-noticing-log/",
       "targetCategoryId": "W08",
@@ -16920,6 +16924,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 460,
-  "remainingNewActivities": 688
+  "implementedNewActivities": 536,
+  "remainingNewActivities": 612
 }

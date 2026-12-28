@@ -11,6 +11,7 @@ import { nonogramPrintables } from './nonogram-batch';
 import { wordSearchPrintables } from './word-search-batch';
 import { dotsBoxesPrintables } from './dots-boxes-batch';
 import { ticTacToePrintables } from './tic-tac-toe-batch';
+import { leafExpansionPrintables } from './leaf-expansion-batch';
 
 const PUBLISHED_ON = '2026-12-08';
 
@@ -27,6 +28,7 @@ export const printableEntries: readonly PrintableItem[] = [
   ...wordSearchPrintables,
   ...dotsBoxesPrintables,
   ...ticTacToePrintables,
+  ...leafExpansionPrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',

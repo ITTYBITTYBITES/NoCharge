@@ -970,3 +970,69 @@
   [data-printables-hub] .printables-featured .label-note,
   [data-printables-hub] .printable-featured-strip { display: none !important; }
 }
+
+/* Printable kits: explicit ink and surface colors so seasonal themes cannot
+   lower contrast on kit cards. The kits subpage and hub callout are screen-only. */
+.printable-kit,
+.printable-kits-callout__link { color: #1d1b17; }
+.printable-kit { background: #fffdf8; border-color: #6b655c; }
+.printable-kit h3 { color: #1d1b17; }
+.printable-kit p, .printable-kit li { color: #1d1b17; }
+.printable-kit .label-note { color: #4a463f; }
+.printable-kit a { color: #1d3f6e; }
+.printable-kit-badge { color: #1d1b17; background: #f1ede4; border-color: #6b655c; }
+:root[data-theme="dark"] .printable-kit { color: #f4f1ea; background: #1f1d1a; border-color: #8c857a; }
+:root[data-theme="dark"] .printable-kit h3,
+:root[data-theme="dark"] .printable-kit p,
+:root[data-theme="dark"] .printable-kit li { color: #f4f1ea; }
+:root[data-theme="dark"] .printable-kit .label-note { color: #c9c3b8; }
+:root[data-theme="dark"] .printable-kit a { color: #9cc3ff; }
+:root[data-theme="dark"] .printable-kit-badge { color: #f4f1ea; background: #2d2a25; border-color: #8c857a; }
+
+@media print {
+  .printable-kits-page .printable-category-back,
+  .printable-kits-page .printable-kit__links,
+  .printable-kits-page .breadcrumbs,
+  .printable-kits-page .ad-slot,
+  .printable-kits-callout { display: none !important; }
+  .printable-kit { break-inside: avoid; border-color: #000; background: #fff; color: #000; }
+  .printable-kit h3, .printable-kit p, .printable-kit li, .printable-kit a { color: #000; }
+}
+
+/* T03 / T04 paper activities: explicit black-on-white ink so seasonal themes cannot change print contrast. */
+.paper-fleet, .paper-letter-bank { color: #000; background: #fff; }
+.paper-fleet-boards { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.paper-fleet-board { margin: 0; }
+.paper-fleet-board figcaption { font-weight: 700; margin-bottom: 4px; }
+.paper-fleet-grid td { width: 20px; height: 20px; padding: 0; border: 1px solid #000; }
+.paper-fleet-grid th { font-size: 11px; padding: 0 3px; color: #000; }
+.paper-hit-box, .paper-check-box, .paper-blank-box { display: inline-block; width: 14px; height: 14px; border: 1px solid #000; background: #fff; margin: 1px; }
+.paper-fleet-tracker td { height: 18px; border: 1px solid #000; }
+/* Shared .paper-table and .paper-cell-grid rules are taller than a fleet grid needs; these scoped rules keep a full sheet on one Letter page. */
+.paper-fleet-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.paper-fleet .paper-fleet-roster tbody td, .paper-fleet .paper-fleet-roster tbody th { height: 16px; padding: 1px 4px; line-height: 1.2; }
+.paper-fleet .paper-fleet-tracker tbody td { height: 14px; padding: 1px 4px; line-height: 1.2; }
+.paper-fleet .paper-fleet-tracker thead th, .paper-fleet .paper-fleet-roster thead th { padding: 2px 4px; line-height: 1.2; }
+.paper-fleet .paper-fleet-grid td { width: 18px; height: 18px; font-size: 11px; line-height: 1; }
+.paper-fleet[data-fleet-size="9"] .paper-fleet-grid td, .paper-fleet[data-fleet-size="10"] .paper-fleet-grid td { width: 15px; height: 15px; }
+.paper-fleet[data-fleet-size="9"] .paper-fleet-grid th, .paper-fleet[data-fleet-size="10"] .paper-fleet-grid th { height: 15px; }
+.paper-fleet .paper-fleet-grid th { height: 18px; font-size: 9px; padding: 0 1px; line-height: 1.2; }
+.paper-fleet-boards--2 .paper-fleet-grid td { width: 16px; height: 16px; }
+.paper-fleet-boards--2 .paper-fleet-grid th { height: 16px; }
+.paper-fleet .paper-fleet-grid { width: auto; margin: 0; font-size: 11px; }
+.paper-fleet-boards--2 .paper-fleet-board { flex: 0 0 auto; }
+.paper-fleet .paper-fleet-tracker tbody td { height: 12px; padding: 0 4px; font-size: 9px; line-height: 1; }
+.paper-fleet .paper-fleet-tracker thead th { font-size: 9px; }
+.paper-fleet-legend { font-size: 12px; margin: 6px 0 0; color: #000; }
+.paper-fleet-note { font-size: 12px; color: #000; }
+.paper-letter-tiles { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; }
+.paper-letter-tiles li { border: 1px solid #000; text-align: center; font-weight: 700; padding: 3px 0; color: #000; background: #fff; }
+.paper-word-board { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+.paper-word-group { display: flex; flex-wrap: wrap; gap: 3px; }
+.paper-word-group .paper-blank-box { width: 20px; height: 24px; border-width: 0 0 2px 0; border-radius: 0; background: transparent; }
+.paper-miss-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: #000; }
+.paper-miss-box { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid #000; border-radius: 50%; font-size: 12px; color: #000; }
+.paper-letter-tracker td { height: 22px; border: 1px solid #000; }
+@media print {
+  .paper-fleet, .paper-letter-bank { break-inside: avoid; }
+}

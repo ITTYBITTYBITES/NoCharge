@@ -975,4 +975,223 @@ export const printableGuides: readonly GuideArticle[] = [
       },
     ],
   },
+  {
+    id: "guide-sketchbook-warm-up-kit",
+    slug: "sketchbook-warm-up-kit-guide",
+    status: "published",
+    title: "Sketchbook warm-ups on paper: sheets, pacing and a review checklist",
+    summary: "Run a short daily drawing warm-up with six printable sheets. Choose the sheet for the job, time a ten-minute session, and review drawings with a checklist. Pairs with the Sketchbook Warm-Up Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: ["drawing", "sketchbook", "warm-up", "printable"],
+    featured: false,
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    seo: {
+      title: "Sketchbook warm-ups on paper: sheets, pacing and review | NoCharge Guides",
+      description: "Set up a short sketchbook warm-up with printable drawing sheets. Choose a sheet, pace a ten-minute session and review drawings with a checklist.",
+    },
+    sections: [
+      {
+        heading: "Why short warm-ups work",
+        paragraphs: [
+          "A warm-up is a short drawing session with one job. It is not a finished picture and it does not need a subject you care about. Its purpose is to get the hand, the eye and the paper working together before a longer piece. Twelve minutes of observation, repeated on most days, usually builds more skill than one long session each month, because the eye learns to check proportion, edge and value again and again.",
+          "The Sketchbook Warm-Up Kit gives you six sheets, and each one targets a different habit. One sheet asks you to observe an object from three angles. Another asks you to build a form from simple shapes. A third compares silhouettes, a fourth studies four pencil values, a fifth explores texture without outlining every detail, and the last shows movement across three poses. Together they cover the first things most drawing courses teach, and each one fits on a single US Letter or A4 page.",
+          "Warm-ups work best when the goal is narrow. Pick one sheet, do it once, and stop when the time is up. Resist the urge to fix everything on the page. A rough drawing that shows one clear idea is more useful to the next session than a neat drawing that took an hour.",
+        ],
+      },
+      {
+        heading: "Choose the sheet for the job",
+        paragraphs: [
+          "Match the sheet to the thing you want to improve. The table lists the habit each sheet trains and the space it gives you. Each title links to its printable page, where the prompts and the sketch areas are shown in full.",
+          "If you only have five minutes, the square grid and the silhouette sheets are the quickest. If you have fifteen, the three-angle sheet and the movement sheet give you more to review afterward.",
+        ],
+        table: {
+          caption: "Kit sheets and what each one trains",
+          headers: ["Sheet", "What it trains", "Space on the page"],
+          rows: [
+            ["Observe one object from three angles", "Seeing one form from several viewpoints", "Three framed boxes"],
+            ["Draw an object using basic shapes", "Building a form before adding detail", "Square warm-up grid"],
+            ["Compare two object silhouettes", "Reading outlines and overall shape", "Two solid silhouettes and two edge checks"],
+            ["Explore four pencil values", "Controlling pressure and value steps", "Four value patches and a sphere"],
+            ["Draw texture without outlining every detail", "Suggesting a surface with marks rather than lines", "Dot, dash and hatch patches"],
+            ["Show movement in three sketches", "Gesture, pose and a sense of time", "Three framed poses"],
+          ],
+        },
+        links: [
+          { label: "Drawing & Observation Prompts: Observe one object from three angles", path: "/printables/drawing-prompts-observe-one-object-from-three-angles/" },
+          { label: "Drawing & Observation Prompts: Draw an object using basic shapes", path: "/printables/drawing-prompts-draw-an-object-using-basic-shapes/" },
+          { label: "Drawing & Observation Prompts: Compare two object silhouettes", path: "/printables/drawing-prompts-compare-two-object-silhouettes/" },
+          { label: "Drawing & Observation Prompts: Explore four pencil values", path: "/printables/drawing-prompts-explore-four-pencil-values/" },
+          { label: "Drawing & Observation Prompts: Draw texture without outlining every detail", path: "/printables/drawing-prompts-draw-texture-without-outlining-every-detail/" },
+          { label: "Drawing & Observation Prompts: Show movement in three sketches", path: "/printables/drawing-prompts-show-movement-in-three-sketches/" },
+        ],
+      },
+      {
+        heading: "Run a ten-minute session",
+        steps: [
+          "Set a timer for ten minutes and clear the table of anything you do not need.",
+          "Pick one sheet from the kit and read its prompts once, without starting to draw.",
+          "Spend the first three minutes on rough shapes, using light pencil marks.",
+          "Spend the next four minutes adding only the details that matter for that sheet's job.",
+          "Use the last minute to write one thing you learned in the notes line or the margin.",
+        ],
+        paragraphs: [
+          "Keep the pencil light until the shapes agree with each other. Darken lines only after you have checked the proportion. If the timer ends before a sheet is finished, stop anyway. The unfinished part is the warm-up's record of where your attention went, and that record is useful.",
+        ],
+      },
+      {
+        heading: "Review drawings without judging them",
+        paragraphs: [
+          "Review a warm-up with a short checklist instead of a verdict. Ask whether the largest shape came first, whether the edges line up with the horizon or the base, whether the value steps read in order, and whether the marks describe the surface. Each question has a yes or no answer that you can check against the object in front of you.",
+          "Date each sheet and keep the kit's pages in one folder. After a week, compare the first and last sheet of the same type. The change is usually visible even when both drawings still look unfinished. Note one habit to keep and one to drop, then write them on the next sheet before you start drawing.",
+          "Print in black and white at 100 percent scale on the paper size you use. The sheets are designed to keep their borders and boxes on one page at either US Letter or A4. If a sheet looks cropped, the browser probably scaled it to fit, so turn off fit-to-page and print again.",
+        ],
+      },
+      {
+        heading: "Keep the habit going",
+        paragraphs: [
+          "A warm-up habit usually fails for ordinary reasons: the sketchbook is in another room, the sheets look too long, or the session starts with a blank page and no clear task. Keep the kit's pages next to the pencil, and choose tomorrow's sheet the evening before. Open the sheet at the start of the session so the prompts are already in view when you sit down.",
+          "Vary the sequence rather than repeating one sheet all week. A sensible rhythm is observation on the first day, shapes on the second, silhouettes on the third, values on the fourth, texture on the fifth and movement on the sixth. The seventh day can be a free drawing that uses whichever habit felt weakest. The order matters less than the rhythm, so skip a day without guilt and return to the sequence.",
+          "Share one drawing a week with someone who will look at it for a minute and name one thing that works. A short, specific comment is more useful to a beginner than general praise, and it gives the next warm-up a clear target to aim for.",
+        ],
+      },
+    ],
+    relatedSlugs: [
+      "drawing-prompts-observe-one-object-from-three-angles",
+      "drawing-prompts-draw-an-object-using-basic-shapes",
+      "drawing-prompts-compare-two-object-silhouettes",
+      "drawing-prompts-explore-four-pencil-values",
+      "drawing-prompts-draw-texture-without-outlining-every-detail",
+      "drawing-prompts-show-movement-in-three-sketches",
+      "four-tone-landscape",
+      "printing-browser-sheets-on-letter-and-a4",
+    ],
+    faq: [
+      {
+        question: "How long should a warm-up take?",
+        answer: "Ten to fifteen minutes is enough for most sheets. The timer matters more than the length, because a fixed limit keeps the session from turning into a finished drawing.",
+      },
+      {
+        question: "Do I need special paper or pencils?",
+        answer: "No. Any sketchbook paper and an HB or 2B pencil work. A kneaded eraser helps with the light construction lines that the square grid sheet asks for.",
+      },
+      {
+        question: "Can I use the sheets to teach someone?",
+        answer: "Yes. Each sheet has prompts that can be read aloud, so a teacher or parent can run the session while the learner draws. The silhouette and three-angle sheets work well for pairs.",
+      },
+      {
+        question: "Is there an answer key?",
+        answer: "No. Drawing sheets are open-ended, so the review checklist takes the place of an answer key. Check a drawing against the object itself rather than against a model drawing.",
+      },
+    ],
+  },
+  {
+    id: "guide-fleet-grid-games",
+    slug: "fleet-grid-games-guide",
+    status: "published",
+    title: "Fleet Grid Games on paper: board sizes, fleets and shot tracking",
+    summary: "Choose a board size, build a fair fleet, track every shot and try a variant. Practical rules for the Fleet Night Kit, with sheets from a 5x5 first game to a two-player mirrored pack.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: ["battleship", "coordinate grid", "two player", "printable"],
+    featured: false,
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    seo: {
+      title: "Fleet Grid Games on paper: sizes, fleets and shot tracking | NoCharge Guides",
+      description: "Pick a Fleet Grid board size, build a fair fleet, track each shot and try a variant. Practical guidance for printable Battleship-style sheets.",
+    },
+    sections: [
+      {
+        heading: "Pick a board size",
+        paragraphs: [
+          "A fleet game is a search problem. The larger the grid and the more ships it holds, the longer the search, so board size is the first decision. A 5x5 board with two ships gives a quick first game, while a 10x10 board with six ships asks for patience and a longer shot tracker. Both are fair when the fleet covers no more than about half of the squares.",
+          "Coordinates work the same way on every size. Letters name the columns from left to right, numbers name the rows from top to bottom, and a call such as D5 names exactly one square. Practise calls on a small board before you move to a larger one, because a misread row costs a turn. Board size also changes how long a match lasts. A quick 5x5 game usually finishes in a few minutes, a full 8x8 match often takes about twice as many calls, and a 10x10 match with six ships can run long enough to need a break.",
+        ],
+        table: {
+          caption: "Board sizes in the Fleet Night Kit",
+          headers: ["Board", "Squares", "Fleet in the example", "Sheet"],
+          rows: [
+            ["5x5", "25", "5 squares: two ships", "Fleet Grid Games: 5x5 first fleet game"],
+            ["6x6", "36", "8 squares: three ships", "Fleet Grid Games: 6x6 three-ship game"],
+            ["8x8", "64", "17 squares: five ships", "Fleet Grid Games: 8x8 standard coordinate game"],
+            ["8x8, two boards", "64 per board", "Your fleet and shots fired", "Fleet Grid Games: Two-player mirrored board pack"],
+          ],
+        },
+      },
+      {
+        heading: "Build a fair fleet",
+        paragraphs: [
+          "Place the largest ship first, in a straight line, and keep the other ships separated from it and from each other. A fleet that hugs the edge is easier to find, because the outer squares are fewer and the search narrows quickly. Spread the ships across the board when you can, and vary their directions so the fleet does not form an obvious pattern.",
+          "Check every placement against the roster before the game starts. Count each ship's squares, confirm that no two ships share a square, and confirm that the total stays within the limit on the sheet. The sheets with a checking task ask you to find errors in a finished layout, which is a useful way to learn the rules before you play for score.",
+          "Fleet rosters differ between sheets, so read the roster on each one before you place a single ship. The equal-size sheet uses four three-square ships, and the single long ship hunt uses one six-square ship. Matching the roster to the grid is the simplest way to keep a match balanced.",
+        ],
+        links: [
+          { label: "Fleet Grid Games: Design a legal fleet layout", path: "/printables/fleet-games-design-a-legal-fleet-layout/" },
+          { label: "Fleet Grid Games: Check an illegal fleet layout", path: "/printables/fleet-games-check-an-illegal-fleet-layout/" },
+        ],
+      },
+      {
+        heading: "Track shots and sunk ships",
+        steps: [
+          "Call one square at a time, column first and then row, and wait for the answer before calling again.",
+          "Answer hit, miss or sunk honestly. A ship is sunk only when every one of its squares has been hit.",
+          "Write each call in the shot tracker with its result, so either player can review the match later.",
+          "When a ship sinks, write its name in the roster and cross out its line.",
+          "After every ten shots, count the squares that still hold unhit ships and plan the next calls from that count.",
+        ],
+        paragraphs: [
+          "The shot tracker is the record that keeps a match fair. Without it, players lose track of which squares were already called, and a repeated call wastes a turn. The tracker also shows patterns, such as one row that has been searched heavily while the fleet sat in another part of the grid.",
+          "Agree before the match how the sunk message is said. Some groups say the ship name with the word sunk, and others say only sunk. Either style works, as long as both players use the same words and the roster shows which ship was lost.",
+        ],
+      },
+      {
+        heading: "Variants and house rules",
+        paragraphs: [
+          "Variants change one rule at a time. The no-touching variant forbids ships from sharing an edge or a corner, which opens up the layout. The touching-allowed variant relaxes that rule and makes neighbouring hits more common. The hidden-obstacle variant marks some squares as blocked before placement, so the search also has to account for shapes that cannot hold a ship.",
+          "Change only one rule when you test a variant, and play at least two rounds before you judge it. A variant is fair when neither player gains an advantage from the rule itself. The fair-variant sheet asks you to design your own rule set and test it against a partner.",
+          "Two-board sheets keep a record of your own fleet beside the record of shots you fire. Keep both boards in the same match, and do not copy your own layout onto the attack board until the game has ended.",
+        ],
+      },
+      {
+        heading: "Teach the game to a new player",
+        paragraphs: [
+          "Start a new player on the smallest board in the kit. The 5x5 first game uses two ships, so the rules fit comfortably in one pass. Explain the coordinates by pointing to a square and saying its name aloud, then ask the player to name the square you point to. Once the calls feel natural, add the shot tracker and explain that it records what has been tried, not what is likely to come next.",
+          "Play the first game without variants. Let the new player win a round if they can, because the rules matter more than the score at this stage. Afterward, review the tracker together. Ask which call gave the most information and which one repeated an earlier square. A short review makes the next match faster and fairer for both players.",
+          "Move up one size at a time. Once a player can call an 8x8 grid without a mistake and keep the tracker accurate, the variants become interesting rather than confusing. The mirrored-board pack and the hidden-obstacle sheet are good choices for a player who has finished the standard game.",
+        ],
+      },
+    ],
+    relatedSlugs: [
+      "fleet-grid-battleship",
+      "fleet-games-5x5-first-fleet-game",
+      "fleet-games-8x8-standard-coordinate-game",
+      "fleet-games-no-touching-fleet-variant",
+      "fleet-games-two-player-mirrored-board-pack",
+      "fleet-games-hidden-obstacle-fleet-variant",
+      "tournament-bracket",
+      "printing-browser-sheets-on-letter-and-a4",
+    ],
+    faq: [
+      {
+        question: "How many ships should a board hold?",
+        answer: "Keep the fleet to about half of the squares or fewer. A 5x5 board with two ships is a good start, and an 8x8 board with five ships is the standard size.",
+      },
+      {
+        question: "What does sunk mean?",
+        answer: "A ship is sunk when every square it covers has been hit. Only then should the answer be sunk, so the other player knows to cross that ship off the roster.",
+      },
+      {
+        question: "Can I play without a shot tracker?",
+        answer: "You can, but the match becomes harder to review and easier to dispute. The tracker takes a minute to fill in, and most of the sheets include one for that reason.",
+      },
+      {
+        question: "Do I need an account or an internet connection?",
+        answer: "No. Print the sheet, use a pencil, and play with another person at the same table.",
+      },
+    ],
+  },
 ];

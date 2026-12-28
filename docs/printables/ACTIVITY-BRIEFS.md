@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 460 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 536 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -3635,7 +3635,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-01 — Poetry Noticing Log
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/poetry-noticing-log/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Review and retain the existing Poetry Noticing Log activity; do not regenerate or rename it.
@@ -3645,7 +3645,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-02 — Poetry Writing & Noticing: Sensory image poem
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-sensory-image-poem/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Sensory image poem
@@ -3655,7 +3655,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-03 — Poetry Writing & Noticing: Soundscape free verse
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-soundscape-free-verse/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Soundscape free verse
@@ -3665,7 +3665,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-04 — Poetry Writing & Noticing: Three-line nature observation
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-three-line-nature-observation/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Three-line nature observation
@@ -3675,7 +3675,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-05 — Poetry Writing & Noticing: Acrostic with meaningful phrases
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-acrostic-with-meaningful-phrases/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Acrostic with meaningful phrases
@@ -3685,7 +3685,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-06 — Poetry Writing & Noticing: List poem about a place
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-list-poem-about-a-place/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** List poem about a place
@@ -3695,7 +3695,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-07 — Poetry Writing & Noticing: Repeated-line poem
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-repeated-line-poem/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Repeated-line poem
@@ -3705,7 +3705,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-08 — Poetry Writing & Noticing: Two-voice conversation poem
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-two-voice-conversation-poem/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Two-voice conversation poem
@@ -3715,7 +3715,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-09 — Poetry Writing & Noticing: Object personification poem
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-object-personification-poem/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Object personification poem
@@ -3725,7 +3725,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-10 — Poetry Writing & Noticing: Shape-and-line-break experiment
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-shape-and-line-break-experiment/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Shape-and-line-break experiment
@@ -3735,7 +3735,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-11 — Poetry Writing & Noticing: Contrast poem
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-contrast-poem/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Contrast poem
@@ -3745,7 +3745,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-12 — Poetry Writing & Noticing: Memory in five images
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-memory-in-five-images/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Memory in five images
@@ -3755,7 +3755,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-13 — Poetry Writing & Noticing: Poem from a walking route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-poem-from-a-walking-route/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Poem from a walking route
@@ -3765,7 +3765,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-14 — Poetry Writing & Noticing: Choose precise verbs
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-choose-precise-verbs/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Choose precise verbs
@@ -3775,7 +3775,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-15 — Poetry Writing & Noticing: Revise an overused comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-revise-an-overused-comparison/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Revise an overused comparison
@@ -3785,7 +3785,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-16 — Poetry Writing & Noticing: Explore alliteration sparingly
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-explore-alliteration-sparingly/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Explore alliteration sparingly
@@ -3795,7 +3795,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-17 — Poetry Writing & Noticing: Compare two line-break choices
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-compare-two-line-break-choices/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Compare two line-break choices
@@ -3805,7 +3805,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-18 — Poetry Writing & Noticing: Read an original poem for imagery
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-read-an-original-poem-for-imagery/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Read an original poem for imagery
@@ -3815,7 +3815,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-19 — Poetry Writing & Noticing: Read an original poem for voice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-read-an-original-poem-for-voice/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Read an original poem for voice
@@ -3825,7 +3825,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 #### W08-20 — Poetry Writing & Noticing: Pair a poem with a response
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/poetry-pair-a-poem-with-a-response/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Pair a poem with a response
@@ -9412,7 +9412,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-01 — Four Tone Landscape
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/four-tone-landscape/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Review and retain the existing Four Tone Landscape activity; do not regenerate or rename it.
@@ -9422,7 +9422,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-02 — Drawing & Observation Prompts: Observe one object from three angles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-observe-one-object-from-three-angles/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Observe one object from three angles
@@ -9432,7 +9432,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-03 — Drawing & Observation Prompts: Draw an object using basic shapes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-draw-an-object-using-basic-shapes/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Draw an object using basic shapes
@@ -9442,7 +9442,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-04 — Drawing & Observation Prompts: Compare two object silhouettes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-compare-two-object-silhouettes/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Compare two object silhouettes
@@ -9452,7 +9452,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-05 — Drawing & Observation Prompts: Sketch a room corner perspective
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-sketch-a-room-corner-perspective/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Sketch a room corner perspective
@@ -9462,7 +9462,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-06 — Drawing & Observation Prompts: Draw overlapping objects clearly
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-draw-overlapping-objects-clearly/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Draw overlapping objects clearly
@@ -9472,7 +9472,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-07 — Drawing & Observation Prompts: Explore four pencil values
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-explore-four-pencil-values/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Explore four pencil values
@@ -9482,7 +9482,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-08 — Drawing & Observation Prompts: Draw texture without outlining every detail
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-draw-texture-without-outlining-every-detail/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Draw texture without outlining every detail
@@ -9492,7 +9492,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-09 — Drawing & Observation Prompts: Describe an object with contour lines
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-describe-an-object-with-contour-lines/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Describe an object with contour lines
@@ -9502,7 +9502,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-10 — Drawing & Observation Prompts: Sketch an invented useful tool
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-sketch-an-invented-useful-tool/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Sketch an invented useful tool
@@ -9512,7 +9512,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-11 — Drawing & Observation Prompts: Draw a scene using only straight lines
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-draw-a-scene-using-only-straight-lines/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Draw a scene using only straight lines
@@ -9522,7 +9522,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-12 — Drawing & Observation Prompts: Draw a scene using only curves
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-draw-a-scene-using-only-curves/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Draw a scene using only curves
@@ -9532,7 +9532,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-13 — Drawing & Observation Prompts: Create a focal point with contrast
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-create-a-focal-point-with-contrast/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Create a focal point with contrast
@@ -9542,7 +9542,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-14 — Drawing & Observation Prompts: Compare high and low viewpoints
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-compare-high-and-low-viewpoints/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Compare high and low viewpoints
@@ -9552,7 +9552,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-15 — Drawing & Observation Prompts: Draw positive and negative space
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-draw-positive-and-negative-space/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Draw positive and negative space
@@ -9562,7 +9562,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-16 — Drawing & Observation Prompts: Sketch a plant without picking it
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-sketch-a-plant-without-picking-it/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Sketch a plant without picking it
@@ -9572,7 +9572,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-17 — Drawing & Observation Prompts: Design an original tiny creature
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-design-an-original-tiny-creature/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Design an original tiny creature
@@ -9582,7 +9582,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-18 — Drawing & Observation Prompts: Show movement in three sketches
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-show-movement-in-three-sketches/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Show movement in three sketches
@@ -9592,7 +9592,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-19 — Drawing & Observation Prompts: Draw the same scene at two scales
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-draw-the-same-scene-at-two-scales/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Draw the same scene at two scales
@@ -9602,7 +9602,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 #### A06-20 — Drawing & Observation Prompts: Revise an unclear composition
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/drawing-prompts-revise-an-unclear-composition/`.
 - **Audience:** families, makers, adult-learners.
 - **Task:** Revise an unclear composition
@@ -10857,7 +10857,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-01 — Fleet Grid Battleship
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/fleet-grid-battleship/`.
 - **Audience:** families, group-hosts.
 - **Task:** Review and retain the existing Fleet Grid Battleship activity; do not regenerate or rename it.
@@ -10867,7 +10867,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-02 — Fleet Grid Games: 5x5 first fleet game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-5x5-first-fleet-game/`.
 - **Audience:** families, group-hosts.
 - **Task:** 5x5 first fleet game
@@ -10877,7 +10877,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-03 — Fleet Grid Games: 6x6 three-ship game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-6x6-three-ship-game/`.
 - **Audience:** families, group-hosts.
 - **Task:** 6x6 three-ship game
@@ -10887,7 +10887,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-04 — Fleet Grid Games: 7x7 mixed fleet game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-7x7-mixed-fleet-game/`.
 - **Audience:** families, group-hosts.
 - **Task:** 7x7 mixed fleet game
@@ -10897,7 +10897,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-05 — Fleet Grid Games: 8x8 standard coordinate game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-8x8-standard-coordinate-game/`.
 - **Audience:** families, group-hosts.
 - **Task:** 8x8 standard coordinate game
@@ -10907,7 +10907,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-06 — Fleet Grid Games: 10x10 extended coordinate game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-10x10-extended-coordinate-game/`.
 - **Audience:** families, group-hosts.
 - **Task:** 10x10 extended coordinate game
@@ -10917,7 +10917,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-07 — Fleet Grid Games: Letter-and-number coordinate introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-letter-and-number-coordinate-introduction/`.
 - **Audience:** families, group-hosts.
 - **Task:** Letter-and-number coordinate introduction
@@ -10927,7 +10927,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-08 — Fleet Grid Games: No-touching fleet variant
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-no-touching-fleet-variant/`.
 - **Audience:** families, group-hosts.
 - **Task:** No-touching fleet variant
@@ -10937,7 +10937,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-09 — Fleet Grid Games: Touching-allowed fleet variant
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-touching-allowed-fleet-variant/`.
 - **Audience:** families, group-hosts.
 - **Task:** Touching-allowed fleet variant
@@ -10947,7 +10947,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-10 — Fleet Grid Games: Equal-size ships variant
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-equal-size-ships-variant/`.
 - **Audience:** families, group-hosts.
 - **Task:** Equal-size ships variant
@@ -10957,7 +10957,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-11 — Fleet Grid Games: Single long ship hunt
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-single-long-ship-hunt/`.
 - **Audience:** families, group-hosts.
 - **Task:** Single long ship hunt
@@ -10967,7 +10967,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-12 — Fleet Grid Games: Two-player mirrored board pack
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-two-player-mirrored-board-pack/`.
 - **Audience:** families, group-hosts.
 - **Task:** Two-player mirrored board pack
@@ -10977,7 +10977,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-13 — Fleet Grid Games: Three-round fleet match sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-three-round-fleet-match-sheet/`.
 - **Audience:** families, group-hosts.
 - **Task:** Three-round fleet match sheet
@@ -10987,7 +10987,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-14 — Fleet Grid Games: Hidden obstacle fleet variant
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-hidden-obstacle-fleet-variant/`.
 - **Audience:** families, group-hosts.
 - **Task:** Hidden obstacle fleet variant
@@ -10997,7 +10997,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-15 — Fleet Grid Games: Limited-shot planning exercise
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-limited-shot-planning-exercise/`.
 - **Audience:** families, group-hosts.
 - **Task:** Limited-shot planning exercise
@@ -11007,7 +11007,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-16 — Fleet Grid Games: Coordinate call accuracy practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-coordinate-call-accuracy-practice/`.
 - **Audience:** families, group-hosts.
 - **Task:** Coordinate call accuracy practice
@@ -11017,7 +11017,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-17 — Fleet Grid Games: Record and analyze a completed hunt
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-record-and-analyze-a-completed-hunt/`.
 - **Audience:** families, group-hosts.
 - **Task:** Record and analyze a completed hunt
@@ -11027,7 +11027,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-18 — Fleet Grid Games: Design a legal fleet layout
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-design-a-legal-fleet-layout/`.
 - **Audience:** families, group-hosts.
 - **Task:** Design a legal fleet layout
@@ -11037,7 +11037,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-19 — Fleet Grid Games: Check an illegal fleet layout
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-check-an-illegal-fleet-layout/`.
 - **Audience:** families, group-hosts.
 - **Task:** Check an illegal fleet layout
@@ -11047,7 +11047,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 #### T03-20 — Fleet Grid Games: Create a fair fleet variant
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/fleet-games-create-a-fair-fleet-variant/`.
 - **Audience:** families, group-hosts.
 - **Task:** Create a fair fleet variant
@@ -11063,7 +11063,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-01 — Two-Player Hangman Word Sheet
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/two-player-hangman/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Review and retain the existing Two-Player Hangman Word Sheet activity; do not regenerate or rename it.
@@ -11073,7 +11073,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-02 — Hangman & Letter Guessing Games: Two-player first letter game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-two-player-first-letter-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Two-player first letter game
@@ -11083,7 +11083,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-03 — Hangman & Letter Guessing Games: Six-miss word challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-six-miss-word-challenge/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Six-miss word challenge
@@ -11093,7 +11093,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-04 — Hangman & Letter Guessing Games: Eight-miss word challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-eight-miss-word-challenge/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Eight-miss word challenge
@@ -11103,7 +11103,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-05 — Hangman & Letter Guessing Games: Neutral flower progress tracker
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-neutral-flower-progress-tracker/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Neutral flower progress tracker
@@ -11113,7 +11113,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-06 — Hangman & Letter Guessing Games: Neutral spaceship progress tracker
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-neutral-spaceship-progress-tracker/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Neutral spaceship progress tracker
@@ -11123,7 +11123,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-07 — Hangman & Letter Guessing Games: Category-clue letter game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-category-clue-letter-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Category-clue letter game
@@ -11133,7 +11133,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-08 — Hangman & Letter Guessing Games: Definition-clue letter game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-definition-clue-letter-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Definition-clue letter game
@@ -11143,7 +11143,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-09 — Hangman & Letter Guessing Games: Phrase guessing with spaces
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-phrase-guessing-with-spaces/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Phrase guessing with spaces
@@ -11153,7 +11153,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-10 — Hangman & Letter Guessing Games: Shared-team word guessing
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-shared-team-word-guessing/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Shared-team word guessing
@@ -11163,7 +11163,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-11 — Hangman & Letter Guessing Games: Three-round match record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-three-round-match-record/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Three-round match record
@@ -11173,7 +11173,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-12 — Hangman & Letter Guessing Games: Five-round match record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-five-round-match-record/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Five-round match record
@@ -11183,7 +11183,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-13 — Hangman & Letter Guessing Games: Short-word teaching board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-short-word-teaching-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Short-word teaching board
@@ -11193,7 +11193,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-14 — Hangman & Letter Guessing Games: Long-word teaching board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-long-word-teaching-board/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Long-word teaching board
@@ -11203,7 +11203,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-15 — Hangman & Letter Guessing Games: No-proper-nouns word selection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-no-proper-nouns-word-selection/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** No-proper-nouns word selection
@@ -11213,7 +11213,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-16 — Hangman & Letter Guessing Games: Repeated-letter reveal example
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-repeated-letter-reveal-example/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Repeated-letter reveal example
@@ -11223,7 +11223,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-17 — Hangman & Letter Guessing Games: Vowel-first strategy comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-vowel-first-strategy-comparison/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Vowel-first strategy comparison
@@ -11233,7 +11233,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-18 — Hangman & Letter Guessing Games: Consonant choice observation
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-consonant-choice-observation/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Consonant choice observation
@@ -11243,7 +11243,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-19 — Hangman & Letter Guessing Games: Create a fair word list
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-create-a-fair-word-list/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Create a fair word list
@@ -11253,7 +11253,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 #### T04-20 — Hangman & Letter Guessing Games: Explain a guessing rule
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/hangman-word-games-explain-a-guessing-rule/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Explain a guessing rule

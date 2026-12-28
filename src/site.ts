@@ -19,7 +19,7 @@ import articlesHubMeta from './content/articlesHubMeta.json';
 import setupHubMeta from './content/setupHubMeta.json';
 import { toolHubFaq } from './content/toolDiscovery';
 import { getPrintableCategories, getPrintableCategoryPath } from './content/printableDiscovery';
-import { getPrintableKits } from './content/printableKits';
+import { getPrintableKits, PRINTABLE_KITS_PATH } from './content/printableKits';
 import { getHolidayCollectionEntries, HOLIDAY_COLLECTION_PATH } from './content/holidayCollection';
 import { SITE_URL } from './siteUrl';
 import { localizedPageSEO } from './seo/localizedPageSEO';
@@ -131,32 +131,11 @@ function sectionStructuredData(section: (typeof CONTENT_SECTIONS)[number]): Reco
     const { '@context': _printablesContext, ...printablesCollection } = directory;
     printablesCollection.description = printablesHubDescription(entries.length);
     const breadcrumb = breadcrumbListSchema([{ label: 'Printables', href: section.path }], { includeHome: true, canonical, siteUrl: SITE_URL });
-    const kitNodes = getPrintableKits().map((kit) => ({
-      '@type': 'CollectionPage',
-      '@id': `${canonical}#kit-${kit.id}`,
-      url: `${canonical}#kit-${kit.id}`,
-      name: `${kit.title} printable kit`,
-      description: kit.summary,
-      inLanguage: 'en',
-      isPartOf: { '@id': `${canonical}#directory` },
-      mainEntity: {
-        '@type': 'ItemList',
-        numberOfItems: kit.sheets.length,
-        itemListOrder: 'https://schema.org/ItemListUnordered',
-        itemListElement: kit.sheets.map((sheet, index) => ({
-          '@type': 'ListItem',
-          position: index + 1,
-          url: new URL(getContentPath(sheet), SITE_URL).toString(),
-          name: sheet.title,
-        })),
-      },
-    }));
     return {
       '@context': 'https://schema.org',
       '@graph': [
         printablesCollection,
         ...(breadcrumb ? [{ ...breadcrumb, '@id': `${canonical}#breadcrumb` }] : []),
-        ...kitNodes,
       ],
     };
   }
@@ -291,6 +270,50 @@ export const sitePages = [
       });
     })(),
   },
+  {
+    path: PRINTABLE_KITS_PATH,
+    title: 'Printable kits',
+    seo: (() => {
+      const kits = getPrintableKits().filter((kit) => kit.sheets.length > 0);
+      const canonical = new URL(PRINTABLE_KITS_PATH, SITE_URL).toString();
+      const description = `${kits.length} curated printable kits, each with a companion guide: sheets grouped for game night, winter evenings, nonograms, word searches, Dots & Boxes and tic-tac-toe. Print on US Letter or A4 from your browser.`;
+      return pageSEO(PRINTABLE_KITS_PATH, 'Printable kits | NoCharge', description, true, {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'CollectionPage',
+            '@id': `${canonical}#collection`,
+            name: 'Printable kits',
+            url: canonical,
+            description,
+            inLanguage: 'en',
+            isPartOf: { '@id': `${SITE_URL}/printables/#directory` },
+            breadcrumb: { '@id': `${canonical}#breadcrumb` },
+            mainEntity: { '@id': `${canonical}#kits` },
+          },
+          {
+            '@type': 'ItemList',
+            '@id': `${canonical}#kits`,
+            numberOfItems: kits.length,
+            itemListOrder: 'https://schema.org/ItemListUnordered',
+            itemListElement: kits.map((kit, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              url: `${canonical}#kit-${kit.id}`,
+              name: `${kit.title} printable kit`,
+            })),
+          },
+          {
+            '@id': `${canonical}#breadcrumb`,
+            ...breadcrumbListSchema([
+              { label: 'Printables', href: '/printables/' },
+              { label: 'Printable Kits', href: PRINTABLE_KITS_PATH },
+            ], { includeHome: true, canonical, siteUrl: SITE_URL }),
+          },
+        ],
+      });
+    })(),
+  },
   ...sectionPages,
   {
     path: '/discover/',
@@ -379,7 +402,11 @@ export const studioArtworkPages: PrerenderPage[] = STUDIO_HUB_INDEXABLE
       .map((artwork) => ({
         path: studioArtworkPath(artwork.slug),
         title: artwork.title,
-        seo: pageSEO(studioArtworkPath(artwork.slug), `${artwork.title} — Color Studio | NoCharge`, `Color ${artwork.title} in the browser with Color Studio. Saves stay on your device, finished sheets download as a PDF.`, true),
+        seo: {
+          ...pageSEO(studioArtworkPath(artwork.slug), `${artwork.title} — Color Studio | NoCharge`, `Color ${artwork.title} in the browser with Color Studio. Saves stay on your device, finished sheets download as a PDF.`, true),
+          ogImage: new URL(`/studio/art/${artwork.slug}/og.png`, SITE_URL).toString(),
+          ogImageAlt: `${artwork.title} line-art sheet from NoCharge Color Studio`,
+        },
       }))
   : [];
 

@@ -34,6 +34,7 @@ function expectedSlotIds(route, guideSectionCount = 0) {
   if (route === '/setup/' || /^\/setup\/[^/]+\/$/u.test(route)) return [];
   if (route === '/printables/') return ['printables-hub-top', 'printables-hub-footer'];
   if (route.startsWith('/printables/categories/')) return ['printables-category-footer'];
+  if (route === '/printables/kits/') return ['printables-category-footer'];
   if (route === '/discover/') return ['discover-footer'];
   const parts = route.split('/').filter(Boolean);
   // One banner per game page: the gameplay strip below the stage. A second

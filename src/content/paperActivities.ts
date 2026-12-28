@@ -99,7 +99,35 @@ export function dotsBoardGeometry(mask: readonly string[]) {
   return { rows, columns, edges, index, boxes, dots };
 }
 
+/** T03 Fleet Grid Games: square coordinate boards, a fleet roster and a shot tracker. */
+export interface FleetGridActivity {
+  type: 'fleet-grid';
+  /** Side length of the square board (5 to 10). */
+  size: number;
+  /** One board for a solo grid; two boards for a defense grid plus an attack grid. */
+  boards: 1 | 2;
+  ships: readonly { name: string; length: number }[];
+  /** Rows in the shot tracker; zero omits it. */
+  trackerRows: number;
+  /** Squares to mark off before ships are placed (hidden-obstacle variant). */
+  obstacles?: number;
+  legend: readonly string[];
+}
+
+/** T04 Hangman & Letter Guessing Games: letter bank, word blanks, miss markers and a match tracker. */
+export interface LetterBankActivity {
+  type: 'letter-bank';
+  category: string;
+  /** Letters in each word or group; a phrase uses one entry per word. */
+  blankGroups: readonly number[];
+  missMarkers: number;
+  rounds: number;
+  players: readonly string[];
+}
+
 export type PaperActivity =
+  | FleetGridActivity
+  | LetterBankActivity
   | { type: 'kakuro'; across: readonly number[]; down: readonly number[] }
   | { type: 'futoshiki'; grid: readonly (readonly string[])[]; inequalities: readonly { a: CellPosition; b: CellPosition; sign: '<' | '>' }[] }
   | { type: 'binary' | 'number-path'; grid: readonly (readonly string[])[] }
@@ -302,6 +330,24 @@ export function isPaperActivity(value: unknown): value is PaperActivity {
     case 'bracket': return a.players === 4 || a.players === 8;
     case 'round-robin': return Array.isArray(a.participants) && [3, 4].includes(a.participants.length) && a.participants.every(text) && new Set(a.participants).size === a.participants.length && Array.isArray(a.rounds) && a.rounds.length === 3 && a.rounds.every(round => Array.isArray(round) && round.length >= 1 && round.length <= 2 && round.every(pair => Array.isArray(pair) && pair.length === 2 && pair[0] !== pair[1] && pair.every(p => (a.participants as string[]).includes(p))));
     case 'form': return Array.isArray(a.sections) && a.sections.length >= 1 && a.sections.length <= 4 && a.sections.every((s: Record<string, unknown>) => s && text(s.heading) && Array.isArray(s.columns) && s.columns.length >= 1 && s.columns.length <= 7 && s.columns.every(text) && integer(s.rows, 1, 10) && (s.labels === undefined || Array.isArray(s.labels) && s.labels.length === s.rows && s.labels.every(text)));
+    case 'fleet-grid': {
+      const fleet = a as unknown as FleetGridActivity;
+      if (!integer(fleet.size, 5, 10) || (fleet.boards !== 1 && fleet.boards !== 2)) return false;
+      if (!Array.isArray(fleet.ships) || fleet.ships.length < 1 || fleet.ships.length > 6) return false;
+      if (fleet.ships.some(ship => !ship || !text(ship.name) || !integer(ship.length, 2, 6) || ship.length > fleet.size)) return false;
+      if (new Set(fleet.ships.map(ship => ship.name)).size !== fleet.ships.length) return false;
+      if (fleet.ships.reduce((sum, ship) => sum + ship.length, 0) > Math.floor(fleet.size * fleet.size / 2)) return false;
+      if (!integer(fleet.trackerRows, 0, 24)) return false;
+      if (fleet.obstacles !== undefined && !integer(fleet.obstacles, 0, 6)) return false;
+      return Array.isArray(fleet.legend) && fleet.legend.length <= 6 && fleet.legend.every(text);
+    }
+    case 'letter-bank': {
+      const bank = a as unknown as LetterBankActivity;
+      if (!text(bank.category) || !Array.isArray(bank.blankGroups) || bank.blankGroups.length < 1 || bank.blankGroups.length > 4) return false;
+      if (bank.blankGroups.some(n => !integer(n, 1, 12)) || bank.blankGroups.reduce((sum, n) => sum + n, 0) > 24) return false;
+      if (!integer(bank.missMarkers, 3, 10) || !integer(bank.rounds, 1, 8)) return false;
+      return Array.isArray(bank.players) && bank.players.length >= 1 && bank.players.length <= 3 && bank.players.every(text) && new Set(bank.players).size === bank.players.length;
+    }
     case 'nonogram': return validNonogram(a);
     case 'word-search': return validWordSearch(a);
     default: return false;
