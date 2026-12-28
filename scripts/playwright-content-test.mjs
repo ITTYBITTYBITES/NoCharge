@@ -15,9 +15,10 @@ const toolCount = sitemapPaths.filter((route) => /^\/tools\/[^/]+\/$/u.test(rout
 const arcadeUtilityRoutes = new Set(['/arcade/daily/', '/arcade/trophies/', '/arcade/sync/']);
 const arcadeCount = sitemapPaths.filter((route) => /^\/arcade\/[^/]+\/$/u.test(route) && !arcadeUtilityRoutes.has(route)).length;
 // Detail records only: the arcade utility pages and the curated printable
-// collection are standalone pages, not published catalog entries.
+// collections (holiday and kits) are standalone pages, not published catalog entries.
+const printableCollectionRoutes = new Set(['/printables/holiday/', '/printables/kits/']);
 const catalogCount = sitemapPaths.filter((route) => /^\/(?:arcade|experiences|tools|guides|printables)\/[^/]+\/$/u.test(route)
-  && !arcadeUtilityRoutes.has(route) && route !== '/printables/holiday/').length;
+  && !arcadeUtilityRoutes.has(route) && !printableCollectionRoutes.has(route)).length;
 const reportDirectory = path.join(root, '.nocharge-review', 'content-phase4c');
 const viewports = [
   { name: 'desktop-1440', width: 1440, height: 1000 },
