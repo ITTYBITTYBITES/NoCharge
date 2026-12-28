@@ -79,6 +79,7 @@ const ROUTE_CATALOGS: Readonly<Record<string, readonly ContentSection[]>> = {
   printablesTopic: ['printables'],
   printablesCategory: ['printables'],
   printablesHoliday: ['printables'],
+  printablesKits: ['printables', 'guides'],
   printableDetail: ['printables'],
 };
 

@@ -29,6 +29,7 @@ export type PageRouteId =
   | 'printablesTopic'
   | 'printablesCategory'
   | 'printablesHoliday'
+  | 'printablesKits'
   | 'printableDetail'
   | 'discover'
   | 'shop'
@@ -85,6 +86,7 @@ const pageLoaders: Record<PageRouteId, PageLoader> = {
   printablesTopic: withCatalogWarm('printablesTopic', () => import('./pages/PrintableTopicRoute').then(({ PrintableTopicRoute }) => ({ default: PrintableTopicRoute }))),
   printablesCategory: withCatalogWarm('printablesCategory', () => import('./pages/PrintableCategoryRoute').then(({ PrintableCategoryRoute }) => ({ default: PrintableCategoryRoute }))),
   printablesHoliday: withCatalogWarm('printablesHoliday', () => import('./pages/PrintableHolidayPage').then(({ PrintableHolidayPage }) => ({ default: PrintableHolidayPage }))),
+  printablesKits: withCatalogWarm('printablesKits', () => import('./pages/PrintableKitsPage').then(({ PrintableKitsPage }) => ({ default: PrintableKitsPage }))),
   printableDetail: withCatalogWarm('printableDetail', () => import('./pages/PrintablePageRoute').then(({ PrintablePageRoute }) => ({ default: PrintablePageRoute }))),
   discover: withCatalogWarm('discover', () => import('./pages/DiscoverPage').then(({ DiscoverPage }) => ({ default: DiscoverPage }))),
   shop: withCatalogWarm('shop', () => import('./pages/ShopPage').then(({ ShopPage }) => ({ default: ShopPage }))),
@@ -129,6 +131,7 @@ const clientPageComponents: Record<PageRouteId, ElementType> = {
   printablesTopic: lazy(pageLoaders.printablesTopic),
   printablesCategory: lazy(pageLoaders.printablesCategory),
   printablesHoliday: lazy(pageLoaders.printablesHoliday),
+  printablesKits: lazy(pageLoaders.printablesKits),
   printableDetail: lazy(pageLoaders.printableDetail),
   discover: lazy(pageLoaders.discover),
   shop: lazy(pageLoaders.shop),
@@ -176,6 +179,7 @@ export function pageRouteIdForPath(pathname: string): PageRouteId {
   if (/^\/printables\/topics\/[^/]+\/$/u.test(route)) return 'printablesTopic';
   if (/^\/printables\/categories\/[^/]+\/$/u.test(route)) return 'printablesCategory';
   if (route === '/printables/holiday/') return 'printablesHoliday';
+  if (route === '/printables/kits/') return 'printablesKits';
   if (/^\/printables\/[^/]+\/$/u.test(route)) return 'printableDetail';
   if (route === '/arcade/trophies/') return 'arcadeTrophies';
   if (route === '/arcade/sync/') return 'arcadeSync';
@@ -417,6 +421,7 @@ function RouteContent({ pageComponents }: { pageComponents?: PageComponents }) {
       <Route path="/printables/topics/:slug/" element={page('printablesTopic')} />
       <Route path="/printables/categories/:slug/" element={page('printablesCategory')} />
       <Route path="/printables/holiday/" element={page('printablesHoliday')} />
+      <Route path="/printables/kits/" element={page('printablesKits')} />
       <Route path="/printables/:slug/" element={page('printableDetail')} />
       <Route path="/discover/" element={page('discover')} />
       <Route path="/coos-joint-shop/" element={page('coosShop')} />

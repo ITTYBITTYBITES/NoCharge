@@ -102,6 +102,13 @@ try {
     if (!seo.structuredData) {
       html = html.replace('<script id="structured-data" type="application/ld+json"></script>', '');
     }
+    if (seo.ogImage) {
+      // Per-sheet social card: swap the site-wide og:image and twitter:image for this page's own PNG.
+      html = html
+        .replace(/<meta property="og:image" content="[^"]*" \/>/u, `<meta property="og:image" content="${escapeHtml(seo.ogImage)}" />`)
+        .replace(/<meta name="twitter:image" content="[^"]*" \/>/u, `<meta name="twitter:image" content="${escapeHtml(seo.ogImage)}" />`)
+        .replace(/<meta property="og:image:alt" content="[^"]*" \/>/u, `<meta property="og:image:alt" content="${escapeHtml(seo.ogImageAlt ?? '')}" />`);
+    }
     const { locale: routeLocale, basePath: routeBasePath } = stripLocale(routePath);
     if (routeLocale !== 'en') {
       html = html.replace(/<html\s+lang="en"/u, `<html lang="${routeLocale}" data-locale="${routeLocale}"`);

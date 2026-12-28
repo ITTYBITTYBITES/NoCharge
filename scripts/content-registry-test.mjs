@@ -144,8 +144,8 @@ try {
   assert.equal(redirectPlan.currentV2Snapshot.publishedDetailRoutes, registry.getPublishedEntries().length, 'redirect ledger is synchronized with the live V2 registry count');
   assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, site.prerenderPages.length, 'redirect ledger records the current complete prerender route count');
   assert.equal(redirectPlan.currentV2Snapshot.baseLocaleCanonicalSitemapUrls, site.indexablePaths.length, 'redirect ledger records the unlocalized canonical path inventory');
-  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38, 'the follow-up adds one guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets (4 guides, 18 printables), and the Nonogram and Word Search overhaul (2 kit guides, 38 net new printable sheets after the two inline records were replaced), and the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net new printable sheets)');
-  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + site.studioPages.length, 'the prerender inventory grows by one page after PR #134, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design routes, the Nonogram and Word Search overhaul (2 guides, 38 net sheets), the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net sheets), and the noindex Studio shell pages');
+  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 2, 'the follow-up adds one guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets (4 guides, 18 printables), and the Nonogram and Word Search overhaul (2 kit guides, 38 net new printable sheets after the two inline records were replaced), and the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net new printable sheets), and the A06, T03, T04 and W08 leaf expansion (76 new printable sheets), and the Sketchbook Warm-Up and Fleet Night kit guides (2 guides)');
+  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 1 + 2 + site.studioPages.length, 'the prerender inventory grows by one page after PR #134, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design routes, the Nonogram and Word Search overhaul (2 guides, 38 net sheets), the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net sheets), the A06, T03, T04 and W08 leaf expansion (76 sheets), the Printable Kits subpage, and the noindex Studio shell pages');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsExactV2Route, 285, 'the current audit retains 285 exact live-path matches');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsProposedRedirect, 59, 'the current path ledger contains 59 proposed redirects');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsWithoutRouteOrProposedRedirect, 19, 'the only live paths lacking both a V2 route and redirect are the 19 explicit retirements');
@@ -250,7 +250,7 @@ try {
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
   assert.ok(sitemapPaths.length > 0, 'the canonical sitemap retains published canonical routes');
-  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38, 'the guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets, and the Nonogram and Word Search overhaul (2 guides, 38 net sheets), and the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net sheets) add canonical sitemap URLs after PR #134');
+  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 1 + 2, 'the guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets, and the Nonogram and Word Search overhaul (2 guides, 38 net sheets), and the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net sheets), the 76 leaf expansion sheets and the Printable Kits subpage add canonical sitemap URLs after PR #134');
   assert.equal(new Set(sitemapPaths).size, sitemapPaths.length, 'the canonical sitemap has no duplicate routes');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
@@ -1020,7 +1020,15 @@ try {
   const printableGuideLinks = await vite.ssrLoadModule('/src/content/printableGuideLinks.ts');
   assert.deepEqual(printableKits.getPrintableKitIssues(), [], 'every printable kit sheet and companion guide resolves in the published registry');
   assert.equal(printablesHubHtml.includes('id="printable-kits"'), true, 'the printables hub renders its kit section');
-  assert.equal((printablesHubHtml.match(/data-printable-kit=/gu) ?? []).length, printableKits.PRINTABLE_KIT_DEFINITIONS.length, 'every kit definition renders on the printables hub');
+  const liveKits = printableKits.getPrintableKits().filter((kit) => kit.sheets.length > 0);
+  assert.ok(printablesHubHtml.includes('data-printable-kits-callout'), 'the printables hub renders the compact kits callout');
+  assert.ok(printablesHubHtml.includes('href="/printables/kits/"'), 'the kits callout links to /printables/kits/');
+  assert.ok(printablesHubHtml.replace(/<!-- -->/gu, '').includes(`Browse ${liveKits.length} printable ${liveKits.length === 1 ? 'kit' : 'kits'}`), 'the kits callout states the live kit count');
+  assert.equal((printablesHubHtml.match(/data-printable-kit=/gu) ?? []).length, 0, 'the hub no longer embeds the full kit cards');
+  const kitsPageHtml = prerenderedHtml.get('/printables/kits/');
+  assert.ok(kitsPageHtml, 'the printable kits subpage is prerendered');
+  assert.ok(kitsPageHtml.includes('data-printable-kits-page'), 'the kits subpage carries its page marker');
+  assert.equal((kitsPageHtml.match(/data-printable-kit=/gu) ?? []).length, liveKits.length, 'the kits subpage renders every live kit card');
   assert.equal(printablesHubHtml.includes('catalog-grid'), false, 'the printables hub keeps its sheet grid off the server-rendered page');
   const hubGuides = printableGuideLinks.getPrintableRelatedGuides();
   assert.ok(hubGuides.length > 0 && hubGuides.every((guide) => guide.kind === 'guide'), 'printable guides are derived from published guides only');
@@ -1035,12 +1043,19 @@ try {
   assert.ok(hubCollection, 'the printables hub keeps its #directory CollectionPage');
   const printableTopicsModule = await vite.ssrLoadModule('/src/content/printableTopics.ts');
   assert.ok(hubCollection.description.includes(`${printableCategories.length} collections and ${printableTopicsModule.getPublishedPrintableTopics().length} topics`), 'the hub description uses the live collection and topic counts');
-  for (const kit of printableKits.getPrintableKits()) {
-    const kitNode = graphNodes(hubStructured, 'CollectionPage').find((node) => node['@id'] === `https://nocharge.net/printables/#kit-${kit.id}`);
-    assert.ok(kitNode, `${kit.title} kit has a CollectionPage node`);
-    assert.equal(kitNode.isPartOf['@id'], 'https://nocharge.net/printables/#directory', `${kit.title} kit belongs to the printables directory`);
-    assert.equal(kitNode.mainEntity.numberOfItems, kit.sheets.length, `${kit.title} kit ItemList count matches its sheets`);
+  const kitsStructured = structuredDataByPath.get('/printables/kits/');
+  const kitsCollection = graphNodes(kitsStructured, 'CollectionPage').find((node) => node['@id'] === 'https://nocharge.net/printables/kits/#collection');
+  assert.ok(kitsCollection, 'the kits subpage has its CollectionPage node');
+  assert.equal(kitsCollection.isPartOf['@id'], 'https://nocharge.net/printables/#directory', 'the kits subpage belongs to the printables directory');
+  const kitsList = graphNodes(kitsStructured, 'ItemList')[0];
+  assert.ok(kitsList, 'the kits subpage has an ItemList of kits');
+  assert.equal(kitsList.numberOfItems, liveKits.length, 'the kits ItemList counts every live kit');
+  for (const kit of liveKits) {
+    assert.ok(kitsList.itemListElement.some((entry) => entry.url === `https://nocharge.net/printables/kits/#kit-${kit.id}`), `${kit.title} kit appears in the kits ItemList`);
+    assert.ok(kitsPageHtml.includes(`id="kit-${kit.id}"`), `${kit.title} kit anchor renders on the kits subpage`);
   }
+  const kitsBreadcrumb = graphNodes(kitsStructured, 'BreadcrumbList')[0];
+  assert.deepEqual(kitsBreadcrumb.itemListElement.map((entry) => entry.name), ['Home', 'Printables', 'Printable Kits'], 'the kits breadcrumb reads Home, Printables, Printable Kits');
   for (const category of printableCategories) {
     assert.ok(site.getPageSEO(category.path).description.includes(`in ${category.name}.`), `${category.name} description uses its display name`);
   }

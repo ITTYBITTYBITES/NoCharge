@@ -842,17 +842,6 @@ export function ArtworkWorkspace() {
     [manifest, refreshForks],
   );
 
-  const handleShare = useCallback(async () => {
-    if (!manifest) return;
-    const url = shareUrlForState(fillsRef.current, overridesRef.current, manifest.rev);
-    setShareUrl(url);
-    const copied = await copyText(url);
-    setStatus(
-      copied
-        ? 'Link copied. It carries this sheet’s colors only — nothing is uploaded anywhere.'
-        : 'Copy the link shown below to share this exact coloring.',
-    );
-  }, [manifest, shareUrlForState, copyText]);
 
   const compositeCanvas = useCallback((): HTMLCanvasElement | null => {
     if (!manifest || !fillCanvasRef.current) return null;
@@ -868,6 +857,44 @@ export function ArtworkWorkspace() {
     if (outline && outlineReady) context.drawImage(outline, 0, 0, manifest.width, manifest.height);
     return canvas;
   }, [manifest, outlineReady]);
+
+  const sharePngFile = useCallback(async (): Promise<File | null> => {
+    if (!manifest) return null;
+    const canvas = compositeCanvas();
+    if (!canvas) return null;
+    const bytes = await canvasToPngBuffer(canvas);
+    return new File([bytes], `${manifest.slug}.png`, { type: 'image/png' });
+  }, [manifest, compositeCanvas]);
+
+  const handleShare = useCallback(async () => {
+    if (!manifest || busy) return;
+    const url = shareUrlForState(fillsRef.current, overridesRef.current, manifest.rev);
+    setShareUrl(url);
+    const text = `${manifest.title} — colored in NoCharge Color Studio`;
+    // Share the PNG itself where the platform accepts files; otherwise fall back to the link.
+    if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
+      try {
+        const file = await sharePngFile();
+        if (file && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text, url });
+          setStatus('Shared.');
+          return;
+        }
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') {
+          setStatus('Share cancelled. The link is shown below.');
+          return;
+        }
+        // Any other failure uses the desktop fallback below.
+      }
+    }
+    const copied = await copyText(url);
+    setStatus(
+      copied
+        ? 'Link copied. Download the PNG to share the image itself.'
+        : 'Copy the link shown below, or download the PNG to share the image.',
+    );
+  }, [manifest, busy, shareUrlForState, copyText, sharePngFile]);
 
   const blankCanvas = useCallback((): HTMLCanvasElement | null => {
     if (!manifest) return null;
@@ -1051,7 +1078,7 @@ export function ArtworkWorkspace() {
           type="button"
           className="studio-chip studio-chip--sm"
           onClick={handleShare}
-          aria-label="Copy share link"
+          aria-label="Share image or link"
         >
           Share
         </button>
@@ -1385,10 +1412,29 @@ export function ArtworkWorkspace() {
                   onFocus={(event) => event.currentTarget.select()}
                 />
               </p>
+              <p className="studio-share-actions">
+                <button
+                  type="button"
+                  className="studio-button"
+                  onClick={handleDownloadPng}
+                  disabled={busy !== null}
+                >
+                  Download PNG
+                </button>{' '}
+                <button
+                  type="button"
+                  className="studio-button studio-button--quiet"
+                  onClick={async () => {
+                    const copied = await copyText(shareUrl);
+                    setStatus(copied ? 'Link copied.' : 'Copy the link shown above.');
+                  }}
+                >
+                  Copy link
+                </button>
+              </p>
               <p className="studio-share-note">
-                Tip: link previews in texts and chats show this sheet’s static preview
-                image, not your live canvas colors — the link itself carries your
-                coloring, and opening it shows the filled sheet.
+                Note: text and chat previews show this sheet’s base card, not your live canvas
+                colors. The link carries your coloring, and opening it shows the filled sheet.
               </p>
             </>
           ) : null}

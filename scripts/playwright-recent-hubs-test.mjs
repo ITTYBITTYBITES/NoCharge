@@ -9,7 +9,7 @@ assert.ok(topicCount > 0, 'the built sitemap includes published printable topic 
 const server = await preview({ logLevel: 'error', preview: { host: '0.0.0.0', port: 0 } });
 const origin = `http://localhost:${server.httpServer.address().port}`;
 const browser = await chromium.launch({ headless: true, executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || undefined, args: ['--no-sandbox'] });
-const routes = ['/', '/arcade/', '/arcade/daily/', '/arcade/trophies/', '/arcade/sync/', '/experiences/', '/guides/game-night-kit/', '/printables/', '/printables/topics/number-sense/', '/printables/topics/logic-grids/'];
+const routes = ['/', '/arcade/', '/arcade/daily/', '/arcade/trophies/', '/arcade/sync/', '/experiences/', '/guides/game-night-kit/', '/printables/', '/printables/kits/', '/printables/topics/number-sense/', '/printables/topics/logic-grids/'];
 await mkdir('.nocharge-review/recent-hubs', { recursive: true });
 let visits = 0;
 try {
@@ -39,12 +39,11 @@ try {
         assert.equal(await page.locator('.printable-topic-groups li a').count(), topicCount, 'the Printables hub links every published topic route');
         assert.equal(await page.locator('.printable-topic-index details, .printable-topic-index button').count(), 0);
         assert.equal(await page.locator('[data-printables-hub] > .printables-featured').count(), 1);
-        assert.equal(await page.locator('[data-printable-kit]').count(), 6, 'the Printables hub renders all six curated kits');
-        // Each kit links its companion guide; only the holiday kit also links a collection page.
-        const expectedKitLinks = { 'game-night': 1, winter: 2, 'nonogram-starter': 1, 'word-search-kit': 1, 'dots-and-boxes': 1, 'tic-tac-toe-alignment': 1 };
-        for (const [kitId, linkCount] of Object.entries(expectedKitLinks)) {
-          assert.equal(await page.locator(`[data-printable-kit="${kitId}"] .printable-kit__links a`).count(), linkCount, `${kitId} kit links its companion guide${linkCount > 1 ? ' and collection' : ''}`);
-        }
+        // The hub keeps only a compact callout; the full kit cards live on /printables/kits/.
+        assert.equal(await page.locator('[data-printable-kit]').count(), 0, 'the Printables hub no longer embeds full kit cards');
+        assert.equal(await page.locator('[data-printable-kits-callout]').count(), 1, 'the Printables hub renders one kits callout');
+        assert.equal(await page.locator('[data-printable-kits-link]').getAttribute('href'), '/printables/kits/', 'the kits callout links to the kits subpage');
+        assert.match(await page.locator('[data-printable-kits-link]').innerText(), /Browse 8 printable kits/u, 'the kits callout states the live kit count');
         await page.emulateMedia({ media: 'print' });
         for (const selector of ['[data-printables-hub] .catalog-filters', '[data-printables-hub] .printable-featured-strip', '[data-printables-hub] .printables-featured .label-note', '[data-printables-hub] .printable-search-controls', '[data-printables-hub] .printable-topic-groups']) {
           assert.equal(await page.locator(selector).count(), 1, `${selector} exists on screen`);
@@ -76,6 +75,15 @@ try {
       if (route === '/arcade/daily/') {
         assert.equal(await page.locator('.daily-card').count(), 2, 'each daily game appears once');
         assert.equal(await page.locator('.daily-card__spotlight').count(), 1);
+      }
+      if (route === '/printables/kits/') {
+        assert.equal(await page.locator('[data-printable-kit]').count(), 8, 'the kits subpage renders all eight curated kits');
+        // Each kit links its companion guide; only the holiday kit also links a collection page.
+        const expectedKitLinks = { 'game-night': 1, winter: 2, 'nonogram-starter': 1, 'word-search-kit': 1, 'dots-and-boxes': 1, 'tic-tac-toe-alignment': 1, 'sketchbook-warm-up': 1, 'fleet-night': 1 };
+        for (const [kitId, linkCount] of Object.entries(expectedKitLinks)) {
+          assert.equal(await page.locator(`[data-printable-kit="${kitId}"] .printable-kit__links a`).count(), linkCount, `${kitId} kit links its companion guide${linkCount > 1 ? ' and collection' : ''}`);
+        }
+        assert.ok(await page.locator('.breadcrumbs a').count() >= 2, 'the kits subpage shows its breadcrumb');
       }
       if (['/', '/arcade/', '/arcade/daily/', '/printables/', '/arcade/sync/', '/experiences/'].includes(route)) {
         await page.screenshot({ path: `.nocharge-review/recent-hubs/${route.split('/').filter(Boolean).join('-') || 'home'}-${width}-${theme}-${seasonal}.png`, fullPage: true });

@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { MazeActivity, MazeBoard, MazeCheckpoint, PaperActivity } from '../content/paperActivities';
+import type { FleetGridActivity, LetterBankActivity, MazeActivity, MazeBoard, MazeCheckpoint, PaperActivity } from '../content/paperActivities';
 
 function positionKey([row, column]: readonly number[]) { return `${row},${column}`; }
 function samePosition(a: readonly number[], b: readonly number[]) { return a[0] === b[0] && a[1] === b[1]; }
@@ -99,6 +99,8 @@ export function PrintableActivityLayout({ activity: a, solution = false }: { act
   if (a.type === 'form') return <div className="paper-form">{a.sections.map(section => <table key={section.heading} className="paper-table"><caption>{section.heading}</caption><thead><tr>{section.columns.map(c => <th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{Array.from({ length: section.rows }, (_, r) => <tr key={r}>{section.columns.map((c, i) => i === 0 && section.labels ? <th scope="row" key={c}>{section.labels[r]}</th> : <td key={c}> </td>)}</tr>)}</tbody></table>)}</div>;
   if (a.type === 'panels') return <div className="paper-panels" style={{ gridTemplateColumns: `repeat(${a.columns}, minmax(0, 1fr))` }}>{a.captions.map((caption, i) => <div className="paper-panel" key={caption}><strong>{i + 1}. {caption}</strong><div className="paper-panel__drawing" /><p>Action / dialogue / notes:</p><div className="printable-response-line" /></div>)}</div>;
   if (a.type === 'round-robin') return <div className="paper-form"><table className="paper-table"><caption>Match schedule — record results using your chosen rules</caption><thead><tr><th scope="col">Round</th><th scope="col">Match</th><th scope="col">Result</th><th scope="col">Resting</th></tr></thead><tbody>{a.rounds.flatMap((round, i) => round.map(([x, y], j) => <tr key={`${i}-${j}`}><th scope="row">{i + 1}</th><td>{x} vs {y}</td><td> </td><td>{a.participants.filter(p => !round.flat().includes(p)).join(', ') || 'None'}</td></tr>))}</tbody></table><p>Agreement before play: game, scoring, time limit, tie rule</p><div className="printable-response-line" /></div>;
+  if (a.type === 'fleet-grid') return <FleetGridLayout activity={a} />;
+  if (a.type === 'letter-bank') return <LetterBankLayout activity={a} />;
   if (a.type === 'workspace') {
     const rows = Array.from({ length: 21 }, (_, i) => i);
     const cols = Array.from({ length: 21 }, (_, i) => i);
@@ -133,4 +135,57 @@ export function PrintableActivityLayout({ activity: a, solution = false }: { act
     return <table className="paper-cell-grid paper-futoshiki" aria-label="Futoshiki grid; the point of each inequality faces the smaller value"><tbody>{a.grid.flatMap((row, r) => [<tr key={`r${r}`}>{row.flatMap((v, c) => [<td key={`v${c}`}>{v}</td>, ...(c < 3 ? [<td className="paper-inequality" key={`h${c}`}>{horizontal(r, c)}</td>] : [])])}</tr>, ...(r < 3 ? [<tr key={`b${r}`}>{row.flatMap((_, c) => [<td className="paper-inequality" key={`d${c}`}>{vertical(r, c)}</td>, ...(c < 3 ? [<td className="paper-inequality" key={`e${c}`} />] : [])])}</tr>] : [])])}</tbody></table>;
   }
   return <div><table className="paper-cell-grid" aria-label={`${a.type} working grid`}><tbody>{a.grid.map((row, r) => <tr key={r}>{row.map((v, c) => <td key={c} className={v === '#' ? 'paper-cell-black' : undefined}>{a.type === 'crossword' && <small>{a.clues.find(clue => clue.row === r && clue.column === c)?.number}</small>}{v === '#' ? <span className="sr-only">Blocked</span> : v}</td>)}</tr>)}</tbody></table>{a.type === 'crossword' && <div className="paper-crossword-clues">{['Across', 'Down'].map(direction => <div key={direction}><h3>{direction}</h3><ul>{a.clues.filter(c => c.direction === direction).map(c => <li key={c.number}>{c.number}. {c.text} ({c.answer.length})</li>)}</ul></div>)}</div>}</div>;
+}
+
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+
+/** Fleet board: a square coordinate grid with column letters and row numbers. Empty cells are for pencil marks. */
+function FleetBoard({ size, label }: { size: number; label: string }) {
+  const columns = LETTERS.slice(0, size);
+  return <figure className="paper-fleet-board">
+    <figcaption>{label}</figcaption>
+    <table className="paper-cell-grid paper-fleet-grid" aria-label={`${label}: ${size} by ${size} grid`}>
+      <thead><tr><th scope="col"><span className="sr-only">Row</span></th>{columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+      <tbody>{Array.from({ length: size }, (_, row) => <tr key={row}><th scope="row">{row + 1}</th>{columns.map(column => <td key={column} />)}</tr>)}</tbody>
+    </table>
+  </figure>;
+}
+
+function FleetGridLayout({ activity: a }: { activity: FleetGridActivity }) {
+  return <div className="paper-fleet" data-fleet-size={a.size}>
+    <div className={`paper-fleet-boards paper-fleet-boards--${a.boards}`}>
+      {a.boards === 2 ? <><FleetBoard size={a.size} label="Your fleet (defense)" /><FleetBoard size={a.size} label="Shots fired (attack)" /></> : <FleetBoard size={a.size} label="Fleet grid" />}
+    </div>
+    {a.obstacles ? <p className="paper-fleet-note"><strong>Obstacles:</strong> before placing ships, mark {a.obstacles} squares with an X. No ship may cover a marked square.</p> : null}
+    <div className="paper-fleet-split">
+    <table className="paper-table paper-fleet-roster">
+      <caption>Fleet roster</caption>
+      <thead><tr><th scope="col">Ship</th><th scope="col">Length</th><th scope="col">Hit squares</th><th scope="col">Sunk</th></tr></thead>
+      <tbody>{a.ships.map(ship => <tr key={ship.name}><th scope="row">{ship.name}</th><td>{ship.length}</td><td>{Array.from({ length: ship.length }, (_, index) => <span key={index} className="paper-hit-box" aria-hidden="true" />)}</td><td><span className="paper-check-box" aria-hidden="true" /></td></tr>)}</tbody>
+    </table>
+    {a.trackerRows > 0 && <table className="paper-table paper-fleet-tracker">
+      <caption>Shot tracker</caption>
+      <thead><tr><th scope="col">Shot</th><th scope="col">Square</th><th scope="col">Result</th></tr></thead>
+      <tbody>{Array.from({ length: a.trackerRows }, (_, index) => <tr key={index}><td>{index + 1}</td><td /><td /></tr>)}</tbody>
+    </table>}
+    </div>
+    <ul className="paper-fleet-legend" aria-label="Shot legend">{a.legend.map(item => <li key={item}>{item}</li>)}</ul>
+  </div>;
+}
+
+function LetterBankLayout({ activity: a }: { activity: LetterBankActivity }) {
+  const players = a.players;
+  return <div className="paper-letter-bank" data-letter-rounds={a.rounds}>
+    <p className="paper-letter-bank__category"><strong>Category:</strong> {a.category}</p>
+    <ul className="paper-letter-tiles" aria-label="Letter bank: cross out each letter once it has been guessed">{LETTERS.map(letter => <li key={letter}>{letter}</li>)}</ul>
+    <div className="paper-word-board" aria-label="Word blanks for this round">
+      {a.blankGroups.map((count, group) => <div className="paper-word-group" key={group}>{Array.from({ length: count }, (_, index) => <span key={index} className="paper-blank-box" aria-hidden="true" />)}</div>)}
+    </div>
+    <p className="paper-miss-row"><strong>Misses:</strong> {Array.from({ length: a.missMarkers }, (_, index) => <span key={index} className="paper-miss-box" aria-label={`Miss ${index + 1}`}>{index + 1}</span>)}</p>
+    <table className="paper-table paper-letter-tracker">
+      <caption>Match tracker</caption>
+      <thead><tr><th scope="col">Round</th>{players.map(player => <th scope="col" key={player}>{player}</th>)}<th scope="col">Word solved by</th></tr></thead>
+      <tbody>{Array.from({ length: a.rounds }, (_, index) => <tr key={index}><th scope="row">{index + 1}</th>{players.map(player => <td key={player} />)}<td /></tr>)}</tbody>
+    </table>
+  </div>;
 }

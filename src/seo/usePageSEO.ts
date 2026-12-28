@@ -11,6 +11,9 @@ function setMeta(attribute: 'name' | 'property', key: string, content: string): 
   element.content = content;
 }
 
+const DEFAULT_SOCIAL_IMAGE = 'https://nocharge.net/og-nocharge.png';
+const DEFAULT_SOCIAL_IMAGE_ALT = 'NoCharge — play, explore, make it useful';
+
 export function updatePageSEO(seo: PageSEO): void {
   document.title = seo.title;
   setMeta('name', 'description', seo.description);
@@ -19,6 +22,11 @@ export function updatePageSEO(seo: PageSEO): void {
   setMeta('property', 'og:description', seo.description);
   setMeta('name', 'twitter:title', seo.title);
   setMeta('name', 'twitter:description', seo.description);
+  // Per-sheet cards override the site card; every other page restores the default so no image leaks between routes.
+  const image = seo.ogImage ?? DEFAULT_SOCIAL_IMAGE;
+  setMeta('property', 'og:image', image);
+  setMeta('name', 'twitter:image', image);
+  setMeta('property', 'og:image:alt', seo.ogImageAlt ?? DEFAULT_SOCIAL_IMAGE_ALT);
 
   const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (seo.canonical) {
@@ -47,5 +55,5 @@ export function updatePageSEO(seo: PageSEO): void {
 export function usePageSEO(seo: PageSEO | null): void {
   useEffect(() => {
     if (seo) updatePageSEO(seo);
-  }, [seo?.title, seo?.description, seo?.robots, seo?.canonical, seo?.structuredData]);
+  }, [seo?.title, seo?.description, seo?.robots, seo?.canonical, seo?.structuredData, seo?.ogImage, seo?.ogImageAlt]);
 }

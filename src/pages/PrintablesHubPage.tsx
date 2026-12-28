@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { PaginatedPrintables } from '../components/PaginatedPrintables';
 import { PrintableTopicBrowser } from '../components/PrintableTopicBrowser';
-import { PrintableKits } from '../components/PrintableKits';
+import { PrintableKitsCallout } from '../components/PrintableKits';
 import { PrintableSheetCard } from '../components/PrintableSheetCard';
 import { AdSlot } from '../components/AdSlot';
 import { PageIntro, SectionHeading } from '../components/Primitives';
@@ -37,7 +37,7 @@ export function PrintablesHubPage() {
       <PaginatedPrintables entries={categories.flatMap(category => category.entries)} catalogId="all-printables" searchOnly concise />
     </section>
     <PrintableTopicBrowser />
-    <PrintableKits />
+    <PrintableKitsCallout />
     <section className="printables-guide-links section-spacing" aria-labelledby="printables-guides-title">
       <SectionHeading id="printables-guides-title" eyebrow="Paper, not a process" title="Choose, adjust, print.">
         Letter and A4 controls, optional answer guides and browser Print or Save as PDF live on each sheet. Inputs stay on this page; there is no NoCharge processing upload. Navigation and advertising are left out of print output.
