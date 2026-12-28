@@ -133,6 +133,38 @@ export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
       'fleet-games-hidden-obstacle-fleet-variant',
     ],
   },
+  {
+    id: 'sudoku-and-binary',
+    title: 'Sudoku & Binary Kit',
+    summary: 'Sudoku from a 4x4 region map to a classic 9x9, and binary puzzles from 4x4 to 10x10 with the three rules printed on each sheet. The companion guide explains grid sizes, regions and checking.',
+    guideSlug: 'sudoku-and-binary-kit-guide',
+    sheetSlugs: [
+      'sudoku-4x4-mixed-region-practice',
+      'sudoku-6x6-two-by-three-introduction',
+      'sudoku-6x6-hidden-singles',
+      'sudoku-9x9-classic-easy-to-hard',
+      'binary-puzzles-4x4-equal-count-introduction',
+      'binary-puzzles-6x6-paired-symbols',
+      'binary-puzzles-8x8-balanced-clue-spread',
+      'binary-puzzles-10x10-longer-line-reasoning',
+    ],
+  },
+  {
+    id: 'kakuro-and-futoshiki',
+    title: 'Kakuro & Futoshiki Kit',
+    summary: 'Cross-sum kakuro grids from 3x3 to 8x8 and futoshiki Latin squares from 4x4 to 6x6 with exact inequality signs. The companion guide explains how to read sums and signs and how to check a finished grid.',
+    guideSlug: 'kakuro-and-futoshiki-kit-guide',
+    sheetSlugs: [
+      'kakuro-two-cell-sums-introduction',
+      'kakuro-three-cell-sums-introduction',
+      'kakuro-5x5-crossing-starter',
+      'kakuro-7x7-mixed-combinations',
+      'kakuro-8x8-long-run-introduction',
+      'futoshiki-4x4-inequality-orientation',
+      'futoshiki-5x5-first-latin-square',
+      'futoshiki-6x6-row-exclusions',
+    ],
+  },
 ];
 
 /** The kits directory is a screen-only subpage; the hub links to it with a live count. */

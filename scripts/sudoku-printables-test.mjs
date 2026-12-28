@@ -7,7 +7,11 @@ try {
   const { sudokuPuzzleIssue, validateContentRegistry } = await server.ssrLoadModule('/src/content/registry.ts');
   const { readSudokuDifficulty, printableDifficultyLabel } = await server.ssrLoadModule('/src/lib/printableDifficulty.ts');
   const sudoku = printableEntries.filter(entry => entry.sheetType === 'sudoku' || entry.sheetType === 'mini-sudoku');
-  assert.equal(sudoku.length, 14, 'expected fourteen sudoku and mini-sudoku records');
+  // Fourteen existing sudoku and mini-sudoku sheets plus the six Prompt 4 P01 slots (4×4 jigsaw, 6×6 and 9×9 classics).
+  assert.equal(sudoku.length, 20, 'expected twenty sudoku and mini-sudoku records');
+  const sizes = new Set(sudoku.map(entry => entry.sheetData.grid.length));
+  assert.ok(sizes.has(4) && sizes.has(6) && sizes.has(9), 'the sudoku set covers 4×4, 6×6 and 9×9 grids');
+  assert.ok(sudoku.some(entry => entry.sheetData.regions), 'at least one sudoku sheet uses an irregular region map');
 
   for (const entry of sudoku) {
     assert.ok(entry.sheetData?.grid, `${entry.slug} has no authored grid`);

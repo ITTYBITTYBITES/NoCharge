@@ -48,6 +48,17 @@ function paperLabel(size: PrintablePaperSize): string {
 
 const PRINT_EVENT_DEDUPE_MS = 1000;
 
+/** Heavy lines follow the box or the authored irregular region, so 4×4, 6×6, 9×9 and jigsaw sheets all draw their own borders. */
+function sudokuBorderClass(grid: readonly (readonly string[])[], regions: readonly (readonly string[])[] | undefined, row: number, column: number): string {
+  const size = grid.length;
+  const [boxRows, boxCols] = size === 4 ? [2, 2] : size === 6 ? [2, 3] : [3, 3];
+  const regionAt = (r: number, c: number) => (regions ? regions[r]?.[c] : `${Math.floor(r / boxRows)}:${Math.floor(c / boxCols)}`);
+  const here = regionAt(row, column);
+  const right = column === size - 1 || regionAt(row, column + 1) !== here;
+  const bottom = row === size - 1 || regionAt(row + 1, column) !== here;
+  return `${right ? 'is-box-right ' : ''}${bottom ? 'is-box-bottom' : ''}`;
+}
+
 function answerGrid(rows: readonly (readonly string[])[], label: string) {
   return (
     <div className="printable-answer-grid-wrap">
@@ -707,7 +718,7 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   if (puzzleActivity?.type === 'tic-tac-toe') return <TicTacToeSheet activity={puzzleActivity} prompts={entry.sheetData?.prompts ?? []} answers={entry.sheetData?.answers} showAnswerKey={showAnswerKey} />;
   if (entry.sheetData) {
     const { prompts, grid, answers, passage, example, vocabulary, clockModel, fractionModel, logicGroups, activity, layout, difficulty, responseLines = 1 } = entry.sheetData;
-    const difficultyReading = difficulty ? readSudokuDifficulty(grid) : null;
+    const difficultyReading = difficulty ? readSudokuDifficulty(grid, entry.sheetData?.regions) : null;
     return <>
       <section
         className={`printable-activity${entry.sheetType === 'worksheet' ? ' printable-worksheet' : ''}${logicGroups ? ' printable-logic-activity' : ''}${activity ? ' printable-paper-activity' : ''}`}
@@ -731,7 +742,7 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
               <tr key={rowIndex}>{row.map((value, columnIndex) => (
                 <td
                   key={columnIndex}
-                  className={`${columnIndex % 3 === 2 ? 'is-box-right ' : ''}${rowIndex % 2 === 1 ? 'is-box-bottom' : ''}`.trim()}
+                  className={`${sudokuBorderClass(grid, entry.sheetData?.regions, rowIndex, columnIndex)}`.trim()}
                   aria-label={`Row ${rowIndex + 1}, column ${columnIndex + 1}${value ? `, given ${value}` : ', blank'}`}
                 >
                   {value || <span className="printable-write-in-space" aria-hidden="true" />}
@@ -750,7 +761,7 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
       </section>
       {answers && <section hidden={!showAnswerKey} className="printable-answer-key" id="printable-answer-key" aria-label="Answer key">
         <h3>Answer key</h3>
-        {activity?.type === 'maze' && <PrintableActivityLayout activity={activity} solution />}
+        {(activity?.type === 'maze' || activity?.type === 'kakuro' || activity?.type === 'futoshiki' || activity?.type === 'binary') && <PrintableActivityLayout activity={activity} solution />}
         <ol>{answers.map((answer, index) => <li key={index}>{answer}</li>)}</ol>
       </section>}
     </>;

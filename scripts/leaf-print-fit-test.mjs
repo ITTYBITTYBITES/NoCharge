@@ -1,4 +1,5 @@
-// Print-fit check for the A06, T03, T04 and W08 leaf sheets plus their four -01 seeds.
+// Print-fit check for the A06, T03, T04 and W08 leaf sheets plus their four -01 seeds, and for the
+// Prompt 4 P01 sudoku, P05 kakuro, P06 futoshiki and P07 binary sheets.
 // Each sheet must render on the production preview, respond 200 with its heading, and print to
 // exactly one US Letter page and one A4 page. One browser page is reused across sheets because
 // one-page-per-sheet contexts crash the single-process Chromium used in CI sandboxes.
@@ -11,9 +12,11 @@ import { preview } from 'vite';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const batch = JSON.parse(readFileSync(path.join(root, 'src/content/leaf-expansion-batch.json'), 'utf8'));
+const logicBatch = JSON.parse(readFileSync(path.join(root, 'src/content/logic-leaf-batch.json'), 'utf8'));
 const SEEDS = ['four-tone-landscape', 'fleet-grid-battleship', 'two-player-hangman', 'poetry-noticing-log'];
 const allSheets = [
   ...batch.map((record) => ({ slug: record.slug, title: record.title })),
+  ...logicBatch.map((record) => ({ slug: record.slug, title: record.title })),
   ...SEEDS.map((slug) => ({ slug, title: null })),
 ];
 // PRINT_FIT_ONLY=<regex> limits the run to matching slugs for focused debugging; unset runs every sheet.

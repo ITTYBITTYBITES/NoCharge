@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { FleetGridActivity, LetterBankActivity, MazeActivity, MazeBoard, MazeCheckpoint, PaperActivity } from '../content/paperActivities';
+import type { BinaryActivity, FleetGridActivity, FutoshikiActivity, KakuroActivity, LetterBankActivity, MazeActivity, MazeBoard, MazeCheckpoint, PaperActivity } from '../content/paperActivities';
 
 function positionKey([row, column]: readonly number[]) { return `${row},${column}`; }
 function samePosition(a: readonly number[], b: readonly number[]) { return a[0] === b[0] && a[1] === b[1]; }
@@ -92,6 +92,71 @@ function MazeActivityLayout({ activity, solution = false }: { activity: MazeActi
 }
 
 /** Static pencil surfaces. No input state, network access, or generated puzzles. */
+/** Kakuro: blocked cells are solid; clue cells carry a diagonal with the across sum top-right and the down sum bottom-left. */
+function KakuroGrid({ activity, solution }: { activity: KakuroActivity; solution: boolean }) {
+  const n = activity.grid.length;
+  const clueAt = new Map(activity.clues.map(clue => [positionKey([clue.row, clue.column]), clue]));
+  const values = solution && activity.solution ? activity.solution : activity.grid;
+  return <table className="paper-cell-grid paper-kakuro" aria-label={`Kakuro grid, ${n} by ${n}. Each clue sums the white run to its right (across) or below it (down).`}><tbody>
+    {values.map((row, r) => <tr key={r}>{row.map((cell, c) => {
+      const clue = clueAt.get(positionKey([r, c]));
+      if (cell === '#') {
+        if (!clue) return <td key={c} className="paper-cell-black"><span className="sr-only">Blocked</span></td>;
+        return <td key={c} className="paper-kakuro-clue">
+          <svg className="paper-kakuro-slash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" /></svg>
+          {clue.across !== undefined && <span className="paper-kakuro-across">{clue.across}</span>}
+          {clue.down !== undefined && <span className="paper-kakuro-down">{clue.down}</span>}
+        </td>;
+      }
+      return <td key={c} className={solution ? 'paper-kakuro-answer' : 'paper-kakuro-cell'}>{solution ? cell : ''}</td>;
+    })}</tr>)}
+  </tbody></table>;
+}
+
+/**
+ * Futoshiki: the grid sits in a table with a gap row and column between cells. Each sign keeps its exact `<` or `>`
+ * glyph, read left to right or top to bottom; a vertical sign is rotated a quarter turn so it still points at the smaller value.
+ */
+function FutoshikiGrid({ activity, solution }: { activity: FutoshikiActivity; solution: boolean }) {
+  const n = activity.grid.length;
+  const values = solution && activity.solution ? activity.solution : activity.grid;
+  const relation = (p: readonly number[], q: readonly number[]) => {
+    const forward = activity.inequalities.find(e => samePosition(e.a, p) && samePosition(e.b, q));
+    if (forward) return forward.sign;
+    const backward = activity.inequalities.find(e => samePosition(e.a, q) && samePosition(e.b, p));
+    return backward ? (backward.sign === '<' ? '>' : '<') : '';
+  };
+  const rows: JSX.Element[] = [];
+  for (let gr = 0; gr < 2 * n - 1; gr += 1) {
+    const cells: JSX.Element[] = [];
+    for (let gc = 0; gc < 2 * n - 1; gc += 1) {
+      const r = gr / 2, c = gc / 2;
+      if (gr % 2 === 0 && gc % 2 === 0) {
+        cells.push(<td key={`c${gc}`} className="paper-futoshiki-cell">{values[r][c]}</td>);
+      } else if (gr % 2 === 0) {
+        const sign = relation([r, c], [r, c + 1]);
+        cells.push(<td key={`h${gc}`} className="paper-inequality paper-futoshiki-sign" aria-label={sign ? `${sign} between row ${r + 1} columns ${c + 1} and ${c + 2}` : undefined}>{sign}</td>);
+      } else if (gc % 2 === 0) {
+        const sign = relation([r, c], [r + 1, c]);
+        cells.push(<td key={`v${gc}`} className="paper-inequality paper-futoshiki-sign paper-futoshiki-sign--vertical" aria-label={sign ? `${sign} between rows ${r + 1} and ${r + 2} in column ${c + 1}` : undefined}><span>{sign}</span></td>);
+      } else {
+        cells.push(<td key={`x${gc}`} className="paper-inequality" />);
+      }
+    }
+    rows.push(<tr key={`g${gr}`}>{cells}</tr>);
+  }
+  return <table className="paper-cell-grid paper-futoshiki" aria-label={`Futoshiki grid, ${n} by ${n}. A < or > sign points at the smaller value.`}><tbody>{rows}</tbody></table>;
+}
+
+/** Binary: givens stay printed; with the answer key on, the solved 0s and 1s replace the blanks. */
+function BinaryGrid({ activity, solution }: { activity: BinaryActivity; solution: boolean }) {
+  const n = activity.grid.length;
+  const values = solution && activity.solution ? activity.solution : activity.grid;
+  return <table className={`paper-cell-grid paper-binary paper-binary--${n}`} aria-label={`Binary grid, ${n} by ${n}; fill each blank with 0 or 1`}><tbody>
+    {values.map((row, r) => <tr key={r}>{row.map((v, c) => <td key={c} className={solution ? 'paper-binary-answer' : undefined}>{v}</td>)}</tr>)}
+  </tbody></table>;
+}
+
 export function PrintableActivityLayout({ activity: a, solution = false }: { activity: PaperActivity; solution?: boolean }) {
   // Nonograms and word searches render from their own components on the sheet page.
   if (a.type === 'nonogram' || a.type === 'word-search' || a.type === 'dots-and-boxes' || a.type === 'tic-tac-toe') return null; // Rendered by the sheet page.
@@ -128,12 +193,9 @@ export function PrintableActivityLayout({ activity: a, solution = false }: { act
   }
   if (a.type === 'bridges') return <svg className="paper-diagram paper-diagram--compact" viewBox="0 0 400 340" role="img" aria-label="Bridges puzzle: numbered islands; draw horizontal or vertical bridges between visible neighboring islands">{a.islands.map((island, i) => <g key={i}><circle cx={35 + island.x * 300 / (a.size - 1)} cy={25 + island.y * 280 / (a.size - 1)} r="15" fill="white" stroke="#222" strokeWidth="2" /><text textAnchor="middle" x={35 + island.x * 300 / (a.size - 1)} y={31 + island.y * 280 / (a.size - 1)} fontSize="18">{island.degree}</text></g>)}</svg>;
   if (a.type === 'loop') return <svg className="paper-diagram paper-diagram--compact" viewBox="0 0 320 320" role="img" aria-label="Loop puzzle: draw a single loop along edges between dots, matching each numbered cell's edge count">{Array.from({ length: 4 }, (_, r) => Array.from({ length: 4 }, (_, c) => <circle key={`${r}-${c}`} cx={25 + c * 90} cy={25 + r * 90} r="3" />))}{a.clues.flatMap((row, r) => row.map((v, c) => v === null ? null : <text key={`${r}-${c}`} x={70 + c * 90} y={77 + r * 90} textAnchor="middle" fontSize="22">{v}</text>))}</svg>;
-  if (a.type === 'kakuro') return <table className="paper-cell-grid" aria-label="Kakuro sum grid"><tbody><tr><td className="paper-cell-black" />{a.down.map((n, c) => <th scope="col" key={c}>↓ {n}</th>)}</tr>{a.across.map((n, r) => <tr key={r}><th scope="row">→ {n}</th>{a.down.map((_, c) => <td key={c}> </td>)}</tr>)}</tbody></table>;
-  if (a.type === 'futoshiki') {
-    const horizontal = (r: number, c: number) => a.inequalities.find(e => e.a[0] === r && e.a[1] === c && e.b[0] === r && e.b[1] === c + 1)?.sign || '';
-    const vertical = (r: number, c: number) => { const e = a.inequalities.find(e => e.a[0] === r && e.a[1] === c && e.b[0] === r + 1 && e.b[1] === c); return e ? e.sign === '<' ? '∨' : '∧' : ''; };
-    return <table className="paper-cell-grid paper-futoshiki" aria-label="Futoshiki grid; the point of each inequality faces the smaller value"><tbody>{a.grid.flatMap((row, r) => [<tr key={`r${r}`}>{row.flatMap((v, c) => [<td key={`v${c}`}>{v}</td>, ...(c < 3 ? [<td className="paper-inequality" key={`h${c}`}>{horizontal(r, c)}</td>] : [])])}</tr>, ...(r < 3 ? [<tr key={`b${r}`}>{row.flatMap((_, c) => [<td className="paper-inequality" key={`d${c}`}>{vertical(r, c)}</td>, ...(c < 3 ? [<td className="paper-inequality" key={`e${c}`} />] : [])])}</tr>] : [])])}</tbody></table>;
-  }
+  if (a.type === 'kakuro') return <KakuroGrid activity={a} solution={solution} />;
+  if (a.type === 'futoshiki') return <FutoshikiGrid activity={a} solution={solution} />;
+  if (a.type === 'binary') return <BinaryGrid activity={a} solution={solution} />;
   return <div><table className="paper-cell-grid" aria-label={`${a.type} working grid`}><tbody>{a.grid.map((row, r) => <tr key={r}>{row.map((v, c) => <td key={c} className={v === '#' ? 'paper-cell-black' : undefined}>{a.type === 'crossword' && <small>{a.clues.find(clue => clue.row === r && clue.column === c)?.number}</small>}{v === '#' ? <span className="sr-only">Blocked</span> : v}</td>)}</tr>)}</tbody></table>{a.type === 'crossword' && <div className="paper-crossword-clues">{['Across', 'Down'].map(direction => <div key={direction}><h3>{direction}</h3><ul>{a.clues.filter(c => c.direction === direction).map(c => <li key={c.number}>{c.number}. {c.text} ({c.answer.length})</li>)}</ul></div>)}</div>}</div>;
 }
 

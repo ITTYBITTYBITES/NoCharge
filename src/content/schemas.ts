@@ -396,6 +396,8 @@ export interface PrintableItem extends CatalogEntryBase<'printables', 'printable
     layout?: PrintableLayoutVariant;
     /** Data-derived tier label for pencil puzzles; verified against the grid. */
     difficulty?: PrintableDifficulty;
+    /** Optional irregular sudoku regions (letters per cell); absent means the standard box layout. */
+    regions?: readonly (readonly string[])[];
     passage?: string;
     example?: string;
     vocabulary?: readonly { term: string; definition: string }[];
