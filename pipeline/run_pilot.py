@@ -241,7 +241,7 @@ DEFAULT_MANIFEST = {
     "mandala-garden": {"title": "Mandala Garden", "subject": "botanical", "style": "mandala",
                        "expected_regions": 173, "expected_seams": 2, "publish": True},
     "botanical-leaves": {"title": "Botanical Leaves", "subject": "botanical", "style": "botanical",
-                         "expected_regions": 66, "expected_seams": 5, "publish": True},
+                         "expected_regions": 66, "expected_seams": 0, "publish": True, "rev": 2},
     "owl-on-branch": {"title": "Owl on a Branch", "subject": "animals", "style": "storybook",
                       "expected_regions": 16, "expected_seams": 1, "publish": True, "rev": 2},
     "broken-sun-pilot": {"title": "Broken Sun (pilot)", "subject": "abstract", "style": "stained-glass",

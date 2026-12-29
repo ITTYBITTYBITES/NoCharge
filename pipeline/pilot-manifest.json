@@ -20,8 +20,9 @@
     "subject": "botanical",
     "style": "botanical",
     "expected_regions": 66,
-    "expected_seams": 5,
-    "publish": true
+    "expected_seams": 0,
+    "publish": true,
+    "rev": 2
   },
   "owl-on-branch": {
     "title": "Owl on a Branch",

@@ -62,6 +62,18 @@ type PaletteChoice =
   | { readonly kind: 'custom'; readonly rgb: number };
 type LoadState = 'loading' | 'ready' | 'failed' | 'not-ready';
 
+/** Palette-selector data model (mobile drawer + future per-artwork sets). */
+export type StudioPaletteSet = {
+  id: string;
+  name: string;
+  colors: typeof FIXED_PALETTE;
+};
+export const FIXED_PALETTE_SET: StudioPaletteSet = {
+  id: 'studio-fixed-28',
+  name: 'Studio 28',
+  colors: FIXED_PALETTE,
+};
+
 interface Gesture {
   mode: 'idle' | 'pending' | 'preview' | 'pan' | 'pinch' | 'cancelled';
   startX: number;
@@ -140,6 +152,9 @@ export function ArtworkWorkspace() {
   const [busy, setBusy] = useState<'png' | 'pdf' | null>(null);
   const [fitSize, setFitSize] = useState<{ width: number; height: number } | null>(null);
   const [exportOpen, setExportOpen] = useState(false);
+  const [overflowOpen, setOverflowOpen] = useState(false);
+  const [paletteDrawerOpen, setPaletteDrawerOpen] = useState(false);
+  const [activePaletteSetId, setActivePaletteSetId] = useState(FIXED_PALETTE_SET.id);
   const [pendingFork, setPendingFork] = useState<{
     readonly record: StudioSaveRecord;
     readonly evict: readonly StudioSaveRecord[];
@@ -151,6 +166,8 @@ export function ArtworkWorkspace() {
   const historyRef = useRef(new FillHistory());
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const exportMenuRef = useRef<HTMLDivElement | null>(null);
+  const overflowMenuRef = useRef<HTMLDivElement | null>(null);
+  const paletteDrawerRef = useRef<HTMLDivElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const fillCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const outlineImgRef = useRef<HTMLImageElement | null>(null);
@@ -503,20 +520,48 @@ export function ArtworkWorkspace() {
     return () => window.removeEventListener('resize', onResize);
   }, [manifest]);
 
-  // Export menu: close on outside click while open.
+  // Export / overflow / palette-drawer: close on outside click or
+  // Escape while open (drawer refuses to close on Escape — its
+  // color picks and Close button dismiss it).
   useEffect(() => {
-    if (!exportOpen) return;
+    if (!exportOpen && !overflowOpen && !paletteDrawerOpen) return;
     const onPointerDown = (event: MouseEvent) => {
+      const target = event.target as Node;
       if (
+        exportOpen &&
         exportMenuRef.current &&
-        !exportMenuRef.current.contains(event.target as Node)
+        !exportMenuRef.current.contains(target)
       ) {
+        setExportOpen(false);
+      }
+      if (
+        overflowOpen &&
+        overflowMenuRef.current &&
+        !overflowMenuRef.current.contains(target)
+      ) {
+        setOverflowOpen(false);
+      }
+      if (
+        paletteDrawerOpen &&
+        paletteDrawerRef.current &&
+        !paletteDrawerRef.current.contains(target)
+      ) {
+        setPaletteDrawerOpen(false);
+      }
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !paletteDrawerOpen) {
+        setOverflowOpen(false);
         setExportOpen(false);
       }
     };
     document.addEventListener('mousedown', onPointerDown);
-    return () => document.removeEventListener('mousedown', onPointerDown);
-  }, [exportOpen]);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [exportOpen, overflowOpen, paletteDrawerOpen]);
 
   // ------------------------------------------------------ pointer input
 
@@ -1071,18 +1116,18 @@ export function ArtworkWorkspace() {
         >
           Save
         </button>
-        <button type="button" className="studio-chip studio-chip--sm" onClick={handleSaveFork}>
+        <button type="button" className="studio-chip studio-chip--sm studio-chip--overflow-only" onClick={handleSaveFork}>
           Save a copy
         </button>
         <button
           type="button"
-          className="studio-chip studio-chip--sm"
+          className="studio-chip studio-chip--sm studio-chip--overflow-only"
           onClick={handleShare}
           aria-label="Share image or link"
         >
           Share
         </button>
-        <div className="studio-menu" ref={exportMenuRef}>
+        <div className="studio-menu studio-menu--overflow-only" ref={exportMenuRef}>
           <button
             type="button"
             className="studio-chip studio-chip--sm"
@@ -1118,7 +1163,7 @@ export function ArtworkWorkspace() {
         </div>
         <button
           type="button"
-          className="studio-chip studio-chip--sm"
+          className="studio-chip studio-chip--sm studio-chip--overflow-only"
           onClick={toggleTheme}
           aria-pressed={studioTheme === 'dark'}
           aria-label={`Switch Studio to ${studioTheme === 'dark' ? 'light' : 'dark'} theme`}
@@ -1126,6 +1171,45 @@ export function ArtworkWorkspace() {
         >
           {studioTheme === 'dark' ? 'Light' : 'Dark'}
         </button>
+        <div className="studio-menu studio-menu--overflow-target" ref={overflowMenuRef}>
+          <button
+            type="button"
+            className="studio-chip studio-chip--sm studio-chip--icon-only"
+            onClick={() => setOverflowOpen((open) => !open)}
+            aria-haspopup="menu"
+            aria-expanded={overflowOpen}
+            aria-label="More actions"
+            title="More actions"
+          >
+            ⋯
+          </button>
+          {overflowOpen && (
+            <div className="studio-menu__list studio-menu__list--overflow" role="menu" aria-label="More actions">
+              <button type="button" className="studio-chip studio-chip--sm" role="menuitem" onClick={() => { handleSaveFork(); setOverflowOpen(false); }}>
+                Save a copy
+              </button>
+              <button type="button" className="studio-chip studio-chip--sm" role="menuitem" onClick={() => { handleShare(); setOverflowOpen(false); }}>
+                Share
+              </button>
+              <button type="button" className="studio-chip studio-chip--sm" role="menuitem" onClick={() => { setExportOpen(true); setOverflowOpen(false); }}>
+                Export…
+              </button>
+              <button
+                type="button"
+                className="studio-chip studio-chip--sm"
+                role="menuitem"
+                aria-pressed={studioTheme === 'dark'}
+                aria-label={`Switch Studio to ${studioTheme === 'dark' ? 'light' : 'dark'} theme`}
+                onClick={() => { toggleTheme(); setOverflowOpen(false); }}
+              >
+                {studioTheme === 'dark' ? 'Light desk' : 'Dark desk'}
+              </button>
+              <button type="button" className="studio-chip studio-chip--sm" role="menuitem" onClick={() => { setConfirmReset(true); setOverflowOpen(false); }}>
+                Reset sheet
+              </button>
+            </div>
+          )}
+        </div>
       </div>
 
       {regionWarning ? (
@@ -1174,6 +1258,25 @@ export function ArtworkWorkspace() {
                 {tool === 'erase' ? 'Clear all seams' : 'Fill all seams'}
               </button>
             ) : null}
+            <button
+              type="button"
+              className="studio-chip studio-chip--palette-open"
+              onClick={() => setPaletteDrawerOpen(true)}
+              aria-haspopup="dialog"
+              aria-expanded={paletteDrawerOpen}
+            >
+              <span
+                className="studio-chip__dot"
+                style={{
+                  backgroundColor:
+                    tool === 'fill'
+                      ? currentFillCss() ?? 'transparent'
+                      : 'transparent',
+                }}
+                aria-hidden="true"
+              />
+              Palette
+            </button>
           </div>
 
           <div className="studio-palette-grid" role="group" aria-label="Palette">
@@ -1192,12 +1295,13 @@ export function ArtworkWorkspace() {
                   onClick={() => {
                     setChoice({ kind: 'palette', index: entry.index });
                     setTool('fill');
+                    setPaletteDrawerOpen(false);
                   }}
                 />
               );
             })}
             <label
-              className="studio-swatch studio-swatch--custom-wrap"
+              className="studio-swatch studio-swatch--custom-wrap studio-swatch--custom-wrap--keep"
               title="Custom color"
               style={{
                 backgroundColor:
@@ -1214,6 +1318,7 @@ export function ArtworkWorkspace() {
                   if (rgb !== null) {
                     setChoice({ kind: 'custom', rgb });
                     setTool('fill');
+                    setPaletteDrawerOpen(false);
                   }
                 }}
               />
@@ -1259,12 +1364,14 @@ export function ArtworkWorkspace() {
                         if (Number.isInteger(index)) {
                           setChoice({ kind: 'palette', index });
                           setTool('fill');
+                          setPaletteDrawerOpen(false);
                         }
                       } else {
                         const rgb = Number.parseInt(key.slice(1), 10);
                         if (Number.isInteger(rgb)) {
                           setChoice({ kind: 'custom', rgb });
                           setTool('fill');
+                          setPaletteDrawerOpen(false);
                         }
                       }
                     }}
@@ -1275,13 +1382,13 @@ export function ArtworkWorkspace() {
           ) : null}
 
           <div className="studio-tool-row" role="group" aria-label="View and sheet actions">
-            <button type="button" className="studio-chip" onClick={() => zoomBy(1.25)} aria-label="Zoom in">
+            <button type="button" className="studio-chip studio-chip--mobile-hidden" onClick={() => zoomBy(1.25)} aria-label="Zoom in (desktop dock)">
               Zoom in
             </button>
             <button type="button" className="studio-chip" onClick={() => zoomBy(0.8)} aria-label="Zoom out">
               Zoom out
             </button>
-            <button type="button" className="studio-chip" onClick={fitSheet}>
+            <button type="button" className="studio-chip studio-chip--mobile-hidden" onClick={fitSheet} aria-label="Fit sheet (desktop dock)">
               Fit sheet
             </button>
             {confirmReset ? (
@@ -1301,8 +1408,9 @@ export function ArtworkWorkspace() {
             ) : (
               <button
                 type="button"
-                className="studio-chip"
+                className="studio-chip studio-chip--mobile-hidden"
                 onClick={() => setConfirmReset(true)}
+                aria-label="Reset sheet (desktop dock)"
               >
                 Reset sheet
               </button>
@@ -1319,6 +1427,135 @@ export function ArtworkWorkspace() {
             {manifest.regionCount} regions{manifest.hasSeams ? ' · seam shortcut available' : ''}.
           </p>
         </div>
+
+        {paletteDrawerOpen ? (
+          <div
+            className="studio-palette-drawer"
+            ref={paletteDrawerRef}
+            role="dialog"
+            aria-label="Palette"
+          >
+            <div className="studio-palette-drawer__head">
+              <label className="studio-palette-drawer__label">
+                Palette set
+                <select
+                  value={activePaletteSetId}
+                  onChange={(event) => setActivePaletteSetId(event.target.value)}
+                  aria-label="Palette set"
+                >
+                  <option value={FIXED_PALETTE_SET.id}>{FIXED_PALETTE_SET.name}</option>
+                </select>
+              </label>
+              <button
+                type="button"
+                className="studio-chip studio-chip--sm"
+                onClick={() => setPaletteDrawerOpen(false)}
+              >
+                Close
+              </button>
+            </div>
+            <div className="studio-palette-drawer__grid" role="group" aria-label="Palette">
+              {FIXED_PALETTE_SET.colors.map((entry) => {
+                const selected =
+                  tool === 'fill' && choice.kind === 'palette' && choice.index === entry.index;
+                return (
+                  <button
+                    key={entry.index}
+                    type="button"
+                    className={`studio-swatch${selected ? ' is-selected' : ''}`}
+                    style={{ backgroundColor: rgbToCssHex(entry.rgb) }}
+                    aria-label={`${entry.name} (color ${entry.index})`}
+                    aria-pressed={selected}
+                    title={entry.name}
+                    onClick={() => {
+                      setChoice({ kind: 'palette', index: entry.index });
+                      setTool('fill');
+                      setPaletteDrawerOpen(false);
+                    }}
+                  />
+                );
+              })}
+              <label
+                className="studio-swatch studio-swatch--custom-wrap"
+                title="Custom color"
+                style={{
+                  backgroundColor:
+                    choice.kind === 'custom' ? rgbToCssHex(choice.rgb) : 'transparent',
+                }}
+              >
+                <input
+                  type="color"
+                  className="studio-swatch--custom"
+                  value={choice.kind === 'custom' ? rgbToCssHex(choice.rgb) : '#7c5c10'}
+                  aria-label="Custom color"
+                  onChange={(event) => {
+                    const rgb = cssHexToRgb(event.target.value);
+                    if (rgb !== null) {
+                      setChoice({ kind: 'custom', rgb });
+                      setTool('fill');
+                      setPaletteDrawerOpen(false);
+                    }
+                  }}
+                />
+              </label>
+            </div>
+            {recents.length > 0 ? (
+              <div className="studio-tool-row" role="group" aria-label="Recent colors">
+                <span className="studio-tool-label">Recent</span>
+                {recents.map((key) => {
+                  let css: string | null = null;
+                  let label = 'Recent color';
+                  if (key.startsWith('p')) {
+                    const index = Number.parseInt(key.slice(1), 10);
+                    const entry = paletteEntry(index);
+                    if (entry) {
+                      css = rgbToCssHex(entry.rgb);
+                      label = entry.name;
+                    }
+                  } else if (key.startsWith('c')) {
+                    const rgb = Number.parseInt(key.slice(1), 10);
+                    if (Number.isInteger(rgb)) {
+                      css = rgbToCssHex(rgb);
+                      label = 'Custom color';
+                    }
+                  }
+                  if (!css) return null;
+                  const selected =
+                    tool === 'fill' &&
+                    ((choice.kind === 'palette' && key === recentKeyForColorIndex(choice.index)) ||
+                      (choice.kind === 'custom' && key === recentKeyForRgb(choice.rgb)));
+                  return (
+                    <button
+                      key={key}
+                      type="button"
+                      className={`studio-swatch studio-swatch--recent${selected ? ' is-selected' : ''}`}
+                      style={{ backgroundColor: css }}
+                      aria-label={`Recent: ${label}`}
+                      title={label}
+                      onClick={() => {
+                        if (key.startsWith('p')) {
+                          const index = Number.parseInt(key.slice(1), 10);
+                          if (Number.isInteger(index)) {
+                            setChoice({ kind: 'palette', index });
+                            setTool('fill');
+                            setPaletteDrawerOpen(false);
+                          }
+                        } else {
+                          const rgb = Number.parseInt(key.slice(1), 10);
+                          if (Number.isInteger(rgb)) {
+                            setChoice({ kind: 'custom', rgb });
+                            setTool('fill');
+                            setPaletteDrawerOpen(false);
+                          }
+                        }
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
 
         <div className="studio-stage-area">
           <div

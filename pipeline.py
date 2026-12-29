@@ -35,6 +35,7 @@ SPECK_AREA_FRACTION = 0.0005      # 0.05% of image area
 SEAM_WIDTH_FRACTION = 0.011       # max seam width vs long edge
 SEAM_MIN_LENGTH = 96
 SEAM_MIN_AREA_FRACTION = 0.0006  # slivers below this are panels, not seams
+SEAM_MAX_TAPER = 0.50            # one-ended taper at/below this is a leaf tip, not a seam
 EDGE_BLEED_PERIMETER_FRACTION = 0.01
 RUNAWAY_REGION_FRACTION = 0.45    # of paper area, non-background
 
@@ -238,6 +239,41 @@ def add_perimeters(labels: np.ndarray, components: list) -> None:
         comp["perimeter"] = int(perim[comp["raw_id"]])
 
 
+def add_taper_ratios(labels: np.ndarray, components: list) -> None:
+    """PCA-thirds width taper per component: min(end thirds) / max(end thirds).
+
+    A true seam strip keeps a near-uniform width along its major axis
+    (taper ~1.0); a leaf tip tapers monotonically from base to point
+    (taper ~0.34-0.40 on the botanical-leaves pilot). Computed from the
+    component's bbox crop so seam classification can reject leaf tips.
+    Small components (no reliable axis) get None and are never rejected
+    on taper alone.
+    """
+    for comp in components:
+        minx, miny, maxx, maxy = comp["bbox"]
+        crop = labels[miny:maxy + 1, minx:maxx + 1] == comp["raw_id"]
+        ys, xs = np.nonzero(crop)
+        if len(ys) < 24:
+            comp["taper_ratio"] = None
+            continue
+        pts = np.stack([xs.astype(np.float64), ys.astype(np.float64)], axis=1)
+        centred = pts - pts.mean(axis=0)
+        cov = centred.T @ centred / len(pts)
+        _, vecs = np.linalg.eigh(cov)
+        proj = centred @ vecs[:, -1]
+        lo = float(proj.min()); hi = float(proj.max()); rng = hi - lo
+        if rng <= 0:
+            comp["taper_ratio"] = None
+            continue
+        widths = []
+        for i in range(3):
+            lower = proj >= lo + rng * i / 3
+            upper = proj <= hi if i == 2 else proj < lo + rng * (i + 1) / 3
+            widths.append(float(np.sum(lower & upper)) / (rng / 3))
+        widest_end = max(widths[0], widths[2]); narrowest_end = min(widths[0], widths[2])
+        comp["taper_ratio"] = float(narrowest_end / widest_end) if widest_end > 0 else None
+
+
 # --------------------------------------------------------------------------
 # Speck merge
 # --------------------------------------------------------------------------
@@ -293,6 +329,9 @@ def classify_seams(components, long_edge, image_area=None):
     Pilot-tuned (pipeline.md §8): a seam must also have real area
     (>=0.06% of the image) and length >=96px, which keeps star points,
     hub-flower slivers, and leaf-tip crescents classified as panels.
+    A strongly one-ended taper (PCA thirds end-width ratio <= SEAM_MAX_TAPER)
+    is a leaf tip, not a structural seam: botanical-leaves tips measured
+    0.34-0.40, while true seams measure >=0.71 (owl) to ~1.0 (stained glass).
     """
     max_width = max(10.0, SEAM_WIDTH_FRACTION * long_edge)
     min_area = SEAM_MIN_AREA_FRACTION * image_area if image_area else 0
@@ -307,6 +346,9 @@ def classify_seams(components, long_edge, image_area=None):
         length = max(bw, bh)
         aspect = length / max(min(bw, bh), 1)
         ring_like = perim / area > 1.5 / max_width  # closed thin ring: long perimeter, tiny width
+        taper = comp.get("taper_ratio")
+        if taper is not None and taper <= SEAM_MAX_TAPER:
+            continue  # tapered leaf tip, not a structural seam
         if width <= max_width and length >= SEAM_MIN_LENGTH and (aspect >= 2.5 or ring_like):
             seam_ids.add(comp["raw_id"])
     return seam_ids
@@ -440,6 +482,7 @@ def segment(args) -> dict:
     final_ink = ink
     labels, components = label_paper_full(~final_ink)
     add_perimeters(labels, components)
+    add_taper_ratios(labels, components)
     border_ids = {c["raw_id"] for c in components if c["touches_border"]}
     # Preliminary seam flags (pre-speck-merge) guide seam-preferring merges.
     prelim_seams = classify_seams(
