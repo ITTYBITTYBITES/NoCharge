@@ -1394,4 +1394,224 @@ export const printableGuides: readonly GuideArticle[] = [
     ],
     relatedSlugs: ["paper-puzzles-without-a-screen", "how-to-solve-nonograms-on-paper"],
   },
+  {
+    id: "guide-bridges-and-loops-kit",
+    slug: "bridges-and-loops-paper-guide",
+    status: "published",
+    title: "Bridges and loops on paper: islands, crossings and single rings",
+    summary: "Join numbered islands without crossings, then draw one closed loop that obeys every cell clue. Practical guidance for the Bridges & Loops Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: ["bridges", "hashiwokakero", "loop puzzle", "slitherlink", "printable"],
+    featured: false,
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    seo: {
+      title: "Bridges and loop puzzles on paper: islands, crossings and rings | NoCharge Guides",
+      description: "Solve bridges by joining islands under the no-crossing rule, and loop puzzles by letting numbered cells force single segments. Kit guidance with checking steps.",
+    },
+    sections: [
+      {
+        heading: "Read a bridges island",
+        paragraphs: [
+          "A bridges puzzle scatters numbered islands on a grid. Each number is exact: it tells how many bridge ends touch that island in the finished network. Bridges run in straight horizontal or vertical lines between islands that can see each other — no island sits between the two ends — and at most two bridges may join the same pair of islands. Bridges never run diagonally, never pass through a third island, and never cross one another.",
+          "Because a bridge can only join nearest visible neighbors in a row or column, every island has at most four possible partners: the closest island above, below, left, and right. That small menu is what makes the puzzle solvable by reasoning. An island numbered 8 is already telling a story — with at most four neighbors, reaching 8 means double bridges to all four. An island numbered 1 will have exactly one single bridge and nothing else.",
+          "Printed sheets in this kit grow from small grids to island fields of twenty. The rules never change with size; only the length of the deduction chains grows. If you can read one island completely, you can read the largest sheet here.",
+        ],
+      },
+      {
+        heading: "Start with forced bridges",
+        steps: [
+          "Find islands whose number equals twice their visible neighbor count. Every one of those connections must be a double bridge — draw those first, in pencil.",
+          "Find islands numbered 1. Exactly one of their four directions carries a single bridge; mark the other three as ruled out.",
+          "Work the corners and edges next. An island on the border has fewer than four directions available, so its number constrains it sooner than a central island's does.",
+          "After each forced bridge, recount the affected islands. A bridge you add to one island spends part of its neighbor's budget too.",
+        ],
+        paragraphs: [
+          "Forced bridges are the engine of the whole puzzle. Newly forced connections often leave a neighboring island with no legal budget left, which rules out whole directions at once. Mark ruled-out directions lightly — a faint dot or cross — rather than relying on memory, because the later stages of a large puzzle ask you to reason about connections you decided against several minutes earlier.",
+        ],
+      },
+      {
+        heading: "Keep crossings out of the network",
+        paragraphs: [
+          "Some pairs of possible bridges would cross: a horizontal connection and a vertical connection whose lines intersect between their islands. At most one of the pair can appear, and choosing either often settles the other immediately. Look for crossings early, while both options are still open, and note which islands each crossing serves.",
+          "A useful habit is to list crossing pairs before drawing anything. When two crossings share a bridge, the arithmetic tightens quickly: if the shared bridge is needed twice for its endpoints, both rivals die together. Conversely, an island that needs many bridges may force you to refuse a tempting connection elsewhere. Crossings are not decoration — on the larger sheets they are the main reason a first guess unravels.",
+          "Draw crossings decisions in the same pencil pass as forced bridges. If you later find a contradiction, the crossing notes are usually where the wrong turn hides, and they make backtracking a matter of erasing one decision instead of restarting the sheet.",
+        ],
+      },
+      {
+        heading: "Check the network is one piece",
+        paragraphs: [
+          "A finished bridges network must connect every island into a single component. Degree counts alone do not guarantee this: two separate clusters can each satisfy their own numbers while the sheet remains two puzzles pretending to be one. Treat connectivity as a rule equal to the numbers, not as a final courtesy check.",
+          "While solving, keep a mental map of which islands are already linked into the main network. When only a few bridges remain undecided, choose the options that join clusters together rather than adding a redundant second bridge inside a cluster that is already complete. On sheets built around narrow connectors, one specific bridge may be the only link between two halves of the grid — finding it is often the intended moment of the puzzle.",
+          "When every island's number is met, trace the network with your finger from any island. If the trace covers the grid without lifting, the bridges half of this guide is done with you.",
+        ],
+      },
+      {
+        heading: "Read a loop clue",
+        paragraphs: [
+          "A loop puzzle shows a field of dots with numbers inside some of the cells. Your task is to draw one closed loop along the dot-to-dot edges so that every number matches the count of loop edges around its cell. A blank cell imposes nothing. The loop may weave anywhere on the grid, but it is always a single ring: it never branches, never crosses itself, and never stops short of closing.",
+          "Every dot ends the puzzle with either zero loop edges or exactly two. That quiet fact does most of the work. Whenever two edges of a dot are already drawn, its other edges are forbidden; whenever a dot can only reach two drawn edges one way, that way is forced. Much of loop solving is watching dots rather than cells.",
+          "Numbers also talk to their neighbors. A 0 forbids all four sides of its cell, fencing the loop away from it. A 3 uses three of four sides, which forces two of its corners to turn. Small numbers near the border interact with the grid edge itself, because boundary edges belong to only one cell.",
+        ],
+      },
+      {
+        heading: "Corners, threes and zeroes",
+        steps: [
+          "Begin with every 0: rule out its four sides completely, and mark the corners of the cell as dots the loop cannot turn through in certain ways.",
+          "Take each 3 next. Three of its four sides are in, which forces the two outer corners of the cell to continue along the edges adjacent to its included sides.",
+          "Look for pairs of 3s that share a side. The shared side and the two outer parallel sides behave predictably; solvers learn this pattern once and use it on every sheet.",
+          "A 1 in a corner of the grid is nearly as strong: only two directions can supply its single edge, and one of them usually dies against a neighbor.",
+        ],
+        paragraphs: [
+          "These patterns cover many openings, but they are not the whole game. Midway through a sheet, the interesting deductions involve blank cells: a dot with two edges drawn forbids the rest, which can strand a numbered neighbor into forcing its remaining sides. Let the drawn segments argue with the clues, cell by cell, rather than trying to see the whole ring at once.",
+          "Resist closing small rings. A premature loop that satisfies every clue it touches still fails the one-ring rule, and finding the mistake later costs more than patience now. Keep segments as open chains until the clues themselves join them.",
+        ],
+      },
+      {
+        heading: "Join segments without closing early",
+        paragraphs: [
+          "Think of the partial drawing as a set of open paths whose ends wait at dots. Each step either extends a path, joins two paths, or correctly leaves a dot unused. The finished sheet joins everything into one ring, so any move that closes a sub-loop before all clues are satisfied is wrong even when it looks tidy.",
+          "Ends of paths carry information. A path ending at a dot beside a 1 must be that cell's single edge, which fixes the direction the path travels next. Two path-ends facing each other across one cell often belong together if the cell is numbered 2. Reading the ends, rather than the middles, is how experienced solvers keep a single loop honest.",
+        ],
+      },
+      {
+        heading: "Use the answer key well",
+        paragraphs: [
+          "Each sheet prints its key as a list — bridge connections by island position, or loop segments dot by dot — on a separate printed page. Used after a genuine attempt, the key turns a stuck puzzle into a lesson: find the first decision where your sheet and the key disagree, and ask which clue or crossing you underweighted. Used before attempting, it only borrows the satisfaction.",
+          "When checking a loop, compare segment by segment against the key rather than glancing at the overall shape. Two loops can look similar while differing in one cell, and that cell is exactly the clue your eye skipped. For bridges, verify counts island by island first, then crossings, then connectivity last.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Can two bridges cross each other?",
+        answer: "No. Bridges in a finished network never cross. If a horizontal pair and a vertical pair would intersect, at most one of them can be drawn, and deciding which one is often the key deduction.",
+      },
+      {
+        question: "May a loop touch itself at a dot?",
+        answer: "No. Every dot on the loop has exactly two loop edges, which makes one closed ring. A crossing or a four-way dot would create branches or separate rings, both forbidden.",
+      },
+      {
+        question: "What does a blank cell mean in a loop puzzle?",
+        answer: "Nothing is required of it. Blank cells may end up with zero, one, two, three, or four loop edges around them; only numbered cells constrain the ring.",
+      },
+      {
+        question: "Can a bridges island have more than four bridges to one neighbor?",
+        answer: "No. At most two parallel bridges may join the same pair of islands, and bridges only run between nearest visible neighbors in a row or column.",
+      },
+      {
+        question: "Why does my finished bridges network satisfy every number but still fail?",
+        answer: "Usually connectivity. Two separate clusters can meet every island's count while remaining unjoined. Trace the whole network from one island; it must reach every other island without lifting your pencil.",
+      },
+    ],
+    relatedSlugs: ["paper-puzzles-without-a-screen", "printing-browser-sheets-on-letter-and-a4"],
+  },
+  {
+    id: "guide-number-path-kit",
+    slug: "number-path-paper-guide",
+    status: "published",
+    title: "Number paths on paper: consecutive steps, anchors and dead ends",
+    summary: "Place every number exactly once so consecutive values touch, work outward from printed anchors, and respect blocked cells. Practical guidance for the Number Path Kit.",
+    section: "guides",
+    kind: "guide",
+    category: "Printable guides",
+    tags: ["number path", "numbrix", "hidato", "consecutive numbers", "printable"],
+    featured: false,
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    seo: {
+      title: "Number path puzzles on paper: anchors, steps and checking | NoCharge Guides",
+      description: "Solve number paths by chaining outward from printed anchors, respecting side or corner steps as the sheet directs, and checking the finished 1 to N path.",
+    },
+    sections: [
+      {
+        heading: "Read the givens first",
+        paragraphs: [
+          "A number path puzzle gives you a grid, a few printed numbers, and one rule: write every number from 1 up to the size of the grid exactly once, so that consecutive numbers sit next to each other. The printed numbers are anchors. They never move, and every solution must pass through all of them in order.",
+          "Before writing anything, read the anchors as a story. Note where 1 sits, where the largest number sits, and how the middle anchors are scattered between them. The distance between two anchors along the path is fixed by their values: if 7 and 11 are both printed, exactly three numbers lie between them, and the cells they occupy must form a short chain of the right length. Much of the puzzle is those chains, solved locally, meeting in the middle.",
+          "Sheets in this kit vary the anchor count deliberately. A generous scattering makes a gentle introduction; a sparse one asks you to hold several chains in mind at once. The method below is the same either way: trust the anchors, extend them, and let the gaps close.",
+        ],
+      },
+      {
+        heading: "Follow the chain from both ends",
+        steps: [
+          "Find printed numbers that differ by one. They are already consecutive; the cells between them in value are neighbors in the grid, and the step between them is settled.",
+          "Extend outward from each anchor. The number after a placed value must touch it, so list the empty neighbors of the current end of the chain before choosing.",
+          "Work backward as well as forward. The number before an anchor is just as constrained as the number after it, and the two directions meet sooner than you expect.",
+          "When two chains approach each other, count the gap. If exactly one empty cell separates number 14 from number 16, that cell is 15 whether it sits beside either end or not.",
+        ],
+        paragraphs: [
+          "Bidirectional work matters because anchors split the puzzle into independent stretches. A stretch between two printed numbers has a fixed length, so its cells must make a path of exactly that many steps between two known endpoints. Short stretches often have only one possible route once the surrounding cells are accounted for, and solving them first removes whole regions from speculation.",
+        ],
+      },
+      {
+        heading: "Side steps versus corner steps",
+        paragraphs: [
+          "Two step rules appear in this family. In the side-step version — often called Numbrix-style — consecutive numbers must share a side. Diagonal touching does not count, which makes corners and edges powerful: a number in a corner has only two possible neighbors, and a chain squeezed along the border has few places to hide.",
+          "In the corner-step version — Hidato-style — consecutive numbers may touch at a corner as well as along a side. Every sheet states which rule it uses, in its directions and in the guide prompts printed with the grid. Read that line before solving, because a path that is legal under one rule can be impossible under the other, and the givens are chosen for exactly one of them.",
+          "When the rule allows corners, the puzzle breathes differently. Chains can slip diagonally past placed numbers, so dead-end reasoning must count diagonal neighbors as exits. The middle of a large grid becomes freer, while the corners keep their tight logic under either rule.",
+        ],
+      },
+      {
+        heading: "Respect dead ends",
+        paragraphs: [
+          "Every cell the path visits uses two of its connections — in and out — except the first and last cells, which use one. Run that logic in reverse and it becomes a solving tool: an empty cell with only one available neighbor can only be the final cell of the whole path, or the immediate next step of the chain currently touching it. If it is neither, a mistake has been made upstream.",
+          "Corners deserve the same respect. A corner cell has two neighbors under the side rule and three under the corner rule. Filling a corner with a middle number of the chain commits both of its exits, which is legal but expensive; check the chain can afford it before writing. Printed anchors in corners are gifts for the same reason — they settle expensive cells for free.",
+          "Blocked cells, where a sheet includes them, act as permanent walls. They hold no number, the chain never enters them, and cells beyond them may only be reached around. Treat them as outside the grid when counting neighbors, and remember that a blocked corner simply removes that corner from play.",
+        ],
+      },
+      {
+        heading: "Fill stretches, not guesses",
+        paragraphs: [
+          "The temptation on a sparse sheet is to speculate in the middle of nowhere. Resist it by filling stretches, the runs between anchors, in order of tightness. A stretch of length two between printed neighbors is nearly forced. A stretch that must cross the whole grid is a routing problem: sketch its likely corridor lightly, checking where it passes between anchors, then commit only where cells run out.",
+          "Marking is cheap and erasing is cheaper. Small pencil candidates in empty cells — the two or three numbers a cell could still hold — turn vague suspicion into accountable reasoning. When a candidate in one cell contradicts a candidate in another, the contradiction itself usually names the correct placement in a third cell.",
+          "Keep the chain's head and tail visible in your mind. At any moment there are exactly two open ends to extend (more, once you count backward from later anchors), and every empty cell must eventually join one of those ends without stranding the rest. If a region of empty cells touches no chain end, the path can never enter it — back up one step.",
+        ],
+      },
+      {
+        heading: "Check the finished path",
+        steps: [
+          "Confirm every number from 1 to the grid size appears exactly once, and that no printed anchor was overwritten or moved.",
+          "Walk the path in order: 1 beside 2, 2 beside 3, and so on, obeying the sheet's step rule at every joint. Say each adjacency aloud where the chain turns a corner.",
+          "Check the turns under the corner rule with suspicion. A diagonal step that almost touches its predecessor is the most common silent error on corner-step sheets.",
+          "Confirm blocked cells, where present, stayed empty and that the chain never needed to pass through them.",
+        ],
+        paragraphs: [
+          "The printed answer key shows the completed grid row by row. Compare against it number by number rather than row shapes: find the first value where your grid and the key disagree, then walk backward from that value to the last anchor you both share. The disagreement is almost always a single swapped step inside one stretch, and seeing it isolated teaches more than re-solving the whole sheet.",
+        ],
+      },
+      {
+        heading: "Choose a sheet and pace yourself",
+        paragraphs: [
+          "Small grids make good first sittings: the chain is short enough to hold in view, and the anchor logic shows itself without bookkeeping. Larger sheets reward the stretch-by-stretch method and punish improvisation less visibly — a wrong turn on a big grid can hide for many steps before a dead end exposes it.",
+          "If a sheet stalls, put the pencil down at the last anchor pair you fully trust and re-read the step rule on the page. A surprising number of stuck sessions are rule slips — solving a corner-step sheet as if corners were forbidden, or the reverse. The directions travel with every sheet for exactly this reason.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Can a number appear more than once in a number path?",
+        answer: "No. Every number from 1 up to the number of playable cells appears exactly once, so the finished grid is a permutation in a single chain.",
+      },
+      {
+        question: "Do consecutive numbers have to touch side by side?",
+        answer: "It depends on the sheet. Side-step sheets require a shared side; corner-step sheets also allow diagonal touching. Each sheet states its rule in its directions — follow the one printed on yours.",
+      },
+      {
+        question: "What are blocked cells?",
+        answer: "Blocked cells are marked on some sheets and stay empty. The path never enters them, they hold no number, and the numbering runs from 1 to the count of unblocked cells.",
+      },
+      {
+        question: "May the path branch or revisit a cell?",
+        answer: "No. The numbers form one chain from 1 to the largest value. Each cell is used once, entered once, and left once, except the first and last cells which have a single path-neighbor.",
+      },
+      {
+        question: "Why is there always a printed 1?",
+        answer: "The start of the chain anchors the whole puzzle. Without a fixed 1, the same finished grid reversed would also solve the sheet, so the first cell is given to keep a single intended path.",
+      },
+    ],
+    relatedSlugs: ["paper-puzzles-without-a-screen", "printing-browser-sheets-on-letter-and-a4"],
+  },
 ];

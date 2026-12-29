@@ -276,7 +276,7 @@ export const sitePages = [
     seo: (() => {
       const kits = getPrintableKits().filter((kit) => kit.sheets.length > 0);
       const canonical = new URL(PRINTABLE_KITS_PATH, SITE_URL).toString();
-      const description = `${kits.length} curated printable kits, each with a companion guide: sheets grouped for game night, winter evenings, nonograms, word searches, Dots & Boxes and tic-tac-toe. Print on US Letter or A4 from your browser.`;
+      const description = `${kits.length} curated printable kits, each with a companion guide: sheets grouped for game night, winter evenings, nonograms, word searches, Dots & Boxes, tic-tac-toe, bridges and loops, and number paths. Print on US Letter or A4 from your browser.`;
       return pageSEO(PRINTABLE_KITS_PATH, 'Printable kits | NoCharge', description, true, {
         '@context': 'https://schema.org',
         '@graph': [

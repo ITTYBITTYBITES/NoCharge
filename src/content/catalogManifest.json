@@ -1895,6 +1895,50 @@
     "googlePlayUrl": null
   },
   {
+    "id": "guide-bridges-and-loops-kit",
+    "slug": "bridges-and-loops-paper-guide",
+    "section": "guides",
+    "kind": "guide",
+    "title": "Bridges and loops on paper: islands, crossings and single rings",
+    "summary": "Join numbered islands without crossings, then draw one closed loop that obeys every cell clue. Practical guidance for the Bridges & Loops Kit.",
+    "category": "Printable guides",
+    "tags": [
+      "bridges",
+      "hashiwokakero",
+      "loop puzzle",
+      "slitherlink",
+      "printable"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "guide-number-path-kit",
+    "slug": "number-path-paper-guide",
+    "section": "guides",
+    "kind": "guide",
+    "title": "Number paths on paper: consecutive steps, anchors and dead ends",
+    "summary": "Place every number exactly once so consecutive values touch, work outward from printed anchors, and respect blocked cells. Practical guidance for the Number Path Kit.",
+    "category": "Printable guides",
+    "tags": [
+      "number path",
+      "numbrix",
+      "hidato",
+      "consecutive numbers",
+      "printable"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
     "id": "guide-plan-a-game-level-on-paper",
     "slug": "how-to-plan-a-game-level-on-paper",
     "section": "guides",
@@ -2199,7 +2243,7 @@
     "section": "printables",
     "kind": "printable",
     "title": "Bridges Puzzles: Four-island introduction",
-    "summary": "A small numbered-island bridges puzzle with a connected solution and explicit no-crossing/no-diagonal rules.",
+    "summary": "A small numbered-island bridges puzzle with one double bridge, a connected solution and explicit no-crossing rules.",
     "category": "Puzzles & Logic",
     "tags": [
       "printable",
@@ -2218,7 +2262,7 @@
     "section": "printables",
     "kind": "printable",
     "title": "Bridges Puzzles: Single-bridge starter",
-    "summary": "Connect five numbered islands on a bent route, checking each degree and whole-network connectivity; includes a coordinate-based bridge key.",
+    "summary": "Connect six numbered islands on a bent route, checking each degree and whole-network connectivity; includes a coordinate-based bridge key.",
     "category": "Puzzles & Logic",
     "tags": [
       "printable",
@@ -11282,6 +11326,1086 @@
     "featured": false,
     "publishedAt": "2026-12-25",
     "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-double-bridge-starter",
+    "slug": "bridges-puzzles-double-bridge-starter",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Double-bridge starter",
+    "summary": "Double-bridge starter: a 5-island bridges puzzle on a 4×4 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-corner-island-deductions",
+    "slug": "bridges-puzzles-corner-island-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Corner island deductions",
+    "summary": "Corner island deductions: a 6-island bridges puzzle on a 7×7 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-edge-island-deductions",
+    "slug": "bridges-puzzles-edge-island-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Edge island deductions",
+    "summary": "Edge island deductions: a 7-island bridges puzzle on a 6×6 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-six-island-connected-network",
+    "slug": "bridges-puzzles-six-island-connected-network",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Six-island connected network",
+    "summary": "Six-island connected network: a 6-island bridges puzzle on a 6×6 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-eight-island-sparse-network",
+    "slug": "bridges-puzzles-eight-island-sparse-network",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Eight-island sparse network",
+    "summary": "Eight-island sparse network: a 8-island bridges puzzle on a 8×8 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-eight-island-dense-network",
+    "slug": "bridges-puzzles-eight-island-dense-network",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Eight-island dense network",
+    "summary": "Eight-island dense network: a 8-island bridges puzzle on a 7×7 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-ten-island-no-crossing-focus",
+    "slug": "bridges-puzzles-ten-island-no-crossing-focus",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Ten-island no-crossing focus",
+    "summary": "Ten-island no-crossing focus: a 10-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-ten-island-connectivity-focus",
+    "slug": "bridges-puzzles-ten-island-connectivity-focus",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Ten-island connectivity focus",
+    "summary": "Ten-island connectivity focus: a 10-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-twelve-island-degree-one-focus",
+    "slug": "bridges-puzzles-twelve-island-degree-one-focus",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Twelve-island degree-one focus",
+    "summary": "Twelve-island degree-one focus: a 12-island bridges puzzle on a 10×10 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-twelve-island-high-degree-focus",
+    "slug": "bridges-puzzles-twelve-island-high-degree-focus",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Twelve-island high-degree focus",
+    "summary": "Twelve-island high-degree focus: a 12-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-twelve-island-mixed-bridges",
+    "slug": "bridges-puzzles-twelve-island-mixed-bridges",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Twelve-island mixed bridges",
+    "summary": "Twelve-island mixed bridges: a 12-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-fourteen-island-edge-network",
+    "slug": "bridges-puzzles-fourteen-island-edge-network",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Fourteen-island edge network",
+    "summary": "Fourteen-island edge network: a 14-island bridges puzzle on a 10×10 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-fourteen-island-central-hub",
+    "slug": "bridges-puzzles-fourteen-island-central-hub",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Fourteen-island central hub",
+    "summary": "Fourteen-island central hub: a 14-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-sixteen-island-separated-clusters",
+    "slug": "bridges-puzzles-sixteen-island-separated-clusters",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Sixteen-island separated clusters",
+    "summary": "Sixteen-island separated clusters: a 16-island bridges puzzle on a 11×11 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-sixteen-island-narrow-connectors",
+    "slug": "bridges-puzzles-sixteen-island-narrow-connectors",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Sixteen-island narrow connectors",
+    "summary": "Sixteen-island narrow connectors: a 16-island bridges puzzle on a 11×11 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-eighteen-island-mixed-deductions",
+    "slug": "bridges-puzzles-eighteen-island-mixed-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Eighteen-island mixed deductions",
+    "summary": "Eighteen-island mixed deductions: a 18-island bridges puzzle on a 11×11 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-twenty-island-challenge",
+    "slug": "bridges-puzzles-twenty-island-challenge",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Twenty-island challenge",
+    "summary": "Twenty-island challenge: a 20-island bridges puzzle on a 12×12 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-three-network-bridge-sampler",
+    "slug": "bridges-puzzles-three-network-bridge-sampler",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Three-network bridge sampler",
+    "summary": "Three-network bridge sampler: a 12-island bridges puzzle on a 10×10 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-3x3-corner-closure",
+    "slug": "loop-puzzles-3x3-corner-closure",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 3x3 corner closure",
+    "summary": "3x3 corner closure: a 3×3 single-loop puzzle with 8 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-4x4-adjacent-threes",
+    "slug": "loop-puzzles-4x4-adjacent-threes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 4x4 adjacent threes",
+    "summary": "4x4 adjacent threes: a 4×4 single-loop puzzle with 13 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-4x4-zero-border",
+    "slug": "loop-puzzles-4x4-zero-border",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 4x4 zero border",
+    "summary": "4x4 zero border: a 4×4 single-loop puzzle with 13 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-4x4-edge-deductions",
+    "slug": "loop-puzzles-4x4-edge-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 4x4 edge deductions",
+    "summary": "4x4 edge deductions: a 4×4 single-loop puzzle with 14 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-4x4-loop-continuity",
+    "slug": "loop-puzzles-4x4-loop-continuity",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 4x4 loop continuity",
+    "summary": "4x4 loop continuity: a 4×4 single-loop puzzle with 10 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-5x5-alternating-clues",
+    "slug": "loop-puzzles-5x5-alternating-clues",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 5x5 alternating clues",
+    "summary": "5x5 alternating clues: a 5×5 single-loop puzzle with 15 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-5x5-central-empty-area",
+    "slug": "loop-puzzles-5x5-central-empty-area",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 5x5 central empty area",
+    "summary": "5x5 central empty area: a 5×5 single-loop puzzle with 16 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-5x5-border-led-route",
+    "slug": "loop-puzzles-5x5-border-led-route",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 5x5 border-led route",
+    "summary": "5x5 border-led route: a 5×5 single-loop puzzle with 19 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-5x5-no-premature-loop-reasoning",
+    "slug": "loop-puzzles-5x5-no-premature-loop-reasoning",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 5x5 no-premature-loop reasoning",
+    "summary": "5x5 no-premature-loop reasoning: a 5×5 single-loop puzzle with 18 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-6x6-separated-clue-groups",
+    "slug": "loop-puzzles-6x6-separated-clue-groups",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 6x6 separated clue groups",
+    "summary": "6x6 separated clue groups: a 6×6 single-loop puzzle with 27 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-6x6-long-boundary-route",
+    "slug": "loop-puzzles-6x6-long-boundary-route",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 6x6 long boundary route",
+    "summary": "6x6 long boundary route: a 6×6 single-loop puzzle with 27 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-6x6-compact-loop",
+    "slug": "loop-puzzles-6x6-compact-loop",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 6x6 compact loop",
+    "summary": "6x6 compact loop: a 6×6 single-loop puzzle with 29 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-6x6-mixed-deductions",
+    "slug": "loop-puzzles-6x6-mixed-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 6x6 mixed deductions",
+    "summary": "6x6 mixed deductions: a 6×6 single-loop puzzle with 29 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-7x7-sparse-clues",
+    "slug": "loop-puzzles-7x7-sparse-clues",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 7x7 sparse clues",
+    "summary": "7x7 sparse clues: a 7×7 single-loop puzzle with 27 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-7x7-dense-clues",
+    "slug": "loop-puzzles-7x7-dense-clues",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 7x7 dense clues",
+    "summary": "7x7 dense clues: a 7×7 single-loop puzzle with 45 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-7x7-asymmetric-layout",
+    "slug": "loop-puzzles-7x7-asymmetric-layout",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 7x7 asymmetric layout",
+    "summary": "7x7 asymmetric layout: a 7×7 single-loop puzzle with 35 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-8x8-extended-loop",
+    "slug": "loop-puzzles-8x8-extended-loop",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 8x8 extended loop",
+    "summary": "8x8 extended loop: a 8×8 single-loop puzzle with 46 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-three-grid-loop-sampler",
+    "slug": "loop-puzzles-three-grid-loop-sampler",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: Three-grid loop sampler",
+    "summary": "Three-grid loop sampler: a 6×6 single-loop puzzle with 29 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-4x4-edge-to-center-path",
+    "slug": "number-paths-4x4-edge-to-center-path",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 4x4 edge-to-center path",
+    "summary": "4x4 edge-to-center path: a 4×4 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-4x4-missing-middle-numbers",
+    "slug": "number-paths-4x4-missing-middle-numbers",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 4x4 missing middle numbers",
+    "summary": "4x4 missing middle numbers: a 4×4 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-4x4-blocked-cell-path",
+    "slug": "number-paths-4x4-blocked-cell-path",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 4x4 blocked-cell path",
+    "summary": "4x4 blocked-cell path: a 4×4 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-5x5-perimeter-led-path",
+    "slug": "number-paths-5x5-perimeter-led-path",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 5x5 perimeter-led path",
+    "summary": "5x5 perimeter-led path: a 5×5 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-5x5-interior-led-path",
+    "slug": "number-paths-5x5-interior-led-path",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 5x5 interior-led path",
+    "summary": "5x5 interior-led path: a 5×5 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-5x5-narrow-passage",
+    "slug": "number-paths-5x5-narrow-passage",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 5x5 narrow passage",
+    "summary": "5x5 narrow passage: a 5×5 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-5x5-multiple-waypoint-path",
+    "slug": "number-paths-5x5-multiple-waypoint-path",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 5x5 multiple waypoint path",
+    "summary": "5x5 multiple waypoint path: a 5×5 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-5x5-few-givens",
+    "slug": "number-paths-5x5-few-givens",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 5x5 few givens",
+    "summary": "5x5 few givens: a 5×5 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-6x6-ascending-path",
+    "slug": "number-paths-6x6-ascending-path",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 6x6 ascending path",
+    "summary": "6x6 ascending path: a 6×6 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-6x6-descending-path",
+    "slug": "number-paths-6x6-descending-path",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 6x6 descending path",
+    "summary": "6x6 descending path: a 6×6 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-6x6-blocked-corners",
+    "slug": "number-paths-6x6-blocked-corners",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 6x6 blocked corners",
+    "summary": "6x6 blocked corners: a 6×6 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-6x6-central-obstacle",
+    "slug": "number-paths-6x6-central-obstacle",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 6x6 central obstacle",
+    "summary": "6x6 central obstacle: a 6×6 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-6x6-long-detour",
+    "slug": "number-paths-6x6-long-detour",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 6x6 long detour",
+    "summary": "6x6 long detour: a 6×6 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-7x7-waypoint-chain",
+    "slug": "number-paths-7x7-waypoint-chain",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 7x7 waypoint chain",
+    "summary": "7x7 waypoint chain: a 7×7 consecutive-number path with diagonal steps allowed (Hidato-style) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-7x7-alternating-corridors",
+    "slug": "number-paths-7x7-alternating-corridors",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 7x7 alternating corridors",
+    "summary": "7x7 alternating corridors: a 7×7 consecutive-number path with diagonal steps allowed (Hidato-style) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-7x7-sparse-givens",
+    "slug": "number-paths-7x7-sparse-givens",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 7x7 sparse givens",
+    "summary": "7x7 sparse givens: a 7×7 consecutive-number path with diagonal steps allowed (Hidato-style) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-8x8-extended-number-path",
+    "slug": "number-paths-8x8-extended-number-path",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: 8x8 extended number path",
+    "summary": "8x8 extended number path: a 8×8 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-number-paths-three-size-number-path-sampler",
+    "slug": "number-paths-three-size-number-path-sampler",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Number Path Puzzles: Three-size number-path sampler",
+    "summary": "Three-size number-path sampler: a 6×6 consecutive-number path (Numbrix-style, side-adjacent steps) and a completed checking grid.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "number path"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
     "assetIconId": null,
     "presentation": null,
     "googlePlayUrl": null

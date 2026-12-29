@@ -122,8 +122,8 @@ try {
   assert.ok(p03.activities.slice(1).every(activity => activity.status === 'implemented'), 'every new P03 slot is marked implemented only after its path check');
   // The T08/T10 dice and game-design batch moved twelve more briefs to implemented.
   // The Game Level Design hub (A10) then implemented eighteen more briefs; Creature Sprite Workshop and Bridge Route Blueprint moved to A05 and A09.
-  assert.equal(plan.implementedNewActivities, 596, 'the 384 prior implemented slots, the 38 P02 and W01 slots, the 38 T01 and T02 slots, the 76 A06, T03, T04 and W08 slots and the 60 Prompt 4 P01 sudoku, P05 kakuro, P06 futoshiki and P07 binary slots');
-  assert.equal(plan.remainingNewActivities, 552);
+  assert.equal(plan.implementedNewActivities, 650, 'the 384 prior implemented slots, the 38 P02 and W01 slots, the 38 T01 and T02 slots, the 76 A06, T03, T04 and W08 slots, the 60 Prompt 4 P01 sudoku, P05 kakuro, P06 futoshiki and P07 binary slots and the 54 Prompt 5 P08 bridges, P09 loop and P10 number-path slots');
+  assert.equal(plan.remainingNewActivities, 498);
 
   const p03Topic = getPublishedPrintableTopics().find(topic => topic.id === 'P03');
   assert.ok(p03Topic, 'the P03 topic is present in the published topic browser');

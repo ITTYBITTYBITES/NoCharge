@@ -13,6 +13,7 @@ import { dotsBoxesPrintables } from './dots-boxes-batch';
 import { ticTacToePrintables } from './tic-tac-toe-batch';
 import { leafExpansionPrintables } from './leaf-expansion-batch';
 import { logicLeafPrintables } from './logic-leaf-batch';
+import { prompt5LogicPrintables } from './prompt5-logic-batch';
 
 const PUBLISHED_ON = '2026-12-08';
 
@@ -31,6 +32,7 @@ export const printableEntries: readonly PrintableItem[] = [
   ...ticTacToePrintables,
   ...leafExpansionPrintables,
   ...logicLeafPrintables,
+  ...prompt5LogicPrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',
