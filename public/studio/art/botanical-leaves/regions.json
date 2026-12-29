@@ -1,14 +1,14 @@
 {
   "schema": 1,
   "slug": "botanical-leaves",
-  "rev": 1,
+  "rev": 2,
   "title": "Botanical Leaves",
   "subject": "botanical",
   "style": "botanical",
   "width": 2000,
   "height": 2000,
   "regionCount": 66,
-  "hasSeams": true,
+  "hasSeams": false,
   "webReady": true,
   "printOnly": false,
   "regions": [
@@ -109,7 +109,7 @@
     },
     {
       "id": 20,
-      "kind": "seam",
+      "kind": "panel",
       "areaPx": 3713
     },
     {
@@ -119,7 +119,7 @@
     },
     {
       "id": 22,
-      "kind": "seam",
+      "kind": "panel",
       "areaPx": 3434
     },
     {
@@ -129,7 +129,7 @@
     },
     {
       "id": 24,
-      "kind": "seam",
+      "kind": "panel",
       "areaPx": 3416
     },
     {
@@ -199,7 +199,7 @@
     },
     {
       "id": 38,
-      "kind": "seam",
+      "kind": "panel",
       "areaPx": 4647
     },
     {
@@ -234,7 +234,7 @@
     },
     {
       "id": 45,
-      "kind": "seam",
+      "kind": "panel",
       "areaPx": 4530
     },
     {

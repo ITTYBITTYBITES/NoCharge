@@ -668,6 +668,45 @@
 .printable-search-row input { flex: 1 1 15rem; min-width: 0; width: 100%; min-height: 44px; padding: .75rem; color: var(--ink); background: var(--surface-inset); border: 1px solid var(--border-medium); border-radius: var(--radius-sm); font: inherit; }
 .printable-search-controls > p { font-size: .85rem; }
 @media print { .printable-search-controls { display: none !important; } }
+/* Scope + collection quick-filter bar under the printables search input.
+   Screen-only: never printed, never inside the sheet itself. */
+.printable-filter-bar { display: grid; gap: .6rem; margin-block: 0 1rem; }
+.printable-scope-toggle { display: flex; flex-wrap: wrap; gap: .4rem; }
+.printable-filter-bar__chips { padding: 0; margin: 0; border: 0; }
+.printable-kit-scope { display: grid; gap: .5rem; margin-block: .5rem 1rem; }
+.printable-kit-scope ul { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .45rem; }
+.printable-suggestions { color: var(--muted); font-size: .9rem; }
+
+/* Printable header customization (Part 3). Screen-only controls; the
+   printed header band swaps CSS variables + an SVG background so the
+   sheet stays one page on Letter/A4 with or without a custom line.
+   All preset ink stays dark on the sheet's white ground in every
+   site theme (seasonal/dark never recolors --printable-* vars). */
+.printable-header-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin: 1rem auto 0; max-width: 760px; }
+.printable-custom-label { display: grid; gap: .3rem; font-weight: 700; font-size: .85rem; }
+.printable-custom-label input, .printable-custom-label select { min-height: 44px; padding: .6rem .7rem; border: 1px solid var(--border-medium); border-radius: var(--radius-sm); background: var(--surface-inset); color: var(--ink); font: inherit; }
+.printable-custom-label input { width: min(17rem, 70vw); }
+.printable-header-note { flex: 1 1 100%; margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.6; }
+
+.printable-sheet__header--customizable { position: relative; }
+.printable-sheet__custom-line { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: baseline; margin: 0; min-height: 1.25rem; color: var(--printable-ink); font-size: 11px; font-weight: 700; }
+.printable-sheet__custom-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.printable-sheet__custom-meta { color: var(--printable-muted); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+/* Presets swap the header band only: ink/line variables + SVG ground. */
+.printable-sheet[data-header-preset="classic-ink"] { --printable-ink: #202521; --printable-muted: #56615b; --printable-line: #aab1ab; }
+.printable-sheet[data-header-preset="graph-grid"] { --printable-ink: #1d2c3a; --printable-muted: #4a6076; --printable-line: #9db4cc; }
+.printable-sheet[data-header-preset="graph-grid"] .printable-sheet__header { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23d7e3ef' stroke-width='1'/%3E%3C/svg%3E"); border-radius: 4px; padding: 10px 12px 14px; }
+.printable-sheet[data-header-preset="botanical"] { --printable-ink: #243528; --printable-muted: #5b7260; --printable-line: #a9bfa9; }
+.printable-sheet[data-header-preset="botanical"] .printable-sheet__header { border-bottom-color: var(--printable-line); }
+.printable-sheet[data-header-preset="botanical"] .printable-sheet__header::before { content: ""; position: absolute; inset: auto 0 -1px 0; height: 6px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8'%3E%3Ccircle cx='4' cy='4' r='2' fill='%23708a6a'/%3E%3Ccircle cx='22' cy='5' r='1.6' fill='%23a9bfa9'/%3E%3C/svg%3E"); background-repeat: repeat-x; opacity: .8; }
+.printable-sheet[data-header-preset="notebook-rule"] { --printable-ink: #26304a; --printable-muted: #5a6a8a; --printable-line: #b3c0da; }
+.printable-sheet[data-header-preset="notebook-rule"] .printable-sheet__header { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='22'%3E%3Cpath d='M0 21.5h8' stroke='%23c9d4e8' stroke-width='1'/%3E%3C/svg%3E"); background-repeat: repeat-y; }
+.printable-sheet[data-header-preset="high-contrast-mono"] { --printable-ink: #000; --printable-muted: #1a1a1a; --printable-line: #000; }
+.printable-sheet[data-header-preset="high-contrast-mono"] .printable-sheet__header { border-bottom-width: 3px; }
+@media print { .printable-header-controls { display: none !important; } .printable-sheet__custom-line { break-inside: avoid; } }
+
+@media print { .printable-filter-bar, .printable-kit-scope, .printable-suggestions { display: none !important; } }
 
 .printable-clock-model { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1rem 0; color: #111; }
 .printable-clock-model svg { width: 150px; height: 150px; flex: 0 0 150px; }

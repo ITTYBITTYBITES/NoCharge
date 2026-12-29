@@ -784,12 +784,31 @@ function SheetContent({ entry, showAnswerKey, foundWords, onWordFoundChange }: {
   }
 }
 
+/** Header presets (Part 3): swap the fixed header band's CSS variables and
+ *  decorative SVG band. Contrast-safe on white paper in every theme
+ *  (screen sheet is always `#fff`; seasonal/dark themes never reach inside).
+ *  State is client-only — never written to the URL — so canonical /
+ *  prerendered URLs stay unchanged. */
+export const PRINTABLE_HEADER_PRESETS = [
+  { id: 'classic-ink', name: 'Classic Ink' },
+  { id: 'graph-grid', name: 'Graph / Grid' },
+  { id: 'botanical', name: 'Botanical' },
+  { id: 'notebook-rule', name: 'Notebook Rule' },
+  { id: 'high-contrast-mono', name: 'High-Contrast Mono' },
+] as const;
+export type PrintableHeaderPresetId = (typeof PRINTABLE_HEADER_PRESETS)[number]['id'];
+
 export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem }) {
   const [controlsReady, setControlsReady] = useState(false);
   useEffect(() => setControlsReady(true), []);
   const [paperSize, setPaperSize] = useState<PrintablePaperSize>('letter');
   const [showAnswerKey, setShowAnswerKey] = useState(false);
   const [foundWords, setFoundWords] = useState<ReadonlySet<string>>(() => new Set());
+  const [headerPreset, setHeaderPreset] = useState<PrintableHeaderPresetId>('classic-ink');
+  const [headerName, setHeaderName] = useState('');
+  const [headerMeta, setHeaderMeta] = useState('');
+  const headerNameClean = headerName.replace(/\s+/g, ' ').trim().slice(0, 32);
+  const headerMetaClean = headerMeta.replace(/\s+/g, ' ').trim().slice(0, 24);
   const topic = getPublishedPrintableTopics().find(candidate => candidate.entries.some(sheet => sheet.id === entry.id));
   const related = getRelatedManifestEntries(entry, 4);
   const { locale } = useT();
@@ -882,11 +901,53 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
         </p>
       </div>
 
-      <section className="printable-sheet" data-printable-sheet={entry.slug} data-paper-size={paperSize} aria-label={`${entry.title} printable page`}>
-        <header className="printable-sheet__header">
+      <div className="printable-header-controls" data-print-controls role="group" aria-label="Printable header customization">
+        <label className="printable-custom-label">
+          <span>Header style</span>
+          <select aria-label="Header style" value={headerPreset} onChange={(event) => setHeaderPreset(event.target.value as PrintableHeaderPresetId)}>
+            {PRINTABLE_HEADER_PRESETS.map((preset) => (
+              <option key={preset.id} value={preset.id}>{preset.name}</option>
+            ))}
+          </select>
+        </label>
+        <label className="printable-custom-label">
+          <span>Name / Teacher</span>
+          <input
+            type="text"
+            value={headerName}
+            maxLength={32}
+            autoComplete="off"
+            placeholder="e.g. Maya · Ms. Rivera"
+            aria-label="Name or teacher for the printed header"
+            onChange={(event) => setHeaderName(event.target.value.slice(0, 32))}
+          />
+        </label>
+        <label className="printable-custom-label">
+          <span>Room / Class / Date</span>
+          <input
+            type="text"
+            value={headerMeta}
+            maxLength={24}
+            autoComplete="off"
+            placeholder="e.g. Room 12 · 2026-09-03"
+            aria-label="Room, class, or date for the printed header"
+            onChange={(event) => setHeaderMeta(event.target.value.slice(0, 24))}
+          />
+        </label>
+        <p className="printable-header-note">Style and text appear only on the printed sheet. Leave blank to hide this line.</p>
+      </div>
+
+      <section className="printable-sheet" data-printable-sheet={entry.slug} data-paper-size={paperSize} data-header-preset={headerPreset} aria-label={`${entry.title} printable page`}>
+        <header className="printable-sheet__header printable-sheet__header--customizable">
           <p className="printable-sheet__eyebrow">NoCharge Printables <span aria-hidden="true">·</span> {entry.category}</p>
           <h2>{entry.title}</h2>
           <p className="printable-sheet__directions">{entry.instructions}</p>
+          {(headerNameClean || headerMetaClean) && (
+            <p className="printable-sheet__custom-line">
+              {headerNameClean && <span className="printable-sheet__custom-name">{headerNameClean}</span>}
+              {headerMetaClean && <span className="printable-sheet__custom-meta">{headerMetaClean}</span>}
+            </p>
+          )}
           <p className="printable-sheet__paper-label">{paperLabel(paperSize)} · Portrait</p>
         </header>
         <SheetContent entry={entry} showAnswerKey={showAnswerKey} foundWords={foundWords} onWordFoundChange={updateWordFound} />
