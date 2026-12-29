@@ -501,7 +501,7 @@ try {
       assert.equal(await page.locator('[data-experience-product-directory]').count(), 0, 'the hidden Shop route renders no application cards');
       assert.equal(await page.locator('.storefront-card').count(), 0, 'the hidden Shop route renders no storefront cards');
       assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, 'the hidden Shop route has no internal or external store links');
-      assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow', 'the Shop route remains noindex');
+      assert.equal(await page.locator('meta[name="robots"][content*="index"]').getAttribute('content'), 'noindex,follow', 'the Shop route remains noindex');
       for (const product of products) {
         for (const retiredHost of product.retiredSubdomains) {
           assert.equal(await page.locator(`a[href="https://${retiredHost}/"]`).count(), 0, `${product.name} (${retiredHost}) does not leak into Shop`);

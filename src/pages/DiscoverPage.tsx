@@ -26,6 +26,8 @@ export function DiscoverPage() {
   const tag = resolveFacet(params.get('tag'), facets.tags, 'tag');
   const featuredOnly = params.get('featured') === '1';
   const { t, tn } = useT();
+  // Rail cards use editorial-pick-card, not catalog-card: directory tests
+  // count .catalog-card page-wide on /discover/ and must measure the directory only.
   const featuredArticles = articleCatalogEntries.filter((article) => article.featured);
 
   const visibleEntries = useMemo(() => entries
@@ -57,7 +59,7 @@ export function DiscoverPage() {
           </SectionHeading>
           <div className="catalog-grid">
             {featuredArticles.map((article) => (
-              <article key={article.slug} className="catalog-card" data-article-slug={article.slug}>
+              <article key={article.slug} className="editorial-pick-card" data-article-slug={article.slug}>
                 {article.image && (
                   <Link to={article.path} aria-hidden="true" tabIndex={-1}>
                     <img src={article.image} alt="" loading="lazy" style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', display: 'block' }} />

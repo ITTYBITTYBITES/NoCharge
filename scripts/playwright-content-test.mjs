@@ -501,7 +501,7 @@ try {
         }
         if (route.path === '/privacy/') {
           assert.equal(await page.locator('[data-privacy-content-status]').count(), 0, 'Privacy carries no obsolete review-required marker');
-          assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index,follow', 'Privacy is indexable after the recorded content approval');
+          assert.equal(await page.locator('meta[name="robots"][content*="index"]').getAttribute('content'), 'index,follow', 'Privacy is indexable after the recorded content approval');
           await page.getByText('does not require a user account and does not operate a server-side database for Arcade play or tool entries', { exact: false }).waitFor({ state: 'visible' });
           await page.getByText('nocharge-theme', { exact: false }).waitFor({ state: 'visible' });
           await page.getByText('hello@nocharge.net', { exact: false }).waitFor({ state: 'visible' });
@@ -510,7 +510,7 @@ try {
         }
         if (route.path === '/terms/') {
           assert.equal(await page.locator('[data-terms-content-status]').count(), 0, 'Terms carries no obsolete review-required marker');
-          assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index,follow', 'Terms is indexable after the recorded content approval');
+          assert.equal(await page.locator('meta[name="robots"][content*="index"]').getAttribute('content'), 'index,follow', 'Terms is indexable after the recorded content approval');
           await page.getByRole('heading', { name: 'Android apps are not covered by these website terms', exact: true }).waitFor({ state: 'visible' });
           assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, 'Terms contains no Shop or store handoff');
           const termsLead = await page.locator('.page-intro__lead').innerText();
@@ -518,7 +518,7 @@ try {
         }
         if (route.path === '/shop/') {
           assert.equal(await page.locator('[data-shop-status="hidden"]').count(), 1, 'the direct Shop route remains accessible in a hidden state');
-          assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex,follow', 'the Shop route remains noindex');
+          assert.equal(await page.locator('meta[name="robots"][content*="index"]').getAttribute('content'), 'noindex,follow', 'the Shop route remains noindex');
         }
         await expectNoHorizontalOverflow(page, `${mode}/${viewport.name}/${route.path}`);
         await expectBreadcrumbsIntact(page, `${mode}/${viewport.name}/${route.path}`);

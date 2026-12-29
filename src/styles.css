@@ -974,12 +974,12 @@ svg { display: block; }
 .catalog-checkbox input { width: 17px; height: 17px; accent-color: var(--focus-color); }
 .catalog-results-count { margin: 10px 0 17px; color: var(--text-muted); font-size: 11px; }
 .catalog-grid { display: grid; align-items: start; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.catalog-card { display: flex; min-width: 0; flex-direction: column; padding: 22px; border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); transition: transform var(--ease), border-color var(--ease), background var(--ease); }
-.catalog-card:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--surface-hover); }
+.catalog-card, .editorial-pick-card { display: flex; min-width: 0; flex-direction: column; padding: 22px; border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); transition: transform var(--ease), border-color var(--ease), background var(--ease); }
+.catalog-card:hover, .editorial-pick-card:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--surface-hover); }
 .catalog-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; color: var(--text-muted); font-size: 10px; font-weight: 750; letter-spacing: .035em; }
-.catalog-card h3 { margin: 14px 0 0; font-size: 20px; line-height: 1.13; letter-spacing: -.045em; }
-.catalog-card h3 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--ease), color var(--ease); }
-.catalog-card h3 a:hover { color: var(--text-accent); text-decoration-color: currentColor; }
+.catalog-card h3, .editorial-pick-card h3 { margin: 14px 0 0; font-size: 20px; line-height: 1.13; letter-spacing: -.045em; }
+.catalog-card h3 a, .editorial-pick-card h3 a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color var(--ease), color var(--ease); }
+.catalog-card h3 a:hover, .editorial-pick-card h3 a:hover { color: var(--text-accent); text-decoration-color: currentColor; }
 .catalog-card__title-link { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .catalog-card__title-link > span:last-child { min-width: 0; }
 .catalog-card__icon { flex: 0 0 auto; }
@@ -991,7 +991,7 @@ svg { display: block; }
 .arcade-card-preview__line { fill: none; stroke: var(--border-soft); stroke-width: 1.5; }
 .arcade-card-preview__path { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
 .arcade-card-preview__sketch { fill: none; stroke: var(--text-accent); stroke-width: 3; stroke-linecap: round; }
-.catalog-card > p { margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
+.catalog-card > p, .editorial-pick-card > p { margin: 11px 0 0; color: var(--muted); font-size: 12px; line-height: 1.65; }
 .catalog-card__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; }
 .catalog-card__tags { display: flex; flex-wrap: wrap; gap: 5px; }
 .catalog-card__tags a, .detail-tags span { padding: 4px 8px; border: 1px solid var(--border-soft); border-radius: 99px; color: var(--text-secondary); font-size: 9px; line-height: 1.3; }
@@ -1634,13 +1634,13 @@ html[data-game-fullscreen="fallback"]:not(:has(.arcade-inline-banner-strip)) {
   .home-search-form__field input { font-size: 11px; }
   .home-search-form__field button { padding-inline: 11px; font-size: 11px; }
   .catalog-grid { grid-template-columns: 1fr; gap: 10px; }
-  .catalog-card { padding: 19px; }
+  .catalog-card, .editorial-pick-card { padding: 19px; }
   .catalog-card--compact { padding: 17px; }
   .catalog-card--compact h3 { font-size: 17px; }
   .catalog-filters, .catalog-filters--discover { grid-template-columns: 1fr 1fr; gap: 9px; padding: 13px; }
   .catalog-checkbox { grid-column: 1 / -1; min-height: 35px; }
   .catalog-count { min-height: 30px; }
-  .catalog-card h3 { font-size: 19px; }
+  .catalog-card h3, .editorial-pick-card h3 { font-size: 19px; }
   .explore-links { grid-template-columns: 1fr; }
   .explore-link { min-height: 82px; grid-template-columns: 40px minmax(0, 1fr) auto; padding: 12px; }
   .explore-link__glyph { width: 38px; height: 38px; }
