@@ -443,9 +443,20 @@ export function isPaperActivity(value: unknown): value is PaperActivity {
     case 'kakuro': return validKakuro(a);
     case 'futoshiki': return validFutoshiki(a);
     case 'binary': return validBinary(a);
-    case 'number-path': return matrix(a.grid) && [3, 4].includes(a.grid.length) && a.grid.every(row => row.length === (a.grid as string[][]).length && row.every(c => c === '' || integer(Number(c), 1, (a.grid as string[][]).length ** 2)));
-    case 'bridges': return integer(a.size, 3, 9) && Array.isArray(a.islands) && a.islands.length >= 4 && a.islands.length <= 9 && a.islands.every((i: { x?: unknown; y?: unknown; degree?: unknown }) => i && integer(i.x, 0, Number(a.size) - 1) && integer(i.y, 0, Number(a.size) - 1) && integer(i.degree, 1, 8)) && new Set(a.islands.map((i: {x: number; y: number}) => `${i.x},${i.y}`)).size === a.islands.length;
-    case 'loop': return Array.isArray(a.clues) && a.clues.length === 3 && a.clues.every(row => Array.isArray(row) && row.length === 3 && row.every(n => n === null || integer(n, 0, 3)));
+    case 'number-path': {
+      // Prompt 5: 3x3..8x8 number paths; '#' cells are blocked and carry no number.
+      if (!matrix(a.grid)) return false;
+      const grid = a.grid as string[][];
+      const n = grid.length;
+      if (n < 3 || n > 8 || grid.some(row => row.length !== n)) return false;
+      const blocked = grid.flat().filter(cell => cell === '#').length;
+      const cells = n * n - blocked;
+      if (cells < 9) return false;
+      const givens = grid.flat().filter(cell => cell !== '' && cell !== '#');
+      return givens.every(cell => integer(Number(cell), 1, cells)) && new Set(givens).size === givens.length;
+    }
+    case 'bridges': return integer(a.size, 3, 12) && Array.isArray(a.islands) && a.islands.length >= 4 && a.islands.length <= 24 && a.islands.every((i: { x?: unknown; y?: unknown; degree?: unknown }) => i && integer(i.x, 0, Number(a.size) - 1) && integer(i.y, 0, Number(a.size) - 1) && integer(i.degree, 1, 8)) && new Set(a.islands.map((i: {x: number; y: number}) => `${i.x},${i.y}`)).size === a.islands.length;
+    case 'loop': return Array.isArray(a.clues) && a.clues.length >= 3 && a.clues.length <= 8 && a.clues.every(row => Array.isArray(row) && row.length === (a.clues as unknown[][]).length && row.every(n => n === null || integer(n, 0, 3)));
     case 'crossword': return matrix(a.grid) && Array.isArray(a.clues) && a.clues.length >= 3 && a.clues.every((c: Record<string, unknown>) => c && integer(c.number, 1, 30) && (c.direction === 'Across' || c.direction === 'Down') && text(c.text) && text(c.answer) && integer(c.row, 0, (a.grid as string[][]).length - 1) && integer(c.column, 0, (a.grid as string[][])[0].length - 1));
     case 'workspace': return ['square', 'coordinate', 'dots', 'ruled', 'cornell', 'handwriting'].includes(String(a.style)) && text(a.caption) && (a.sample === undefined || text(a.sample));
     case 'panels': return [1, 2, 3].includes(Number(a.columns)) && Array.isArray(a.captions) && a.captions.length >= 3 && a.captions.length <= 6 && a.captions.every(text);

@@ -191,8 +191,17 @@ export function PrintableActivityLayout({ activity: a, solution = false }: { act
       })}<line x1={15 + Math.log2(n) * 175} y1={25 + n * 23} x2="595" y2={25 + n * 23} stroke="#444" /><text x={15 + Math.log2(n) * 175} y={17 + n * 23} fontSize="12">Winner:</text>
     </svg>;
   }
-  if (a.type === 'bridges') return <svg className="paper-diagram paper-diagram--compact" viewBox="0 0 400 340" role="img" aria-label="Bridges puzzle: numbered islands; draw horizontal or vertical bridges between visible neighboring islands">{a.islands.map((island, i) => <g key={i}><circle cx={35 + island.x * 300 / (a.size - 1)} cy={25 + island.y * 280 / (a.size - 1)} r="15" fill="white" stroke="#222" strokeWidth="2" /><text textAnchor="middle" x={35 + island.x * 300 / (a.size - 1)} y={31 + island.y * 280 / (a.size - 1)} fontSize="18">{island.degree}</text></g>)}</svg>;
-  if (a.type === 'loop') return <svg className="paper-diagram paper-diagram--compact" viewBox="0 0 320 320" role="img" aria-label="Loop puzzle: draw a single loop along edges between dots, matching each numbered cell's edge count">{Array.from({ length: 4 }, (_, r) => Array.from({ length: 4 }, (_, c) => <circle key={`${r}-${c}`} cx={25 + c * 90} cy={25 + r * 90} r="3" />))}{a.clues.flatMap((row, r) => row.map((v, c) => v === null ? null : <text key={`${r}-${c}`} x={70 + c * 90} y={77 + r * 90} textAnchor="middle" fontSize="22">{v}</text>))}</svg>;
+  if (a.type === 'bridges') {
+    const stepX = 300 / (a.size - 1), stepY = 280 / (a.size - 1);
+    const radius = Math.max(9, Math.min(15, Math.min(stepX, stepY) * 0.36));
+    return <svg className="paper-diagram paper-diagram--compact" viewBox="0 0 400 340" role="img" aria-label="Bridges puzzle: numbered islands; draw horizontal or vertical bridges between visible neighboring islands">{a.islands.map((island, i) => <g key={i}><circle cx={35 + island.x * stepX} cy={25 + island.y * stepY} r={radius} fill="white" stroke="#222" strokeWidth="2" /><text textAnchor="middle" x={35 + island.x * stepX} y={31 + island.y * stepY} fontSize="18">{island.degree}</text></g>)}</svg>;
+  }
+  if (a.type === 'loop') {
+    const rows = a.clues.length, cols = a.clues[0]?.length ?? rows;
+    const cell = Math.min(90, 270 / Math.max(rows, cols));
+    const font = Math.max(11, Math.min(22, cell * 0.52));
+    return <svg className="paper-diagram paper-diagram--compact" viewBox={`0 0 ${50 + cell * cols} ${50 + cell * rows}`} role="img" aria-label="Loop puzzle: draw a single loop along edges between dots, matching each numbered cell's edge count">{Array.from({ length: rows + 1 }, (_, r) => Array.from({ length: cols + 1 }, (_, c) => <circle key={`${r}-${c}`} cx={25 + c * cell} cy={25 + r * cell} r="3" />))}{a.clues.flatMap((row, r) => row.map((v, c) => v === null ? null : <text key={`${r}-${c}`} x={25 + cell * (c + 0.5)} y={25 + cell * (r + 0.5) + font * 0.36} textAnchor="middle" fontSize={font}>{v}</text>))}</svg>;
+  }
   if (a.type === 'kakuro') return <KakuroGrid activity={a} solution={solution} />;
   if (a.type === 'futoshiki') return <FutoshikiGrid activity={a} solution={solution} />;
   if (a.type === 'binary') return <BinaryGrid activity={a} solution={solution} />;

@@ -165,6 +165,38 @@ export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
       'futoshiki-6x6-row-exclusions',
     ],
   },
+  {
+    id: 'bridges-and-loops',
+    title: 'Bridges & Loops Kit',
+    summary: 'Numbered-island bridges from a double-bridge starter to a twelve-island network, and single-loop puzzles from adjacent threes to an 8x8 extended ring. The companion guide explains forced bridges, crossings, and loop clues.',
+    guideSlug: 'bridges-and-loops-paper-guide',
+    sheetSlugs: [
+      'bridges-puzzles-double-bridge-starter',
+      'bridges-puzzles-six-island-connected-network',
+      'bridges-puzzles-ten-island-no-crossing-focus',
+      'bridges-puzzles-twelve-island-mixed-bridges',
+      'loop-puzzles-4x4-adjacent-threes',
+      'loop-puzzles-5x5-alternating-clues',
+      'loop-puzzles-6x6-mixed-deductions',
+      'loop-puzzles-8x8-extended-loop',
+    ],
+  },
+  {
+    id: 'number-path',
+    title: 'Number Path Kit',
+    summary: 'Consecutive-number paths from a 3x3 starter to an 8x8 extended path: side-adjacent Numbrix-style sheets, diagonal Hidato-style sheets, blocked-cell routes and a sparse-givens challenge. The companion guide explains anchors, step rules and dead ends.',
+    guideSlug: 'number-path-paper-guide',
+    sheetSlugs: [
+      'number-paths-3x3-consecutive-path-starter',
+      'number-paths-4x4-edge-to-center-path',
+      'number-paths-5x5-perimeter-led-path',
+      'number-paths-5x5-few-givens',
+      'number-paths-6x6-ascending-path',
+      'number-paths-6x6-blocked-corners',
+      'number-paths-7x7-waypoint-chain',
+      'number-paths-8x8-extended-number-path',
+    ],
+  },
 ];
 
 /** The kits directory is a screen-only subpage; the hub links to it with a live count. */

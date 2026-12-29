@@ -50,6 +50,7 @@ export default defineConfig(({ mode }) => {
             // raising the warning limit. Engines retain their dynamic imports.
             if (/\/src\/content\/teacher-printables\.ts$/.test(id)) return 'catalog-teacher';
             if (/\/src\/content\/(printables|printable-expansion|empty-category-printables|logic-printables)\.(ts|json)$/.test(id)) return 'catalog-printables';
+            if (/\/src\/content\/prompt5-logic-batch\.(ts|json)$/.test(id)) return 'catalog-prompt5';
             if (/\/src\/content\/(arcade-batch|arcade-batch-one|arcade-phase4c|arcade-spatial)\.ts$/.test(id)) return 'catalog-arcade';
             if (/\/src\/content\/(toolEntries|new-tools|phase3b-tools)\.ts$/.test(id)) return 'catalog-tools';
           },

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchDate": "2026-12-09",
-  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog",
+  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog-prompt5-pending-review-sweep-p08-p09-p10-implemented",
   "targetLeafCategories": 60,
   "targetActivitiesPerLeaf": 20,
   "targetActivities": 1210,
@@ -2187,7 +2187,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-04",
@@ -2199,7 +2199,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-05",
@@ -2211,7 +2211,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-06",
@@ -2223,7 +2223,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-07",
@@ -2235,7 +2235,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-08",
@@ -2247,7 +2247,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-09",
@@ -2259,7 +2259,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-10",
@@ -2271,7 +2271,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-11",
@@ -2283,7 +2283,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-12",
@@ -2295,7 +2295,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-13",
@@ -2307,7 +2307,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-14",
@@ -2319,7 +2319,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-15",
@@ -2331,7 +2331,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-16",
@@ -2343,7 +2343,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-17",
@@ -2355,7 +2355,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-18",
@@ -2367,7 +2367,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-19",
@@ -2379,7 +2379,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P08-20",
@@ -2391,7 +2391,7 @@
           "format": "island network",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -2453,7 +2453,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-04",
@@ -2465,7 +2465,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-05",
@@ -2477,7 +2477,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-06",
@@ -2489,7 +2489,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-07",
@@ -2501,7 +2501,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-08",
@@ -2513,7 +2513,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-09",
@@ -2525,7 +2525,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-10",
@@ -2537,7 +2537,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-11",
@@ -2549,7 +2549,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-12",
@@ -2561,7 +2561,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-13",
@@ -2573,7 +2573,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-14",
@@ -2585,7 +2585,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-15",
@@ -2597,7 +2597,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-16",
@@ -2609,7 +2609,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-17",
@@ -2621,7 +2621,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-18",
@@ -2633,7 +2633,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-19",
@@ -2645,7 +2645,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P09-20",
@@ -2657,7 +2657,7 @@
           "format": "edge loop grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -2719,7 +2719,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-04",
@@ -2731,7 +2731,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-05",
@@ -2743,7 +2743,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-06",
@@ -2755,7 +2755,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-07",
@@ -2767,7 +2767,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-08",
@@ -2779,7 +2779,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-09",
@@ -2791,7 +2791,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-10",
@@ -2803,7 +2803,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-11",
@@ -2815,7 +2815,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-12",
@@ -2827,7 +2827,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-13",
@@ -2839,7 +2839,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-14",
@@ -2851,7 +2851,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-15",
@@ -2863,7 +2863,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-16",
@@ -2875,7 +2875,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-17",
@@ -2887,7 +2887,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-18",
@@ -2899,7 +2899,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-19",
@@ -2911,7 +2911,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "P10-20",
@@ -2923,7 +2923,7 @@
           "format": "numbered path grid",
           "answerPolicy": "unique-solution",
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -4030,7 +4030,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-02",
@@ -4042,7 +4042,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-03",
@@ -4054,7 +4054,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-04",
@@ -4066,7 +4066,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-05",
@@ -4078,7 +4078,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-06",
@@ -4090,7 +4090,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-07",
@@ -4102,7 +4102,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-08",
@@ -4114,7 +4114,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-09",
@@ -4126,7 +4126,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W05-10",
@@ -5366,7 +5366,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W10-02",
@@ -5378,7 +5378,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W10-03",
@@ -5390,7 +5390,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W10-04",
@@ -5402,7 +5402,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W10-05",
@@ -5414,7 +5414,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "W10-06",
@@ -9374,7 +9374,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "O05-02",
@@ -9386,7 +9386,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "O05-03",
@@ -9398,7 +9398,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "O05-04",
@@ -12046,7 +12046,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "A05-02",
@@ -12058,7 +12058,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "A05-03",
@@ -13118,7 +13118,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "A09-02",
@@ -13130,7 +13130,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "A09-03",
@@ -14726,7 +14726,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-02",
@@ -14738,7 +14738,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-03",
@@ -14750,7 +14750,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-04",
@@ -14762,7 +14762,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-05",
@@ -14774,7 +14774,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-06",
@@ -14786,7 +14786,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-07",
@@ -14798,7 +14798,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-08",
@@ -14810,7 +14810,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-09",
@@ -14822,7 +14822,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "existing-live-review-pending"
+          "status": "existing-live-reviewed"
         },
         {
           "id": "T05-10",
@@ -16928,6 +16928,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 596,
-  "remainingNewActivities": 552
+  "implementedNewActivities": 650,
+  "remainingNewActivities": 498
 }

@@ -34,7 +34,7 @@
 - [Fleet Grid Games on paper: board sizes, fleets and shot tracking](https://nocharge.net/guides/fleet-grid-games-guide/): Board sizes, fair fleets, shot-tracker habits, variants and teaching a new player.
 - [Sudoku and binary puzzles on paper: grid sizes, regions and checking](https://nocharge.net/guides/sudoku-and-binary-kit-guide/): Choose a sudoku size, solve by elimination, read irregular regions and apply the three binary rules.
 - [Kakuro and futoshiki on paper: sums, signs and checking a grid](https://nocharge.net/guides/kakuro-and-futoshiki-kit-guide/): Read kakuro cross-sums, follow futoshiki inequality signs and check a finished grid.
-- [Printable kits](https://nocharge.net/printables/kits/): Curated sets of printable sheets, each with a companion guide, from Game Night and Winter to Sketchbook Warm-Up, Fleet Night, Sudoku & Binary and Kakuro & Futoshiki.
+- [Printable kits](https://nocharge.net/printables/kits/): Curated sets of printable sheets, each with a companion guide, from Game Night and Winter to Sketchbook Warm-Up, Fleet Night, Sudoku & Binary, Kakuro & Futoshiki, Bridges & Loops and Number Path.
 - [How to Plan a Game Level on Paper Before Opening Your Engine](https://nocharge.net/guides/how-to-plan-a-game-level-on-paper/): Paper-first workflow from the one-page design document through top-down, isometric, and measured movement planning.
 - [Pacing a Level with a Beat Chart and Tension Curve](https://nocharge.net/guides/pacing-a-level-with-a-beat-chart/): Splitting a level into beats, drawing a tension curve, and using loops and sightlines.
 - [Designing Fair Combat Arenas, Stealth Patrols, and Puzzles](https://nocharge.net/guides/designing-fair-combat-arenas-stealth-and-puzzles/): Readable arenas, patrol loops, lock-and-key chains, puzzle dependencies, and reward placement.
@@ -54,6 +54,8 @@
 - [A practical guide to checking interface contrast](https://nocharge.net/guides/a-practical-guide-to-interface-contrast/): A repeatable workflow for checking text contrast in real components, themes, states, and layered backgrounds, with clear limits on what a ratio can prove.
 - [A local-first workflow for browser tools](https://nocharge.net/guides/a-local-first-workflow-for-browser-tools/): Choose browser utilities with clear data boundaries, limit what you enter, inspect the output, and finish with an intentional cleanup step.
 - [A practical game-night kit](https://nocharge.net/guides/game-night-kit/): Set up a low-pressure shared activity with clear roles, optional scoring, and accessible ways to participate.
+- [Bridges and loops on paper: islands, crossings and single rings](https://nocharge.net/guides/bridges-and-loops-paper-guide/): Join numbered islands without crossings, then draw one closed loop that obeys every cell clue; forced bridges, crossing pairs and loop-corner patterns.
+- [Number paths on paper: consecutive steps, anchors and dead ends](https://nocharge.net/guides/number-path-paper-guide/): Place every number exactly once so consecutive values touch; anchors, side versus corner steps, blocked cells and checking the finished path.
 
 ## Optional Full Context
 

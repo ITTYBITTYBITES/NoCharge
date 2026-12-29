@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 596 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 650 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -1592,7 +1592,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-03 — Bridges Puzzles: Double-bridge starter
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-double-bridge-starter/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Double-bridge starter
@@ -1602,7 +1602,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-04 — Bridges Puzzles: Corner island deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-corner-island-deductions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Corner island deductions
@@ -1612,7 +1612,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-05 — Bridges Puzzles: Edge island deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-edge-island-deductions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Edge island deductions
@@ -1622,7 +1622,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-06 — Bridges Puzzles: Six-island connected network
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-six-island-connected-network/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Six-island connected network
@@ -1632,7 +1632,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-07 — Bridges Puzzles: Eight-island sparse network
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-eight-island-sparse-network/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Eight-island sparse network
@@ -1642,7 +1642,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-08 — Bridges Puzzles: Eight-island dense network
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-eight-island-dense-network/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Eight-island dense network
@@ -1652,7 +1652,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-09 — Bridges Puzzles: Ten-island no-crossing focus
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-ten-island-no-crossing-focus/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Ten-island no-crossing focus
@@ -1662,7 +1662,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-10 — Bridges Puzzles: Ten-island connectivity focus
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-ten-island-connectivity-focus/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Ten-island connectivity focus
@@ -1672,7 +1672,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-11 — Bridges Puzzles: Twelve-island degree-one focus
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-twelve-island-degree-one-focus/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Twelve-island degree-one focus
@@ -1682,7 +1682,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-12 — Bridges Puzzles: Twelve-island high-degree focus
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-twelve-island-high-degree-focus/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Twelve-island high-degree focus
@@ -1692,7 +1692,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-13 — Bridges Puzzles: Twelve-island mixed bridges
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-twelve-island-mixed-bridges/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Twelve-island mixed bridges
@@ -1702,7 +1702,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-14 — Bridges Puzzles: Fourteen-island edge network
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-fourteen-island-edge-network/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Fourteen-island edge network
@@ -1712,7 +1712,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-15 — Bridges Puzzles: Fourteen-island central hub
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-fourteen-island-central-hub/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Fourteen-island central hub
@@ -1722,7 +1722,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-16 — Bridges Puzzles: Sixteen-island separated clusters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-sixteen-island-separated-clusters/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Sixteen-island separated clusters
@@ -1732,7 +1732,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-17 — Bridges Puzzles: Sixteen-island narrow connectors
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-sixteen-island-narrow-connectors/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Sixteen-island narrow connectors
@@ -1742,7 +1742,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-18 — Bridges Puzzles: Eighteen-island mixed deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-eighteen-island-mixed-deductions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Eighteen-island mixed deductions
@@ -1752,7 +1752,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-19 — Bridges Puzzles: Twenty-island challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-twenty-island-challenge/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Twenty-island challenge
@@ -1762,7 +1762,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 #### P08-20 — Bridges Puzzles: Three-network bridge sampler
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/bridges-puzzles-three-network-bridge-sampler/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Three-network bridge sampler
@@ -1798,7 +1798,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-03 — Loop Puzzles: 3x3 corner closure
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-3x3-corner-closure/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 3x3 corner closure
@@ -1808,7 +1808,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-04 — Loop Puzzles: 4x4 adjacent threes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-4x4-adjacent-threes/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 adjacent threes
@@ -1818,7 +1818,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-05 — Loop Puzzles: 4x4 zero border
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-4x4-zero-border/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 zero border
@@ -1828,7 +1828,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-06 — Loop Puzzles: 4x4 edge deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-4x4-edge-deductions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 edge deductions
@@ -1838,7 +1838,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-07 — Loop Puzzles: 4x4 loop continuity
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-4x4-loop-continuity/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 4x4 loop continuity
@@ -1848,7 +1848,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-08 — Loop Puzzles: 5x5 alternating clues
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-5x5-alternating-clues/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 alternating clues
@@ -1858,7 +1858,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-09 — Loop Puzzles: 5x5 central empty area
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-5x5-central-empty-area/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 central empty area
@@ -1868,7 +1868,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-10 — Loop Puzzles: 5x5 border-led route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-5x5-border-led-route/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 border-led route
@@ -1878,7 +1878,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-11 — Loop Puzzles: 5x5 no-premature-loop reasoning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-5x5-no-premature-loop-reasoning/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 5x5 no-premature-loop reasoning
@@ -1888,7 +1888,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-12 — Loop Puzzles: 6x6 separated clue groups
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-6x6-separated-clue-groups/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 separated clue groups
@@ -1898,7 +1898,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-13 — Loop Puzzles: 6x6 long boundary route
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-6x6-long-boundary-route/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 long boundary route
@@ -1908,7 +1908,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-14 — Loop Puzzles: 6x6 compact loop
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-6x6-compact-loop/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 compact loop
@@ -1918,7 +1918,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-15 — Loop Puzzles: 6x6 mixed deductions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-6x6-mixed-deductions/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 6x6 mixed deductions
@@ -1928,7 +1928,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-16 — Loop Puzzles: 7x7 sparse clues
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-7x7-sparse-clues/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 7x7 sparse clues
@@ -1938,7 +1938,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-17 — Loop Puzzles: 7x7 dense clues
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-7x7-dense-clues/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 7x7 dense clues
@@ -1948,7 +1948,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-18 — Loop Puzzles: 7x7 asymmetric layout
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-7x7-asymmetric-layout/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 7x7 asymmetric layout
@@ -1958,7 +1958,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-19 — Loop Puzzles: 8x8 extended loop
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-8x8-extended-loop/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** 8x8 extended loop
@@ -1968,7 +1968,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 #### P09-20 — Loop Puzzles: Three-grid loop sampler
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/loop-puzzles-three-grid-loop-sampler/`.
 - **Audience:** puzzle-solvers, adult-learners.
 - **Task:** Three-grid loop sampler
@@ -2004,7 +2004,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-03 — Number Path Puzzles: 4x4 edge-to-center path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-4x4-edge-to-center-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 4x4 edge-to-center path
@@ -2014,7 +2014,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-04 — Number Path Puzzles: 4x4 missing middle numbers
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-4x4-missing-middle-numbers/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 4x4 missing middle numbers
@@ -2024,7 +2024,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-05 — Number Path Puzzles: 4x4 blocked-cell path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-4x4-blocked-cell-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 4x4 blocked-cell path
@@ -2034,7 +2034,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-06 — Number Path Puzzles: 5x5 perimeter-led path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-5x5-perimeter-led-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 5x5 perimeter-led path
@@ -2044,7 +2044,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-07 — Number Path Puzzles: 5x5 interior-led path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-5x5-interior-led-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 5x5 interior-led path
@@ -2054,7 +2054,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-08 — Number Path Puzzles: 5x5 narrow passage
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-5x5-narrow-passage/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 5x5 narrow passage
@@ -2064,7 +2064,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-09 — Number Path Puzzles: 5x5 multiple waypoint path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-5x5-multiple-waypoint-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 5x5 multiple waypoint path
@@ -2074,7 +2074,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-10 — Number Path Puzzles: 5x5 few givens
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-5x5-few-givens/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 5x5 few givens
@@ -2084,7 +2084,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-11 — Number Path Puzzles: 6x6 ascending path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-6x6-ascending-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 6x6 ascending path
@@ -2094,7 +2094,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-12 — Number Path Puzzles: 6x6 descending path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-6x6-descending-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 6x6 descending path
@@ -2104,7 +2104,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-13 — Number Path Puzzles: 6x6 blocked corners
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-6x6-blocked-corners/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 6x6 blocked corners
@@ -2114,7 +2114,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-14 — Number Path Puzzles: 6x6 central obstacle
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-6x6-central-obstacle/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 6x6 central obstacle
@@ -2124,7 +2124,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-15 — Number Path Puzzles: 6x6 long detour
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-6x6-long-detour/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 6x6 long detour
@@ -2134,7 +2134,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-16 — Number Path Puzzles: 7x7 waypoint chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-7x7-waypoint-chain/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 7x7 waypoint chain
@@ -2144,7 +2144,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-17 — Number Path Puzzles: 7x7 alternating corridors
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-7x7-alternating-corridors/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 7x7 alternating corridors
@@ -2154,7 +2154,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-18 — Number Path Puzzles: 7x7 sparse givens
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-7x7-sparse-givens/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 7x7 sparse givens
@@ -2164,7 +2164,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-19 — Number Path Puzzles: 8x8 extended number path
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-8x8-extended-number-path/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** 8x8 extended number path
@@ -2174,7 +2174,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 #### P10-20 — Number Path Puzzles: Three-size number-path sampler
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/number-paths-three-size-number-path-sampler/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Three-size number-path sampler
@@ -3017,7 +3017,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-01 — Garden Path Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/garden-path-cipher/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Garden Path Cipher activity; do not regenerate or rename it.
@@ -3027,7 +3027,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-02 — Library Shelf Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/library-shelf-cipher/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Library Shelf Cipher activity; do not regenerate or rename it.
@@ -3037,7 +3037,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-03 — Rainy Window Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/rainy-window-cipher/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Rainy Window Cipher activity; do not regenerate or rename it.
@@ -3047,7 +3047,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-04 — Night Sky Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/night-sky-cipher/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Night Sky Cipher activity; do not regenerate or rename it.
@@ -3057,7 +3057,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-05 — River Walk Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/river-walk-cipher/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing River Walk Cipher activity; do not regenerate or rename it.
@@ -3067,7 +3067,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-06 — Workshop Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/workshop-cipher/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Workshop Cipher activity; do not regenerate or rename it.
@@ -3077,7 +3077,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-07 — Mountain Trail Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/mountain-trail-cipher/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Mountain Trail Cipher activity; do not regenerate or rename it.
@@ -3087,7 +3087,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-08 — Friendly Table Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/friendly-table-cipher/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Friendly Table Cipher activity; do not regenerate or rename it.
@@ -3097,7 +3097,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-09 — Small Clues Caesar Cipher
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/caesar-cipher-cryptogram/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Review and retain the existing Small Clues Caesar Cipher activity; do not regenerate or rename it.
@@ -4047,7 +4047,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-01 — Character Reading Notes
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/character-reading-notes/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Review and retain the existing Character Reading Notes activity; do not regenerate or rename it.
@@ -4057,7 +4057,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-02 — Reading Setting Map
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/reading-setting-map/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Review and retain the existing Reading Setting Map activity; do not regenerate or rename it.
@@ -4067,7 +4067,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-03 — Nonfiction Evidence Log
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/nonfiction-evidence-log/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Review and retain the existing Nonfiction Evidence Log activity; do not regenerate or rename it.
@@ -4077,7 +4077,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-04 — Paired Reading Conversation
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/paired-reading-conversation/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Review and retain the existing Paired Reading Conversation activity; do not regenerate or rename it.
@@ -4087,7 +4087,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-05 — Compare Two Texts
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/compare-two-texts/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Review and retain the existing Compare Two Texts activity; do not regenerate or rename it.
@@ -7143,7 +7143,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-01 — Weekly Library Plan
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/weekly-library-plan/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Review and retain the existing Weekly Library Plan activity; do not regenerate or rename it.
@@ -7153,7 +7153,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-02 — Reading Habit Reflection
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/reading-habit-reflection/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Review and retain the existing Reading Habit Reflection activity; do not regenerate or rename it.
@@ -7163,7 +7163,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-03 — Weekly Reading Log
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/weekly-reading-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Review and retain the existing Weekly Reading Log activity; do not regenerate or rename it.
@@ -9206,7 +9206,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (not routed). Audien
 
 #### A05-01 — Mirror Tile Studio
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/mirror-tile-studio/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Review and retain the existing Mirror Tile Studio activity; do not regenerate or rename it.
@@ -9216,7 +9216,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (not routed). Audien
 
 #### A05-02 — Repeating Border Lab
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/repeating-border-lab/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Review and retain the existing Repeating Border Lab activity; do not regenerate or rename it.
@@ -10030,7 +10030,7 @@ Proposed hub: `/printables/topics/map-design/` (not routed). Audiences: makers, 
 
 #### A09-01 — Tiny Town Street Plan
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/tiny-town-street-plan/`.
 - **Audience:** makers, families, students.
 - **Task:** Review and retain the existing Tiny Town Street Plan activity; do not regenerate or rename it.
@@ -10040,7 +10040,7 @@ Proposed hub: `/printables/topics/map-design/` (not routed). Audiences: makers, 
 
 #### A09-02 — Treasure Island Grid
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/treasure-island-grid/`.
 - **Audience:** makers, families, students.
 - **Task:** Review and retain the existing Treasure Island Grid activity; do not regenerate or rename it.
@@ -11269,7 +11269,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-01 — Cooperative Goal Scorecard
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/cooperative-goal-scorecard/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Cooperative Goal Scorecard activity; do not regenerate or rename it.
@@ -11279,7 +11279,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-02 — Trick Taking Round Ledger
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/trick-taking-round-ledger/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Trick Taking Round Ledger activity; do not regenerate or rename it.
@@ -11289,7 +11289,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-03 — Word Game Score Ledger
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/word-game-score-ledger/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Word Game Score Ledger activity; do not regenerate or rename it.
@@ -11299,7 +11299,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-04 — Dice Race Round Tracker
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/dice-race-round-tracker/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Dice Race Round Tracker activity; do not regenerate or rename it.
@@ -11309,7 +11309,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-05 — Team Rotation Match Log
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/team-rotation-match-log/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Team Rotation Match Log activity; do not regenerate or rename it.
@@ -11319,7 +11319,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-06 — Best of Five Match Sheet
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/best-of-five-match-sheet/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Best of Five Match Sheet activity; do not regenerate or rename it.
@@ -11329,7 +11329,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-07 — Puzzle Relay Handoff Log
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/puzzle-relay-handoff-log/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Puzzle Relay Handoff Log activity; do not regenerate or rename it.
@@ -11339,7 +11339,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-08 — Game Night Tie Break Record
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/game-night-tie-break-record/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Game Night Tie Break Record activity; do not regenerate or rename it.
@@ -11349,7 +11349,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-09 — Game Night Multiplayer Scorecard
 
-- **Action / status:** retain-and-review; existing-live-review-pending.
+- **Action / status:** retain-and-review; existing-live-reviewed.
 - **Canonical path:** `/printables/game-night-scorecard/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Review and retain the existing Game Night Multiplayer Scorecard activity; do not regenerate or rename it.
