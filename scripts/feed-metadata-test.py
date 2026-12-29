@@ -30,10 +30,12 @@ assert all(canonical(item['url']) and canonical(item['image']) and item['title']
 assert all((root / urlparse(item['url']).path.lstrip('/') / 'index.html').exists() for item in items)
 
 class Head(HTMLParser):
-    def __init__(self): super().__init__(); self.meta = {}; self.links = []; self.jsonld = []; self.capture = False
+    def __init__(self): super().__init__(); self.meta = {}; self.robots = []; self.links = []; self.jsonld = []; self.capture = False
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == 'meta': self.meta[a.get('property', a.get('name'))] = a.get('content')
+        if tag == 'meta':
+            self.meta[a.get('property', a.get('name'))] = a.get('content')
+            if a.get('name') == 'robots': self.robots.append(a.get('content') or '')
         if tag == 'link': self.links.append(a)
         if tag == 'script' and a.get('type') == 'application/ld+json': self.capture = True
     def handle_endtag(self, tag):
@@ -47,7 +49,11 @@ for pattern in ['arcade/*/index.html', 'experiences/*/index.html', 'tools/*/inde
 titles = set()
 for path in paths:
     h = Head(); h.feed(path.read_text())
-    if h.meta.get('robots', '').startswith('noindex'): continue
+    # Multiple robots metas may coexist (an indexing directive plus preview
+    # hints such as max-image-preview:large). Collecting them matters: a dict
+    # keyed by name collapses duplicates last-wins, which silently disabled
+    # this noindex skip for alias documents. Skip when ANY directive noindexes.
+    if any('noindex' in directive for directive in h.robots): continue
     for key in ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card']:
         assert h.meta.get(key), (path, key)
     assert h.meta['og:title'] not in titles, (path, h.meta['og:title'])

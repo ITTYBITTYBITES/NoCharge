@@ -429,10 +429,12 @@ export const articlePrerenderPages: PrerenderPage[] = articlesCatalog.map((artic
   const canonical = new URL(article.path, SITE_URL).toString();
   const webpageId = `${canonical}#webpage`;
   const articleId = `${canonical}#article`;
+  const image = article.image ? new URL(article.image, SITE_URL).toString() : undefined;
   return {
     path: article.path,
     title: article.title,
-    seo: pageSEO(article.path, article.seoTitle, article.description, true, {
+    seo: {
+      ...pageSEO(article.path, article.seoTitle, article.description, true, {
       '@context': 'https://schema.org',
       '@graph': [
         {
@@ -459,9 +461,12 @@ export const articlePrerenderPages: PrerenderPage[] = articlesCatalog.map((artic
           isPartOf: { '@id': SITE_WEBSITE_ID },
           author: organizationReference(),
           publisher: organizationReference(),
+          ...(image ? { image } : {}),
         },
       ],
-    }),
+      }),
+      ...(image ? { ogImage: image, ogImageAlt: `${article.title} — NoCharge Articles` } : {}),
+    },
   };
 });
 
@@ -529,6 +534,8 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
     const webpageId = `${canonical}#webpage`;
     const articleId = `${canonical}#article`;
     const faq = entry.faq ?? [];
+    const guideImage = (entry as { image?: string | null }).image;
+    const image = guideImage ? new URL(guideImage, SITE_URL).toString() : undefined;
     return {
       '@context': 'https://schema.org',
       '@graph': [
@@ -564,6 +571,7 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
           isPartOf: { '@id': SITE_WEBSITE_ID },
           author: organizationReference(),
           publisher: organizationReference(),
+          ...(image ? { image } : {}),
         },
       ],
     };
@@ -767,6 +775,8 @@ function contentStructuredData(entry: PublishedCatalogEntry, canonical: string):
 export const publishedContentPages: PrerenderPage[] = getPublishedEntries(contentRegistry).map((entry) => {
   const path = getContentPath(entry);
   const canonical = new URL(path, SITE_URL).toString();
+  const guideImage = (entry as { image?: string | null }).image;
+  const ogImage = guideImage ? new URL(guideImage, SITE_URL).toString() : undefined;
   return {
     path,
     title: entry.title,
@@ -776,6 +786,7 @@ export const publishedContentPages: PrerenderPage[] = getPublishedEntries(conten
       robots: 'index,follow',
       canonical,
       structuredData: contentStructuredData(entry, canonical),
+      ...(ogImage ? { ogImage, ogImageAlt: `${entry.title} — NoCharge Guides` } : {}),
     },
   };
 });
@@ -913,7 +924,11 @@ function quietSetupStructuredData(article: (typeof setupArticleCatalog)[number])
 export const quietSetupPages: PrerenderPage[] = setupArticleCatalog.map((article) => ({
   path: article.path,
   title: article.title,
-  seo: pageSEO(article.path, article.seoTitle, article.description, true, quietSetupStructuredData(article)),
+  seo: {
+    ...pageSEO(article.path, article.seoTitle, article.description, true, quietSetupStructuredData(article)),
+    ogImage: new URL(article.image, SITE_URL).toString(),
+    ogImageAlt: `${article.title} — NoCharge Quiet Setup`,
+  },
 }));
 
 function arcadeCategorySEO(path: string): PageSEO | undefined {

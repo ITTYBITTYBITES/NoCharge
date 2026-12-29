@@ -11,6 +11,7 @@ import { EmptyState, PageIntro, SectionHeading } from '../components/Primitives'
 import type { ContentSection } from '../content/schemas';
 import { CONTENT_SECTIONS } from '../content/sections';
 import { getPublishedManifestEntries, getManifestFacets } from '../content/manifest';
+import { articleCatalogEntries } from '../content/articleContent';
 import { compareForDisplay, compareUpdatedAt } from '../lib/localePinning';
 import { useT } from '../i18n/useT';
 
@@ -25,6 +26,9 @@ export function DiscoverPage() {
   const tag = resolveFacet(params.get('tag'), facets.tags, 'tag');
   const featuredOnly = params.get('featured') === '1';
   const { t, tn } = useT();
+  // Rail cards use editorial-pick-card, not catalog-card: directory tests
+  // count .catalog-card page-wide on /discover/ and must measure the directory only.
+  const featuredArticles = articleCatalogEntries.filter((article) => article.featured);
 
   const visibleEntries = useMemo(() => entries
     .filter((entry) => section === 'all' || entry.section === section)
@@ -48,6 +52,32 @@ export function DiscoverPage() {
         breadcrumb={[{ label: 'Discover' }]}
         status={false}
       />
+      {featuredArticles.length > 0 && (
+        <section className="section-spacing" aria-labelledby="discover-editorial-picks-title">
+          <SectionHeading id="discover-editorial-picks-title" eyebrow="From the Articles" title="Editorial picks." aside={<Link to="/articles/">All articles</Link>}>
+            Longer reads about how the games work and why they are built the way they are.
+          </SectionHeading>
+          <div className="catalog-grid">
+            {featuredArticles.map((article) => (
+              <article key={article.slug} className="editorial-pick-card" data-article-slug={article.slug}>
+                {article.image && (
+                  <Link to={article.path} aria-hidden="true" tabIndex={-1}>
+                    <img src={article.image} alt="" loading="lazy" style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', display: 'block' }} />
+                  </Link>
+                )}
+                <div className="catalog-card__meta">
+                  <span>Article</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.category}</span>
+                  <span className="catalog-card__featured">Featured</span>
+                </div>
+                <h3><Link className="catalog-card__title-link" to={article.path}>{article.title}</Link></h3>
+                <p>{article.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
       <section className="discover-directory" aria-labelledby="discover-library-title">
         <SectionHeading id="discover-library-title" eyebrow="The published library" title="Find a useful next click." aside={<span className="catalog-count">{tn('catalog.count.entries', sectionEntries.length)}</span>}>
           Every card links to its public detail page. Draft and archived records are not included in these results or filters.

@@ -38,6 +38,9 @@ const items = [...catalog]
       `      <guid isPermaLink="true">${xmlEscape(canonicalUrl)}</guid>`,
       `      <description>${xmlEscape(description)}</description>`,
       `      <category>${xmlEscape(article.topic)}</category>`,
+      // Feed-reader/syndication hygiene (not a Discover ranking rail): carry the
+      // article editorial image so thumbnail-capable readers can show it.
+      ...(article.image ? [`      <media:content url="${xmlEscape(new URL(article.image, siteUrl).toString())}" medium="image" type="image/jpeg" />`] : []),
       `      <pubDate>${rssDate(article.updatedAt || article.publishedAt)}</pubDate>`,
       '    </item>',
     ].join('\n');
@@ -46,7 +49,7 @@ const items = [...catalog]
 const latestDate = catalog.reduce((latest, article) => article.updatedAt > latest ? article.updatedAt : latest, '1970-01-01');
 const feed = [
   '<?xml version="1.0" encoding="UTF-8"?>',
-  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+  '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">',
   '  <channel>',
   '    <title>NoCharge Quiet Setup</title>',
   `    <link>${siteUrl}/setup/</link>`,

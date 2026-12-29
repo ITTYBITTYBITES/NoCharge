@@ -9,6 +9,10 @@ export interface ArticleSummary {
   category: string;
   publishedAt: string;
   updatedAt: string;
+  /** Per-article editorial art (site-relative path), or null when none exists yet. */
+  image: string | null;
+  /** Curated pilot pieces surfaced on /articles/ and /discover/. */
+  featured: boolean;
 }
 
 export interface ArticleContent extends ArticleSummary {

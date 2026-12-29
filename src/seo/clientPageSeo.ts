@@ -21,15 +21,15 @@ import type { PageSEO } from './pageSeoTypes';
 interface PageSeoManifest {
   readonly v: 1;
   readonly robots: Readonly<Record<'i' | 'n', 'index,follow' | 'noindex,follow'>>;
-  readonly routes: ReadonlyArray<readonly [string, string, string, 'i' | 'n']>;
+  readonly routes: ReadonlyArray<readonly [string, string, string, 'i' | 'n', string?]>;
   readonly canonical: Readonly<Record<string, string>>;
 }
 
 const manifest = manifestJson as unknown as PageSeoManifest;
 const routesByPath = new Map(
-  manifest.routes.map(([path, title, description, robot]) => [
+  manifest.routes.map(([path, title, description, robot, ogImage]) => [
     path,
-    { title, description, robots: manifest.robots[robot] } as const,
+    { title, description, robots: manifest.robots[robot], ...(ogImage ? { ogImage } : {}) } as const,
   ]),
 );
 const canonicalOverrides = new Map(Object.entries(manifest.canonical));
