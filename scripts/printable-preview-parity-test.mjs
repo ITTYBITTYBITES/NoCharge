@@ -73,7 +73,7 @@ try {
     if (!slug) continue;
     const lead = /class="page-intro__lead">([\s\S]*?)<\/p>/u.exec(html)?.[1];
     assert.ok(lead, `${slug} sheet page prints its intro lead`);
-    const heading = /<header class="printable-sheet__header">[\s\S]*?<h2>([\s\S]*?)<\/h2>/u.exec(html)?.[1];
+    const heading = /<header class="printable-sheet__header[^"]*">[\s\S]*?<h2>([\s\S]*?)<\/h2>/u.exec(html)?.[1];
     assert.equal(plain(heading ?? ''), plain(/<h1[^>]*>([\s\S]*?)<\/h1>/u.exec(html)?.[1] ?? ''), `${slug} sheet heading matches the page title`);
     const prompts = [...html.matchAll(/<ol class="printable-authored-prompts">([\s\S]*?)<\/ol>/gu)]
       .flatMap((match) => [...match[1].matchAll(/<li><p>([\s\S]*?)<\/p>/gu)].map((item) => plain(item[1])));
