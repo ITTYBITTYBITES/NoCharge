@@ -121,7 +121,9 @@ Pick the best existing mechanics pieces and re-cut them into the five formats us
 ---
 
 ## 8. What was implemented from this audit
-P0 (above) plus the pilot wiring — featured rail on `/discover/` and `/articles/` with 3 flagged pilots (`designing-browser-games-for-more-ways-to-play`, `timing-a-color-change-near-tile-boundaries`, `five-new-single-player-games-for-quiet-arcade`) — landed on branch `arena/ed487f15-nocharge`. Remaining: P1 story rewrites (the 3 pilots first, including real art for the two pilots that have no hero yet; no faked screenshots), P2 manifest-level surfacing if the pilot rail proves insufficient, and P3 Quiet Setup consolidation. No article copy was rewritten in P0.
+P0 (above) plus the pilot wiring — featured rail on `/discover/` and `/articles/` with 3 flagged pilots (`designing-browser-games-for-more-ways-to-play`, `timing-a-color-change-near-tile-boundaries`, `five-new-single-player-games-for-quiet-arcade`) — landed on branch `arena/ed487f15-nocharge`.
+
+**P1 sequencing (adopted):** `designing-browser-games-for-more-ways-to-play` shipped first — it already had a compliant 1600×900 editorial hero, so it was rewritten into Discover format (immediate try-it hook, three story subheads grounded in the verified Four in a Row / Gomoku / Checkers control strings, play links at the top and end, honest limits retained) without waiting on new art. Still pending art commission (compliant illustration, never a faked screenshot): `timing-a-color-change-near-tile-boundaries` and `five-new-single-player-games-for-quiet-arcade`; rewrite those once their heroes exist. Also remaining: P2 manifest-level surfacing if the pilot rail proves insufficient, and P3 Quiet Setup consolidation.
 
 ---
 

@@ -16,10 +16,10 @@
     "path": "/articles/designing-browser-games-for-more-ways-to-play/",
     "title": "Designing browser games for more ways to play",
     "seoTitle": "Designing browser games for more ways to play | NoCharge",
-    "description": "Selected NoCharge keyboard, pointer, touch, feedback, and testing considerations. Game controls vary by title; this is not an accessibility certification or full manual audit.",
+    "description": "Tap, selector, or keyboard: how selected NoCharge games accept the same move three ways, keep state readable without color alone, and test only what automation can prove. Controls vary by game; this is not an accessibility certification.",
     "category": "Platform · accessibility",
     "publishedAt": "2026-08-19",
-    "updatedAt": "2026-11-24",
+    "updatedAt": "2026-12-29",
     "image": "/editorial-art/more-ways-1600.jpg",
     "featured": true
   },
