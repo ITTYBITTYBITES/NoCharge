@@ -28,11 +28,11 @@
     "path": "/articles/five-new-single-player-games-for-quiet-arcade/",
     "title": "Five Earlier Single-Player Games Added to Quiet Arcade",
     "seoTitle": "Five earlier single-player games added to Quiet Arcade | NoCharge",
-    "description": "Historical August 2026 announcement covering five earlier Arcade additions. It is not the current catalog count or a statement about V2 storage and policy.",
+    "description": "An August 2026 announcement from a smaller Arcade, preserved as history: Klondike, FreeCell, Nonogram, Twenty Forty-Eight, and Tile Garden — not a current catalog count, release notice, or policy statement.",
     "category": "Platform · announcement",
     "publishedAt": "2026-08-22",
-    "updatedAt": "2026-11-24",
-    "image": null,
+    "updatedAt": "2026-12-29",
+    "image": "/editorial-art/five-quiet-games-1600.jpg",
     "featured": true
   },
   {
@@ -448,11 +448,11 @@
     "path": "/articles/timing-a-color-change-near-tile-boundaries/",
     "title": "Choosing a color in Color Flip’s ten-step trail",
     "seoTitle": "Choosing a color in Color Flip’s ten-step trail · NoCharge",
-    "description": "Use the named target and four labeled swatches in current Color Flip; learn when the active color stays put or cycles after a submission.",
+    "description": "Its name promises timing a color change at a tile boundary; current Color Flip has neither tiles nor a clock. How the ten-step trail, four labeled swatches, and Lock color actually work.",
     "category": "Color Flip",
     "publishedAt": "2026-08-15",
-    "updatedAt": "2026-11-24",
-    "image": null,
+    "updatedAt": "2026-12-29",
+    "image": "/editorial-art/color-trail-1600.jpg",
     "featured": true
   },
   {
