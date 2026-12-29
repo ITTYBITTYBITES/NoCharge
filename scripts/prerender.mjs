@@ -103,11 +103,16 @@ try {
       html = html.replace('<script id="structured-data" type="application/ld+json"></script>', '');
     }
     if (seo.ogImage) {
-      // Per-sheet social card: swap the site-wide og:image and twitter:image for this page's own PNG.
+      // Per-page social card: swap the site-wide og:image and twitter:image for this page's own image.
       html = html
         .replace(/<meta property="og:image" content="[^"]*" \/>/u, `<meta property="og:image" content="${escapeHtml(seo.ogImage)}" />`)
         .replace(/<meta name="twitter:image" content="[^"]*" \/>/u, `<meta name="twitter:image" content="${escapeHtml(seo.ogImage)}" />`)
         .replace(/<meta property="og:image:alt" content="[^"]*" \/>/u, `<meta property="og:image:alt" content="${escapeHtml(seo.ogImageAlt ?? '')}" />`);
+      if (!/\.png(?:\?.*)?$/u.test(seo.ogImage)) {
+        // The template's og:image:type/width/height describe the default PNG card;
+        // drop them for other formats/sizes rather than mislabel this page's image.
+        html = html.replace(/<meta property="og:image:(?:type|width|height)"[^>]*\s*\/>\n?/gu, '');
+      }
     }
     const { locale: routeLocale, basePath: routeBasePath } = stripLocale(routePath);
     if (routeLocale !== 'en') {

@@ -12,7 +12,7 @@ export interface SetupArticleSummary {
   image: string;
 }
 
-export interface SetupArticleContent extends Omit<SetupArticleSummary, 'image'> {
+export interface SetupArticleContent extends SetupArticleSummary {
   articleHtml: string;
 }
 

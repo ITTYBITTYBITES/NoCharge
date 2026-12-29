@@ -48,7 +48,9 @@ try {
   for (const target of [...targets].sort()) {
     const seo = site.getPageSEO(target);
     if (seo.redirectTo) continue; // alias documents are prerender-only; the client router redirects
-    routes.push([target, seo.title, seo.description, seo.robots === 'index,follow' ? 'i' : 'n']);
+    // Optional 5th tuple element: per-page og:image, carried so client-side
+    // navigation does not clobber the prerendered social card with the default.
+    routes.push([target, seo.title, seo.description, seo.robots === 'index,follow' ? 'i' : 'n', ...(seo.ogImage ? [seo.ogImage] : [])]);
     const canonical = seo.canonical ?? `${SITE_URL}${target}`;
     if (canonical !== `${SITE_URL}${target}`) canonicalOverrides[target] = canonical;
   }

@@ -708,8 +708,14 @@ try {
     uniqueCanonicals.add(page.seo.canonical);
 
     const robots = matches(html, /<meta\s+name="robots"\s+content="([^"]*)"\s*\/?\s*>/giu);
-    assert.equal(robots.length, 1, `published route has exactly one robots directive: ${page.path}`);
-    assert.equal(robots[0][1], 'index,follow', `published route is indexable: ${page.path}`);
+    // Exactly one indexing directive (the main tag); a second preview-only tag
+    // (max-image-preview:large) may sit alongside it — crawlers combine both.
+    const indexingRobots = robots.filter((match) => /\b(?:no)?index\b/u.test(match[1]));
+    assert.equal(indexingRobots.length, 1, `published route has exactly one indexing robots directive: ${page.path}`);
+    assert.equal(indexingRobots[0][1], 'index,follow', `published route is indexable: ${page.path}`);
+    for (const extra of robots) {
+      if (!/\b(?:no)?index\b/u.test(extra[1])) assert.equal(extra[1], 'max-image-preview:large', `extra robots directive only carries preview hints: ${page.path}`);
+    }
     assert.ok(!/name="robots"[^>]*\bnoindex\b/iu.test(html), `published route has no noindex conflict: ${page.path}`);
 
     const [contentSection, contentSlug] = page.path.split('/').filter(Boolean);
