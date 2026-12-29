@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router';
 import { ContentCard } from '../components/ContentCard';
 import { PageIntro } from '../components/Primitives';
 import { getFeaturedManifestEntries } from '../content/manifest';
-import { searchSite } from '../search';
+import { searchSite, suggestSearches } from '../search';
 import { useT } from '../i18n/useT';
 
 export function SearchPage() {
@@ -17,8 +17,12 @@ export function SearchPage() {
     setQuery(searchParams.get('q') ?? '');
   }, [searchParams]);
 
+  const suggestions = query.trim() && results.length === 0 ? suggestSearches(query) : [];
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    // Live results already reflect the query; dismiss the mobile keyboard
+    // instead of letting the submit gesture jump the page.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     const normalized = query.trim();
     setSearchParams(normalized ? { q: normalized } : {}, { replace: false });
   };
@@ -57,7 +61,17 @@ export function SearchPage() {
               <div className="catalog-grid">
                 {results.map((result) => <SearchResultCard key={result.id} title={result.title} excerpt={result.excerpt} href={result.href} section={result.section} category={result.category} />)}
               </div>
-            ) : <p className="search-page__empty" role="status">{t('search.empty')}</p>}
+            ) : (
+              <>
+                <p className="search-page__empty" role="status">{t('search.empty')}</p>
+                {suggestions.length > 0 && (
+                  <div className="search-suggestions" role="status">
+                    <p>Did you mean…?</p>
+                    <ul>{suggestions.map((suggestion) => <li key={suggestion.id}><Link to={suggestion.href}>{suggestion.title}</Link></li>)}</ul>
+                  </div>
+                )}
+              </>
+            )}
           </>
         ) : (
           <>

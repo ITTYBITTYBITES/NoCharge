@@ -1034,7 +1034,13 @@ svg { display: block; }
 .explore-link__body small { color: var(--muted); font-size: 10px; line-height: 1.45; }
 .explore-link__num { color: var(--text-muted); font-size: 10px; font-weight: 800; }
 
-.search-page__body { max-width: 1000px; }
+/* Search results anchor: keep clear of the fixed site header (110px matches
+   the site-wide section scroll-margin convention). */
+.search-page__body { max-width: 1000px; scroll-margin-top: 110px; }
+#printables-filter-results { scroll-margin-top: 110px; }
+.search-suggestions { margin-top: .75rem; color: var(--text-muted); font-size: .9rem; }
+.search-suggestions button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+.search-suggestions button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 .search-page__form { max-width: 720px; margin: 12px 0 50px; }
 .search-page__field { margin-top: 0; }
 .search-page__field input { font-size: 15px; }

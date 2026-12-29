@@ -3,7 +3,12 @@ import { resolveFacet } from '../content/directoryFilters';
 import { categoryLabel, categoryMatches, tagLabel, tagMatches, uniqueLabels } from '../content/discoveryTaxonomy';
 import { DiscoveryTagOptions } from './DiscoveryTagOptions';
 import { PrintableSheetCard } from './PrintableSheetCard';
-import { filterPrintableEntries } from '../content/printableSearch';
+import { filterPrintableEntries, suggestPrintableEntries } from '../content/printableSearch';
+import { getPrintableKits, PRINTABLE_KITS_PATH } from '../content/printableKits';
+import { getContentPath } from '../content/sections';
+import { queryTermsFrom } from '../lib/fuzzySearch';
+import { foldAsciiCase } from '../lib/localePinning';
+import { Link } from 'react-router';
 import { getPublishedPrintableTopics } from '../content/printableTopics';
 import { getPrintableKitNamesForSlug } from '../content/printableKits';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -20,6 +25,7 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
   const [enhanced, setEnhanced] = useState(false);
   const [page, setPage] = useState(1);
   const [query, setQuery] = useState('');
+  const [scope, setScope] = useState<'all' | 'sheets' | 'kits' | 'guides'>('all');
   const isHub = catalogId === 'all-printables';
   const { params, update } = useDirectoryQuery();
   const categories = isHub ? uniqueLabels(entries.map(entry => entry.category), categoryLabel) : [];
@@ -28,10 +34,23 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
   const category = isHub ? resolveFacet(params.get('category'), categories, 'category') : 'all';
   const tag = isHub ? resolveFacet(params.get('tag'), tags, 'tag') : 'all';
   const filtered = filterPrintableEntries(entries, query).filter(entry => categoryMatches(entry.category, category) && tagMatches(entry.tags, tag));
+  // Guides scope = sheets carrying an answer guide; kits render their own panel.
+  const scoped = scope === 'guides' ? filtered.filter(entry => entry.answerKeyAvailable) : filtered;
+  const suggestions = Boolean(query.trim()) && scoped.length === 0 ? suggestPrintableEntries(entries, query) : [];
+  const quickTags = isHub
+    ? tags.filter(value => ['easy', 'kid-friendly', 'answer key'].some(quick => foldAsciiCase(value).trim() === quick || foldAsciiCase(value).includes(quick)))
+    : [];
+  const kits = isHub && scope === 'kits' ? getPrintableKits() : [];
+  const matchingKits = kits.filter(kit => {
+    const words = queryTermsFrom(foldAsciiCase(query.trim()).normalize('NFD').replace(/\p{Diacritic}/gu, ''));
+    if (!words.length) return true;
+    const text = foldAsciiCase([kit.title, kit.summary, ...kit.sheets.map(sheet => sheet.title)].join(' ')).normalize('NFD').replace(/\p{Diacritic}/gu, '');
+    return words.every(word => text.includes(word));
+  });
   const hasQuery = Boolean(query.trim());
   const gridId = useId();
   const container = useRef<HTMLDivElement>(null);
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PRINTABLE_PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(scoped.length / PRINTABLE_PAGE_SIZE));
   const fragmentKey = `printables-${catalogId}-page`;
   useEffect(() => {
     const sync = () => {
@@ -46,8 +65,8 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
   }, [fragmentKey, totalPages]);
   const currentPage = Math.min(page, totalPages);
   const start = (currentPage - 1) * PRINTABLE_PAGE_SIZE;
-  const visible = enhanced ? filtered.slice(start, start + PRINTABLE_PAGE_SIZE) : filtered;
-  const showResults = !searchOnly || hasQuery || category !== 'all' || tag !== 'all';
+  const visible = enhanced ? scoped.slice(start, start + PRINTABLE_PAGE_SIZE) : scoped;
+  const showResults = !searchOnly || hasQuery || category !== 'all' || tag !== 'all' || scope !== 'all';
   const updateQuery = (value: string) => {
     setQuery(value); setPage(1);
     const hash = new URLSearchParams(window.location.hash.slice(1));
@@ -78,9 +97,50 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
       <p id={`${gridId}-help`}>{searchOnly ? 'Search printable titles, descriptions and tags only—not games or tools.' : 'Search within this printable collection.'} Search runs on this device; no new search-tracking events are sent.</p>
       <noscript>{isHub ? `Search needs JavaScript. This page lists the ${categories.length} collections and ${topicCount} topics; each topic page lists its sheets.` : 'Search needs JavaScript. Browse the collection links and sheets below instead.'}</noscript>
     </div>
-    {showResults && <>
-    <p className="printable-results-count" role="status">{enhanced ? `Showing ${filtered.length ? start + 1 : 0}–${Math.min(start + PRINTABLE_PAGE_SIZE, filtered.length)} of ${filtered.length} sheets${hasQuery ? ' matching your search' : ''}` : `${filtered.length} sheets`}</p>
-    {filtered.length === 0 && <p>No matching sheets. Try fewer words or clear your search.</p>}
+    {isHub && (
+      <div className="printable-filter-bar" aria-label="Printable scope and quick filters">
+        <div className="printable-scope-toggle" role="group" aria-label="Search scope">
+          {([['all', 'All'], ['sheets', 'Sheets'], ['kits', 'Kits'], ['guides', 'Guides']] as const).map(([value, label]) => (
+            <button key={value} type="button" className={`category-chip${scope === value ? ' is-selected' : ''}`} aria-pressed={scope === value} onClick={() => { setPage(1); setScope(value); }}>{label}</button>
+          ))}
+        </div>
+        <div className="filter-pills printable-filter-bar__chips" role="group" aria-label="Collections">
+          <button type="button" className={`category-chip${category === 'all' ? ' is-selected' : ''}`} aria-pressed={category === 'all'} onClick={() => { setPage(1); update({ category: null }); }}>All collections</button>
+          {categories.map(value => (
+            <button key={value} type="button" className={`category-chip${category === value ? ' is-selected' : ''}`} aria-pressed={category === value} onClick={() => { setPage(1); update({ category: category === value ? null : value }); }}>{value}</button>
+          ))}
+        </div>
+        {quickTags.length > 0 && (
+          <div className="filter-pills printable-filter-bar__chips" role="group" aria-label="Quick tags">
+            {quickTags.map(value => (
+              <button key={value} type="button" className={`category-chip${tag === value ? ' is-selected' : ''}`} aria-pressed={tag === value} onClick={() => { setPage(1); update({ tag: tag === value ? null : value }); }}>{tagLabel(value)}</button>
+            ))}
+          </div>
+        )}
+      </div>
+    )}
+    {showResults && (scope === 'kits' ? (
+      <div className="printable-kit-scope" aria-label="Matching printable kits">
+        <p>{matchingKits.length ? `${matchingKits.length} matching kit${matchingKits.length === 1 ? '' : 's'}.` : 'No matching kits.'} Browse all kits in the <Link to={PRINTABLE_KITS_PATH}>printable kits directory</Link>.</p>
+        {matchingKits.length === 0 && <p>Try fewer words or clear your search.</p>}
+        {matchingKits.length > 0 && (
+          <ul>{matchingKits.map(kit => (
+            <li key={kit.id}><Link to={PRINTABLE_KITS_PATH}><strong>{kit.title}</strong></Link> — {kit.summary} ({kit.sheets.length} sheets{kit.guide ? <>; companion guide <Link to={getContentPath(kit.guide)}>{kit.guide.title}</Link></> : null})</li>
+          ))}</ul>
+        )}
+      </div>
+    ) : <>
+    <p className="printable-results-count" role="status">{enhanced ? `Showing ${scoped.length ? start + 1 : 0}–${Math.min(start + PRINTABLE_PAGE_SIZE, scoped.length)} of ${scoped.length} sheets${hasQuery ? ' matching your search' : ''}` : `${scoped.length} sheets`}</p>
+    {scoped.length === 0 && (
+      <>
+        <p>No matching sheets. Try fewer words or clear your search.</p>
+        {suggestions.length > 0 && (
+          <p className="printable-suggestions" role="status">Did you mean…? {suggestions.map((suggestion, index) => (
+            <span key={suggestion.id}><Link to={getContentPath(suggestion)}>{suggestion.title}</Link>{index < suggestions.length - 1 ? ', ' : ''}</span>
+          ))}</p>
+        )}
+      </>
+    )}
     <div id={gridId} className="catalog-grid">{visible.map(entry => concise ? <PrintableSheetCard key={entry.id} entry={entry} showPreview /> : <ContentCard key={entry.id} entry={entry} kitNames={entry.section === 'printables' ? getPrintableKitNamesForSlug(entry.slug) : []} />)}</div>
     {enhanced && totalPages > 1 && <nav className="printable-pagination" aria-label="Printable result pages" aria-controls={gridId}>
       <button type="button" className="button button--secondary" disabled={currentPage === 1} onClick={() => go(currentPage - 1)}>← Previous</button>
@@ -92,6 +152,6 @@ export function PaginatedPrintables({ entries, catalogId, searchOnly = false, co
       <button type="button" className="button button--secondary" disabled={currentPage === totalPages} onClick={() => go(currentPage + 1)}>Next →</button>
       <span>Page {currentPage} of {totalPages}</span>
     </nav>}
-    </>}
+    </>)}
   </div>;
 }

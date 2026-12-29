@@ -3,7 +3,8 @@ import { HomeTools } from '../components/HomeTools';
 import { PassPlaySpotlight } from '../components/PassPlaySpotlight';
 import { HomeHighlights } from '../components/HomeDiscovery';
 import { HolidayHomeRail } from '../components/HolidayHighlights';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import type { FormEvent } from 'react';
 import { ContentCard } from '../components/ContentCard';
 import { AdSlot } from '../components/AdSlot';
 import { BrandMark } from '../components/Brand';
@@ -55,6 +56,17 @@ function HeroArtwork() {
 }
 
 export function HomePage() {
+  const navigate = useNavigate();
+  const submitHomeSearch = (event: FormEvent<HTMLFormElement>) => {
+    // Live search results update on the search page; pressing Enter here
+    // should blur the mobile keyboard and navigate in-app, never perform
+    // the native form jump that throws the reader down/passed the page.
+    event.preventDefault();
+    const input = event.currentTarget.elements.namedItem('q') as HTMLInputElement | null;
+    const value = input?.value.trim() ?? '';
+    input?.blur();
+    if (value) navigate(`/search/?q=${encodeURIComponent(value)}`);
+  };
   const featured = CONTENT_SECTIONS
     .map((section) => getFeaturedManifestEntries(section.id)[0])
     .filter((entry) => entry !== undefined);
@@ -68,7 +80,7 @@ export function HomePage() {
           <p className="eyebrow"><span className="eyebrow-star" aria-hidden="true">✳</span> A new place for the curious</p>
           <h1 id="home-title">Play, explore,<br /><span>get things done.</span></h1>
           <p className="home-hero__lead">Free browser games, local-first tools, practical guides, printables, and app showcases.</p>
-          <form className="home-search-form" action="/search/" method="get" role="search">
+          <form className="home-search-form" action="/search/" method="get" role="search" onSubmit={submitHomeSearch}>
             <label htmlFor="home-site-search">Search {libraryCount} published entries</label>
             <div className="home-search-form__field">
               <SearchIcon />
