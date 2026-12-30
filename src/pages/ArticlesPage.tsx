@@ -5,16 +5,17 @@ import { loadArticle } from '../content/articleContent';
 import { ArticleAdPortals } from '../components/ArticleAdPortals';
 import { injectInlineAdAnchors } from '../lib/articleAdSlots';
 import { AUTHORED_SECTION_HREFS, sanitizeBreadcrumbMarkup } from '../lib/breadcrumbs';
+import { withRankedRelatedArticles } from '../lib/articleRelated';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ArticlePage({ article }: { article: ArticleContent }) {
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   const html = useMemo(
     () => sanitizeBreadcrumbMarkup(
-      injectInlineAdAnchors(article.articleHtml, ['articles-detail-inline', 'articles-detail-late-inline']),
+      withRankedRelatedArticles(article, injectInlineAdAnchors(article.articleHtml, ['articles-detail-inline', 'articles-detail-late-inline'])),
       { currentLabel: article.title, sectionHrefs: AUTHORED_SECTION_HREFS },
     ),
-    [article.articleHtml, article.title],
+    [article],
   );
   return (
     <div className="editorial-article-route" data-article-page={article.slug}>

@@ -121,7 +121,7 @@ for (const file of allSrcFiles) {
   }
 }
 
-// Registration seams: routes, standalone layout branch, noindex shell records.
+// Registration seams: routes, standalone layout branch, shell records.
 const appSource = await readFile(path.join(root, 'src/App.tsx'), 'utf8');
 for (const marker of [
   "studioHome: () => import('./studio/routes/StudioHome')",
@@ -144,6 +144,10 @@ const siteSource = await readFile(path.join(root, 'src/site.ts'), 'utf8');
 for (const marker of ['studioPages', 'studioArtworkPages', 'STUDIO_HUB_INDEXABLE', "path: '/studio/'", "path: '/studio/color-studio/'"]) {
   assert.ok(siteSource.includes(marker), `src/site.ts registers Studio prerender seam: ${marker}`);
 }
+// The /studio/ entry route is the indexable canonical entry; the hub record
+// stays gated on STUDIO_HUB_INDEXABLE (12 webReady sheets).
+assert.ok(/pageSEO\('\/studio\/',[^)]*,\s*true\)/u.test(siteSource), 'src/site.ts marks the /studio/ entry route indexable');
+assert.ok(siteSource.includes("pageSEO('/studio/color-studio/',"), 'src/site.ts keeps the Color Studio hub on its gated record');
 
 // Continue strip: client-side probe only, hidden until a save exists.
 const continueSource = studioSources.get(path.join(studioDir, 'ContinueStrip.tsx')) ?? '';
@@ -224,19 +228,27 @@ if (sourceOnly) {
     path.join(distDir, 'studio/index.html'),
     path.join(distDir, 'studio/color-studio/index.html'),
   ];
+  // Indexing split: the /studio/ entry route is indexable and canonical;
+  // the Color Studio hub stays noindex,follow until it passes 12 webReady sheets.
+  const expectedStudioRobots = new Map([
+    [path.join(distDir, 'studio/index.html'), 'index,follow'],
+    [path.join(distDir, 'studio/color-studio/index.html'), 'noindex,follow'],
+  ]);
   for (const file of studioHtmlFiles) {
     await access(file);
     const html = await readFile(file, 'utf8');
     assert.ok(html.includes('studio-shell'), `${rel(file)} renders the standalone Studio shell`);
     assert.ok(!html.includes('class="site-shell'), `${rel(file)} does not render the main site shell`);
-    assert.ok(html.includes('name="robots" content="noindex,follow"'), `${rel(file)} is noindex while unfinished`);
+    const expectedRobots = expectedStudioRobots.get(file);
+    assert.ok(html.includes(`name="robots" content="${expectedRobots}"`), `${rel(file)} robots is ${expectedRobots}`);
     for (const pattern of BANNED_AD_PATTERNS) {
       assert.ok(!pattern.test(html), `${rel(file)} contains banned advertising surface (${pattern})`);
     }
   }
 
   const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
-  assert.ok(!sitemap.includes('/studio/'), 'noindex Studio routes stay out of the sitemap');
+  assert.ok(sitemap.includes('https://nocharge.net/studio/</loc>'), 'the indexable /studio/ entry route is in the sitemap');
+  assert.ok(!sitemap.includes('https://nocharge.net/studio/color-studio/</loc>'), 'the noindex Color Studio hub stays out of the sitemap');
 
   const manifest = JSON.parse(await readFile(path.join(distDir, '.vite/manifest.json'), 'utf8'));
   const studioChunks = Object.entries(manifest).filter(([key, chunk]) => key.startsWith('src/studio/') || String(chunk.src ?? '').startsWith('src/studio/'));

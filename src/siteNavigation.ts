@@ -19,6 +19,7 @@ export const primaryNavigation = [
   { label: 'Guides', labelKey: 'nav.guides', to: '/guides/' },
   { label: 'Printables', labelKey: 'nav.printables', to: '/printables/' },
   { label: 'Discover', labelKey: 'nav.discover', to: '/discover/' },
+  { label: 'Color Studio', labelKey: 'nav.studio', to: '/studio/' },
 ] as const satisfies readonly NavigationItem[];
 
 export const footerNavigation = [

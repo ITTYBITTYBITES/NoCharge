@@ -937,6 +937,8 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
         <p className="printable-header-note">Style and text appear only on the printed sheet. Leave blank to hide this line.</p>
       </div>
 
+      <p className="printable-sheet__paper-badge" data-print-controls>{paperLabel(paperSize)} · Portrait</p>
+
       <section className="printable-sheet" data-printable-sheet={entry.slug} data-paper-size={paperSize} data-header-preset={headerPreset} aria-label={`${entry.title} printable page`}>
         <header className="printable-sheet__header printable-sheet__header--customizable">
           <p className="printable-sheet__eyebrow">NoCharge Printables <span aria-hidden="true">·</span> {entry.category}</p>
@@ -948,7 +950,6 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
               {headerMetaClean && <span className="printable-sheet__custom-meta">{headerMetaClean}</span>}
             </p>
           )}
-          <p className="printable-sheet__paper-label">{paperLabel(paperSize)} · Portrait</p>
         </header>
         <SheetContent entry={entry} showAnswerKey={showAnswerKey} foundWords={foundWords} onWordFoundChange={updateWordFound} />
         <footer className="printable-sheet__footer">
@@ -964,7 +965,7 @@ export function PrintableSheetPage({ entry }: { entry: PublishedPrintableItem })
         <p className="printable-page__note">These sheets are built from local HTML and vector artwork. The selected paper size, checked words, and answer-key preference stay in this page; writing on a printed copy never travels back to NoCharge.</p>
         <section className="printable-page__related" aria-labelledby="printable-related-title">
           <SectionHeading id="printable-related-title" eyebrow="Keep exploring" title="Related printables, games, tools, and guides." />
-          <div className="catalog-grid catalog-grid--related">
+          <div className="printable-explore-slider" data-printable-explore-slider>
             {related.map((relatedEntry) => <ContentCard key={relatedEntry.id} entry={relatedEntry} compact />)}
           </div>
         </section>

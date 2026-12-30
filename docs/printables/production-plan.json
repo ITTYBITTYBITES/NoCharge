@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchDate": "2026-12-09",
-  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog-prompt5-pending-review-sweep-p08-p09-p10-implemented",
+  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog-prompt5-pending-review-sweep-p08-p09-p10-implemented-prompt6-t05-t10-tabletop-implemented",
   "targetLeafCategories": 60,
   "targetActivitiesPerLeaf": 20,
   "targetActivities": 1210,
@@ -14714,7 +14714,7 @@
       "keywordHypothesis": "free printable scorecards & match records",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "T05-01",
@@ -14834,7 +14834,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-11",
@@ -14846,7 +14846,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-12",
@@ -14858,7 +14858,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-13",
@@ -14870,7 +14870,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-14",
@@ -14882,7 +14882,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-15",
@@ -14894,7 +14894,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-16",
@@ -14906,7 +14906,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-17",
@@ -14918,7 +14918,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-18",
@@ -14930,7 +14930,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-19",
@@ -14942,7 +14942,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T05-20",
@@ -14954,7 +14954,7 @@
           "format": "scoring ledger",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -15017,7 +15017,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-04",
@@ -15029,7 +15029,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-05",
@@ -15041,7 +15041,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-06",
@@ -15053,7 +15053,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-07",
@@ -15065,7 +15065,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-08",
@@ -15077,7 +15077,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-09",
@@ -15089,7 +15089,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-10",
@@ -15101,7 +15101,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-11",
@@ -15113,7 +15113,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-12",
@@ -15125,7 +15125,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-13",
@@ -15137,7 +15137,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-14",
@@ -15149,7 +15149,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-15",
@@ -15161,7 +15161,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-16",
@@ -15173,7 +15173,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-17",
@@ -15185,7 +15185,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-18",
@@ -15197,7 +15197,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-19",
@@ -15209,7 +15209,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T06-20",
@@ -15221,7 +15221,7 @@
           "format": "elimination bracket",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -15284,7 +15284,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-04",
@@ -15296,7 +15296,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-05",
@@ -15308,7 +15308,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-06",
@@ -15320,7 +15320,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-07",
@@ -15332,7 +15332,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-08",
@@ -15344,7 +15344,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-09",
@@ -15356,7 +15356,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-10",
@@ -15368,7 +15368,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-11",
@@ -15380,7 +15380,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-12",
@@ -15392,7 +15392,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-13",
@@ -15404,7 +15404,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-14",
@@ -15416,7 +15416,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-15",
@@ -15428,7 +15428,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-16",
@@ -15440,7 +15440,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-17",
@@ -15452,7 +15452,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-18",
@@ -15464,7 +15464,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-19",
@@ -15476,7 +15476,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T07-20",
@@ -15488,7 +15488,7 @@
           "format": "pairing schedule and standings",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -15624,7 +15624,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-10",
@@ -15636,7 +15636,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-11",
@@ -15648,7 +15648,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-12",
@@ -15660,7 +15660,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-13",
@@ -15672,7 +15672,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-14",
@@ -15684,7 +15684,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-15",
@@ -15696,7 +15696,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-16",
@@ -15708,7 +15708,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-17",
@@ -15720,7 +15720,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-18",
@@ -15732,7 +15732,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-19",
@@ -15744,7 +15744,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T08-20",
@@ -15756,7 +15756,7 @@
           "format": "original dice game and record",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -15820,7 +15820,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-04",
@@ -15832,7 +15832,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-05",
@@ -15844,7 +15844,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-06",
@@ -15856,7 +15856,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-07",
@@ -15868,7 +15868,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-08",
@@ -15880,7 +15880,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-09",
@@ -15892,7 +15892,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-10",
@@ -15904,7 +15904,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-11",
@@ -15916,7 +15916,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-12",
@@ -15928,7 +15928,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-13",
@@ -15940,7 +15940,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-14",
@@ -15952,7 +15952,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-15",
@@ -15964,7 +15964,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-16",
@@ -15976,7 +15976,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-17",
@@ -15988,7 +15988,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-18",
@@ -16000,7 +16000,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-19",
@@ -16012,7 +16012,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T09-20",
@@ -16024,7 +16024,7 @@
           "format": "shared board and role cards",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -16159,7 +16159,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-10",
@@ -16171,7 +16171,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-11",
@@ -16183,7 +16183,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-12",
@@ -16195,7 +16195,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-13",
@@ -16207,7 +16207,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-14",
@@ -16219,7 +16219,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-15",
@@ -16231,7 +16231,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-16",
@@ -16243,7 +16243,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-17",
@@ -16255,7 +16255,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-18",
@@ -16267,7 +16267,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-19",
@@ -16279,7 +16279,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "T10-20",
@@ -16291,7 +16291,7 @@
           "format": "rules and component design",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     }
@@ -16928,6 +16928,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 650,
-  "remainingNewActivities": 498
+  "implementedNewActivities": 739,
+  "remainingNewActivities": 409
 }

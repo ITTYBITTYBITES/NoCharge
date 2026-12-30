@@ -47,9 +47,17 @@
 .article-card h3 a:hover { text-decoration: underline; text-decoration-color: var(--text-accent); text-underline-offset: 3px; }
 .article-card__description { margin: 11px 0 14px; color: var(--text-secondary); font-size: 12px; line-height: 1.72; }
 .article-card__topics { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 12px; padding: 0; list-style: none; }
-.article-card__topics li { padding: 4px 8px; border: 1px solid var(--border-soft); border-radius: 999px; color: var(--text-muted); font-size: 9px; line-height: 1.2; }
+.article-card__topics li { padding: 4px 8px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--paper-strong); color: var(--ink-soft); font-size: 9px; font-weight: 700; line-height: 1.2; }
 .article-card footer { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; color: var(--text-muted); font-size: 10px; }
-.article-card__art { display: block; width: 100%; max-height: 190px; margin: -19px -19px 16px; width: calc(100% + 38px); object-fit: cover; aspect-ratio: 16 / 8; }
+.article-card__art { display: block; width: 100%; max-height: 190px; margin: -19px -19px 16px; width: calc(100% + 38px); object-fit: cover; aspect-ratio: 16 / 8; position: relative; }
+.article-card__art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Dark editorial art gets a bottom scrim and a solid text surface below it, so
+   titles and topic pills never sit on image pixels at an unreadable contrast. */
+.article-card__art::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(to top, rgba(10, 16, 12, .55), transparent); pointer-events: none; }
+.article-card:has(> .article-card__art) { background: var(--paper-strong); }
+.article-card:has(> .article-card__art) h3 { color: var(--ink); }
+:root[data-theme="dark"] .article-card:has(> .article-card__art) h3,
+:root[data-theme="dark"] .article-card:has(> .article-card__art) .article-card__topics li { color: #f5f7f5; }
 .articles-page .setup-discovery,
 .articles-page .articles-note,
 .setup-index .method,
@@ -323,6 +331,7 @@
 .printable-page__back { margin: 25px 0 0; color: var(--text-muted); font-size: 11px; }
 
 .printable-sheet {
+  min-width: 0;
   --printable-ink: #202521;
   --printable-muted: #56615b;
   --printable-line: #aab1ab;
@@ -345,7 +354,7 @@
 .printable-sheet__eyebrow { margin: 0; color: var(--printable-muted); font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
 .printable-sheet__header h2 { margin: 0; color: var(--printable-ink); font-size: clamp(22px, 4vw, 31px); line-height: 1.12; letter-spacing: -.035em; }
 .printable-sheet__directions { max-width: 640px; margin: 0; color: var(--printable-ink); font-size: 12px; line-height: 1.65; }
-.printable-sheet__paper-label { margin: 1px 0 0; color: var(--printable-muted); font-size: 9px; font-weight: 700; }
+.printable-sheet__paper-badge { display: flex; width: min(100%, 760px); margin: 14px auto 0; padding: 0 2px; color: var(--text-muted); font-size: 10px; font-weight: 750; letter-spacing: .04em; }
 /* Data-derived difficulty tier for pencils puzzles: a fixed one-line reservation
    so the printed header keeps the same height whichever tier the grid reads. */
 .printable-sheet__difficulty { min-height: 16px; margin: 2px 0 0; color: var(--printable-muted); font-size: 9px; font-weight: 700; letter-spacing: .02em; }
@@ -621,8 +630,8 @@
 }
 
 /* Authored printable activities use the same paper surface as legacy sheets. */
-.printable-authored-prompts { padding-inline-start: 1.5rem; }
-.printable-authored-prompts li { break-inside: avoid; margin-block: 0.7rem; }
+.printable-authored-prompts { padding-inline-start: 1.5rem; min-width: 0; }
+.printable-authored-prompts li { break-inside: avoid; margin-block: 0.7rem; min-width: 0; overflow-wrap: anywhere; }
 .printable-response-line { min-height: 1.8rem; border-bottom: 1px solid #777; }
 .printable-authored-prompts p { overflow-wrap: anywhere; }
 
@@ -682,11 +691,11 @@
    sheet stays one page on Letter/A4 with or without a custom line.
    All preset ink stays dark on the sheet's white ground in every
    site theme (seasonal/dark never recolors --printable-* vars). */
-.printable-header-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin: 1rem auto 0; max-width: 760px; }
-.printable-custom-label { display: grid; gap: .3rem; font-weight: 700; font-size: .85rem; }
+.printable-header-controls { display: flex; flex-wrap: wrap; gap: .6rem 1rem; align-items: end; margin: 1rem auto 0; max-width: 760px; width: 100%; min-width: 0; }
+.printable-custom-label { display: grid; gap: .3rem; font-weight: 700; font-size: .85rem; flex: 1 1 200px; min-width: 0; }
 .printable-custom-label input, .printable-custom-label select { min-height: 44px; padding: .6rem .7rem; border: 1px solid var(--border-medium); border-radius: var(--radius-sm); background: var(--surface-inset); color: var(--ink); font: inherit; }
-.printable-custom-label input { width: min(17rem, 70vw); }
-.printable-header-note { flex: 1 1 100%; margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.6; }
+.printable-custom-label input { width: 100%; max-width: 17rem; min-width: 0; }
+.printable-header-note { flex: 1 1 100%; min-width: 0; margin: 0; color: var(--text-muted); font-size: 10px; line-height: 1.6; overflow-wrap: break-word; }
 
 .printable-sheet__header--customizable { position: relative; }
 .printable-sheet__custom-line { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: baseline; margin: 0; min-height: 1.25rem; color: var(--printable-ink); font-size: 11px; font-weight: 700; }
@@ -699,7 +708,7 @@
 .printable-sheet[data-header-preset="graph-grid"] .printable-sheet__header { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M24 0H0v24' fill='none' stroke='%23d7e3ef' stroke-width='1'/%3E%3C/svg%3E"); border-radius: 4px; padding: 10px 12px 14px; }
 .printable-sheet[data-header-preset="botanical"] { --printable-ink: #243528; --printable-muted: #5b7260; --printable-line: #a9bfa9; }
 .printable-sheet[data-header-preset="botanical"] .printable-sheet__header { border-bottom-color: var(--printable-line); }
-.printable-sheet[data-header-preset="botanical"] .printable-sheet__header::before { content: ""; position: absolute; inset: auto 0 -1px 0; height: 6px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8'%3E%3Ccircle cx='4' cy='4' r='2' fill='%23708a6a'/%3E%3Ccircle cx='22' cy='5' r='1.6' fill='%23a9bfa9'/%3E%3C/svg%3E"); background-repeat: repeat-x; opacity: .8; }
+.printable-sheet[data-header-preset="botanical"] .printable-sheet__header::before { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -1px; width: min(180px, 60%); height: 6px; background-position: center; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='8'%3E%3Ccircle cx='4' cy='4' r='2' fill='%23708a6a'/%3E%3Ccircle cx='22' cy='5' r='1.6' fill='%23a9bfa9'/%3E%3C/svg%3E"); background-repeat: repeat-x; opacity: .8; }
 .printable-sheet[data-header-preset="notebook-rule"] { --printable-ink: #26304a; --printable-muted: #5a6a8a; --printable-line: #b3c0da; }
 .printable-sheet[data-header-preset="notebook-rule"] .printable-sheet__header { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='22'%3E%3Cpath d='M0 21.5h8' stroke='%23c9d4e8' stroke-width='1'/%3E%3C/svg%3E"); background-repeat: repeat-y; }
 .printable-sheet[data-header-preset="high-contrast-mono"] { --printable-ink: #000; --printable-muted: #1a1a1a; --printable-line: #000; }
@@ -747,9 +756,12 @@
 .printable-paper-activity .printable-authored-prompts li { margin-block: 0.3rem; }
 .printable-paper-activity .printable-authored-prompts p { margin-block: 0; }
 .paper-form { display: grid; gap: 14px; }
+.paper-schedule-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+@media (max-width: 560px) { .paper-schedule-columns { grid-template-columns: minmax(0, 1fr); } }
+@media print { .paper-schedule-columns { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } .paper-table tbody td, .paper-table tbody th { height: 27px; } }
 .paper-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 10px; color: var(--printable-ink); }
 .paper-table caption { text-align: left; font-weight: 700; margin-bottom: 4px; }
-.paper-table th, .paper-table td { border: 1px solid #888; padding: 5px; overflow-wrap: anywhere; vertical-align: top; }
+.paper-table th, .paper-table td { min-width: 0; border: 1px solid #888; padding: 5px; overflow-wrap: anywhere; vertical-align: top; }
 .paper-table thead th { background: #f1f3f0; text-align: left; }
 .paper-table tbody td, .paper-table tbody th { height: 33px; }
 .paper-table tbody th { font-weight: 400; text-align: left; }
@@ -1084,7 +1096,7 @@
 .paper-fleet .paper-fleet-tracker thead th { font-size: 9px; }
 .paper-fleet-legend { font-size: 12px; margin: 6px 0 0; color: #000; }
 .paper-fleet-note { font-size: 12px; color: #000; }
-.paper-letter-tiles { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 3px; }
+.paper-letter-tiles { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(28px, 1fr)); gap: 3px; }
 .paper-letter-tiles li { border: 1px solid #000; text-align: center; font-weight: 700; padding: 3px 0; color: #000; background: #fff; }
 .paper-word-board { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
 .paper-word-group { display: flex; flex-wrap: wrap; gap: 3px; }
@@ -1095,3 +1107,15 @@
 @media print {
   .paper-fleet, .paper-letter-bank { break-inside: avoid; }
 }
+
+/* "Keep exploring" rails: a compact swipeable snap slider on screen (topic
+   hubs and printable detail pages). Screen-only chrome — never printed. */
+.printable-explore-slider { display: flex; gap: 12px; min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.printable-explore-slider > * { flex: 0 0 min(80%, 300px); min-width: 0; scroll-snap-align: start; }
+.printable-explore-card { display: grid; align-content: start; gap: 6px; min-height: 118px; padding: 16px; border: 1px solid var(--border-medium); border-radius: 16px; background: var(--paper-strong); color: var(--ink); text-decoration: none; }
+.printable-explore-card:hover { border-color: var(--border-hover); }
+.printable-explore-card__eyebrow { color: var(--text-accent); font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.printable-explore-card__title { color: var(--ink); font-size: 15px; font-weight: 800; line-height: 1.35; overflow-wrap: anywhere; }
+.printable-explore-card__meta { color: var(--text-muted); font-size: 11px; line-height: 1.5; }
+.printable-related-topics ul { margin: 0; padding: 0; list-style: none; }
+@media print { .printable-snap-nav, .printable-explore-slider { display: none !important; } }

@@ -379,12 +379,15 @@ const appLegalPages: PrerenderPage[] = APP_LEGAL_SLUGS.flatMap((slug) =>
   }),
 );
 
-/** Studio shell pages (docs/studio/architecture.md §1, §2.5): noindex until the hub passes 12 webReady sheets; artwork pages dynamic-only until the 12-sheet threshold. */
+/** Studio shell pages (docs/studio/architecture.md §1, §2.5): the /studio/ entry
+ *  route is indexable and canonical, so query/user-state variants resolve to it;
+ *  the Color Studio hub stays noindex until it passes 12 webReady sheets, and
+ *  artwork pages remain dynamic-only until that threshold. */
 export const studioPages: PrerenderPage[] = [
   {
     path: '/studio/',
     title: 'NoCharge Studio',
-    seo: pageSEO('/studio/', 'NoCharge Studio | NoCharge', 'NoCharge Studio is a quiet, browser-local coloring desk. Color line-art sheets in your browser with saves that stay on your device — no account and no uploads.'),
+    seo: pageSEO('/studio/', 'NoCharge Studio | NoCharge', 'NoCharge Studio is a quiet, browser-local coloring desk. Color line-art sheets in your browser with saves that stay on your device — no account and no uploads.', true),
   },
   {
     path: '/studio/color-studio/',

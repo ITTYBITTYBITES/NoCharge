@@ -9,7 +9,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "checkers",
+      "mandatory capture",
+      "rules"
+    ]
   },
   {
     "slug": "designing-browser-games-for-more-ways-to-play",
@@ -21,7 +26,12 @@
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-12-29",
     "image": "/editorial-art/more-ways-1600.jpg",
-    "featured": true
+    "featured": true,
+    "tags": [
+      "accessibility",
+      "input",
+      "testing limits"
+    ]
   },
   {
     "slug": "five-new-single-player-games-for-quiet-arcade",
@@ -33,7 +43,12 @@
     "publishedAt": "2026-08-22",
     "updatedAt": "2026-12-29",
     "image": "/editorial-art/five-quiet-games-1600.jpg",
-    "featured": true
+    "featured": true,
+    "tags": [
+      "archive",
+      "historical",
+      "arcade"
+    ]
   },
   {
     "slug": "free-browser-games-no-account",
@@ -45,7 +60,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-12-19",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "no account",
+      "browser play",
+      "privacy"
+    ]
   },
   {
     "slug": "freecell-on-nocharge-planning-with-free-cells",
@@ -57,7 +77,12 @@
     "publishedAt": "2026-08-22",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "freecell",
+      "solitaire",
+      "quiet arcade"
+    ]
   },
   {
     "slug": "game-finder-vs-discovery-wheel",
@@ -69,7 +94,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "game finder",
+      "discovery wheel",
+      "filters"
+    ]
   },
   {
     "slug": "gomoku-free-style-variant",
@@ -81,7 +111,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "gomoku",
+      "rules",
+      "free-style"
+    ]
   },
   {
     "slug": "hangman-accessible-letter-entry",
@@ -93,7 +128,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "hangman",
+      "accessibility",
+      "keyboard controls"
+    ]
   },
   {
     "slug": "how-diagonal-letter-paths-work",
@@ -105,7 +145,12 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "word tile rush",
+      "paths",
+      "scoring"
+    ]
   },
   {
     "slug": "how-exact-coverage-works-in-beacon-lattice",
@@ -117,7 +162,12 @@
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "beacon lattice",
+      "coverage",
+      "rules"
+    ]
   },
   {
     "slug": "how-move-counting-works-in-matching-games",
@@ -129,7 +179,12 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "memory match",
+      "moves",
+      "scoring"
+    ]
   },
   {
     "slug": "how-nocharge-saves-scores-without-an-account",
@@ -141,7 +196,12 @@
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-11-24",
     "image": "/editorial-art/local-scores-1600.jpg",
-    "featured": false
+    "featured": false,
+    "tags": [
+      "scores",
+      "storage",
+      "privacy"
+    ]
   },
   {
     "slug": "how-nocharge-tests-browser-games",
@@ -153,7 +213,12 @@
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-11-24",
     "image": "/editorial-art/testing-1600.jpg",
-    "featured": false
+    "featured": false,
+    "tags": [
+      "testing",
+      "browser",
+      "release gates"
+    ]
   },
   {
     "slug": "how-to-find-forced-beacon-placements",
@@ -165,7 +230,12 @@
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "beacon lattice",
+      "strategy",
+      "forced cells"
+    ]
   },
   {
     "slug": "keyboard-and-accessible-play-in-beacon-lattice",
@@ -177,7 +247,12 @@
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "beacon lattice",
+      "keyboard",
+      "accessibility"
+    ]
   },
   {
     "slug": "keyboard-only-browser-games",
@@ -189,7 +264,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "keyboard",
+      "accessibility",
+      "input"
+    ]
   },
   {
     "slug": "keyboard-strategy-for-memory-match",
@@ -201,7 +281,12 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "memory match",
+      "keyboard controls",
+      "accessibility"
+    ]
   },
   {
     "slug": "klondike-on-nocharge-rules-and-rhythm",
@@ -213,7 +298,12 @@
     "publishedAt": "2026-08-22",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "klondike",
+      "solitaire",
+      "quiet arcade"
+    ]
   },
   {
     "slug": "lights-out-solvable-by-construction",
@@ -225,7 +315,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "lights-out",
+      "puzzle generation",
+      "honesty"
+    ]
   },
   {
     "slug": "managing-a-rising-word-game-grid",
@@ -237,7 +332,12 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "word tile rush",
+      "timing",
+      "grid management"
+    ]
   },
   {
     "slug": "memory-match-move-count-vs-timed-memory",
@@ -249,7 +349,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "memory match",
+      "scoring",
+      "comparison"
+    ]
   },
   {
     "slug": "memory-match-systematic-board-scan",
@@ -261,7 +366,12 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "memory match",
+      "board scanning",
+      "strategy"
+    ]
   },
   {
     "slug": "minesweeper-calm-clearing-on-nocharge",
@@ -273,7 +383,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "minesweeper",
+      "untimed play",
+      "keyboard controls"
+    ]
   },
   {
     "slug": "mini-sudoku-on-nocharge-a-quiet-6x6",
@@ -285,7 +400,12 @@
     "publishedAt": "2026-08-23",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "logic-games",
+      "accessibility",
+      "quiet-arcade"
+    ]
   },
   {
     "slug": "mini-sudoku-vs-9x9",
@@ -297,7 +417,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "sudoku",
+      "comparison",
+      "session length"
+    ]
   },
   {
     "slug": "nine-mens-morris-rules-variant",
@@ -309,7 +434,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "nine men’s morris",
+      "mills",
+      "rules"
+    ]
   },
   {
     "slug": "no-charge-games-free-browser-games-with-no-charge",
@@ -321,7 +451,12 @@
     "publishedAt": "2026-08-26",
     "updatedAt": "2026-12-19",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "free play",
+      "nocharge v2",
+      "optional links"
+    ]
   },
   {
     "slug": "nonogram-on-nocharge-clues-and-a11y",
@@ -333,7 +468,12 @@
     "publishedAt": "2026-08-22",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "nonogram",
+      "picross",
+      "quiet arcade"
+    ]
   },
   {
     "slug": "pass-and-play-two-players-one-device",
@@ -345,7 +485,12 @@
     "publishedAt": "2026-08-22",
     "updatedAt": "2026-11-24",
     "image": "/editorial-art/pass-play-1600.jpg",
-    "featured": false
+    "featured": false,
+    "tags": [
+      "pass & play",
+      "local turns",
+      "two players"
+    ]
   },
   {
     "slug": "pass-and-play-vs-solo-quiet-arcade",
@@ -357,7 +502,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "pass and play",
+      "solo play",
+      "comparison"
+    ]
   },
   {
     "slug": "puzzle-generation-method",
@@ -369,7 +519,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "puzzle generation",
+      "testing",
+      "honesty"
+    ]
   },
   {
     "slug": "registry-facts",
@@ -381,7 +536,12 @@
     "publishedAt": "2026-11-16",
     "updatedAt": "2026-12-19",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "inventory",
+      "route counts",
+      "source"
+    ]
   },
   {
     "slug": "simon-calm-pattern-same-rules",
@@ -393,7 +553,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "simon",
+      "reduced motion",
+      "accessibility"
+    ]
   },
   {
     "slug": "solitaire-free-no-download",
@@ -405,7 +570,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "solitaire",
+      "card games",
+      "free model"
+    ]
   },
   {
     "slug": "sudoku-nine-x-nine-uniqueness-and-labels",
@@ -417,7 +587,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "sudoku",
+      "puzzle generation",
+      "honesty"
+    ]
   },
   {
     "slug": "tile-garden-on-nocharge-a-calm-merge-game",
@@ -429,7 +604,12 @@
     "publishedAt": "2026-08-22",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "tile garden",
+      "merge game",
+      "quiet arcade"
+    ]
   },
   {
     "slug": "timed-word-tile-rush-vs-untimed-word-search",
@@ -441,7 +621,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "word games",
+      "comparison",
+      "pressure"
+    ]
   },
   {
     "slug": "timing-a-color-change-near-tile-boundaries",
@@ -453,7 +638,12 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-12-29",
     "image": "/editorial-art/color-trail-1600.jpg",
-    "featured": true
+    "featured": true,
+    "tags": [
+      "color flip",
+      "visual mode",
+      "color choice"
+    ]
   },
   {
     "slug": "twenty-forty-eight-on-nocharge-merge-strategy",
@@ -465,7 +655,12 @@
     "publishedAt": "2026-08-22",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "2048",
+      "merge puzzle",
+      "quiet arcade"
+    ]
   },
   {
     "slug": "two-player-games-one-device",
@@ -477,7 +672,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "pass and play",
+      "local play",
+      "comparisons"
+    ]
   },
   {
     "slug": "understanding-the-four-color-cycle",
@@ -489,7 +689,12 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "color flip",
+      "color cycle",
+      "controls"
+    ]
   },
   {
     "slug": "untimed-puzzle-games-in-the-browser",
@@ -501,7 +706,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "untimed",
+      "puzzles",
+      "comparison"
+    ]
   },
   {
     "slug": "visual-mode-versus-turn-based-color-flip",
@@ -513,7 +723,12 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "color flip",
+      "turn-based mode",
+      "accessibility"
+    ]
   },
   {
     "slug": "what-quiet-arcade-means-at-nocharge",
@@ -525,7 +740,12 @@
     "publishedAt": "2026-08-19",
     "updatedAt": "2026-12-19",
     "image": "/editorial-art/quiet-arcade-1600.jpg",
-    "featured": false
+    "featured": false,
+    "tags": [
+      "arcade",
+      "browser-first",
+      "product limits"
+    ]
   },
   {
     "slug": "where-high-scores-go",
@@ -537,7 +757,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "storage",
+      "theme preferences",
+      "storage inspector"
+    ]
   },
   {
     "slug": "word-loom-original-word-game-design",
@@ -549,7 +774,12 @@
     "publishedAt": "2026-08-27",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "word loom",
+      "original design",
+      "word games"
+    ]
   },
   {
     "slug": "word-search-on-nocharge-quiet-word-hunting",
@@ -561,7 +791,12 @@
     "publishedAt": "2026-08-23",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "word search",
+      "straight paths",
+      "untimed"
+    ]
   },
   {
     "slug": "word-tile-rush-longer-word-scoring",
@@ -573,6 +808,11 @@
     "publishedAt": "2026-08-15",
     "updatedAt": "2026-11-24",
     "image": null,
-    "featured": false
+    "featured": false,
+    "tags": [
+      "word tile rush",
+      "scoring",
+      "word length"
+    ]
   }
 ]

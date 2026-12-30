@@ -7,6 +7,8 @@ export interface ArticleSummary {
   seoTitle: string;
   description: string;
   category: string;
+  /** Hub topic pills, baked into the catalog so related-article ranking can share them. */
+  tags?: readonly string[];
   publishedAt: string;
   updatedAt: string;
   /** Per-article editorial art (site-relative path), or null when none exists yet. */

@@ -163,7 +163,17 @@ export function PrintableActivityLayout({ activity: a, solution = false }: { act
   if (a.type === 'maze') return <MazeActivityLayout activity={a} solution={solution} />;
   if (a.type === 'form') return <div className="paper-form">{a.sections.map(section => <table key={section.heading} className="paper-table"><caption>{section.heading}</caption><thead><tr>{section.columns.map(c => <th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{Array.from({ length: section.rows }, (_, r) => <tr key={r}>{section.columns.map((c, i) => i === 0 && section.labels ? <th scope="row" key={c}>{section.labels[r]}</th> : <td key={c}> </td>)}</tr>)}</tbody></table>)}</div>;
   if (a.type === 'panels') return <div className="paper-panels" style={{ gridTemplateColumns: `repeat(${a.columns}, minmax(0, 1fr))` }}>{a.captions.map((caption, i) => <div className="paper-panel" key={caption}><strong>{i + 1}. {caption}</strong><div className="paper-panel__drawing" /><p>Action / dialogue / notes:</p><div className="printable-response-line" /></div>)}</div>;
-  if (a.type === 'round-robin') return <div className="paper-form"><table className="paper-table"><caption>Match schedule — record results using your chosen rules</caption><thead><tr><th scope="col">Round</th><th scope="col">Match</th><th scope="col">Result</th><th scope="col">Resting</th></tr></thead><tbody>{a.rounds.flatMap((round, i) => round.map(([x, y], j) => <tr key={`${i}-${j}`}><th scope="row">{i + 1}</th><td>{x} vs {y}</td><td> </td><td>{a.participants.filter(p => !round.flat().includes(p)).join(', ') || 'None'}</td></tr>))}</tbody></table><p>Agreement before play: game, scoring, time limit, tie rule</p><div className="printable-response-line" /></div>;
+  if (a.type === 'round-robin') {
+    const totalMatches = a.rounds.reduce((sum, round) => sum + round.length, 0);
+    const scheduleCaption = `Match schedule — record results using your chosen rules${a.courts ? ` · ${a.courts} court${a.courts === 1 ? '' : 's'} at a time` : ''}${a.doubleRoundRobin ? ' · second leg mirrors the first' : ''}`;
+    const renderSchedule = (roundIndexes: readonly number[], caption: string) => <table className="paper-table"><caption>{caption}</caption><thead><tr><th scope="col">Round</th><th scope="col">Match</th><th scope="col">Result</th><th scope="col">Resting</th></tr></thead><tbody>{roundIndexes.flatMap(i => a.rounds[i].map(([x, y], j) => <tr key={`${i}-${j}`}><th scope="row">{i + 1}</th><td>{x} vs {y}</td><td> </td><td>{a.participants.filter(p => !a.rounds[i].flat().includes(p)).join(', ') || 'None'}</td></tr>))}</tbody></table>;
+    // Long schedules split into two side-by-side tables so the sheet still
+    // prints on one Letter/A4 page instead of spilling onto a second.
+    if (totalMatches <= 18) return <div className="paper-form">{renderSchedule(a.rounds.map((_, i) => i), scheduleCaption)}<p>Agreement before play: game, scoring, time limit, tie rule</p><div className="printable-response-line" /></div>;
+    const half = Math.ceil(a.rounds.length / 2);
+    const indexes = a.rounds.map((_, i) => i);
+    return <div className="paper-form"><div className="paper-schedule-columns"><div>{renderSchedule(indexes.slice(0, half), scheduleCaption)}</div><div>{renderSchedule(indexes.slice(half), `Match schedule, rounds ${half + 1}–${a.rounds.length}`)}</div></div><p>Agreement before play: game, scoring, time limit, tie rule</p><div className="printable-response-line" /></div>;
+  }
   if (a.type === 'fleet-grid') return <FleetGridLayout activity={a} />;
   if (a.type === 'letter-bank') return <LetterBankLayout activity={a} />;
   if (a.type === 'workspace') {
@@ -178,6 +188,9 @@ export function PrintableActivityLayout({ activity: a, solution = false }: { act
       {a.style === 'cornell' && <g fontSize="11"><text x="25" y="18">Cues / questions</text><text x="145" y="18">Notes / examples</text><text x="25" y="412">Summary in your own words:</text></g>}
       {a.style === 'handwriting' && <>{Array.from({ length: 6 }, (_, i) => <g key={i} stroke="#777" strokeWidth="1"><line x1="20" y1={40 + i * 74} x2="680" y2={40 + i * 74} /><line strokeDasharray="5 4" x1="20" y1={60 + i * 74} x2="680" y2={60 + i * 74} /><line x1="20" y1={80 + i * 74} x2="680" y2={80 + i * 74} /></g>)}<g fontFamily="sans-serif" fontSize="33" fill="#666">{(a.sample || '').split('|').map((s, i) => <text key={i} x="30" y={78 + i * 74}>{s}</text>)}</g></>}
     </svg></figure>;
+  }
+  if (a.type === 'bracket' && a.sections) {
+    return <div className="paper-form paper-bracket-sections">{a.sections.map(section => <table key={section.heading} className="paper-table"><caption>{section.heading}</caption><thead><tr><th scope="col">Match</th><th scope="col">Entrant A</th><th scope="col">Entrant B</th><th scope="col">Winner / score</th></tr></thead><tbody>{Array.from({ length: section.rows }, (_, r) => <tr key={r}><th scope="row">{section.labels?.[r] ?? r + 1}</th><td> </td><td> </td><td> </td></tr>)}</tbody></table>)}<p>Write each winner on the connected next-round line. A loss ends participation unless the format says otherwise.</p></div>;
   }
   if (a.type === 'bracket') {
     const n = a.players;

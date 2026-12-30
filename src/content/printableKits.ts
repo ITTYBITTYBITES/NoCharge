@@ -197,6 +197,39 @@ export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
       'number-paths-8x8-extended-number-path',
     ],
   },
+  {
+    id: 'tournament-night',
+    title: 'Tournament Night Kit',
+    summary: 'Seeded, bye, double-elimination and consolation brackets, two round-robin schedules, a tie-break record and a cumulative points ledger. The companion guide explains byes, seeding, courts and fair tie-breaks.',
+    guideSlug: 'tournament-night-printable-kit-guide',
+    sheetSlugs: [
+      'tournament-brackets-eight-player-seeded-bracket',
+      'tournament-brackets-five-player-bye-bracket',
+      'tournament-brackets-eight-player-double-elimination',
+      'tournament-brackets-four-team-consolation-bracket',
+      'round-robin-schedules-six-participant-single-round-robin',
+      'round-robin-schedules-eight-participant-single-round-robin',
+      'round-robin-schedules-head-to-head-tie-break-record',
+      'scorecards-two-player-cumulative-points-ledger',
+    ],
+  },
+  {
+    id: 'cooperative-dice-night',
+    title: 'Cooperative Dice Night Kit',
+    summary: 'Shared map-repair, allocation, story and describe-and-draw challenges beside push-or-stop and roll-and-mark dice games, a balanced score-table worksheet and a playtest sheet. The companion guide explains shared goals, roles and fair dice pricing.',
+    guideSlug: 'cooperative-dice-game-night-guide',
+    sheetSlugs: [
+      'cooperative-paper-games-shared-map-repair-challenge',
+      'cooperative-paper-games-shared-resource-allocation-puzzle',
+      'cooperative-paper-games-pass-the-story-goal-game',
+      'cooperative-paper-games-describe-and-draw-route-game',
+      'cooperative-paper-games-cooperative-game-reflection-sheet',
+      'dice-games-push-or-stop-points-game',
+      'dice-games-roll-and-mark-a-coordinate',
+      'dice-games-create-a-balanced-dice-score-table',
+      'game-design-templates-playtest-observation-sheet',
+    ],
+  },
 ];
 
 /** The kits directory is a screen-only subpage; the hub links to it with a live count. */
