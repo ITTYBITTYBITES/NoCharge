@@ -3254,7 +3254,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-04",
@@ -3266,7 +3266,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-05",
@@ -3278,7 +3278,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-06",
@@ -3290,7 +3290,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-07",
@@ -3302,7 +3302,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-08",
@@ -3314,7 +3314,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-09",
@@ -3326,7 +3326,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-10",
@@ -3338,7 +3338,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-11",
@@ -3350,7 +3350,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-12",
@@ -3362,7 +3362,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-13",
@@ -3374,7 +3374,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-14",
@@ -3386,7 +3386,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-15",
@@ -3398,7 +3398,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-16",
@@ -3410,7 +3410,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-17",
@@ -3422,7 +3422,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-18",
@@ -3434,7 +3434,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-19",
@@ -3446,7 +3446,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W02-20",
@@ -3458,7 +3458,7 @@
           "format": "crossword grid",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -4321,7 +4321,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-04",
@@ -4333,7 +4333,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-05",
@@ -4345,7 +4345,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-06",
@@ -4357,7 +4357,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-07",
@@ -4369,7 +4369,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-08",
@@ -4381,7 +4381,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-09",
@@ -4393,7 +4393,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-10",
@@ -4405,7 +4405,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-11",
@@ -4417,7 +4417,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-12",
@@ -4429,7 +4429,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-13",
@@ -4441,7 +4441,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-14",
@@ -4453,7 +4453,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-15",
@@ -4465,7 +4465,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-16",
@@ -4477,7 +4477,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-17",
@@ -4489,7 +4489,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-18",
@@ -4501,7 +4501,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-19",
@@ -4513,7 +4513,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W06-20",
@@ -4525,7 +4525,7 @@
           "format": "word relationship organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -4588,7 +4588,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-04",
@@ -4600,7 +4600,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-05",
@@ -4612,7 +4612,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-06",
@@ -4624,7 +4624,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-07",
@@ -4636,7 +4636,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-08",
@@ -4648,7 +4648,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-09",
@@ -4660,7 +4660,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-10",
@@ -4672,7 +4672,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-11",
@@ -4684,7 +4684,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-12",
@@ -4696,7 +4696,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-13",
@@ -4708,7 +4708,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-14",
@@ -4720,7 +4720,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-15",
@@ -4732,7 +4732,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-16",
@@ -4744,7 +4744,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-17",
@@ -4756,7 +4756,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-18",
@@ -4768,7 +4768,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-19",
@@ -4780,7 +4780,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W07-20",
@@ -4792,7 +4792,7 @@
           "format": "guided writing workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -5354,7 +5354,7 @@
       "keywordHypothesis": "free printable reading response organizers",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W10-01",
@@ -5426,7 +5426,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-07",
@@ -5438,7 +5438,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-08",
@@ -5450,7 +5450,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-09",
@@ -5462,7 +5462,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-10",
@@ -5474,7 +5474,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-11",
@@ -5486,7 +5486,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-12",
@@ -5498,7 +5498,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-13",
@@ -5510,7 +5510,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-14",
@@ -5522,7 +5522,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-15",
@@ -5534,7 +5534,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-16",
@@ -5546,7 +5546,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-17",
@@ -5558,7 +5558,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-18",
@@ -5570,7 +5570,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-19",
@@ -5582,7 +5582,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W10-20",
@@ -5594,7 +5594,7 @@
           "format": "reader-chosen text organizer",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -16928,6 +16928,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 794,
-  "remainingNewActivities": 354
+  "implementedNewActivities": 863,
+  "remainingNewActivities": 285
 }

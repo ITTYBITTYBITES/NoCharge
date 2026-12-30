@@ -262,6 +262,38 @@ export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
       'cryptograms-symbol-substitution-with-partial-key',
     ],
   },
+  {
+    id: 'crossword-night',
+    title: 'Crossword Night',
+    summary: 'Twenty mini crosswords in themed sets — everyday objects and the garden to open, weather, kitchen, transport and habitats in the middle rounds, and a compound-word finale. The companion guide explains numbering, crossing-letter checks and how to run a pairs-solving evening.',
+    guideSlug: 'crossword-night-kit-guide',
+    sheetSlugs: [
+      'crosswords-everyday-objects-mini',
+      'crosswords-garden-mini',
+      'crosswords-weather-mini',
+      'crosswords-kitchen-mini',
+      'crosswords-transport-mini',
+      'crosswords-animal-habitats-mini',
+      'crosswords-bookish-words-mini',
+      'crosswords-compound-word-crossword',
+    ],
+  },
+  {
+    id: 'word-workshop-night',
+    title: 'Word Workshop Night',
+    summary: 'Sort words and argue the exceptions, map one word\'s many meanings, stretch two opening scenes into stories, then close with reading-response organizers for a text of your own choosing. The companion guide covers synonym scales, context clues and evidence habits.',
+    guideSlug: 'word-workshop-night-kit-guide',
+    sheetSlugs: [
+      'vocabulary-builders-synonym-strength-scale',
+      'vocabulary-builders-antonym-pairs-in-context',
+      'vocabulary-builders-category-and-exception-sort',
+      'vocabulary-builders-multiple-meaning-word-map',
+      'creative-writing-a-small-kindness-changes-a-day',
+      'creative-writing-open-a-story-with-an-action',
+      'reading-response-character-choice-and-consequence',
+      'reading-response-compare-two-texts',
+    ],
+  },
 ];
 
 /** The kits directory is a screen-only subpage; the hub links to it with a live count. */

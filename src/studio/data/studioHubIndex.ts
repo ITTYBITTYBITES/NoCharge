@@ -62,7 +62,7 @@ export const STUDIO_ARTWORKS: readonly StudioArtworkSummary[] = [
     subject: 'botanical',
     style: 'botanical',
     regionCount: 66,
-    hasSeams: true,
+    hasSeams: false,
     webReady: true,
     printOnly: false,
   },

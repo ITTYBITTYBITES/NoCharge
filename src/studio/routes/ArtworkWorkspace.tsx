@@ -154,6 +154,8 @@ export function ArtworkWorkspace() {
   const [exportOpen, setExportOpen] = useState(false);
   const [overflowOpen, setOverflowOpen] = useState(false);
   const [paletteDrawerOpen, setPaletteDrawerOpen] = useState(false);
+  const [immersive, setImmersive] = useState(false);
+  const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [activePaletteSetId, setActivePaletteSetId] = useState(FIXED_PALETTE_SET.id);
   const [pendingFork, setPendingFork] = useState<{
     readonly record: StudioSaveRecord;
@@ -168,6 +170,7 @@ export function ArtworkWorkspace() {
   const exportMenuRef = useRef<HTMLDivElement | null>(null);
   const overflowMenuRef = useRef<HTMLDivElement | null>(null);
   const paletteDrawerRef = useRef<HTMLDivElement | null>(null);
+  const saveTimerRef = useRef<number | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const fillCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const outlineImgRef = useRef<HTMLImageElement | null>(null);
@@ -711,7 +714,16 @@ export function ArtworkWorkspace() {
     const requested = manifest.regions
       .filter((region) => region.kind === 'seam')
       .map((region) => ({ regionId: region.id, after }));
-    if (requested.length === 0) return;
+    if (requested.length === 0) {
+      // Zero-seam sheets (e.g. Botanical Leaves): paint nothing, push no
+      // undo snapshot, and say so plainly instead of implying success.
+      setStatus(
+        tool === 'erase'
+          ? 'This sheet has no seams to clear — nothing changed.'
+          : 'This sheet has no seams to fill — nothing changed.',
+      );
+      return;
+    }
     const label = tool === 'erase' ? 'Clear all seams' : 'Fill all seams';
     if (applyChanges(label, requested)) {
       setStatus(
@@ -777,17 +789,25 @@ export function ArtworkWorkspace() {
   // upgrade is requested, so no permission prompt can interrupt saving;
   // the copy tiers below read state only.
   const persistRecord = useCallback(
-    async (record: StudioSaveRecord) => {
-      const stored = await putStudioSave(record);
-      const pointed = writeBackupPointer(record);
-      const state = await readPersistState();
-      const copy = persistCopyMessage({
-        available: stored || pointed,
-        persisted: state.persisted,
-        usage: state.usage,
-        quota: state.quota,
-      });
-      setStatus(copy.message);
+    async (record: StudioSaveRecord): Promise<boolean> => {
+      try {
+        const stored = await putStudioSave(record);
+        const pointed = writeBackupPointer(record);
+        const state = await readPersistState();
+        const copy = persistCopyMessage({
+          available: stored || pointed,
+          persisted: state.persisted,
+          usage: state.usage,
+          quota: state.quota,
+        });
+        setStatus(copy.message);
+        return stored || pointed;
+      } catch {
+        setStatus(
+          "This save couldn't be stored on this device. Copy your share link or download a PDF to keep this sheet.",
+        );
+        return false;
+      }
     },
     [],
   );
@@ -795,7 +815,11 @@ export function ArtworkWorkspace() {
   const handleSaveAutosave = useCallback(async () => {
     const record = buildRecord(null, false);
     if (!record) return;
-    await persistRecord(record);
+    setSaveState('saving');
+    const saved = await persistRecord(record);
+    setSaveState(saved ? 'saved' : 'error');
+    if (saveTimerRef.current !== null) window.clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = window.setTimeout(() => setSaveState('idle'), 2500);
   }, [buildRecord, persistRecord]);
 
   const nextForkLabel = useCallback((existing: readonly StudioSaveRecord[]): string => {
@@ -994,6 +1018,13 @@ export function ArtworkWorkspace() {
     }
   }, [manifest, busy, blankCanvas]);
 
+  const handlePrint = useCallback(() => {
+    setOverflowOpen(false);
+    setExportOpen(false);
+    setStatus('Opening print preview — only the sheet will print.');
+    window.requestAnimationFrame(() => window.print());
+  }, []);
+
   // ------------------------------------------------------------- renders
 
   if (!hubReady || loadState === 'not-ready') {
@@ -1083,7 +1114,7 @@ export function ArtworkWorkspace() {
         : null;
 
   return (
-    <div className="studio-workspace">
+    <div className={`studio-workspace${immersive ? ' studio-workspace--immersive' : ''}`}>
       <div className="studio-workbar">
         <Link className="studio-chip studio-chip--link studio-chip--sm" to="/studio/color-studio/">
           ← Color Studio
@@ -1113,8 +1144,16 @@ export function ArtworkWorkspace() {
           type="button"
           className="studio-chip studio-chip--primary studio-chip--sm"
           onClick={handleSaveAutosave}
+          disabled={saveState === 'saving'}
+          aria-label="Save on this device"
         >
-          Save
+          {saveState === 'saving'
+            ? 'Saving…'
+            : saveState === 'saved'
+              ? 'Saved ✓'
+              : saveState === 'error'
+                ? 'Save failed'
+                : 'Save'}
         </button>
         <button type="button" className="studio-chip studio-chip--sm studio-chip--overflow-only" onClick={handleSaveFork}>
           Save a copy
@@ -1158,6 +1197,14 @@ export function ArtworkWorkspace() {
               >
                 {busy === 'pdf' ? 'Preparing PDF…' : 'Printable PDF'}
               </button>
+              <button
+                type="button"
+                className="studio-chip studio-chip--sm"
+                role="menuitem"
+                onClick={handlePrint}
+              >
+                Print sheet…
+              </button>
             </div>
           ) : null}
         </div>
@@ -1193,6 +1240,27 @@ export function ArtworkWorkspace() {
               </button>
               <button type="button" className="studio-chip studio-chip--sm" role="menuitem" onClick={() => { setExportOpen(true); setOverflowOpen(false); }}>
                 Export…
+              </button>
+              <button type="button" className="studio-chip studio-chip--sm" role="menuitem" onClick={handlePrint}>
+                Print sheet…
+              </button>
+              <button
+                type="button"
+                className="studio-chip studio-chip--sm"
+                role="menuitem"
+                onClick={() => { handleDownloadPrintablePdf(); setOverflowOpen(false); }}
+                disabled={busy !== null}
+              >
+                {busy === 'pdf' ? 'Preparing PDF…' : 'Printable PDF'}
+              </button>
+              <button
+                type="button"
+                className="studio-chip studio-chip--sm"
+                role="menuitem"
+                aria-pressed={immersive}
+                onClick={() => { setImmersive((value) => !value); setOverflowOpen(false); }}
+              >
+                {immersive ? 'Exit full-screen coloring' : 'Full-screen coloring'}
               </button>
               <button
                 type="button"
@@ -1253,9 +1321,16 @@ export function ArtworkWorkspace() {
             >
               Eyedropper
             </button>
-            {manifest.hasSeams ? (
-              <button type="button" className="studio-chip" onClick={fillAllSeams}>
-                {tool === 'erase' ? 'Clear all seams' : 'Fill all seams'}
+            <button type="button" className="studio-chip" onClick={fillAllSeams}>
+              {tool === 'erase' ? 'Clear all seams' : 'Fill all seams'}
+            </button>
+            {immersive ? (
+              <button
+                type="button"
+                className="studio-chip studio-chip--immersive-exit"
+                onClick={() => setImmersive(false)}
+              >
+                Exit full screen
               </button>
             ) : null}
             <button

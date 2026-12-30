@@ -18,6 +18,13 @@ assert.ok((tsx.match(/studio-chip--overflow-only/g) || []).length >= 3, 'desktop
 assert.ok(tsx.includes('studio-menu--overflow-target'), 'workbar overflow target present');
 assert.ok(!tsx.includes('studio-menu--overflow-target studio-menu--overflow-only'), 'export menu is overflow-only (hidden on mobile), not a desktop-hidden target');
 assert.ok(/"hasSeams"\s*:\s*false/.test(fs.readFileSync('public/studio/art/botanical-leaves/regions.json','utf8')), 'botanical seams reclassified to panels (rev 2)');
+assert.ok(tsx.includes("const [immersive, setImmersive] = useState(false);"), 'immersive mode state present');
+assert.ok(tsx.includes("immersive ? ' studio-workspace--immersive' : ''"), 'workspace root carries the immersive class');
+assert.ok(tsx.includes('Full-screen coloring'), 'overflow menu offers full-screen coloring');
+assert.ok(tsx.includes('studio-chip--immersive-exit'), 'dock offers an immersive exit chip');
+assert.ok(tsx.includes('Print sheet…') && tsx.includes('window.print()'), 'print available from the overflow menu');
+assert.ok(css.includes('.studio-workspace--immersive .studio-workpanel'), 'immersive mode tucks the workpanel away');
+assert.ok(css.includes('overflow-x: clip'), 'workbar no longer traps the ⋯ menu in a scroll box');
 assert.ok(css.includes('@media (max-width: 820px)'), 'mobile query present');
 assert.ok(css.includes('.studio-chip--palette-open'), 'palette button styled');
 assert.ok(css.includes('.studio-palette-drawer'), 'drawer styled');

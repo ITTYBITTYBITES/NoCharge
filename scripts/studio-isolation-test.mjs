@@ -161,6 +161,34 @@ assert.ok(probeSource.includes("'nc-studio:backup-pointer:v1'"), 'probe reads th
 const hubIndexSource = studioSources.get(path.join(studioDir, 'data', 'studioHubIndex.ts')) ?? '';
 assert.ok(hubIndexSource.includes('STUDIO_HUB_MIN_INDEXABLE_SHEETS = 12'), 'hub indexable threshold is 12 webReady sheets');
 
+// Workspace fixes (Part 1): reliable ⋯ menu, honest Save feedback,
+// zero-seam Fill guard, canvas-only print, immersive mode, accurate copy.
+const workspaceFixSource = studioSources.get(path.join(studioDir, 'routes', 'ArtworkWorkspace.tsx')) ?? '';
+assert.ok(workspaceFixSource.includes('onClick={() => setOverflowOpen((open) => !open)}'), '⋯ button toggles the overflow menu');
+assert.ok(workspaceFixSource.includes('aria-expanded={overflowOpen}'), '⋯ button announces its expanded state');
+assert.ok(/\.studio-workbar\s*\{[^}]*overflow-x:\s*clip/u.test(studioCss), 'workbar clips horizontally without trapping the dropdown menu in a scroll box');
+assert.ok(/\.studio-workbar__title\s*\{[^}]*min-width:\s*0/u.test(studioCss), 'workbar title may shrink instead of pushing ⋯ out of reach');
+assert.ok(/\.studio-menu\s*\{[^}]*z-index:\s*30/u.test(studioCss), 'dropdown menu stacks above the zoom-transformed stage');
+assert.ok(workspaceFixSource.includes("useState<'idle' | 'saving' | 'saved' | 'error'>"), 'Save button tracks saving/saved/error feedback state');
+assert.ok(workspaceFixSource.includes("'Saving…'") && workspaceFixSource.includes("'Saved ✓'"), 'Save button shows Saving… then Saved ✓');
+assert.ok(workspaceFixSource.includes("setSaveState(saved ? 'saved' : 'error')"), 'Save outcome drives the button feedback state');
+assert.ok(/\.studio-workstatus\s*\{[^}]*white-space:\s*normal/u.test(studioCss), 'save feedback text wraps instead of ellipsis-clipping');
+assert.ok(workspaceFixSource.includes('This sheet has no seams to fill — nothing changed.'), 'zero-seam Fill all seams reports a no-op status');
+assert.ok(workspaceFixSource.includes('This sheet has no seams to clear — nothing changed.'), 'zero-seam Clear all seams reports a no-op status');
+assert.ok(!workspaceFixSource.includes('{manifest.hasSeams ? ('), 'Fill/Clear all seams stays reachable on zero-seam sheets');
+assert.ok(workspaceFixSource.includes('onClick={fillAllSeams}'), 'Fill all seams handler stays wired');
+assert.ok(workspaceFixSource.includes('Print sheet…') && workspaceFixSource.includes('window.print()'), '⋯ menu offers Print sheet via window.print()');
+assert.ok(workspaceFixSource.includes('handleDownloadPrintablePdf'), 'overflow menu keeps the Printable PDF export');
+const printCss = studioCss.slice(studioCss.lastIndexOf('@media print'));
+assert.ok(printCss.includes('.studio-workbar') && /display:\s*none/u.test(printCss), 'print stylesheet hides the workbar chrome');
+assert.ok(printCss.includes('.studio-controls') && printCss.includes('.studio-stage'), 'print stylesheet shows only the stage canvas');
+assert.ok(workspaceFixSource.includes('Full-screen coloring') && workspaceFixSource.includes('studio-workspace--immersive'), '⋯ menu toggles mobile immersive mode');
+assert.ok(studioCss.includes('.studio-workspace--immersive .studio-controls'), 'immersive mode compacts the bottom dock');
+const studioHomeSource = studioSources.get(path.join(studioDir, 'routes', 'StudioHome.tsx')) ?? '';
+assert.ok(studioHomeSource.includes('saves stay on this device only'), '/studio/ states that saves stay on device');
+assert.ok(!studioHomeSource.includes('same family of sheets'), '/studio/ does not claim Printables holds the coloring-sheet family');
+assert.ok(studioHomeSource.includes('puzzles, games, and worksheets'), '/studio/ describes /printables/ as puzzles, games, and worksheets');
+
 // Source link integrity: every absolute Studio-emitted target resolves to a
 // registered route, a dynamic artwork/printable prefix, or a fragment.
 const ALLOWED_LITERAL_TARGETS = new Set(['/', '/studio/', '/studio/color-studio/', '/printables/', '/about/']);
