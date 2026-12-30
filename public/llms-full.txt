@@ -134,11 +134,13 @@
 - [Tic-tac-toe and alignment games on paper: tallies, puzzles, and variants](https://nocharge.net/guides/tic-tac-toe-alignment-games-guide/): match tallies with win margins, solved position sheets, 4×4 and 5×5 alignment boards, misère and Ultimate layouts.
 - [Sketchbook warm-ups on paper: sheets, pacing and a review checklist](https://nocharge.net/guides/sketchbook-warm-up-kit-guide/): choose a drawing sheet, pace a ten-minute session and review drawings with a checklist.
 - [Fleet Grid Games on paper: board sizes, fleets and shot tracking](https://nocharge.net/guides/fleet-grid-games-guide/): Board sizes, fair fleets, shot-tracker habits, variants and teaching a new player.
+- [Tournament Night on paper: brackets, round robins and fair scoring](https://nocharge.net/guides/tournament-night-printable-kit-guide/): seeding, byes, double elimination, courts, scoring ledgers and head-to-head tie-breaks.
+- [Cooperative and dice game night on paper: shared goals, fair dice](https://nocharge.net/guides/cooperative-dice-game-night-guide/): shared map-repair and story challenges, push-or-stop rolls, and pricing two-dice outcomes by real odds.
 - [Sudoku and binary puzzles on paper: grid sizes, regions and checking](https://nocharge.net/guides/sudoku-and-binary-kit-guide/): Choose a sudoku size, solve by elimination, read irregular regions and apply the three binary rules.
 - [Kakuro and futoshiki on paper: sums, signs and checking a grid](https://nocharge.net/guides/kakuro-and-futoshiki-kit-guide/): Read kakuro cross-sums, follow futoshiki inequality signs and check a finished grid.
 - [Bridges and loops on paper: islands, crossings and single rings](https://nocharge.net/guides/bridges-and-loops-paper-guide/): Join numbered islands without crossings, then draw one closed loop that obeys every cell clue; forced bridges, crossing pairs and loop-corner patterns.
 - [Number paths on paper: consecutive steps, anchors and dead ends](https://nocharge.net/guides/number-path-paper-guide/): Place every number exactly once so consecutive values touch; anchors, side versus corner steps, blocked cells and checking the finished path.
-- [Printable kits](https://nocharge.net/printables/kits/): Curated sets of printable sheets, each with a companion guide, from Game Night and Winter to Sketchbook Warm-Up, Fleet Night, Sudoku & Binary, Kakuro & Futoshiki, Bridges & Loops and Number Path.
+- [Printable kits](https://nocharge.net/printables/kits/): Curated sets of printable sheets, each with a companion guide, from Game Night and Winter to Sketchbook Warm-Up, Fleet Night, Sudoku & Binary, Kakuro & Futoshiki, Bridges & Loops, Number Path, Tournament Night and Cooperative Dice Night.
 
 ## Additional Published Guides
 

@@ -7,6 +7,7 @@ import { resellerGuides } from '../reseller-guides';
 import { barnRoadGuide } from '../barn-road-guide';
 import { printableGuides } from '../printable-guides';
 import { levelDesignGuides } from '../printable-level-design-guides';
+import { cooperativeDiceNightGuide, tournamentNightGuide } from '../tabletop-kit-guides';
 
 /** Guide sections keep their authored batch order within the catalog. */
 export const guidesCatalog: readonly GuideArticle[] = [
@@ -18,4 +19,6 @@ export const guidesCatalog: readonly GuideArticle[] = [
   barnRoadGuide,
   ...printableGuides,
   ...levelDesignGuides,
+  tournamentNightGuide,
+  cooperativeDiceNightGuide,
 ];

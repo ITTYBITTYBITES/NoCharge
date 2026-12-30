@@ -169,7 +169,6 @@ export function SectionLandingTemplate({ section, initialCategory, afterIntro }:
       </nav>}
       {section === 'arcade' && <ArcadeNavigation current="arcade" />}
 
-      {isExperiences && <p><a href="/experiences/coosjoint/theater/">Explore Coo&apos;s Joint Theater and animated series →</a></p>}
       {isExperiences && <ExperienceProductDirectory activeFilter={studioFilter} availability={availability} tag={tag} />}
 
       {section === 'arcade' && initialCategory === undefined && <><PassPlaySpotlight /><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p></>}

@@ -105,6 +105,16 @@ export function ExperienceProductDirectory({
                             >
                               {detailAction}
                             </Link>
+                            {product.slug === 'coosjoint' && (
+                              <Link
+                                className="button button--secondary"
+                                to="/experiences/coosjoint/theater/"
+                                aria-label="Watch animated series: Coo's Joint Theater"
+                                data-experience-theater-link="coosjoint"
+                              >
+                                Watch animated series →
+                              </Link>
+                            )}
                           </div>
                           {theme?.appLegalSlug && (
                             <div className="ittybitty-product-card__legal" aria-label={`${product.name} legal documents`}>

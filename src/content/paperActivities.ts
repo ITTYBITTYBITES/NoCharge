@@ -146,6 +146,55 @@ export interface BinaryActivity {
   solution?: readonly (readonly string[])[];
 }
 
+/**
+ * T06 Tournament Brackets. `players` is the field size. A bare power-of-two
+ * single-elimination sheet keeps the legacy SVG rendering; every other
+ * format (byes, seeded, double elimination, consolation, pool crossover,
+ * best-of-three, timed slots) declares explicit `sections` whose row counts
+ * are the printed match slots, so the verification test can recompute the
+ * bracket math from `players`/`format`/`byes` alone and compare.
+ */
+export type BracketFormat =
+  | 'single-elimination'
+  | 'seeded-single-elimination'
+  | 'double-elimination'
+  | 'consolation'
+  | 'pool-crossover-finals'
+  | 'best-of-three'
+  | 'timed';
+export interface BracketSection {
+  heading: string;
+  rows: number;
+  labels?: readonly string[];
+}
+export interface BracketActivity {
+  type: 'bracket';
+  players: number;
+  format?: BracketFormat;
+  /** First-round byes under standard next-power-of-two seeding (0 when the field is a power of two). */
+  byes?: number;
+  seeded?: boolean;
+  /** Total printed match slots; checked against the format recomputation in release tests. */
+  matchCount?: number;
+  sections?: readonly BracketSection[];
+}
+
+/**
+ * T07 Round Robin Schedules. The circle method supplies `rounds`: within a
+ * round no participant appears twice, pairs are disjoint, and across the
+ * schedule every pair meets once (twice, mirrored, for a double round
+ * robin). `courts` is metadata naming how many matches run at the same
+ * time; `pools` names pool membership when one sheet carries two pools.
+ */
+export interface RoundRobinActivity {
+  type: 'round-robin';
+  participants: readonly string[];
+  rounds: readonly (readonly (readonly [string, string])[])[];
+  courts?: number;
+  doubleRoundRobin?: boolean;
+  pools?: readonly { name: string; participants: readonly string[] }[];
+}
+
 export type PaperActivity =
   | FleetGridActivity
   | LetterBankActivity
@@ -161,8 +210,8 @@ export type PaperActivity =
   | WordSearchActivity
   | { type: 'workspace'; style: 'square' | 'coordinate' | 'dots' | 'ruled' | 'cornell' | 'handwriting'; caption: string; sample?: string }
   | { type: 'panels'; captions: readonly string[]; columns: 1 | 2 | 3 }
-  | { type: 'bracket'; players: 4 | 8 }
-  | { type: 'round-robin'; participants: readonly string[]; rounds: readonly (readonly (readonly [string, string])[])[] }
+  | BracketActivity
+  | RoundRobinActivity
   | { type: 'form'; sections: readonly { heading: string; columns: readonly string[]; rows: number; labels?: readonly string[] }[] }
   | DotsBoxesActivity
   | TicTacToeActivity;
@@ -460,8 +509,36 @@ export function isPaperActivity(value: unknown): value is PaperActivity {
     case 'crossword': return matrix(a.grid) && Array.isArray(a.clues) && a.clues.length >= 3 && a.clues.every((c: Record<string, unknown>) => c && integer(c.number, 1, 30) && (c.direction === 'Across' || c.direction === 'Down') && text(c.text) && text(c.answer) && integer(c.row, 0, (a.grid as string[][]).length - 1) && integer(c.column, 0, (a.grid as string[][])[0].length - 1));
     case 'workspace': return ['square', 'coordinate', 'dots', 'ruled', 'cornell', 'handwriting'].includes(String(a.style)) && text(a.caption) && (a.sample === undefined || text(a.sample));
     case 'panels': return [1, 2, 3].includes(Number(a.columns)) && Array.isArray(a.captions) && a.captions.length >= 3 && a.captions.length <= 6 && a.captions.every(text);
-    case 'bracket': return a.players === 4 || a.players === 8;
-    case 'round-robin': return Array.isArray(a.participants) && [3, 4].includes(a.participants.length) && a.participants.every(text) && new Set(a.participants).size === a.participants.length && Array.isArray(a.rounds) && a.rounds.length === 3 && a.rounds.every(round => Array.isArray(round) && round.length >= 1 && round.length <= 2 && round.every(pair => Array.isArray(pair) && pair.length === 2 && pair[0] !== pair[1] && pair.every(p => (a.participants as string[]).includes(p))));
+    case 'bracket': {
+      const bracket = a as unknown as BracketActivity;
+      if (!integer(bracket.players, 3, 16)) return false;
+      const formats: readonly BracketFormat[] = ['single-elimination', 'seeded-single-elimination', 'double-elimination', 'consolation', 'pool-crossover-finals', 'best-of-three', 'timed'];
+      if (bracket.format !== undefined && !formats.includes(bracket.format)) return false;
+      if (bracket.format === undefined && ![4, 8].includes(bracket.players)) return false;
+      if (bracket.byes !== undefined && !integer(bracket.byes, 0, Math.min(15, bracket.players - 1))) return false;
+      if (bracket.seeded !== undefined && typeof bracket.seeded !== 'boolean') return false;
+      if (bracket.matchCount !== undefined && !integer(bracket.matchCount, 1, 40)) return false;
+      if (bracket.sections !== undefined && (!Array.isArray(bracket.sections) || bracket.sections.length < 1 || bracket.sections.length > 6
+        || bracket.sections.some(section => !section || !text(section.heading) || !integer(section.rows, 1, 16)
+          || (section.labels !== undefined && (!Array.isArray(section.labels) || section.labels.length !== section.rows || section.labels.some((label: string) => !text(label))))))) return false;
+      return true;
+    }
+    case 'round-robin': {
+      const rr = a as unknown as RoundRobinActivity;
+      if (!Array.isArray(rr.participants) || rr.participants.length < 3 || rr.participants.length > 10
+        || !rr.participants.every(text) || new Set(rr.participants).size !== rr.participants.length) return false;
+      if (!Array.isArray(rr.rounds) || rr.rounds.length < 1 || rr.rounds.length > 20) return false;
+      const roundsOk = rr.rounds.every(round => Array.isArray(round) && round.length >= 1 && round.length <= 5
+        && round.every(pair => Array.isArray(pair) && pair.length === 2 && pair[0] !== pair[1] && pair.every(p => rr.participants.includes(p)))
+        && new Set(round.flat()).size === round.length * 2);
+      if (!roundsOk) return false;
+      if (rr.courts !== undefined && !integer(rr.courts, 1, 4)) return false;
+      if (rr.doubleRoundRobin !== undefined && typeof rr.doubleRoundRobin !== 'boolean') return false;
+      if (rr.pools !== undefined && (!Array.isArray(rr.pools) || rr.pools.length < 1 || rr.pools.length > 4
+        || rr.pools.some(pool => !pool || !text(pool.name) || !Array.isArray(pool.participants) || pool.participants.length < 2
+          || !pool.participants.every((p: string) => text(p) && rr.participants.includes(p))))) return false;
+      return true;
+    }
     case 'form': return Array.isArray(a.sections) && a.sections.length >= 1 && a.sections.length <= 4 && a.sections.every((s: Record<string, unknown>) => s && text(s.heading) && Array.isArray(s.columns) && s.columns.length >= 1 && s.columns.length <= 7 && s.columns.every(text) && integer(s.rows, 1, 10) && (s.labels === undefined || Array.isArray(s.labels) && s.labels.length === s.rows && s.labels.every(text)));
     case 'fleet-grid': {
       const fleet = a as unknown as FleetGridActivity;

@@ -71,7 +71,7 @@ for (const [label, keys] of Object.entries(routeClosures)) {
 // closure too, allowing exactly the route's own section(s).
 const allowedRuntimeCatalogs = {
   '/setup/<slug>/': [],
-  '/printables/<slug>/': [/catalogs\/printables/, /catalog-printables/, /catalog-prompt5/, /catalog-teacher/, /holiday-sudoku/],
+  '/printables/<slug>/': [/catalogs\/printables/, /catalog-printables/, /catalog-prompt5/, /catalog-tabletop/, /catalog-teacher/, /holiday-sudoku/],
   '/arcade/<slug>/': [/catalogs\/arcade/, /catalog-arcade/],
   '/experiences/shattered-foil/': [/catalogs\/experiences/],
 };

@@ -14,6 +14,7 @@ import { ticTacToePrintables } from './tic-tac-toe-batch';
 import { leafExpansionPrintables } from './leaf-expansion-batch';
 import { logicLeafPrintables } from './logic-leaf-batch';
 import { prompt5LogicPrintables } from './prompt5-logic-batch';
+import { tabletopPrintables } from './tabletop-batch';
 
 const PUBLISHED_ON = '2026-12-08';
 
@@ -33,6 +34,7 @@ export const printableEntries: readonly PrintableItem[] = [
   ...leafExpansionPrintables,
   ...logicLeafPrintables,
   ...prompt5LogicPrintables,
+  ...tabletopPrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',
