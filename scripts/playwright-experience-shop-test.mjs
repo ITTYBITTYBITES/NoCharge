@@ -462,8 +462,21 @@ try {
       let response = await page.goto(routeUrl('/experiences/'), { waitUntil: 'domcontentloaded' });
       assert.equal(response?.status(), 200, 'the Experiences directory returns HTTP 200');
       await waitForTheme(page, mode, 'halloween');
-      await page.getByRole('heading', { name: 'Games & Interactive Releases', exact: true }).waitFor({ state: 'visible' });
-      await page.getByRole('heading', { name: 'Practical Utilities', exact: true }).waitFor({ state: 'visible' });
+      await page.getByRole('heading', { name: 'Built-in HTML5 games', exact: true }).waitFor({ state: 'visible' });
+      await page.getByRole('heading', { name: 'Android apps', exact: true }).waitFor({ state: 'visible' });
+      assert.equal(await page.locator('a.exp-jump-pill[href="#play-in-browser"]').count(), 1, 'Play in Browser jump pill renders');
+      assert.equal(await page.locator('a.exp-jump-pill[href="#android-apps"]').count(), 1, 'Android Apps jump pill renders');
+      assert.equal(await page.locator('[data-experience-group="play-in-browser"] .exp-track > *').count(), 3, 'three built-in HTML5 game cards render');
+      assert.equal(await page.locator('[data-experience-group="android-apps"] .exp-track > *').count(), 4, 'four Android app cards render');
+      assert.equal(await page.locator('[data-experience-entry="color-studio"]').count(), 0, 'Color Studio is no longer listed on Experiences');
+      // Detail drawer: open from a card, verify content, close with Escape.
+      await page.locator('[data-experience-details="barn-road-chronicles"]').first().click();
+      const drawer = page.locator('.exp-drawer__panel');
+      await drawer.waitFor({ state: 'visible' });
+      assert.match(await drawer.innerText(), /Barn Road Chronicles/u, 'drawer shows the tapped game');
+      assert.match(await drawer.innerText(), /1958/u, 'drawer carries description highlights');
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('.exp-drawer__panel').count(), 0, 'Escape closes the detail drawer');
       assert.equal(await page.locator('[data-experience-product-directory="ittybittybites"] .ittybitty-product-card').count(), 4,
         'all four ITTYBITTYBITES app cards render in Experiences');
       assert.equal(await page.locator('a[href="/shop/"], a[href="https://store.nocharge.net"]').count(), 0, 'Shop and store links are absent from the Experiences shell');

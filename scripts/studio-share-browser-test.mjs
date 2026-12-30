@@ -1,4 +1,4 @@
-// Browser check for the Color Studio share flow and the Experiences entry link.
+// Browser check for the Color Studio share flow and the main-menu Studio entry.
 // Two share paths are exercised: a stubbed native navigator.share that receives a PNG file, and the
 // desktop fallback that shows Download PNG + Copy link. Runs on the production preview build.
 import assert from 'node:assert/strict';
@@ -87,22 +87,23 @@ try {
     await context.close();
   }
 
-  // 3) Experiences hub links into Color Studio without any ad slot inside the entry card.
+  // 3) Experiences no longer lists Color Studio; the main menu reaches /studio/ instead.
   {
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await context.route('**/*', routeExternal);
     const page = await context.newPage();
     await page.goto(`${origin}/experiences/`, { waitUntil: 'networkidle' });
-    const entry = page.locator('[data-experience-entry="color-studio"]');
-    assert.equal(await entry.count(), 1, 'Experiences hub has one Color Studio entry');
-    assert.equal(await entry.locator('[data-ad-slot]').count(), 0, 'Color Studio entry carries no ad slot');
-    await entry.getByRole('link', { name: 'Open Color Studio' }).click();
+    assert.equal(await page.locator('[data-experience-entry="color-studio"]').count(), 0, 'Experiences hub has no Color Studio entry');
+    await page.locator('.primary-nav a[href="/studio/"]').click();
+    await page.waitForURL('**/studio/', { timeout: 15000 });
+    assert.ok(new URL(page.url()).pathname === '/studio/', 'main-menu Color Studio link reaches the Studio entry');
+    await page.locator('a[href="/studio/color-studio/"]').first().click();
     await page.waitForURL('**/studio/color-studio/', { timeout: 15000 });
-    assert.ok(new URL(page.url()).pathname === '/studio/color-studio/', 'entry link reaches the Color Studio hub');
+    assert.ok(new URL(page.url()).pathname === '/studio/color-studio/', 'Studio entry reaches the Color Studio hub');
     await context.close();
   }
 
-  console.log('Studio share and Experiences entry browser checks passed (desktop fallback, native PNG share, hub link).');
+  console.log('Studio share and main-menu entry browser checks passed (desktop fallback, native PNG share, /studio/ link).');
 } finally {
   if (browser) await browser.close();
   await server.close();

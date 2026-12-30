@@ -92,8 +92,10 @@ try {
   assert.ok(!/href="(?:\/shop\/|https:\/\/store\.nocharge\.net)/u.test(shopHtml), 'the hidden Shop route has no Shop or store link');
   assert.ok(!experiencesHtml.includes('https://store.nocharge.net'), 'the Experiences directory remains free of the Shop/store destination');
   assert.ok(experiencesHtml.includes('data-experience-product-directory="ittybittybites"'), 'the Experiences directory renders the separate ITTYBITTYBITES listing');
-  assert.ok(experiencesHtml.includes('data-experience-category-group="Games &amp; Interactive Releases"'), 'Games & Interactive Releases is rendered');
-  assert.ok(experiencesHtml.includes('data-experience-category-group="Practical Utilities"'), 'Practical Utilities is rendered');
+  assert.ok(experiencesHtml.includes('data-experience-group="play-in-browser"'), 'Built-in HTML5 games group is rendered');
+  assert.ok(experiencesHtml.includes('data-experience-group="android-apps"'), 'Android apps group is rendered');
+  assert.ok(experiencesHtml.includes('href="#play-in-browser"') && experiencesHtml.includes('href="#android-apps"'), 'quick-jump pills anchor both groups');
+  assert.ok(!experiencesHtml.includes('data-experience-entry="color-studio"'), 'Color Studio is no longer listed on Experiences (it lives at /studio/)');
   for (const slug of expectedExperienceSlugs) assert.ok(experiencesHtml.includes(`href="/experiences/${slug}/"`), `${slug} has a directory detail link`);
 
   for (const product of expectedProducts) {
