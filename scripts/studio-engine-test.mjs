@@ -7,6 +7,7 @@
  * stripping; DOM/IndexedDB code paths stay guarded at import time.
  */
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
 import { register } from 'node:module';
 
 register('./studio-engine-hooks.mjs', import.meta.url);
@@ -345,4 +346,118 @@ function fakeRecord(overrides) {
   assert.equal(storage.saveKey('owl-on-branch', 2, 'Draft A'), 'owl-on-branch@2@Draft A');
 }
 
-console.log('Studio engine checks passed (codec, history, palette, storage planners).');
+// ------------------------------------------------------------ mediums
+
+{
+  const mediums = await import('../src/studio/engine/mediums.ts');
+  const texture = await import('../src/studio/engine/texture.ts');
+  const hub = await import('../src/studio/data/studioHubIndex.ts');
+
+  assert.deepEqual(
+    mediums.STUDIO_MEDIUMS.map((m) => m.id),
+    ['classic', 'wax-crayon', 'colored-pencil'],
+    'three medium presets in switcher order',
+  );
+  assert.deepEqual(
+    mediums.STUDIO_MEDIUMS.map((m) => m.label),
+    ['Classic', 'Wax Crayon', 'Colored Pencil'],
+    'medium pill labels',
+  );
+  assert.deepEqual(
+    mediums.STUDIO_MEDIUMS.map((m) => m.finish),
+    ['flat', 'wax', 'pencil'],
+    'Classic is flat; the other two carry a finish',
+  );
+  const brandPattern = /crayola|prismacolor|copic|faber|staedtler|derwent|liquitex|winsor|sharpie|golden|blick/iu;
+  for (const medium of mediums.STUDIO_MEDIUMS) {
+    assert.equal(medium.colors.length, palette.PALETTE_SIZE, `${medium.id} keeps the locked 28-slot space`);
+    assert.deepEqual(
+      medium.colors.map((c) => c.index),
+      Array.from({ length: palette.PALETTE_SIZE }, (_, i) => i + 1),
+      `${medium.id} indices are dense 1..28`,
+    );
+    assert.equal(new Set(medium.colors.map((c) => c.name)).size, palette.PALETTE_SIZE, `${medium.id} names are unique`);
+    for (const entry of medium.colors) {
+      assert.ok(!brandPattern.test(entry.name), `${medium.id} color "${entry.name}" is brand-free`);
+      assert.ok(entry.rgb >= 0 && entry.rgb <= 0xffffff, `${medium.id} ${entry.name} rgb in range`);
+    }
+  }
+  assert.equal(mediums.getStudioMedium('classic').colors, palette.FIXED_PALETTE, 'Classic reuses the fixed palette');
+  assert.equal(mediums.mediumPaletteEntry('classic', 0), undefined, 'index 0 stays unfilled in every medium');
+  assert.equal(mediums.mediumPaletteEntry('wax-crayon', 29), undefined, 'out-of-range index resolves to nothing');
+  assert.equal(
+    mediums.resolveMediumColorCss('classic', 9, new Map()),
+    palette.rgbToCssHex(palette.paletteEntry(9).rgb),
+    'Classic resolves through the fixed palette',
+  );
+  assert.equal(
+    mediums.resolveMediumColorCss('wax-crayon', 4, new Map()),
+    '#5aa9d6',
+    'Wax Crayon resolves through its own palette (Sky Blue)',
+  );
+  assert.equal(
+    mediums.resolveMediumColorCss('colored-pencil', 4, new Map()),
+    '#7fb2d4',
+    'Colored Pencil resolves through its own palette (Powder Blue)',
+  );
+  assert.equal(
+    mediums.resolveMediumColorCss('wax-crayon', 4, new Map([[4, 0x010203]])),
+    '#010203',
+    'overrides still win over medium palettes',
+  );
+  assert.equal(mediums.resolveMediumColorCss('classic', 99, new Map()), null);
+
+  // Persistence: last medium remembered, junk degrades to Classic.
+  const memory = new Map();
+  const fakeStorage = {
+    getItem: (k) => (memory.has(k) ? memory.get(k) : null),
+    setItem: (k, v) => memory.set(k, String(v)),
+  };
+  assert.equal(mediums.readStoredMediumId(fakeStorage), 'classic', 'empty storage defaults to Classic');
+  mediums.writeStoredMediumId('wax-crayon', fakeStorage);
+  assert.equal(memory.get(mediums.MEDIUM_STORAGE_KEY), 'wax-crayon', 'medium writes the contracted key');
+  assert.equal(mediums.readStoredMediumId(fakeStorage), 'wax-crayon', 'stored medium round-trips');
+  memory.set(mediums.MEDIUM_STORAGE_KEY, 'neon-glow');
+  assert.equal(mediums.readStoredMediumId(fakeStorage), 'classic', 'unknown stored medium degrades to Classic');
+  assert.equal(mediums.isStudioMediumId('colored-pencil'), true);
+  assert.equal(mediums.isStudioMediumId(''), false);
+
+  // Texture tiles: flat is empty, finishes are subtle + deterministic.
+  assert.equal(texture.MEDIUM_TILE_SIZE, 64);
+  const flat = texture.buildMediumTile('flat');
+  assert.equal(flat.length, 64 * 64 * 4, 'tile is 64x64 RGBA');
+  assert.ok(flat.every((b, i) => i % 4 !== 3 || b === 0), 'flat finish paints no texture');
+  for (const finish of ['wax', 'pencil']) {
+    const a = texture.buildMediumTile(finish);
+    const b = texture.buildMediumTile(finish);
+    assert.deepEqual([...a], [...b], `${finish} tile is deterministic`);
+    const alphas = a.filter((_, i) => i % 4 === 3);
+    const maxAlpha = Math.max(...alphas);
+    assert.ok(maxAlpha > 0 && maxAlpha <= 40, `${finish} texture is present but subtle (max alpha ${maxAlpha})`);
+    assert.ok(alphas.filter((v) => v > 0).length > 100, `${finish} texture covers the tile`);
+  }
+
+  // Wave-2 sheets: hub truth matches the published manifests, zero seams,
+  // and no sliver regions (mobile tap-to-fill needs chunky panels).
+  assert.equal(hub.STUDIO_ARTWORKS.length, 8, 'eight published sheets');
+  assert.equal(hub.STUDIO_WEBREADY_COUNT, 8, 'all eight are webReady');
+  assert.equal(hub.STUDIO_HUB_INDEXABLE, false, '8 sheets stay below the 12-sheet indexable threshold');
+  for (const slug of ['cozy-lighthouse', 'terrarium-jar', 'mushroom-cottage', 'geometric-koi']) {
+    const summary = hub.getStudioArtwork(slug);
+    assert.ok(summary?.webReady, `${slug} is webReady in the hub index`);
+    assert.equal(summary.hasSeams, false, `${slug} hub entry reports zero seams`);
+    const manifest = JSON.parse(readFileSync(`public/studio/art/${slug}/regions.json`, 'utf8'));
+    assert.equal(manifest.regionCount, summary.regionCount, `${slug} hub count matches its manifest`);
+    assert.equal(manifest.hasSeams, false, `${slug} manifest has no seams`);
+    assert.ok(manifest.regions.every((r) => r.kind === 'panel'), `${slug} every region is a panel`);
+    assert.ok(
+      manifest.regions.every((r) => r.areaPx >= 500),
+      `${slug} smallest region is a chunky tap target (min ${Math.min(...manifest.regions.map((r) => r.areaPx))}px)`,
+    );
+    assert.ok(existsSync(`public/studio/art/${slug}/label-map.png`), `${slug} label map published`);
+    assert.ok(existsSync(`public/studio/art/${slug}/outline.webp`), `${slug} outline published`);
+    assert.ok(existsSync(`public/studio/art/${slug}/og.png`), `${slug} social card published`);
+  }
+}
+
+console.log('Studio engine checks passed (codec, history, palette, mediums, texture, wave-2 sheets, storage planners).');

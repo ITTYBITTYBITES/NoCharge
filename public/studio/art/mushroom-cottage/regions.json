@@ -1,0 +1,211 @@
+{
+  "schema": 1,
+  "slug": "mushroom-cottage",
+  "rev": 1,
+  "title": "Mushroom Cottage",
+  "subject": "scene",
+  "style": "storybook",
+  "width": 2000,
+  "height": 2000,
+  "regionCount": 39,
+  "hasSeams": false,
+  "webReady": true,
+  "printOnly": false,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 1659129
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 26257
+    },
+    {
+      "id": 3,
+      "kind": "panel",
+      "areaPx": 11168
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 13546
+    },
+    {
+      "id": 5,
+      "kind": "panel",
+      "areaPx": 13539
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 90427
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 7707
+    },
+    {
+      "id": 8,
+      "kind": "panel",
+      "areaPx": 7596
+    },
+    {
+      "id": 9,
+      "kind": "panel",
+      "areaPx": 170792
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 8029
+    },
+    {
+      "id": 11,
+      "kind": "panel",
+      "areaPx": 8685
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 5697
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 2941
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 415600
+    },
+    {
+      "id": 15,
+      "kind": "panel",
+      "areaPx": 5292
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 5292
+    },
+    {
+      "id": 17,
+      "kind": "panel",
+      "areaPx": 5292
+    },
+    {
+      "id": 18,
+      "kind": "panel",
+      "areaPx": 5292
+    },
+    {
+      "id": 19,
+      "kind": "panel",
+      "areaPx": 5292
+    },
+    {
+      "id": 20,
+      "kind": "panel",
+      "areaPx": 5292
+    },
+    {
+      "id": 21,
+      "kind": "panel",
+      "areaPx": 5292
+    },
+    {
+      "id": 22,
+      "kind": "panel",
+      "areaPx": 5292
+    },
+    {
+      "id": 23,
+      "kind": "panel",
+      "areaPx": 79604
+    },
+    {
+      "id": 24,
+      "kind": "panel",
+      "areaPx": 39358
+    },
+    {
+      "id": 25,
+      "kind": "panel",
+      "areaPx": 39358
+    },
+    {
+      "id": 26,
+      "kind": "panel",
+      "areaPx": 861
+    },
+    {
+      "id": 27,
+      "kind": "panel",
+      "areaPx": 1457
+    },
+    {
+      "id": 28,
+      "kind": "panel",
+      "areaPx": 1457
+    },
+    {
+      "id": 29,
+      "kind": "panel",
+      "areaPx": 1457
+    },
+    {
+      "id": 30,
+      "kind": "panel",
+      "areaPx": 1457
+    },
+    {
+      "id": 31,
+      "kind": "panel",
+      "areaPx": 449148
+    },
+    {
+      "id": 32,
+      "kind": "panel",
+      "areaPx": 11117
+    },
+    {
+      "id": 33,
+      "kind": "panel",
+      "areaPx": 2517
+    },
+    {
+      "id": 34,
+      "kind": "panel",
+      "areaPx": 5622
+    },
+    {
+      "id": 35,
+      "kind": "panel",
+      "areaPx": 5622
+    },
+    {
+      "id": 36,
+      "kind": "panel",
+      "areaPx": 5622
+    },
+    {
+      "id": 37,
+      "kind": "panel",
+      "areaPx": 3241
+    },
+    {
+      "id": 38,
+      "kind": "panel",
+      "areaPx": 3369
+    },
+    {
+      "id": 39,
+      "kind": "panel",
+      "areaPx": 15589
+    }
+  ]
+}

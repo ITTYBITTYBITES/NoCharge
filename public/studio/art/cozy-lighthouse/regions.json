@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "slug": "cozy-lighthouse",
+  "rev": 1,
+  "title": "Cozy Lighthouse",
+  "subject": "scene",
+  "style": "storybook",
+  "width": 2000,
+  "height": 2000,
+  "regionCount": 35,
+  "hasSeams": false,
+  "webReady": true,
+  "printOnly": false,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 1845279
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 4995
+    },
+    {
+      "id": 3,
+      "kind": "panel",
+      "areaPx": 2401
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 2401
+    },
+    {
+      "id": 5,
+      "kind": "panel",
+      "areaPx": 20144
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 15389
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 9345
+    },
+    {
+      "id": 8,
+      "kind": "panel",
+      "areaPx": 7971
+    },
+    {
+      "id": 9,
+      "kind": "panel",
+      "areaPx": 7971
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 1601
+    },
+    {
+      "id": 11,
+      "kind": "panel",
+      "areaPx": 37065
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 18250
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 33666
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 1055
+    },
+    {
+      "id": 15,
+      "kind": "panel",
+      "areaPx": 11905
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 39823
+    },
+    {
+      "id": 17,
+      "kind": "panel",
+      "areaPx": 39823
+    },
+    {
+      "id": 18,
+      "kind": "panel",
+      "areaPx": 1055
+    },
+    {
+      "id": 19,
+      "kind": "panel",
+      "areaPx": 59955
+    },
+    {
+      "id": 20,
+      "kind": "panel",
+      "areaPx": 1055
+    },
+    {
+      "id": 21,
+      "kind": "panel",
+      "areaPx": 62424
+    },
+    {
+      "id": 22,
+      "kind": "panel",
+      "areaPx": 8683
+    },
+    {
+      "id": 23,
+      "kind": "panel",
+      "areaPx": 62540
+    },
+    {
+      "id": 24,
+      "kind": "panel",
+      "areaPx": 8683
+    },
+    {
+      "id": 25,
+      "kind": "panel",
+      "areaPx": 61397
+    },
+    {
+      "id": 26,
+      "kind": "panel",
+      "areaPx": 26004
+    },
+    {
+      "id": 27,
+      "kind": "panel",
+      "areaPx": 26004
+    },
+    {
+      "id": 28,
+      "kind": "panel",
+      "areaPx": 9148
+    },
+    {
+      "id": 29,
+      "kind": "panel",
+      "areaPx": 2719
+    },
+    {
+      "id": 30,
+      "kind": "panel",
+      "areaPx": 2719
+    },
+    {
+      "id": 31,
+      "kind": "panel",
+      "areaPx": 406040
+    },
+    {
+      "id": 32,
+      "kind": "panel",
+      "areaPx": 2211
+    },
+    {
+      "id": 33,
+      "kind": "panel",
+      "areaPx": 6743
+    },
+    {
+      "id": 34,
+      "kind": "panel",
+      "areaPx": 207257
+    },
+    {
+      "id": 35,
+      "kind": "panel",
+      "areaPx": 82637
+    }
+  ]
+}

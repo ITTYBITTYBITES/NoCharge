@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { trackStudioInteraction } from '../analytics/studioAnalytics';
 import {
   artworkAssetUrl,
   loadArtworkManifest,
@@ -23,13 +24,22 @@ import {
   cssHexToRgb,
   FIXED_PALETTE,
   PALETTE_SIZE,
-  paletteEntry,
   pushRecentSwatch,
   recentKeyForColorIndex,
   recentKeyForRgb,
-  resolveColorCss,
   rgbToCssHex,
 } from '../engine/palette';
+import {
+  DEFAULT_MEDIUM_ID,
+  getStudioMedium,
+  mediumPaletteEntry,
+  readStoredMediumId,
+  resolveMediumColorCss,
+  STUDIO_MEDIUMS,
+  writeStoredMediumId,
+  type StudioMediumId,
+} from '../engine/mediums';
+import { buildMediumTile, MEDIUM_TILE_SIZE, type MediumFinish } from '../engine/texture';
 import { canvasToPngBuffer, downloadBlob, exportStudioPdf } from '../engine/pdfExport';
 import { useStudioTheme } from '../studioTheme';
 import {
@@ -126,6 +136,28 @@ function clampScale(scale: number): number {
   return Math.min(MAX_SCALE, Math.max(MIN_SCALE, scale));
 }
 
+const mediumTileCache = new Map<MediumFinish, HTMLCanvasElement>();
+
+/** Lazily build a deterministic, seamless texture tile in the browser. */
+function mediumTileCanvas(finish: MediumFinish): HTMLCanvasElement {
+  const cached = mediumTileCache.get(finish);
+  if (cached) return cached;
+  const tile = document.createElement('canvas');
+  tile.width = MEDIUM_TILE_SIZE;
+  tile.height = MEDIUM_TILE_SIZE;
+  const context = tile.getContext('2d');
+  if (context) {
+    const rgba = buildMediumTile(finish);
+    context.putImageData(
+      new ImageData(new Uint8ClampedArray(rgba), MEDIUM_TILE_SIZE, MEDIUM_TILE_SIZE),
+      0,
+      0,
+    );
+  }
+  mediumTileCache.set(finish, tile);
+  return tile;
+}
+
 export function ArtworkWorkspace() {
   const { slug = '' } = useParams();
   const { theme: studioTheme, toggleTheme } = useStudioTheme();
@@ -140,6 +172,7 @@ export function ArtworkWorkspace() {
   const [overridesVersion, setOverridesVersion] = useState(0);
   const [historyVersion, setHistoryVersion] = useState(0);
   const [tool, setTool] = useState<Tool>('fill');
+  const [mediumId, setMediumId] = useState<StudioMediumId>(DEFAULT_MEDIUM_ID);
   const [choice, setChoice] = useState<PaletteChoice>({ kind: 'palette', index: 9 });
   const [recents, setRecents] = useState<readonly string[]>([]);
   const [previewRegion, setPreviewRegion] = useState<number | null>(null);
@@ -156,7 +189,7 @@ export function ArtworkWorkspace() {
   const [paletteDrawerOpen, setPaletteDrawerOpen] = useState(false);
   const [immersive, setImmersive] = useState(false);
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
-  const [activePaletteSetId, setActivePaletteSetId] = useState(FIXED_PALETTE_SET.id);
+  const activeMedium = getStudioMedium(mediumId);
   const [pendingFork, setPendingFork] = useState<{
     readonly record: StudioSaveRecord;
     readonly evict: readonly StudioSaveRecord[];
@@ -173,8 +206,14 @@ export function ArtworkWorkspace() {
   const saveTimerRef = useRef<number | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const fillCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const textureCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const maskCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const outlineImgRef = useRef<HTMLImageElement | null>(null);
   const imageDataRef = useRef<{ imageData: ImageData; data32: Uint32Array } | null>(null);
+  const maskDataRef = useRef<{ imageData: ImageData; data32: Uint32Array } | null>(null);
+  const openTrackedRef = useRef<string | null>(null);
+  const firstFillTrackedRef = useRef<string | null>(null);
+  const lastSaveEventAtRef = useRef(0);
   const pointersRef = useRef(new Map<number, { x: number; y: number }>());
   const gestureRef = useRef<Gesture>(freshGesture());
   const viewRef = useRef(view);
@@ -230,6 +269,16 @@ export function ArtworkWorkspace() {
       setManifest(loadedManifest);
       setModel(loadedModel);
       setLoadState('ready');
+
+      // Restore the last medium choice (local only) and track sheet opens once.
+      const storedMedium = readStoredMediumId();
+      setMediumId(storedMedium);
+      const openKey = `${loadedManifest.slug}:${loadedManifest.rev}`;
+      if (openTrackedRef.current !== openKey) {
+        openTrackedRef.current = openKey;
+        firstFillTrackedRef.current = null;
+        trackStudioInteraction(loadedManifest.slug, 'open', storedMedium);
+      }
 
       // Recents (session convenience; stored locally, never uploaded).
       try {
@@ -295,9 +344,11 @@ export function ArtworkWorkspace() {
   // ---------------------------------------------------------- rendering
 
   const currentFillCss = useCallback((): string | null => {
-    if (choice.kind === 'palette') return resolveColorCss(choice.index, overridesRef.current);
+    if (choice.kind === 'palette') {
+      return resolveMediumColorCss(mediumId, choice.index, overridesRef.current);
+    }
     return rgbToCssHex(choice.rgb);
-  }, [choice]);
+  }, [choice, mediumId]);
 
   const currentColorIndex = useCallback((): number => {
     if (tool === 'erase') return 0;
@@ -334,7 +385,7 @@ export function ArtworkWorkspace() {
     const { imageData, data32 } = imageDataRef.current;
     const lut = new Uint32Array(manifest.regionCount + 1);
     for (const [regionId, colorIndex] of fillsRef.current.entries()) {
-      const css = resolveColorCss(colorIndex, overridesRef.current);
+      const css = resolveMediumColorCss(mediumId, colorIndex, overridesRef.current);
       if (css && regionId >= 1 && regionId <= manifest.regionCount) {
         lut[regionId] = hexToAbgr(css, 255);
       }
@@ -346,7 +397,49 @@ export function ArtworkWorkspace() {
     const labels = model.labels;
     for (let i = 0; i < labels.length; i += 1) data32[i] = lut[labels[i]];
     context.putImageData(imageData, 0, 0);
-  }, [manifest, model, previewRegion, tool, currentFillCss]);
+
+    // Medium finish: clip a deterministic procedural tile to filled regions
+    // via the exact same label map. Clear / omit it for Classic flat fills.
+    const texture = textureCanvasRef.current;
+    if (!texture) return;
+    if (texture.width !== manifest.width || texture.height !== manifest.height) {
+      texture.width = manifest.width;
+      texture.height = manifest.height;
+    }
+    const textureContext = texture.getContext('2d');
+    if (!textureContext) return;
+    textureContext.clearRect(0, 0, manifest.width, manifest.height);
+    const finish = getStudioMedium(mediumId).finish;
+    if (finish === 'flat') return;
+    const pattern = textureContext.createPattern(mediumTileCanvas(finish), 'repeat');
+    if (!pattern) return;
+    let mask = maskCanvasRef.current;
+    if (!mask) {
+      mask = document.createElement('canvas');
+      maskCanvasRef.current = mask;
+    }
+    if (mask.width !== manifest.width || mask.height !== manifest.height) {
+      mask.width = manifest.width;
+      mask.height = manifest.height;
+    }
+    const maskContext = mask.getContext('2d');
+    if (!maskContext) return;
+    if (!maskDataRef.current || maskDataRef.current.data32.length !== labels.length) {
+      const created = maskContext.createImageData(manifest.width, manifest.height);
+      maskDataRef.current = {
+        imageData: created,
+        data32: new Uint32Array(created.data.buffer as ArrayBuffer),
+      };
+    }
+    const { imageData: maskImage, data32: mask32 } = maskDataRef.current;
+    for (let i = 0; i < labels.length; i += 1) mask32[i] = data32[i] !== 0 ? 0xffffffff : 0;
+    maskContext.putImageData(maskImage, 0, 0);
+    textureContext.fillStyle = pattern;
+    textureContext.fillRect(0, 0, manifest.width, manifest.height);
+    textureContext.globalCompositeOperation = 'destination-in';
+    textureContext.drawImage(mask, 0, 0);
+    textureContext.globalCompositeOperation = 'source-over';
+  }, [manifest, model, previewRegion, tool, currentFillCss, mediumId]);
 
   // Redraw whenever fills, overrides, preview, tool, or choice change.
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -381,6 +474,26 @@ export function ArtworkWorkspace() {
     });
   }, []);
 
+  /** Emit the one-per-sheet first_fill interaction (non-PII slug + medium). */
+  const trackFirstFill = useCallback(() => {
+    if (!manifest) return;
+    const key = `${manifest.slug}:${manifest.rev}`;
+    if (firstFillTrackedRef.current === key) return;
+    firstFillTrackedRef.current = key;
+    trackStudioInteraction(manifest.slug, 'first_fill', mediumId);
+  }, [manifest, mediumId]);
+
+  /** Switch medium, remember it locally, and report the palette switch. */
+  const selectMedium = useCallback(
+    (next: StudioMediumId) => {
+      if (next === mediumId) return;
+      setMediumId(next);
+      writeStoredMediumId(next);
+      if (manifest) trackStudioInteraction(manifest.slug, 'palette_switch', next);
+    },
+    [mediumId, manifest],
+  );
+
   const applyChanges = useCallback(
     (label: string, requested: readonly { regionId: number; after: number }[]): boolean => {
       const next = new Map(fillsRef.current);
@@ -400,11 +513,12 @@ export function ArtworkWorkspace() {
       const after = currentColorIndex();
       const label = tool === 'erase' ? 'Erase region' : 'Fill region';
       if (applyChanges(label, [{ regionId, after }]) && after > 0) {
+        trackFirstFill();
         if (choice.kind === 'palette') pushRecent(recentKeyForColorIndex(choice.index));
         else pushRecent(recentKeyForRgb(choice.rgb));
       }
     },
-    [manifest, currentColorIndex, applyChanges, tool, choice, pushRecent],
+    [manifest, currentColorIndex, applyChanges, tool, choice, pushRecent, trackFirstFill],
   );
 
   const pickRegion = useCallback(
@@ -415,7 +529,7 @@ export function ArtworkWorkspace() {
         return;
       }
       const overrideRgb = overridesRef.current.get(colorIndex);
-      const fixed = paletteEntry(colorIndex);
+      const fixed = mediumPaletteEntry(mediumId, colorIndex);
       if (fixed && overrideRgb === undefined) {
         setChoice({ kind: 'palette', index: colorIndex });
         pushRecent(recentKeyForColorIndex(colorIndex));
@@ -428,7 +542,7 @@ export function ArtworkWorkspace() {
       }
       setTool('fill');
     },
-    [pushRecent],
+    [pushRecent, mediumId],
   );
 
   const handleUndo = useCallback(() => {
@@ -726,6 +840,7 @@ export function ArtworkWorkspace() {
     }
     const label = tool === 'erase' ? 'Clear all seams' : 'Fill all seams';
     if (applyChanges(label, requested)) {
+      if (after > 0) trackFirstFill();
       setStatus(
         tool === 'erase'
           ? 'Cleared every seam (one undo step).'
@@ -734,7 +849,7 @@ export function ArtworkWorkspace() {
     } else {
       setStatus('Seams already match the current color — nothing to change.');
     }
-  }, [manifest, currentColorIndex, applyChanges, tool]);
+  }, [manifest, currentColorIndex, applyChanges, tool, trackFirstFill]);
 
   const resetSheet = useCallback(() => {
     const requested = [...fillsRef.current.keys()].map((regionId) => ({
@@ -818,9 +933,16 @@ export function ArtworkWorkspace() {
     setSaveState('saving');
     const saved = await persistRecord(record);
     setSaveState(saved ? 'saved' : 'error');
+    if (saved && manifest) {
+      const now = Date.now();
+      if (now - lastSaveEventAtRef.current > 5000) {
+        lastSaveEventAtRef.current = now;
+        trackStudioInteraction(manifest.slug, 'save', mediumId);
+      }
+    }
     if (saveTimerRef.current !== null) window.clearTimeout(saveTimerRef.current);
     saveTimerRef.current = window.setTimeout(() => setSaveState('idle'), 2500);
-  }, [buildRecord, persistRecord]);
+  }, [buildRecord, persistRecord, manifest, mediumId]);
 
   const nextForkLabel = useCallback((existing: readonly StudioSaveRecord[]): string => {
     const labels = new Set(existing.map((record) => record.label));
@@ -846,8 +968,9 @@ export function ArtworkWorkspace() {
     }
     if (plan.evict.length > 0) await deleteStudioSaves(plan.evict.map((r) => r.key));
     await persistRecord(record);
+    trackStudioInteraction(manifest.slug, 'save', mediumId);
     await refreshForks(manifest.slug, manifest.rev);
-  }, [manifest, buildRecord, nextForkLabel, persistRecord, refreshForks]);
+  }, [manifest, buildRecord, nextForkLabel, persistRecord, refreshForks, mediumId]);
 
   const confirmPendingFork = useCallback(async () => {
     if (!pendingFork || !manifest) return;
@@ -922,6 +1045,12 @@ export function ArtworkWorkspace() {
     context.fillStyle = '#ffffff';
     context.fillRect(0, 0, manifest.width, manifest.height);
     context.drawImage(fillCanvasRef.current, 0, 0);
+    // PNG/share carries the subtle medium finish; the printable PDF below
+    // uses blankCanvas() instead, so paper output stays clean flat line art.
+    const texture = textureCanvasRef.current;
+    if (texture && texture.width === manifest.width && texture.height === manifest.height) {
+      context.drawImage(texture, 0, 0);
+    }
     const outline = outlineImgRef.current;
     if (outline && outlineReady) context.drawImage(outline, 0, 0, manifest.width, manifest.height);
     return canvas;
@@ -988,13 +1117,14 @@ export function ArtworkWorkspace() {
     try {
       const bytes = await canvasToPngBuffer(canvas);
       downloadBlob(new Blob([bytes], { type: 'image/png' }), `${manifest.slug}.png`);
+      trackStudioInteraction(manifest.slug, 'export', mediumId);
       setStatus('PNG downloaded.');
     } catch {
       setStatus('PNG download failed — your coloring on this device is unchanged.');
     } finally {
       setBusy(null);
     }
-  }, [manifest, busy, compositeCanvas]);
+  }, [manifest, busy, compositeCanvas, mediumId]);
 
   const handleDownloadPrintablePdf = useCallback(async () => {
     if (!manifest || busy) return;
@@ -1010,20 +1140,44 @@ export function ArtworkWorkspace() {
         pagePng,
       });
       downloadBlob(pdf, `${manifest.slug}-printable.pdf`);
+      trackStudioInteraction(manifest.slug, 'export', mediumId);
       setStatus('Printable PDF downloaded.');
     } catch {
       setStatus('Printable PDF export failed — your coloring on this device is unchanged. Try the PNG download instead.');
     } finally {
       setBusy(null);
     }
-  }, [manifest, busy, blankCanvas]);
+  }, [manifest, busy, blankCanvas, mediumId]);
 
   const handlePrint = useCallback(() => {
     setOverflowOpen(false);
     setExportOpen(false);
+    if (manifest) trackStudioInteraction(manifest.slug, 'print', mediumId);
     setStatus('Opening print preview — only the sheet will print.');
     window.requestAnimationFrame(() => window.print());
-  }, []);
+  }, [manifest, mediumId]);
+
+  /** Compact medium pill switcher (shared by the tray and the palette drawer). */
+  const renderMediumSwitch = () => (
+    <div className="studio-medium-switch" role="group" aria-label="Medium">
+      <span className="studio-tool-label">Medium</span>
+      {STUDIO_MEDIUMS.map((medium) => {
+        const selected = mediumId === medium.id;
+        return (
+          <button
+            key={medium.id}
+            type="button"
+            className={`studio-chip studio-chip--sm${selected ? ' is-active' : ''}`}
+            aria-pressed={selected}
+            aria-label={`${medium.label} medium`}
+            onClick={() => selectMedium(medium.id)}
+          >
+            {medium.label}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   // ------------------------------------------------------------- renders
 
@@ -1354,8 +1508,9 @@ export function ArtworkWorkspace() {
             </button>
           </div>
 
+          {renderMediumSwitch()}
           <div className="studio-palette-grid" role="group" aria-label="Palette">
-            {FIXED_PALETTE.map((entry) => {
+            {activeMedium.colors.map((entry) => {
               const selected =
                 tool === 'fill' && choice.kind === 'palette' && choice.index === entry.index;
               return (
@@ -1408,7 +1563,7 @@ export function ArtworkWorkspace() {
                 let label = 'Recent color';
                 if (key.startsWith('p')) {
                   const index = Number.parseInt(key.slice(1), 10);
-                  const entry = paletteEntry(index);
+                  const entry = mediumPaletteEntry(mediumId, index);
                   if (entry) {
                     css = rgbToCssHex(entry.rgb);
                     label = entry.name;
@@ -1511,16 +1666,7 @@ export function ArtworkWorkspace() {
             aria-label="Palette"
           >
             <div className="studio-palette-drawer__head">
-              <label className="studio-palette-drawer__label">
-                Palette set
-                <select
-                  value={activePaletteSetId}
-                  onChange={(event) => setActivePaletteSetId(event.target.value)}
-                  aria-label="Palette set"
-                >
-                  <option value={FIXED_PALETTE_SET.id}>{FIXED_PALETTE_SET.name}</option>
-                </select>
-              </label>
+              {renderMediumSwitch()}
               <button
                 type="button"
                 className="studio-chip studio-chip--sm"
@@ -1530,7 +1676,7 @@ export function ArtworkWorkspace() {
               </button>
             </div>
             <div className="studio-palette-drawer__grid" role="group" aria-label="Palette">
-              {FIXED_PALETTE_SET.colors.map((entry) => {
+              {activeMedium.colors.map((entry) => {
                 const selected =
                   tool === 'fill' && choice.kind === 'palette' && choice.index === entry.index;
                 return (
@@ -1582,7 +1728,7 @@ export function ArtworkWorkspace() {
                   let label = 'Recent color';
                   if (key.startsWith('p')) {
                     const index = Number.parseInt(key.slice(1), 10);
-                    const entry = paletteEntry(index);
+                    const entry = mediumPaletteEntry(mediumId, index);
                     if (entry) {
                       css = rgbToCssHex(entry.rgb);
                       label = entry.name;
@@ -1660,6 +1806,11 @@ export function ArtworkWorkspace() {
                 aria-describedby="studio-stage-hint"
               >
                 <canvas ref={fillCanvasRef} className="studio-stage__fill" />
+                <canvas
+                  ref={textureCanvasRef}
+                  className="studio-stage__texture"
+                  aria-hidden="true"
+                />
                 <img
                   ref={outlineImgRef}
                   className="studio-stage__outline"

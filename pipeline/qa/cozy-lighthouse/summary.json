@@ -1,0 +1,25 @@
+{
+  "slug": "cozy-lighthouse",
+  "rev": 1,
+  "webReady": true,
+  "printOnly": false,
+  "regionCount": 35,
+  "seamCount": 0,
+  "speckCount": 8,
+  "speckPx": 16,
+  "speckFraction": 4e-06,
+  "gapPassesUsed": 0,
+  "thresholdMode": "otsu",
+  "diagnostics": {
+    "illumination_range": 0.0,
+    "otsu_level": 0,
+    "otsu_ink_coverage": 0.0629,
+    "escalated": false,
+    "runaway_warning": "largest region exceeds 45% of paper area (diagnostic only)"
+  },
+  "expectedRegions": 35,
+  "expectedSeams": 0,
+  "reasons": [],
+  "width": 2000,
+  "height": 2000
+}

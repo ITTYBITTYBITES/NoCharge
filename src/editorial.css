@@ -1022,13 +1022,27 @@
 
 /* Printables hub kits: curated sets of existing sheets with companion guides. */
 .printable-kit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.printable-kit { min-width: 0; padding: 20px; border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); }
+.printable-kit { min-width: 0; padding: 20px; display: flex; flex-direction: column; border: 1px solid var(--border-soft); border-radius: var(--radius-md); background: var(--paper-strong); }
+.printable-kit[hidden] { display: none !important; }
 .printable-kit h3 { margin: 8px 0 0; font-size: 20px; }
-.printable-kit ul { list-style: none; margin: 12px 0 0; padding: 0; }
-.printable-kit li + li { border-top: 1px solid var(--border-soft); }
-.printable-kit li a { display: flex; align-items: center; min-height: 44px; padding-block: 8px; text-decoration: underline; text-underline-offset: 3px; }
-.printable-kit__links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 12px 0 0; }
-.printable-kit__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+.printable-kit-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.printable-kit-filter__pill { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px; border: 1px solid var(--border-medium); border-radius: 99px; background: var(--paper-strong); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.printable-kit-filter__pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper-strong); }
+.printable-kit-filter__count { font-size: 12px; font-weight: 800; opacity: .72; }
+.printable-kit-filter-note { margin: 0 0 16px; color: var(--text-muted); font-size: 13px; font-weight: 650; }
+.printable-kit-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+.printable-kit-chip { display: inline-flex; align-items: center; width: fit-content; padding: 2px 10px; border: 1px solid var(--border-medium); border-radius: 99px; background: var(--surface-muted); color: var(--ink); font-size: 12px; font-weight: 750; letter-spacing: .02em; }
+.printable-kit-sheets { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+.printable-kit-sheets li { border: 1px solid var(--border-medium); border-radius: 10px; background: var(--surface-muted); }
+.printable-kit-sheets a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; text-decoration: none; font-weight: 600; }
+.printable-kit-sheets a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.printable-kit-more { margin-top: 8px; }
+.printable-kit-more summary { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px dashed var(--border-medium); border-radius: 10px; cursor: pointer; font-weight: 700; }
+.printable-kit-sheets--more { margin-top: 8px; }
+.printable-kit__links { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.printable-kit__footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-soft); }
+.printable-kit__links a { display: inline-flex; align-items: center; min-height: 44px; }
+.printable-kit__guide { font-weight: 800; }
 .printable-kit-badge { display: inline-flex; align-items: center; width: fit-content; margin: 0; padding: 2px 10px; border: 1px solid var(--border-medium); border-radius: 99px; background: var(--surface-muted); color: var(--ink); font-size: 12px; font-weight: 750; letter-spacing: .02em; }
 .printable-kit-badge--sheet { margin-bottom: 6px; }
 @media (max-width: 680px) {
@@ -1052,6 +1066,13 @@
 .printable-kit .label-note { color: #4a463f; }
 .printable-kit a { color: #1d3f6e; }
 .printable-kit-badge { color: #1d1b17; background: #f1ede4; border-color: #6b655c; }
+.printable-kit-chip { color: #1d1b17; background: #f1ede4; border-color: #6b655c; }
+.printable-kit-sheets li { background: #f7f3ea; border-color: #6b655c; }
+.printable-kit-more summary { border-color: #6b655c; }
+.printable-kit__footer { border-top-color: #d8d2c4; }
+.printable-kit-filter-note { color: #4a463f; }
+.printable-kit-filter__pill { color: #1d1b17; background: #fffdf8; border-color: #6b655c; }
+.printable-kit-filter__pill[aria-pressed="true"] { color: #fffdf8; background: #1d1b17; border-color: #1d1b17; }
 :root[data-theme="dark"] .printable-kit { color: #f4f1ea; background: #1f1d1a; border-color: #8c857a; }
 :root[data-theme="dark"] .printable-kit h3,
 :root[data-theme="dark"] .printable-kit p,
@@ -1059,13 +1080,23 @@
 :root[data-theme="dark"] .printable-kit .label-note { color: #c9c3b8; }
 :root[data-theme="dark"] .printable-kit a { color: #9cc3ff; }
 :root[data-theme="dark"] .printable-kit-badge { color: #f4f1ea; background: #2d2a25; border-color: #8c857a; }
+:root[data-theme="dark"] .printable-kit-chip { color: #f4f1ea; background: #2d2a25; border-color: #8c857a; }
+:root[data-theme="dark"] .printable-kit-sheets li { background: #2d2a25; border-color: #8c857a; }
+:root[data-theme="dark"] .printable-kit-more summary { border-color: #8c857a; }
+:root[data-theme="dark"] .printable-kit__footer { border-top-color: #57534c; }
+:root[data-theme="dark"] .printable-kit-filter-note { color: #c9c3b8; }
+:root[data-theme="dark"] .printable-kit-filter__pill { color: #f4f1ea; background: #1f1d1a; border-color: #8c857a; }
+:root[data-theme="dark"] .printable-kit-filter__pill[aria-pressed="true"] { color: #1f1d1a; background: #f4f1ea; border-color: #f4f1ea; }
 
 @media print {
   .printable-kits-page .printable-category-back,
   .printable-kits-page .printable-kit__links,
+  .printable-kits-page .printable-kit-filter,
+  .printable-kits-page .printable-kit-filter-note,
   .printable-kits-page .breadcrumbs,
   .printable-kits-page .ad-slot,
   .printable-kits-callout { display: none !important; }
+  .printable-kit-sheets li { background: #fff; border-color: #000; }
   .printable-kit { break-inside: avoid; border-color: #000; background: #fff; color: #000; }
   .printable-kit h3, .printable-kit p, .printable-kit li, .printable-kit a { color: #000; }
 }

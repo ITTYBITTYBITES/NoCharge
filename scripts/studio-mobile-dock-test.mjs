@@ -7,9 +7,12 @@ assert.ok(tsx.includes('aria-haspopup="dialog"'), 'palette button announces dial
 assert.ok(tsx.includes('className="studio-chip__dot"'), 'palette button active-colour dot');
 assert.ok(tsx.includes("tool === 'fill'"), 'palette dot tracks fill mode');
 assert.ok(tsx.includes('currentFillCss()'), 'palette dot shows the active colour');
-assert.ok(tsx.includes("{FIXED_PALETTE_SET.colors.map((entry) => {"), 'drawer renders the 28-colour set');
-assert.ok(tsx.includes('aria-label="Palette set"'), 'drawer palette-selector slot');
-assert.ok(tsx.includes("value={activePaletteSetId}"), 'drawer palette set is controlled');
+assert.ok(tsx.includes("{activeMedium.colors.map((entry) => {"), 'drawer and tray render the active medium 28-colour set');
+assert.ok(tsx.includes('aria-label="Medium"'), 'medium pill switcher slot (tray + drawer)');
+assert.ok(tsx.includes('renderMediumSwitch()'), 'medium switcher is shared by tray and drawer');
+assert.ok(tsx.includes('writeStoredMediumId(next)'), 'medium selection persists to localStorage');
+assert.ok(tsx.includes('readStoredMediumId()'), 'medium selection is restored on sheet load');
+assert.ok(tsx.includes('studio-stage__texture'), 'medium finish texture layer is mounted on the stage');
 assert.ok(tsx.includes('FIXED_PALETTE_SET'), 'data model present');
 assert.ok(tsx.includes('studio-chip--icon-only'), 'overflow trigger class');
 assert.ok(tsx.includes('More actions'), 'overflow trigger label');

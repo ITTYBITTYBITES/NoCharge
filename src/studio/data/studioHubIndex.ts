@@ -31,9 +31,14 @@ export interface StudioArtworkSummary {
  * outline.webp). The deliberately leaky `broken-sun-pilot` sheet stays
  * print-only in `pipeline/pilot-output/` and is intentionally absent
  * here. Pilot sources are procedural (no `/printables/` counterpart
- * yet), so `printableSlug` is omitted (0..1 allows none). Count (4) is
- * below the 12-sheet indexable threshold: hubs and artwork pages stay
- * `noindex`, artwork routes remain dynamic-only.
+ * yet), so `printableSlug` is omitted (0..1 allows none).
+ *
+ * Wave 2 (pipeline/run_batch2.py): four more procedural sheets promoted
+ * to `webReady` with zero seams and no sub-735px sliver regions —
+ * cozy-lighthouse (35), terrarium-jar (31), mushroom-cottage (39),
+ * geometric-koi (36). Count (8) is still below the 12-sheet indexable
+ * threshold: hubs and artwork pages stay `noindex`, artwork routes
+ * remain dynamic-only.
  */
 export const STUDIO_ARTWORKS: readonly StudioArtworkSummary[] = [
   {
@@ -73,6 +78,46 @@ export const STUDIO_ARTWORKS: readonly StudioArtworkSummary[] = [
     style: 'storybook',
     regionCount: 16, // rev 2: beak-tip sliver removed in the PR #3 source check
     hasSeams: true,
+    webReady: true,
+    printOnly: false,
+  },
+  {
+    slug: 'cozy-lighthouse',
+    title: 'Cozy Lighthouse',
+    subject: 'scene',
+    style: 'storybook',
+    regionCount: 35,
+    hasSeams: false,
+    webReady: true,
+    printOnly: false,
+  },
+  {
+    slug: 'terrarium-jar',
+    title: 'Terrarium Jar',
+    subject: 'botanical',
+    style: 'storybook',
+    regionCount: 31,
+    hasSeams: false,
+    webReady: true,
+    printOnly: false,
+  },
+  {
+    slug: 'mushroom-cottage',
+    title: 'Mushroom Cottage',
+    subject: 'scene',
+    style: 'storybook',
+    regionCount: 39,
+    hasSeams: false,
+    webReady: true,
+    printOnly: false,
+  },
+  {
+    slug: 'geometric-koi',
+    title: 'Geometric Koi',
+    subject: 'animals',
+    style: 'geometric',
+    regionCount: 36,
+    hasSeams: false,
     webReady: true,
     printOnly: false,
   },

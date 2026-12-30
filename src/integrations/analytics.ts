@@ -12,6 +12,7 @@ export type NoChargeEvent =
   | { type: 'tool_run'; tool_name: string; action?: string }
   | { type: 'experience_engagement'; experience_id: string; action: 'start' | 'complete' }
   | { type: 'guide_engagement'; guide_id: string; action: 'open' | 'complete' }
+  | { type: 'studio_sheet_interaction'; sheet_slug: string; action: 'open' | 'first_fill' | 'palette_switch' | 'save' | 'print' | 'export'; palette_id?: string }
   | { type: 'google_play_outbound_click'; experience_id: string }
   | { type: 'shop_outbound_click'; destination: 'square-online'; brand_slug?: string; store_id?: string };
 
@@ -109,6 +110,14 @@ function ga4EventParams(event: NoChargeEvent): Record<string, string | number> |
       const guideId = safeEventSlug(event.guide_id);
       return guideId && ['open', 'complete'].includes(event.action)
         ? { guide_id: guideId, action: event.action }
+        : null;
+    }
+    case 'studio_sheet_interaction': {
+      const sheetSlug = safeEventSlug(event.sheet_slug);
+      const paletteId = event.palette_id === undefined ? null : safeEventSlug(event.palette_id);
+      const allowedActions = ['open', 'first_fill', 'palette_switch', 'save', 'print', 'export'];
+      return sheetSlug && allowedActions.includes(event.action) && (event.palette_id === undefined || paletteId)
+        ? { sheet_slug: sheetSlug, action: event.action, ...(paletteId ? { palette_id: paletteId } : {}) }
         : null;
     }
     case 'google_play_outbound_click': {
