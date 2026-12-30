@@ -94,9 +94,14 @@ try {
     }, { key, seed, locale, theme });
     const p = await c.newPage(); await p.goto(origin); await hydrated(p);
     assert.equal(await p.locator('[data-recently-played]').count(),0,'Homepage never shows private return links');
-    // One featured Experience card: the two withdrawn cards are gone from the
-    // spotlight and the lower shelf, and no empty supporting column is left.
-    assert.equal(await p.locator('[data-editorial-features] article').count(),1);
+    // One featured Color Studio card: Shattered Foil remains on the lower
+    // Experiences shelf, the two withdrawn cards are gone, and no empty
+    // supporting column is left.
+    const spotlight = p.locator('[data-editorial-features]');
+    assert.equal(await spotlight.locator('article').count(),1);
+    assert.equal(await spotlight.locator('[data-entry-slug="color-studio"]').count(),1,'the spotlight features Color Studio');
+    assert.ok((await spotlight.locator('a[href="/studio/"]').count()) >= 1,'the spotlight links to Color Studio');
+    assert.ok((await p.locator('a[href="/experiences/shattered-foil/"]').count()) >= 1,'Shattered Foil remains on the homepage Experiences shelf');
     assert.equal(await p.locator('.home-spotlight__supporting').count(),0,'the trimmed spotlight keeps no empty column');
     assert.equal(await p.locator('a[href="/experiences/yearglass-sanctuary/"]').count(),0,'the Yearglass Sanctuary card is withdrawn from the homepage');
     assert.equal(await p.locator('a[href="/experiences/barn-road-chronicles/"]').count(),0,'the Barn Road Chronicles: Act 1 card is withdrawn from the homepage');

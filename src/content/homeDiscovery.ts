@@ -1,20 +1,23 @@
 import { getPublishedManifestEntries } from './manifest';
+import { STUDIO_WEBREADY_COUNT } from '../studio/data/studioHubIndex';
 
 /**
  * Editorial order only. Targets, titles and descriptions come from the live manifest.
  *
- * The homepage shows one featured Experience card. Yearglass Sanctuary and
- * Barn Road Chronicles: Act 1 keep their published `/experiences/*` pages, but
- * their cards are no longer part of the homepage display.
+ * The homepage spotlight features Color Studio (`/studio/`) — the browser
+ * stained-glass coloring studio — in place of the former Shattered Foil
+ * card. Shattered Foil itself is untouched: it keeps its published
+ * `/experiences/shattered-foil/` page and its card on the homepage
+ * Experiences shelf below. Yearglass Sanctuary and Barn Road Chronicles:
+ * Act 1 likewise keep their published pages; only their homepage cards
+ * are withdrawn (see HOME_EXPERIENCE_CARD_EXCLUSIONS).
  */
-export const HOME_FEATURED_SLUGS = ['shattered-foil'] as const;
-export function getHomeHighlights() {
-  const entries = getPublishedManifestEntries();
-  return HOME_FEATURED_SLUGS.flatMap(slug => {
-    const entry = entries.find(candidate => candidate.slug === slug);
-    return entry ? [entry] : [];
-  });
-}
+export const HOME_FEATURED_STUDIO = {
+  slug: 'color-studio',
+  title: 'Color Studio',
+  summary: `Fill ${STUDIO_WEBREADY_COUNT} original stained-glass sheets in your browser with Classic, Wax Crayon, or Colored Pencil mediums. Saves stay on this device, finished art exports to PNG or prints cleanly on US Letter and A4, and there are no ads.`,
+  href: '/studio/',
+} as const;
 
 export function getRecentlyPlayedArcadeEntries(ids: readonly string[]) {
   const entries = getPublishedManifestEntries();

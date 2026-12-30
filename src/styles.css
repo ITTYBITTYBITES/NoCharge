@@ -4185,9 +4185,7 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
 .home-spotlight__copy > p:not(.eyebrow) { color: var(--text-secondary); line-height: 1.65; }
 .home-spotlight__copy .button { margin-top: 12px; }
 .home-spotlight__art { display: flex; align-items: center; justify-content: center; min-height: 190px; padding: 28px; background: var(--surface-muted); }
-.home-spotlight__art span { display: grid; place-items: center; width: 90px; height: 126px; border: 2px solid var(--text-accent); border-radius: 12px; color: var(--ink); background: var(--paper-strong); font-size: 42px; transform: rotate(-12deg); }
-.home-spotlight__art span:nth-child(2) { transform: translateY(-10px); color: var(--text-accent); }
-.home-spotlight__art span:nth-child(3) { transform: rotate(12deg); }
+.home-spotlight__art svg { display: block; width: min(340px, 100%); height: auto; }
 .home-spotlight__supporting { display: grid; gap: 20px; min-width: 0; }
 /* One featured Experience card: the lead spans the shelf and splits art and copy
    side by side, so removing the two supporting cards leaves no empty column. */

@@ -222,6 +222,8 @@ export function ArtworkWorkspace() {
   viewRef.current = view;
 
   const draftTimerRef = useRef<number | null>(null);
+  const manifestRef = useRef<StudioArtworkManifest | null>(null);
+  manifestRef.current = manifest;
   // Guards the autosave flush: writes only happen after the load effect
   // has finished restoring, so an eagerly flushed empty fill map can
   // never overwrite a saved draft before it is read back.
@@ -229,29 +231,30 @@ export function ArtworkWorkspace() {
 
   /** Persist the working draft to localStorage right now. */
   const flushDraftSave = useCallback(() => {
-    if (!manifest || !draftReadyRef.current) return;
+    const activeManifest = manifestRef.current;
+    if (!activeManifest || !draftReadyRef.current) return;
     if (draftTimerRef.current !== null) {
       window.clearTimeout(draftTimerRef.current);
       draftTimerRef.current = null;
     }
     writeStudioDraft({
-      slug: manifest.slug,
-      rev: manifest.rev,
+      slug: activeManifest.slug,
+      rev: activeManifest.rev,
       updatedAt: Date.now(),
       fills: [...fillsRef.current.entries()].filter(([, colorIndex]) => colorIndex > 0),
       overrides: [...overridesRef.current.entries()],
     });
-  }, [manifest]);
+  }, []);
 
   /** Debounced autosave (≤250ms): every edit lands in localStorage promptly. */
   const scheduleDraftSave = useCallback(() => {
-    if (!manifest || !draftReadyRef.current) return;
+    if (!manifestRef.current || !draftReadyRef.current) return;
     if (draftTimerRef.current !== null) window.clearTimeout(draftTimerRef.current);
     draftTimerRef.current = window.setTimeout(() => {
       draftTimerRef.current = null;
       flushDraftSave();
     }, 250);
-  }, [manifest, flushDraftSave]);
+  }, [flushDraftSave]);
 
   // Flush the draft when the page is hidden or goes away — mobile
   // browsers kill background tabs without firing `beforeunload`.
@@ -289,6 +292,14 @@ export function ArtworkWorkspace() {
   );
 
   useEffect(() => {
+    // A new slug can reuse this mounted workspace: flush the previous
+    // sheet's draft first, then block writes until this sheet restores.
+    flushDraftSave();
+    draftReadyRef.current = false;
+    if (draftTimerRef.current !== null) {
+      window.clearTimeout(draftTimerRef.current);
+      draftTimerRef.current = null;
+    }
     if (!hubReady) {
       setLoadState('not-ready');
       return;
@@ -401,7 +412,7 @@ export function ArtworkWorkspace() {
     return () => {
       cancelled = true;
     };
-  }, [slug, hubReady, bumpFills, bumpOverrides, bumpHistory, refreshForks]);
+  }, [slug, hubReady, bumpFills, bumpOverrides, bumpHistory, refreshForks, flushDraftSave]);
 
   // ---------------------------------------------------------- rendering
 
@@ -1077,9 +1088,10 @@ export function ArtworkWorkspace() {
       bumpFills();
       bumpOverrides();
       bumpHistory();
+      scheduleDraftSave();
       setStatus(`Opened “${record.label ?? 'your saved draft'}”.`);
     },
-    [manifest, bumpFills, bumpOverrides, bumpHistory],
+    [manifest, bumpFills, bumpOverrides, bumpHistory, scheduleDraftSave],
   );
 
   const togglePin = useCallback(

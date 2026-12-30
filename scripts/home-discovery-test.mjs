@@ -49,7 +49,10 @@ try {
   assert.deepEqual(recent.readRecentPlay(denied), []);
   assert.equal(recent.recordRecentPlay('arcade-pattern-pairs', denied), false);
   assert.equal(recent.clearRecentPlay(denied), false);
-  assert.deepEqual(discovery.getHomeHighlights().map(entry => entry.slug), ['shattered-foil'], 'the homepage features one Experience card');
+  assert.equal(discovery.HOME_FEATURED_STUDIO.slug, 'color-studio', 'the homepage spotlight features Color Studio');
+  assert.equal(discovery.HOME_FEATURED_STUDIO.href, '/studio/', 'the spotlight card points at the Color Studio hub');
+  assert.ok(discovery.HOME_FEATURED_STUDIO.summary.includes('Wax Crayon') && discovery.HOME_FEATURED_STUDIO.summary.includes('Colored Pencil'), 'spotlight copy names the mediums');
+  assert.ok(discovery.getHomeExperienceCards().some(entry => entry.slug === 'shattered-foil'), 'Shattered Foil keeps its homepage Experiences shelf card');
   assert.deepEqual([...discovery.HOME_EXPERIENCE_CARD_EXCLUSIONS], ['yearglass-sanctuary', 'barn-road-chronicles']);
   assert.deepEqual(discovery.getHomeExperienceCards().map(entry => entry.slug).filter(slug => discovery.HOME_EXPERIENCE_CARD_EXCLUSIONS.includes(slug)), [], 'the withdrawn cards are absent from the homepage experience shelf');
   assert.equal(discovery.getHomeExperienceCards().length, registry.getPublishedBySection('experiences').length - 2, 'only the two withdrawn cards leave the homepage shelf');
@@ -68,7 +71,9 @@ try {
   assert.ok(home.includes('Count: ● ● ● ● ●'), 'preview includes an authored worksheet prompt');
   assert.ok(home.includes('home-printable__sudoku') && home.includes('home-printable__logic'));
   assert.ok(home.includes('data-editorial-features'));
-  for (const entry of discovery.getHomeHighlights()) assert.ok(home.includes(`href="/experiences/${entry.slug}/"`));
+  assert.ok(home.includes(`data-entry-slug="${discovery.HOME_FEATURED_STUDIO.slug}"`), 'spotlight is the Color Studio card');
+  assert.ok(home.includes('href="/studio/"'), 'spotlight links to Color Studio');
+  assert.ok(home.includes('href="/experiences/shattered-foil/"'), 'Shattered Foil remains linked from the homepage Experiences shelf');
   // Homepage cleanup: the two withdrawn cards no longer render on `/`, while the
   // primary featured card above them and the December rail below them stay.
   for (const slug of discovery.HOME_EXPERIENCE_CARD_EXCLUSIONS) {
@@ -78,7 +83,7 @@ try {
     const route = await readFile(`dist/experiences/${slug}/index.html`, 'utf8');
     assert.ok(route.includes('href="/experiences/') || route.includes('<h1'), `${slug} still prerenders its own page`);
   }
-  assert.ok(home.includes('Explore experience'), 'the primary featured experience card is intact');
+  assert.ok(home.includes('Explore experience'), 'the featured Color Studio card keeps its action');
   assert.ok(home.includes('December, quietly'), 'the December section below the cards is intact');
   assert.ok(home.includes('data-holiday-surface="home"'), 'the December rail keeps its homepage surface');
   assert.ok(!home.includes('class="home-spotlight__supporting"'), 'the removed supporting shelf leaves no empty column');
