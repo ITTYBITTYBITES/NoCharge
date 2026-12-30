@@ -84,6 +84,22 @@ try {
         for (const [kitId, linkCount] of Object.entries(expectedKitLinks)) {
           assert.equal(await page.locator(`[data-printable-kit="${kitId}"] .printable-kit__links a`).count(), linkCount, `${kitId} kit links its companion guide${linkCount > 1 ? ' and collection' : ''}`);
         }
+        // Category filter: defaults to All, narrows to the Seasonal kit only, then resets.
+        const seasonalPill = page.getByRole('button', { name: /Seasonal/u });
+        assert.equal(await page.locator('.printable-kit-filter__pill[aria-pressed="true"]').count(), 1, 'one kit filter is pressed');
+        await seasonalPill.click();
+        assert.equal(await page.locator('.printable-kit-filter__pill[aria-pressed="true"]').innerText(), await seasonalPill.innerText(), 'Seasonal pill presses');
+        assert.equal(await page.locator('[data-printable-kit]:not([hidden])').count(), 1, 'Seasonal filter shows only the winter kit');
+        assert.equal(await page.locator('[data-printable-kit="winter"]:not([hidden])').count(), 1, 'the winter kit survives the Seasonal filter');
+        await page.getByRole('button', { name: /All 18/u }).click();
+        assert.equal(await page.locator('[data-printable-kit]:not([hidden])').count(), 18, 'All filter restores every kit');
+        // Long kits collapse behind a disclosure; short kits have none.
+        const winterDetails = page.locator('[data-printable-kit="winter"] details.printable-kit-more summary');
+        assert.match(await winterDetails.innerText(), /Show all \d+ sheets/u, 'winter kit offers a show-all disclosure');
+        assert.equal(await page.locator('[data-printable-kit="game-night"] details.printable-kit-more').count(), 0, 'six-sheet kits render without a disclosure');
+        assert.equal(await page.locator('[data-printable-kit="tic-tac-toe-alignment"] details.printable-kit-more').count(), 1, 'ten-sheet kits collapse behind a disclosure');
+        // Metadata chips carry the sheet count on every card.
+        assert.equal(await page.locator('.printable-kit-chip').count(), 36, 'every kit card shows sheet-count and category chips');
         assert.ok(await page.locator('.breadcrumbs a').count() >= 2, 'the kits subpage shows its breadcrumb');
       }
       if (['/', '/arcade/', '/arcade/daily/', '/printables/', '/arcade/sync/', '/experiences/'].includes(route)) {

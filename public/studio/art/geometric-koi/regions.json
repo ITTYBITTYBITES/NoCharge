@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "slug": "geometric-koi",
+  "rev": 1,
+  "title": "Geometric Koi",
+  "subject": "animals",
+  "style": "geometric",
+  "width": 2000,
+  "height": 2000,
+  "regionCount": 36,
+  "hasSeams": false,
+  "webReady": true,
+  "printOnly": false,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 2577532
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 1201
+    },
+    {
+      "id": 3,
+      "kind": "panel",
+      "areaPx": 37582
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 19613
+    },
+    {
+      "id": 5,
+      "kind": "panel",
+      "areaPx": 3125
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 21502
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 22575
+    },
+    {
+      "id": 8,
+      "kind": "panel",
+      "areaPx": 2712
+    },
+    {
+      "id": 9,
+      "kind": "panel",
+      "areaPx": 25383
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 42100
+    },
+    {
+      "id": 11,
+      "kind": "panel",
+      "areaPx": 2557
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 29120
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 1940
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 6237
+    },
+    {
+      "id": 15,
+      "kind": "panel",
+      "areaPx": 60587
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 12282
+    },
+    {
+      "id": 17,
+      "kind": "panel",
+      "areaPx": 16583
+    },
+    {
+      "id": 18,
+      "kind": "panel",
+      "areaPx": 12282
+    },
+    {
+      "id": 19,
+      "kind": "panel",
+      "areaPx": 57817
+    },
+    {
+      "id": 20,
+      "kind": "panel",
+      "areaPx": 7105
+    },
+    {
+      "id": 21,
+      "kind": "panel",
+      "areaPx": 14778
+    },
+    {
+      "id": 22,
+      "kind": "panel",
+      "areaPx": 14697
+    },
+    {
+      "id": 23,
+      "kind": "panel",
+      "areaPx": 9348
+    },
+    {
+      "id": 24,
+      "kind": "panel",
+      "areaPx": 22619
+    },
+    {
+      "id": 25,
+      "kind": "panel",
+      "areaPx": 27494
+    },
+    {
+      "id": 26,
+      "kind": "panel",
+      "areaPx": 1741
+    },
+    {
+      "id": 27,
+      "kind": "panel",
+      "areaPx": 7105
+    },
+    {
+      "id": 28,
+      "kind": "panel",
+      "areaPx": 7105
+    },
+    {
+      "id": 29,
+      "kind": "panel",
+      "areaPx": 7105
+    },
+    {
+      "id": 30,
+      "kind": "panel",
+      "areaPx": 24798
+    },
+    {
+      "id": 31,
+      "kind": "panel",
+      "areaPx": 16029
+    },
+    {
+      "id": 32,
+      "kind": "panel",
+      "areaPx": 7105
+    },
+    {
+      "id": 33,
+      "kind": "panel",
+      "areaPx": 7105
+    },
+    {
+      "id": 34,
+      "kind": "panel",
+      "areaPx": 38485
+    },
+    {
+      "id": 35,
+      "kind": "panel",
+      "areaPx": 7105
+    },
+    {
+      "id": 36,
+      "kind": "panel",
+      "areaPx": 7415
+    }
+  ]
+}

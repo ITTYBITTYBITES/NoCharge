@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "slug": "terrarium-jar",
+  "rev": 1,
+  "title": "Terrarium Jar",
+  "subject": "botanical",
+  "style": "storybook",
+  "width": 2000,
+  "height": 2000,
+  "regionCount": 31,
+  "hasSeams": false,
+  "webReady": true,
+  "printOnly": false,
+  "regions": [
+    {
+      "id": 1,
+      "kind": "panel",
+      "areaPx": 1970801
+    },
+    {
+      "id": 2,
+      "kind": "panel",
+      "areaPx": 983
+    },
+    {
+      "id": 3,
+      "kind": "panel",
+      "areaPx": 983
+    },
+    {
+      "id": 4,
+      "kind": "panel",
+      "areaPx": 6801
+    },
+    {
+      "id": 5,
+      "kind": "panel",
+      "areaPx": 74157
+    },
+    {
+      "id": 6,
+      "kind": "panel",
+      "areaPx": 82921
+    },
+    {
+      "id": 7,
+      "kind": "panel",
+      "areaPx": 983
+    },
+    {
+      "id": 8,
+      "kind": "panel",
+      "areaPx": 348485
+    },
+    {
+      "id": 9,
+      "kind": "panel",
+      "areaPx": 10045
+    },
+    {
+      "id": 10,
+      "kind": "panel",
+      "areaPx": 10053
+    },
+    {
+      "id": 11,
+      "kind": "panel",
+      "areaPx": 17604
+    },
+    {
+      "id": 12,
+      "kind": "panel",
+      "areaPx": 17164
+    },
+    {
+      "id": 13,
+      "kind": "panel",
+      "areaPx": 18252
+    },
+    {
+      "id": 14,
+      "kind": "panel",
+      "areaPx": 18254
+    },
+    {
+      "id": 15,
+      "kind": "panel",
+      "areaPx": 785
+    },
+    {
+      "id": 16,
+      "kind": "panel",
+      "areaPx": 7319
+    },
+    {
+      "id": 17,
+      "kind": "panel",
+      "areaPx": 3864
+    },
+    {
+      "id": 18,
+      "kind": "panel",
+      "areaPx": 11846
+    },
+    {
+      "id": 19,
+      "kind": "panel",
+      "areaPx": 4074
+    },
+    {
+      "id": 20,
+      "kind": "panel",
+      "areaPx": 861
+    },
+    {
+      "id": 21,
+      "kind": "panel",
+      "areaPx": 945
+    },
+    {
+      "id": 22,
+      "kind": "panel",
+      "areaPx": 735
+    },
+    {
+      "id": 23,
+      "kind": "panel",
+      "areaPx": 4576
+    },
+    {
+      "id": 24,
+      "kind": "panel",
+      "areaPx": 6175
+    },
+    {
+      "id": 25,
+      "kind": "panel",
+      "areaPx": 142786
+    },
+    {
+      "id": 26,
+      "kind": "panel",
+      "areaPx": 6757
+    },
+    {
+      "id": 27,
+      "kind": "panel",
+      "areaPx": 6752
+    },
+    {
+      "id": 28,
+      "kind": "panel",
+      "areaPx": 6605
+    },
+    {
+      "id": 29,
+      "kind": "panel",
+      "areaPx": 6605
+    },
+    {
+      "id": 30,
+      "kind": "panel",
+      "areaPx": 6605
+    },
+    {
+      "id": 31,
+      "kind": "panel",
+      "areaPx": 377045
+    }
+  ]
+}

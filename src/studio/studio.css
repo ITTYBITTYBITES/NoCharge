@@ -355,6 +355,14 @@
   text-transform: uppercase;
 }
 
+/* Medium pill switcher (Classic / Wax Crayon / Colored Pencil). */
+.studio-shell .studio-medium-switch {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
 .studio-shell .studio-chip {
   background: var(--st-surface);
   border: 1px solid var(--st-line);
@@ -450,6 +458,7 @@
 }
 
 .studio-shell .studio-stage__fill,
+.studio-shell .studio-stage__texture,
 .studio-shell .studio-stage__outline {
   display: block;
   height: 100%;
@@ -1048,5 +1057,11 @@
     max-width: 100%;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
+  }
+
+  /* Medium finish is a screen/PNG delight only: paper stays clean flat fills
+     under the crisp black line art. */
+  .studio-shell .studio-stage__texture {
+    display: none !important;
   }
 }

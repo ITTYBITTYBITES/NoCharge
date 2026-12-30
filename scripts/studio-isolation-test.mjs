@@ -244,6 +244,12 @@ assert.ok(workspaceSource.includes('-printable.pdf'), 'printable export filename
 assert.ok(!workspaceSource.includes('Blank outline PDF'), 'old blank-PDF label is gone');
 assert.ok(!workspaceSource.includes('Colored PDF'), 'colored PDF export was dropped in favor of PNG');
 assert.ok(workspaceSource.includes('ResizeObserver'), 'workspace auto-fits via ResizeObserver');
+assert.ok(workspaceSource.includes('renderMediumSwitch()'), 'palette tray offers the Classic / Wax Crayon / Colored Pencil switcher');
+assert.ok(workspaceSource.includes('writeStoredMediumId(next)'), 'medium choice persists locally');
+assert.ok(workspaceSource.includes("trackStudioInteraction(manifest.slug, 'palette_switch'"), 'palette switches emit the consent-gated Studio event');
+assert.ok(workspaceSource.includes("'first_fill'") && workspaceSource.includes("'print'") && workspaceSource.includes("'export'"), 'sheet interactions (first fill / print / export) emit Studio events');
+assert.ok(workspaceSource.includes('studio-stage__texture'), 'medium finish renders on a stage texture layer');
+assert.ok(/@media print[^]*studio-stage__texture[^}]*display:\s*none/u.test(studioCss), 'print hides the medium texture layer (clean paper output)');
 const codecSource = studioSources.get(path.join(studioDir, 'engine', 'codec.ts')) ?? '';
 assert.ok(codecSource.includes("'#c='"), 'compact share marker #c= exists alongside legacy #s=');
 
