@@ -305,6 +305,7 @@ export const AD_SLOT_LAYOUTS = {
   'tools-detail-post-documentation': adSlotLayout('tools-detail', 'post-documentation-footer', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
   'guides-detail-mid-editorial': adSlotLayout('guides-detail', 'mid-editorial', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
   'guides-detail-late-editorial': adSlotLayout('guides-detail', 'mid-editorial', 'editorial', 'leaderboard-728x90', 'rectangle-300x250', 'rectangle-300x250'),
+  'guides-detail-footer': adSlotLayout('guides-detail', 'page-footer', 'compact', 'leaderboard-728x90', 'mobile-leaderboard-320x50'),
   // Article pages are long-form reading. The inline unit is the compact
   // 728→468→320 ladder so a phone still gets one creative and the reading
   // column never reserves a 300x250 block.

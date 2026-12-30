@@ -26,6 +26,7 @@ import {
   reversiLegalMoves,
 } from '../modules/arcade/phase4c-engines';
 import type { Phase4cGameId } from '../modules/arcade/phase4c-engines';
+import wordsLanguageBatchFile from './words-language-batch.json';
 
 function equal(actual: unknown, expected: unknown, message: string): void {
   if (actual !== expected) throw new Error(`${message}: expected ${String(expected)}, got ${String(actual)}`);
@@ -631,6 +632,17 @@ const sudokuLayouts = sudokuSheets.map((entry) => entry.kind === 'printable' && 
 equal(new Set(sudokuLayouts).size, sudokuSheets.length, 'published Sudoku sheets have distinct clue layouts, not only renamed digits');
 equal(new Set(getPublishedEntries().map((entry) => entry.title.toLowerCase())).size, getPublishedEntries().length,
   'published titles are unique across categories');
+interface AuthoredCipher {
+  style: 'caesar' | 'atbash' | 'number' | 'substitution';
+  shift?: number;
+  key?: Record<string, string>;
+}
+const authoredCiphers = new Map<string, AuthoredCipher>(
+  (wordsLanguageBatchFile as unknown as { sheets: { slug: string; verification?: { kind?: string } & AuthoredCipher }[] }).sheets
+    .filter((sheet) => sheet.verification?.kind === 'cipher')
+    .map((sheet) => [sheet.slug, sheet.verification as AuthoredCipher]),
+);
+
 for (const entry of authoredSheets) {
   if (entry.kind !== 'printable' || !entry.sheetData) continue;
   const { prompts, grid, answers } = entry.sheetData;
@@ -662,8 +674,29 @@ for (const entry of authoredSheets) {
     }
   }
   if (entry.sheetType === 'cryptogram') {
-    const decoded = [...prompts[0]].map((letter) => /[A-Z]/u.test(letter)
-      ? String.fromCharCode((letter.charCodeAt(0) - 65 + 23) % 26 + 65) : letter).join('');
+    // Legacy sheets are all shift-3 Caesar with a bare ciphertext first
+    // prompt. Prompt 7 sheets carry varied styles (other Caesar shifts,
+    // reverse-alphabet, number-to-letter, symbol substitution) whose decode
+    // parameters live in the authored batch metadata; decode those per
+    // style and compare with the bare plain-message first answer.
+    const authored = authoredCiphers.get(entry.slug);
+    let decoded: string;
+    if (!authored) {
+      decoded = [...prompts[0]].map((letter) => /[A-Z]/u.test(letter)
+        ? String.fromCharCode((letter.charCodeAt(0) - 65 + 23) % 26 + 65) : letter).join('');
+    } else if (authored.style === 'caesar') {
+      const shift = authored.shift ?? 0;
+      decoded = [...prompts[0]].map((letter) => /[A-Z]/u.test(letter)
+        ? String.fromCharCode((letter.charCodeAt(0) - 65 - shift + 26) % 26 + 65) : letter).join('');
+    } else if (authored.style === 'atbash') {
+      decoded = [...prompts[0]].map((letter) => /[A-Z]/u.test(letter)
+        ? String.fromCharCode(90 - (letter.charCodeAt(0) - 65)) : letter).join('');
+    } else if (authored.style === 'number') {
+      decoded = prompts[0].split(/\s+/u).map((group) => group.split('-').map((n) => String.fromCharCode(Number(n) + 64)).join('')).join(' ');
+    } else {
+      const inverse = new Map(Object.entries(authored.key ?? {}).map(([letter, symbol]) => [symbol, letter]));
+      decoded = [...prompts[0]].map((ch) => inverse.get(ch) ?? ch).join('');
+    }
     equal(decoded, answers![0], `${entry.slug} decodes to its authored answer`);
   }
 }

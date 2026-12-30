@@ -230,6 +230,38 @@ export const PRINTABLE_KIT_DEFINITIONS: readonly PrintableKitDefinition[] = [
       'game-design-templates-playtest-observation-sheet',
     ],
   },
+  {
+    id: 'word-ladder-night',
+    title: 'Word Ladder Night',
+    summary: 'Three-letter starters to five-letter four-step climbs, clue-supported chains, a compare-two-routes sheet, an invalid-ladder repair and a build-your-own ladder. The companion guide explains changed positions, hint pricing and the scramble letter check.',
+    guideSlug: 'word-ladder-night-kit-guide',
+    sheetSlugs: [
+      'word-ladders-three-letter-two-step-chain',
+      'word-ladders-four-letter-missing-middle-chain',
+      'word-ladders-five-letter-two-step-chain',
+      'word-ladders-five-letter-three-step-chain',
+      'word-ladders-five-letter-four-step-chain',
+      'word-ladders-five-letter-clue-supported-chain',
+      'word-ladders-compare-two-valid-ladders',
+      'word-ladders-build-and-verify-a-word-ladder',
+    ],
+  },
+  {
+    id: 'cryptogram-night',
+    title: 'Cryptogram Night',
+    summary: 'Caesar shifts from one place to a wraparound exercise, a reverse-alphabet introduction, number-to-letter codes and symbol substitution with full and partial keys. The companion guide explains shifts, mirrors, number strips and deduction, then closes with conversation games.',
+    guideSlug: 'cryptogram-night-kit-guide',
+    sheetSlugs: [
+      'caesar-cipher-cryptogram',
+      'cryptograms-caesar-shift-one-introduction',
+      'cryptograms-caesar-shift-two-practice',
+      'cryptograms-caesar-wraparound-letters',
+      'cryptograms-reverse-alphabet-introduction',
+      'cryptograms-number-to-letter-code-introduction',
+      'cryptograms-symbol-substitution-with-full-key',
+      'cryptograms-symbol-substitution-with-partial-key',
+    ],
+  },
 ];
 
 /** The kits directory is a screen-only subpage; the hub links to it with a live count. */
