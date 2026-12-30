@@ -1,0 +1,3950 @@
+{
+  "generatedBy": "scripts/generate-w02-w06-w07-w10-batches.mjs",
+  "sheets": [
+    {
+      "leafId": "W02",
+      "slotId": "W02-03",
+      "slug": "crosswords-weather-mini",
+      "title": "Crosswords: Weather mini",
+      "summary": "A connected weather mini crossword with rain, frost, storm and fog clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses weather words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "SLEET",
+            "text": "A mix of rain and ice pellets."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "MIST",
+            "text": "Thin fog over fields or water."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "WET",
+            "text": "Covered in rain or water."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "HEAT",
+            "text": "Warmth from the sun on a hot day."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: SLEET",
+        "1 Down: MIST",
+        "2 Down: WET",
+        "3 Down: HEAT"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "M",
+            "#",
+            "#",
+            "#",
+            "W"
+          ],
+          [
+            "I",
+            "#",
+            "H",
+            "#",
+            "E"
+          ],
+          [
+            "S",
+            "L",
+            "E",
+            "E",
+            "T"
+          ],
+          [
+            "T",
+            "#",
+            "A",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "T",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-04",
+      "slug": "crosswords-kitchen-mini",
+      "title": "Crosswords: Kitchen mini",
+      "summary": "A connected kitchen mini crossword with oven, spoon, plate and sink clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses kitchen words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "SPOON",
+            "text": "A utensil with a bowl-shaped end for soup."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "DISH",
+            "text": "A shallow container for serving food."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "PAN",
+            "text": "A flat pan for frying eggs."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "FORK",
+            "text": "A utensil with prongs for lifting food."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: SPOON",
+        "1 Down: DISH",
+        "2 Down: PAN",
+        "3 Down: FORK"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "D",
+            "#",
+            "#",
+            "#",
+            "P"
+          ],
+          [
+            "I",
+            "#",
+            "F",
+            "#",
+            "A"
+          ],
+          [
+            "S",
+            "P",
+            "O",
+            "O",
+            "N"
+          ],
+          [
+            "H",
+            "#",
+            "R",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "K",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-05",
+      "slug": "crosswords-transport-mini",
+      "title": "Crosswords: Transport mini",
+      "summary": "A connected transport mini crossword with train, plane, ferry and bicycle clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses transport words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "TRAIN",
+            "text": "It runs on rails and carries many passengers."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "AUTO",
+            "text": "An American word for a car."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "VAN",
+            "text": "A boxy vehicle for carrying goods."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "TAXI",
+            "text": "A hired car you hail from the kerb."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: TRAIN",
+        "1 Down: AUTO",
+        "2 Down: VAN",
+        "3 Down: TAXI"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "A",
+            "#",
+            "#",
+            "#",
+            "V"
+          ],
+          [
+            "U",
+            "#",
+            "T",
+            "#",
+            "A"
+          ],
+          [
+            "T",
+            "R",
+            "A",
+            "I",
+            "N"
+          ],
+          [
+            "O",
+            "#",
+            "X",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "I",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-06",
+      "slug": "crosswords-animal-habitats-mini",
+      "title": "Crosswords: Animal habitats mini",
+      "summary": "A connected animal-habitats mini crossword with nest, pond, reef and hive clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses animal homes and habitats words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "OCEAN",
+            "text": "The vast salt water covering most of Earth."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "POOL",
+            "text": "A small still area of water."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "DEN",
+            "text": "A wild animal shelter or room."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "NEST",
+            "text": "A bird home woven from twigs."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: OCEAN",
+        "1 Down: POOL",
+        "2 Down: DEN",
+        "3 Down: NEST"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "P",
+            "#",
+            "#",
+            "#",
+            "D"
+          ],
+          [
+            "O",
+            "#",
+            "N",
+            "#",
+            "E"
+          ],
+          [
+            "O",
+            "C",
+            "E",
+            "A",
+            "N"
+          ],
+          [
+            "L",
+            "#",
+            "S",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "T",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-07",
+      "slug": "crosswords-bookish-words-mini",
+      "title": "Crosswords: Bookish words mini",
+      "summary": "A connected bookish-words mini crossword with novel, spine, print and shelf clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses bookish words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ]
+        ],
+        "clues": [
+          {
+            "number": 3,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "PROSE",
+            "text": "Ordinary written language, not poetry."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 2,
+            "answer": "BOOK",
+            "text": "Bound pages you read from cover to cover."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 1,
+            "column": 4,
+            "answer": "READ",
+            "text": "To make sense of written words."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 2,
+            "column": 0,
+            "answer": "PEN",
+            "text": "A writing instrument filled with ink."
+          }
+        ]
+      },
+      "answers": [
+        "3 Across: PROSE",
+        "1 Down: BOOK",
+        "2 Down: READ",
+        "3 Down: PEN"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A4",
+        "solution": [
+          [
+            "#",
+            "#",
+            "B",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "O",
+            "#",
+            "R"
+          ],
+          [
+            "P",
+            "R",
+            "O",
+            "S",
+            "E"
+          ],
+          [
+            "E",
+            "#",
+            "K",
+            "#",
+            "A"
+          ],
+          [
+            "N",
+            "#",
+            "#",
+            "#",
+            "D"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-08",
+      "slug": "crosswords-music-mini",
+      "title": "Crosswords: Music mini",
+      "summary": "A connected music mini crossword with harp, piano, banjo and cello clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses musical words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "FLUTE",
+            "text": "A slim woodwind instrument played sideways."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "FIFE",
+            "text": "A small high pipe like a tiny flute."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "ODE",
+            "text": "A lyric poem originally meant to be sung."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "TUNE",
+            "text": "A melody you can hum or whistle."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: FLUTE",
+        "1 Down: FIFE",
+        "2 Down: ODE",
+        "3 Down: TUNE"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "F",
+            "#",
+            "#",
+            "#",
+            "O"
+          ],
+          [
+            "I",
+            "#",
+            "T",
+            "#",
+            "D"
+          ],
+          [
+            "F",
+            "L",
+            "U",
+            "T",
+            "E"
+          ],
+          [
+            "E",
+            "#",
+            "N",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "E",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-09",
+      "slug": "crosswords-space-vocabulary-mini",
+      "title": "Crosswords: Space vocabulary mini",
+      "summary": "A connected space-vocabulary mini crossword with comet, orbit, Mars and lunar clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses space words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "SOLAR",
+            "text": "Relating to the Sun."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "DUST",
+            "text": "Fine powdery matter drifting in space."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "AIR",
+            "text": "The gas mixture surrounding Earth."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "GLOW",
+            "text": "A steady soft light."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: SOLAR",
+        "1 Down: DUST",
+        "2 Down: AIR",
+        "3 Down: GLOW"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "D",
+            "#",
+            "#",
+            "#",
+            "A"
+          ],
+          [
+            "U",
+            "#",
+            "G",
+            "#",
+            "I"
+          ],
+          [
+            "S",
+            "O",
+            "L",
+            "A",
+            "R"
+          ],
+          [
+            "T",
+            "#",
+            "O",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "W",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-10",
+      "slug": "crosswords-shapes-mini",
+      "title": "Crosswords: Shapes mini",
+      "summary": "A connected shapes mini crossword with oval, heart, angle and cube clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses shapes words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "CROSS",
+            "text": "A plus-shaped figure of two crossed lines."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "ARC",
+            "text": "Part of a circle or a curved line."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "DISC",
+            "text": "A flat round shape like a coin."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "CONE",
+            "text": "A solid tapering to a point from a round base."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: CROSS",
+        "1 Down: ARC",
+        "2 Down: DISC",
+        "3 Down: CONE"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A1",
+        "solution": [
+          [
+            "A",
+            "#",
+            "#",
+            "#",
+            "D"
+          ],
+          [
+            "R",
+            "#",
+            "C",
+            "#",
+            "I"
+          ],
+          [
+            "C",
+            "R",
+            "O",
+            "S",
+            "S"
+          ],
+          [
+            "#",
+            "#",
+            "N",
+            "#",
+            "C"
+          ],
+          [
+            "#",
+            "#",
+            "E",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-11",
+      "slug": "crosswords-tools-and-making-mini",
+      "title": "Crosswords: Tools and making mini",
+      "summary": "A connected tools-and-making mini crossword with nail, drill, level and clamp clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses tools and making words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "SCREW",
+            "text": "A fastener turned with a screwdriver."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "VISE",
+            "text": "A bench tool with jaws that grip work."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "SAW",
+            "text": "A toothed blade for cutting wood."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "BRAD",
+            "text": "A small thin nail used for fine work."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: SCREW",
+        "1 Down: VISE",
+        "2 Down: SAW",
+        "3 Down: BRAD"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "V",
+            "#",
+            "#",
+            "#",
+            "S"
+          ],
+          [
+            "I",
+            "#",
+            "B",
+            "#",
+            "A"
+          ],
+          [
+            "S",
+            "C",
+            "R",
+            "E",
+            "W"
+          ],
+          [
+            "E",
+            "#",
+            "A",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "D",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-12",
+      "slug": "crosswords-at-the-seaside-mini",
+      "title": "Crosswords: At the seaside mini",
+      "summary": "A connected at-the-seaside mini crossword with beach, coral, gull and dune clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses seaside words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "SPRAY",
+            "text": "Fine droplets of seawater blown by wind."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "FISH",
+            "text": "An animal that swims and breathes through gills."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "BAY",
+            "text": "A wide curve of coast sheltered from waves."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "CRAB",
+            "text": "A ten-legged creature with pincers."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: SPRAY",
+        "1 Down: FISH",
+        "2 Down: BAY",
+        "3 Down: CRAB"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "F",
+            "#",
+            "#",
+            "#",
+            "B"
+          ],
+          [
+            "I",
+            "#",
+            "C",
+            "#",
+            "A"
+          ],
+          [
+            "S",
+            "P",
+            "R",
+            "A",
+            "Y"
+          ],
+          [
+            "H",
+            "#",
+            "A",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "B",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-13",
+      "slug": "crosswords-mountain-walks-mini",
+      "title": "Crosswords: Mountain walks mini",
+      "summary": "A connected mountain-walks mini crossword with peak, trail, ridge and cliff clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses mountain walks words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "clues": [
+          {
+            "number": 1,
+            "direction": "Across",
+            "row": 0,
+            "column": 0,
+            "answer": "FALLS",
+            "text": "Water dropping over a rock edge."
+          },
+          {
+            "number": 3,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "RIDGE",
+            "text": "A long raised crest of land."
+          },
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 4,
+            "column": 0,
+            "answer": "CREST",
+            "text": "The very top edge of a hill."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 2,
+            "answer": "LEDGE",
+            "text": "A narrow flat shelf of rock."
+          }
+        ]
+      },
+      "answers": [
+        "1 Across: FALLS",
+        "3 Across: RIDGE",
+        "4 Across: CREST",
+        "2 Down: LEDGE"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "F0",
+        "solution": [
+          [
+            "F",
+            "A",
+            "L",
+            "L",
+            "S"
+          ],
+          [
+            "#",
+            "#",
+            "E",
+            "#",
+            "#"
+          ],
+          [
+            "R",
+            "I",
+            "D",
+            "G",
+            "E"
+          ],
+          [
+            "#",
+            "#",
+            "G",
+            "#",
+            "#"
+          ],
+          [
+            "C",
+            "R",
+            "E",
+            "S",
+            "T"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-14",
+      "slug": "crosswords-city-places-mini",
+      "title": "Crosswords: City places mini",
+      "summary": "A connected city-places mini crossword with plaza, tower, kiosk and alley clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses city places words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "ARENA",
+            "text": "A venue for sports and concerts."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "ROAD",
+            "text": "A paved way for vehicles between places."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "SPA",
+            "text": "A place with baths for relaxation."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "DELI",
+            "text": "A shop selling cooked meats and sandwiches."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: ARENA",
+        "1 Down: ROAD",
+        "2 Down: SPA",
+        "3 Down: DELI"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "R",
+            "#",
+            "#",
+            "#",
+            "S"
+          ],
+          [
+            "O",
+            "#",
+            "D",
+            "#",
+            "P"
+          ],
+          [
+            "A",
+            "R",
+            "E",
+            "N",
+            "A"
+          ],
+          [
+            "D",
+            "#",
+            "L",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "I",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-15",
+      "slug": "crosswords-sports-equipment-mini",
+      "title": "Crosswords: Sports equipment mini",
+      "summary": "A connected sports-equipment mini crossword with bat, puck, skate and medal clues, numbered starts, answer lengths and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses sports equipment words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "SKATE",
+            "text": "A blade fixed to a boot for gliding on ice."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "MASK",
+            "text": "A protective face covering for a goalkeeper."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "TEE",
+            "text": "A small peg holding a golf ball."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "BALL",
+            "text": "The round object kicked or thrown in games."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: SKATE",
+        "1 Down: MASK",
+        "2 Down: TEE",
+        "3 Down: BALL"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "M",
+            "#",
+            "#",
+            "#",
+            "T"
+          ],
+          [
+            "A",
+            "#",
+            "B",
+            "#",
+            "E"
+          ],
+          [
+            "S",
+            "K",
+            "A",
+            "T",
+            "E"
+          ],
+          [
+            "K",
+            "#",
+            "L",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "L",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-16",
+      "slug": "crosswords-words-with-double-letters",
+      "title": "Crosswords: Words with double letters",
+      "summary": "A connected double-letters mini crossword where every answer contains a repeated letter pair, with numbered starts and crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses words with double letters words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "clues": [
+          {
+            "number": 1,
+            "direction": "Across",
+            "row": 0,
+            "column": 0,
+            "answer": "JELLY",
+            "text": "A sweet fruit spread for toast."
+          },
+          {
+            "number": 3,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "SMALL",
+            "text": "Little in size."
+          },
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 4,
+            "column": 0,
+            "answer": "STAFF",
+            "text": "The workers employed by an organisation."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 2,
+            "answer": "LLAMA",
+            "text": "A woolly South American herd animal."
+          }
+        ]
+      },
+      "answers": [
+        "1 Across: JELLY",
+        "3 Across: SMALL",
+        "4 Across: STAFF",
+        "2 Down: LLAMA"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "F0",
+        "solution": [
+          [
+            "J",
+            "E",
+            "L",
+            "L",
+            "Y"
+          ],
+          [
+            "#",
+            "#",
+            "L",
+            "#",
+            "#"
+          ],
+          [
+            "S",
+            "M",
+            "A",
+            "L",
+            "L"
+          ],
+          [
+            "#",
+            "#",
+            "M",
+            "#",
+            "#"
+          ],
+          [
+            "S",
+            "T",
+            "A",
+            "F",
+            "F"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-17",
+      "slug": "crosswords-compound-word-crossword",
+      "title": "Crosswords: Compound-word crossword",
+      "summary": "A compound-word mini crossword: two long compound answers crossed by short words, with the two parts joined in every across clue.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses compound words words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "#",
+            "",
+            "",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "clues": [
+          {
+            "number": 1,
+            "direction": "Across",
+            "row": 0,
+            "column": 0,
+            "answer": "STARFISH",
+            "text": "STAR + FISH: a five-armed sea creature."
+          },
+          {
+            "number": 5,
+            "direction": "Across",
+            "row": 1,
+            "column": 3,
+            "answer": "AI",
+            "text": "A three-toed sloth."
+          },
+          {
+            "number": 6,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "DOWNTOWN",
+            "text": "DOWN + TOWN: the centre of a city."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "SAD",
+            "text": "Unhappy; feeling down."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 3,
+            "answer": "RAN",
+            "text": "Moved fast on foot (past tense of run)."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "FIT",
+            "text": "Healthy; also to be the right size."
+          },
+          {
+            "number": 4,
+            "direction": "Down",
+            "row": 0,
+            "column": 7,
+            "answer": "HEN",
+            "text": "A female chicken."
+          }
+        ]
+      },
+      "answers": [
+        "1 Across: STARFISH",
+        "5 Across: AI",
+        "6 Across: DOWNTOWN",
+        "1 Down: SAD",
+        "2 Down: RAN",
+        "3 Down: FIT",
+        "4 Down: HEN"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "G8",
+        "solution": [
+          [
+            "S",
+            "T",
+            "A",
+            "R",
+            "F",
+            "I",
+            "S",
+            "H"
+          ],
+          [
+            "A",
+            "#",
+            "#",
+            "A",
+            "I",
+            "#",
+            "#",
+            "E"
+          ],
+          [
+            "D",
+            "O",
+            "W",
+            "N",
+            "T",
+            "O",
+            "W",
+            "N"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-18",
+      "slug": "crosswords-opposites-crossword",
+      "title": "Crosswords: Opposites crossword",
+      "summary": "A connected opposites mini crossword cluing hot against cold, tall against short and full against empty, with crossing-letter checks.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses opposites words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "#",
+            "#",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            ""
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ]
+        ],
+        "clues": [
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "SHORT",
+            "text": "Not tall; brief in length."
+          },
+          {
+            "number": 1,
+            "direction": "Down",
+            "row": 0,
+            "column": 0,
+            "answer": "FAST",
+            "text": "Moving quickly."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 4,
+            "answer": "HOT",
+            "text": "Having a high temperature."
+          },
+          {
+            "number": 3,
+            "direction": "Down",
+            "row": 1,
+            "column": 2,
+            "answer": "COLD",
+            "text": "Having a low temperature."
+          }
+        ]
+      },
+      "answers": [
+        "4 Across: SHORT",
+        "1 Down: FAST",
+        "2 Down: HOT",
+        "3 Down: COLD"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "A0",
+        "solution": [
+          [
+            "F",
+            "#",
+            "#",
+            "#",
+            "H"
+          ],
+          [
+            "A",
+            "#",
+            "C",
+            "#",
+            "O"
+          ],
+          [
+            "S",
+            "H",
+            "O",
+            "R",
+            "T"
+          ],
+          [
+            "T",
+            "#",
+            "L",
+            "#",
+            "#"
+          ],
+          [
+            "#",
+            "#",
+            "D",
+            "#",
+            "#"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-19",
+      "slug": "crosswords-synonym-clue-crossword",
+      "title": "Crosswords: Synonym clue crossword",
+      "summary": "A connected synonym-clue mini crossword where every clue is a synonym of its answer, from glad and rapid to gaze and gleam.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses synonym clues words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "clues": [
+          {
+            "number": 1,
+            "direction": "Across",
+            "row": 0,
+            "column": 0,
+            "answer": "HAPPY",
+            "text": "A synonym for glad."
+          },
+          {
+            "number": 3,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "START",
+            "text": "A synonym for begin."
+          },
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 4,
+            "column": 0,
+            "answer": "GLEAM",
+            "text": "A synonym for shine."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 2,
+            "answer": "PEACE",
+            "text": "A synonym for calm."
+          }
+        ]
+      },
+      "answers": [
+        "1 Across: HAPPY",
+        "3 Across: START",
+        "4 Across: GLEAM",
+        "2 Down: PEACE"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "F0",
+        "solution": [
+          [
+            "H",
+            "A",
+            "P",
+            "P",
+            "Y"
+          ],
+          [
+            "#",
+            "#",
+            "E",
+            "#",
+            "#"
+          ],
+          [
+            "S",
+            "T",
+            "A",
+            "R",
+            "T"
+          ],
+          [
+            "#",
+            "#",
+            "C",
+            "#",
+            "#"
+          ],
+          [
+            "G",
+            "L",
+            "E",
+            "A",
+            "M"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W02",
+      "slotId": "W02-20",
+      "slug": "crosswords-mixed-general-vocabulary-crossword",
+      "title": "Crosswords: Mixed general vocabulary crossword",
+      "summary": "A connected mixed-vocabulary mini crossword drawing on bread, music, clocks, houses and dreams, with crossing-letter checks throughout.",
+      "instructions": "Write one capital letter in each white cell. Black cells are not used. Across answers read left to right; Down answers read top to bottom. A small number marks the first cell of a clued word. The number in parentheses is its letter count. Shared cells must agree; use the checking key only after trying every clue. This mini crossword uses mixed general vocabulary words.",
+      "prompts": [
+        "Read both clue lists before writing.",
+        "Use crossing letters to check spellings; no outside facts beyond the clues are required."
+      ],
+      "activity": {
+        "type": "crossword",
+        "grid": [
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ],
+          [
+            "#",
+            "#",
+            "",
+            "#",
+            "#"
+          ],
+          [
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        "clues": [
+          {
+            "number": 1,
+            "direction": "Across",
+            "row": 0,
+            "column": 0,
+            "answer": "MUSIC",
+            "text": "Organised sounds from instruments or voices."
+          },
+          {
+            "number": 3,
+            "direction": "Across",
+            "row": 2,
+            "column": 0,
+            "answer": "BREAD",
+            "text": "A baked staple made from dough."
+          },
+          {
+            "number": 4,
+            "direction": "Across",
+            "row": 4,
+            "column": 0,
+            "answer": "PAPER",
+            "text": "Thin flat material for writing on."
+          },
+          {
+            "number": 2,
+            "direction": "Down",
+            "row": 0,
+            "column": 2,
+            "answer": "SLEEP",
+            "text": "Rest with closed eyes at night."
+          }
+        ]
+      },
+      "answers": [
+        "1 Across: MUSIC",
+        "3 Across: BREAD",
+        "4 Across: PAPER",
+        "2 Down: SLEEP"
+      ],
+      "verification": {
+        "kind": "crossword",
+        "template": "F0",
+        "solution": [
+          [
+            "M",
+            "U",
+            "S",
+            "I",
+            "C"
+          ],
+          [
+            "#",
+            "#",
+            "L",
+            "#",
+            "#"
+          ],
+          [
+            "B",
+            "R",
+            "E",
+            "A",
+            "D"
+          ],
+          [
+            "#",
+            "#",
+            "E",
+            "#",
+            "#"
+          ],
+          [
+            "P",
+            "A",
+            "P",
+            "E",
+            "R"
+          ]
+        ]
+      }
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-03",
+      "slug": "vocabulary-builders-category-and-exception-sort",
+      "title": "Vocabulary Builders: Category and exception sort",
+      "summary": "Sort twelve everyday words into categories, then find the exception word that breaks each rule and explain why it does not belong.",
+      "instructions": "Read all twelve words before grouping anything. Make three categories of three words each and write the rule for each group in your own words. Then spot the exception: a word that looks like it belongs but breaks the rule. There is more than one defensible grouping, so the guide rewards a clear rule and reason, not one fixed answer. Try first, then compare.",
+      "prompts": [
+        "Sort into three groups of three: apple, hammer, banana, nail, pear, screw, peach, wrench, plum. Name each category and state its rule.",
+        "Add tomato, bolt and grape. Which group does each word join, and what rule decides it? Tomato is the interesting case — say why.",
+        "Choose one word that could belong in two different groups. Explain both placements, then say which fits better and why.",
+        "Invent a fourth category of your own using one word from each existing group plus one new word. Show that your new word fits your rule."
+      ],
+      "answers": [
+        "Fruit: apple, banana, pear, peach and plum all fit. Tools: hammer and wrench. Fasteners: nail and screw. A split of tools into tools versus fasteners is defensible when the rule says so.",
+        "Bolt joins fasteners or tools. Grape joins fruit. Tomato is botanically a fruit but is used as a vegetable in cooking, so either placement earns credit when the reason is stated.",
+        "For example, nail works as a fastener (a noun) and as an action (to nail boards). Both placements are acceptable; the better one is whichever matches the rule you wrote for that group.",
+        "Exemplar: \"things that roll\" — plum, grape, plus a marble. Any new rule works when it is stated clearly and the new word demonstrably fits it."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-04",
+      "slug": "vocabulary-builders-multiple-meaning-word-map",
+      "title": "Vocabulary Builders: Multiple-meaning word map",
+      "summary": "Map the different meanings of one hard-working word, then use context clues to match each meaning to a sentence.",
+      "instructions": "Some words lead double lives: one spelling, several meanings. Work out each meaning from the sentence around it, then map the meanings like branches from one trunk. Context decides which meaning is awake, so underline the clues that told you. The guide lists standard meanings; if you find another real meaning, write it in with evidence.",
+      "prompts": [
+        "\"Please bank your cheque before lunch.\" and \"We sat on the grassy bank of the river.\" What does bank mean in each sentence? Underline the clue words.",
+        "\"The bat flew out of the cave at dusk.\" and \"She swung the bat at the ball.\" Map both meanings of bat and give the clue in each.",
+        "Write one new sentence for each meaning of light: not heavy, and bright. Then write a sentence where light is a verb.",
+        "Pick one word from this sheet and add a meaning the sheet did not use. Write a sentence that proves your meaning."
+      ],
+      "answers": [
+        "Money: to deposit means bank in the first sentence (clues: cheque, lunch errand). Riverbank: the sloping edge of a river (clue: river). Both meanings are standard.",
+        "Animal: a flying mammal (cues: flew, cave, dusk). Equipment: the club used in baseball or cricket (cues: swung, ball). Any third real meaning, such as a cricket verb, is acceptable with a sentence.",
+        "Not heavy: \"The suitcase is light enough to carry.\" Bright: \"Morning light filled the kitchen.\" Verb: \"Please light the candle.\" A sentence for lightning or a traffic light also works if the meaning is clear.",
+        "Exemplars: bank as verb \"to tilt a plane\", bat as verb \"to bat an eyelid\", light as noun \"a light on the stairs\". Credit any meaning you can support with a sensible sentence."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-05",
+      "slug": "vocabulary-builders-context-clue-detective",
+      "title": "Vocabulary Builders: Context clue detective",
+      "summary": "Play context-clue detective: reread each sentence, hunt for the words around the mystery word, and work out its meaning.",
+      "instructions": "Mystery words hide in plain sight: the rest of the sentence usually gives them away. Read the whole sentence first, then hunt for clue words — definitions, examples, comparisons or opposites. Say which clue type you found. The guide shows the intended meaning; another meaning is fine when the sentence clues genuinely support it.",
+      "prompts": [
+        "\"The toddler was famished and ate three bowls of porridge.\" What does famished mean? Which clue words prove it?",
+        "\"Unlike the noisy market, the library was tranquil.\" What does tranquil mean, and which clue gives it away?",
+        "\"The scientist examined the tiny specimen with a microscope.\" What is a specimen? Name the clue.",
+        "Write your own sentence with the word enormous that contains a clue to its meaning, then swap sentences with a partner to test theirs."
+      ],
+      "answers": [
+        "Very hungry. Clues: ate three bowls of porridge shows the large appetite that defines famished.",
+        "Calm and peaceful. The opposite clue \"unlike the noisy market\" signals quiet.",
+        "A sample or example studied closely. The microscope clue shows something small being examined.",
+        "Exemplar: \"The enormous elephant needed a whole truck to carry its food.\" Any sentence whose other words point to very large counts as a working clue."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-06",
+      "slug": "vocabulary-builders-prefix-meaning-exploration",
+      "title": "Vocabulary Builders: Prefix meaning exploration",
+      "summary": "Explore how the prefix un- flips meanings, sort prefixed words by their base, and test new un- words you invent.",
+      "instructions": "Prefixes are meaning machines bolted onto word fronts. Here, un- mostly means not, but check each word: sometimes the base hides. Break each word into prefix and base, say what not plus base gives you, and flag any word where the maths fails. The guide is the standard analysis; argue a different split when you can defend it.",
+      "prompts": [
+        "Split into prefix and base: unhappy, unfair, unlock, unkind. What does un- add in each word?",
+        "Three of these keep their base meaning obvious: unsure, unwrap, unfit. One is trickier: understand. Explain the tricky one.",
+        "Invent two honest un- words and use each in a sentence: one meaning not, one meaning undo.",
+        "Why would \"unhappy\" and \"unlock\" confuse a reader who only memorised \"un- means not\"? Answer in two sentences."
+      ],
+      "answers": [
+        "un + happy = not happy. un + fair = not fair. un + lock = to reverse locking. un + kind = not kind. In unlock the prefix reverses an action rather than negating a quality.",
+        "Sure, wrap and fit show through unchanged. Understand has no living base word \"stand\" doing the same job inside it; the un- there is historic, so treat the whole word as one unit.",
+        "Exemplars: \"unhelpful — the unhelpful librarian sent us away.\" (not) and \"unbutton your coat\" (undo). Any invented word works when the sentence shows which un- you meant.",
+        "Because unlock is not \"not lock\" but the reversal of locking, so the memorised rule gives the wrong meaning. Good readers test the result against the sentence."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-07",
+      "slug": "vocabulary-builders-suffix-meaning-exploration",
+      "title": "Vocabulary Builders: Suffix meaning exploration",
+      "summary": "Explore suffixes that change a word's job: sort -er, -ful, -less and -ly endings and explain what each one does.",
+      "instructions": "Suffixes work at the back of a word and often change its job in the sentence. Chop each word into base and suffix, then say what the suffix contributed: a doer, full of, without, or in this manner. Watch for bases that change spelling when the suffix arrives. Compare with the guide, then justify any split you would argue differently.",
+      "prompts": [
+        "Split and label: teacher, farmer, swimmer. What job does -er do in each word?",
+        "Sort by suffix meaning: hopeful, careful, homeless, fearless, joyful, careless. Which two suffixes appear, and what does each mean?",
+        "Change the spelling: happy becomes happier and happily. What happened to the y, and which other words behave the same way?",
+        "Pick one base word and attach two different suffixes from this sheet. Write a sentence with each, and say how the job of the word changed."
+      ],
+      "answers": [
+        "-er turns a verb into the person who does it: teach → teacher, farm → farmer, swim → swimmer.",
+        "-ful means full of (hopeful, careful, joyful). -less means without (homeless, fearless, careless). The pairs hope/fear and care in both forms make a neat comparison set.",
+        "The y changes to i before the suffix: happy → happier, happily. Words like lucky → luckier and sunny → sunnier do the same.",
+        "Exemplar: teach → teacher (the person) and teachable (can be taught). Any pair works when both sentences show the suffix doing its usual job."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-08",
+      "slug": "vocabulary-builders-word-family-meaning-web",
+      "title": "Vocabulary Builders: Word-family meaning web",
+      "summary": "Grow a meaning web around one word family, connect each branch to the centre, and spot the branch that drifted away.",
+      "instructions": "Word families share a root but wander into different meanings over time. Put the centre word in the middle, branch outward to its relatives, and write how each branch relates to the centre. One branch here has drifted so far that cousins no longer recognise it — find it and argue your case. The guide shows standard links; a well-argued extra branch is welcome.",
+      "prompts": [
+        "Centre word: act. Branch to actor, action, active, actress. For each, write how the meaning connects to act.",
+        "Add these branches: exact, fact, factory. Which one shares the root but has drifted furthest in everyday meaning?",
+        "Draw a branch for a word you know is in the family but is not listed. Prove the connection with a sentence.",
+        "Explain in one sentence why \"actress\" may disappear from family webs in the future."
+      ],
+      "answers": [
+        "Actor: the person who acts. Action: the deed itself. Active: doing, not still. Actress: a female actor (the gendered form is fading in favour of actor for everyone).",
+        "All come from Latin agere, to do or drive. Exact now means precise, fact means a deed done (a thing that happened), and factory is where things are made. Fact is arguably the most drifted in daily use — defend your pick.",
+        "Exemplar: react — \"The crowd reacted to the news\" — to act back in response. Credit any genuine relative with a sentence showing the shared idea of doing.",
+        "Because actor is increasingly used for everyone, so the separate -ess form is no longer needed. Accept any answer that links the change to fairness or simplicity."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-09",
+      "slug": "vocabulary-builders-concrete-versus-abstract-nouns",
+      "title": "Vocabulary Builders: Concrete versus abstract nouns",
+      "summary": "Sort nouns you can touch from nouns you can only think, then rescue the tricky in-between words with better tests.",
+      "instructions": "Concrete nouns name things with physical presence — you can see, touch, smell, taste or hear them. Abstract nouns name ideas and feelings that exist in thought: courage, yesterday, fairness. Some words sit on the fence. Sort first, then argue the borderline cases with a test you invent. The guide uses the standard school sorting; a reasoned fence-sitter placement is creditworthy.",
+      "prompts": [
+        "Sort concrete or abstract: chair, kindness, thunder, jealousy, soup, imagination, bicycle, Tuesday. Give your test for each.",
+        "Fence-sitters: shadow, echo, pain, secret. Place each one and defend it in a sentence.",
+        "Write one sentence turning an abstract noun concrete and one turning a concrete noun abstract, without changing the word.",
+        "Invent a better test than \"can I touch it?\" for sorting nouns, and apply it to the word music."
+      ],
+      "answers": [
+        "Concrete: chair, thunder (heard), soup, bicycle. Abstract: kindness, jealousy, imagination, Tuesday (a label for time). The test: can a sense detect it, even indirectly?",
+        "Shadow is visible, so mostly concrete. Echo is heard, so concrete by ear. Pain is felt in the body — concrete by feeling. Secret is information, so abstract. Reasonable splits earn credit when defended.",
+        "Exemplar: \"Kindness arrived with soup and a chair by the door\" (abstract made visible). \"The chair of the committee spoke last\" (chair as a role, abstract). Any example showing the shift works.",
+        "Exemplar test: \"Can it take up space and be sensed by at least one sense?\" Music is heard, so it passes as concrete by ear — or argue it is abstract because no single object holds it. Either defended answer works."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-10",
+      "slug": "vocabulary-builders-precise-verbs-replacement",
+      "title": "Vocabulary Builders: Precise verbs replacement",
+      "summary": "Replace tired verbs with precise ones, then judge how each swap changes the picture a reader sees.",
+      "instructions": "Blunt verbs like went, said and got tell the truth but paint in grey. Precise verbs add manner, speed and attitude. For each dull sentence, choose a sharper verb and say exactly what new detail it smuggles in. Sometimes the dull verb is honest and the sharp one exaggerates — the guide flags those cases. Alternatives are welcome when the added detail is named.",
+      "prompts": [
+        "Rewrite with a more precise verb: \"She went to the shop.\" Give two different versions with different pictures, and name the extra detail in each.",
+        "\"He said the password.\" Replace said three ways for three moods: secretive, angry, shy. What does each verb tell us that said does not?",
+        "Spot the exaggeration: \"The baby demolished his lunch.\" Is demolished the right precision here? Rewrite honestly if not.",
+        "Choose one dull verb you overuse — went, got, made, took — and write three sentences that replace it precisely."
+      ],
+      "answers": [
+        "Exemplar: \"She jogged to the shop\" (speed, fitness) and \"She limped to the shop\" (injury, effort). Any precise verb works when you name the detail it adds.",
+        "Secretive: whispered (quiet, close distance). Angry: snapped (short, sharp). Shy: mumbled (unclear, reluctant). Each adds volume and attitude that said leaves out.",
+        "Demolished exaggerates: it suggests destruction, while eating is normal. Honest rewrite: \"The baby wolfed his lunch\" still adds speed, or \"ate every mouthful\" adds completeness without drama.",
+        "Exemplar for took: \"took the bus\" → \"caught the bus\"; \"took a photo\" → \"snapped a photo\"; \"took medicine\" → \"swallowed the pill\". Credit any set where each replacement adds named detail."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-11",
+      "slug": "vocabulary-builders-descriptive-adjective-scale",
+      "title": "Vocabulary Builders: Descriptive adjective scale",
+      "summary": "Build a descriptive adjective scale from mild to extreme, then test whether swapping rungs changes the truth of a sentence.",
+      "instructions": "Adjectives come in strengths like weather warnings. Arrange each set from mildest to strongest, then check the ends of your scale against a real sentence: does the strongest word overclaim? Context can bend a scale, so note where your ordering might flip. The guide gives a defensible scale, not the only one — argue yours with examples.",
+      "prompts": [
+        "Order mild to strong: freezing, chilly, cool, cold, icy. Then use your strongest word about a mildly cold room and report what goes wrong.",
+        "Order: annoyed, furious, angry, irritated, enraged. Where would you place mildly displeased, and why is irritated not the mildest?",
+        "Take the sentence \"The soup was hot.\" Move hot up your own temperature scale by swapping in a stronger word. What did you gain and lose?",
+        "Invent a five-rung scale for messy using words you know. Mark which rung you would use for a bedroom floor with one sock out of place."
+      ],
+      "answers": [
+        "Cool → chilly → cold → icy → freezing is a reasonable scale. Calling a mild room freezing overclaims and sounds dishonest; icy already does most of the honest work.",
+        "Mildly displeased → irritated → annoyed → angry → furious → enraged. Irritated describes ongoing friction, which can feel worse than a moment of mild annoyance.",
+        "Exemplar: \"scalding\" gains intensity and warning but loses the neutral report; readers now expect a burn. Any answer naming the gain (force) and loss (accuracy) works.",
+        "Exemplar: tidy-adjacent \"cluttered\" → \"messy\" → \"chaotic\" → \"filthy\" → \"a health hazard\". One sock: cluttered. Any five distinct rungs with a defended low-end choice earn credit."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-12",
+      "slug": "vocabulary-builders-everyday-idiom-interpretation",
+      "title": "Vocabulary Builders: Everyday idiom interpretation",
+      "summary": "Interpret six everyday idioms in context, then explain what each picture-word version adds to a plain sentence.",
+      "instructions": "Idioms say one thing and paint another: raining cats and dogs is not about pets. Read each sentence for the real message, then unpack the picture the words paint. Idioms also age — one here may sound old-fashioned today. The guide gives the standard meaning; a fresher paraphrase is welcome when it keeps the real message.",
+      "prompts": [
+        "\"Our team let the trophy slip through our fingers.\" What really happened, and what picture do fingers give?",
+        "\"After months of practice, the speech went down a treat.\" Interpret it, and say whether the idiom sounds modern or dated.",
+        "\"He has a chip on his shoulder about losing.\" What does the picture of a chip suggest about his attitude?",
+        "Write a plain sentence and an idiom version of the same message about being very tired. What does the idiom add?"
+      ],
+      "answers": [
+        "The team missed a chance they nearly had. Fingers paint something held then lost — the closeness of the near-miss is the point.",
+        "It went very well and was enjoyed. Down a treat is old-fashioned British slang; a modern speaker might say \"went brilliantly\". Either paraphrase is fine.",
+        "He nurses a grudge and feels wronged, ready to argue about it. The chip is a small burden carried everywhere, which is exactly how a grudge behaves.",
+        "Plain: \"I am exhausted.\" Idiom: \"I could sleep for a week\" or \"dead on my feet\". The idiom adds exaggeration and a picture; credit any pair where the message matches."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-13",
+      "slug": "vocabulary-builders-collocation-matching",
+      "title": "Vocabulary Builders: Collocation matching",
+      "summary": "Match words that travel in pairs — make a decision, heavy rain — and explain why the wrong partner sounds off.",
+      "instructions": "Some word partners are glued together by habit: we say make a decision, never do a decision, and heavy rain, never strong rain. These partnerships are called collocations. Match each verb or adjective to its natural partner, then explain why the misfit sounds wrong even though each word is real. The guide lists the standard partnerships used in careful English.",
+      "prompts": [
+        "Match: make/do adecision, make/do homework, make/do a mistake. Which verb goes with all three, and which with none?",
+        "Match the adjective: heavy rain, strong rain, powerful rain. Which is the natural partner, and why do the others jar?",
+        "Correct the collocation errors: \"She made a photo of the castle\" and \"I have strong hunger.\" Give natural versions.",
+        "Find one collocation pair from your own speech that a learner might miss, and write the sentence that proves it sounds natural."
+      ],
+      "answers": [
+        "Make goes with a decision and a mistake. Do goes with homework. \"Do a decision\" and \"make homework\" sound wrong because English habit, not logic, chooses the partner.",
+        "Heavy rain is the collocation. Strong and powerful are real adjectives but English habit pairs rain with heavy, as in heavy traffic and heavy snow.",
+        "\"She took a photo of the castle\" (take a photo is the fixed partnership). \"I am very hungry\" — hunger takes very, not strong.",
+        "Exemplar: \"catch a cold\" — \"He caught a cold at the match.\" Any genuine fixed pair (catch a bus, pay attention, do your best) with a natural sentence earns credit."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-14",
+      "slug": "vocabulary-builders-formal-and-informal-alternatives",
+      "title": "Vocabulary Builders: Formal and informal alternatives",
+      "summary": "Slide between formal and informal word choices and judge which register fits each audience and moment.",
+      "instructions": "Register is the outfit a sentence wears: the same message can greet a headteacher or a best friend. For each sentence, choose the formal and informal versions, then say what would go wrong if you swapped them. Neither register is better — each is right in its room. The guide gives standard pairings; your own examples complete the set.",
+      "prompts": [
+        "Rewrite formally: \"Hey, can I book a table for two?\" Then say where the original version would be fine.",
+        "Choose: \"kindly furnish the requested document\" or \"send me that form, yeah?\" Which fits an email to a council office, and what breaks in the other?",
+        "\"Purchase\" and \"buy\" mean the same. When is purchase the right word and when is it stuffy?",
+        "Turn this notice informal without changing its facts: \"Passengers are requested to vacate the platform.\" Then say what is lost."
+      ],
+      "answers": [
+        "Formal: \"Good evening, I would like to reserve a table for two, please.\" The original is fine texting a friend or calling a casual café; a smart restaurant booking deserves the formal version.",
+        "The first fits. The second breaks three ways: yeah is casual, the order sounds like a demand, and the office may not prioritise a rude request.",
+        "Purchase suits receipts, contracts and formal notices (\"purchases over £100\"). Shopping with friends, \"buy\" is natural; \"purchase\" there sounds like a robot wrote your list.",
+        "Informal: \"Everyone off the platform, please!\" Lost: the official authority and politeness of a public announcement. Any version keeping the instruction earns credit."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-15",
+      "slug": "vocabulary-builders-word-origin-research-notes",
+      "title": "Vocabulary Builders: Word origin research notes",
+      "summary": "Take one familiar word on a detective trip through its history, then record where its meaning changed along the way.",
+      "instructions": "Every word has a biography: a first meaning, borrowed clothes, and journeys across languages. Pick the word assigned in prompt one, trace where it came from (a dictionary etymology box works well), and note how the meaning shifted. You are recording research, not inventing it — quote your source type for each step. The guide follows standard references; a better-sourced alternative wins.",
+      "prompts": [
+        "Word: robot. It comes from a Czech play written in 1920. In the play, what did robot mean, and where did the playwright get the parts?",
+        "Word: villain. It once meant something harmless. What did it mean, and how did the insult grow?",
+        "Word: nice. Its ancestors meant foolish and fastidious before it meant pleasant. Order the senses oldest to newest and explain the journey.",
+        "Choose a word you use daily and look up its origin. Record: language of origin, first meaning, and one meaning shift."
+      ],
+      "answers": [
+        "In Karel Capek's play R.U.R., robots were artificial workers made of synthetic flesh. The word comes from Czech robota, forced labour or drudgery, suggested by his brother Josef.",
+        "It comes from Latin villa, a farmhouse; a villain was first a farm servant or peasant. Over centuries it slid to a criminal, then to the story's bad character.",
+        "Latin nescius (ignorant) → foolish → fussy and exact → pleasant and agreeable. The word climbed from insult to compliment as its social meaning softened. Accept the same journey with dates attached from a dictionary.",
+        "Exemplar: \"breakfast\" — break + fast, the fast being the night's fast broken in the morning. Any sourced origin with a genuine shift earns credit; note the dictionary you used."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-16",
+      "slug": "vocabulary-builders-technical-word-explanation",
+      "title": "Vocabulary Builders: Technical word explanation",
+      "summary": "Explain a technical word to a ten-year-old: find the plain core, add a picture, then test the explanation on a listener.",
+      "instructions": "Technical words frighten people because they arrive without introductions. Your job: introduce one properly. State the plain core meaning in everyday words, attach a picture or comparison, and give one real example. Then test it. A good explanation loses no accuracy, only jargon. The guide models each explanation; yours must teach the same core in simpler clothes.",
+      "prompts": [
+        "Explain photosynthesis to a ten-year-old in two sentences. Keep the science accurate.",
+        "Explain gravity to a ten-year-old, then explain it again using a ball rolling off a table as your picture.",
+        "Explain a fraction to a ten-year-old using pizza, then name the two jobs of the top and bottom numbers.",
+        "Pick one technical word from science or sport, write your two-sentence explanation, and report what your listener repeated back."
+      ],
+      "answers": [
+        "Exemplar: \"Plants cook their own food using sunlight. They take in air and water, use the sun's energy to mix them into sugar, and breathe out oxygen.\" Any version keeping light + water + air + food earns credit.",
+        "Exemplar: \"Gravity is an invisible pull that drags everything toward the Earth.\" Picture version: \"Drop the ball and the Earth pulls it down, just as if the floor were a magnet.\" Any comparison showing the pull counts.",
+        "Exemplar: \"A fraction is part of a whole pizza. The top number counts the slices you have; the bottom number counts all the slices there were.\" Any slicing picture with numerator and denominator roles named works.",
+        "Credit follows the report: an honest account of what a listener understood, plus one fix you would make. Exemplars: velocity (speed with direction), umpire (the referee who settles calls)."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-17",
+      "slug": "vocabulary-builders-compare-near-synonyms",
+      "title": "Vocabulary Builders: Compare near-synonyms",
+      "summary": "Compare near-synonyms that dictionaries lump together, then pin down the shade of meaning that separates them.",
+      "instructions": "Dictionaries group words that merely visit the same neighbourhood. Your job is finer: find the exact shade that separates near-synonyms. For each pair, write test sentences where swapping the words changes the meaning, and name the shade in one phrase. Some pairs differ by strength, some by politeness, some by who or what they describe. The guide gives the standard shades; a sharper test sentence beats them.",
+      "prompts": [
+        "Distinguish: error, mistake, blunder. Rank them mild to severe and give one test sentence for the strongest.",
+        "Distinguish: ask, request, demand. What separates them — force, politeness, or power? Give a sentence for each.",
+        "Distinguish: childish and childlike. Both describe children. Which is praise and which is insult, and how do you know?",
+        "Pick your own near-synonym pair (big/large, start/begin, say/tell) and write the shade that separates them with a test sentence."
+      ],
+      "answers": [
+        "Error is neutral (a wrong value). Mistake adds human carelessness. Blunder is a clumsy, embarrassing mistake. Test: \"a spelling error\" but never \"a spelling blunder\" for one wrong letter.",
+        "Ask is neutral. Request is polite and formal. Demand carries power and expects obedience. Test: you ask a friend, request a refund, and a king demands taxes.",
+        "Childlike is praise: innocent, spontaneous, wonder-filled. Childish is insult: immature, sulky. The suffixes -like (resembling) and -ish (somewhat, dismissively) carry the difference.",
+        "Exemplar: say needs a quoted message (\"say hello\"), tell needs a listener (\"tell me a story\"), so \"tell hello\" fails. Any pair with a working swap-test earns credit."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-18",
+      "slug": "vocabulary-builders-personal-unfamiliar-word-journal",
+      "title": "Vocabulary Builders: Personal unfamiliar-word journal",
+      "summary": "Keep a journal for unfamiliar words you meet while reading: record the word, your guess, the real meaning, and a sentence of your own.",
+      "instructions": "Readers meet strangers constantly and usually wave them past. This journal stops them politely: copy the word, guess from context, then check a dictionary and record the real meaning. Finish with your own sentence. Four entries build the habit. There is no wrong word to collect — only guesses you tested honestly and meanings you verified.",
+      "prompts": [
+        "Entry one: choose an unfamiliar word from something you read this week. Write the word, where you met it, and your context guess.",
+        "Check your guess in a dictionary. Write the real meaning and say whether your guess was right, close, or wide of the mark.",
+        "Write your own sentence using the word so that a reader could guess its meaning from your sentence alone.",
+        "Add a second entry for a word you have met before but never looked up. Why did this one finally stop you?"
+      ],
+      "answers": [
+        "Exemplar format: \"Meticulous — in the workshop chapter. Guess: careful and exact, because the builder checked every joint twice.\" Any real entry with a stated guess earns credit.",
+        "Credit the honesty, not the luck: a wrong guess recorded and corrected is a successful journal entry. The dictionary meaning should be paraphrased in your own words.",
+        "Exemplar: \"She was meticulous about her garden, weeding each bed until every row was perfect.\" Any sentence carrying enough context clues works.",
+        "Exemplar: \"quay\" — met at the harbour in three books before the trip forced a lookup. Any entry naming the trigger (a trip, a test, repeated meetings) earns credit."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-19",
+      "slug": "vocabulary-builders-choose-the-best-contextual-meaning",
+      "title": "Vocabulary Builders: Choose the best contextual meaning",
+      "summary": "Choose the best meaning of a word for each context, then defend the choice against the runner-up meaning.",
+      "instructions": "Words carry several meanings in a toolbox and use one at a time. For each sentence, pick the meaning that fits, then say why the runner-up meaning fails in that exact sentence. The defence matters more than the pick: a wrong meaning with a sharp disproof teaches more than a lucky guess. The guide lists the standard winners and the fatal flaw in each runner-up.",
+      "prompts": [
+        "Sentence: \"The crane lifted the steel beam over the site.\" Choose: tall wading bird, or lifting machine. Disprove the runner-up.",
+        "Sentence: \"She wound the clock before bed.\" Choose: past tense of wind (turning), or a long narrow band. Disprove the runner-up.",
+        "Sentence: \"The band played all evening.\" Two meanings of band are possible in English. Which fits, and what clue decides it?",
+        "Write a sentence where the word bat genuinely allows two readings, then explain both."
+      ],
+      "answers": [
+        "Machine. A bird cannot lift steel beams; the verb lifted and the site context kill the bird meaning.",
+        "Turning: you wind a clock by turning its key. The band meaning cannot take \"the clock\" as its surface after bed-time routine verb — the sentence needs an action verb.",
+        "Musical group: played all evening needs performers. The strip-of-material meaning cannot play, so the clue verb decides it absolutely.",
+        "Exemplar: \"He watched the bat fly\" fails as a double (only animal fits fly). Better: \"The bat rested by the door\" — sports bat leaning there, or the animal hanging asleep. Credit any sentence with two honest readings and both explained."
+      ]
+    },
+    {
+      "leafId": "W06",
+      "slotId": "W06-20",
+      "slug": "vocabulary-builders-teach-a-new-word-to-a-partner",
+      "title": "Vocabulary Builders: Teach a new word to a partner",
+      "summary": "Teach a new word to a partner using only meaning, picture and example — then check what they caught and what they missed.",
+      "instructions": "Teaching a word is not reciting its dictionary line. Choose a word your partner probably does not know, then teach it three ways: a plain meaning, a picture or comparison, and an example sentence with the word doing real work. No spelling aloud until the end. Afterward, your partner repeats the meaning in their own words — that retelling is your score. The guide models one full lesson.",
+      "prompts": [
+        "Model lesson: teach \"reluctant\" in three moves — plain meaning, picture, example. Write all three.",
+        "Your turn: choose your word and write your three teaching moves before you speak. Word: __________ (fill in).",
+        "Partner retelling: write the meaning your partner repeated back, word for word as you remember it. What did they catch?",
+        "Fix one gap: if your partner missed a shade (for example, reluctant versus refusing outright), write the extra sentence you wish you had said."
+      ],
+      "answers": [
+        "Plain: not wanting to do something. Picture: the dog planted at the vet door, pulling backward. Example: \"Reluctant to speak, she let her brother do the talking.\" Any three-move lesson teaching the same core earns credit.",
+        "Credit follows the written plan: a word your partner is unlikely to know, a plain meaning without jargon, a picture, and an example. Common picks: stubborn, demolish, generate, invisible.",
+        "Exemplar report: \"She said reluctant means you really do not want to, even if you end up doing it.\" Note what survived the journey: core meaning, example, or picture.",
+        "Exemplar fix: \"And notice — reluctant people still do the thing slowly; refusing means they will not do it at all.\" Any sentence patching the exact gap your partner showed earns credit."
+      ]
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-03",
+      "slug": "creative-writing-a-small-kindness-changes-a-day",
+      "title": "Creative Writing Prompts: A small kindness changes a day",
+      "summary": "Plan and draft a short story in which one small kindness changes the whole shape of a character's day.",
+      "instructions": "Keep the kindness small and believable — a held gate, a shared umbrella, a remembered name. The interest is in the ripple: how one small act bends the rest of the day. Use the plan boxes, then draft the scene. Invent everything; do not use real people's private details. Open-ended work has no answer key.",
+      "prompts": [
+        "Choose the kind act and the person who does it. What makes it small rather than grand?",
+        "Decide what the receiver's day looked like before the act, in one concrete detail.",
+        "Write the moment of the kindness with one sensory detail (sound, touch, sight).",
+        "End by showing one later moment that is different because of the act. Underline the link."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Kindness plan",
+            "columns": [
+              "The kind act",
+              "Before / after the act"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Draft: the day turns",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-04",
+      "slug": "creative-writing-one-scene-from-two-viewpoints",
+      "title": "Creative Writing Prompts: One scene from two viewpoints",
+      "summary": "Write one short scene twice, from two different viewpoints, and notice what only the second telling can see.",
+      "instructions": "Pick a small, loaded moment — an apology, a discovery, a goodbye — and tell it twice. First telling: inside one character's head. Second: inside the other's, retelling the same events. Keep the facts identical; let only the viewpoint move. Open-ended work has no answer key, so the comparison is the lesson.",
+      "prompts": [
+        "Choose the moment and the two characters. List three facts both tellings must keep identical.",
+        "Write the first version (about 120 words) from Character A, including one thought only A could have.",
+        "Write the second version from Character B. Reuse at least two facts, but change what B notices.",
+        "Add one line at the end: what does the second telling reveal that the first could not show?"
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Shared facts",
+            "columns": [
+              "Fact both versions keep"
+            ],
+            "rows": 3
+          },
+          {
+            "heading": "Version A",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 4
+          },
+          {
+            "heading": "Version B",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 4
+          },
+          {
+            "heading": "What changed",
+            "columns": [
+              "Revelation"
+            ],
+            "rows": 1
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-05",
+      "slug": "creative-writing-dialogue-without-naming-feelings",
+      "title": "Creative Writing Prompts: Dialogue without naming feelings",
+      "summary": "Write a dialogue scene where feelings are never named — the reader must hear them through words, pauses and actions alone.",
+      "instructions": "Rule of the scene: the feeling words (angry, sad, happy, nervous and their cousins) are banned. Your characters may dodge, joke, go quiet or change the subject — anything except announcing the feeling. Draft the exchange, then check your ban list before you finish. Open-ended work has no answer key.",
+      "prompts": [
+        "Choose the feeling the scene must carry without naming it, and the relationship between the speakers.",
+        "Give each speaker one secret the other does not know. How does the secret bend their lines?",
+        "Write 8–12 lines of dialogue. Include at least one pause, interruption or subject change.",
+        "Reread and delete any banned feeling word. Underline the line where the feeling finally shows."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Scene setup",
+            "columns": [
+              "Feeling (hidden)",
+              "Speakers and secret"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Dialogue draft",
+            "columns": [
+              "Line / action"
+            ],
+            "rows": 6
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-06",
+      "slug": "creative-writing-a-setting-revealed-through-sound",
+      "title": "Creative Writing Prompts: A setting revealed through sound",
+      "summary": "Reveal a setting through sound alone: build a place a reader can hear, from first noise to final hush.",
+      "instructions": "Close your eyes and listen: every place has a soundtrack before it has a picture. Choose a real-feeling but invented place, catalogue its sounds from near to far, then let a character move through it so the sounds change. Sight words (saw, looked, bright colours) are rationed — sound carries the scene. Open-ended work has no answer key.",
+      "prompts": [
+        "Name your place and list five sounds it makes, from loudest to softest.",
+        "Choose the sound that changes when something arrives or leaves. What does the change signal?",
+        "Draft the scene: a character enters, hears the place in layers, and reacts to one sound.",
+        "End on a sound, not a sight. Underline the sound that tells the reader the most."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Sound catalogue",
+            "columns": [
+              "Sound",
+              "Near or far?"
+            ],
+            "rows": 4
+          },
+          {
+            "heading": "Draft: listening",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-07",
+      "slug": "creative-writing-a-story-told-through-letters",
+      "title": "Creative Writing Prompts: A story told through letters",
+      "summary": "Tell a small story through a handful of letters, letting each writer's voice and blind spots shape the tale.",
+      "instructions": "Letters let storytellers argue with themselves across time. Plan two correspondents with different voices, then write three short letters that together tell one story — including something one writer gets wrong. Dates and salutations do quiet work: use them. Invent the correspondents; no real addresses or private details. Open-ended work has no answer key.",
+      "prompts": [
+        "Invent the two writers and the subject they both write about. How do their voices differ?",
+        "Letter one: introduce the subject as Writer A sees it. Keep it under 80 words.",
+        "Letter two: reply as Writer B, correcting or adding to A's version.",
+        "Letter three: a final note where the story's real turn lands. Underline the sentence that changes everything."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Correspondents",
+            "columns": [
+              "Writer",
+              "Voice and blind spot"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Letter draft",
+            "columns": [
+              "Letter"
+            ],
+            "rows": 3
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-08",
+      "slug": "creative-writing-a-character-changes-their-plan",
+      "title": "Creative Writing Prompts: A character changes their plan",
+      "summary": "Write about a character who abandons Plan A mid-story, and make the change feel earned rather than random.",
+      "instructions": "A changed plan is only good drama if the old plan made sense first. Build a character with a clear intention, plant the crack that undermines it, then let new evidence force the switch. The reader should think: of course, given that. Open-ended work has no answer key — happenings are invented, logic is yours to defend.",
+      "prompts": [
+        "State your character's original plan in one sentence. Why does it seem like a good plan at first?",
+        "Plant the crack: one fact, person or failure that will undermine the plan later.",
+        "Draft the pivot scene where the character sees the crack clearly and chooses differently.",
+        "Finish with the new plan's first step. Underline the line where the old plan is given up."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Plan A and its crack",
+            "columns": [
+              "Original plan",
+              "The undermining fact"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Draft: the pivot",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-09",
+      "slug": "creative-writing-an-ordinary-tool-with-an-unusual-use",
+      "title": "Creative Writing Prompts: An ordinary tool with an unusual use",
+      "summary": "Take an ordinary household tool and invent a surprising second job for it inside a short scene.",
+      "instructions": "The tool must stay recognisable — a corkscrew, a hairdryer, a potato peeler — but its new job should be unexpected and yet, once explained, oddly sensible. Build the scene so the reader meets the tool at work before guessing the original job. Invent freely and keep the explanation honest about how the tool's real features make the new use possible. Open-ended work has no answer key.",
+      "prompts": [
+        "Choose the tool and list two of its real features (shape, heat, spin, grip) the new use will exploit.",
+        "Decide the unusual job. Why would anyone need this tool to do that?",
+        "Draft the scene: show the tool at its new work before naming what it normally is.",
+        "End with a small consequence of the unusual use. Underline the feature that made it possible."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Tool and features",
+            "columns": [
+              "Tool",
+              "Unusual job",
+              "Feature used"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Draft: at work",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-10",
+      "slug": "creative-writing-a-problem-solved-without-magic",
+      "title": "Creative Writing Prompts: A problem solved without magic",
+      "summary": "Solve a story problem with no magic at all: resourcefulness, patience and one well-chosen ordinary object.",
+      "instructions": "No spells, no coincidences from the sky, no sudden helpers. Your character solves the problem the slow honest way: noticing, trying, failing once, then succeeding with ordinary means. The pleasure is watching cleverness work. Open-ended work has no answer key — the method is invented, the logic must hold.",
+      "prompts": [
+        "State the problem in one sentence and why it matters to the character today.",
+        "List two ordinary objects nearby and one skill the character already has.",
+        "Draft the first attempt failing for a believable reason.",
+        "Draft the successful attempt. Underline the moment the character uses the skill or object differently."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Problem and resources",
+            "columns": [
+              "Problem",
+              "Objects / skill"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Draft: attempts",
+            "columns": [
+              "Attempt and result"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-11",
+      "slug": "creative-writing-write-a-believable-misunderstanding",
+      "title": "Creative Writing Prompts: Write a believable misunderstanding",
+      "summary": "Engineer a believable misunderstanding — everyone reasonable, nobody stupid — and let it unravel on schedule.",
+      "instructions": "Believable misunderstandings come from missing information, not missing brains. Give each character one true belief and one gap, then show the gap doing damage. Both sides must behave sensibly with what they know. When the truth lands, it should fit every earlier scene. Open-ended work has no answer key.",
+      "prompts": [
+        "Name the two characters, the fact both are missing, and what each wrongly assumes instead.",
+        "Write the scene where the wrong assumption first steers a decision. Mark the exact line it bends.",
+        "Draft the moment the missing fact surfaces and both characters re-read the past.",
+        "Add one closing line: what changes between them now that the fact is shared? Underline it."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Beliefs and gaps",
+            "columns": [
+              "Character",
+              "Believes",
+              "Missing fact"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Draft: misunderstanding",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-12",
+      "slug": "creative-writing-open-a-story-with-an-action",
+      "title": "Creative Writing Prompts: Open a story with an action",
+      "summary": "Open a story in the middle of the action — a verb first, explanations later — and earn the reader's first page.",
+      "instructions": "Action openings trust the reader: something is happening, and the who and why can wait thirty seconds. Start with a strong verb and a character already committed, then feed in background only when the action earns the pause. Draft three openings and keep the one that raises the sharpest question. Open-ended work has no answer key.",
+      "prompts": [
+        "Choose the action your story opens with (running, arguing, landing, fleeing) and who is doing it.",
+        "Write opening version one: verb first, no names for three lines, one unanswered question raised.",
+        "Write opening version two: same action, different first sentence. Which question is sharper?",
+        "Continue your chosen opening for five more lines, adding exactly one background fact. Underline it."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Opening attempts",
+            "columns": [
+              "Version",
+              "First sentence and question raised"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Continuation",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-13",
+      "slug": "creative-writing-close-a-story-with-a-choice",
+      "title": "Creative Writing Prompts: Close a story with a choice",
+      "summary": "Close a story with a character's choice, not an explanation — the ending proves who they have become.",
+      "instructions": "Good endings are decisions wearing scene clothes. Set up two possible endings only your character could choose between, make both tempting, then let the character pick — and show the price of picking. Explain nothing afterward. Open-ended work has no answer key; the choice and its cost are your invention.",
+      "prompts": [
+        "Set up the fork: option one (safe, familiar) and option two (risky, wanted). Why does each tempt?",
+        "Write the scene at the fork. Give your character one line of dialogue that holds the hesitation.",
+        "Draft the choice being made in action, not narration — a hand let go, a door opened, a word sent.",
+        "Add the final image: the first consequence visible. Underline the action that carries the choice."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "The fork",
+            "columns": [
+              "Safe option",
+              "Risky option"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Draft: the choice",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-14",
+      "slug": "creative-writing-describe-a-place-without-sight-words",
+      "title": "Creative Writing Prompts: Describe a place without sight words",
+      "summary": "Describe a place using every sense except sight — the reader builds the picture without a single colour word.",
+      "instructions": "This is harder than it sounds: no colours, no shapes-as-seen, no \"looked\". Sound, smell, touch, taste and temperature must carry the whole place. Draft the description, then play censor: hunt down any sight words that slipped in and replace them with evidence from the other four senses. Open-ended work has no answer key.",
+      "prompts": [
+        "Choose the place and list three details each for smell, sound and touch or temperature.",
+        "Draft six to eight sentences describing the place with no sight vocabulary at all.",
+        "Reread with a censor's eye: circle any sight words (saw, bright, dark, shape) and rewrite those lines.",
+        "Add a final sentence where one sense reveals a secret about the place. Underline the sense you used."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Sense bank",
+            "columns": [
+              "Smell",
+              "Sound",
+              "Touch / temperature"
+            ],
+            "rows": 3
+          },
+          {
+            "heading": "Draft: the place",
+            "columns": [
+              "Description"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-15",
+      "slug": "creative-writing-build-suspense-with-three-details",
+      "title": "Creative Writing Prompts: Build suspense with three details",
+      "summary": "Build suspense the honest way: plant three small, ordinary details and let the reader dread the fourth.",
+      "instructions": "Suspense is not explosions; it is information rationed. Plant three details that look harmless on their own — a sound at the wrong hour, a door lately stuck, a name mispronounced — each one subtly off. Draft the scene where the third detail lands and the reader understands more than the character does. Open-ended work has no answer key.",
+      "prompts": [
+        "Choose your three details. For each, write why it is almost — but not quite — normal.",
+        "Draft the opening where detail one appears and is shrugged off.",
+        "Draft the middle where detail two repeats with a twist.",
+        "End on detail three, unresolved. Underline the detail and the sentence where the reader ahead of the character feels it."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Three details",
+            "columns": [
+              "Detail",
+              "Why it seems almost normal"
+            ],
+            "rows": 3
+          },
+          {
+            "heading": "Draft: rising dread",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-16",
+      "slug": "creative-writing-turn-a-memory-into-fiction",
+      "title": "Creative Writing Prompts: Turn a memory into fiction",
+      "summary": "Turn a real-feeling memory into fiction: keep the emotional truth, change every identifying fact.",
+      "instructions": "Writers mine memory but bury the address. Take a vivid remembered moment and change names, places, dates and the chain of events until no one in it is recognisable — while keeping the feeling true. First list what you are changing, then draft the fictional version. Do not use real private details about identifiable people. Open-ended work has no answer key.",
+      "prompts": [
+        "Recall the moment privately. List four identifying facts you will change (names, place, time, outcome).",
+        "Name the core feeling in one word. That feeling stays; everything else moves.",
+        "Draft the fictional scene, keeping the feeling and changing every listed fact.",
+        "Note one line where the true feeling shows through the invented facts. Underline it."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Memory to fiction",
+            "columns": [
+              "Real fact",
+              "Fictional change"
+            ],
+            "rows": 4
+          },
+          {
+            "heading": "Draft: the scene",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-17",
+      "slug": "creative-writing-write-instructions-for-an-imaginary-device",
+      "title": "Creative Writing Prompts: Write instructions for an imaginary device",
+      "summary": "Write operating instructions for an imaginary device so clearly that a reader could almost run it — almost.",
+      "instructions": "Instruction writing is a craft: warn first, number the steps, name every part. Invent a device gentle enough to exist and strange enough to need instructions — a cloud-napping pillow, a homework-eating desk bell. Your manual must include safety warnings, three numbered steps and a troubleshooting note. Open-ended work has no answer key.",
+      "prompts": [
+        "Invent the device and its one job. Draw or list its named parts.",
+        "Write two safety warnings that are funny but also show you understand how it could go wrong.",
+        "Write three numbered operating steps a stranger could follow in order.",
+        "Add one troubleshooting line for the most likely failure. Underline the step where the device's quirk appears."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Device plan",
+            "columns": [
+              "Part name",
+              "What it does"
+            ],
+            "rows": 4
+          },
+          {
+            "heading": "Manual draft",
+            "columns": [
+              "Warnings / steps / fix"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-18",
+      "slug": "creative-writing-a-journey-with-one-essential-item",
+      "title": "Creative Writing Prompts: A journey with one essential item",
+      "summary": "Send a character on a journey where every problem is solved — or caused — by the one item they carried.",
+      "instructions": "One item, carried from the first line, must earn its place in every episode: it solves one crisis, fails at the next, and surprises at the end. Choose something ordinary with one hidden strength. Map its three appearances before drafting, so the final payoff feels planted, not lucky. Open-ended work has no answer key.",
+      "prompts": [
+        "Choose the traveller, the destination, and the single essential item. Why this item and no other?",
+        "Plan three appearances: the item saves the day, the item fails, the item surprises everyone.",
+        "Draft the middle crisis where the item fails and the traveller must improvise around it.",
+        "Draft the arrival, where the item's surprise use matters. Underline the line that pays off the first appearance."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Journey map",
+            "columns": [
+              "Episode",
+              "Item's role"
+            ],
+            "rows": 3
+          },
+          {
+            "heading": "Draft: the journey",
+            "columns": [
+              "Scene text"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-19",
+      "slug": "creative-writing-revise-a-scene-for-clarity",
+      "title": "Creative Writing Prompts: Revise a scene for clarity",
+      "summary": "Revise a muddy scene for clarity: name the fog, cut it, and rebuild the passage so a cold reader follows instantly.",
+      "instructions": "Clarity problems have names: vague pronouns, buried verbs, missing time markers, unexplained objects. Take the practice passage in prompt one, diagnose its fog in the margin, then rewrite it clean. Keep the events, lose the fog. Open-ended work has no answer key — your rewrite is judged by whether a cold reader gets it first time.",
+      "prompts": [
+        "Read this muddy passage: \"He gave it to her after that thing happened near there, and she was not happy when it broke.\" List three clarity faults.",
+        "Rewrite the passage so a reader knows who, what and when without guessing. Keep it under 40 words.",
+        "Now draft two sentences of your own scene, then revise them once, replacing every vague pronoun with its noun.",
+        "Write the rule you will now obey when drafting. One sentence, pinned above your desk."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Fog diagnosis",
+            "columns": [
+              "Fault",
+              "Fix"
+            ],
+            "rows": 3
+          },
+          {
+            "heading": "Revised draft",
+            "columns": [
+              "Text"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W07",
+      "slotId": "W07-20",
+      "slug": "creative-writing-plan-and-draft-a-flash-fiction-story",
+      "title": "Creative Writing Prompts: Plan and draft a flash-fiction story",
+      "summary": "Plan and draft a complete flash-fiction story — under 300 words — with a turn the reader did not see coming.",
+      "instructions": "Flash fiction is a full story at sprint length: character, want, obstacle, turn, ending. Plan the skeleton first, including the turn, then draft tight. Every sentence must pull weight; if a line only decorates, cut it in revision. Count your words at the end and write the total in the margin. Open-ended work has no answer key.",
+      "prompts": [
+        "Skeleton first: character and want, obstacle, the turn, the final image. One line each.",
+        "Draft the story in under 300 words. Start as late as possible, end as early as possible.",
+        "Revise: cut one decorative sentence and one repeated idea. Note your new word count.",
+        "Test the turn: reread the final line. Underline the earlier sentence it secretly depends on."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Skeleton",
+            "columns": [
+              "Element",
+              "Your version"
+            ],
+            "rows": 4
+          },
+          {
+            "heading": "Draft: flash fiction",
+            "columns": [
+              "Story text (under 300 words)"
+            ],
+            "rows": 5
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-06",
+      "slug": "reading-response-character-choice-and-consequence",
+      "title": "Reading Response Organizers: Character choice and consequence",
+      "summary": "Track a character's key choice and what it costs: the decision, the evidence, and the consequence that follows.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Focus on one choice that changes things, not every small decision.",
+      "prompts": [
+        "Name the character and the choice they face. What are the two options as the character sees them?",
+        "Record the choice they make and quote or paraphrase the evidence (page or chapter).",
+        "Trace one direct consequence: what happens next because of that choice?",
+        "Trace one knock-on consequence later in the text. How is it still connected to the choice?"
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Choice and evidence",
+            "columns": [
+              "Choice",
+              "Evidence (page / chapter)"
+            ],
+            "rows": 2
+          },
+          {
+            "heading": "Consequences",
+            "columns": [
+              "Consequence",
+              "Immediate or later?"
+            ],
+            "rows": 2
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-07",
+      "slug": "reading-response-setting-and-its-influence",
+      "title": "Reading Response Organizers: Setting and its influence",
+      "summary": "Analyse how a story's setting shapes the action: the place and time, and the pressures they put on characters.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Treat the setting as a force, not wallpaper: ask what the place and time make easy, hard or impossible.",
+      "prompts": [
+        "Describe the setting: where and when, with two details the author gives you (page or chapter).",
+        "Pick one action a character takes. How does the setting make that action necessary or dangerous?",
+        "Name one thing a character cannot do in this setting. How does that limit the story?",
+        "If the same story were set in your town today, what one event would have to change? Explain."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Setting evidence",
+            "columns": [
+              "Detail",
+              "Page / chapter"
+            ],
+            "rows": 3
+          },
+          {
+            "heading": "Setting and action",
+            "columns": [
+              "Action",
+              "How the setting drives it"
+            ],
+            "rows": 2
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-08",
+      "slug": "reading-response-conflict-and-resolution",
+      "title": "Reading Response Organizers: Conflict and resolution",
+      "summary": "Map a story's central conflict from spark to resolution, noting who wants what and how the ending settles it.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. A conflict needs two wills or a will against a force. Name both sides before you judge the ending.",
+      "prompts": [
+        "State the central conflict in one sentence: who wants what, and what stands in the way?",
+        "Find the moment the conflict sharpens (page or chapter). What new pressure arrives?",
+        "How is the conflict resolved — won, lost, compromised, or left open? Quote the settling moment.",
+        "Judge fairly: does the resolution grow out of earlier events, or arrive by luck? Give evidence."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Conflict map",
+            "columns": [
+              "Stage",
+              "What happens",
+              "Evidence"
+            ],
+            "rows": 3
+          },
+          {
+            "heading": "Resolution judgement",
+            "columns": [
+              "Fair or lucky?",
+              "Reason"
+            ],
+            "rows": 1
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-09",
+      "slug": "reading-response-compare-two-characters",
+      "title": "Reading Response Organizers: Compare two characters",
+      "summary": "Compare two characters honestly: what each wants, how each acts under pressure, and where they truly differ.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Compare like with like: judge both characters on the same questions so the differences mean something.",
+      "prompts": [
+        "Name both characters and each one's main want at the start of the text.",
+        "Find one scene where both face the same kind of pressure. How does each respond? (Evidence for both.)",
+        "One trait they share and one trait that separates them — with a page or chapter for each.",
+        "Which character changes more by the end? Defend your pick with the strongest evidence you found."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Side by side",
+            "columns": [
+              "Question",
+              "Character A",
+              "Character B"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-10",
+      "slug": "reading-response-compare-two-texts",
+      "title": "Reading Response Organizers: Compare two texts",
+      "summary": "Compare two texts on the same topic: purpose, evidence and tone, and which one earns your trust more.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Use two texts you have actually read — articles, stories, poems or chapters. Record titles so the comparison can be checked.",
+      "prompts": [
+        "Record both texts (titles and authors) and each one's purpose in a sentence.",
+        "For the point where they agree most, give one piece of evidence from each text.",
+        "For the point where they disagree or differ in tone, give one piece of evidence from each.",
+        "Which text do you trust more on this topic, and which single piece of evidence decides it?"
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Two texts",
+            "columns": [
+              "Aspect",
+              "Text 1",
+              "Text 2"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-11",
+      "slug": "reading-response-track-a-changing-prediction",
+      "title": "Reading Response Organizers: Track a changing prediction",
+      "summary": "Keep a prediction log: log a prediction, the evidence behind it, then honestly mark what the text did next.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. A prediction is a bet placed before you turn the page, so write it before reading on and never edit it afterwards. Being wrong is data, not failure.",
+      "prompts": [
+        "Before the turning point, write your prediction: what you think happens next, and the evidence you are betting on.",
+        "Read on. Mark the prediction: right, wrong, or half-right. Quote the text that settles it.",
+        "Find the detail you overlooked that should have changed your bet. Where was it hiding?",
+        "Make one final prediction for the ending and the evidence behind it. You will check it when you finish."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Prediction log",
+            "columns": [
+              "Your prediction",
+              "Evidence for it",
+              "Right / wrong / half"
+            ],
+            "rows": 3
+          },
+          {
+            "heading": "Final prediction",
+            "columns": [
+              "Prediction",
+              "Evidence"
+            ],
+            "rows": 1
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-12",
+      "slug": "reading-response-separate-evidence-and-inference",
+      "title": "Reading Response Organizers: Separate evidence and inference",
+      "summary": "Separate what the text actually says (evidence) from what you infer from it, and check your inferences against the words.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Evidence is what is on the page; inference is the reasonable leap you make from it. Keep them in separate columns so you can audit your own leaps.",
+      "prompts": [
+        "Pick a passage that matters. Copy one short line of evidence exactly, with its page or chapter.",
+        "Write the inference you draw from that line. What makes the leap reasonable?",
+        "Find one inference of yours the next pages prove wrong. What evidence should you have trusted?",
+        "Write one inference you are confident about and the two evidence lines that hold it up."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Evidence and inference",
+            "columns": [
+              "Evidence (exact words)",
+              "Inference",
+              "Page / chapter"
+            ],
+            "rows": 3
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-13",
+      "slug": "reading-response-notice-a-narrator-viewpoint",
+      "title": "Reading Response Organizers: Notice a narrator viewpoint",
+      "summary": "Notice whose eyes the story is told through: what the narrator can and cannot know shapes everything you believe.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Ask of every scene: who is telling, and what are they in no position to know? A narrator's blind spot is often the story's engine.",
+      "prompts": [
+        "Who narrates your text — named character, unnamed teller, or shifting viewpoint? How do you know?",
+        "Find one thing the narrator claims to know that they could not have witnessed. How does the text handle it?",
+        "Find one moment where the narrator's judgement colours the facts. Quote it and name the colour.",
+        "What can this narrator never tell you directly? Name one hidden thing and where the text leaks it."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Narrator check",
+            "columns": [
+              "Question",
+              "Evidence"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-14",
+      "slug": "reading-response-explain-a-theme-with-details",
+      "title": "Reading Response Organizers: Explain a theme with details",
+      "summary": "Build a theme claim from details: state what the text suggests about life, then stack the evidence that earns it.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. A theme is not a moral sticker; it is a claim the details must pay for. If your evidence column cannot fill three rows, narrow the claim.",
+      "prompts": [
+        "Draft your theme claim in one sentence: \"This text suggests that...\"",
+        "Stack three details from different parts of the text that support the claim (page or chapter for each).",
+        "Add the strongest detail against your claim, or the moment it wobbles hardest. How do you answer it?",
+        "Restate the claim, sharpened by the counter-detail. What changed in your sentence?"
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Theme and evidence",
+            "columns": [
+              "Detail",
+              "Supports which part?",
+              "Page / chapter"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-15",
+      "slug": "reading-response-nonfiction-claim-and-evidence",
+      "title": "Reading Response Organizers: Nonfiction claim and evidence",
+      "summary": "Test a nonfiction writer's claim against their evidence: is the evidence strong, recent, and actually about the claim?",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Nonfiction argues. Find the writer's main claim, then grade each piece of evidence: on-topic, trustworthy, and strong enough for the size of the claim.",
+      "prompts": [
+        "State the writer's main claim in one sentence, with the page or chapter where it appears.",
+        "List the two strongest pieces of evidence offered. For each: what does it prove, and what does it leave unproven?",
+        "Find one gap: a claim the evidence does not reach. What evidence would close it?",
+        "Verdict: proven, partly proven, or asserted? Defend it with the single strongest line from the text."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Claim check",
+            "columns": [
+              "Item",
+              "Notes",
+              "Page / chapter"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-16",
+      "slug": "reading-response-check-a-source-attribution",
+      "title": "Reading Response Organizers: Check a source attribution",
+      "summary": "Check who is speaking in a text: trace quotations to their sources and ask whether the attribution earns trust.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Attributions (\"according to...\") are where bias hides. Trace each quoted voice to its source and ask what that source gains or risks.",
+      "prompts": [
+        "Pick one important claim in your text. Who is quoted or cited as its source?",
+        "What does the source gain or risk from saying this? How does that affect your trust?",
+        "Is there a second, independent source for the same claim in the text? Quote both attributions.",
+        "Rewrite the claim with honest attribution: who says it, and how certain do they sound?"
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Source trace",
+            "columns": [
+              "Claim",
+              "Source and their stake",
+              "Trust judgement"
+            ],
+            "rows": 3
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-17",
+      "slug": "reading-response-compare-headline-and-content",
+      "title": "Reading Response Organizers: Compare headline and content",
+      "summary": "Compare a headline's promise with the article underneath: does the text deliver, soften, or oversell the headline?",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Headlines are advertisements for articles, and advertisements exaggerate professionally. Hold the headline in one hand and the evidence in the other.",
+      "prompts": [
+        "Copy one headline and underline the words that make the strongest promise.",
+        "Find the sentence in the text that comes closest to keeping that promise. Quote it (page or chapter).",
+        "Find one place where the text is more careful or narrower than the headline. Quote that too.",
+        "Verdict in one sentence: fair summary, softened, or oversold — with your best evidence."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Headline vs text",
+            "columns": [
+              "Headline promise",
+              "Text evidence"
+            ],
+            "rows": 3
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-18",
+      "slug": "reading-response-poetry-image-and-response",
+      "title": "Reading Response Organizers: Poetry image and response",
+      "summary": "Live inside a poem's central image: unpack what it shows, what it hides, and what it does to you as a reader.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Poems argue through pictures. Stay with the central image long enough to unpack it before deciding what the poem means.",
+      "prompts": [
+        "Copy the poem's central image (a short phrase) and note where it appears.",
+        "Unpack it: what do you literally see? What sounds, textures or movements come with it?",
+        "What might the image stand for beyond itself? Give the line that pushes you toward that reading.",
+        "Write your honest response in two sentences: what the image does to you, and why the poet repeats or breaks it."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Image unpacking",
+            "columns": [
+              "Layer",
+              "Your notes"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-19",
+      "slug": "reading-response-dialogue-and-characterization",
+      "title": "Reading Response Organizers: Dialogue and characterization",
+      "summary": "Read dialogue as character evidence: how a character speaks — and refuses to speak — tells you who they are.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Dialogue is behaviour you can quote. Listen for word choice, interruptions and silences, not just information.",
+      "prompts": [
+        "Choose one exchange of dialogue. Copy the two lines that reveal the most about each speaker (page or chapter).",
+        "For each speaker: what does their word choice show about power, honesty or fear?",
+        "Find one silence, interruption or subject-change. What work does it do that a statement could not?",
+        "Write one character trait per speaker that only the dialogue proves. Defend each with its line."
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Dialogue evidence",
+            "columns": [
+              "Speaker",
+              "Telling line",
+              "What it proves"
+            ],
+            "rows": 3
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    },
+    {
+      "leafId": "W10",
+      "slotId": "W10-20",
+      "slug": "reading-response-trace-a-cause-and-effect-chain",
+      "title": "Reading Response Organizers: Trace a cause-and-effect chain",
+      "summary": "Trace a cause-and-effect chain across a text: each link caused the next, until the ending was almost inevitable.",
+      "instructions": "Use this organizer with a book, story, article or poem you are reading now, and add the page or chapter for every piece of evidence so you can find it again. Short quotations are fine; long copying is not needed. Skipping a row is allowed when your text truly has nothing for it — note \"not in my text\" rather than inventing. There is no answer key: the text is your evidence. Chains must link, not merely follow: \"and then\" is not \"because\". Test every arrow by asking whether removing the earlier event breaks the later one.",
+      "prompts": [
+        "Start your chain with the earliest cause you can defend. Page or chapter?",
+        "Add the next link: the effect that becomes a cause. Test it — if link one vanished, would link two survive?",
+        "Add a third link, then mark the weakest arrow in your chain and say how the text could strengthen it.",
+        "End the chain at a consequence near the text's end. Which single link matters most, and why?"
+      ],
+      "activity": {
+        "type": "form",
+        "sections": [
+          {
+            "heading": "Cause and effect chain",
+            "columns": [
+              "Link",
+              "Event",
+              "Because of (previous link)"
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "verification": {
+        "kind": "open-response"
+      }
+    }
+  ]
+}

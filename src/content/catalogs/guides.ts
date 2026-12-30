@@ -9,6 +9,7 @@ import { printableGuides } from '../printable-guides';
 import { levelDesignGuides } from '../printable-level-design-guides';
 import { cooperativeDiceNightGuide, tournamentNightGuide } from '../tabletop-kit-guides';
 import { cryptogramNightGuide, wordLadderNightGuide } from '../words-language-kit-guides';
+import { crosswordNightGuide, wordWorkshopNightGuide } from '../prompt8-kit-guides';
 
 /** Guide sections keep their authored batch order within the catalog. */
 export const guidesCatalog: readonly GuideArticle[] = [
@@ -24,4 +25,6 @@ export const guidesCatalog: readonly GuideArticle[] = [
   cooperativeDiceNightGuide,
   wordLadderNightGuide,
   cryptogramNightGuide,
+  crosswordNightGuide,
+  wordWorkshopNightGuide,
 ];

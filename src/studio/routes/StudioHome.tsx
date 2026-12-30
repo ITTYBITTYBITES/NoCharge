@@ -55,8 +55,14 @@ export function StudioHome() {
           : 'Ready sheets appear in Color Studio as soon as they pass review.'}
       </p>
       <p className="studio-body-copy">
-        Prefer paper? The same family of sheets is available as printable
-        pages you can print at home.
+        Your coloring saves stay on this device only — nothing is uploaded.
+        To keep a paper copy, use Print sheet or the printable PDF export in
+        the ⋯ menu on any sheet before you close the tab.
+      </p>
+      <p className="studio-body-copy">
+        Prefer paper puzzles? The printables library is a separate shelf of
+        puzzles, games, and worksheets made for printing at home — the
+        coloring sheets above live only here in the Studio.
       </p>
       <p>
         <Link className="studio-button studio-button--quiet" to="/printables/">

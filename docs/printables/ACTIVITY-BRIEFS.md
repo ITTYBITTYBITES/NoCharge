@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 650 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 863 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -2419,7 +2419,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-03 — Crosswords: Weather mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-weather-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Weather mini
@@ -2429,7 +2429,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-04 — Crosswords: Kitchen mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-kitchen-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Kitchen mini
@@ -2439,7 +2439,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-05 — Crosswords: Transport mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-transport-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Transport mini
@@ -2449,7 +2449,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-06 — Crosswords: Animal habitats mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-animal-habitats-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Animal habitats mini
@@ -2459,7 +2459,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-07 — Crosswords: Bookish words mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-bookish-words-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Bookish words mini
@@ -2469,7 +2469,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-08 — Crosswords: Music mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-music-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Music mini
@@ -2479,7 +2479,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-09 — Crosswords: Space vocabulary mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-space-vocabulary-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Space vocabulary mini
@@ -2489,7 +2489,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-10 — Crosswords: Shapes mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-shapes-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Shapes mini
@@ -2499,7 +2499,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-11 — Crosswords: Tools and making mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-tools-and-making-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Tools and making mini
@@ -2509,7 +2509,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-12 — Crosswords: At the seaside mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-at-the-seaside-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** At the seaside mini
@@ -2519,7 +2519,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-13 — Crosswords: Mountain walks mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-mountain-walks-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Mountain walks mini
@@ -2529,7 +2529,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-14 — Crosswords: City places mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-city-places-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** City places mini
@@ -2539,7 +2539,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-15 — Crosswords: Sports equipment mini
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-sports-equipment-mini/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Sports equipment mini
@@ -2549,7 +2549,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-16 — Crosswords: Words with double letters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-words-with-double-letters/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Words with double letters
@@ -2559,7 +2559,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-17 — Crosswords: Compound-word crossword
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-compound-word-crossword/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Compound-word crossword
@@ -2569,7 +2569,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-18 — Crosswords: Opposites crossword
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-opposites-crossword/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Opposites crossword
@@ -2579,7 +2579,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-19 — Crosswords: Synonym clue crossword
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-synonym-clue-crossword/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Synonym clue crossword
@@ -2589,7 +2589,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 #### W02-20 — Crosswords: Mixed general vocabulary crossword
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/crosswords-mixed-general-vocabulary-crossword/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Mixed general vocabulary crossword
@@ -2725,7 +2725,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-13 — Word Ladders: Four-letter missing-middle chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-four-letter-missing-middle-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Four-letter missing-middle chain
@@ -2735,7 +2735,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-14 — Word Ladders: Five-letter two-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-five-letter-two-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Five-letter two-step chain
@@ -2745,7 +2745,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-15 — Word Ladders: Five-letter three-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-five-letter-three-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Five-letter three-step chain
@@ -2755,7 +2755,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-16 — Word Ladders: Five-letter four-step chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-five-letter-four-step-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Five-letter four-step chain
@@ -2765,7 +2765,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-17 — Word Ladders: Five-letter clue-supported chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-five-letter-clue-supported-chain/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Five-letter clue-supported chain
@@ -2775,7 +2775,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-18 — Word Ladders: Compare two valid ladders
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-compare-two-valid-ladders/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Compare two valid ladders
@@ -2785,7 +2785,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-19 — Word Ladders: Repair an invalid ladder
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-repair-an-invalid-ladder/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Repair an invalid ladder
@@ -2795,7 +2795,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 #### W03-20 — Word Ladders: Build and verify a word ladder
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/word-ladders-build-and-verify-a-word-ladder/`.
 - **Audience:** puzzle-solvers, families, adult-learners.
 - **Task:** Build and verify a word ladder
@@ -2831,7 +2831,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-03 — Anagrams & Word Scrambles: Weather word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-weather-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Weather word scrambles
@@ -2841,7 +2841,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-04 — Anagrams & Word Scrambles: Transport word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-transport-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Transport word scrambles
@@ -2851,7 +2851,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-05 — Anagrams & Word Scrambles: Musical word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-musical-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Musical word scrambles
@@ -2861,7 +2861,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-06 — Anagrams & Word Scrambles: Animal word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-animal-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Animal word scrambles
@@ -2871,7 +2871,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-07 — Anagrams & Word Scrambles: Library word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-library-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Library word scrambles
@@ -2881,7 +2881,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-08 — Anagrams & Word Scrambles: Tool word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-tool-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Tool word scrambles
@@ -2891,7 +2891,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-09 — Anagrams & Word Scrambles: Sports word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-sports-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Sports word scrambles
@@ -2901,7 +2901,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-10 — Anagrams & Word Scrambles: Space word scrambles
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-space-word-scrambles/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Space word scrambles
@@ -2911,7 +2911,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-11 — Anagrams & Word Scrambles: Four-letter clue-supported anagrams
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-four-letter-clue-supported-anagrams/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Four-letter clue-supported anagrams
@@ -2921,7 +2921,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-12 — Anagrams & Word Scrambles: Five-letter clue-supported anagrams
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-five-letter-clue-supported-anagrams/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Five-letter clue-supported anagrams
@@ -2931,7 +2931,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-13 — Anagrams & Word Scrambles: Six-letter clue-supported anagrams
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-six-letter-clue-supported-anagrams/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Six-letter clue-supported anagrams
@@ -2941,7 +2941,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-14 — Anagrams & Word Scrambles: Seven-letter clue-supported anagrams
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-seven-letter-clue-supported-anagrams/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Seven-letter clue-supported anagrams
@@ -2951,7 +2951,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-15 — Anagrams & Word Scrambles: Compound-word rearrangements
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-compound-word-rearrangements/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Compound-word rearrangements
@@ -2961,7 +2961,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-16 — Anagrams & Word Scrambles: Two-word phrase rearrangements
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-two-word-phrase-rearrangements/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Two-word phrase rearrangements
@@ -2971,7 +2971,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-17 — Anagrams & Word Scrambles: Anagram pairs with different meanings
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-anagram-pairs-with-different-meanings/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Anagram pairs with different meanings
@@ -2981,7 +2981,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-18 — Anagrams & Word Scrambles: Find the extra letter
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-find-the-extra-letter/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Find the extra letter
@@ -2991,7 +2991,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-19 — Anagrams & Word Scrambles: Repair a letter-count error
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-repair-a-letter-count-error/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Repair a letter-count error
@@ -3001,7 +3001,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 #### W04-20 — Anagrams & Word Scrambles: Make your own clue-supported scramble
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/anagrams-make-your-own-clue-supported-scramble/`.
 - **Audience:** puzzle-solvers, families.
 - **Task:** Make your own clue-supported scramble
@@ -3107,7 +3107,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-10 — Cryptograms & Ciphers: Caesar shift one introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-caesar-shift-one-introduction/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Caesar shift one introduction
@@ -3117,7 +3117,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-11 — Cryptograms & Ciphers: Caesar shift two practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-caesar-shift-two-practice/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Caesar shift two practice
@@ -3127,7 +3127,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-12 — Cryptograms & Ciphers: Caesar shift four practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-caesar-shift-four-practice/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Caesar shift four practice
@@ -3137,7 +3137,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-13 — Cryptograms & Ciphers: Caesar shift five practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-caesar-shift-five-practice/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Caesar shift five practice
@@ -3147,7 +3147,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-14 — Cryptograms & Ciphers: Caesar wraparound letters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-caesar-wraparound-letters/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Caesar wraparound letters
@@ -3157,7 +3157,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-15 — Cryptograms & Ciphers: Reverse alphabet introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-reverse-alphabet-introduction/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Reverse alphabet introduction
@@ -3167,7 +3167,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-16 — Cryptograms & Ciphers: Reverse alphabet short proverb original
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-reverse-alphabet-short-proverb-original/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Reverse alphabet short proverb original
@@ -3177,7 +3177,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-17 — Cryptograms & Ciphers: Number-to-letter code introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-number-to-letter-code-introduction/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Number-to-letter code introduction
@@ -3187,7 +3187,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-18 — Cryptograms & Ciphers: Number-to-letter grouped message
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-number-to-letter-grouped-message/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Number-to-letter grouped message
@@ -3197,7 +3197,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-19 — Cryptograms & Ciphers: Symbol substitution with full key
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-symbol-substitution-with-full-key/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Symbol substitution with full key
@@ -3207,7 +3207,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 #### W05-20 — Cryptograms & Ciphers: Symbol substitution with partial key
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cryptograms-symbol-substitution-with-partial-key/`.
 - **Audience:** puzzle-solvers, families, libraries.
 - **Task:** Symbol substitution with partial key
@@ -3243,7 +3243,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-03 — Vocabulary Builders: Category and exception sort
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-category-and-exception-sort/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Category and exception sort
@@ -3253,7 +3253,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-04 — Vocabulary Builders: Multiple-meaning word map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-multiple-meaning-word-map/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Multiple-meaning word map
@@ -3263,7 +3263,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-05 — Vocabulary Builders: Context clue detective
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-context-clue-detective/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Context clue detective
@@ -3273,7 +3273,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-06 — Vocabulary Builders: Prefix meaning exploration
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-prefix-meaning-exploration/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Prefix meaning exploration
@@ -3283,7 +3283,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-07 — Vocabulary Builders: Suffix meaning exploration
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-suffix-meaning-exploration/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Suffix meaning exploration
@@ -3293,7 +3293,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-08 — Vocabulary Builders: Word-family meaning web
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-word-family-meaning-web/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Word-family meaning web
@@ -3303,7 +3303,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-09 — Vocabulary Builders: Concrete versus abstract nouns
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-concrete-versus-abstract-nouns/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Concrete versus abstract nouns
@@ -3313,7 +3313,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-10 — Vocabulary Builders: Precise verbs replacement
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-precise-verbs-replacement/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Precise verbs replacement
@@ -3323,7 +3323,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-11 — Vocabulary Builders: Descriptive adjective scale
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-descriptive-adjective-scale/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Descriptive adjective scale
@@ -3333,7 +3333,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-12 — Vocabulary Builders: Everyday idiom interpretation
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-everyday-idiom-interpretation/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Everyday idiom interpretation
@@ -3343,7 +3343,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-13 — Vocabulary Builders: Collocation matching
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-collocation-matching/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Collocation matching
@@ -3353,7 +3353,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-14 — Vocabulary Builders: Formal and informal alternatives
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-formal-and-informal-alternatives/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Formal and informal alternatives
@@ -3363,7 +3363,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-15 — Vocabulary Builders: Word origin research notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-word-origin-research-notes/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Word origin research notes
@@ -3373,7 +3373,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-16 — Vocabulary Builders: Technical word explanation
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-technical-word-explanation/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Technical word explanation
@@ -3383,7 +3383,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-17 — Vocabulary Builders: Compare near-synonyms
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-compare-near-synonyms/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Compare near-synonyms
@@ -3393,7 +3393,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-18 — Vocabulary Builders: Personal unfamiliar-word journal
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-personal-unfamiliar-word-journal/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Personal unfamiliar-word journal
@@ -3403,7 +3403,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-19 — Vocabulary Builders: Choose the best contextual meaning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-choose-the-best-contextual-meaning/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Choose the best contextual meaning
@@ -3413,7 +3413,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 #### W06-20 — Vocabulary Builders: Teach a new word to a partner
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/vocabulary-builders-teach-a-new-word-to-a-partner/`.
 - **Audience:** adult-learners, families, teachers.
 - **Task:** Teach a new word to a partner
@@ -3449,7 +3449,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-03 — Creative Writing Prompts: A small kindness changes a day
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-a-small-kindness-changes-a-day/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** A small kindness changes a day
@@ -3459,7 +3459,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-04 — Creative Writing Prompts: One scene from two viewpoints
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-one-scene-from-two-viewpoints/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** One scene from two viewpoints
@@ -3469,7 +3469,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-05 — Creative Writing Prompts: Dialogue without naming feelings
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-dialogue-without-naming-feelings/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Dialogue without naming feelings
@@ -3479,7 +3479,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-06 — Creative Writing Prompts: A setting revealed through sound
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-a-setting-revealed-through-sound/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** A setting revealed through sound
@@ -3489,7 +3489,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-07 — Creative Writing Prompts: A story told through letters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-a-story-told-through-letters/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** A story told through letters
@@ -3499,7 +3499,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-08 — Creative Writing Prompts: A character changes their plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-a-character-changes-their-plan/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** A character changes their plan
@@ -3509,7 +3509,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-09 — Creative Writing Prompts: An ordinary tool with an unusual use
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-an-ordinary-tool-with-an-unusual-use/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** An ordinary tool with an unusual use
@@ -3519,7 +3519,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-10 — Creative Writing Prompts: A problem solved without magic
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-a-problem-solved-without-magic/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** A problem solved without magic
@@ -3529,7 +3529,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-11 — Creative Writing Prompts: Write a believable misunderstanding
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-write-a-believable-misunderstanding/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Write a believable misunderstanding
@@ -3539,7 +3539,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-12 — Creative Writing Prompts: Open a story with an action
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-open-a-story-with-an-action/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Open a story with an action
@@ -3549,7 +3549,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-13 — Creative Writing Prompts: Close a story with a choice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-close-a-story-with-a-choice/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Close a story with a choice
@@ -3559,7 +3559,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-14 — Creative Writing Prompts: Describe a place without sight words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-describe-a-place-without-sight-words/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Describe a place without sight words
@@ -3569,7 +3569,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-15 — Creative Writing Prompts: Build suspense with three details
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-build-suspense-with-three-details/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Build suspense with three details
@@ -3579,7 +3579,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-16 — Creative Writing Prompts: Turn a memory into fiction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-turn-a-memory-into-fiction/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Turn a memory into fiction
@@ -3589,7 +3589,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-17 — Creative Writing Prompts: Write instructions for an imaginary device
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-write-instructions-for-an-imaginary-device/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Write instructions for an imaginary device
@@ -3599,7 +3599,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-18 — Creative Writing Prompts: A journey with one essential item
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-a-journey-with-one-essential-item/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** A journey with one essential item
@@ -3609,7 +3609,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-19 — Creative Writing Prompts: Revise a scene for clarity
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-revise-a-scene-for-clarity/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Revise a scene for clarity
@@ -3619,7 +3619,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 #### W07-20 — Creative Writing Prompts: Plan and draft a flash-fiction story
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/creative-writing-plan-and-draft-a-flash-fiction-story/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Plan and draft a flash-fiction story
@@ -3861,7 +3861,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-03 — Language & Conversation Games: Tell a story one line each
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-tell-a-story-one-line-each/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Tell a story one line each
@@ -3871,7 +3871,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-04 — Language & Conversation Games: Category naming circle
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-category-naming-circle/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Category naming circle
@@ -3881,7 +3881,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-05 — Language & Conversation Games: Explain an object to an alien
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-explain-an-object-to-an-alien/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Explain an object to an alien
@@ -3891,7 +3891,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-06 — Language & Conversation Games: Two clues and a word
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-two-clues-and-a-word/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Two clues and a word
@@ -3901,7 +3901,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-07 — Language & Conversation Games: Ask a clearer follow-up
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-ask-a-clearer-follow-up/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Ask a clearer follow-up
@@ -3911,7 +3911,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-08 — Language & Conversation Games: Compare two everyday objects
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-compare-two-everyday-objects/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Compare two everyday objects
@@ -3921,7 +3921,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-09 — Language & Conversation Games: Give directions on a simple map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-give-directions-on-a-simple-map/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Give directions on a simple map
@@ -3931,7 +3931,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-10 — Language & Conversation Games: Listen and sketch a description
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-listen-and-sketch-a-description/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Listen and sketch a description
@@ -3941,7 +3941,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-11 — Language & Conversation Games: Rephrase for a new audience
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-rephrase-for-a-new-audience/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Rephrase for a new audience
@@ -3951,7 +3951,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-12 — Language & Conversation Games: Friendly definition guessing
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-friendly-definition-guessing/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Friendly definition guessing
@@ -3961,7 +3961,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-13 — Language & Conversation Games: Sort words and explain the rule
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-sort-words-and-explain-the-rule/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Sort words and explain the rule
@@ -3971,7 +3971,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-14 — Language & Conversation Games: Invent a sensible compound word
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-invent-a-sensible-compound-word/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Invent a sensible compound word
@@ -3981,7 +3981,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-15 — Language & Conversation Games: Continue a cause-and-effect chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-continue-a-cause-and-effect-chain/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Continue a cause-and-effect chain
@@ -3991,7 +3991,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-16 — Language & Conversation Games: Summarize in ten words
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-summarize-in-ten-words/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Summarize in ten words
@@ -4001,7 +4001,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-17 — Language & Conversation Games: Find three possible endings
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-find-three-possible-endings/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Find three possible endings
@@ -4011,7 +4011,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-18 — Language & Conversation Games: Give helpful revision feedback
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-give-helpful-revision-feedback/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Give helpful revision feedback
@@ -4021,7 +4021,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-19 — Language & Conversation Games: Create a cooperative word challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-create-a-cooperative-word-challenge/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Create a cooperative word challenge
@@ -4031,7 +4031,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 #### W09-20 — Language & Conversation Games: Reflect on a group conversation
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/language-games-reflect-on-a-group-conversation/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Reflect on a group conversation
@@ -4097,7 +4097,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-06 — Reading Response Organizers: Character choice and consequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-character-choice-and-consequence/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Character choice and consequence
@@ -4107,7 +4107,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-07 — Reading Response Organizers: Setting and its influence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-setting-and-its-influence/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Setting and its influence
@@ -4117,7 +4117,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-08 — Reading Response Organizers: Conflict and resolution
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-conflict-and-resolution/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Conflict and resolution
@@ -4127,7 +4127,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-09 — Reading Response Organizers: Compare two characters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-compare-two-characters/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Compare two characters
@@ -4137,7 +4137,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-10 — Reading Response Organizers: Compare two texts
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-compare-two-texts/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Compare two texts
@@ -4147,7 +4147,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-11 — Reading Response Organizers: Track a changing prediction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-track-a-changing-prediction/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Track a changing prediction
@@ -4157,7 +4157,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-12 — Reading Response Organizers: Separate evidence and inference
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-separate-evidence-and-inference/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Separate evidence and inference
@@ -4167,7 +4167,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-13 — Reading Response Organizers: Notice a narrator viewpoint
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-notice-a-narrator-viewpoint/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Notice a narrator viewpoint
@@ -4177,7 +4177,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-14 — Reading Response Organizers: Explain a theme with details
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-explain-a-theme-with-details/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Explain a theme with details
@@ -4187,7 +4187,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-15 — Reading Response Organizers: Nonfiction claim and evidence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-nonfiction-claim-and-evidence/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Nonfiction claim and evidence
@@ -4197,7 +4197,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-16 — Reading Response Organizers: Check a source attribution
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-check-a-source-attribution/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Check a source attribution
@@ -4207,7 +4207,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-17 — Reading Response Organizers: Compare headline and content
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-compare-headline-and-content/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Compare headline and content
@@ -4217,7 +4217,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-18 — Reading Response Organizers: Poetry image and response
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-poetry-image-and-response/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Poetry image and response
@@ -4227,7 +4227,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-19 — Reading Response Organizers: Dialogue and characterization
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-dialogue-and-characterization/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Dialogue and characterization
@@ -4237,7 +4237,7 @@ Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: fa
 
 #### W10-20 — Reading Response Organizers: Trace a cause-and-effect chain
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-response-trace-a-cause-and-effect-chain/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Trace a cause-and-effect chain
@@ -11359,7 +11359,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-10 — Scorecards & Match Records: Two-player cumulative points ledger
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-two-player-cumulative-points-ledger/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Two-player cumulative points ledger
@@ -11369,7 +11369,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-11 — Scorecards & Match Records: Four-player cumulative points ledger
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-four-player-cumulative-points-ledger/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Four-player cumulative points ledger
@@ -11379,7 +11379,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-12 — Scorecards & Match Records: Six-player round score ledger
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-six-player-round-score-ledger/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Six-player round score ledger
@@ -11389,7 +11389,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-13 — Scorecards & Match Records: Team-versus-team match log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-team-versus-team-match-log/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Team-versus-team match log
@@ -11399,7 +11399,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-14 — Scorecards & Match Records: Trick-taking bid and result ledger
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-trick-taking-bid-and-result-ledger/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Trick-taking bid and result ledger
@@ -11409,7 +11409,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-15 — Scorecards & Match Records: Word-game word and bonus ledger
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-word-game-word-and-bonus-ledger/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Word-game word and bonus ledger
@@ -11419,7 +11419,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-16 — Scorecards & Match Records: Dice-race round tracker
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-dice-race-round-tracker/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Dice-race round tracker
@@ -11429,7 +11429,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-17 — Scorecards & Match Records: Cooperative shared-goal record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-cooperative-shared-goal-record/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Cooperative shared-goal record
@@ -11439,7 +11439,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-18 — Scorecards & Match Records: Best-of-five match sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-best-of-five-match-sheet/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Best-of-five match sheet
@@ -11449,7 +11449,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-19 — Scorecards & Match Records: Round result with tie-break record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-round-result-with-tie-break-record/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Round result with tie-break record
@@ -11459,7 +11459,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 #### T05-20 — Scorecards & Match Records: Win draw loss season log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/scorecards-win-draw-loss-season-log/`.
 - **Audience:** group-hosts, families, libraries.
 - **Task:** Win draw loss season log
@@ -11495,7 +11495,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-03 — Tournament Brackets: Sixteen-player single elimination
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-sixteen-player-single-elimination/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Sixteen-player single elimination
@@ -11505,7 +11505,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-04 — Tournament Brackets: Three-player bye bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-three-player-bye-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Three-player bye bracket
@@ -11515,7 +11515,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-05 — Tournament Brackets: Five-player bye bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-five-player-bye-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Five-player bye bracket
@@ -11525,7 +11525,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-06 — Tournament Brackets: Six-player bye bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-six-player-bye-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Six-player bye bracket
@@ -11535,7 +11535,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-07 — Tournament Brackets: Seven-player bye bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-seven-player-bye-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Seven-player bye bracket
@@ -11545,7 +11545,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-08 — Tournament Brackets: Nine-player bye bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-nine-player-bye-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Nine-player bye bracket
@@ -11555,7 +11555,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-09 — Tournament Brackets: Ten-player bye bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-ten-player-bye-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Ten-player bye bracket
@@ -11565,7 +11565,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-10 — Tournament Brackets: Twelve-player bye bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-twelve-player-bye-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Twelve-player bye bracket
@@ -11575,7 +11575,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-11 — Tournament Brackets: Four-player seeded bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-four-player-seeded-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Four-player seeded bracket
@@ -11585,7 +11585,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-12 — Tournament Brackets: Eight-player seeded bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-eight-player-seeded-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Eight-player seeded bracket
@@ -11595,7 +11595,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-13 — Tournament Brackets: Four-team consolation bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-four-team-consolation-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Four-team consolation bracket
@@ -11605,7 +11605,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-14 — Tournament Brackets: Eight-team consolation bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-eight-team-consolation-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Eight-team consolation bracket
@@ -11615,7 +11615,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-15 — Tournament Brackets: Four-player double elimination
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-four-player-double-elimination/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Four-player double elimination
@@ -11625,7 +11625,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-16 — Tournament Brackets: Eight-player double elimination
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-eight-player-double-elimination/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Eight-player double elimination
@@ -11635,7 +11635,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-17 — Tournament Brackets: Two-pool crossover finals bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-two-pool-crossover-finals-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Two-pool crossover finals bracket
@@ -11645,7 +11645,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-18 — Tournament Brackets: Best-of-three match bracket
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-best-of-three-match-bracket/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Best-of-three match bracket
@@ -11655,7 +11655,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-19 — Tournament Brackets: Bracket with game time slots
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-bracket-with-game-time-slots/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Bracket with game time slots
@@ -11665,7 +11665,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 #### T06-20 — Tournament Brackets: Host bracket verification worksheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/tournament-brackets-host-bracket-verification-worksheet/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Host bracket verification worksheet
@@ -11701,7 +11701,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-03 — Round Robin Schedules: Five-participant single round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-five-participant-single-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Five-participant single round robin
@@ -11711,7 +11711,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-04 — Round Robin Schedules: Six-participant single round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-six-participant-single-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Six-participant single round robin
@@ -11721,7 +11721,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-05 — Round Robin Schedules: Seven-participant single round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-seven-participant-single-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Seven-participant single round robin
@@ -11731,7 +11731,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-06 — Round Robin Schedules: Eight-participant single round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-eight-participant-single-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Eight-participant single round robin
@@ -11741,7 +11741,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-07 — Round Robin Schedules: Nine-participant single round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-nine-participant-single-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Nine-participant single round robin
@@ -11751,7 +11751,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-08 — Round Robin Schedules: Ten-participant single round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-ten-participant-single-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Ten-participant single round robin
@@ -11761,7 +11761,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-09 — Round Robin Schedules: Three-participant double round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-three-participant-double-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Three-participant double round robin
@@ -11771,7 +11771,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-10 — Round Robin Schedules: Four-participant double round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-four-participant-double-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Four-participant double round robin
@@ -11781,7 +11781,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-11 — Round Robin Schedules: Five-participant double round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-five-participant-double-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Five-participant double round robin
@@ -11791,7 +11791,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-12 — Round Robin Schedules: Six-participant double round robin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-six-participant-double-round-robin/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Six-participant double round robin
@@ -11801,7 +11801,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-13 — Round Robin Schedules: Two courts four participants
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-two-courts-four-participants/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Two courts four participants
@@ -11811,7 +11811,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-14 — Round Robin Schedules: Two courts six participants
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-two-courts-six-participants/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Two courts six participants
@@ -11821,7 +11821,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-15 — Round Robin Schedules: Two courts eight participants
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-two-courts-eight-participants/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Two courts eight participants
@@ -11831,7 +11831,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-16 — Round Robin Schedules: Three courts six participants
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-three-courts-six-participants/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Three courts six participants
@@ -11841,7 +11841,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-17 — Round Robin Schedules: Two pools of four participants
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-two-pools-of-four-participants/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Two pools of four participants
@@ -11851,7 +11851,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-18 — Round Robin Schedules: Standings with wins draws losses
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-standings-with-wins-draws-losses/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Standings with wins draws losses
@@ -11861,7 +11861,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-19 — Round Robin Schedules: Head-to-head tie-break record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-head-to-head-tie-break-record/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Head-to-head tie-break record
@@ -11871,7 +11871,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 #### T07-20 — Round Robin Schedules: Schedule fairness review checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/round-robin-schedules-schedule-fairness-review-checklist/`.
 - **Audience:** group-hosts, libraries, teachers.
 - **Task:** Schedule fairness review checklist
@@ -11967,7 +11967,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-09 — Dice & Roll-and-Write Games: Push-or-stop points game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-push-or-stop-points-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Push-or-stop points game
@@ -11977,7 +11977,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-10 — Dice & Roll-and-Write Games: Two-dice path movement game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-two-dice-path-movement-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Two-dice path movement game
@@ -11987,7 +11987,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-11 — Dice & Roll-and-Write Games: Roll and mark a coordinate
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-roll-and-mark-a-coordinate/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Roll and mark a coordinate
@@ -11997,7 +11997,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-12 — Dice & Roll-and-Write Games: Roll and build a simple shape
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-roll-and-build-a-simple-shape/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Roll and build a simple shape
@@ -12007,7 +12007,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-13 — Dice & Roll-and-Write Games: Roll to complete a sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-roll-to-complete-a-sequence/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Roll to complete a sequence
@@ -12017,7 +12017,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-14 — Dice & Roll-and-Write Games: Odd-even prediction record game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-odd-even-prediction-record-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Odd-even prediction record game
@@ -12027,7 +12027,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-15 — Dice & Roll-and-Write Games: Choose a scoring row game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-choose-a-scoring-row-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Choose a scoring row game
@@ -12037,7 +12037,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-16 — Dice & Roll-and-Write Games: Shared-pool dice draft game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-shared-pool-dice-draft-game/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Shared-pool dice draft game
@@ -12047,7 +12047,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-17 — Dice & Roll-and-Write Games: Three-round arithmetic duel
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-three-round-arithmetic-duel/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Three-round arithmetic duel
@@ -12057,7 +12057,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-18 — Dice & Roll-and-Write Games: Create a balanced dice score table
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-create-a-balanced-dice-score-table/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Create a balanced dice score table
@@ -12067,7 +12067,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-19 — Dice & Roll-and-Write Games: Compare two dice game strategies
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-compare-two-dice-game-strategies/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Compare two dice game strategies
@@ -12077,7 +12077,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 #### T08-20 — Dice & Roll-and-Write Games: Design and test a dice rule
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dice-games-design-and-test-a-dice-rule/`.
 - **Audience:** families, group-hosts, libraries.
 - **Task:** Design and test a dice rule
@@ -12113,7 +12113,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-03 — Cooperative Paper Games: Cooperative word web
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-cooperative-word-web/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Cooperative word web
@@ -12123,7 +12123,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-04 — Cooperative Paper Games: Describe-and-draw route game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-describe-and-draw-route-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Describe-and-draw route game
@@ -12133,7 +12133,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-05 — Cooperative Paper Games: Shared map repair challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-shared-map-repair-challenge/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Shared map repair challenge
@@ -12143,7 +12143,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-06 — Cooperative Paper Games: Pass-the-story goal game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-pass-the-story-goal-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Pass-the-story goal game
@@ -12153,7 +12153,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-07 — Cooperative Paper Games: Silent instruction ordering game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-silent-instruction-ordering-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Silent instruction ordering game
@@ -12163,7 +12163,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-08 — Cooperative Paper Games: Team clue sorting challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-team-clue-sorting-challenge/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Team clue sorting challenge
@@ -12173,7 +12173,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-09 — Cooperative Paper Games: Paper bridge planning game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-paper-bridge-planning-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Paper bridge planning game
@@ -12183,7 +12183,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-10 — Cooperative Paper Games: Shared resource allocation puzzle
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-shared-resource-allocation-puzzle/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Shared resource allocation puzzle
@@ -12193,7 +12193,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-11 — Cooperative Paper Games: Pair coordinate navigation game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-pair-coordinate-navigation-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Pair coordinate navigation game
@@ -12203,7 +12203,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-12 — Cooperative Paper Games: Team pattern continuation game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-team-pattern-continuation-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Team pattern continuation game
@@ -12213,7 +12213,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-13 — Cooperative Paper Games: Cooperative memory sketch game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-cooperative-memory-sketch-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Cooperative memory sketch game
@@ -12223,7 +12223,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-14 — Cooperative Paper Games: Group sequence reconstruction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-group-sequence-reconstruction/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Group sequence reconstruction
@@ -12233,7 +12233,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-15 — Cooperative Paper Games: Build a shared glossary game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-build-a-shared-glossary-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Build a shared glossary game
@@ -12243,7 +12243,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-16 — Cooperative Paper Games: Shared maze design relay
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-shared-maze-design-relay/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Shared maze design relay
@@ -12253,7 +12253,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-17 — Cooperative Paper Games: Question-building challenge
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-question-building-challenge/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Question-building challenge
@@ -12263,7 +12263,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-18 — Cooperative Paper Games: Collaborative comic sequence game
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-collaborative-comic-sequence-game/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Collaborative comic sequence game
@@ -12273,7 +12273,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-19 — Cooperative Paper Games: Team rules clarification exercise
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-team-rules-clarification-exercise/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Team rules clarification exercise
@@ -12283,7 +12283,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 #### T09-20 — Cooperative Paper Games: Cooperative game reflection sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/cooperative-paper-games-cooperative-game-reflection-sheet/`.
 - **Audience:** families, libraries, group-hosts.
 - **Task:** Cooperative game reflection sheet
@@ -12379,7 +12379,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-09 — Make Your Own Tabletop Games: Luck and choice balance worksheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-luck-and-choice-balance-worksheet/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Luck and choice balance worksheet
@@ -12389,7 +12389,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-10 — Make Your Own Tabletop Games: Two-player interaction map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-two-player-interaction-map/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Two-player interaction map
@@ -12399,7 +12399,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-11 — Make Your Own Tabletop Games: Cooperative roles design sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-cooperative-roles-design-sheet/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Cooperative roles design sheet
@@ -12409,7 +12409,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-12 — Make Your Own Tabletop Games: Solo challenge rules planner
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-solo-challenge-rules-planner/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Solo challenge rules planner
@@ -12419,7 +12419,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-13 — Make Your Own Tabletop Games: Rule example and exception sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-rule-example-and-exception-sheet/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Rule example and exception sheet
@@ -12429,7 +12429,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-14 — Make Your Own Tabletop Games: First-play teaching checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-first-play-teaching-checklist/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** First-play teaching checklist
@@ -12439,7 +12439,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-15 — Make Your Own Tabletop Games: Playtest observation sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-playtest-observation-sheet/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Playtest observation sheet
@@ -12449,7 +12449,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-16 — Make Your Own Tabletop Games: Player feedback questions
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-player-feedback-questions/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Player feedback questions
@@ -12459,7 +12459,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-17 — Make Your Own Tabletop Games: Rule ambiguity review
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-rule-ambiguity-review/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Rule ambiguity review
@@ -12469,7 +12469,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-18 — Make Your Own Tabletop Games: Game length estimation record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-game-length-estimation-record/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Game length estimation record
@@ -12479,7 +12479,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-19 — Make Your Own Tabletop Games: Revision priority worksheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-revision-priority-worksheet/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Revision priority worksheet
@@ -12489,7 +12489,7 @@ Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audience
 
 #### T10-20 — Make Your Own Tabletop Games: Print-and-play release checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/game-design-templates-print-and-play-release-checklist/`.
 - **Audience:** makers, group-hosts, students.
 - **Task:** Print-and-play release checklist

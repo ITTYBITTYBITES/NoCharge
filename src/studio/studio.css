@@ -655,7 +655,11 @@
   border-bottom: 1px solid var(--st-line);
   display: flex;
   gap: 0.4rem;
-  overflow-x: auto;
+  /* clip (not auto/scroll): an absolutely-positioned dropdown menu inside a
+     scroll container is clipped to the bar box and its items become
+     untappable — the ⋯ / Export menus must overflow visibly instead. */
+  overflow-x: clip;
+  overflow-y: visible;
   padding: 0.45rem 0.6rem;
   scrollbar-width: none;
 }
@@ -668,7 +672,7 @@
   flex: 1 1 auto;
   font-family: var(--st-serif);
   font-weight: 700;
-  min-width: 5rem;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -699,6 +703,9 @@
 .studio-shell .studio-menu {
   flex: 0 0 auto;
   position: relative;
+  /* Stack the whole menu (trigger + dropdown) above the stage canvas,
+     whose zoom transform would otherwise paint over an open menu. */
+  z-index: 30;
 }
 
 .studio-shell .studio-menu__list {
@@ -724,10 +731,11 @@
   color: var(--st-muted);
   font-size: 0.88rem;
   margin: 0;
-  overflow: hidden;
+  /* Save/error feedback must be fully readable, never ellipsis-clipped. */
+  overflow: visible;
   padding: 0.3rem 0.8rem 0;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  text-overflow: clip;
+  white-space: normal;
 }
 
 .studio-shell .studio-worknotice {
@@ -818,6 +826,11 @@
   align-items: center;
   display: none;
   gap: 0.35rem;
+}
+
+/* Shown only in mobile immersive mode (see the ≤820px block below). */
+.studio-shell .studio-chip--immersive-exit {
+  display: none;
 }
 
 .studio-shell .studio-chip__dot {
@@ -947,11 +960,93 @@
   .studio-shell .studio-workbar__title {
     font-size: 0.95rem;
   }
+
+  /* Slim mobile workbar: title shrinks instead of scrolling the ⋯ button
+     out of reach, and the back chip compacts so every kept control fits. */
+  .studio-shell .studio-workbar {
+    gap: 0.3rem;
+    padding-inline: 0.45rem;
+  }
+
+  .studio-shell .studio-workbar .studio-chip--link {
+    font-size: 0.85rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  /* Mobile immersive coloring (⋯ menu toggle): the canvas takes the desk,
+     chrome tucks away, and tools collapse to a single-row bottom dock. */
+  .studio-shell .studio-workspace--immersive .studio-workstatus,
+  .studio-shell .studio-workspace--immersive .studio-worknotice,
+  .studio-shell .studio-workspace--immersive .studio-workpanel,
+  .studio-shell .studio-workspace--immersive .studio-stage-hint {
+    display: none;
+  }
+
+  .studio-shell .studio-workspace--immersive .studio-workspace__body {
+    gap: 0.35rem;
+    padding: 0.3rem;
+  }
+
+  .studio-shell .studio-workspace--immersive .studio-stage-area {
+    padding: 0.2rem;
+  }
+
+  .studio-shell .studio-workspace--immersive .studio-controls {
+    gap: 0.45rem;
+    max-height: none;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .studio-shell .studio-workspace--immersive .studio-chip--immersive-exit {
+    display: inline-flex;
+  }
 }
 
 @media print {
   .studio-shell.studio-shell--desk {
     height: auto;
     overflow: visible;
+  }
+
+  /* Canvas-only print output: hide the workbar, palette, dock, drawer and
+     every helper line so only the sheet itself reaches paper. */
+  .studio-shell .studio-workbar,
+  .studio-shell .studio-workstatus,
+  .studio-shell .studio-worknotice,
+  .studio-shell .studio-controls,
+  .studio-shell .studio-workpanel,
+  .studio-shell .studio-palette-drawer,
+  .studio-shell .studio-stage-hint,
+  .studio-shell .studio-share-actions,
+  .studio-shell .studio-share-note {
+    display: none !important;
+  }
+
+  .studio-shell .studio-workspace__body {
+    display: block;
+    padding: 0;
+  }
+
+  .studio-shell .studio-stage-area {
+    background: #ffffff;
+    display: block;
+    padding: 0;
+  }
+
+  .studio-shell .studio-stage {
+    border: 0;
+    box-shadow: none;
+    height: auto;
+    max-width: 100%;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .studio-shell .studio-stage canvas,
+  .studio-shell .studio-stage img {
+    height: auto;
+    max-width: 100%;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }
