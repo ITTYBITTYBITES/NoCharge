@@ -3641,7 +3641,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-14",
@@ -3653,7 +3653,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-15",
@@ -3665,7 +3665,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-16",
@@ -3677,7 +3677,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-17",
@@ -3689,7 +3689,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-18",
@@ -3701,7 +3701,7 @@
           "format": "word transformation chain",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-19",
@@ -3713,7 +3713,7 @@
           "format": "word transformation chain",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W03-20",
@@ -3725,7 +3725,7 @@
           "format": "word transformation chain",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -3787,7 +3787,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-04",
@@ -3799,7 +3799,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-05",
@@ -3811,7 +3811,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-06",
@@ -3823,7 +3823,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-07",
@@ -3835,7 +3835,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-08",
@@ -3847,7 +3847,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-09",
@@ -3859,7 +3859,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-10",
@@ -3871,7 +3871,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-11",
@@ -3883,7 +3883,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-12",
@@ -3895,7 +3895,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-13",
@@ -3907,7 +3907,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-14",
@@ -3919,7 +3919,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-15",
@@ -3931,7 +3931,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-16",
@@ -3943,7 +3943,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-17",
@@ -3955,7 +3955,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-18",
@@ -3967,7 +3967,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-19",
@@ -3979,7 +3979,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W04-20",
@@ -3991,7 +3991,7 @@
           "format": "letter rearrangement worksheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -4018,7 +4018,7 @@
       "keywordHypothesis": "free printable cryptograms & ciphers",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-not-routed",
       "activities": [
         {
           "id": "W05-01",
@@ -4138,7 +4138,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-11",
@@ -4150,7 +4150,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-12",
@@ -4162,7 +4162,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-13",
@@ -4174,7 +4174,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-14",
@@ -4186,7 +4186,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-15",
@@ -4198,7 +4198,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-16",
@@ -4210,7 +4210,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-17",
@@ -4222,7 +4222,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-18",
@@ -4234,7 +4234,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-19",
@@ -4246,7 +4246,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W05-20",
@@ -4258,7 +4258,7 @@
           "format": "coded message sheet",
           "answerPolicy": "verified-answer",
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -5123,7 +5123,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-04",
@@ -5135,7 +5135,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-05",
@@ -5147,7 +5147,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-06",
@@ -5159,7 +5159,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-07",
@@ -5171,7 +5171,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-08",
@@ -5183,7 +5183,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-09",
@@ -5195,7 +5195,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-10",
@@ -5207,7 +5207,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-11",
@@ -5219,7 +5219,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-12",
@@ -5231,7 +5231,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-13",
@@ -5243,7 +5243,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-14",
@@ -5255,7 +5255,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-15",
@@ -5267,7 +5267,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-16",
@@ -5279,7 +5279,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-17",
@@ -5291,7 +5291,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-18",
@@ -5303,7 +5303,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-19",
@@ -5315,7 +5315,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "W09-20",
@@ -5327,7 +5327,7 @@
           "format": "prompt cards and recording sheet",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ]
     },
@@ -16928,6 +16928,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 739,
-  "remainingNewActivities": 409
+  "implementedNewActivities": 794,
+  "remainingNewActivities": 354
 }

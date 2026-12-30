@@ -15,6 +15,7 @@ import { leafExpansionPrintables } from './leaf-expansion-batch';
 import { logicLeafPrintables } from './logic-leaf-batch';
 import { prompt5LogicPrintables } from './prompt5-logic-batch';
 import { tabletopPrintables } from './tabletop-batch';
+import { wordsLanguagePrintables } from './words-language-batch';
 
 const PUBLISHED_ON = '2026-12-08';
 
@@ -35,6 +36,7 @@ export const printableEntries: readonly PrintableItem[] = [
   ...logicLeafPrintables,
   ...prompt5LogicPrintables,
   ...tabletopPrintables,
+  ...wordsLanguagePrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',

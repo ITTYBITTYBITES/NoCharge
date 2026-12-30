@@ -178,6 +178,7 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
       </header>
 
       {entry.kind === 'guide' ? (
+        <>
         <div className="guide-layout">
           <nav className="guide-toc" aria-label="On this page">
             <h2>On this page</h2>
@@ -212,6 +213,8 @@ export function DetailPageTemplate({ entry, embed = false }: { entry: PublishedC
             ) : null}
           </div>
         </div>
+        <AdSlot slotId="guides-detail-footer" />
+        </>
       ) : entry.kind === 'experience' && entry.presentation === 'showcase' ? (
         <ExperienceShowcase entry={entry} />
       ) : entry.kind === 'experience' && entry.presentation === 'editorial-mini-site' ? (

@@ -1288,6 +1288,13 @@ svg { display: block; }
 .guide-article-body ol { display: grid; gap: 10px; padding-left: 21px; }
 .guide-article-body li::marker { color: var(--text-accent); font-weight: 800; }
 
+.latest-guides { margin: 0 0 26px; min-width: 0; }
+.latest-guides h2 { margin: 0 0 10px; font-size: 20px; line-height: 1.2; letter-spacing: -.02em; }
+.latest-guides__list { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.latest-guides__list li { display: grid; gap: 1px; min-width: 0; max-width: 100%; }
+.latest-guides__list a { color: var(--text-primary); font-weight: 700; overflow-wrap: anywhere; }
+.latest-guides__date { color: var(--text-secondary); font-size: 12px; }
+
 .setup-route { width: min(calc(100% - 64px), 1010px); margin: 0 auto; padding: clamp(34px, 5vw, 62px) 0 78px; }
 .setup-route--loading { min-height: 55vh; color: var(--text-secondary); }
 .setup-article { width: 100%; margin: 0 auto; overflow-wrap: anywhere; }
@@ -1425,7 +1432,7 @@ svg { display: block; }
 .ad-slot--guides-hub-top, .ad-slot--articles-hub-top,
 .ad-slot--setup-hub-top { margin-block: 24px; }
 .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer,
-.ad-slot--guides-hub-footer, .ad-slot--discover-footer,
+.ad-slot--guides-hub-footer, .ad-slot--guides-detail-footer, .ad-slot--discover-footer,
 .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 40px; }
 .ad-slot--tools-detail-mid-documentation { margin: 0; }
 .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
@@ -1615,7 +1622,7 @@ html[data-game-fullscreen="fallback"]:not(:has(.arcade-inline-banner-strip)) {
   .ad-slot--guides-hub-top, .ad-slot--articles-hub-top,
   .ad-slot--setup-hub-top { margin-block: 20px; }
   .ad-slot--arcade-hub-footer, .ad-slot--experiences-hub-footer,
-  .ad-slot--guides-hub-footer, .ad-slot--discover-footer,
+  .ad-slot--guides-hub-footer, .ad-slot--guides-detail-footer, .ad-slot--discover-footer,
   .ad-slot--printables-hub-footer, .ad-slot--printables-category-footer { margin-top: 32px; }
   .ad-slot--tools-detail-post-documentation { margin-top: 32px; }
   .ad-slot--guides-detail-mid-editorial,

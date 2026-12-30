@@ -60,6 +60,13 @@ try {
     googlePlayUrl: entry.kind === 'experience' ? (entry.googlePlayUrl ?? null) : null,
   }));
   outputs.push(['src/content/catalogManifest.json', serialize(manifest)]);
+  // Client shards: manifest.ts imports these two halves (manualChunks keeps
+  // each in its own 'content-manifest-*' chunk) so the single manifest JSON
+  // stays under the 500 kB chunk budget as the catalog grows. The combined
+  // catalogManifest.json above remains the test/tooling artifact.
+  const shardAt = Math.ceil(manifest.length / 2);
+  outputs.push(['src/content/catalogManifest-a.json', serialize(manifest.slice(0, shardAt))]);
+  outputs.push(['src/content/catalogManifest-b.json', serialize(manifest.slice(shardAt))]);
 
   const previews = HOME_PREVIEW_SLUGS.map((slug) => {
     const entry = published.find((candidate) => candidate.kind === 'printable' && candidate.slug === slug);

@@ -41,10 +41,26 @@ const studioFilterOptions: readonly {
   { id: 'productivity', label: 'Practical Utilities', catalogCategory: 'Practical Utilities' }
 ];
 
+const LATEST_GUIDE_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
+
+/** Deterministic YYYY-MM-DD → "Dec 30, 2026" without Date/locale surprises between prerender and hydration. */
+function formatLatestGuideDate(isoDate: string): string {
+  const [year, month, day] = isoDate.split('-');
+  const monthName = LATEST_GUIDE_MONTHS[Number(month) - 1];
+  return monthName && year && day ? `${monthName} ${Number(day)}, ${year}` : isoDate;
+}
+
 export function SectionLandingTemplate({ section, initialCategory, afterIntro }: { section: ContentSection; initialCategory?: string; afterIntro?: ReactNode }) {
   const definition = getSectionDefinition(section);
   const { t, tn } = useT();
   const entries = getSectionEntries(section);
+  const latestGuides = section === 'guides'
+    ? entries
+      .filter(entry => entry.kind === 'guide')
+      .slice()
+      .sort((left, right) => compareUpdatedAt(right.updatedAt, left.updatedAt) || compareForDisplay(left.title, right.title))
+      .slice(0, 6)
+    : [];
   const directoryAdSlot = directoryAdSlots[section];
   const categories = uniqueLabels(entries.map(entry => entry.category), categoryLabel);
   const tags = [...new Set(entries.flatMap((entry) => [...entry.tags]))].sort(compareForDisplay);
@@ -174,6 +190,20 @@ export function SectionLandingTemplate({ section, initialCategory, afterIntro }:
       {section === 'arcade' && initialCategory === undefined && <><PassPlaySpotlight /><ArcadeDaily /><p className="arcade-guide-link"><a className="text-link" href="/guides/game-night-kit/">Game Night Kit: Print → Set Up → Play → Score</a></p></>}
 
       {section === 'guides' && <HolidayGuidesCard />}
+
+      {section === 'guides' && latestGuides.length > 0 && (
+        <section className="latest-guides" aria-labelledby="latest-guides-title" data-latest-guides>
+          <h2 id="latest-guides-title">Latest guides</h2>
+          <ul className="latest-guides__list">
+            {latestGuides.map((guide) => (
+              <li key={guide.id}>
+                <a href={`/guides/${guide.slug}/`}>{guide.title}</a>
+                <span className="latest-guides__date">Updated <time dateTime={guide.updatedAt}>{formatLatestGuideDate(guide.updatedAt)}</time></span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {(section === 'guides' || section === 'printables') && <p><a href="/guides/game-night-kit/">Plan a family-friendly Game Night: print, set up, play and score →</a></p>}
 

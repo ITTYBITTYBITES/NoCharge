@@ -136,11 +136,13 @@
 - [Fleet Grid Games on paper: board sizes, fleets and shot tracking](https://nocharge.net/guides/fleet-grid-games-guide/): Board sizes, fair fleets, shot-tracker habits, variants and teaching a new player.
 - [Tournament Night on paper: brackets, round robins and fair scoring](https://nocharge.net/guides/tournament-night-printable-kit-guide/): seeding, byes, double elimination, courts, scoring ledgers and head-to-head tie-breaks.
 - [Cooperative and dice game night on paper: shared goals, fair dice](https://nocharge.net/guides/cooperative-dice-game-night-guide/): shared map-repair and story challenges, push-or-stop rolls, and pricing two-dice outcomes by real odds.
+- [Word ladders and scrambles on paper: climbing, checking and letter discipline](https://nocharge.net/guides/word-ladder-night-kit-guide/): one-letter ladder steps, changed positions, clue-supported chains, repair sheets and the scramble letter check.
+- [Cryptograms and conversation games on paper: shifts, symbols and talking games](https://nocharge.net/guides/cryptogram-night-kit-guide/): Caesar shifts and wraparound letters, mirror and number ciphers, symbol keys with deduction, plus conversation games with no answer key.
 - [Sudoku and binary puzzles on paper: grid sizes, regions and checking](https://nocharge.net/guides/sudoku-and-binary-kit-guide/): Choose a sudoku size, solve by elimination, read irregular regions and apply the three binary rules.
 - [Kakuro and futoshiki on paper: sums, signs and checking a grid](https://nocharge.net/guides/kakuro-and-futoshiki-kit-guide/): Read kakuro cross-sums, follow futoshiki inequality signs and check a finished grid.
 - [Bridges and loops on paper: islands, crossings and single rings](https://nocharge.net/guides/bridges-and-loops-paper-guide/): Join numbered islands without crossings, then draw one closed loop that obeys every cell clue; forced bridges, crossing pairs and loop-corner patterns.
 - [Number paths on paper: consecutive steps, anchors and dead ends](https://nocharge.net/guides/number-path-paper-guide/): Place every number exactly once so consecutive values touch; anchors, side versus corner steps, blocked cells and checking the finished path.
-- [Printable kits](https://nocharge.net/printables/kits/): Curated sets of printable sheets, each with a companion guide, from Game Night and Winter to Sketchbook Warm-Up, Fleet Night, Sudoku & Binary, Kakuro & Futoshiki, Bridges & Loops, Number Path, Tournament Night and Cooperative Dice Night.
+- [Printable kits](https://nocharge.net/printables/kits/): Curated sets of printable sheets, each with a companion guide, from Game Night and Winter to Sketchbook Warm-Up, Fleet Night, Sudoku & Binary, Kakuro & Futoshiki, Bridges & Loops, Number Path, Tournament Night, Cooperative Dice Night, Word Ladder Night and Cryptogram Night.
 
 ## Additional Published Guides
 

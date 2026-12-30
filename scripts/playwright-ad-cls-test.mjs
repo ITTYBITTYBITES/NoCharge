@@ -14,7 +14,7 @@ try {
     'printables-detail-below-sheet': [728, 300], 'printables-detail-related-footer': [728, 300],
     'arcade-gameplay-leaderboard': [728, 468, 320], 'guides-hub-top': [728, 320],
     'guides-hub-footer': [728, 320], 'guides-detail-mid-editorial': [728, 300],
-    'guides-detail-late-editorial': [728, 300], 'articles-hub-top': [728, 320],
+    'guides-detail-late-editorial': [728, 300], 'guides-detail-footer': [728, 320], 'articles-hub-top': [728, 320],
     'articles-detail-inline': [728, 468, 320], 'articles-detail-late-inline': [728, 468, 320],
     'setup-hub-top': [728, 320], 'setup-detail-inline': [728, 468, 320],
     'experience-detail-after-interaction': [728, 320],

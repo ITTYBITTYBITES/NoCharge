@@ -54,8 +54,8 @@ function expectedSlotIds(route, guideSectionCount = 0) {
   if (parts.length === 2 && parts[0] === 'articles') return [];
   if (parts.length === 2 && parts[0] === 'guides') {
     return guideSectionCount >= 6
-      ? ['guides-detail-mid-editorial', 'guides-detail-late-editorial']
-      : ['guides-detail-mid-editorial'];
+      ? ['guides-detail-mid-editorial', 'guides-detail-late-editorial', 'guides-detail-footer']
+      : ['guides-detail-mid-editorial', 'guides-detail-footer'];
   }
   return [];
 }
@@ -522,7 +522,8 @@ try {
   }
 
   // ---- Articles and Guides in-content placements --------------------------
-  // Guides get one or two banners strictly between finished prose sections.
+  // Guides get one or two banners strictly between finished prose sections,
+  // plus one calm footer banner after the article body.
   const guideDetailRoutes = [...routeHtml.keys()].filter((route) => /^\/guides\/[^/]+\/$/u.test(route));
   assert.ok(guideDetailRoutes.length >= 10, 'the guide detail corpus is prerendered');
   let lateGuideSlots = 0;
@@ -536,17 +537,24 @@ try {
       `${route} mid banner follows a completed section`);
     assert.ok(html.slice(positions[0].at, positions[0].at + 1200).includes('<section'),
       `${route} mid banner precedes the next section heading`);
-    if (positions.length === 2) {
+    const inContent = positions.slice(0, -1);
+    if (inContent.length === 2) {
       lateGuideSlots += 1;
-      assert.equal(positions[1].id, 'guides-detail-late-editorial', `${route} second banner uses the late placement`);
-      const beforeLate = html.slice(Math.max(0, positions[1].at - 4000), positions[1].at);
+      assert.equal(inContent[1].id, 'guides-detail-late-editorial', `${route} second in-content banner uses the late placement`);
+      const beforeLate = html.slice(Math.max(0, inContent[1].at - 4000), inContent[1].at);
       assert.ok(beforeLate.lastIndexOf('</section>') > beforeLate.lastIndexOf('<section'),
         `${route} late banner follows a completed section`);
-      assert.ok(positions[1].sectionsBefore - positions[0].sectionsBefore >= 2,
+      assert.ok(inContent[1].sectionsBefore - inContent[0].sectionsBefore >= 2,
         `${route} separates its two in-content banners by at least two sections`);
     } else {
-      assert.equal(positions.length, 1, `${route} never stacks more than two in-content banners`);
+      assert.equal(inContent.length, 1, `${route} never stacks more than two in-content banners`);
     }
+    const footer = positions.at(-1);
+    assert.equal(footer.id, 'guides-detail-footer', `${route} closes with the footer banner`);
+    assert.equal(positions.filter((slot) => slot.id === 'guides-detail-footer').length, 1, `${route} has exactly one footer banner`);
+    assert.ok(footer.at > positions[0].at, `${route} footer banner follows the in-content banners`);
+    const bodyAt = html.indexOf('class="guide-article-body"');
+    assert.ok(bodyAt >= 0 && footer.at > bodyAt, `${route} footer banner sits after the article body opens`);
   }
   assert.ok(lateGuideSlots >= 8, 'long guides receive the second, well-spaced in-content banner');
 
@@ -733,10 +741,13 @@ try {
   const guideDetail = routeHtml.get('/guides/a-local-first-workflow-for-browser-tools/');
   assert.ok(guideDetail, 'representative Guide detail route is prerendered');
   assert.ok(guideDetail.indexOf('class="guide-article-body"') < guideDetail.indexOf('data-ad-slot="guides-detail-mid-editorial"'), 'Guide slot is inside the editorial body at a section boundary');
+  assert.ok(guideDetail.includes('data-ad-slot="guides-detail-footer"'), 'representative Guide detail carries the footer banner slot');
+  assert.ok(guideDetail.indexOf('data-ad-slot="guides-detail-footer"') > guideDetail.indexOf('data-ad-slot="guides-detail-mid-editorial"'), 'Guide footer banner follows the mid-article banner');
   const guideRoutes = site.publishedContentPages.filter((page) => /^\/guides\/[^/]+\/$/u.test(page.path));
   for (const guide of guideRoutes) {
     const html = routeHtml.get(guide.path);
     assert.ok(html?.includes('data-ad-slot="guides-detail-mid-editorial"'), `${guide.path} keeps the standard mid-editorial placement`);
+    assert.ok(html?.includes('data-ad-slot="guides-detail-footer"'), `${guide.path} keeps the footer banner placement`);
     const bodyStart = html.indexOf('class="guide-article-body"');
     const slotAt = html.indexOf('data-ad-slot="guides-detail-mid-editorial"');
     assert.ok(bodyStart >= 0 && slotAt > bodyStart, `${guide.path} places its ad inside the editorial body`);
