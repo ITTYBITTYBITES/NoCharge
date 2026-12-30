@@ -10663,5 +10663,1383 @@
     "assetIconId": null,
     "presentation": null,
     "googlePlayUrl": null
+  },
+  {
+    "id": "printable-kakuro-8x8-dense-crossing-structure",
+    "slug": "kakuro-8x8-dense-crossing-structure",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Kakuro: 8x8 dense crossing structure",
+    "summary": "8x8 dense crossing structure: a 8×8 cross-sum grid with 19 white cells, 16 clued runs and a longest run of 3 cells; one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-kakuro-mixed-size-cross-sum-sampler",
+    "slug": "kakuro-mixed-size-cross-sum-sampler",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Kakuro: Mixed-size cross-sum sampler",
+    "summary": "Mixed-size cross-sum sampler: a 6×6 cross-sum grid with 12 white cells, 11 clued runs and a longest run of 4 cells; one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-4x4-inequality-orientation",
+    "slug": "futoshiki-4x4-inequality-orientation",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 4x4 inequality orientation",
+    "summary": "4x4 inequality orientation: a 4×4 futoshiki with 4 exact < and > signs and 3 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-4x4-row-chains",
+    "slug": "futoshiki-4x4-row-chains",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 4x4 row chains",
+    "summary": "4x4 row chains: a 4×4 futoshiki with 6 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-4x4-column-chains",
+    "slug": "futoshiki-4x4-column-chains",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 4x4 column chains",
+    "summary": "4x4 column chains: a 4×4 futoshiki with 6 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-4x4-edge-constraints",
+    "slug": "futoshiki-4x4-edge-constraints",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 4x4 edge constraints",
+    "summary": "4x4 edge constraints: a 4×4 futoshiki with 6 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-4x4-central-constraints",
+    "slug": "futoshiki-4x4-central-constraints",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 4x4 central constraints",
+    "summary": "4x4 central constraints: a 4×4 futoshiki with 4 exact < and > signs and 2 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-4x4-sparse-givens",
+    "slug": "futoshiki-4x4-sparse-givens",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 4x4 sparse givens",
+    "summary": "4x4 sparse givens: a 4×4 futoshiki with 6 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-4x4-mixed-comparisons",
+    "slug": "futoshiki-4x4-mixed-comparisons",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 4x4 mixed comparisons",
+    "summary": "4x4 mixed comparisons: a 4×4 futoshiki with 5 exact < and > signs and 1 given digit; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-5x5-first-latin-square",
+    "slug": "futoshiki-5x5-first-latin-square",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 5x5 first Latin square",
+    "summary": "5x5 first Latin square: a 5×5 futoshiki with 5 exact < and > signs and 7 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-5x5-horizontal-chains",
+    "slug": "futoshiki-5x5-horizontal-chains",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 5x5 horizontal chains",
+    "summary": "5x5 horizontal chains: a 5×5 futoshiki with 11 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-5x5-vertical-chains",
+    "slug": "futoshiki-5x5-vertical-chains",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 5x5 vertical chains",
+    "summary": "5x5 vertical chains: a 5×5 futoshiki with 5 exact < and > signs and 6 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-5x5-crossing-chains",
+    "slug": "futoshiki-5x5-crossing-chains",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 5x5 crossing chains",
+    "summary": "5x5 crossing chains: a 5×5 futoshiki with 6 exact < and > signs and 3 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-5x5-few-numeral-givens",
+    "slug": "futoshiki-5x5-few-numeral-givens",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 5x5 few numeral givens",
+    "summary": "5x5 few numeral givens: a 5×5 futoshiki with 5 exact < and > signs and 5 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-5x5-asymmetric-constraints",
+    "slug": "futoshiki-5x5-asymmetric-constraints",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 5x5 asymmetric constraints",
+    "summary": "5x5 asymmetric constraints: a 5×5 futoshiki with 10 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-5x5-corner-led-deductions",
+    "slug": "futoshiki-5x5-corner-led-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 5x5 corner-led deductions",
+    "summary": "5x5 corner-led deductions: a 5×5 futoshiki with 12 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-6x6-row-exclusions",
+    "slug": "futoshiki-6x6-row-exclusions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 6x6 row exclusions",
+    "summary": "6x6 row exclusions: a 6×6 futoshiki with 19 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-6x6-column-exclusions",
+    "slug": "futoshiki-6x6-column-exclusions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 6x6 column exclusions",
+    "summary": "6x6 column exclusions: a 6×6 futoshiki with 14 exact < and > signs and 6 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-6x6-long-inequality-chain",
+    "slug": "futoshiki-6x6-long-inequality-chain",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 6x6 long inequality chain",
+    "summary": "6x6 long inequality chain: a 6×6 futoshiki with 12 exact < and > signs and 4 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-6x6-disconnected-clue-groups",
+    "slug": "futoshiki-6x6-disconnected-clue-groups",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 6x6 disconnected clue groups",
+    "summary": "6x6 disconnected clue groups: a 6×6 futoshiki with 11 exact < and > signs and 3 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-6x6-mixed-deductions",
+    "slug": "futoshiki-6x6-mixed-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: 6x6 mixed deductions",
+    "summary": "6x6 mixed deductions: a 6×6 futoshiki with 6 exact < and > signs and 9 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-futoshiki-mixed-size-inequality-sampler",
+    "slug": "futoshiki-mixed-size-inequality-sampler",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Futoshiki: Mixed-size inequality sampler",
+    "summary": "Mixed-size inequality sampler: a 5×5 futoshiki with 14 exact < and > signs and 0 given digits; the Latin square has one solution.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-4x4-equal-count-introduction",
+    "slug": "binary-puzzles-4x4-equal-count-introduction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 4x4 equal-count introduction",
+    "summary": "4x4 equal-count introduction: a 4×4 binary grid with 6 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-4x4-no-three-introduction",
+    "slug": "binary-puzzles-4x4-no-three-introduction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 4x4 no-three introduction",
+    "summary": "4x4 no-three introduction: a 4×4 binary grid with 5 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-4x4-row-comparison",
+    "slug": "binary-puzzles-4x4-row-comparison",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 4x4 row comparison",
+    "summary": "4x4 row comparison: a 4×4 binary grid with 6 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-4x4-column-comparison",
+    "slug": "binary-puzzles-4x4-column-comparison",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 4x4 column comparison",
+    "summary": "4x4 column comparison: a 4×4 binary grid with 5 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-4x4-mixed-starter",
+    "slug": "binary-puzzles-4x4-mixed-starter",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 4x4 mixed starter",
+    "summary": "4x4 mixed starter: a 4×4 binary grid with 5 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-6x6-paired-symbols",
+    "slug": "binary-puzzles-6x6-paired-symbols",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 6x6 paired symbols",
+    "summary": "6x6 paired symbols: a 6×6 binary grid with 14 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-6x6-separated-identical-symbols",
+    "slug": "binary-puzzles-6x6-separated-identical-symbols",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 6x6 separated identical symbols",
+    "summary": "6x6 separated identical symbols: a 6×6 binary grid with 14 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-6x6-row-balancing",
+    "slug": "binary-puzzles-6x6-row-balancing",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 6x6 row balancing",
+    "summary": "6x6 row balancing: a 6×6 binary grid with 13 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-6x6-column-balancing",
+    "slug": "binary-puzzles-6x6-column-balancing",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 6x6 column balancing",
+    "summary": "6x6 column balancing: a 6×6 binary grid with 13 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-6x6-row-uniqueness",
+    "slug": "binary-puzzles-6x6-row-uniqueness",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 6x6 row uniqueness",
+    "summary": "6x6 row uniqueness: a 6×6 binary grid with 12 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-6x6-column-uniqueness",
+    "slug": "binary-puzzles-6x6-column-uniqueness",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 6x6 column uniqueness",
+    "summary": "6x6 column uniqueness: a 6×6 binary grid with 12 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-6x6-edge-led-reasoning",
+    "slug": "binary-puzzles-6x6-edge-led-reasoning",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 6x6 edge-led reasoning",
+    "summary": "6x6 edge-led reasoning: a 6×6 binary grid with 14 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-8x8-balanced-clue-spread",
+    "slug": "binary-puzzles-8x8-balanced-clue-spread",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 8x8 balanced clue spread",
+    "summary": "8x8 balanced clue spread: a 8×8 binary grid with 26 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-8x8-sparse-center",
+    "slug": "binary-puzzles-8x8-sparse-center",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 8x8 sparse center",
+    "summary": "8x8 sparse center: a 8×8 binary grid with 22 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-8x8-dense-center",
+    "slug": "binary-puzzles-8x8-dense-center",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 8x8 dense center",
+    "summary": "8x8 dense center: a 8×8 binary grid with 30 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-8x8-mixed-line-comparisons",
+    "slug": "binary-puzzles-8x8-mixed-line-comparisons",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 8x8 mixed line comparisons",
+    "summary": "8x8 mixed line comparisons: a 8×8 binary grid with 26 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-8x8-asymmetric-givens",
+    "slug": "binary-puzzles-8x8-asymmetric-givens",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 8x8 asymmetric givens",
+    "summary": "8x8 asymmetric givens: a 8×8 binary grid with 26 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-10x10-longer-line-reasoning",
+    "slug": "binary-puzzles-10x10-longer-line-reasoning",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 10x10 longer line reasoning",
+    "summary": "10x10 longer line reasoning: a 10×10 binary grid with 44 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-10x10-mixed-deductions",
+    "slug": "binary-puzzles-10x10-mixed-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: 10x10 mixed deductions",
+    "summary": "10x10 mixed deductions: a 10×10 binary grid with 48 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-binary-puzzles-mixed-size-sampler",
+    "slug": "binary-puzzles-mixed-size-sampler",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Binary Logic Puzzles: Mixed-size sampler",
+    "summary": "Mixed-size sampler: a 6×6 binary grid with 15 starting digits; every row and column keeps the equal-count, no-three and no-repeat rules.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-double-bridge-starter",
+    "slug": "bridges-puzzles-double-bridge-starter",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Double-bridge starter",
+    "summary": "Double-bridge starter: a 5-island bridges puzzle on a 4×4 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-corner-island-deductions",
+    "slug": "bridges-puzzles-corner-island-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Corner island deductions",
+    "summary": "Corner island deductions: a 6-island bridges puzzle on a 7×7 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-edge-island-deductions",
+    "slug": "bridges-puzzles-edge-island-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Edge island deductions",
+    "summary": "Edge island deductions: a 7-island bridges puzzle on a 6×6 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-six-island-connected-network",
+    "slug": "bridges-puzzles-six-island-connected-network",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Six-island connected network",
+    "summary": "Six-island connected network: a 6-island bridges puzzle on a 6×6 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-eight-island-sparse-network",
+    "slug": "bridges-puzzles-eight-island-sparse-network",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Eight-island sparse network",
+    "summary": "Eight-island sparse network: a 8-island bridges puzzle on a 8×8 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-eight-island-dense-network",
+    "slug": "bridges-puzzles-eight-island-dense-network",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Eight-island dense network",
+    "summary": "Eight-island dense network: a 8-island bridges puzzle on a 7×7 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-ten-island-no-crossing-focus",
+    "slug": "bridges-puzzles-ten-island-no-crossing-focus",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Ten-island no-crossing focus",
+    "summary": "Ten-island no-crossing focus: a 10-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-ten-island-connectivity-focus",
+    "slug": "bridges-puzzles-ten-island-connectivity-focus",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Ten-island connectivity focus",
+    "summary": "Ten-island connectivity focus: a 10-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-twelve-island-degree-one-focus",
+    "slug": "bridges-puzzles-twelve-island-degree-one-focus",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Twelve-island degree-one focus",
+    "summary": "Twelve-island degree-one focus: a 12-island bridges puzzle on a 10×10 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-twelve-island-high-degree-focus",
+    "slug": "bridges-puzzles-twelve-island-high-degree-focus",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Twelve-island high-degree focus",
+    "summary": "Twelve-island high-degree focus: a 12-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-twelve-island-mixed-bridges",
+    "slug": "bridges-puzzles-twelve-island-mixed-bridges",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Twelve-island mixed bridges",
+    "summary": "Twelve-island mixed bridges: a 12-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-fourteen-island-edge-network",
+    "slug": "bridges-puzzles-fourteen-island-edge-network",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Fourteen-island edge network",
+    "summary": "Fourteen-island edge network: a 14-island bridges puzzle on a 10×10 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-fourteen-island-central-hub",
+    "slug": "bridges-puzzles-fourteen-island-central-hub",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Fourteen-island central hub",
+    "summary": "Fourteen-island central hub: a 14-island bridges puzzle on a 9×9 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-sixteen-island-separated-clusters",
+    "slug": "bridges-puzzles-sixteen-island-separated-clusters",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Sixteen-island separated clusters",
+    "summary": "Sixteen-island separated clusters: a 16-island bridges puzzle on a 11×11 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-sixteen-island-narrow-connectors",
+    "slug": "bridges-puzzles-sixteen-island-narrow-connectors",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Sixteen-island narrow connectors",
+    "summary": "Sixteen-island narrow connectors: a 16-island bridges puzzle on a 11×11 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-eighteen-island-mixed-deductions",
+    "slug": "bridges-puzzles-eighteen-island-mixed-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Eighteen-island mixed deductions",
+    "summary": "Eighteen-island mixed deductions: a 18-island bridges puzzle on a 11×11 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-twenty-island-challenge",
+    "slug": "bridges-puzzles-twenty-island-challenge",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Twenty-island challenge",
+    "summary": "Twenty-island challenge: a 20-island bridges puzzle on a 12×12 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-bridges-puzzles-three-network-bridge-sampler",
+    "slug": "bridges-puzzles-three-network-bridge-sampler",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Bridges Puzzles: Three-network bridge sampler",
+    "summary": "Three-network bridge sampler: a 12-island bridges puzzle on a 10×10 grid with a connected, uniquely solvable network and a coordinate-based bridge key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "bridges"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-3x3-corner-closure",
+    "slug": "loop-puzzles-3x3-corner-closure",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 3x3 corner closure",
+    "summary": "3x3 corner closure: a 3×3 single-loop puzzle with 8 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-4x4-adjacent-threes",
+    "slug": "loop-puzzles-4x4-adjacent-threes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 4x4 adjacent threes",
+    "summary": "4x4 adjacent threes: a 4×4 single-loop puzzle with 13 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-4x4-zero-border",
+    "slug": "loop-puzzles-4x4-zero-border",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 4x4 zero border",
+    "summary": "4x4 zero border: a 4×4 single-loop puzzle with 13 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-4x4-edge-deductions",
+    "slug": "loop-puzzles-4x4-edge-deductions",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 4x4 edge deductions",
+    "summary": "4x4 edge deductions: a 4×4 single-loop puzzle with 14 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-4x4-loop-continuity",
+    "slug": "loop-puzzles-4x4-loop-continuity",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 4x4 loop continuity",
+    "summary": "4x4 loop continuity: a 4×4 single-loop puzzle with 10 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-5x5-alternating-clues",
+    "slug": "loop-puzzles-5x5-alternating-clues",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 5x5 alternating clues",
+    "summary": "5x5 alternating clues: a 5×5 single-loop puzzle with 15 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-5x5-central-empty-area",
+    "slug": "loop-puzzles-5x5-central-empty-area",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 5x5 central empty area",
+    "summary": "5x5 central empty area: a 5×5 single-loop puzzle with 16 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-5x5-border-led-route",
+    "slug": "loop-puzzles-5x5-border-led-route",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 5x5 border-led route",
+    "summary": "5x5 border-led route: a 5×5 single-loop puzzle with 19 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-5x5-no-premature-loop-reasoning",
+    "slug": "loop-puzzles-5x5-no-premature-loop-reasoning",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 5x5 no-premature-loop reasoning",
+    "summary": "5x5 no-premature-loop reasoning: a 5×5 single-loop puzzle with 18 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-6x6-separated-clue-groups",
+    "slug": "loop-puzzles-6x6-separated-clue-groups",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 6x6 separated clue groups",
+    "summary": "6x6 separated clue groups: a 6×6 single-loop puzzle with 27 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-loop-puzzles-6x6-long-boundary-route",
+    "slug": "loop-puzzles-6x6-long-boundary-route",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Loop Puzzles: 6x6 long boundary route",
+    "summary": "6x6 long boundary route: a 6×6 single-loop puzzle with 27 edge-count clues, one verified closed loop, and a segment-by-segment key.",
+    "category": "Puzzles & Logic",
+    "tags": [
+      "printable",
+      "pencil puzzle",
+      "loop puzzle"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
   }
 ]

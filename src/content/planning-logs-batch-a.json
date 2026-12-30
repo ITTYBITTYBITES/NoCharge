@@ -1,0 +1,3482 @@
+[
+  {
+    "leafId": "O02",
+    "slotId": "O02-03",
+    "slug": "weekly-planners-study-deadlines-and-work-blocks",
+    "title": "Weekly Planners: Study deadlines and work blocks",
+    "summary": "A one-week planner built around study deadlines and work blocks, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "instructions": "Write the week starting date first, then shape this week around study deadlines and work blocks. Place fixed appointments and deadlines before flexible work, give each commitment one concrete next step, and keep time windows honest. At the end of the week, review what happened, move unfinished items on purpose, and write one adjustment for the next week.",
+    "prompts": [
+      "Mark one buffer slot per crowded day before filling anything else.",
+      "Which task keeps slipping, and what is really blocking it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Week starting",
+          "columns": [
+            "Date",
+            "Main outcome",
+            "Support needed"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Study deadlines and work blocks",
+          "columns": [
+            "Day",
+            "Must do",
+            "Could do",
+            "Done ✓"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "What the week taught",
+          "columns": [
+            "Observation",
+            "Adjustment"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-04",
+    "slug": "weekly-planners-project-milestones-week",
+    "title": "Weekly Planners: Project milestones week",
+    "summary": "Plan project milestones week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "instructions": "Start by naming the week and the two or three outcomes that matter most for project milestones week. Block fixed commitments into the seven-day map before adding flexible tasks around them. Leave buffer where a day is crowded, and finish with a short review that records what to keep, move, or drop next week.",
+    "prompts": [
+      "Pair each deadline with the material or decision it needs beforehand.",
+      "What did last week teach you about realistic timing?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project milestones week",
+          "columns": [
+            "Day",
+            "Fixed commitments",
+            "Flexible focus"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Three outcomes",
+          "columns": [
+            "Outcome",
+            "First step",
+            "Done"
+          ],
+          "rows": 3,
+          "labels": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "heading": "Review and carryover",
+          "columns": [
+            "Keep / move / drop",
+            "Next step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-05",
+    "slug": "weekly-planners-errands-grouped-by-location",
+    "title": "Weekly Planners: Errands grouped by location",
+    "summary": "A weekly workflow sheet for errands grouped by location that balances a realistic schedule with space to notice what the week actually taught you.",
+    "instructions": "Treat this as a working week map for errands grouped by location, not a wish list. Enter immovable appointments first, then place deeper work in the quietest available windows. Check the plan midweek, repair it when reality changes, and close by carrying unfinished items forward with a reason instead of quietly deleting them.",
+    "prompts": [
+      "Schedule one review moment before the week ends, not after it fails.",
+      "Which carryover item deserves a fresh start instead of a repeat?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Priorities this week",
+          "columns": [
+            "Priority",
+            "Why now",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Errands grouped by location",
+          "columns": [
+            "Day",
+            "Morning",
+            "Afternoon",
+            "Evening"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Notes for the week",
+          "columns": [
+            "Note",
+            "For"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-06",
+    "slug": "weekly-planners-household-responsibilities-week",
+    "title": "Weekly Planners: Household responsibilities week",
+    "summary": "A one-week planner built around household responsibilities week, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "instructions": "Write the week starting date first, then shape this week around household responsibilities week. Place fixed appointments and deadlines before flexible work, give each commitment one concrete next step, and keep time windows honest. At the end of the week, review what happened, move unfinished items on purpose, and write one adjustment for the next week.",
+    "prompts": [
+      "Name the one outcome that would make this week feel successful.",
+      "Which commitment cannot move, and what must bend around it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Household responsibilities week",
+          "columns": [
+            "Time block",
+            "Planned",
+            "Actual",
+            "Difference"
+          ],
+          "rows": 5,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ]
+        },
+        {
+          "heading": "Appointments and deadlines",
+          "columns": [
+            "Item",
+            "When",
+            "Preparation needed"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "End-of-week reset",
+          "columns": [
+            "Unfinished item",
+            "Reason it moved",
+            "New slot"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-07",
+    "slug": "weekly-planners-meal-ideas-and-grocery-notes-week",
+    "title": "Weekly Planners: Meal ideas and grocery notes week",
+    "summary": "Plan meal ideas and grocery notes week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "instructions": "Start by naming the week and the two or three outcomes that matter most for meal ideas and grocery notes week. Block fixed commitments into the seven-day map before adding flexible tasks around them. Leave buffer where a day is crowded, and finish with a short review that records what to keep, move, or drop next week.",
+    "prompts": [
+      "Give every fixed appointment a preparation step and a time window.",
+      "Where is the deepest quiet block in this week, and what deserves it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Week starting",
+          "columns": [
+            "Date",
+            "Main outcome",
+            "Support needed"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Meal ideas and grocery notes week",
+          "columns": [
+            "Day",
+            "Must do",
+            "Could do",
+            "Done ✓"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "What the week taught",
+          "columns": [
+            "Observation",
+            "Adjustment"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-08",
+    "slug": "weekly-planners-practice-sessions-week",
+    "title": "Weekly Planners: Practice sessions week",
+    "summary": "A weekly workflow sheet for practice sessions week that balances a realistic schedule with space to notice what the week actually taught you.",
+    "instructions": "Treat this as a working week map for practice sessions week, not a wish list. Enter immovable appointments first, then place deeper work in the quietest available windows. Check the plan midweek, repair it when reality changes, and close by carrying unfinished items forward with a reason instead of quietly deleting them.",
+    "prompts": [
+      "Write next steps small enough to start in ten minutes.",
+      "What will you deliberately leave undone this week, and why?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Practice sessions week",
+          "columns": [
+            "Day",
+            "Fixed commitments",
+            "Flexible focus"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Three outcomes",
+          "columns": [
+            "Outcome",
+            "First step",
+            "Done"
+          ],
+          "rows": 3,
+          "labels": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "heading": "Review and carryover",
+          "columns": [
+            "Keep / move / drop",
+            "Next step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-09",
+    "slug": "weekly-planners-reading-sessions-week",
+    "title": "Weekly Planners: Reading sessions week",
+    "summary": "A one-week planner built around reading sessions week, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "instructions": "Write the week starting date first, then shape this week around reading sessions week. Place fixed appointments and deadlines before flexible work, give each commitment one concrete next step, and keep time windows honest. At the end of the week, review what happened, move unfinished items on purpose, and write one adjustment for the next week.",
+    "prompts": [
+      "Mark one buffer slot per crowded day before filling anything else.",
+      "Which task keeps slipping, and what is really blocking it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Priorities this week",
+          "columns": [
+            "Priority",
+            "Why now",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Reading sessions week",
+          "columns": [
+            "Day",
+            "Morning",
+            "Afternoon",
+            "Evening"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Notes for the week",
+          "columns": [
+            "Note",
+            "For"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-10",
+    "slug": "weekly-planners-creative-work-and-review-week",
+    "title": "Weekly Planners: Creative work and review week",
+    "summary": "Plan creative work and review week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "instructions": "Start by naming the week and the two or three outcomes that matter most for creative work and review week. Block fixed commitments into the seven-day map before adding flexible tasks around them. Leave buffer where a day is crowded, and finish with a short review that records what to keep, move, or drop next week.",
+    "prompts": [
+      "Pair each deadline with the material or decision it needs beforehand.",
+      "What did last week teach you about realistic timing?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Creative work and review week",
+          "columns": [
+            "Time block",
+            "Planned",
+            "Actual",
+            "Difference"
+          ],
+          "rows": 5,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ]
+        },
+        {
+          "heading": "Appointments and deadlines",
+          "columns": [
+            "Item",
+            "When",
+            "Preparation needed"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "End-of-week reset",
+          "columns": [
+            "Unfinished item",
+            "Reason it moved",
+            "New slot"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-11",
+    "slug": "weekly-planners-meeting-preparation-week",
+    "title": "Weekly Planners: Meeting preparation week",
+    "summary": "A weekly workflow sheet for meeting preparation week that balances a realistic schedule with space to notice what the week actually taught you.",
+    "instructions": "Treat this as a working week map for meeting preparation week, not a wish list. Enter immovable appointments first, then place deeper work in the quietest available windows. Check the plan midweek, repair it when reality changes, and close by carrying unfinished items forward with a reason instead of quietly deleting them.",
+    "prompts": [
+      "Schedule one review moment before the week ends, not after it fails.",
+      "Which carryover item deserves a fresh start instead of a repeat?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Week starting",
+          "columns": [
+            "Date",
+            "Main outcome",
+            "Support needed"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Meeting preparation week",
+          "columns": [
+            "Day",
+            "Must do",
+            "Could do",
+            "Done ✓"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "What the week taught",
+          "columns": [
+            "Observation",
+            "Adjustment"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-12",
+    "slug": "weekly-planners-volunteer-availability-week",
+    "title": "Weekly Planners: Volunteer availability week",
+    "summary": "A one-week planner built around volunteer availability week, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "instructions": "Write the week starting date first, then shape this week around volunteer availability week. Place fixed appointments and deadlines before flexible work, give each commitment one concrete next step, and keep time windows honest. At the end of the week, review what happened, move unfinished items on purpose, and write one adjustment for the next week.",
+    "prompts": [
+      "Name the one outcome that would make this week feel successful.",
+      "Which commitment cannot move, and what must bend around it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Volunteer availability week",
+          "columns": [
+            "Day",
+            "Fixed commitments",
+            "Flexible focus"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Three outcomes",
+          "columns": [
+            "Outcome",
+            "First step",
+            "Done"
+          ],
+          "rows": 3,
+          "labels": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "heading": "Review and carryover",
+          "columns": [
+            "Keep / move / drop",
+            "Next step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-13",
+    "slug": "weekly-planners-work-and-personal-boundary-week",
+    "title": "Weekly Planners: Work and personal boundary week",
+    "summary": "Plan work and personal boundary week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "instructions": "Start by naming the week and the two or three outcomes that matter most for work and personal boundary week. Block fixed commitments into the seven-day map before adding flexible tasks around them. Leave buffer where a day is crowded, and finish with a short review that records what to keep, move, or drop next week.",
+    "prompts": [
+      "Give every fixed appointment a preparation step and a time window.",
+      "Where is the deepest quiet block in this week, and what deserves it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Priorities this week",
+          "columns": [
+            "Priority",
+            "Why now",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Work and personal boundary week",
+          "columns": [
+            "Day",
+            "Morning",
+            "Afternoon",
+            "Evening"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Notes for the week",
+          "columns": [
+            "Note",
+            "For"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-14",
+    "slug": "weekly-planners-flexible-unscheduled-week",
+    "title": "Weekly Planners: Flexible unscheduled week",
+    "summary": "A weekly workflow sheet for flexible unscheduled week that balances a realistic schedule with space to notice what the week actually taught you.",
+    "instructions": "Treat this as a working week map for flexible unscheduled week, not a wish list. Enter immovable appointments first, then place deeper work in the quietest available windows. Check the plan midweek, repair it when reality changes, and close by carrying unfinished items forward with a reason instead of quietly deleting them.",
+    "prompts": [
+      "Write next steps small enough to start in ten minutes.",
+      "What will you deliberately leave undone this week, and why?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Flexible unscheduled week",
+          "columns": [
+            "Time block",
+            "Planned",
+            "Actual",
+            "Difference"
+          ],
+          "rows": 5,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ]
+        },
+        {
+          "heading": "Appointments and deadlines",
+          "columns": [
+            "Item",
+            "When",
+            "Preparation needed"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "End-of-week reset",
+          "columns": [
+            "Unfinished item",
+            "Reason it moved",
+            "New slot"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-15",
+    "slug": "weekly-planners-two-person-coordination-week",
+    "title": "Weekly Planners: Two-person coordination week",
+    "summary": "A one-week planner built around two-person coordination week, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "instructions": "Write the week starting date first, then shape this week around two-person coordination week. Place fixed appointments and deadlines before flexible work, give each commitment one concrete next step, and keep time windows honest. At the end of the week, review what happened, move unfinished items on purpose, and write one adjustment for the next week.",
+    "prompts": [
+      "Mark one buffer slot per crowded day before filling anything else.",
+      "Which task keeps slipping, and what is really blocking it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Week starting",
+          "columns": [
+            "Date",
+            "Main outcome",
+            "Support needed"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "Two-person coordination week",
+          "columns": [
+            "Day",
+            "Must do",
+            "Could do",
+            "Done ✓"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "What the week taught",
+          "columns": [
+            "Observation",
+            "Adjustment"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-16",
+    "slug": "weekly-planners-weekend-preparation-week",
+    "title": "Weekly Planners: Weekend preparation week",
+    "summary": "Plan weekend preparation week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "instructions": "Start by naming the week and the two or three outcomes that matter most for weekend preparation week. Block fixed commitments into the seven-day map before adding flexible tasks around them. Leave buffer where a day is crowded, and finish with a short review that records what to keep, move, or drop next week.",
+    "prompts": [
+      "Pair each deadline with the material or decision it needs beforehand.",
+      "What did last week teach you about realistic timing?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Weekend preparation week",
+          "columns": [
+            "Day",
+            "Fixed commitments",
+            "Flexible focus"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Three outcomes",
+          "columns": [
+            "Outcome",
+            "First step",
+            "Done"
+          ],
+          "rows": 3,
+          "labels": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "heading": "Review and carryover",
+          "columns": [
+            "Keep / move / drop",
+            "Next step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-17",
+    "slug": "weekly-planners-weekly-time-estimate-review",
+    "title": "Weekly Planners: Weekly time estimate review",
+    "summary": "A weekly workflow sheet for weekly time estimate review that balances a realistic schedule with space to notice what the week actually taught you.",
+    "instructions": "Treat this as a working week map for weekly time estimate review, not a wish list. Enter immovable appointments first, then place deeper work in the quietest available windows. Check the plan midweek, repair it when reality changes, and close by carrying unfinished items forward with a reason instead of quietly deleting them.",
+    "prompts": [
+      "Schedule one review moment before the week ends, not after it fails.",
+      "Which carryover item deserves a fresh start instead of a repeat?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Priorities this week",
+          "columns": [
+            "Priority",
+            "Why now",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Weekly time estimate review",
+          "columns": [
+            "Day",
+            "Morning",
+            "Afternoon",
+            "Evening"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Notes for the week",
+          "columns": [
+            "Note",
+            "For"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-18",
+    "slug": "weekly-planners-weekly-unfinished-tasks-reset",
+    "title": "Weekly Planners: Weekly unfinished tasks reset",
+    "summary": "A one-week planner built around weekly unfinished tasks reset, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "instructions": "Write the week starting date first, then shape this week around weekly unfinished tasks reset. Place fixed appointments and deadlines before flexible work, give each commitment one concrete next step, and keep time windows honest. At the end of the week, review what happened, move unfinished items on purpose, and write one adjustment for the next week.",
+    "prompts": [
+      "Name the one outcome that would make this week feel successful.",
+      "Which commitment cannot move, and what must bend around it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Weekly unfinished tasks reset",
+          "columns": [
+            "Time block",
+            "Planned",
+            "Actual",
+            "Difference"
+          ],
+          "rows": 5,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ]
+        },
+        {
+          "heading": "Appointments and deadlines",
+          "columns": [
+            "Item",
+            "When",
+            "Preparation needed"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "End-of-week reset",
+          "columns": [
+            "Unfinished item",
+            "Reason it moved",
+            "New slot"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-19",
+    "slug": "weekly-planners-one-goal-weekly-action-plan",
+    "title": "Weekly Planners: One-goal weekly action plan",
+    "summary": "Plan one-goal weekly action plan across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "instructions": "Start by naming the week and the two or three outcomes that matter most for one-goal weekly action plan. Block fixed commitments into the seven-day map before adding flexible tasks around them. Leave buffer where a day is crowded, and finish with a short review that records what to keep, move, or drop next week.",
+    "prompts": [
+      "Give every fixed appointment a preparation step and a time window.",
+      "Where is the deepest quiet block in this week, and what deserves it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Week starting",
+          "columns": [
+            "Date",
+            "Main outcome",
+            "Support needed"
+          ],
+          "rows": 2
+        },
+        {
+          "heading": "One-goal weekly action plan",
+          "columns": [
+            "Day",
+            "Must do",
+            "Could do",
+            "Done ✓"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "What the week taught",
+          "columns": [
+            "Observation",
+            "Adjustment"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O02",
+    "slotId": "O02-20",
+    "slug": "weekly-planners-weekly-plan-and-reflection-spread",
+    "title": "Weekly Planners: Weekly plan and reflection spread",
+    "summary": "A weekly workflow sheet for weekly plan and reflection spread that balances a realistic schedule with space to notice what the week actually taught you.",
+    "instructions": "Treat this as a working week map for weekly plan and reflection spread, not a wish list. Enter immovable appointments first, then place deeper work in the quietest available windows. Check the plan midweek, repair it when reality changes, and close by carrying unfinished items forward with a reason instead of quietly deleting them.",
+    "prompts": [
+      "Write next steps small enough to start in ten minutes.",
+      "What will you deliberately leave undone this week, and why?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Weekly plan and reflection spread",
+          "columns": [
+            "Day",
+            "Fixed commitments",
+            "Flexible focus"
+          ],
+          "rows": 7,
+          "labels": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        },
+        {
+          "heading": "Three outcomes",
+          "columns": [
+            "Outcome",
+            "First step",
+            "Done"
+          ],
+          "rows": 3,
+          "labels": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "heading": "Review and carryover",
+          "columns": [
+            "Keep / move / drop",
+            "Next step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-03",
+    "slug": "monthly-planners-family-dates-overview",
+    "title": "Monthly Planners & Calendars: Family dates overview",
+    "summary": "An undated month planner for family dates overview, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "instructions": "Write the month this sheet covers, then enter family dates overview items into the important-dates table before filling the weekly rhythm. Give each week one dominant focus and protect it when new requests arrive. Close the month by reviewing what shipped, what slipped, and what carries forward with fresh dates.",
+    "prompts": [
+      "Estimate each week's load before accepting new work into it.",
+      "Which item keeps rolling over, and what is its real blocker?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goals for the month",
+          "columns": [
+            "Goal",
+            "Weeks it touches",
+            "Evidence of progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Family dates overview",
+          "columns": [
+            "Date",
+            "Commitment",
+            "People involved",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Carry-forward plan",
+          "columns": [
+            "Item",
+            "New date or release",
+            "First step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-04",
+    "slug": "monthly-planners-school-assignment-month",
+    "title": "Monthly Planners & Calendars: School assignment month",
+    "summary": "Map school assignment month onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "instructions": "Start with fixed dates for school assignment month, then spread the remaining work across four weekly blocks so no single week carries the whole month. Mark recurring commitments once and reuse them. End with a workload-balance check: if one week is overloaded, deliberately move work instead of hoping for slack.",
+    "prompts": [
+      "Give every important date a preparation lead time.",
+      "What would a successful month-end review celebrate first?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "School assignment month",
+          "columns": [
+            "Date",
+            "Commitment",
+            "Preparation"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Four-week rhythm",
+          "columns": [
+            "Week",
+            "Main focus",
+            "Key dates"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Month-end review",
+          "columns": [
+            "Worked well",
+            "Carry forward",
+            "New date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-05",
+    "slug": "monthly-planners-reading-intentions-month",
+    "title": "Monthly Planners & Calendars: Reading intentions month",
+    "summary": "A month-at-a-glance planning sheet for reading intentions month that keeps recurring commitments visible without forcing a specific calendar month.",
+    "instructions": "Use this undated month sheet for reading intentions month by anchoring known dates first and planning in weekly layers afterward. Keep each week's load visibly balanced, note preparation lead times, and finish with a carry-forward list where every unfinished item gets a new date or an explicit release.",
+    "prompts": [
+      "Write the carry-forward list while the month is still fresh.",
+      "Which commitment should shrink, pause, or stop entirely?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Month focus",
+          "columns": [
+            "Outcome",
+            "Why it matters",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Reading intentions month",
+          "columns": [
+            "Week",
+            "Planned load (light / steady / heavy)",
+            "Notes"
+          ],
+          "rows": 5,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4",
+            "Week 5"
+          ]
+        },
+        {
+          "heading": "Recurring dates reference",
+          "columns": [
+            "Commitment",
+            "Rhythm",
+            "Next occurrence"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-06",
+    "slug": "monthly-planners-practice-session-month",
+    "title": "Monthly Planners & Calendars: Practice session month",
+    "summary": "An undated month planner for practice session month, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "instructions": "Write the month this sheet covers, then enter practice session month items into the important-dates table before filling the weekly rhythm. Give each week one dominant focus and protect it when new requests arrive. Close the month by reviewing what shipped, what slipped, and what carries forward with fresh dates.",
+    "prompts": [
+      "Which dates are already fixed, and what preparation do they need?",
+      "Which week looks overloaded, and what can move out of it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Practice session month",
+          "columns": [
+            "Week",
+            "Focus",
+            "Must happen",
+            "Done ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Important dates",
+          "columns": [
+            "Date",
+            "Event",
+            "Ready by"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Balance check",
+          "columns": [
+            "Too much",
+            "Move to",
+            "Release"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-07",
+    "slug": "monthly-planners-household-maintenance-reminders-month",
+    "title": "Monthly Planners & Calendars: Household maintenance reminders month",
+    "summary": "Map household maintenance reminders month onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "instructions": "Start with fixed dates for household maintenance reminders month, then spread the remaining work across four weekly blocks so no single week carries the whole month. Mark recurring commitments once and reuse them. End with a workload-balance check: if one week is overloaded, deliberately move work instead of hoping for slack.",
+    "prompts": [
+      "Name the month's single most valuable outcome.",
+      "Where does this month need buffer for the unexpected?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goals for the month",
+          "columns": [
+            "Goal",
+            "Weeks it touches",
+            "Evidence of progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Household maintenance reminders month",
+          "columns": [
+            "Date",
+            "Commitment",
+            "People involved",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Carry-forward plan",
+          "columns": [
+            "Item",
+            "New date or release",
+            "First step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-08",
+    "slug": "monthly-planners-event-preparation-month",
+    "title": "Monthly Planners & Calendars: Event preparation month",
+    "summary": "A month-at-a-glance planning sheet for event preparation month that keeps recurring commitments visible without forcing a specific calendar month.",
+    "instructions": "Use this undated month sheet for event preparation month by anchoring known dates first and planning in weekly layers afterward. Keep each week's load visibly balanced, note preparation lead times, and finish with a carry-forward list where every unfinished item gets a new date or an explicit release.",
+    "prompts": [
+      "List recurring commitments once, then reuse them week to week.",
+      "What deserves a deadline earlier than feels comfortable?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Event preparation month",
+          "columns": [
+            "Date",
+            "Commitment",
+            "Preparation"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Four-week rhythm",
+          "columns": [
+            "Week",
+            "Main focus",
+            "Key dates"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Month-end review",
+          "columns": [
+            "Worked well",
+            "Carry forward",
+            "New date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-09",
+    "slug": "monthly-planners-creative-production-month",
+    "title": "Monthly Planners & Calendars: Creative production month",
+    "summary": "An undated month planner for creative production month, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "instructions": "Write the month this sheet covers, then enter creative production month items into the important-dates table before filling the weekly rhythm. Give each week one dominant focus and protect it when new requests arrive. Close the month by reviewing what shipped, what slipped, and what carries forward with fresh dates.",
+    "prompts": [
+      "Estimate each week's load before accepting new work into it.",
+      "Which item keeps rolling over, and what is its real blocker?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Month focus",
+          "columns": [
+            "Outcome",
+            "Why it matters",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Creative production month",
+          "columns": [
+            "Week",
+            "Planned load (light / steady / heavy)",
+            "Notes"
+          ],
+          "rows": 5,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4",
+            "Week 5"
+          ]
+        },
+        {
+          "heading": "Recurring dates reference",
+          "columns": [
+            "Commitment",
+            "Rhythm",
+            "Next occurrence"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-10",
+    "slug": "monthly-planners-volunteer-commitments-month",
+    "title": "Monthly Planners & Calendars: Volunteer commitments month",
+    "summary": "Map volunteer commitments month onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "instructions": "Start with fixed dates for volunteer commitments month, then spread the remaining work across four weekly blocks so no single week carries the whole month. Mark recurring commitments once and reuse them. End with a workload-balance check: if one week is overloaded, deliberately move work instead of hoping for slack.",
+    "prompts": [
+      "Give every important date a preparation lead time.",
+      "What would a successful month-end review celebrate first?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Volunteer commitments month",
+          "columns": [
+            "Week",
+            "Focus",
+            "Must happen",
+            "Done ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Important dates",
+          "columns": [
+            "Date",
+            "Event",
+            "Ready by"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Balance check",
+          "columns": [
+            "Too much",
+            "Move to",
+            "Release"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-11",
+    "slug": "monthly-planners-travel-preparation-month",
+    "title": "Monthly Planners & Calendars: Travel preparation month",
+    "summary": "A month-at-a-glance planning sheet for travel preparation month that keeps recurring commitments visible without forcing a specific calendar month.",
+    "instructions": "Use this undated month sheet for travel preparation month by anchoring known dates first and planning in weekly layers afterward. Keep each week's load visibly balanced, note preparation lead times, and finish with a carry-forward list where every unfinished item gets a new date or an explicit release.",
+    "prompts": [
+      "Write the carry-forward list while the month is still fresh.",
+      "Which commitment should shrink, pause, or stop entirely?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goals for the month",
+          "columns": [
+            "Goal",
+            "Weeks it touches",
+            "Evidence of progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Travel preparation month",
+          "columns": [
+            "Date",
+            "Commitment",
+            "People involved",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Carry-forward plan",
+          "columns": [
+            "Item",
+            "New date or release",
+            "First step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-12",
+    "slug": "monthly-planners-library-return-dates-month",
+    "title": "Monthly Planners & Calendars: Library return dates month",
+    "summary": "An undated month planner for library return dates month, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "instructions": "Write the month this sheet covers, then enter library return dates month items into the important-dates table before filling the weekly rhythm. Give each week one dominant focus and protect it when new requests arrive. Close the month by reviewing what shipped, what slipped, and what carries forward with fresh dates.",
+    "prompts": [
+      "Which dates are already fixed, and what preparation do they need?",
+      "Which week looks overloaded, and what can move out of it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Library return dates month",
+          "columns": [
+            "Date",
+            "Commitment",
+            "Preparation"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Four-week rhythm",
+          "columns": [
+            "Week",
+            "Main focus",
+            "Key dates"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Month-end review",
+          "columns": [
+            "Worked well",
+            "Carry forward",
+            "New date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-13",
+    "slug": "monthly-planners-monthly-review-and-reset",
+    "title": "Monthly Planners & Calendars: Monthly review and reset",
+    "summary": "Map monthly review and reset onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "instructions": "Start with fixed dates for monthly review and reset, then spread the remaining work across four weekly blocks so no single week carries the whole month. Mark recurring commitments once and reuse them. End with a workload-balance check: if one week is overloaded, deliberately move work instead of hoping for slack.",
+    "prompts": [
+      "Name the month's single most valuable outcome.",
+      "Where does this month need buffer for the unexpected?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Month focus",
+          "columns": [
+            "Outcome",
+            "Why it matters",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Monthly review and reset",
+          "columns": [
+            "Week",
+            "Planned load (light / steady / heavy)",
+            "Notes"
+          ],
+          "rows": 5,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4",
+            "Week 5"
+          ]
+        },
+        {
+          "heading": "Recurring dates reference",
+          "columns": [
+            "Commitment",
+            "Rhythm",
+            "Next occurrence"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-14",
+    "slug": "monthly-planners-monthly-task-distribution",
+    "title": "Monthly Planners & Calendars: Monthly task distribution",
+    "summary": "A month-at-a-glance planning sheet for monthly task distribution that keeps recurring commitments visible without forcing a specific calendar month.",
+    "instructions": "Use this undated month sheet for monthly task distribution by anchoring known dates first and planning in weekly layers afterward. Keep each week's load visibly balanced, note preparation lead times, and finish with a carry-forward list where every unfinished item gets a new date or an explicit release.",
+    "prompts": [
+      "List recurring commitments once, then reuse them week to week.",
+      "What deserves a deadline earlier than feels comfortable?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Monthly task distribution",
+          "columns": [
+            "Week",
+            "Focus",
+            "Must happen",
+            "Done ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Important dates",
+          "columns": [
+            "Date",
+            "Event",
+            "Ready by"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Balance check",
+          "columns": [
+            "Too much",
+            "Move to",
+            "Release"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-15",
+    "slug": "monthly-planners-four-week-focus-cycle",
+    "title": "Monthly Planners & Calendars: Four-week focus cycle",
+    "summary": "An undated month planner for four-week focus cycle, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "instructions": "Write the month this sheet covers, then enter four-week focus cycle items into the important-dates table before filling the weekly rhythm. Give each week one dominant focus and protect it when new requests arrive. Close the month by reviewing what shipped, what slipped, and what carries forward with fresh dates.",
+    "prompts": [
+      "Estimate each week's load before accepting new work into it.",
+      "Which item keeps rolling over, and what is its real blocker?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goals for the month",
+          "columns": [
+            "Goal",
+            "Weeks it touches",
+            "Evidence of progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Four-week focus cycle",
+          "columns": [
+            "Date",
+            "Commitment",
+            "People involved",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Carry-forward plan",
+          "columns": [
+            "Item",
+            "New date or release",
+            "First step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-16",
+    "slug": "monthly-planners-five-week-focus-cycle",
+    "title": "Monthly Planners & Calendars: Five-week focus cycle",
+    "summary": "Map five-week focus cycle onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "instructions": "Start with fixed dates for five-week focus cycle, then spread the remaining work across four weekly blocks so no single week carries the whole month. Mark recurring commitments once and reuse them. End with a workload-balance check: if one week is overloaded, deliberately move work instead of hoping for slack.",
+    "prompts": [
+      "Give every important date a preparation lead time.",
+      "What would a successful month-end review celebrate first?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Five-week focus cycle",
+          "columns": [
+            "Date",
+            "Commitment",
+            "Preparation"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Four-week rhythm",
+          "columns": [
+            "Week",
+            "Main focus",
+            "Key dates"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Month-end review",
+          "columns": [
+            "Worked well",
+            "Carry forward",
+            "New date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-17",
+    "slug": "monthly-planners-quarter-to-month-breakdown",
+    "title": "Monthly Planners & Calendars: Quarter-to-month breakdown",
+    "summary": "A month-at-a-glance planning sheet for quarter-to-month breakdown that keeps recurring commitments visible without forcing a specific calendar month.",
+    "instructions": "Use this undated month sheet for quarter-to-month breakdown by anchoring known dates first and planning in weekly layers afterward. Keep each week's load visibly balanced, note preparation lead times, and finish with a carry-forward list where every unfinished item gets a new date or an explicit release.",
+    "prompts": [
+      "Write the carry-forward list while the month is still fresh.",
+      "Which commitment should shrink, pause, or stop entirely?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Month focus",
+          "columns": [
+            "Outcome",
+            "Why it matters",
+            "First step"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Quarter-to-month breakdown",
+          "columns": [
+            "Week",
+            "Planned load (light / steady / heavy)",
+            "Notes"
+          ],
+          "rows": 5,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4",
+            "Week 5"
+          ]
+        },
+        {
+          "heading": "Recurring dates reference",
+          "columns": [
+            "Commitment",
+            "Rhythm",
+            "Next occurrence"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-18",
+    "slug": "monthly-planners-month-end-carry-forward-plan",
+    "title": "Monthly Planners & Calendars: Month-end carry-forward plan",
+    "summary": "An undated month planner for month-end carry-forward plan, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "instructions": "Write the month this sheet covers, then enter month-end carry-forward plan items into the important-dates table before filling the weekly rhythm. Give each week one dominant focus and protect it when new requests arrive. Close the month by reviewing what shipped, what slipped, and what carries forward with fresh dates.",
+    "prompts": [
+      "Which dates are already fixed, and what preparation do they need?",
+      "Which week looks overloaded, and what can move out of it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Month-end carry-forward plan",
+          "columns": [
+            "Week",
+            "Focus",
+            "Must happen",
+            "Done ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Important dates",
+          "columns": [
+            "Date",
+            "Event",
+            "Ready by"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Balance check",
+          "columns": [
+            "Too much",
+            "Move to",
+            "Release"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-19",
+    "slug": "monthly-planners-recurring-dates-reference",
+    "title": "Monthly Planners & Calendars: Recurring dates reference",
+    "summary": "Map recurring dates reference onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "instructions": "Start with fixed dates for recurring dates reference, then spread the remaining work across four weekly blocks so no single week carries the whole month. Mark recurring commitments once and reuse them. End with a workload-balance check: if one week is overloaded, deliberately move work instead of hoping for slack.",
+    "prompts": [
+      "Name the month's single most valuable outcome.",
+      "Where does this month need buffer for the unexpected?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Goals for the month",
+          "columns": [
+            "Goal",
+            "Weeks it touches",
+            "Evidence of progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Recurring dates reference",
+          "columns": [
+            "Date",
+            "Commitment",
+            "People involved",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Carry-forward plan",
+          "columns": [
+            "Item",
+            "New date or release",
+            "First step"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O03",
+    "slotId": "O03-20",
+    "slug": "monthly-planners-monthly-workload-balance-overview",
+    "title": "Monthly Planners & Calendars: Monthly workload balance overview",
+    "summary": "A month-at-a-glance planning sheet for monthly workload balance overview that keeps recurring commitments visible without forcing a specific calendar month.",
+    "instructions": "Use this undated month sheet for monthly workload balance overview by anchoring known dates first and planning in weekly layers afterward. Keep each week's load visibly balanced, note preparation lead times, and finish with a carry-forward list where every unfinished item gets a new date or an explicit release.",
+    "prompts": [
+      "List recurring commitments once, then reuse them week to week.",
+      "What deserves a deadline earlier than feels comfortable?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Monthly workload balance overview",
+          "columns": [
+            "Date",
+            "Commitment",
+            "Preparation"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Four-week rhythm",
+          "columns": [
+            "Week",
+            "Main focus",
+            "Key dates"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "Month-end review",
+          "columns": [
+            "Worked well",
+            "Carry forward",
+            "New date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-03",
+    "slug": "project-planners-deliverable-breakdown-tree",
+    "title": "Project Planners: Deliverable breakdown tree",
+    "summary": "A project workflow sheet for deliverable breakdown tree, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "instructions": "Open with the project frame: purpose, deadline, and who receives the result of deliverable breakdown tree. Break the work into deliverables small enough to own, name an owner for each, and mark dependencies before scheduling. Keep questions, assumptions, and decisions in their own logs, and review risks at every checkpoint rather than only at the end.",
+    "prompts": [
+      "Write the fallback plan while things are going well.",
+      "Who needs to see progress, and how often?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Deliverable breakdown tree",
+          "columns": [
+            "Stage",
+            "Work involved",
+            "Owner",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Materials and resources",
+          "columns": [
+            "Needed",
+            "Source",
+            "Have it?"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Retrospective prompts",
+          "columns": [
+            "What to repeat",
+            "What to change",
+            "Lesson"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-04",
+    "slug": "project-planners-milestone-and-dependency-map",
+    "title": "Project Planners: Milestone and dependency map",
+    "summary": "Plan milestone and dependency map on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "instructions": "For milestone and dependency map, write the outcome in one sentence, then list deliverables, owners, and the order they must happen in. Record assumptions next to a way to verify each one, and log decisions with the reason they were made. Close the sheet with the next checkpoint date and the single riskiest open item.",
+    "prompts": [
+      "Record each decision with its reason, not just its outcome.",
+      "What is the smallest useful milestone you could reach this week?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project frame",
+          "columns": [
+            "Item",
+            "Detail"
+          ],
+          "rows": 4,
+          "labels": [
+            "Purpose",
+            "Audience",
+            "Deadline",
+            "Success looks like"
+          ]
+        },
+        {
+          "heading": "Milestone and dependency map",
+          "columns": [
+            "Deliverable",
+            "Owner",
+            "Depends on",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Risks and fallbacks",
+          "columns": [
+            "Risk",
+            "Fallback",
+            "Trigger to act"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-05",
+    "slug": "project-planners-task-owner-responsibility-table",
+    "title": "Project Planners: Task owner responsibility table",
+    "summary": "A practical project organizer for task owner responsibility table — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "instructions": "Use this page to run task owner responsibility table: scope first, breakdown second, schedule third. Give every task an owner (even if the owner is you), note what each milestone depends on, and keep a running question log so unknowns get answered instead of rediscovered. Finish with handoff notes the next person could act on cold.",
+    "prompts": [
+      "Plan the handoff now: what would a newcomer need?",
+      "Which task is secretly two tasks wearing a trench coat?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Task owner responsibility table",
+          "columns": [
+            "Milestone",
+            "By when",
+            "Depends on",
+            "Evidence done"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Decision log",
+          "columns": [
+            "Decision",
+            "Reason",
+            "Date"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Next checkpoint",
+          "columns": [
+            "Review item",
+            "Owner",
+            "Action"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-06",
+    "slug": "project-planners-materials-and-resources-checklist",
+    "title": "Project Planners: Materials and resources checklist",
+    "summary": "A project workflow sheet for materials and resources checklist, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "instructions": "Open with the project frame: purpose, deadline, and who receives the result of materials and resources checklist. Break the work into deliverables small enough to own, name an owner for each, and mark dependencies before scheduling. Keep questions, assumptions, and decisions in their own logs, and review risks at every checkpoint rather than only at the end.",
+    "prompts": [
+      "What does done look like, in one sentence a stranger would understand?",
+      "Which deliverable carries the most risk if it slips?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Task and owner table",
+          "columns": [
+            "Task",
+            "Owner",
+            "Support needed",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Materials and resources checklist",
+          "columns": [
+            "Question or assumption",
+            "How to verify",
+            "Answer"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Handoff notes",
+          "columns": [
+            "Where things stand",
+            "Watch out for",
+            "Files / links"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-07",
+    "slug": "project-planners-project-question-log",
+    "title": "Project Planners: Project question log",
+    "summary": "Plan project question log on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "instructions": "For project question log, write the outcome in one sentence, then list deliverables, owners, and the order they must happen in. Record assumptions next to a way to verify each one, and log decisions with the reason they were made. Close the sheet with the next checkpoint date and the single riskiest open item.",
+    "prompts": [
+      "Name an owner for every task, even when the owner is you.",
+      "What assumption would hurt most if it turned out false?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project question log",
+          "columns": [
+            "Stage",
+            "Work involved",
+            "Owner",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Materials and resources",
+          "columns": [
+            "Needed",
+            "Source",
+            "Have it?"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Retrospective prompts",
+          "columns": [
+            "What to repeat",
+            "What to change",
+            "Lesson"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-08",
+    "slug": "project-planners-assumptions-to-verify-log",
+    "title": "Project Planners: Assumptions to verify log",
+    "summary": "A practical project organizer for assumptions to verify log — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "instructions": "Use this page to run assumptions to verify log: scope first, breakdown second, schedule third. Give every task an owner (even if the owner is you), note what each milestone depends on, and keep a running question log so unknowns get answered instead of rediscovered. Finish with handoff notes the next person could act on cold.",
+    "prompts": [
+      "Sequence the work by dependency, not by enthusiasm.",
+      "Which question needs an answer before real work can start?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project frame",
+          "columns": [
+            "Item",
+            "Detail"
+          ],
+          "rows": 4,
+          "labels": [
+            "Purpose",
+            "Audience",
+            "Deadline",
+            "Success looks like"
+          ]
+        },
+        {
+          "heading": "Assumptions to verify log",
+          "columns": [
+            "Deliverable",
+            "Owner",
+            "Depends on",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Risks and fallbacks",
+          "columns": [
+            "Risk",
+            "Fallback",
+            "Trigger to act"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-09",
+    "slug": "project-planners-decision-and-rationale-record",
+    "title": "Project Planners: Decision and rationale record",
+    "summary": "A project workflow sheet for decision and rationale record, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "instructions": "Open with the project frame: purpose, deadline, and who receives the result of decision and rationale record. Break the work into deliverables small enough to own, name an owner for each, and mark dependencies before scheduling. Keep questions, assumptions, and decisions in their own logs, and review risks at every checkpoint rather than only at the end.",
+    "prompts": [
+      "Write the fallback plan while things are going well.",
+      "Who needs to see progress, and how often?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Decision and rationale record",
+          "columns": [
+            "Milestone",
+            "By when",
+            "Depends on",
+            "Evidence done"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Decision log",
+          "columns": [
+            "Decision",
+            "Reason",
+            "Date"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Next checkpoint",
+          "columns": [
+            "Review item",
+            "Owner",
+            "Action"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-10",
+    "slug": "project-planners-risk-and-fallback-planning",
+    "title": "Project Planners: Risk and fallback planning",
+    "summary": "Plan risk and fallback planning on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "instructions": "For risk and fallback planning, write the outcome in one sentence, then list deliverables, owners, and the order they must happen in. Record assumptions next to a way to verify each one, and log decisions with the reason they were made. Close the sheet with the next checkpoint date and the single riskiest open item.",
+    "prompts": [
+      "Record each decision with its reason, not just its outcome.",
+      "What is the smallest useful milestone you could reach this week?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Task and owner table",
+          "columns": [
+            "Task",
+            "Owner",
+            "Support needed",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Risk and fallback planning",
+          "columns": [
+            "Question or assumption",
+            "How to verify",
+            "Answer"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Handoff notes",
+          "columns": [
+            "Where things stand",
+            "Watch out for",
+            "Files / links"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-11",
+    "slug": "project-planners-simple-project-timeline",
+    "title": "Project Planners: Simple project timeline",
+    "summary": "A practical project organizer for simple project timeline — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "instructions": "Use this page to run simple project timeline: scope first, breakdown second, schedule third. Give every task an owner (even if the owner is you), note what each milestone depends on, and keep a running question log so unknowns get answered instead of rediscovered. Finish with handoff notes the next person could act on cold.",
+    "prompts": [
+      "Plan the handoff now: what would a newcomer need?",
+      "Which task is secretly two tasks wearing a trench coat?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Simple project timeline",
+          "columns": [
+            "Stage",
+            "Work involved",
+            "Owner",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Materials and resources",
+          "columns": [
+            "Needed",
+            "Source",
+            "Have it?"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Retrospective prompts",
+          "columns": [
+            "What to repeat",
+            "What to change",
+            "Lesson"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-12",
+    "slug": "project-planners-weekly-project-checkpoint",
+    "title": "Project Planners: Weekly project checkpoint",
+    "summary": "A project workflow sheet for weekly project checkpoint, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "instructions": "Open with the project frame: purpose, deadline, and who receives the result of weekly project checkpoint. Break the work into deliverables small enough to own, name an owner for each, and mark dependencies before scheduling. Keep questions, assumptions, and decisions in their own logs, and review risks at every checkpoint rather than only at the end.",
+    "prompts": [
+      "What does done look like, in one sentence a stranger would understand?",
+      "Which deliverable carries the most risk if it slips?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project frame",
+          "columns": [
+            "Item",
+            "Detail"
+          ],
+          "rows": 4,
+          "labels": [
+            "Purpose",
+            "Audience",
+            "Deadline",
+            "Success looks like"
+          ]
+        },
+        {
+          "heading": "Weekly project checkpoint",
+          "columns": [
+            "Deliverable",
+            "Owner",
+            "Depends on",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Risks and fallbacks",
+          "columns": [
+            "Risk",
+            "Fallback",
+            "Trigger to act"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-13",
+    "slug": "project-planners-feedback-collection-organizer",
+    "title": "Project Planners: Feedback collection organizer",
+    "summary": "Plan feedback collection organizer on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "instructions": "For feedback collection organizer, write the outcome in one sentence, then list deliverables, owners, and the order they must happen in. Record assumptions next to a way to verify each one, and log decisions with the reason they were made. Close the sheet with the next checkpoint date and the single riskiest open item.",
+    "prompts": [
+      "Name an owner for every task, even when the owner is you.",
+      "What assumption would hurt most if it turned out false?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Feedback collection organizer",
+          "columns": [
+            "Milestone",
+            "By when",
+            "Depends on",
+            "Evidence done"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Decision log",
+          "columns": [
+            "Decision",
+            "Reason",
+            "Date"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Next checkpoint",
+          "columns": [
+            "Review item",
+            "Owner",
+            "Action"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-14",
+    "slug": "project-planners-revision-priority-worksheet",
+    "title": "Project Planners: Revision priority worksheet",
+    "summary": "A practical project organizer for revision priority worksheet — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "instructions": "Use this page to run revision priority worksheet: scope first, breakdown second, schedule third. Give every task an owner (even if the owner is you), note what each milestone depends on, and keep a running question log so unknowns get answered instead of rediscovered. Finish with handoff notes the next person could act on cold.",
+    "prompts": [
+      "Sequence the work by dependency, not by enthusiasm.",
+      "Which question needs an answer before real work can start?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Task and owner table",
+          "columns": [
+            "Task",
+            "Owner",
+            "Support needed",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Revision priority worksheet",
+          "columns": [
+            "Question or assumption",
+            "How to verify",
+            "Answer"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Handoff notes",
+          "columns": [
+            "Where things stand",
+            "Watch out for",
+            "Files / links"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-15",
+    "slug": "project-planners-prototype-test-record",
+    "title": "Project Planners: Prototype test record",
+    "summary": "A project workflow sheet for prototype test record, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "instructions": "Open with the project frame: purpose, deadline, and who receives the result of prototype test record. Break the work into deliverables small enough to own, name an owner for each, and mark dependencies before scheduling. Keep questions, assumptions, and decisions in their own logs, and review risks at every checkpoint rather than only at the end.",
+    "prompts": [
+      "Write the fallback plan while things are going well.",
+      "Who needs to see progress, and how often?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Prototype test record",
+          "columns": [
+            "Stage",
+            "Work involved",
+            "Owner",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Materials and resources",
+          "columns": [
+            "Needed",
+            "Source",
+            "Have it?"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Retrospective prompts",
+          "columns": [
+            "What to repeat",
+            "What to change",
+            "Lesson"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-16",
+    "slug": "project-planners-volunteer-project-coordination",
+    "title": "Project Planners: Volunteer project coordination",
+    "summary": "Plan volunteer project coordination on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "instructions": "For volunteer project coordination, write the outcome in one sentence, then list deliverables, owners, and the order they must happen in. Record assumptions next to a way to verify each one, and log decisions with the reason they were made. Close the sheet with the next checkpoint date and the single riskiest open item.",
+    "prompts": [
+      "Record each decision with its reason, not just its outcome.",
+      "What is the smallest useful milestone you could reach this week?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project frame",
+          "columns": [
+            "Item",
+            "Detail"
+          ],
+          "rows": 4,
+          "labels": [
+            "Purpose",
+            "Audience",
+            "Deadline",
+            "Success looks like"
+          ]
+        },
+        {
+          "heading": "Volunteer project coordination",
+          "columns": [
+            "Deliverable",
+            "Owner",
+            "Depends on",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Risks and fallbacks",
+          "columns": [
+            "Risk",
+            "Fallback",
+            "Trigger to act"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-17",
+    "slug": "project-planners-school-project-work-breakdown",
+    "title": "Project Planners: School project work breakdown",
+    "summary": "A practical project organizer for school project work breakdown — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "instructions": "Use this page to run school project work breakdown: scope first, breakdown second, schedule third. Give every task an owner (even if the owner is you), note what each milestone depends on, and keep a running question log so unknowns get answered instead of rediscovered. Finish with handoff notes the next person could act on cold.",
+    "prompts": [
+      "Plan the handoff now: what would a newcomer need?",
+      "Which task is secretly two tasks wearing a trench coat?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "School project work breakdown",
+          "columns": [
+            "Milestone",
+            "By when",
+            "Depends on",
+            "Evidence done"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Decision log",
+          "columns": [
+            "Decision",
+            "Reason",
+            "Date"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Next checkpoint",
+          "columns": [
+            "Review item",
+            "Owner",
+            "Action"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-18",
+    "slug": "project-planners-creative-commission-personal-checklist",
+    "title": "Project Planners: Creative commission personal checklist",
+    "summary": "A project workflow sheet for creative commission personal checklist, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "instructions": "Open with the project frame: purpose, deadline, and who receives the result of creative commission personal checklist. Break the work into deliverables small enough to own, name an owner for each, and mark dependencies before scheduling. Keep questions, assumptions, and decisions in their own logs, and review risks at every checkpoint rather than only at the end.",
+    "prompts": [
+      "What does done look like, in one sentence a stranger would understand?",
+      "Which deliverable carries the most risk if it slips?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Task and owner table",
+          "columns": [
+            "Task",
+            "Owner",
+            "Support needed",
+            "Status"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Creative commission personal checklist",
+          "columns": [
+            "Question or assumption",
+            "How to verify",
+            "Answer"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Handoff notes",
+          "columns": [
+            "Where things stand",
+            "Watch out for",
+            "Files / links"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-19",
+    "slug": "project-planners-project-handoff-checklist",
+    "title": "Project Planners: Project handoff checklist",
+    "summary": "Plan project handoff checklist on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "instructions": "For project handoff checklist, write the outcome in one sentence, then list deliverables, owners, and the order they must happen in. Record assumptions next to a way to verify each one, and log decisions with the reason they were made. Close the sheet with the next checkpoint date and the single riskiest open item.",
+    "prompts": [
+      "Name an owner for every task, even when the owner is you.",
+      "What assumption would hurt most if it turned out false?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project handoff checklist",
+          "columns": [
+            "Stage",
+            "Work involved",
+            "Owner",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Materials and resources",
+          "columns": [
+            "Needed",
+            "Source",
+            "Have it?"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Retrospective prompts",
+          "columns": [
+            "What to repeat",
+            "What to change",
+            "Lesson"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O04",
+    "slotId": "O04-20",
+    "slug": "project-planners-project-retrospective-and-lessons",
+    "title": "Project Planners: Project retrospective and lessons",
+    "summary": "A practical project organizer for project retrospective and lessons — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "instructions": "Use this page to run project retrospective and lessons: scope first, breakdown second, schedule third. Give every task an owner (even if the owner is you), note what each milestone depends on, and keep a running question log so unknowns get answered instead of rediscovered. Finish with handoff notes the next person could act on cold.",
+    "prompts": [
+      "Sequence the work by dependency, not by enthusiasm.",
+      "Which question needs an answer before real work can start?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Project frame",
+          "columns": [
+            "Item",
+            "Detail"
+          ],
+          "rows": 4,
+          "labels": [
+            "Purpose",
+            "Audience",
+            "Deadline",
+            "Success looks like"
+          ]
+        },
+        {
+          "heading": "Project retrospective and lessons",
+          "columns": [
+            "Deliverable",
+            "Owner",
+            "Depends on",
+            "Done ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Risks and fallbacks",
+          "columns": [
+            "Risk",
+            "Fallback",
+            "Trigger to act"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-04",
+    "slug": "reading-logs-daily-reading-session-log",
+    "title": "Reading Logs & Book Trackers: Daily reading session log",
+    "summary": "Log daily reading session log with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "instructions": "For daily reading session log, keep one row per sitting rather than one row per book, so short sessions with a demanding text still count visibly. Note where you stopped and why, especially when you paused mid-chapter. Finish each entry with a rating or a single verdict phrase you will understand later.",
+    "prompts": [
+      "Track loans and returns in the same row as the reading.",
+      "Which genre keeps surprising you, in a good way?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily reading session log",
+          "columns": [
+            "Date",
+            "Title",
+            "Pages / chapter",
+            "Minutes",
+            "Stopping point"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Session reactions",
+          "columns": [
+            "Session",
+            "One-line verdict",
+            "Continue?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-05",
+    "slug": "reading-logs-weekly-reading-session-log",
+    "title": "Reading Logs & Book Trackers: Weekly reading session log",
+    "summary": "A book-tracker page for weekly reading session log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "instructions": "Use this tracker for weekly reading session log by logging sessions, loans, and returns in the same place. Capture stopping points precisely enough to resume without rereading, and keep a quote or two with page references. Periodically review which formats and times of day actually produced finished books.",
+    "prompts": [
+      "Rate the experience, not the book's reputation.",
+      "What interrupted you, and how could tomorrow avoid it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Books finished",
+          "columns": [
+            "Title",
+            "Finished",
+            "Rating (1–5)",
+            "One-line verdict"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Weekly reading session log",
+          "columns": [
+            "Title",
+            "Source",
+            "Why this one next",
+            "Started"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Quotes to keep",
+          "columns": [
+            "Quote (short)",
+            "Page",
+            "Why it stays"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-06",
+    "slug": "reading-logs-monthly-reading-intentions-log",
+    "title": "Reading Logs & Book Trackers: Monthly reading intentions log",
+    "summary": "A reading tracking sheet for monthly reading intentions log, with structured session records, honest stopping points, and a place for memorable lines.",
+    "instructions": "Record each reading session for monthly reading intentions log as it happens: date, title, pages or chapter, minutes spent, and the exact stopping point. Add one honest reaction line while the session is fresh, and note any quote worth keeping word for word. Review the log weekly to spot patterns in pace, format, and taste.",
+    "prompts": [
+      "End every session by marking the exact stopping point.",
+      "Which format held your attention longest today, and why?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Monthly reading intentions log",
+          "columns": [
+            "Borrowed",
+            "Title",
+            "Due back",
+            "Returned",
+            "Renewed"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Formats compared",
+          "columns": [
+            "Format",
+            "Pages/minutes",
+            "Comfort",
+            "Verdict"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Exploration notes",
+          "columns": [
+            "Genre / author",
+            "Tried",
+            "Worth more?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-07",
+    "slug": "reading-logs-books-finished-tracker",
+    "title": "Reading Logs & Book Trackers: Books finished tracker",
+    "summary": "Log books finished tracker with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "instructions": "For books finished tracker, keep one row per sitting rather than one row per book, so short sessions with a demanding text still count visibly. Note where you stopped and why, especially when you paused mid-chapter. Finish each entry with a rating or a single verdict phrase you will understand later.",
+    "prompts": [
+      "Write the verdict in one phrase future-you will understand.",
+      "Did you stop from tiredness, boredom, or a natural break?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily session log",
+          "columns": [
+            "Date",
+            "Session",
+            "Minutes",
+            "Stopped at",
+            "Mood"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Books finished tracker",
+          "columns": [
+            "Prompt",
+            "Notes"
+          ],
+          "rows": 3,
+          "labels": [
+            "What pulled me back?",
+            "Where did I drift?",
+            "Tomorrow I will…"
+          ]
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-08",
+    "slug": "reading-logs-books-to-read-next-list",
+    "title": "Reading Logs & Book Trackers: Books to read next list",
+    "summary": "A book-tracker page for books to read next list: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "instructions": "Use this tracker for books to read next list by logging sessions, loans, and returns in the same place. Capture stopping points precisely enough to resume without rereading, and keep a quote or two with page references. Periodically review which formats and times of day actually produced finished books.",
+    "prompts": [
+      "Record minutes honestly; short sessions still count.",
+      "Which line from today deserves to be copied word for word?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Books to read next list",
+          "columns": [
+            "Date",
+            "Title",
+            "Pages / chapter",
+            "Minutes",
+            "Stopping point"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Session reactions",
+          "columns": [
+            "Session",
+            "One-line verdict",
+            "Continue?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-09",
+    "slug": "reading-logs-library-borrowing-and-returns-log",
+    "title": "Reading Logs & Book Trackers: Library borrowing and returns log",
+    "summary": "A reading tracking sheet for library borrowing and returns log, with structured session records, honest stopping points, and a place for memorable lines.",
+    "instructions": "Record each reading session for library borrowing and returns log as it happens: date, title, pages or chapter, minutes spent, and the exact stopping point. Add one honest reaction line while the session is fresh, and note any quote worth keeping word for word. Review the log weekly to spot patterns in pace, format, and taste.",
+    "prompts": [
+      "Note who recommended each book and whether they were right.",
+      "What are you reading next, and when does it start?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Books finished",
+          "columns": [
+            "Title",
+            "Finished",
+            "Rating (1–5)",
+            "One-line verdict"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Library borrowing and returns log",
+          "columns": [
+            "Title",
+            "Source",
+            "Why this one next",
+            "Started"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Quotes to keep",
+          "columns": [
+            "Quote (short)",
+            "Page",
+            "Why it stays"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-10",
+    "slug": "reading-logs-shared-reading-session-log",
+    "title": "Reading Logs & Book Trackers: Shared reading session log",
+    "summary": "Log shared reading session log with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "instructions": "For shared reading session log, keep one row per sitting rather than one row per book, so short sessions with a demanding text still count visibly. Note where you stopped and why, especially when you paused mid-chapter. Finish each entry with a rating or a single verdict phrase you will understand later.",
+    "prompts": [
+      "Track loans and returns in the same row as the reading.",
+      "Which genre keeps surprising you, in a good way?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Shared reading session log",
+          "columns": [
+            "Borrowed",
+            "Title",
+            "Due back",
+            "Returned",
+            "Renewed"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Formats compared",
+          "columns": [
+            "Format",
+            "Pages/minutes",
+            "Comfort",
+            "Verdict"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Exploration notes",
+          "columns": [
+            "Genre / author",
+            "Tried",
+            "Worth more?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-11",
+    "slug": "reading-logs-read-aloud-family-log",
+    "title": "Reading Logs & Book Trackers: Read-aloud family log",
+    "summary": "A book-tracker page for read-aloud family log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "instructions": "Use this tracker for read-aloud family log by logging sessions, loans, and returns in the same place. Capture stopping points precisely enough to resume without rereading, and keep a quote or two with page references. Periodically review which formats and times of day actually produced finished books.",
+    "prompts": [
+      "Rate the experience, not the book's reputation.",
+      "What interrupted you, and how could tomorrow avoid it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily session log",
+          "columns": [
+            "Date",
+            "Session",
+            "Minutes",
+            "Stopped at",
+            "Mood"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Read-aloud family log",
+          "columns": [
+            "Prompt",
+            "Notes"
+          ],
+          "rows": 3,
+          "labels": [
+            "What pulled me back?",
+            "Where did I drift?",
+            "Tomorrow I will…"
+          ]
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-12",
+    "slug": "reading-logs-book-club-schedule-log",
+    "title": "Reading Logs & Book Trackers: Book-club schedule log",
+    "summary": "A reading tracking sheet for book-club schedule log, with structured session records, honest stopping points, and a place for memorable lines.",
+    "instructions": "Record each reading session for book-club schedule log as it happens: date, title, pages or chapter, minutes spent, and the exact stopping point. Add one honest reaction line while the session is fresh, and note any quote worth keeping word for word. Review the log weekly to spot patterns in pace, format, and taste.",
+    "prompts": [
+      "End every session by marking the exact stopping point.",
+      "Which format held your attention longest today, and why?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Book-club schedule log",
+          "columns": [
+            "Date",
+            "Title",
+            "Pages / chapter",
+            "Minutes",
+            "Stopping point"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Session reactions",
+          "columns": [
+            "Session",
+            "One-line verdict",
+            "Continue?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-13",
+    "slug": "reading-logs-audiobook-listening-log",
+    "title": "Reading Logs & Book Trackers: Audiobook listening log",
+    "summary": "Log audiobook listening log with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "instructions": "For audiobook listening log, keep one row per sitting rather than one row per book, so short sessions with a demanding text still count visibly. Note where you stopped and why, especially when you paused mid-chapter. Finish each entry with a rating or a single verdict phrase you will understand later.",
+    "prompts": [
+      "Write the verdict in one phrase future-you will understand.",
+      "Did you stop from tiredness, boredom, or a natural break?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Books finished",
+          "columns": [
+            "Title",
+            "Finished",
+            "Rating (1–5)",
+            "One-line verdict"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Audiobook listening log",
+          "columns": [
+            "Title",
+            "Source",
+            "Why this one next",
+            "Started"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Quotes to keep",
+          "columns": [
+            "Quote (short)",
+            "Page",
+            "Why it stays"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-14",
+    "slug": "reading-logs-reading-format-comparison-log",
+    "title": "Reading Logs & Book Trackers: Reading format comparison log",
+    "summary": "A book-tracker page for reading format comparison log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "instructions": "Use this tracker for reading format comparison log by logging sessions, loans, and returns in the same place. Capture stopping points precisely enough to resume without rereading, and keep a quote or two with page references. Periodically review which formats and times of day actually produced finished books.",
+    "prompts": [
+      "Record minutes honestly; short sessions still count.",
+      "Which line from today deserves to be copied word for word?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Reading format comparison log",
+          "columns": [
+            "Borrowed",
+            "Title",
+            "Due back",
+            "Returned",
+            "Renewed"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Formats compared",
+          "columns": [
+            "Format",
+            "Pages/minutes",
+            "Comfort",
+            "Verdict"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Exploration notes",
+          "columns": [
+            "Genre / author",
+            "Tried",
+            "Worth more?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-15",
+    "slug": "reading-logs-genre-exploration-tracker",
+    "title": "Reading Logs & Book Trackers: Genre exploration tracker",
+    "summary": "A reading tracking sheet for genre exploration tracker, with structured session records, honest stopping points, and a place for memorable lines.",
+    "instructions": "Record each reading session for genre exploration tracker as it happens: date, title, pages or chapter, minutes spent, and the exact stopping point. Add one honest reaction line while the session is fresh, and note any quote worth keeping word for word. Review the log weekly to spot patterns in pace, format, and taste.",
+    "prompts": [
+      "Note who recommended each book and whether they were right.",
+      "What are you reading next, and when does it start?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily session log",
+          "columns": [
+            "Date",
+            "Session",
+            "Minutes",
+            "Stopped at",
+            "Mood"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Genre exploration tracker",
+          "columns": [
+            "Prompt",
+            "Notes"
+          ],
+          "rows": 3,
+          "labels": [
+            "What pulled me back?",
+            "Where did I drift?",
+            "Tomorrow I will…"
+          ]
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-16",
+    "slug": "reading-logs-author-exploration-tracker",
+    "title": "Reading Logs & Book Trackers: Author exploration tracker",
+    "summary": "Log author exploration tracker with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "instructions": "For author exploration tracker, keep one row per sitting rather than one row per book, so short sessions with a demanding text still count visibly. Note where you stopped and why, especially when you paused mid-chapter. Finish each entry with a rating or a single verdict phrase you will understand later.",
+    "prompts": [
+      "Track loans and returns in the same row as the reading.",
+      "Which genre keeps surprising you, in a good way?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Author exploration tracker",
+          "columns": [
+            "Date",
+            "Title",
+            "Pages / chapter",
+            "Minutes",
+            "Stopping point"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Session reactions",
+          "columns": [
+            "Session",
+            "One-line verdict",
+            "Continue?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-17",
+    "slug": "reading-logs-reading-comfort-observation-log",
+    "title": "Reading Logs & Book Trackers: Reading comfort observation log",
+    "summary": "A book-tracker page for reading comfort observation log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "instructions": "Use this tracker for reading comfort observation log by logging sessions, loans, and returns in the same place. Capture stopping points precisely enough to resume without rereading, and keep a quote or two with page references. Periodically review which formats and times of day actually produced finished books.",
+    "prompts": [
+      "Rate the experience, not the book's reputation.",
+      "What interrupted you, and how could tomorrow avoid it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Books finished",
+          "columns": [
+            "Title",
+            "Finished",
+            "Rating (1–5)",
+            "One-line verdict"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Reading comfort observation log",
+          "columns": [
+            "Title",
+            "Source",
+            "Why this one next",
+            "Started"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Quotes to keep",
+          "columns": [
+            "Quote (short)",
+            "Page",
+            "Why it stays"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-18",
+    "slug": "reading-logs-reading-interruption-reflection",
+    "title": "Reading Logs & Book Trackers: Reading interruption reflection",
+    "summary": "A reading tracking sheet for reading interruption reflection, with structured session records, honest stopping points, and a place for memorable lines.",
+    "instructions": "Record each reading session for reading interruption reflection as it happens: date, title, pages or chapter, minutes spent, and the exact stopping point. Add one honest reaction line while the session is fresh, and note any quote worth keeping word for word. Review the log weekly to spot patterns in pace, format, and taste.",
+    "prompts": [
+      "End every session by marking the exact stopping point.",
+      "Which format held your attention longest today, and why?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Reading interruption reflection",
+          "columns": [
+            "Borrowed",
+            "Title",
+            "Due back",
+            "Returned",
+            "Renewed"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Formats compared",
+          "columns": [
+            "Format",
+            "Pages/minutes",
+            "Comfort",
+            "Verdict"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Exploration notes",
+          "columns": [
+            "Genre / author",
+            "Tried",
+            "Worth more?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-19",
+    "slug": "reading-logs-chapter-stopping-point-log",
+    "title": "Reading Logs & Book Trackers: Chapter stopping-point log",
+    "summary": "Log chapter stopping-point log with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "instructions": "For chapter stopping-point log, keep one row per sitting rather than one row per book, so short sessions with a demanding text still count visibly. Note where you stopped and why, especially when you paused mid-chapter. Finish each entry with a rating or a single verdict phrase you will understand later.",
+    "prompts": [
+      "Write the verdict in one phrase future-you will understand.",
+      "Did you stop from tiredness, boredom, or a natural break?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily session log",
+          "columns": [
+            "Date",
+            "Session",
+            "Minutes",
+            "Stopped at",
+            "Mood"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Chapter stopping-point log",
+          "columns": [
+            "Prompt",
+            "Notes"
+          ],
+          "rows": 3,
+          "labels": [
+            "What pulled me back?",
+            "Where did I drift?",
+            "Tomorrow I will…"
+          ]
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O05",
+    "slotId": "O05-20",
+    "slug": "reading-logs-reading-quote-reference-log",
+    "title": "Reading Logs & Book Trackers: Reading quote reference log",
+    "summary": "A book-tracker page for reading quote reference log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "instructions": "Use this tracker for reading quote reference log by logging sessions, loans, and returns in the same place. Capture stopping points precisely enough to resume without rereading, and keep a quote or two with page references. Periodically review which formats and times of day actually produced finished books.",
+    "prompts": [
+      "Record minutes honestly; short sessions still count.",
+      "Which line from today deserves to be copied word for word?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Reading quote reference log",
+          "columns": [
+            "Date",
+            "Title",
+            "Pages / chapter",
+            "Minutes",
+            "Stopping point"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Session reactions",
+          "columns": [
+            "Session",
+            "One-line verdict",
+            "Continue?"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  }
+]

@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 863 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 1006 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -24,7 +24,7 @@ Generated from `production-plan.json` with `node scripts/validate-printables-pla
 
 ### P01 — Sudoku
 
-Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solvers, families, libraries. Production priority: first; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/sudoku/` (implemented). Audiences: puzzle-solvers, families, libraries. Production priority: first; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** Provide independently solved Sudoku with explicit region dimensions, real difficulty review, and a separate completed grid.
 
@@ -230,7 +230,7 @@ Proposed hub: `/printables/topics/sudoku/` (not routed). Audiences: puzzle-solve
 
 ### P02 — Nonograms
 
-Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-solvers, families, libraries. Production priority: first; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/nonograms/` (implemented). Audiences: puzzle-solvers, families, libraries. Production priority: first; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** Create original monochrome picture-logic grids; derive all run clues from the verified bitmap and test uniqueness without relying on the picture.
 
@@ -436,7 +436,7 @@ Proposed hub: `/printables/topics/nonograms/` (not routed). Audiences: puzzle-so
 
 ### P03 — Mazes
 
-Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puzzle-solvers, libraries. Production priority: first; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/mazes/` (implemented). Audiences: families, puzzle-solvers, libraries. Production priority: first; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** Supply a legible start, finish, walls, and verified route; record whether the maze promises one route or merely a valid route.
 
@@ -742,7 +742,7 @@ Proposed hub: `/printables/topics/mazes/` (not routed). Audiences: families, puz
 
 ### P04 — Logic Grid Puzzles
 
-Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-solvers, adult-learners, libraries. Production priority: second; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/logic-grids/` (implemented). Audiences: puzzle-solvers, adult-learners, libraries. Production priority: second; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** Author original self-contained clues with a finite candidate model; enumerate solutions and verify exactly one assignment.
 
@@ -948,7 +948,7 @@ Proposed hub: `/printables/topics/logic-grids/` (not routed). Audiences: puzzle-
 
 ### P05 — Kakuro
 
-Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/kakuro/` (implemented). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** Implement cross-sum digits 1–9 with no repeat within a run; verify sums, crossings, and a single complete solution.
 
@@ -1154,7 +1154,7 @@ Proposed hub: `/printables/topics/kakuro/` (not routed). Audiences: puzzle-solve
 
 ### P06 — Futoshiki
 
-Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/futoshiki/` (implemented). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** Use a Latin square and explicitly drawn inequality constraints; test all rows, columns, comparisons, and uniqueness.
 
@@ -1360,7 +1360,7 @@ Proposed hub: `/printables/topics/futoshiki/` (not routed). Audiences: puzzle-so
 
 ### P07 — Binary Logic Puzzles
 
-Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/binary-puzzles/` (implemented). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** State the exact rules: equal counts in each line, no three identical adjacent symbols, and distinct completed rows and columns; verify uniqueness.
 
@@ -1566,7 +1566,7 @@ Proposed hub: `/printables/topics/binary-puzzles/` (not routed). Audiences: puzz
 
 ### P08 — Bridges Puzzles
 
-Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/bridges-puzzles/` (implemented). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** State single/double orthogonal bridges, no crossings, island degrees, and full connectivity; solve the exact network before release.
 
@@ -1772,7 +1772,7 @@ Proposed hub: `/printables/topics/bridges-puzzles/` (not routed). Audiences: puz
 
 ### P09 — Loop Puzzles
 
-Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/loop-puzzles/` (implemented). Audiences: puzzle-solvers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** Start with one explicitly documented edge-loop ruleset using numbered cell boundaries; require one non-branching closed loop and exactly one solution.
 
@@ -1978,7 +1978,7 @@ Proposed hub: `/printables/topics/loop-puzzles/` (not routed). Audiences: puzzle
 
 ### P10 — Number Path Puzzles
 
-Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle-solvers, families. Production priority: second; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/number-paths/` (implemented). Audiences: puzzle-solvers, families. Production priority: second; not a measured SEO rank. Evidence: R01 (family observation plus editorial inference).
 
 **Leaf contract:** Specify orthogonal movement, whether every cell must be visited, and any blocked cells; test the path model for a unique numbered completion.
 
@@ -2187,7 +2187,7 @@ Proposed hub: `/printables/topics/number-paths/` (not routed). Audiences: puzzle
 
 ### W01 — Word Searches
 
-Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: families, teachers, libraries. Production priority: first; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/word-searches/` (implemented). Audiences: families, teachers, libraries. Production priority: first; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
 
 **Leaf contract:** Supply an original word list and grid, a coordinate solution, declared directions, and checks for missing words and unintended inappropriate letter sequences.
 
@@ -2393,7 +2393,7 @@ Proposed hub: `/printables/topics/word-searches/` (not routed). Audiences: famil
 
 ### W02 — Crosswords
 
-Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-solvers, families, libraries. Production priority: second; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/crosswords/` (implemented). Audiences: puzzle-solvers, families, libraries. Production priority: second; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
 
 **Leaf contract:** Create original clues and a fully checked connected grid; verify numbering, crossings, spelling, and all intended answer entries.
 
@@ -2599,7 +2599,7 @@ Proposed hub: `/printables/topics/crosswords/` (not routed). Audiences: puzzle-s
 
 ### W03 — Word Ladders
 
-Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle-solvers, families, adult-learners. Production priority: second; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/word-ladders/` (implemented). Audiences: puzzle-solvers, families, adult-learners. Production priority: second; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
 
 **Leaf contract:** Declare change-one-letter rules, fixed word length, and an allowlisted English lexicon; validate every step and disclose when several solutions are possible.
 
@@ -2805,7 +2805,7 @@ Proposed hub: `/printables/topics/word-ladders/` (not routed). Audiences: puzzle
 
 ### W04 — Anagrams & Word Scrambles
 
-Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-solvers, families. Production priority: second; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/anagrams/` (implemented). Audiences: puzzle-solvers, families. Production priority: second; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
 
 **Leaf contract:** Use original clue sets and exact letter inventories; distinguish intended answers from other valid anagrams and avoid claiming uniqueness without a constrained answer model.
 
@@ -3011,7 +3011,7 @@ Proposed hub: `/printables/topics/anagrams/` (not routed). Audiences: puzzle-sol
 
 ### W05 — Cryptograms & Ciphers
 
-Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-solvers, families, libraries. Production priority: first; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/cryptograms/` (implemented). Audiences: puzzle-solvers, families, libraries. Production priority: first; not a measured SEO rank. Evidence: R02 (family observation plus editorial inference).
 
 **Leaf contract:** Author new messages, state the encoding method, preserve spaces where promised, and round-trip each encoded message against its plaintext answer.
 
@@ -3217,7 +3217,7 @@ Proposed hub: `/printables/topics/cryptograms/` (not routed). Audiences: puzzle-
 
 ### W06 — Vocabulary Builders
 
-Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences: adult-learners, families, teachers. Production priority: second; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/vocabulary-builders/` (implemented). Audiences: adult-learners, families, teachers. Production priority: second; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
 
 **Leaf contract:** Focus on meaning, usage, and relationships rather than school phonics drills; provide sample responses and state when multiple answers are valid.
 
@@ -3423,7 +3423,7 @@ Proposed hub: `/printables/topics/vocabulary-builders/` (not routed). Audiences:
 
 ### W07 — Creative Writing Prompts
 
-Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: families, adult-learners, teachers. Production priority: second; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/creative-writing/` (implemented). Audiences: families, adult-learners, teachers. Production priority: second; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
 
 **Leaf contract:** Provide concrete original writing constraints, generous space, and a short revision checklist; do not present sample writing as the only correct answer.
 
@@ -3629,7 +3629,7 @@ Proposed hub: `/printables/topics/creative-writing/` (not routed). Audiences: fa
 
 ### W08 — Poetry Writing & Noticing
 
-Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, adult-learners, teachers. Production priority: later; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/poetry/` (implemented). Audiences: families, adult-learners, teachers. Production priority: later; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
 
 **Leaf contract:** Use original prompts and public-domain or self-authored examples only; avoid reproducing protected poems and do not reduce all poetry to a single rigid form.
 
@@ -3835,7 +3835,7 @@ Proposed hub: `/printables/topics/poetry/` (not routed). Audiences: families, ad
 
 ### W09 — Language & Conversation Games
 
-Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: families, adult-learners, libraries. Production priority: later; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/language-games/` (implemented). Audiences: families, adult-learners, libraries. Production priority: later; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
 
 **Leaf contract:** Create cooperative and competitive language activities with explicit turn rules, optional passing, and no requirement to disclose personal information.
 
@@ -4041,7 +4041,7 @@ Proposed hub: `/printables/topics/language-games/` (not routed). Audiences: fami
 
 ### W10 — Reading Response Organizers
 
-Proposed hub: `/printables/topics/reading-response/` (not routed). Audiences: families, adult-learners, teachers. Production priority: first; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/reading-response/` (implemented). Audiences: families, adult-learners, teachers. Production priority: first; not a measured SEO rank. Evidence: R03 (family observation plus editorial inference).
 
 **Leaf contract:** Analyze a reader-chosen text with evidence and page references; do not embed copied passages or turn personal interpretations into a fixed answer key.
 
@@ -6313,7 +6313,7 @@ Proposed hub: `/printables/topics/classroom-organizers/` (implemented). Audience
 
 ### O01 — Daily Planners
 
-Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adult-learners, families, students. Production priority: first; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/daily-planners/` (implemented). Audiences: adult-learners, families, students. Production priority: first; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
 
 **Leaf contract:** Give a full-day workflow with usable writing space and a clear purpose; consolidate merely cosmetic variations into on-page options.
 
@@ -6519,7 +6519,7 @@ Proposed hub: `/printables/topics/daily-planners/` (not routed). Audiences: adul
 
 ### O02 — Weekly Planners
 
-Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: families, adult-learners, students. Production priority: first; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/weekly-planners/` (implemented). Audiences: families, adult-learners, students. Production priority: first; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
 
 **Leaf contract:** Organize commitments across a full week, show flexible week-start options within one page identity, and avoid duplicating daily or monthly planning tasks.
 
@@ -6545,7 +6545,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-03 — Weekly Planners: Study deadlines and work blocks
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-study-deadlines-and-work-blocks/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Study deadlines and work blocks
@@ -6555,7 +6555,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-04 — Weekly Planners: Project milestones week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-project-milestones-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Project milestones week
@@ -6565,7 +6565,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-05 — Weekly Planners: Errands grouped by location
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-errands-grouped-by-location/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Errands grouped by location
@@ -6575,7 +6575,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-06 — Weekly Planners: Household responsibilities week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-household-responsibilities-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Household responsibilities week
@@ -6585,7 +6585,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-07 — Weekly Planners: Meal ideas and grocery notes week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-meal-ideas-and-grocery-notes-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Meal ideas and grocery notes week
@@ -6595,7 +6595,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-08 — Weekly Planners: Practice sessions week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-practice-sessions-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Practice sessions week
@@ -6605,7 +6605,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-09 — Weekly Planners: Reading sessions week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-reading-sessions-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Reading sessions week
@@ -6615,7 +6615,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-10 — Weekly Planners: Creative work and review week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-creative-work-and-review-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Creative work and review week
@@ -6625,7 +6625,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-11 — Weekly Planners: Meeting preparation week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-meeting-preparation-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Meeting preparation week
@@ -6635,7 +6635,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-12 — Weekly Planners: Volunteer availability week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-volunteer-availability-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Volunteer availability week
@@ -6645,7 +6645,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-13 — Weekly Planners: Work and personal boundary week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-work-and-personal-boundary-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Work and personal boundary week
@@ -6655,7 +6655,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-14 — Weekly Planners: Flexible unscheduled week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-flexible-unscheduled-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Flexible unscheduled week
@@ -6665,7 +6665,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-15 — Weekly Planners: Two-person coordination week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-two-person-coordination-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Two-person coordination week
@@ -6675,7 +6675,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-16 — Weekly Planners: Weekend preparation week
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-weekend-preparation-week/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Weekend preparation week
@@ -6685,7 +6685,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-17 — Weekly Planners: Weekly time estimate review
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-weekly-time-estimate-review/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Weekly time estimate review
@@ -6695,7 +6695,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-18 — Weekly Planners: Weekly unfinished tasks reset
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-weekly-unfinished-tasks-reset/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Weekly unfinished tasks reset
@@ -6705,7 +6705,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-19 — Weekly Planners: One-goal weekly action plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-one-goal-weekly-action-plan/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** One-goal weekly action plan
@@ -6715,7 +6715,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 #### O02-20 — Weekly Planners: Weekly plan and reflection spread
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/weekly-planners-weekly-plan-and-reflection-spread/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Weekly plan and reflection spread
@@ -6725,7 +6725,7 @@ Proposed hub: `/printables/topics/weekly-planners/` (not routed). Audiences: fam
 
 ### O03 — Monthly Planners & Calendars
 
-Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: families, adult-learners, students. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/monthly-planners/` (implemented). Audiences: families, adult-learners, students. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
 
 **Leaf contract:** Use undated or tested date-aware calendars with valid weekday placement; keep month-start and paper-size variations within one canonical activity.
 
@@ -6751,7 +6751,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-03 — Monthly Planners & Calendars: Family dates overview
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-family-dates-overview/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Family dates overview
@@ -6761,7 +6761,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-04 — Monthly Planners & Calendars: School assignment month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-school-assignment-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** School assignment month
@@ -6771,7 +6771,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-05 — Monthly Planners & Calendars: Reading intentions month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-reading-intentions-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Reading intentions month
@@ -6781,7 +6781,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-06 — Monthly Planners & Calendars: Practice session month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-practice-session-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Practice session month
@@ -6791,7 +6791,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-07 — Monthly Planners & Calendars: Household maintenance reminders month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-household-maintenance-reminders-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Household maintenance reminders month
@@ -6801,7 +6801,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-08 — Monthly Planners & Calendars: Event preparation month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-event-preparation-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Event preparation month
@@ -6811,7 +6811,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-09 — Monthly Planners & Calendars: Creative production month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-creative-production-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Creative production month
@@ -6821,7 +6821,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-10 — Monthly Planners & Calendars: Volunteer commitments month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-volunteer-commitments-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Volunteer commitments month
@@ -6831,7 +6831,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-11 — Monthly Planners & Calendars: Travel preparation month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-travel-preparation-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Travel preparation month
@@ -6841,7 +6841,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-12 — Monthly Planners & Calendars: Library return dates month
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-library-return-dates-month/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Library return dates month
@@ -6851,7 +6851,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-13 — Monthly Planners & Calendars: Monthly review and reset
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-monthly-review-and-reset/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Monthly review and reset
@@ -6861,7 +6861,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-14 — Monthly Planners & Calendars: Monthly task distribution
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-monthly-task-distribution/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Monthly task distribution
@@ -6871,7 +6871,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-15 — Monthly Planners & Calendars: Four-week focus cycle
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-four-week-focus-cycle/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Four-week focus cycle
@@ -6881,7 +6881,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-16 — Monthly Planners & Calendars: Five-week focus cycle
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-five-week-focus-cycle/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Five-week focus cycle
@@ -6891,7 +6891,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-17 — Monthly Planners & Calendars: Quarter-to-month breakdown
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-quarter-to-month-breakdown/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Quarter-to-month breakdown
@@ -6901,7 +6901,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-18 — Monthly Planners & Calendars: Month-end carry-forward plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-month-end-carry-forward-plan/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Month-end carry-forward plan
@@ -6911,7 +6911,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-19 — Monthly Planners & Calendars: Recurring dates reference
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-recurring-dates-reference/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Recurring dates reference
@@ -6921,7 +6921,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 #### O03-20 — Monthly Planners & Calendars: Monthly workload balance overview
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/monthly-planners-monthly-workload-balance-overview/`.
 - **Audience:** families, adult-learners, students.
 - **Task:** Monthly workload balance overview
@@ -6931,7 +6931,7 @@ Proposed hub: `/printables/topics/monthly-planners/` (not routed). Audiences: fa
 
 ### O04 — Project Planners
 
-Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: adult-learners, students, makers. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/project-planners/` (implemented). Audiences: adult-learners, students, makers. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
 
 **Leaf contract:** Focus on bounded projects, explicit deliverables, dependencies, decisions, and review; do not imply a blank template guarantees project success.
 
@@ -6957,7 +6957,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-03 — Project Planners: Deliverable breakdown tree
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-deliverable-breakdown-tree/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Deliverable breakdown tree
@@ -6967,7 +6967,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-04 — Project Planners: Milestone and dependency map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-milestone-and-dependency-map/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Milestone and dependency map
@@ -6977,7 +6977,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-05 — Project Planners: Task owner responsibility table
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-task-owner-responsibility-table/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Task owner responsibility table
@@ -6987,7 +6987,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-06 — Project Planners: Materials and resources checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-materials-and-resources-checklist/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Materials and resources checklist
@@ -6997,7 +6997,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-07 — Project Planners: Project question log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-project-question-log/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Project question log
@@ -7007,7 +7007,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-08 — Project Planners: Assumptions to verify log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-assumptions-to-verify-log/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Assumptions to verify log
@@ -7017,7 +7017,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-09 — Project Planners: Decision and rationale record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-decision-and-rationale-record/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Decision and rationale record
@@ -7027,7 +7027,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-10 — Project Planners: Risk and fallback planning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-risk-and-fallback-planning/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Risk and fallback planning
@@ -7037,7 +7037,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-11 — Project Planners: Simple project timeline
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-simple-project-timeline/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Simple project timeline
@@ -7047,7 +7047,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-12 — Project Planners: Weekly project checkpoint
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-weekly-project-checkpoint/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Weekly project checkpoint
@@ -7057,7 +7057,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-13 — Project Planners: Feedback collection organizer
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-feedback-collection-organizer/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Feedback collection organizer
@@ -7067,7 +7067,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-14 — Project Planners: Revision priority worksheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-revision-priority-worksheet/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Revision priority worksheet
@@ -7077,7 +7077,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-15 — Project Planners: Prototype test record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-prototype-test-record/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Prototype test record
@@ -7087,7 +7087,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-16 — Project Planners: Volunteer project coordination
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-volunteer-project-coordination/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Volunteer project coordination
@@ -7097,7 +7097,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-17 — Project Planners: School project work breakdown
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-school-project-work-breakdown/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** School project work breakdown
@@ -7107,7 +7107,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-18 — Project Planners: Creative commission personal checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-creative-commission-personal-checklist/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Creative commission personal checklist
@@ -7117,7 +7117,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-19 — Project Planners: Project handoff checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-project-handoff-checklist/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Project handoff checklist
@@ -7127,7 +7127,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 #### O04-20 — Project Planners: Project retrospective and lessons
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/project-planners-project-retrospective-and-lessons/`.
 - **Audience:** adult-learners, students, makers.
 - **Task:** Project retrospective and lessons
@@ -7137,7 +7137,7 @@ Proposed hub: `/printables/topics/project-planners/` (not routed). Audiences: ad
 
 ### O05 — Reading Logs & Book Trackers
 
-Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: families, adult-learners, libraries. Production priority: first; not a measured SEO rank. Evidence: R03, R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/reading-logs/` (implemented). Audiences: families, adult-learners, libraries. Production priority: first; not a measured SEO rank. Evidence: R03, R08 (family observation plus editorial inference).
 
 **Leaf contract:** Track reader-chosen books, sessions, or library plans without compulsory parent signatures, competitive ranking, or collecting personal records on the site.
 
@@ -7173,7 +7173,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-04 — Reading Logs & Book Trackers: Daily reading session log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-daily-reading-session-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Daily reading session log
@@ -7183,7 +7183,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-05 — Reading Logs & Book Trackers: Weekly reading session log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-weekly-reading-session-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Weekly reading session log
@@ -7193,7 +7193,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-06 — Reading Logs & Book Trackers: Monthly reading intentions log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-monthly-reading-intentions-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Monthly reading intentions log
@@ -7203,7 +7203,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-07 — Reading Logs & Book Trackers: Books finished tracker
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-books-finished-tracker/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Books finished tracker
@@ -7213,7 +7213,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-08 — Reading Logs & Book Trackers: Books to read next list
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-books-to-read-next-list/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Books to read next list
@@ -7223,7 +7223,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-09 — Reading Logs & Book Trackers: Library borrowing and returns log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-library-borrowing-and-returns-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Library borrowing and returns log
@@ -7233,7 +7233,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-10 — Reading Logs & Book Trackers: Shared reading session log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-shared-reading-session-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Shared reading session log
@@ -7243,7 +7243,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-11 — Reading Logs & Book Trackers: Read-aloud family log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-read-aloud-family-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Read-aloud family log
@@ -7253,7 +7253,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-12 — Reading Logs & Book Trackers: Book-club schedule log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-book-club-schedule-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Book-club schedule log
@@ -7263,7 +7263,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-13 — Reading Logs & Book Trackers: Audiobook listening log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-audiobook-listening-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Audiobook listening log
@@ -7273,7 +7273,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-14 — Reading Logs & Book Trackers: Reading format comparison log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-reading-format-comparison-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Reading format comparison log
@@ -7283,7 +7283,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-15 — Reading Logs & Book Trackers: Genre exploration tracker
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-genre-exploration-tracker/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Genre exploration tracker
@@ -7293,7 +7293,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-16 — Reading Logs & Book Trackers: Author exploration tracker
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-author-exploration-tracker/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Author exploration tracker
@@ -7303,7 +7303,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-17 — Reading Logs & Book Trackers: Reading comfort observation log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-reading-comfort-observation-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Reading comfort observation log
@@ -7313,7 +7313,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-18 — Reading Logs & Book Trackers: Reading interruption reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-reading-interruption-reflection/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Reading interruption reflection
@@ -7323,7 +7323,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-19 — Reading Logs & Book Trackers: Chapter stopping-point log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-chapter-stopping-point-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Chapter stopping-point log
@@ -7333,7 +7333,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 #### O05-20 — Reading Logs & Book Trackers: Reading quote reference log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reading-logs-reading-quote-reference-log/`.
 - **Audience:** families, adult-learners, libraries.
 - **Task:** Reading quote reference log
@@ -7343,7 +7343,7 @@ Proposed hub: `/printables/topics/reading-logs/` (not routed). Audiences: famili
 
 ### O06 — Study & Assignment Planners
 
-Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: students, adult-learners, homeschoolers. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/study-planners/` (implemented). Audiences: students, adult-learners, homeschoolers. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
 
 **Leaf contract:** Help learners plan work and review without promising grades or prescribing a universal study schedule; name prerequisites and avoid medical or diagnostic framing.
 
@@ -7369,7 +7369,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-03 — Study & Assignment Planners: Revision topic inventory
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-revision-topic-inventory/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Revision topic inventory
@@ -7379,7 +7379,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-04 — Study & Assignment Planners: Retrieval practice session plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-retrieval-practice-session-plan/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Retrieval practice session plan
@@ -7389,7 +7389,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-05 — Study & Assignment Planners: Spaced review calendar template
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-spaced-review-calendar-template/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Spaced review calendar template
@@ -7399,7 +7399,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-06 — Study & Assignment Planners: Exam preparation checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-exam-preparation-checklist/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Exam preparation checklist
@@ -7409,7 +7409,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-07 — Study & Assignment Planners: Reading assignment work plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-reading-assignment-work-plan/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Reading assignment work plan
@@ -7419,7 +7419,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-08 — Study & Assignment Planners: Problem-set progress tracker
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-problem-set-progress-tracker/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Problem-set progress tracker
@@ -7429,7 +7429,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-09 — Study & Assignment Planners: Research source collection plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-research-source-collection-plan/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Research source collection plan
@@ -7439,7 +7439,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-10 — Study & Assignment Planners: Essay deadline work-back plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-essay-deadline-work-back-plan/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Essay deadline work-back plan
@@ -7449,7 +7449,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-11 — Study & Assignment Planners: Presentation rehearsal schedule
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-presentation-rehearsal-schedule/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Presentation rehearsal schedule
@@ -7459,7 +7459,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-12 — Study & Assignment Planners: Study group agenda
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-study-group-agenda/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Study group agenda
@@ -7469,7 +7469,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-13 — Study & Assignment Planners: Question to ask a teacher log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-question-to-ask-a-teacher-log/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Question to ask a teacher log
@@ -7479,7 +7479,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-14 — Study & Assignment Planners: Feedback-to-action worksheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-feedback-to-action-worksheet/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Feedback-to-action worksheet
@@ -7489,7 +7489,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-15 — Study & Assignment Planners: Practice test error review
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-practice-test-error-review/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Practice test error review
@@ -7499,7 +7499,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-16 — Study & Assignment Planners: Course requirement overview
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-course-requirement-overview/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Course requirement overview
@@ -7509,7 +7509,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-17 — Study & Assignment Planners: Weekly subject balance plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-weekly-subject-balance-plan/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Weekly subject balance plan
@@ -7519,7 +7519,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-18 — Study & Assignment Planners: Independent learning project plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-independent-learning-project-plan/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Independent learning project plan
@@ -7529,7 +7529,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-19 — Study & Assignment Planners: Study environment experiment log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-study-environment-experiment-log/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** Study environment experiment log
@@ -7539,7 +7539,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 #### O06-20 — Study & Assignment Planners: End-of-topic review checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/study-planners-end-of-topic-review-checklist/`.
 - **Audience:** students, adult-learners, homeschoolers.
 - **Task:** End-of-topic review checklist
@@ -7549,7 +7549,7 @@ Proposed hub: `/printables/topics/study-planners/` (not routed). Audiences: stud
 
 ### O07 — Practice & Skill Logs
 
-Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult-learners, students, families. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/practice-logs/` (implemented). Audiences: adult-learners, students, families. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
 
 **Leaf contract:** Record a chosen skill, specific practice task, feedback, and next adjustment; do not promise mastery from streaks or insist on daily completion.
 
@@ -7575,7 +7575,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-03 — Practice & Skill Logs: Typing accuracy practice log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-typing-accuracy-practice-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Typing accuracy practice log
@@ -7585,7 +7585,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-04 — Practice & Skill Logs: Language conversation practice log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-language-conversation-practice-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Language conversation practice log
@@ -7595,7 +7595,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-05 — Practice & Skill Logs: Handwriting comfort practice log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-handwriting-comfort-practice-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Handwriting comfort practice log
@@ -7605,7 +7605,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-06 — Practice & Skill Logs: Public speaking rehearsal log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-public-speaking-rehearsal-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Public speaking rehearsal log
@@ -7615,7 +7615,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-07 — Practice & Skill Logs: Chess position study log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-chess-position-study-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Chess position study log
@@ -7625,7 +7625,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-08 — Practice & Skill Logs: Puzzle solving method log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-puzzle-solving-method-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Puzzle solving method log
@@ -7635,7 +7635,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-09 — Practice & Skill Logs: Craft technique trial log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-craft-technique-trial-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Craft technique trial log
@@ -7645,7 +7645,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-10 — Practice & Skill Logs: Dance sequence personal notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-dance-sequence-personal-notes/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Dance sequence personal notes
@@ -7655,7 +7655,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-11 — Practice & Skill Logs: Theater line rehearsal log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-theater-line-rehearsal-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Theater line rehearsal log
@@ -7665,7 +7665,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-12 — Practice & Skill Logs: Gardening task learning log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-gardening-task-learning-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Gardening task learning log
@@ -7675,7 +7675,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-13 — Practice & Skill Logs: Photography setting experiment log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-photography-setting-experiment-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Photography setting experiment log
@@ -7685,7 +7685,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-14 — Practice & Skill Logs: Cooking technique reflection log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-cooking-technique-reflection-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Cooking technique reflection log
@@ -7695,7 +7695,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-15 — Practice & Skill Logs: Coding exercise reflection log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-coding-exercise-reflection-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Coding exercise reflection log
@@ -7705,7 +7705,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-16 — Practice & Skill Logs: Sewing seam practice log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-sewing-seam-practice-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Sewing seam practice log
@@ -7715,7 +7715,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-17 — Practice & Skill Logs: Calligraphy stroke practice log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-calligraphy-stroke-practice-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Calligraphy stroke practice log
@@ -7725,7 +7725,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-18 — Practice & Skill Logs: Memory strategy comparison log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-memory-strategy-comparison-log/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Memory strategy comparison log
@@ -7735,7 +7735,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-19 — Practice & Skill Logs: Weekly skill feedback review
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-weekly-skill-feedback-review/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Weekly skill feedback review
@@ -7745,7 +7745,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 #### O07-20 — Practice & Skill Logs: Practice goal reset worksheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/practice-logs-practice-goal-reset-worksheet/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Practice goal reset worksheet
@@ -7755,7 +7755,7 @@ Proposed hub: `/printables/topics/practice-logs/` (not routed). Audiences: adult
 
 ### O08 — Household Checklists
 
-Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences: families, adult-learners. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/household-checklists/` (implemented). Audiences: families, adult-learners. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
 
 **Leaf contract:** Provide editable practical lists without hazardous cleaning advice, product endorsements, financial advice, or mandatory collection of private household details.
 
@@ -7781,7 +7781,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-03 — Household Checklists: Weekly supply restock list
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-weekly-supply-restock-list/`.
 - **Audience:** families, adult-learners.
 - **Task:** Weekly supply restock list
@@ -7791,7 +7791,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-04 — Household Checklists: Pantry inventory blank list
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-pantry-inventory-blank-list/`.
 - **Audience:** families, adult-learners.
 - **Task:** Pantry inventory blank list
@@ -7801,7 +7801,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-05 — Household Checklists: Freezer inventory blank list
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-freezer-inventory-blank-list/`.
 - **Audience:** families, adult-learners.
 - **Task:** Freezer inventory blank list
@@ -7811,7 +7811,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-06 — Household Checklists: Grocery list by store area
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-grocery-list-by-store-area/`.
 - **Audience:** families, adult-learners.
 - **Task:** Grocery list by store area
@@ -7821,7 +7821,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-07 — Household Checklists: Meal preparation task list
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-meal-preparation-task-list/`.
 - **Audience:** families, adult-learners.
 - **Task:** Meal preparation task list
@@ -7831,7 +7831,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-08 — Household Checklists: Laundry workflow checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-laundry-workflow-checklist/`.
 - **Audience:** families, adult-learners.
 - **Task:** Laundry workflow checklist
@@ -7841,7 +7841,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-09 — Household Checklists: Guest room preparation checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-guest-room-preparation-checklist/`.
 - **Audience:** families, adult-learners.
 - **Task:** Guest room preparation checklist
@@ -7851,7 +7851,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-10 — Household Checklists: Moving box inventory
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-moving-box-inventory/`.
 - **Audience:** families, adult-learners.
 - **Task:** Moving box inventory
@@ -7861,7 +7861,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-11 — Household Checklists: Move-in room condition notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-move-in-room-condition-notes/`.
 - **Audience:** families, adult-learners.
 - **Task:** Move-in room condition notes
@@ -7871,7 +7871,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-12 — Household Checklists: Travel packing by activity
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-travel-packing-by-activity/`.
 - **Audience:** families, adult-learners.
 - **Task:** Travel packing by activity
@@ -7881,7 +7881,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-13 — Household Checklists: Weekend bag packing checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-weekend-bag-packing-checklist/`.
 - **Audience:** families, adult-learners.
 - **Task:** Weekend bag packing checklist
@@ -7891,7 +7891,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-14 — Household Checklists: School bag preparation checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-school-bag-preparation-checklist/`.
 - **Audience:** families, adult-learners.
 - **Task:** School bag preparation checklist
@@ -7901,7 +7901,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-15 — Household Checklists: Home workspace reset
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-home-workspace-reset/`.
 - **Audience:** families, adult-learners.
 - **Task:** Home workspace reset
@@ -7911,7 +7911,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-16 — Household Checklists: Donation sorting checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-donation-sorting-checklist/`.
 - **Audience:** families, adult-learners.
 - **Task:** Donation sorting checklist
@@ -7921,7 +7921,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-17 — Household Checklists: Borrowed item return log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-borrowed-item-return-log/`.
 - **Audience:** families, adult-learners.
 - **Task:** Borrowed item return log
@@ -7931,7 +7931,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-18 — Household Checklists: Seasonal storage inventory
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-seasonal-storage-inventory/`.
 - **Audience:** families, adult-learners.
 - **Task:** Seasonal storage inventory
@@ -7941,7 +7941,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-19 — Household Checklists: Houseplant care observation log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-houseplant-care-observation-log/`.
 - **Audience:** families, adult-learners.
 - **Task:** Houseplant care observation log
@@ -7951,7 +7951,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 #### O08-20 — Household Checklists: Household recurring task calendar
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/household-checklists-household-recurring-task-calendar/`.
 - **Audience:** families, adult-learners.
 - **Task:** Household recurring task calendar
@@ -7961,7 +7961,7 @@ Proposed hub: `/printables/topics/household-checklists/` (not routed). Audiences
 
 ### O09 — Event & Gathering Planners
 
-Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: families, libraries, group-hosts. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/event-planners/` (implemented). Audiences: families, libraries, group-hosts. Production priority: second; not a measured SEO rank. Evidence: R08 (family observation plus editorial inference).
 
 **Leaf contract:** Plan accessible practical gatherings with roles, materials, timing, and optional participation; avoid public contact lists and unnecessary guest personal information.
 
@@ -8167,7 +8167,7 @@ Proposed hub: `/printables/topics/event-planners/` (not routed). Audiences: fami
 
 ### O10 — Reflection Journals
 
-Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences: adult-learners, students, families. Production priority: later; not a measured SEO rank. Evidence: R03, R07 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/reflection-journals/` (implemented). Audiences: adult-learners, students, families. Production priority: later; not a measured SEO rank. Evidence: R03, R07 (family observation plus editorial inference).
 
 **Leaf contract:** Use optional non-clinical reflection prompts and space for next actions; do not market as therapy, diagnosis, treatment, or a substitute for professional support.
 
@@ -8193,7 +8193,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-03 — Reflection Journals: A decision and its reasons
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-decision-and-its-reasons/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A decision and its reasons
@@ -8203,7 +8203,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-04 — Reflection Journals: An unexpected result reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-an-unexpected-result-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** An unexpected result reflection
@@ -8213,7 +8213,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-05 — Reflection Journals: A helpful conversation reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-helpful-conversation-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A helpful conversation reflection
@@ -8223,7 +8223,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-06 — Reflection Journals: A completed project reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-completed-project-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A completed project reflection
@@ -8233,7 +8233,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-07 — Reflection Journals: A difficult task strategy review
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-difficult-task-strategy-review/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A difficult task strategy review
@@ -8243,7 +8243,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-08 — Reflection Journals: A new place observation journal
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-new-place-observation-journal/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A new place observation journal
@@ -8253,7 +8253,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-09 — Reflection Journals: A creative experiment reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-creative-experiment-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A creative experiment reflection
@@ -8263,7 +8263,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-10 — Reflection Journals: A reading experience reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-reading-experience-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A reading experience reflection
@@ -8273,7 +8273,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-11 — Reflection Journals: A collaboration reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-collaboration-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A collaboration reflection
@@ -8283,7 +8283,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-12 — Reflection Journals: A personal priority review
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-personal-priority-review/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A personal priority review
@@ -8293,7 +8293,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-13 — Reflection Journals: A question worth exploring
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-question-worth-exploring/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A question worth exploring
@@ -8303,7 +8303,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-14 — Reflection Journals: A change in perspective reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-change-in-perspective-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A change in perspective reflection
@@ -8313,7 +8313,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-15 — Reflection Journals: A small achievement record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-small-achievement-record/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A small achievement record
@@ -8323,7 +8323,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-16 — Reflection Journals: An unfinished task reflection
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-an-unfinished-task-reflection/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** An unfinished task reflection
@@ -8333,7 +8333,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-17 — Reflection Journals: Feedback received and next action
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-feedback-received-and-next-action/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** Feedback received and next action
@@ -8343,7 +8343,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-18 — Reflection Journals: A week of observations
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-week-of-observations/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A week of observations
@@ -8353,7 +8353,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-19 — Reflection Journals: A month of lessons
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-month-of-lessons/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A month of lessons
@@ -8363,7 +8363,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 #### O10-20 — Reflection Journals: A letter to a future self
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/reflection-journals-a-letter-to-a-future-self/`.
 - **Audience:** adult-learners, students, families.
 - **Task:** A letter to a future self
@@ -8376,7 +8376,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (not routed). Audiences:
 
 ### A01 — Graph & Coordinate Paper
 
-Proposed hub: `/printables/topics/graph-paper/` (not routed). Audiences: makers, students, teachers. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: makers, students, teachers. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Generate precise vector grids with dimensions, unit labels, and a scale-check mark; paper size and line weight are options, not separate indexable pages.
 
@@ -8582,7 +8582,7 @@ Proposed hub: `/printables/topics/graph-paper/` (not routed). Audiences: makers,
 
 ### A02 — Dot Grid Paper
 
-Proposed hub: `/printables/topics/dot-grid-paper/` (not routed). Audiences: makers, adult-learners, students. Production priority: second; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: makers, adult-learners, students. Production priority: second; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Give each sheet a different working structure, not just a different dot spacing; dots must remain visible in grayscale and scale consistently.
 
@@ -8788,7 +8788,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (not routed). Audiences: make
 
 ### A03 — Lined & Note Paper
 
-Proposed hub: `/printables/topics/lined-paper/` (not routed). Audiences: students, adult-learners, teachers. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: students, adult-learners, teachers. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Offer meaningfully different note-taking structures; line spacing and Letter/A4 belong in controls rather than separate near-duplicate SEO pages.
 
@@ -8994,7 +8994,7 @@ Proposed hub: `/printables/topics/lined-paper/` (not routed). Audiences: student
 
 ### A04 — Handwriting Practice Paper
 
-Proposed hub: `/printables/topics/handwriting-practice/` (not routed). Audiences: families, adult-learners, teachers. Production priority: second; not a measured SEO rank. Evidence: R09, R05 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audiences: families, adult-learners, teachers. Production priority: second; not a measured SEO rank. Evidence: R09, R05 (family observation plus editorial inference).
 
 **Leaf contract:** State the letter style and direction cues, use properly licensed glyph models, and avoid claims about dysgraphia treatment or universal handwriting development.
 
@@ -9200,7 +9200,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (not routed). Audiences
 
 ### A05 — Symmetry & Pattern Design
 
-Proposed hub: `/printables/topics/symmetry-pattern-design/` (not routed). Audiences: families, makers, teachers. Production priority: second; not a measured SEO rank. Evidence: R09, R04 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Audiences: families, makers, teachers. Production priority: second; not a measured SEO rank. Evidence: R09, R04 (family observation plus editorial inference).
 
 **Leaf contract:** Focus on constructing and checking line work, reflection, rotation, and repeating units, not on coloring pre-drawn pictures.
 
@@ -9406,7 +9406,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (not routed). Audien
 
 ### A06 — Drawing & Observation Prompts
 
-Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: families, makers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R03, R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/drawing-prompts/` (implemented). Audiences: families, makers, adult-learners. Production priority: later; not a measured SEO rank. Evidence: R03, R09 (family observation plus editorial inference).
 
 **Leaf contract:** Provide observation, construction, or composition tasks with concrete constraints and evaluation questions; no coloring sheets or copied character art.
 
@@ -9612,7 +9612,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (not routed). Audiences: fam
 
 ### A07 — Storyboard Templates
 
-Proposed hub: `/printables/topics/storyboard-templates/` (not routed). Audiences: makers, students, teachers. Production priority: second; not a measured SEO rank. Evidence: R03, R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audiences: makers, students, teachers. Production priority: second; not a measured SEO rank. Evidence: R03, R09 (family observation plus editorial inference).
 
 **Leaf contract:** Plan visual sequences through shots, actions, and transitions; distinguish this from dialogue-led comic panels and prose-only story prompts.
 
@@ -9818,7 +9818,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (not routed). Audiences
 
 ### A08 — Comic Strip Templates
 
-Proposed hub: `/printables/topics/comic-templates/` (not routed). Audiences: families, makers, students. Production priority: second; not a measured SEO rank. Evidence: R09, R03 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences: families, makers, students. Production priority: second; not a measured SEO rank. Evidence: R09, R03 (family observation plus editorial inference).
 
 **Leaf contract:** Provide panel structures with a narrative task, readable balloon space, and original prompts; cosmetic borders alone do not create a new activity.
 
@@ -10024,7 +10024,7 @@ Proposed hub: `/printables/topics/comic-templates/` (not routed). Audiences: fam
 
 ### A09 — Map Design & Spatial Planning
 
-Proposed hub: `/printables/topics/map-design/` (not routed). Audiences: makers, families, students. Production priority: second; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: makers, families, students. Production priority: second; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Create original maps with legends, routes, coordinates, and constraints; avoid copying proprietary maps and separate fictional maps from authoritative navigation.
 
@@ -10230,7 +10230,7 @@ Proposed hub: `/printables/topics/map-design/` (not routed). Audiences: makers, 
 
 ### A10 — Game Level Design
 
-Proposed hub: `/printables/topics/game-level-design/` (not routed). Audiences: makers, students, families. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/game-level-design/` (implemented). Audiences: makers, students, families. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Specify start, goal, obstacles, resources, and a testable route; this category designs spatial levels, while tabletop game design covers rules and components.
 
@@ -10439,7 +10439,7 @@ Proposed hub: `/printables/topics/game-level-design/` (not routed). Audiences: m
 
 ### T01 — Dots & Boxes
 
-Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: families, group-hosts, libraries. Production priority: first; not a measured SEO rank. Evidence: R09, R10 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/dots-and-boxes/` (implemented). Audiences: families, group-hosts, libraries. Production priority: first; not a measured SEO rank. Evidence: R09, R10 (family observation plus editorial inference).
 
 **Leaf contract:** Print a real playable board, state that completing a box grants another line, name players, and provide a clear scoring area; geometric changes must affect play.
 
@@ -10645,7 +10645,7 @@ Proposed hub: `/printables/topics/dots-and-boxes/` (not routed). Audiences: fami
 
 ### T02 — Tic-Tac-Toe & Alignment Games
 
-Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: families, group-hosts. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/tic-tac-toe/` (implemented). Audiences: families, group-hosts. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Print actual boards and explicit win/draw rules; distinguish open play from solved-position exercises and verify all exercise solutions.
 
@@ -10851,7 +10851,7 @@ Proposed hub: `/printables/topics/tic-tac-toe/` (not routed). Audiences: familie
 
 ### T03 — Fleet Grid Games
 
-Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: families, group-hosts. Production priority: second; not a measured SEO rank. Evidence: R01, R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/fleet-games/` (implemented). Audiences: families, group-hosts. Production priority: second; not a measured SEO rank. Evidence: R01, R09 (family observation plus editorial inference).
 
 **Leaf contract:** Provide private placement and public tracking grids, exact fleet sizes and adjacency rules, and enough space for coordinates; do not copy branded artwork.
 
@@ -11057,7 +11057,7 @@ Proposed hub: `/printables/topics/fleet-games/` (not routed). Audiences: familie
 
 ### T04 — Hangman & Letter Guessing Games
 
-Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: families, group-hosts, libraries. Production priority: second; not a measured SEO rank. Evidence: R02, R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/hangman-word-games/` (implemented). Audiences: families, group-hosts, libraries. Production priority: second; not a measured SEO rank. Evidence: R02, R09 (family observation plus editorial inference).
 
 **Leaf contract:** Offer neutral progress markers as an option, agreed word-selection rules, an alphabet tracker, and declared repeated-guess handling; keep games distinct from ciphers.
 
@@ -11263,7 +11263,7 @@ Proposed hub: `/printables/topics/hangman-word-games/` (not routed). Audiences: 
 
 ### T05 — Scorecards & Match Records
 
-Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-hosts, families, libraries. Production priority: first; not a measured SEO rank. Evidence: R09, R10 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/scorecards/` (implemented). Audiences: group-hosts, families, libraries. Production priority: first; not a measured SEO rank. Evidence: R09, R10 (family observation plus editorial inference).
 
 **Leaf contract:** Provide usable score columns, totals, and tie-break notes for the named scoring workflow; do not imply affiliation with commercial game brands.
 
@@ -11469,7 +11469,7 @@ Proposed hub: `/printables/topics/scorecards/` (not routed). Audiences: group-ho
 
 ### T06 — Tournament Brackets
 
-Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences: group-hosts, libraries, teachers. Production priority: first; not a measured SEO rank. Evidence: R10 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/tournament-brackets/` (implemented). Audiences: group-hosts, libraries, teachers. Production priority: first; not a measured SEO rank. Evidence: R10 (family observation plus editorial inference).
 
 **Leaf contract:** Generate structurally valid brackets with explicit seeding, byes, advancement, and champion slots; simulate all advancement paths and do not frame as gambling.
 
@@ -11675,7 +11675,7 @@ Proposed hub: `/printables/topics/tournament-brackets/` (not routed). Audiences:
 
 ### T07 — Round Robin Schedules
 
-Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audiences: group-hosts, libraries, teachers. Production priority: second; not a measured SEO rank. Evidence: R10 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/round-robin-schedules/` (implemented). Audiences: group-hosts, libraries, teachers. Production priority: second; not a measured SEO rank. Evidence: R10 (family observation plus editorial inference).
 
 **Leaf contract:** Validate each required pairing once, at most one match per participant per round, proper byes for odd counts, and a predeclared standings rule.
 
@@ -11881,7 +11881,7 @@ Proposed hub: `/printables/topics/round-robin-schedules/` (not routed). Audience
 
 ### T08 — Dice & Roll-and-Write Games
 
-Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families, group-hosts, libraries. Production priority: second; not a measured SEO rank. Evidence: R09, R10 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/dice-games/` (implemented). Audiences: families, group-hosts, libraries. Production priority: second; not a measured SEO rank. Evidence: R09, R10 (family observation plus editorial inference).
 
 **Leaf contract:** Author complete original rules, required ordinary dice, turn sequence, scoring, tie-breaks, and stopping conditions; playtest without stakes or gambling framing.
 
@@ -12087,7 +12087,7 @@ Proposed hub: `/printables/topics/dice-games/` (not routed). Audiences: families
 
 ### T09 — Cooperative Paper Games
 
-Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audiences: families, libraries, group-hosts. Production priority: later; not a measured SEO rank. Evidence: R03, R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/cooperative-paper-games/` (implemented). Audiences: families, libraries, group-hosts. Production priority: later; not a measured SEO rank. Evidence: R03, R09 (family observation plus editorial inference).
 
 **Leaf contract:** Write complete rules and a shared finish condition, permit passing, and test games without a timer; avoid collecting personal disclosures or using copied party-game cards.
 
@@ -12293,7 +12293,7 @@ Proposed hub: `/printables/topics/cooperative-paper-games/` (not routed). Audien
 
 ### T10 — Make Your Own Tabletop Games
 
-Proposed hub: `/printables/topics/game-design-templates/` (not routed). Audiences: makers, group-hosts, students. Production priority: later; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/game-design-templates/` (implemented). Audiences: makers, group-hosts, students. Production priority: later; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Design tabletop systems with components, turns, scoring, ending, examples, and observed playtest feedback; do not substitute an empty generic grid for actual rules.
 

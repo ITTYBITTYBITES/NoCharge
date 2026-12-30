@@ -53,6 +53,8 @@ export default defineConfig(({ mode }) => {
             if (/\/src\/content\/prompt5-logic-batch\.(ts|json)$/.test(id)) return 'catalog-prompt5';
             if (/\/src\/content\/tabletop-batch\.(ts|json)$/.test(id)) return 'catalog-tabletop';
             if (/\/src\/content\/words-language-batch\.(ts|json)$/.test(id)) return 'catalog-words';
+            if (/\/src\/content\/planning-logs-batch-a\.json$/.test(id)) return 'catalog-planning-logs-a';
+            if (/\/src\/content\/planning-logs-batch-b\.json$/.test(id)) return 'catalog-planning-logs-b';
             if (/\/src\/content\/catalogManifest-a\.json$/.test(id)) return 'content-manifest-a';
             if (/\/src\/content\/catalogManifest-b\.json$/.test(id)) return 'content-manifest-b';
             if (/\/src\/content\/(arcade-batch|arcade-batch-one|arcade-phase4c|arcade-spatial)\.ts$/.test(id)) return 'catalog-arcade';

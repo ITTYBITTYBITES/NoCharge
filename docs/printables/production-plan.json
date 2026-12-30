@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchDate": "2026-12-09",
-  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog-prompt5-pending-review-sweep-p08-p09-p10-implemented-prompt6-t05-t10-tabletop-implemented",
+  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog-prompt5-pending-review-sweep-p08-p09-p10-implemented-prompt6-t05-t10-tabletop-implemented-planning-logs-o02-o10-batch-implemented-plan-state-audit-cleanup",
   "targetLeafCategories": 60,
   "targetActivitiesPerLeaf": 20,
   "targetActivities": 1210,
@@ -160,7 +160,7 @@
       "keywordHypothesis": "free printable sudoku",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P01-01",
@@ -428,7 +428,7 @@
       "keywordHypothesis": "free printable nonograms",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P02-01",
@@ -696,7 +696,7 @@
       "keywordHypothesis": "free printable mazes",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P03-01",
@@ -1059,7 +1059,8 @@
           "status": "implemented"
         }
       ],
-      "targetActivities": 30
+      "targetActivities": 30,
+      "liveMinimum": 30
     },
     {
       "id": "P04",
@@ -1084,7 +1085,7 @@
       "keywordHypothesis": "free printable logic grid puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P04-01",
@@ -1326,7 +1327,8 @@
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "P05",
@@ -1350,7 +1352,7 @@
       "keywordHypothesis": "free printable kakuro",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P05-01",
@@ -1617,7 +1619,7 @@
       "keywordHypothesis": "free printable futoshiki",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P06-01",
@@ -1884,7 +1886,7 @@
       "keywordHypothesis": "free printable binary logic puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P07-01",
@@ -2151,7 +2153,7 @@
       "keywordHypothesis": "free printable bridges puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P08-01",
@@ -2393,7 +2395,8 @@
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "P09",
@@ -2417,7 +2420,7 @@
       "keywordHypothesis": "free printable loop puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P09-01",
@@ -2659,7 +2662,8 @@
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "P10",
@@ -2683,7 +2687,7 @@
       "keywordHypothesis": "free printable number path puzzles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "P10-01",
@@ -2925,7 +2929,8 @@
           "acceptance": "Create a machine-readable instance and independently enumerate solutions; require exactly one and confirm every printed clue and answer against it.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W01",
@@ -2950,7 +2955,7 @@
       "keywordHypothesis": "free printable word searches",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W01-01",
@@ -3218,7 +3223,7 @@
       "keywordHypothesis": "free printable crosswords",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W02-01",
@@ -3460,7 +3465,8 @@
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W03",
@@ -3485,7 +3491,7 @@
       "keywordHypothesis": "free printable word ladders",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W03-01",
@@ -3727,7 +3733,8 @@
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W04",
@@ -3751,7 +3758,7 @@
       "keywordHypothesis": "free printable anagrams & word scrambles",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W04-01",
@@ -3993,7 +4000,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W05",
@@ -4018,7 +4026,7 @@
       "keywordHypothesis": "free printable cryptograms & ciphers",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W05-01",
@@ -4260,7 +4268,8 @@
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W06",
@@ -4285,7 +4294,7 @@
       "keywordHypothesis": "free printable vocabulary builders",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W06-01",
@@ -4527,7 +4536,8 @@
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W07",
@@ -4552,7 +4562,7 @@
       "keywordHypothesis": "free printable creative writing prompts",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W07-01",
@@ -4794,7 +4804,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W08",
@@ -4819,7 +4830,7 @@
       "keywordHypothesis": "free printable poetry writing & noticing",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W08-01",
@@ -5087,7 +5098,7 @@
       "keywordHypothesis": "free printable language & conversation games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W09-01",
@@ -5329,7 +5340,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "W10",
@@ -5354,7 +5366,7 @@
       "keywordHypothesis": "free printable reading response organizers",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "W10-01",
@@ -5596,7 +5608,8 @@
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E01",
@@ -5863,7 +5876,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E02",
@@ -6130,7 +6144,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E03",
@@ -6397,7 +6412,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E04",
@@ -6664,7 +6680,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E05",
@@ -6931,7 +6948,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E06",
@@ -7198,7 +7216,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E07",
@@ -7466,7 +7485,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E08",
@@ -7733,7 +7753,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E09",
@@ -8000,7 +8021,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "E10",
@@ -8268,7 +8290,8 @@
           "acceptance": "Content, answer, SSR and browser/print checks documented in TEACHER-BATCH.md.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O01",
@@ -8293,7 +8316,7 @@
       "keywordHypothesis": "free printable daily planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O01-01",
@@ -8535,7 +8558,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O02",
@@ -8560,7 +8584,7 @@
       "keywordHypothesis": "free printable weekly planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O02-01",
@@ -8596,7 +8620,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-04",
@@ -8608,7 +8632,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-05",
@@ -8620,7 +8644,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-06",
@@ -8632,7 +8656,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-07",
@@ -8644,7 +8668,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-08",
@@ -8656,7 +8680,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-09",
@@ -8668,7 +8692,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-10",
@@ -8680,7 +8704,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-11",
@@ -8692,7 +8716,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-12",
@@ -8704,7 +8728,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-13",
@@ -8716,7 +8740,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-14",
@@ -8728,7 +8752,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-15",
@@ -8740,7 +8764,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-16",
@@ -8752,7 +8776,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-17",
@@ -8764,7 +8788,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-18",
@@ -8776,7 +8800,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-19",
@@ -8788,7 +8812,7 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O02-20",
@@ -8800,9 +8824,10 @@
           "format": "weekly workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O03",
@@ -8827,7 +8852,7 @@
       "keywordHypothesis": "free printable monthly planners & calendars",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O03-01",
@@ -8863,7 +8888,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-04",
@@ -8875,7 +8900,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-05",
@@ -8887,7 +8912,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-06",
@@ -8899,7 +8924,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-07",
@@ -8911,7 +8936,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-08",
@@ -8923,7 +8948,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-09",
@@ -8935,7 +8960,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-10",
@@ -8947,7 +8972,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-11",
@@ -8959,7 +8984,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-12",
@@ -8971,7 +8996,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-13",
@@ -8983,7 +9008,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-14",
@@ -8995,7 +9020,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-15",
@@ -9007,7 +9032,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-16",
@@ -9019,7 +9044,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-17",
@@ -9031,7 +9056,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-18",
@@ -9043,7 +9068,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-19",
@@ -9055,7 +9080,7 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O03-20",
@@ -9067,9 +9092,10 @@
           "format": "undated month template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O04",
@@ -9094,7 +9120,7 @@
       "keywordHypothesis": "free printable project planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O04-01",
@@ -9130,7 +9156,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-04",
@@ -9142,7 +9168,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-05",
@@ -9154,7 +9180,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-06",
@@ -9166,7 +9192,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-07",
@@ -9178,7 +9204,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-08",
@@ -9190,7 +9216,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-09",
@@ -9202,7 +9228,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-10",
@@ -9214,7 +9240,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-11",
@@ -9226,7 +9252,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-12",
@@ -9238,7 +9264,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-13",
@@ -9250,7 +9276,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-14",
@@ -9262,7 +9288,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-15",
@@ -9274,7 +9300,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-16",
@@ -9286,7 +9312,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-17",
@@ -9298,7 +9324,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-18",
@@ -9310,7 +9336,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-19",
@@ -9322,7 +9348,7 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O04-20",
@@ -9334,9 +9360,10 @@
           "format": "project workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O05",
@@ -9362,7 +9389,7 @@
       "keywordHypothesis": "free printable reading logs & book trackers",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O05-01",
@@ -9410,7 +9437,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-05",
@@ -9422,7 +9449,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-06",
@@ -9434,7 +9461,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-07",
@@ -9446,7 +9473,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-08",
@@ -9458,7 +9485,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-09",
@@ -9470,7 +9497,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-10",
@@ -9482,7 +9509,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-11",
@@ -9494,7 +9521,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-12",
@@ -9506,7 +9533,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-13",
@@ -9518,7 +9545,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-14",
@@ -9530,7 +9557,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-15",
@@ -9542,7 +9569,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-16",
@@ -9554,7 +9581,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-17",
@@ -9566,7 +9593,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-18",
@@ -9578,7 +9605,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-19",
@@ -9590,7 +9617,7 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O05-20",
@@ -9602,9 +9629,10 @@
           "format": "reading session record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O06",
@@ -9629,7 +9657,7 @@
       "keywordHypothesis": "free printable study & assignment planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O06-01",
@@ -9665,7 +9693,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-04",
@@ -9677,7 +9705,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-05",
@@ -9689,7 +9717,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-06",
@@ -9701,7 +9729,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-07",
@@ -9713,7 +9741,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-08",
@@ -9725,7 +9753,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-09",
@@ -9737,7 +9765,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-10",
@@ -9749,7 +9777,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-11",
@@ -9761,7 +9789,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-12",
@@ -9773,7 +9801,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-13",
@@ -9785,7 +9813,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-14",
@@ -9797,7 +9825,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-15",
@@ -9809,7 +9837,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-16",
@@ -9821,7 +9849,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-17",
@@ -9833,7 +9861,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-18",
@@ -9845,7 +9873,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-19",
@@ -9857,7 +9885,7 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O06-20",
@@ -9869,9 +9897,10 @@
           "format": "study workflow template",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O07",
@@ -9896,7 +9925,7 @@
       "keywordHypothesis": "free printable practice & skill logs",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O07-01",
@@ -9932,7 +9961,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-04",
@@ -9944,7 +9973,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-05",
@@ -9956,7 +9985,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-06",
@@ -9968,7 +9997,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-07",
@@ -9980,7 +10009,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-08",
@@ -9992,7 +10021,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-09",
@@ -10004,7 +10033,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-10",
@@ -10016,7 +10045,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-11",
@@ -10028,7 +10057,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-12",
@@ -10040,7 +10069,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-13",
@@ -10052,7 +10081,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-14",
@@ -10064,7 +10093,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-15",
@@ -10076,7 +10105,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-16",
@@ -10088,7 +10117,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-17",
@@ -10100,7 +10129,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-18",
@@ -10112,7 +10141,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-19",
@@ -10124,7 +10153,7 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O07-20",
@@ -10136,9 +10165,10 @@
           "format": "skill practice record",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O08",
@@ -10162,7 +10192,7 @@
       "keywordHypothesis": "free printable household checklists",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O08-01",
@@ -10198,7 +10228,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-04",
@@ -10210,7 +10240,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-05",
@@ -10222,7 +10252,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-06",
@@ -10234,7 +10264,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-07",
@@ -10246,7 +10276,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-08",
@@ -10258,7 +10288,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-09",
@@ -10270,7 +10300,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-10",
@@ -10282,7 +10312,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-11",
@@ -10294,7 +10324,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-12",
@@ -10306,7 +10336,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-13",
@@ -10318,7 +10348,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-14",
@@ -10330,7 +10360,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-15",
@@ -10342,7 +10372,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-16",
@@ -10354,7 +10384,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-17",
@@ -10366,7 +10396,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-18",
@@ -10378,7 +10408,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-19",
@@ -10390,7 +10420,7 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O08-20",
@@ -10402,9 +10432,10 @@
           "format": "task checklist",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O09",
@@ -10429,7 +10460,7 @@
       "keywordHypothesis": "free printable event & gathering planners",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O09-01",
@@ -10671,7 +10702,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "O10",
@@ -10697,7 +10729,7 @@
       "keywordHypothesis": "free printable reflection journals",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "O10-01",
@@ -10733,7 +10765,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-04",
@@ -10745,7 +10777,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-05",
@@ -10757,7 +10789,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-06",
@@ -10769,7 +10801,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-07",
@@ -10781,7 +10813,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-08",
@@ -10793,7 +10825,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-09",
@@ -10805,7 +10837,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-10",
@@ -10817,7 +10849,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-11",
@@ -10829,7 +10861,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-12",
@@ -10841,7 +10873,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-13",
@@ -10853,7 +10885,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-14",
@@ -10865,7 +10897,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-15",
@@ -10877,7 +10909,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-16",
@@ -10889,7 +10921,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-17",
@@ -10901,7 +10933,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-18",
@@ -10913,7 +10945,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-19",
@@ -10925,7 +10957,7 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "O10-20",
@@ -10937,9 +10969,10 @@
           "format": "optional reflection prompts",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "A01",
@@ -10964,7 +10997,7 @@
       "keywordHypothesis": "free printable graph & coordinate paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "partial-routed",
       "activities": [
         {
           "id": "A01-01",
@@ -11206,7 +11239,8 @@
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
           "status": "brief-only-not-built"
         }
-      ]
+      ],
+      "liveMinimum": 2
     },
     {
       "id": "A02",
@@ -11231,7 +11265,7 @@
       "keywordHypothesis": "free printable dot grid paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "partial-routed",
       "activities": [
         {
           "id": "A02-01",
@@ -11473,7 +11507,8 @@
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
           "status": "brief-only-not-built"
         }
-      ]
+      ],
+      "liveMinimum": 2
     },
     {
       "id": "A03",
@@ -11498,7 +11533,7 @@
       "keywordHypothesis": "free printable lined & note paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "partial-routed",
       "activities": [
         {
           "id": "A03-01",
@@ -11740,7 +11775,8 @@
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
           "status": "brief-only-not-built"
         }
-      ]
+      ],
+      "liveMinimum": 2
     },
     {
       "id": "A04",
@@ -11766,7 +11802,7 @@
       "keywordHypothesis": "free printable handwriting practice paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "partial-routed",
       "activities": [
         {
           "id": "A04-01",
@@ -12008,7 +12044,8 @@
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
           "status": "brief-only-not-built"
         }
-      ]
+      ],
+      "liveMinimum": 2
     },
     {
       "id": "A05",
@@ -12034,7 +12071,7 @@
       "keywordHypothesis": "free printable symmetry & pattern design",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-routed",
       "activities": [
         {
           "id": "A05-01",
@@ -12276,7 +12313,8 @@
           "acceptance": "Retained at its canonical URL; reviewed against the level design brief; no answer-key toggle because the sheet has no fixed answers.",
           "status": "existing-live-reviewed"
         }
-      ]
+      ],
+      "liveMinimum": 3
     },
     {
       "id": "A06",
@@ -12302,7 +12340,7 @@
       "keywordHypothesis": "free printable drawing & observation prompts",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A06-01",
@@ -12571,7 +12609,7 @@
       "keywordHypothesis": "free printable storyboard templates",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "partial-routed",
       "activities": [
         {
           "id": "A07-01",
@@ -12813,7 +12851,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "brief-only-not-built"
         }
-      ]
+      ],
+      "liveMinimum": 2
     },
     {
       "id": "A08",
@@ -12839,7 +12878,7 @@
       "keywordHypothesis": "free printable comic strip templates",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "partial-routed",
       "activities": [
         {
           "id": "A08-01",
@@ -13081,7 +13120,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "brief-only-not-built"
         }
-      ]
+      ],
+      "liveMinimum": 2
     },
     {
       "id": "A09",
@@ -13106,7 +13146,7 @@
       "keywordHypothesis": "free printable map design & spatial planning",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "planned-not-routed",
+      "publicationState": "partial-routed",
       "activities": [
         {
           "id": "A09-01",
@@ -13348,7 +13388,8 @@
           "acceptance": "Retained at its canonical URL; reviewed against the level design brief; no answer-key toggle because the sheet has no fixed answers.",
           "status": "existing-live-reviewed"
         }
-      ]
+      ],
+      "liveMinimum": 3
     },
     {
       "id": "A10",
@@ -13373,7 +13414,7 @@
       "keywordHypothesis": "free printable game level design",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A10-01",
@@ -13615,7 +13656,8 @@
           "acceptance": "Print-ready on US Letter and A4 with a clear checklist, labelled grids or tables, and enough pencil space; no answer-key toggle because the sheet has no fixed answers.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T01",
@@ -13641,7 +13683,7 @@
       "keywordHypothesis": "free printable dots & boxes",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T01-01",
@@ -13908,7 +13950,7 @@
       "keywordHypothesis": "free printable tic-tac-toe & alignment games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T02-01",
@@ -14176,7 +14218,7 @@
       "keywordHypothesis": "free printable fleet grid games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T03-01",
@@ -14445,7 +14487,7 @@
       "keywordHypothesis": "free printable hangman & letter guessing games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T04-01",
@@ -14714,7 +14756,7 @@
       "keywordHypothesis": "free printable scorecards & match records",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T05-01",
@@ -14956,7 +14998,8 @@
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T06",
@@ -14981,7 +15024,7 @@
       "keywordHypothesis": "free printable tournament brackets",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T06-01",
@@ -15223,7 +15266,8 @@
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T07",
@@ -15248,7 +15292,7 @@
       "keywordHypothesis": "free printable round robin schedules",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T07-01",
@@ -15490,7 +15534,8 @@
           "acceptance": "Compute and review every intended answer, constraint and solution coordinate; disclose acceptable alternatives rather than promising unsupported uniqueness.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T08",
@@ -15516,7 +15561,7 @@
       "keywordHypothesis": "free printable dice & roll-and-write games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T08-01",
@@ -15758,7 +15803,8 @@
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T09",
@@ -15784,7 +15830,7 @@
       "keywordHypothesis": "free printable cooperative paper games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T09-01",
@@ -16026,7 +16072,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     },
     {
       "id": "T10",
@@ -16051,7 +16098,7 @@
       "keywordHypothesis": "free printable make your own tabletop games",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-not-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "T10-01",
@@ -16293,7 +16340,8 @@
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
           "status": "implemented"
         }
-      ]
+      ],
+      "liveMinimum": 20
     }
   ],
   "existingContentMap": [
@@ -16928,6 +16976,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 863,
-  "remainingNewActivities": 285
+  "implementedNewActivities": 1006,
+  "remainingNewActivities": 142
 }

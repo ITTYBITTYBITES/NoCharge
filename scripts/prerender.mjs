@@ -41,7 +41,7 @@ const vite = await createServer({
 });
 
 /** Registry-derived inventory bullets for public/llms-full.txt. Replaces the hand-typed counts. */
-function registryInventoryLines({ entries, categories, topics, kits, prerenderedRoutes, sitemapUrls, articles, setup }) {
+function registryInventoryLines({ entries, categories, topics, kits, prerenderedRoutes, sitemapUrls, articles, setup, studioBullet }) {
   const count = (kind) => entries.filter((entry) => entry.kind === kind).length;
   const total = entries.length;
   const kitSheets = kits.reduce((sum, kit) => sum + kit.sheets.length, 0);
@@ -51,6 +51,7 @@ function registryInventoryLines({ entries, categories, topics, kits, prerendered
     `- Each of the **${count('arcade')} Arcade games** has a decorative inline SVG card preview; all **${count('tool')} Tools** have an approved registry-backed icon.`,
     `- **${prerenderedRoutes} prerender route records** are in the base route inventory.`,
     `- The sitemap lists **${sitemapUrls} canonical URLs**, including localized URLs for the seven non-English locales.`,
+    `- ${studioBullet}`,
     `- Articles (${articles} details) and Quiet Setup (${setup} details) are separate editorial catalogs and are not included in the ${total} registry-detail total.`,
   ].join('\n');
 }
@@ -239,6 +240,12 @@ try {
   // Generate the public LLM directory from the same published registry as the pages.
   const kitModule = await vite.ssrLoadModule('/src/content/printableKits.ts');
   const printableKits = kitModule.getPrintableKits();
+  // Color Studio hub line, derived from the studio index so the GEO files stay
+  // truthful as sheets are promoted: the hub is indexable now; artwork routes
+  // join the sitemap only at the indexable-sheet threshold.
+  const studioModule = await vite.ssrLoadModule('/src/studio/data/studioHubIndex.ts');
+  const studioDescription = 'Free browser stained-glass coloring studio: fill printable line-art sheets on screen with classic, crayon, and colored-pencil style palettes, then save, share, or print the finished art.';
+  const studioBullet = `Color Studio (${ORIGIN}/studio/) is the indexable hub for browser stained-glass coloring sheets; individual artwork routes are ${studioModule.STUDIO_HUB_INDEXABLE ? 'indexable' : `excluded from the sitemap below the ${studioModule.STUDIO_HUB_MIN_INDEXABLE_SHEETS}-sheet threshold`} (currently ${studioModule.STUDIO_WEBREADY_COUNT} web-ready sheets).`;
   const [{ getPrintableCategories }, { getPublishedPrintableTopics, getPrintableTopicPath }] = await Promise.all([
     vite.ssrLoadModule('/src/content/printableDiscovery.ts'),
     vite.ssrLoadModule('/src/content/printableTopics.ts'),
@@ -265,6 +272,7 @@ try {
       const guide = kit.guide ? ` Companion guide: ${new URL(registry.getContentPath(kit.guide), ORIGIN).href}.` : '';
       return `- [${cleanLine(kit.title)} kit](${href}): ${kit.sheets.length} printable ${kit.sheets.length === 1 ? 'sheet' : 'sheets'}.${guide}`;
     }).join('\n')}`,
+    `## Color Studio\n\n- [Color Studio](https://nocharge.net/studio/): ${studioDescription}`,
     '## More\n\n- [Full reference](https://nocharge.net/llms-full.txt): Extended product and platform details.\n- [Printables](https://nocharge.net/printables/): Browse printable activities.\n- [Privacy](https://nocharge.net/privacy/): Local storage, advertising and analytics information.',
   ].join('\n\n') + '\n';
   await writeFile(path.join(dist, 'llms.txt'), llms, 'utf8');
@@ -307,6 +315,7 @@ try {
     sitemapUrls: allSitemapPaths.length,
     articles: articleCount,
     setup: setupCount,
+    studioBullet,
   });
   if (!llmsFullBase.includes('{{REGISTRY_INVENTORY}}')) throw new Error('public/llms-full.txt must contain the {{REGISTRY_INVENTORY}} token');
   await writeFile(path.join(dist, 'llms-full.txt'), `${llmsFullBase.replace('{{REGISTRY_INVENTORY}}', inventory).trimEnd()}\n\n## Published Printables by Category\n\n${printableDirectory}\n`, 'utf8');
