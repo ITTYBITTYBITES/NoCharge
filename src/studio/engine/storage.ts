@@ -354,6 +354,88 @@ export function readBackupPointer(): StudioBackupPointer | null {
   }
 }
 
+// ------------------------------------------------------- autosave draft
+//
+// The working draft autosaves to `localStorage` on every edit (debounced
+// by the workspace, flushed on pagehide/visibility-hidden) so a mobile
+// browser killing the tab cannot lose unsaved fills. It is separate from
+// the manual Save record above: Save still writes the IndexedDB autosave
+// + backup pointer, and Clear flows through the same edit path, so the
+// draft always mirrors the sheet on screen. On load the workspace
+// restores in this order: explicit share link, then this draft, then
+// the IndexedDB autosave.
+
+export const STUDIO_DRAFT_KEY_PREFIX = 'nc-studio:draft:v1:';
+
+export function studioDraftKey(slug: string): string {
+  return `${STUDIO_DRAFT_KEY_PREFIX}${slug}`;
+}
+
+export interface StudioDraft {
+  readonly slug: string;
+  readonly rev: number;
+  readonly updatedAt: number;
+  /** [regionId, colorIndex][] — filled regions only. */
+  readonly fills: readonly (readonly [number, number])[];
+  /** [colorIndex, 0xRRGGBB][] palette overrides. */
+  readonly overrides: readonly (readonly [number, number])[];
+}
+
+export function serializeStudioDraft(draft: StudioDraft): string {
+  return JSON.stringify({
+    slug: draft.slug,
+    rev: draft.rev,
+    updatedAt: draft.updatedAt,
+    fills: draft.fills,
+    overrides: draft.overrides,
+  });
+}
+
+/**
+ * Parses a stored draft for exactly this sheet + revision. Anything
+ * malformed, or written for a different sheet/revision, is rejected so
+ * a stale draft can never resurrect fills onto the wrong artwork.
+ */
+export function parseStudioDraft(raw: string | null, slug: string, rev: number): StudioDraft | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<StudioDraft>;
+    if (parsed.slug !== slug || parsed.rev !== rev || !isRecordArray(parsed.fills) || !isRecordArray(parsed.overrides)) {
+      return null;
+    }
+    return {
+      slug,
+      rev,
+      updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : 0,
+      fills: parsed.fills,
+      overrides: parsed.overrides,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function writeStudioDraft(draft: StudioDraft, storage?: Storage | null): boolean {
+  const target = storage ?? (typeof window === 'undefined' ? null : window.localStorage);
+  if (!target) return false;
+  try {
+    target.setItem(studioDraftKey(draft.slug), serializeStudioDraft(draft));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function readStudioDraft(slug: string, rev: number, storage?: Storage | null): StudioDraft | null {
+  const target = storage ?? (typeof window === 'undefined' ? null : window.localStorage);
+  if (!target) return null;
+  try {
+    return parseStudioDraft(target.getItem(studioDraftKey(slug)), slug, rev);
+  } catch {
+    return null;
+  }
+}
+
 // ------------------------------------------------- storage state (read-only)
 
 /**

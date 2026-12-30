@@ -50,6 +50,8 @@ import {
   planForkEvictions,
   putStudioSave,
   readPersistState,
+  readStudioDraft,
+  writeStudioDraft,
   saveKey,
   writeBackupPointer,
   type StudioSaveRecord,
@@ -219,6 +221,55 @@ export function ArtworkWorkspace() {
   const viewRef = useRef(view);
   viewRef.current = view;
 
+  const draftTimerRef = useRef<number | null>(null);
+  // Guards the autosave flush: writes only happen after the load effect
+  // has finished restoring, so an eagerly flushed empty fill map can
+  // never overwrite a saved draft before it is read back.
+  const draftReadyRef = useRef(false);
+
+  /** Persist the working draft to localStorage right now. */
+  const flushDraftSave = useCallback(() => {
+    if (!manifest || !draftReadyRef.current) return;
+    if (draftTimerRef.current !== null) {
+      window.clearTimeout(draftTimerRef.current);
+      draftTimerRef.current = null;
+    }
+    writeStudioDraft({
+      slug: manifest.slug,
+      rev: manifest.rev,
+      updatedAt: Date.now(),
+      fills: [...fillsRef.current.entries()].filter(([, colorIndex]) => colorIndex > 0),
+      overrides: [...overridesRef.current.entries()],
+    });
+  }, [manifest]);
+
+  /** Debounced autosave (≤250ms): every edit lands in localStorage promptly. */
+  const scheduleDraftSave = useCallback(() => {
+    if (!manifest || !draftReadyRef.current) return;
+    if (draftTimerRef.current !== null) window.clearTimeout(draftTimerRef.current);
+    draftTimerRef.current = window.setTimeout(() => {
+      draftTimerRef.current = null;
+      flushDraftSave();
+    }, 250);
+  }, [manifest, flushDraftSave]);
+
+  // Flush the draft when the page is hidden or goes away — mobile
+  // browsers kill background tabs without firing `beforeunload`.
+  useEffect(() => {
+    if (!manifest) return;
+    const flush = () => flushDraftSave();
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', flush);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', flush);
+      flush();
+    };
+  }, [manifest, flushDraftSave]);
+
   const bumpFills = useCallback(() => setFillsVersion((v) => v + 1), []);
   const bumpOverrides = useCallback(() => setOverridesVersion((v) => v + 1), []);
   const bumpHistory = useCallback(() => setHistoryVersion((v) => v + 1), []);
@@ -293,7 +344,7 @@ export function ArtworkWorkspace() {
         // Recents are optional.
       }
 
-      // Restore precedence: explicit #c=/#s= link, else autosave.
+      // Restore precedence: explicit #c=/#s= link, else localStorage draft, else autosave.
       let restoredFromLink = false;
       const token = extractShareToken(window.location.hash);
       if (token) {
@@ -320,15 +371,26 @@ export function ArtworkWorkspace() {
         }
       }
       if (!restoredFromLink) {
-        const autosave = await getStudioSave(slug, loadedManifest.rev, null);
-        if (!cancelled && autosave) {
+        // The localStorage draft is the freshest copy (autosaved on every
+        // edit); fall back to the IndexedDB autosave from manual Save.
+        const draft = readStudioDraft(slug, loadedManifest.rev);
+        if (!cancelled && draft) {
           fillsRef.current = new Map(
-            autosave.fills.filter(([id, ci]) => id >= 1 && id <= loadedManifest.regionCount && ci > 0),
+            draft.fills.filter(([id, ci]) => id >= 1 && id <= loadedManifest.regionCount && ci > 0),
           );
-          overridesRef.current = new Map(autosave.overrides);
+          overridesRef.current = new Map(draft.overrides);
+        } else if (!cancelled) {
+          const autosave = await getStudioSave(slug, loadedManifest.rev, null);
+          if (!cancelled && autosave) {
+            fillsRef.current = new Map(
+              autosave.fills.filter(([id, ci]) => id >= 1 && id <= loadedManifest.regionCount && ci > 0),
+            );
+            overridesRef.current = new Map(autosave.overrides);
+          }
         }
       }
       if (!cancelled) {
+        draftReadyRef.current = true;
         historyRef.current.clear();
         bumpFills();
         bumpOverrides();
@@ -489,9 +551,10 @@ export function ArtworkWorkspace() {
       if (next === mediumId) return;
       setMediumId(next);
       writeStoredMediumId(next);
+      scheduleDraftSave();
       if (manifest) trackStudioInteraction(manifest.slug, 'palette_switch', next);
     },
-    [mediumId, manifest],
+    [mediumId, manifest, scheduleDraftSave],
   );
 
   const applyChanges = useCallback(
@@ -502,9 +565,10 @@ export function ArtworkWorkspace() {
       fillsRef.current = next;
       bumpFills();
       bumpHistory();
+      scheduleDraftSave();
       return true;
     },
-    [bumpFills, bumpHistory],
+    [bumpFills, bumpHistory, scheduleDraftSave],
   );
 
   const commitFill = useCallback(
@@ -552,9 +616,10 @@ export function ArtworkWorkspace() {
       fillsRef.current = next;
       bumpFills();
       bumpHistory();
+      scheduleDraftSave();
       setStatus(`Undid: ${label}.`);
     }
-  }, [bumpFills, bumpHistory]);
+  }, [bumpFills, bumpHistory, scheduleDraftSave]);
 
   const handleRedo = useCallback(() => {
     const next = new Map(fillsRef.current);
@@ -563,9 +628,10 @@ export function ArtworkWorkspace() {
       fillsRef.current = next;
       bumpFills();
       bumpHistory();
+      scheduleDraftSave();
       setStatus(`Redid: ${label}.`);
     }
-  }, [bumpFills, bumpHistory]);
+  }, [bumpFills, bumpHistory, scheduleDraftSave]);
 
   const clampView = useCallback((candidate: { scale: number; tx: number; ty: number }) => {
     const viewport = viewportRef.current;
