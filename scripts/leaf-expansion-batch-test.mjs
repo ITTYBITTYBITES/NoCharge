@@ -36,7 +36,7 @@ for (const family of FAMILIES) {
   assert.ok(leaf.liveMinimum >= 20, `${family} requires at least 20 live sheets`);
   const live = leaf.activities.filter(activity => LIVE.has(activity.status));
   assert.ok(live.length >= 20, `${family} has ${live.length} live plan entries`);
-  assert.equal(leaf.publicationState, 'partial-not-routed', `${family} publication state`);
+  assert.equal(leaf.publicationState, 'implemented', `${family} publication state`);
 
   const mine = batch.filter(record => record.slotId.startsWith(`${family}-`));
   assert.equal(mine.length, 19, `${family} has 19 authored sheets`);

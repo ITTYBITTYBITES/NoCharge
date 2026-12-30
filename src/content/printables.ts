@@ -17,6 +17,7 @@ import { prompt5LogicPrintables } from './prompt5-logic-batch';
 import { tabletopPrintables } from './tabletop-batch';
 import { wordsLanguagePrintables } from './words-language-batch';
 import { prompt8WordsLanguagePrintables } from './prompt8-words-language-batch';
+import { planningLogsPrintables } from './planning-logs-batch';
 
 const PUBLISHED_ON = '2026-12-08';
 
@@ -39,6 +40,7 @@ export const printableEntries: readonly PrintableItem[] = [
   ...tabletopPrintables,
   ...wordsLanguagePrintables,
   ...prompt8WordsLanguagePrintables,
+  ...planningLogsPrintables,
   ...teacherPrintables,
   {
     id: 'printable-moonlit-6x6-sudoku',

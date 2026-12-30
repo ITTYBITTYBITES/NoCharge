@@ -1,0 +1,3116 @@
+[
+  {
+    "leafId": "O06",
+    "slotId": "O06-03",
+    "slug": "study-planners-revision-topic-inventory",
+    "title": "Study & Assignment Planners: Revision topic inventory",
+    "summary": "A study planning sheet for revision topic inventory, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "instructions": "Inventory every topic for revision topic inventory and rate your confidence honestly before scheduling anything. Work backwards from the assessment date, placing first study sessions early and spaced reviews after them. After each session, record what retrieval actually recalled and adjust the next session instead of repeating the same plan.",
+    "prompts": [
+      "Write questions for your teacher while studying, not after.",
+      "What feedback have you not yet turned into an action?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Revision topic inventory",
+          "columns": [
+            "Week",
+            "Subject balance",
+            "Deep-work sessions",
+            "Light review ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "End-of-topic review",
+          "columns": [
+            "Check",
+            "From memory?",
+            "Gap to close"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-04",
+    "slug": "study-planners-retrieval-practice-session-plan",
+    "title": "Study & Assignment Planners: Retrieval practice session plan",
+    "summary": "Plan retrieval practice session plan backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "instructions": "For retrieval practice session plan, list topics, their weight in the assessment, and your current confidence beside each. Schedule short, dated sessions with a named method for each — practice questions, reading, problem sets, or explanation from memory. Keep an error log so mistakes become a review list rather than a surprise.",
+    "prompts": [
+      "Space reviews at growing intervals instead of cramming.",
+      "What does your week look like if every subject gets a fair share?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Topic inventory",
+          "columns": [
+            "Topic",
+            "Confidence (1–5)",
+            "Next study step",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Retrieval practice session plan",
+          "columns": [
+            "Date",
+            "Topic",
+            "Method",
+            "Minutes"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Error review",
+          "columns": [
+            "Mistake",
+            "Type",
+            "Fix",
+            "Rechecked"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-05",
+    "slug": "study-planners-spaced-review-calendar-template",
+    "title": "Study & Assignment Planners: Spaced review calendar template",
+    "summary": "A study workflow page for spaced review calendar template that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "instructions": "Treat this sheet as the operating plan for spaced review calendar template: requirements first, then a session calendar with methods attached. Turn every piece of feedback into one scheduled action with a date. End the topic with a self-check you cannot bluff — one page written from memory, then compared against the source.",
+    "prompts": [
+      "End each topic with a from-memory page, then check it.",
+      "Which topic feels fluent only because you recognize it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Spaced review calendar template",
+          "columns": [
+            "Topic",
+            "Session 1",
+            "Review 1",
+            "Review 2",
+            "Confident ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Requirements overview",
+          "columns": [
+            "Requirement",
+            "Where assessed",
+            "Evidence ready"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Questions to ask",
+          "columns": [
+            "Question",
+            "Asked",
+            "Answer"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-06",
+    "slug": "study-planners-exam-preparation-checklist",
+    "title": "Study & Assignment Planners: Exam preparation checklist",
+    "summary": "A study planning sheet for exam preparation checklist, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "instructions": "Inventory every topic for exam preparation checklist and rate your confidence honestly before scheduling anything. Work backwards from the assessment date, placing first study sessions early and spaced reviews after them. After each session, record what retrieval actually recalled and adjust the next session instead of repeating the same plan.",
+    "prompts": [
+      "Rate confidence per topic before you schedule a single session.",
+      "Which topic hides the most assessment weight?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Session plan",
+          "columns": [
+            "Date",
+            "Subject / topic",
+            "Method",
+            "Goal"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Exam preparation checklist",
+          "columns": [
+            "Feedback received",
+            "Action it becomes",
+            "Date scheduled"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Environment experiment",
+          "columns": [
+            "Change tried",
+            "Effect on focus",
+            "Keep or drop"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-07",
+    "slug": "study-planners-reading-assignment-work-plan",
+    "title": "Study & Assignment Planners: Reading assignment work plan",
+    "summary": "Plan reading assignment work plan backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "instructions": "For reading assignment work plan, list topics, their weight in the assessment, and your current confidence beside each. Schedule short, dated sessions with a named method for each — practice questions, reading, problem sets, or explanation from memory. Keep an error log so mistakes become a review list rather than a surprise.",
+    "prompts": [
+      "Plan backwards from the date, not forwards from today.",
+      "What will retrieval practice look like for this topic?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Reading assignment work plan",
+          "columns": [
+            "Week",
+            "Subject balance",
+            "Deep-work sessions",
+            "Light review ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "End-of-topic review",
+          "columns": [
+            "Check",
+            "From memory?",
+            "Gap to close"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-08",
+    "slug": "study-planners-problem-set-progress-tracker",
+    "title": "Study & Assignment Planners: Problem-set progress tracker",
+    "summary": "A study workflow page for problem-set progress tracker that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "instructions": "Treat this sheet as the operating plan for problem-set progress tracker: requirements first, then a session calendar with methods attached. Turn every piece of feedback into one scheduled action with a date. End the topic with a self-check you cannot bluff — one page written from memory, then compared against the source.",
+    "prompts": [
+      "Turn each error into a scheduled recheck, not a resolution.",
+      "Which session method produced recall you could verify?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Topic inventory",
+          "columns": [
+            "Topic",
+            "Confidence (1–5)",
+            "Next study step",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Problem-set progress tracker",
+          "columns": [
+            "Date",
+            "Topic",
+            "Method",
+            "Minutes"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Error review",
+          "columns": [
+            "Mistake",
+            "Type",
+            "Fix",
+            "Rechecked"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-09",
+    "slug": "study-planners-research-source-collection-plan",
+    "title": "Study & Assignment Planners: Research source collection plan",
+    "summary": "A study planning sheet for research source collection plan, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "instructions": "Inventory every topic for research source collection plan and rate your confidence honestly before scheduling anything. Work backwards from the assessment date, placing first study sessions early and spaced reviews after them. After each session, record what retrieval actually recalled and adjust the next session instead of repeating the same plan.",
+    "prompts": [
+      "Write questions for your teacher while studying, not after.",
+      "What feedback have you not yet turned into an action?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Research source collection plan",
+          "columns": [
+            "Topic",
+            "Session 1",
+            "Review 1",
+            "Review 2",
+            "Confident ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Requirements overview",
+          "columns": [
+            "Requirement",
+            "Where assessed",
+            "Evidence ready"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Questions to ask",
+          "columns": [
+            "Question",
+            "Asked",
+            "Answer"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-10",
+    "slug": "study-planners-essay-deadline-work-back-plan",
+    "title": "Study & Assignment Planners: Essay deadline work-back plan",
+    "summary": "Plan essay deadline work-back plan backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "instructions": "For essay deadline work-back plan, list topics, their weight in the assessment, and your current confidence beside each. Schedule short, dated sessions with a named method for each — practice questions, reading, problem sets, or explanation from memory. Keep an error log so mistakes become a review list rather than a surprise.",
+    "prompts": [
+      "Space reviews at growing intervals instead of cramming.",
+      "What does your week look like if every subject gets a fair share?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Session plan",
+          "columns": [
+            "Date",
+            "Subject / topic",
+            "Method",
+            "Goal"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Essay deadline work-back plan",
+          "columns": [
+            "Feedback received",
+            "Action it becomes",
+            "Date scheduled"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Environment experiment",
+          "columns": [
+            "Change tried",
+            "Effect on focus",
+            "Keep or drop"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-11",
+    "slug": "study-planners-presentation-rehearsal-schedule",
+    "title": "Study & Assignment Planners: Presentation rehearsal schedule",
+    "summary": "A study workflow page for presentation rehearsal schedule that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "instructions": "Treat this sheet as the operating plan for presentation rehearsal schedule: requirements first, then a session calendar with methods attached. Turn every piece of feedback into one scheduled action with a date. End the topic with a self-check you cannot bluff — one page written from memory, then compared against the source.",
+    "prompts": [
+      "End each topic with a from-memory page, then check it.",
+      "Which topic feels fluent only because you recognize it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Presentation rehearsal schedule",
+          "columns": [
+            "Week",
+            "Subject balance",
+            "Deep-work sessions",
+            "Light review ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "End-of-topic review",
+          "columns": [
+            "Check",
+            "From memory?",
+            "Gap to close"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-12",
+    "slug": "study-planners-study-group-agenda",
+    "title": "Study & Assignment Planners: Study group agenda",
+    "summary": "A study planning sheet for study group agenda, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "instructions": "Inventory every topic for study group agenda and rate your confidence honestly before scheduling anything. Work backwards from the assessment date, placing first study sessions early and spaced reviews after them. After each session, record what retrieval actually recalled and adjust the next session instead of repeating the same plan.",
+    "prompts": [
+      "Rate confidence per topic before you schedule a single session.",
+      "Which topic hides the most assessment weight?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Topic inventory",
+          "columns": [
+            "Topic",
+            "Confidence (1–5)",
+            "Next study step",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Study group agenda",
+          "columns": [
+            "Date",
+            "Topic",
+            "Method",
+            "Minutes"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Error review",
+          "columns": [
+            "Mistake",
+            "Type",
+            "Fix",
+            "Rechecked"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-13",
+    "slug": "study-planners-question-to-ask-a-teacher-log",
+    "title": "Study & Assignment Planners: Question to ask a teacher log",
+    "summary": "Plan question to ask a teacher log backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "instructions": "For question to ask a teacher log, list topics, their weight in the assessment, and your current confidence beside each. Schedule short, dated sessions with a named method for each — practice questions, reading, problem sets, or explanation from memory. Keep an error log so mistakes become a review list rather than a surprise.",
+    "prompts": [
+      "Plan backwards from the date, not forwards from today.",
+      "What will retrieval practice look like for this topic?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Question to ask a teacher log",
+          "columns": [
+            "Topic",
+            "Session 1",
+            "Review 1",
+            "Review 2",
+            "Confident ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Requirements overview",
+          "columns": [
+            "Requirement",
+            "Where assessed",
+            "Evidence ready"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Questions to ask",
+          "columns": [
+            "Question",
+            "Asked",
+            "Answer"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-14",
+    "slug": "study-planners-feedback-to-action-worksheet",
+    "title": "Study & Assignment Planners: Feedback-to-action worksheet",
+    "summary": "A study workflow page for feedback-to-action worksheet that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "instructions": "Treat this sheet as the operating plan for feedback-to-action worksheet: requirements first, then a session calendar with methods attached. Turn every piece of feedback into one scheduled action with a date. End the topic with a self-check you cannot bluff — one page written from memory, then compared against the source.",
+    "prompts": [
+      "Turn each error into a scheduled recheck, not a resolution.",
+      "Which session method produced recall you could verify?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Session plan",
+          "columns": [
+            "Date",
+            "Subject / topic",
+            "Method",
+            "Goal"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Feedback-to-action worksheet",
+          "columns": [
+            "Feedback received",
+            "Action it becomes",
+            "Date scheduled"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Environment experiment",
+          "columns": [
+            "Change tried",
+            "Effect on focus",
+            "Keep or drop"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-15",
+    "slug": "study-planners-practice-test-error-review",
+    "title": "Study & Assignment Planners: Practice test error review",
+    "summary": "A study planning sheet for practice test error review, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "instructions": "Inventory every topic for practice test error review and rate your confidence honestly before scheduling anything. Work backwards from the assessment date, placing first study sessions early and spaced reviews after them. After each session, record what retrieval actually recalled and adjust the next session instead of repeating the same plan.",
+    "prompts": [
+      "Write questions for your teacher while studying, not after.",
+      "What feedback have you not yet turned into an action?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Practice test error review",
+          "columns": [
+            "Week",
+            "Subject balance",
+            "Deep-work sessions",
+            "Light review ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "End-of-topic review",
+          "columns": [
+            "Check",
+            "From memory?",
+            "Gap to close"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-16",
+    "slug": "study-planners-course-requirement-overview",
+    "title": "Study & Assignment Planners: Course requirement overview",
+    "summary": "Plan course requirement overview backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "instructions": "For course requirement overview, list topics, their weight in the assessment, and your current confidence beside each. Schedule short, dated sessions with a named method for each — practice questions, reading, problem sets, or explanation from memory. Keep an error log so mistakes become a review list rather than a surprise.",
+    "prompts": [
+      "Space reviews at growing intervals instead of cramming.",
+      "What does your week look like if every subject gets a fair share?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Topic inventory",
+          "columns": [
+            "Topic",
+            "Confidence (1–5)",
+            "Next study step",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Course requirement overview",
+          "columns": [
+            "Date",
+            "Topic",
+            "Method",
+            "Minutes"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Error review",
+          "columns": [
+            "Mistake",
+            "Type",
+            "Fix",
+            "Rechecked"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-17",
+    "slug": "study-planners-weekly-subject-balance-plan",
+    "title": "Study & Assignment Planners: Weekly subject balance plan",
+    "summary": "A study workflow page for weekly subject balance plan that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "instructions": "Treat this sheet as the operating plan for weekly subject balance plan: requirements first, then a session calendar with methods attached. Turn every piece of feedback into one scheduled action with a date. End the topic with a self-check you cannot bluff — one page written from memory, then compared against the source.",
+    "prompts": [
+      "End each topic with a from-memory page, then check it.",
+      "Which topic feels fluent only because you recognize it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Weekly subject balance plan",
+          "columns": [
+            "Topic",
+            "Session 1",
+            "Review 1",
+            "Review 2",
+            "Confident ✓"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Requirements overview",
+          "columns": [
+            "Requirement",
+            "Where assessed",
+            "Evidence ready"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Questions to ask",
+          "columns": [
+            "Question",
+            "Asked",
+            "Answer"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-18",
+    "slug": "study-planners-independent-learning-project-plan",
+    "title": "Study & Assignment Planners: Independent learning project plan",
+    "summary": "A study planning sheet for independent learning project plan, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "instructions": "Inventory every topic for independent learning project plan and rate your confidence honestly before scheduling anything. Work backwards from the assessment date, placing first study sessions early and spaced reviews after them. After each session, record what retrieval actually recalled and adjust the next session instead of repeating the same plan.",
+    "prompts": [
+      "Rate confidence per topic before you schedule a single session.",
+      "Which topic hides the most assessment weight?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Session plan",
+          "columns": [
+            "Date",
+            "Subject / topic",
+            "Method",
+            "Goal"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Independent learning project plan",
+          "columns": [
+            "Feedback received",
+            "Action it becomes",
+            "Date scheduled"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Environment experiment",
+          "columns": [
+            "Change tried",
+            "Effect on focus",
+            "Keep or drop"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-19",
+    "slug": "study-planners-study-environment-experiment-log",
+    "title": "Study & Assignment Planners: Study environment experiment log",
+    "summary": "Plan study environment experiment log backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "instructions": "For study environment experiment log, list topics, their weight in the assessment, and your current confidence beside each. Schedule short, dated sessions with a named method for each — practice questions, reading, problem sets, or explanation from memory. Keep an error log so mistakes become a review list rather than a surprise.",
+    "prompts": [
+      "Plan backwards from the date, not forwards from today.",
+      "What will retrieval practice look like for this topic?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Study environment experiment log",
+          "columns": [
+            "Week",
+            "Subject balance",
+            "Deep-work sessions",
+            "Light review ✓"
+          ],
+          "rows": 4,
+          "labels": [
+            "Week 1",
+            "Week 2",
+            "Week 3",
+            "Week 4"
+          ]
+        },
+        {
+          "heading": "End-of-topic review",
+          "columns": [
+            "Check",
+            "From memory?",
+            "Gap to close"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O06",
+    "slotId": "O06-20",
+    "slug": "study-planners-end-of-topic-review-checklist",
+    "title": "Study & Assignment Planners: End-of-topic review checklist",
+    "summary": "A study workflow page for end-of-topic review checklist that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "instructions": "Treat this sheet as the operating plan for end-of-topic review checklist: requirements first, then a session calendar with methods attached. Turn every piece of feedback into one scheduled action with a date. End the topic with a self-check you cannot bluff — one page written from memory, then compared against the source.",
+    "prompts": [
+      "Turn each error into a scheduled recheck, not a resolution.",
+      "Which session method produced recall you could verify?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Topic inventory",
+          "columns": [
+            "Topic",
+            "Confidence (1–5)",
+            "Next study step",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "End-of-topic review checklist",
+          "columns": [
+            "Date",
+            "Topic",
+            "Method",
+            "Minutes"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Error review",
+          "columns": [
+            "Mistake",
+            "Type",
+            "Fix",
+            "Rechecked"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-03",
+    "slug": "practice-logs-typing-accuracy-practice-log",
+    "title": "Practice & Skill Logs: Typing accuracy practice log",
+    "summary": "A practice log for typing accuracy practice log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "instructions": "Log each practice session for typing accuracy practice log with the date, the exact focus, and a measurable result — reps, minutes, accuracy, or a finished artifact. Note the single tweak you tried and whether it helped. Review weekly: keep what improved results, change what plateaued, and set one measurable goal for the next round.",
+    "prompts": [
+      "Describe the tweak you tried and whether it helped.",
+      "What would a coach tell you to practice next?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily practice record",
+          "columns": [
+            "Date",
+            "Focus",
+            "Time",
+            "Result",
+            "Done ✓"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Typing accuracy practice log",
+          "columns": [
+            "Feedback / observation",
+            "Action it becomes",
+            "When"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-04",
+    "slug": "practice-logs-language-conversation-practice-log",
+    "title": "Practice & Skill Logs: Language conversation practice log",
+    "summary": "Track language conversation practice log session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "instructions": "For language conversation practice log, practice in short focused blocks and write down the outcome while it is fresh. Record errors by type rather than as a general feeling of failure, so patterns become visible. End each week by choosing one skill element to prioritize and retiring the exercises that no longer teach you anything.",
+    "prompts": [
+      "Compare today's attempt with one from a week ago.",
+      "Where is the plateau, and what might break it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Language conversation practice log",
+          "columns": [
+            "Date",
+            "Focus",
+            "Reps / minutes",
+            "Result",
+            "Next tweak"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Error and observation log",
+          "columns": [
+            "What happened",
+            "Likely cause",
+            "Try next"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Weekly review",
+          "columns": [
+            "Improved",
+            "Plateaued",
+            "Next priority"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-05",
+    "slug": "practice-logs-handwriting-comfort-practice-log",
+    "title": "Practice & Skill Logs: Handwriting comfort practice log",
+    "summary": "A skill-building record for handwriting comfort practice log — what you practiced, what actually improved, and what to change next time.",
+    "instructions": "Use this log for handwriting comfort practice log by treating every session as a small experiment: focus, method, result, adjustment. Compare attempts across days instead of trusting memory, and note comfort and fatigue alongside accuracy. Reset goals whenever the log shows a plateau instead of simply practicing harder.",
+    "prompts": [
+      "Set the next goal as a number you can check.",
+      "Which small win deserves to be repeated deliberately?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Technique trials",
+          "columns": [
+            "Technique",
+            "Attempt",
+            "What changed",
+            "Keep?"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Handwriting comfort practice log",
+          "columns": [
+            "Date",
+            "Session result",
+            "Comfort (1–5)",
+            "Notes"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-06",
+    "slug": "practice-logs-public-speaking-rehearsal-log",
+    "title": "Practice & Skill Logs: Public speaking rehearsal log",
+    "summary": "A practice log for public speaking rehearsal log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "instructions": "Log each practice session for public speaking rehearsal log with the date, the exact focus, and a measurable result — reps, minutes, accuracy, or a finished artifact. Note the single tweak you tried and whether it helped. Review weekly: keep what improved results, change what plateaued, and set one measurable goal for the next round.",
+    "prompts": [
+      "Record one measurable result per session, not a mood.",
+      "Which error type appeared most often this week?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Public speaking rehearsal log",
+          "columns": [
+            "Goal",
+            "Measure",
+            "By when",
+            "Progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Session comparison",
+          "columns": [
+            "Session A (earlier)",
+            "Session B (now)",
+            "Difference"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Goal reset",
+          "columns": [
+            "Old goal",
+            "Evidence",
+            "New goal"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-07",
+    "slug": "practice-logs-chess-position-study-log",
+    "title": "Practice & Skill Logs: Chess position study log",
+    "summary": "Track chess position study log session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "instructions": "For chess position study log, practice in short focused blocks and write down the outcome while it is fresh. Record errors by type rather than as a general feeling of failure, so patterns become visible. End each week by choosing one skill element to prioritize and retiring the exercises that no longer teach you anything.",
+    "prompts": [
+      "Change exactly one variable per session so effects stay readable.",
+      "What felt easier today than last week, concretely?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily practice record",
+          "columns": [
+            "Date",
+            "Focus",
+            "Time",
+            "Result",
+            "Done ✓"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Chess position study log",
+          "columns": [
+            "Feedback / observation",
+            "Action it becomes",
+            "When"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-08",
+    "slug": "practice-logs-puzzle-solving-method-log",
+    "title": "Practice & Skill Logs: Puzzle solving method log",
+    "summary": "A skill-building record for puzzle solving method log — what you practiced, what actually improved, and what to change next time.",
+    "instructions": "Use this log for puzzle solving method log by treating every session as a small experiment: focus, method, result, adjustment. Compare attempts across days instead of trusting memory, and note comfort and fatigue alongside accuracy. Reset goals whenever the log shows a plateau instead of simply practicing harder.",
+    "prompts": [
+      "Note comfort and fatigue beside accuracy; both matter.",
+      "Which exercise has stopped teaching you anything?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Puzzle solving method log",
+          "columns": [
+            "Date",
+            "Focus",
+            "Reps / minutes",
+            "Result",
+            "Next tweak"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Error and observation log",
+          "columns": [
+            "What happened",
+            "Likely cause",
+            "Try next"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Weekly review",
+          "columns": [
+            "Improved",
+            "Plateaued",
+            "Next priority"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-09",
+    "slug": "practice-logs-craft-technique-trial-log",
+    "title": "Practice & Skill Logs: Craft technique trial log",
+    "summary": "A practice log for craft technique trial log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "instructions": "Log each practice session for craft technique trial log with the date, the exact focus, and a measurable result — reps, minutes, accuracy, or a finished artifact. Note the single tweak you tried and whether it helped. Review weekly: keep what improved results, change what plateaued, and set one measurable goal for the next round.",
+    "prompts": [
+      "Describe the tweak you tried and whether it helped.",
+      "What would a coach tell you to practice next?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Technique trials",
+          "columns": [
+            "Technique",
+            "Attempt",
+            "What changed",
+            "Keep?"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Craft technique trial log",
+          "columns": [
+            "Date",
+            "Session result",
+            "Comfort (1–5)",
+            "Notes"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-10",
+    "slug": "practice-logs-dance-sequence-personal-notes",
+    "title": "Practice & Skill Logs: Dance sequence personal notes",
+    "summary": "Track dance sequence personal notes session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "instructions": "For dance sequence personal notes, practice in short focused blocks and write down the outcome while it is fresh. Record errors by type rather than as a general feeling of failure, so patterns become visible. End each week by choosing one skill element to prioritize and retiring the exercises that no longer teach you anything.",
+    "prompts": [
+      "Compare today's attempt with one from a week ago.",
+      "Where is the plateau, and what might break it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Dance sequence personal notes",
+          "columns": [
+            "Goal",
+            "Measure",
+            "By when",
+            "Progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Session comparison",
+          "columns": [
+            "Session A (earlier)",
+            "Session B (now)",
+            "Difference"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Goal reset",
+          "columns": [
+            "Old goal",
+            "Evidence",
+            "New goal"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-11",
+    "slug": "practice-logs-theater-line-rehearsal-log",
+    "title": "Practice & Skill Logs: Theater line rehearsal log",
+    "summary": "A skill-building record for theater line rehearsal log — what you practiced, what actually improved, and what to change next time.",
+    "instructions": "Use this log for theater line rehearsal log by treating every session as a small experiment: focus, method, result, adjustment. Compare attempts across days instead of trusting memory, and note comfort and fatigue alongside accuracy. Reset goals whenever the log shows a plateau instead of simply practicing harder.",
+    "prompts": [
+      "Set the next goal as a number you can check.",
+      "Which small win deserves to be repeated deliberately?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily practice record",
+          "columns": [
+            "Date",
+            "Focus",
+            "Time",
+            "Result",
+            "Done ✓"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Theater line rehearsal log",
+          "columns": [
+            "Feedback / observation",
+            "Action it becomes",
+            "When"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-12",
+    "slug": "practice-logs-gardening-task-learning-log",
+    "title": "Practice & Skill Logs: Gardening task learning log",
+    "summary": "A practice log for gardening task learning log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "instructions": "Log each practice session for gardening task learning log with the date, the exact focus, and a measurable result — reps, minutes, accuracy, or a finished artifact. Note the single tweak you tried and whether it helped. Review weekly: keep what improved results, change what plateaued, and set one measurable goal for the next round.",
+    "prompts": [
+      "Record one measurable result per session, not a mood.",
+      "Which error type appeared most often this week?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Gardening task learning log",
+          "columns": [
+            "Date",
+            "Focus",
+            "Reps / minutes",
+            "Result",
+            "Next tweak"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Error and observation log",
+          "columns": [
+            "What happened",
+            "Likely cause",
+            "Try next"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Weekly review",
+          "columns": [
+            "Improved",
+            "Plateaued",
+            "Next priority"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-13",
+    "slug": "practice-logs-photography-setting-experiment-log",
+    "title": "Practice & Skill Logs: Photography setting experiment log",
+    "summary": "Track photography setting experiment log session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "instructions": "For photography setting experiment log, practice in short focused blocks and write down the outcome while it is fresh. Record errors by type rather than as a general feeling of failure, so patterns become visible. End each week by choosing one skill element to prioritize and retiring the exercises that no longer teach you anything.",
+    "prompts": [
+      "Change exactly one variable per session so effects stay readable.",
+      "What felt easier today than last week, concretely?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Technique trials",
+          "columns": [
+            "Technique",
+            "Attempt",
+            "What changed",
+            "Keep?"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Photography setting experiment log",
+          "columns": [
+            "Date",
+            "Session result",
+            "Comfort (1–5)",
+            "Notes"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-14",
+    "slug": "practice-logs-cooking-technique-reflection-log",
+    "title": "Practice & Skill Logs: Cooking technique reflection log",
+    "summary": "A skill-building record for cooking technique reflection log — what you practiced, what actually improved, and what to change next time.",
+    "instructions": "Use this log for cooking technique reflection log by treating every session as a small experiment: focus, method, result, adjustment. Compare attempts across days instead of trusting memory, and note comfort and fatigue alongside accuracy. Reset goals whenever the log shows a plateau instead of simply practicing harder.",
+    "prompts": [
+      "Note comfort and fatigue beside accuracy; both matter.",
+      "Which exercise has stopped teaching you anything?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Cooking technique reflection log",
+          "columns": [
+            "Goal",
+            "Measure",
+            "By when",
+            "Progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Session comparison",
+          "columns": [
+            "Session A (earlier)",
+            "Session B (now)",
+            "Difference"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Goal reset",
+          "columns": [
+            "Old goal",
+            "Evidence",
+            "New goal"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-15",
+    "slug": "practice-logs-coding-exercise-reflection-log",
+    "title": "Practice & Skill Logs: Coding exercise reflection log",
+    "summary": "A practice log for coding exercise reflection log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "instructions": "Log each practice session for coding exercise reflection log with the date, the exact focus, and a measurable result — reps, minutes, accuracy, or a finished artifact. Note the single tweak you tried and whether it helped. Review weekly: keep what improved results, change what plateaued, and set one measurable goal for the next round.",
+    "prompts": [
+      "Describe the tweak you tried and whether it helped.",
+      "What would a coach tell you to practice next?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily practice record",
+          "columns": [
+            "Date",
+            "Focus",
+            "Time",
+            "Result",
+            "Done ✓"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Coding exercise reflection log",
+          "columns": [
+            "Feedback / observation",
+            "Action it becomes",
+            "When"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-16",
+    "slug": "practice-logs-sewing-seam-practice-log",
+    "title": "Practice & Skill Logs: Sewing seam practice log",
+    "summary": "Track sewing seam practice log session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "instructions": "For sewing seam practice log, practice in short focused blocks and write down the outcome while it is fresh. Record errors by type rather than as a general feeling of failure, so patterns become visible. End each week by choosing one skill element to prioritize and retiring the exercises that no longer teach you anything.",
+    "prompts": [
+      "Compare today's attempt with one from a week ago.",
+      "Where is the plateau, and what might break it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Sewing seam practice log",
+          "columns": [
+            "Date",
+            "Focus",
+            "Reps / minutes",
+            "Result",
+            "Next tweak"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Error and observation log",
+          "columns": [
+            "What happened",
+            "Likely cause",
+            "Try next"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Weekly review",
+          "columns": [
+            "Improved",
+            "Plateaued",
+            "Next priority"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-17",
+    "slug": "practice-logs-calligraphy-stroke-practice-log",
+    "title": "Practice & Skill Logs: Calligraphy stroke practice log",
+    "summary": "A skill-building record for calligraphy stroke practice log — what you practiced, what actually improved, and what to change next time.",
+    "instructions": "Use this log for calligraphy stroke practice log by treating every session as a small experiment: focus, method, result, adjustment. Compare attempts across days instead of trusting memory, and note comfort and fatigue alongside accuracy. Reset goals whenever the log shows a plateau instead of simply practicing harder.",
+    "prompts": [
+      "Set the next goal as a number you can check.",
+      "Which small win deserves to be repeated deliberately?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Technique trials",
+          "columns": [
+            "Technique",
+            "Attempt",
+            "What changed",
+            "Keep?"
+          ],
+          "rows": 5
+        },
+        {
+          "heading": "Calligraphy stroke practice log",
+          "columns": [
+            "Date",
+            "Session result",
+            "Comfort (1–5)",
+            "Notes"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-18",
+    "slug": "practice-logs-memory-strategy-comparison-log",
+    "title": "Practice & Skill Logs: Memory strategy comparison log",
+    "summary": "A practice log for memory strategy comparison log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "instructions": "Log each practice session for memory strategy comparison log with the date, the exact focus, and a measurable result — reps, minutes, accuracy, or a finished artifact. Note the single tweak you tried and whether it helped. Review weekly: keep what improved results, change what plateaued, and set one measurable goal for the next round.",
+    "prompts": [
+      "Record one measurable result per session, not a mood.",
+      "Which error type appeared most often this week?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Memory strategy comparison log",
+          "columns": [
+            "Goal",
+            "Measure",
+            "By when",
+            "Progress"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Session comparison",
+          "columns": [
+            "Session A (earlier)",
+            "Session B (now)",
+            "Difference"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Goal reset",
+          "columns": [
+            "Old goal",
+            "Evidence",
+            "New goal"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-19",
+    "slug": "practice-logs-weekly-skill-feedback-review",
+    "title": "Practice & Skill Logs: Weekly skill feedback review",
+    "summary": "Track weekly skill feedback review session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "instructions": "For weekly skill feedback review, practice in short focused blocks and write down the outcome while it is fresh. Record errors by type rather than as a general feeling of failure, so patterns become visible. End each week by choosing one skill element to prioritize and retiring the exercises that no longer teach you anything.",
+    "prompts": [
+      "Change exactly one variable per session so effects stay readable.",
+      "What felt easier today than last week, concretely?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Daily practice record",
+          "columns": [
+            "Date",
+            "Focus",
+            "Time",
+            "Result",
+            "Done ✓"
+          ],
+          "rows": 7
+        },
+        {
+          "heading": "Weekly skill feedback review",
+          "columns": [
+            "Feedback / observation",
+            "Action it becomes",
+            "When"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O07",
+    "slotId": "O07-20",
+    "slug": "practice-logs-practice-goal-reset-worksheet",
+    "title": "Practice & Skill Logs: Practice goal reset worksheet",
+    "summary": "A skill-building record for practice goal reset worksheet — what you practiced, what actually improved, and what to change next time.",
+    "instructions": "Use this log for practice goal reset worksheet by treating every session as a small experiment: focus, method, result, adjustment. Compare attempts across days instead of trusting memory, and note comfort and fatigue alongside accuracy. Reset goals whenever the log shows a plateau instead of simply practicing harder.",
+    "prompts": [
+      "Note comfort and fatigue beside accuracy; both matter.",
+      "Which exercise has stopped teaching you anything?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Practice goal reset worksheet",
+          "columns": [
+            "Date",
+            "Focus",
+            "Reps / minutes",
+            "Result",
+            "Next tweak"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Error and observation log",
+          "columns": [
+            "What happened",
+            "Likely cause",
+            "Try next"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Weekly review",
+          "columns": [
+            "Improved",
+            "Plateaued",
+            "Next priority"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-03",
+    "slug": "household-checklists-weekly-supply-restock-list",
+    "title": "Household Checklists: Weekly supply restock list",
+    "summary": "A household checklist for weekly supply restock list, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "instructions": "Work through weekly supply restock list one area at a time, ticking items only when they are genuinely done and adding a note whenever reality differs from the list. Keep quantities, locations, and dates beside the items you count. When the list is finished, move recurring items onto a calendar so next cycle starts from the list instead of from memory.",
+    "prompts": [
+      "Photograph or note locations before moving anything.",
+      "What can be donated, recycled, or released today?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Weekly supply restock list",
+          "columns": [
+            "Task",
+            "Owner",
+            "Rhythm",
+            "Next date",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Condition notes",
+          "columns": [
+            "Item / area",
+            "Condition found",
+            "Action needed"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-04",
+    "slug": "household-checklists-pantry-inventory-blank-list",
+    "title": "Household Checklists: Pantry inventory blank list",
+    "summary": "Stay on top of pantry inventory blank list with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "instructions": "For pantry inventory blank list, list everything before judging any of it — inventories fail when they editorialize mid-count. Mark condition and location as you go, and flag anything borrowed, broken, or due for replacement. Finish by converting the recurring items into scheduled tasks with owners and dates.",
+    "prompts": [
+      "Separate done, noted, and to-buy into different columns.",
+      "Which task will future-you wish you had finished?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Pantry inventory blank list",
+          "columns": [
+            "Item / task",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 8
+        },
+        {
+          "heading": "Follow-ups",
+          "columns": [
+            "To buy / fix / return",
+            "Owner",
+            "By when"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-05",
+    "slug": "household-checklists-freezer-inventory-blank-list",
+    "title": "Household Checklists: Freezer inventory blank list",
+    "summary": "A practical home organizer for freezer inventory blank list — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "instructions": "Use this checklist for freezer inventory blank list in pencil so quantities can change as you count. Separate “done” from “noted” from “to buy or fix,” because they need different follow-up. Close by reviewing anything left unticked and giving it an owner and a date instead of letting it linger.",
+    "prompts": [
+      "End by scheduling the leftovers instead of starring them.",
+      "What condition did you find things in, honestly?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Inventory",
+          "columns": [
+            "Item",
+            "Quantity / location",
+            "Condition",
+            "Action"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Freezer inventory blank list",
+          "columns": [
+            "Area",
+            "Checked ✓",
+            "Notes",
+            "Next due"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-06",
+    "slug": "household-checklists-grocery-list-by-store-area",
+    "title": "Household Checklists: Grocery list by store area",
+    "summary": "A household checklist for grocery list by store area, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "instructions": "Work through grocery list by store area one area at a time, ticking items only when they are genuinely done and adding a note whenever reality differs from the list. Keep quantities, locations, and dates beside the items you count. When the list is finished, move recurring items onto a calendar so next cycle starts from the list instead of from memory.",
+    "prompts": [
+      "Tick only when the work is truly done, then add a note.",
+      "What did you find that the list did not expect?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Grocery list by store area",
+          "columns": [
+            "Step",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Supplies needed",
+          "columns": [
+            "Supply",
+            "On hand?",
+            "Buy with"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Recurring schedule",
+          "columns": [
+            "Task",
+            "Rhythm",
+            "Owner",
+            "Next date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-07",
+    "slug": "household-checklists-meal-preparation-task-list",
+    "title": "Household Checklists: Meal preparation task list",
+    "summary": "Stay on top of meal preparation task list with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "instructions": "For meal preparation task list, list everything before judging any of it — inventories fail when they editorialize mid-count. Mark condition and location as you go, and flag anything borrowed, broken, or due for replacement. Finish by converting the recurring items into scheduled tasks with owners and dates.",
+    "prompts": [
+      "Count first, judge later; inventories hate improvising.",
+      "Which items need buying, fixing, or returning soon?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Meal preparation task list",
+          "columns": [
+            "Task",
+            "Owner",
+            "Rhythm",
+            "Next date",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Condition notes",
+          "columns": [
+            "Item / area",
+            "Condition found",
+            "Action needed"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-08",
+    "slug": "household-checklists-laundry-workflow-checklist",
+    "title": "Household Checklists: Laundry workflow checklist",
+    "summary": "A practical home organizer for laundry workflow checklist — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "instructions": "Use this checklist for laundry workflow checklist in pencil so quantities can change as you count. Separate “done” from “noted” from “to buy or fix,” because they need different follow-up. Close by reviewing anything left unticked and giving it an owner and a date instead of letting it linger.",
+    "prompts": [
+      "Give every recurring item an owner and a rhythm.",
+      "What belongs in a different room than where you found it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Laundry workflow checklist",
+          "columns": [
+            "Item / task",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 8
+        },
+        {
+          "heading": "Follow-ups",
+          "columns": [
+            "To buy / fix / return",
+            "Owner",
+            "By when"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-09",
+    "slug": "household-checklists-guest-room-preparation-checklist",
+    "title": "Household Checklists: Guest room preparation checklist",
+    "summary": "A household checklist for guest room preparation checklist, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "instructions": "Work through guest room preparation checklist one area at a time, ticking items only when they are genuinely done and adding a note whenever reality differs from the list. Keep quantities, locations, and dates beside the items you count. When the list is finished, move recurring items onto a calendar so next cycle starts from the list instead of from memory.",
+    "prompts": [
+      "Photograph or note locations before moving anything.",
+      "What can be donated, recycled, or released today?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Inventory",
+          "columns": [
+            "Item",
+            "Quantity / location",
+            "Condition",
+            "Action"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Guest room preparation checklist",
+          "columns": [
+            "Area",
+            "Checked ✓",
+            "Notes",
+            "Next due"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-10",
+    "slug": "household-checklists-moving-box-inventory",
+    "title": "Household Checklists: Moving box inventory",
+    "summary": "Stay on top of moving box inventory with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "instructions": "For moving box inventory, list everything before judging any of it — inventories fail when they editorialize mid-count. Mark condition and location as you go, and flag anything borrowed, broken, or due for replacement. Finish by converting the recurring items into scheduled tasks with owners and dates.",
+    "prompts": [
+      "Separate done, noted, and to-buy into different columns.",
+      "Which task will future-you wish you had finished?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Moving box inventory",
+          "columns": [
+            "Step",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Supplies needed",
+          "columns": [
+            "Supply",
+            "On hand?",
+            "Buy with"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Recurring schedule",
+          "columns": [
+            "Task",
+            "Rhythm",
+            "Owner",
+            "Next date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-11",
+    "slug": "household-checklists-move-in-room-condition-notes",
+    "title": "Household Checklists: Move-in room condition notes",
+    "summary": "A practical home organizer for move-in room condition notes — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "instructions": "Use this checklist for move-in room condition notes in pencil so quantities can change as you count. Separate “done” from “noted” from “to buy or fix,” because they need different follow-up. Close by reviewing anything left unticked and giving it an owner and a date instead of letting it linger.",
+    "prompts": [
+      "End by scheduling the leftovers instead of starring them.",
+      "What condition did you find things in, honestly?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Move-in room condition notes",
+          "columns": [
+            "Task",
+            "Owner",
+            "Rhythm",
+            "Next date",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Condition notes",
+          "columns": [
+            "Item / area",
+            "Condition found",
+            "Action needed"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-12",
+    "slug": "household-checklists-travel-packing-by-activity",
+    "title": "Household Checklists: Travel packing by activity",
+    "summary": "A household checklist for travel packing by activity, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "instructions": "Work through travel packing by activity one area at a time, ticking items only when they are genuinely done and adding a note whenever reality differs from the list. Keep quantities, locations, and dates beside the items you count. When the list is finished, move recurring items onto a calendar so next cycle starts from the list instead of from memory.",
+    "prompts": [
+      "Tick only when the work is truly done, then add a note.",
+      "What did you find that the list did not expect?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Travel packing by activity",
+          "columns": [
+            "Item / task",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 8
+        },
+        {
+          "heading": "Follow-ups",
+          "columns": [
+            "To buy / fix / return",
+            "Owner",
+            "By when"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-13",
+    "slug": "household-checklists-weekend-bag-packing-checklist",
+    "title": "Household Checklists: Weekend bag packing checklist",
+    "summary": "Stay on top of weekend bag packing checklist with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "instructions": "For weekend bag packing checklist, list everything before judging any of it — inventories fail when they editorialize mid-count. Mark condition and location as you go, and flag anything borrowed, broken, or due for replacement. Finish by converting the recurring items into scheduled tasks with owners and dates.",
+    "prompts": [
+      "Count first, judge later; inventories hate improvising.",
+      "Which items need buying, fixing, or returning soon?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Inventory",
+          "columns": [
+            "Item",
+            "Quantity / location",
+            "Condition",
+            "Action"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Weekend bag packing checklist",
+          "columns": [
+            "Area",
+            "Checked ✓",
+            "Notes",
+            "Next due"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-14",
+    "slug": "household-checklists-school-bag-preparation-checklist",
+    "title": "Household Checklists: School bag preparation checklist",
+    "summary": "A practical home organizer for school bag preparation checklist — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "instructions": "Use this checklist for school bag preparation checklist in pencil so quantities can change as you count. Separate “done” from “noted” from “to buy or fix,” because they need different follow-up. Close by reviewing anything left unticked and giving it an owner and a date instead of letting it linger.",
+    "prompts": [
+      "Give every recurring item an owner and a rhythm.",
+      "What belongs in a different room than where you found it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "School bag preparation checklist",
+          "columns": [
+            "Step",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Supplies needed",
+          "columns": [
+            "Supply",
+            "On hand?",
+            "Buy with"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Recurring schedule",
+          "columns": [
+            "Task",
+            "Rhythm",
+            "Owner",
+            "Next date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-15",
+    "slug": "household-checklists-home-workspace-reset",
+    "title": "Household Checklists: Home workspace reset",
+    "summary": "A household checklist for home workspace reset, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "instructions": "Work through home workspace reset one area at a time, ticking items only when they are genuinely done and adding a note whenever reality differs from the list. Keep quantities, locations, and dates beside the items you count. When the list is finished, move recurring items onto a calendar so next cycle starts from the list instead of from memory.",
+    "prompts": [
+      "Photograph or note locations before moving anything.",
+      "What can be donated, recycled, or released today?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Home workspace reset",
+          "columns": [
+            "Task",
+            "Owner",
+            "Rhythm",
+            "Next date",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Condition notes",
+          "columns": [
+            "Item / area",
+            "Condition found",
+            "Action needed"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-16",
+    "slug": "household-checklists-donation-sorting-checklist",
+    "title": "Household Checklists: Donation sorting checklist",
+    "summary": "Stay on top of donation sorting checklist with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "instructions": "For donation sorting checklist, list everything before judging any of it — inventories fail when they editorialize mid-count. Mark condition and location as you go, and flag anything borrowed, broken, or due for replacement. Finish by converting the recurring items into scheduled tasks with owners and dates.",
+    "prompts": [
+      "Separate done, noted, and to-buy into different columns.",
+      "Which task will future-you wish you had finished?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Donation sorting checklist",
+          "columns": [
+            "Item / task",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 8
+        },
+        {
+          "heading": "Follow-ups",
+          "columns": [
+            "To buy / fix / return",
+            "Owner",
+            "By when"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-17",
+    "slug": "household-checklists-borrowed-item-return-log",
+    "title": "Household Checklists: Borrowed item return log",
+    "summary": "A practical home organizer for borrowed item return log — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "instructions": "Use this checklist for borrowed item return log in pencil so quantities can change as you count. Separate “done” from “noted” from “to buy or fix,” because they need different follow-up. Close by reviewing anything left unticked and giving it an owner and a date instead of letting it linger.",
+    "prompts": [
+      "End by scheduling the leftovers instead of starring them.",
+      "What condition did you find things in, honestly?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Inventory",
+          "columns": [
+            "Item",
+            "Quantity / location",
+            "Condition",
+            "Action"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Borrowed item return log",
+          "columns": [
+            "Area",
+            "Checked ✓",
+            "Notes",
+            "Next due"
+          ],
+          "rows": 5
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-18",
+    "slug": "household-checklists-seasonal-storage-inventory",
+    "title": "Household Checklists: Seasonal storage inventory",
+    "summary": "A household checklist for seasonal storage inventory, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "instructions": "Work through seasonal storage inventory one area at a time, ticking items only when they are genuinely done and adding a note whenever reality differs from the list. Keep quantities, locations, and dates beside the items you count. When the list is finished, move recurring items onto a calendar so next cycle starts from the list instead of from memory.",
+    "prompts": [
+      "Tick only when the work is truly done, then add a note.",
+      "What did you find that the list did not expect?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Seasonal storage inventory",
+          "columns": [
+            "Step",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Supplies needed",
+          "columns": [
+            "Supply",
+            "On hand?",
+            "Buy with"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Recurring schedule",
+          "columns": [
+            "Task",
+            "Rhythm",
+            "Owner",
+            "Next date"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-19",
+    "slug": "household-checklists-houseplant-care-observation-log",
+    "title": "Household Checklists: Houseplant care observation log",
+    "summary": "Stay on top of houseplant care observation log with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "instructions": "For houseplant care observation log, list everything before judging any of it — inventories fail when they editorialize mid-count. Mark condition and location as you go, and flag anything borrowed, broken, or due for replacement. Finish by converting the recurring items into scheduled tasks with owners and dates.",
+    "prompts": [
+      "Count first, judge later; inventories hate improvising.",
+      "Which items need buying, fixing, or returning soon?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Houseplant care observation log",
+          "columns": [
+            "Task",
+            "Owner",
+            "Rhythm",
+            "Next date",
+            "Done ✓"
+          ],
+          "rows": 6
+        },
+        {
+          "heading": "Condition notes",
+          "columns": [
+            "Item / area",
+            "Condition found",
+            "Action needed"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O08",
+    "slotId": "O08-20",
+    "slug": "household-checklists-household-recurring-task-calendar",
+    "title": "Household Checklists: Household recurring task calendar",
+    "summary": "A practical home organizer for household recurring task calendar — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "instructions": "Use this checklist for household recurring task calendar in pencil so quantities can change as you count. Separate “done” from “noted” from “to buy or fix,” because they need different follow-up. Close by reviewing anything left unticked and giving it an owner and a date instead of letting it linger.",
+    "prompts": [
+      "Give every recurring item an owner and a rhythm.",
+      "What belongs in a different room than where you found it?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Household recurring task calendar",
+          "columns": [
+            "Item / task",
+            "Done ✓",
+            "Notes"
+          ],
+          "rows": 8
+        },
+        {
+          "heading": "Follow-ups",
+          "columns": [
+            "To buy / fix / return",
+            "Owner",
+            "By when"
+          ],
+          "rows": 4
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-03",
+    "slug": "reflection-journals-a-decision-and-its-reasons",
+    "title": "Reflection Journals: A decision and its reasons",
+    "summary": "An optional reflection journal for a decision and its reasons, paced to notice facts first, interpret second, and choose one small next step.",
+    "instructions": "Choose an ordinary moment connected with a decision and its reasons, not a private event you would rather keep off paper. Describe what happened before evaluating it, and skip any prompt you prefer not to answer — blank fields are complete answers here. This is an optional reflection sheet, not a mental-health assessment or treatment; nothing is submitted or stored.",
+    "prompts": [
+      "Note what helped, even slightly, and what hindered.",
+      "What would you tell a friend in this same spot?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Start here",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "The moment, plainly",
+            "Why it stayed with me",
+            "What I felt at the time"
+          ]
+        },
+        {
+          "heading": "A decision and its reasons",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What I learned",
+            "What remains unclear",
+            "One small next step"
+          ]
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-04",
+    "slug": "reflection-journals-an-unexpected-result-reflection",
+    "title": "Reflection Journals: An unexpected result reflection",
+    "summary": "Reflect on an unexpected result reflection with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "instructions": "For an unexpected result reflection, start with observable facts: what happened, in what order, and what you actually did. Then separate interpretation from evidence, naming one choice that was within your control. Write one small, concrete next step and when you might try it. Leave anything unfinished unfinished; the journal keeps no score.",
+    "prompts": [
+      "Keep names and private details out; use roles instead.",
+      "What stayed uncertain, and is that acceptable for now?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "An unexpected result reflection",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What happened, in order?",
+            "What did I notice?",
+            "What did I do?"
+          ]
+        },
+        {
+          "heading": "Make sense of it",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What helped or hindered?",
+            "What was within my control?",
+            "Another way to read it?"
+          ]
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-05",
+    "slug": "reflection-journals-a-helpful-conversation-reflection",
+    "title": "Reflection Journals: A helpful conversation reflection",
+    "summary": "A private paper journal for a helpful conversation reflection: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "instructions": "Approach a helpful conversation reflection the way you would a notebook page nobody else will read: specific, ordinary, and honest. Notice one detail you would normally overlook, test an alternative explanation for it, and end with something you would keep, change, or simply continue. If a line of thought is better left unwritten, write “skip” and move on.",
+    "prompts": [
+      "End with one thing to keep doing exactly as is.",
+      "If you revisited this in a month, what might read differently?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Notice",
+          "columns": [
+            "What happened?",
+            "What helped?"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "A helpful conversation reflection",
+          "columns": [
+            "One choice within my control",
+            "What I would keep or change"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When I might try it"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-06",
+    "slug": "reflection-journals-a-completed-project-reflection",
+    "title": "Reflection Journals: A completed project reflection",
+    "summary": "An optional reflection journal for a completed project reflection, paced to notice facts first, interpret second, and choose one small next step.",
+    "instructions": "Choose an ordinary moment connected with a completed project reflection, not a private event you would rather keep off paper. Describe what happened before evaluating it, and skip any prompt you prefer not to answer — blank fields are complete answers here. This is an optional reflection sheet, not a mental-health assessment or treatment; nothing is submitted or stored.",
+    "prompts": [
+      "Describe the moment in plain sequence before judging it.",
+      "What detail would you have missed without this page?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "A completed project reflection",
+          "columns": [
+            "Evidence",
+            "Interpretation"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Perspective check",
+          "columns": [
+            "Another viewpoint",
+            "What it changes"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Keep / change / release",
+          "columns": [
+            "Keep doing",
+            "Change next time",
+            "Let go of"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-07",
+    "slug": "reflection-journals-a-difficult-task-strategy-review",
+    "title": "Reflection Journals: A difficult task strategy review",
+    "summary": "Reflect on a difficult task strategy review with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "instructions": "For a difficult task strategy review, start with observable facts: what happened, in what order, and what you actually did. Then separate interpretation from evidence, naming one choice that was within your control. Write one small, concrete next step and when you might try it. Leave anything unfinished unfinished; the journal keeps no score.",
+    "prompts": [
+      "Name one choice that was genuinely within your control.",
+      "What evidence supports the story you are telling yourself?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Start here",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "The moment, plainly",
+            "Why it stayed with me",
+            "What I felt at the time"
+          ]
+        },
+        {
+          "heading": "A difficult task strategy review",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What I learned",
+            "What remains unclear",
+            "One small next step"
+          ]
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-08",
+    "slug": "reflection-journals-a-new-place-observation-journal",
+    "title": "Reflection Journals: A new place observation journal",
+    "summary": "A private paper journal for a new place observation journal: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "instructions": "Approach a new place observation journal the way you would a notebook page nobody else will read: specific, ordinary, and honest. Notice one detail you would normally overlook, test an alternative explanation for it, and end with something you would keep, change, or simply continue. If a line of thought is better left unwritten, write “skip” and move on.",
+    "prompts": [
+      "Write the next step small enough to do this week.",
+      "Which assumption did this reflection quietly challenge?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "A new place observation journal",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What happened, in order?",
+            "What did I notice?",
+            "What did I do?"
+          ]
+        },
+        {
+          "heading": "Make sense of it",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What helped or hindered?",
+            "What was within my control?",
+            "Another way to read it?"
+          ]
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-09",
+    "slug": "reflection-journals-a-creative-experiment-reflection",
+    "title": "Reflection Journals: A creative experiment reflection",
+    "summary": "An optional reflection journal for a creative experiment reflection, paced to notice facts first, interpret second, and choose one small next step.",
+    "instructions": "Choose an ordinary moment connected with a creative experiment reflection, not a private event you would rather keep off paper. Describe what happened before evaluating it, and skip any prompt you prefer not to answer — blank fields are complete answers here. This is an optional reflection sheet, not a mental-health assessment or treatment; nothing is submitted or stored.",
+    "prompts": [
+      "Note what helped, even slightly, and what hindered.",
+      "What would you tell a friend in this same spot?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Notice",
+          "columns": [
+            "What happened?",
+            "What helped?"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "A creative experiment reflection",
+          "columns": [
+            "One choice within my control",
+            "What I would keep or change"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When I might try it"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-10",
+    "slug": "reflection-journals-a-reading-experience-reflection",
+    "title": "Reflection Journals: A reading experience reflection",
+    "summary": "Reflect on a reading experience reflection with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "instructions": "For a reading experience reflection, start with observable facts: what happened, in what order, and what you actually did. Then separate interpretation from evidence, naming one choice that was within your control. Write one small, concrete next step and when you might try it. Leave anything unfinished unfinished; the journal keeps no score.",
+    "prompts": [
+      "Keep names and private details out; use roles instead.",
+      "What stayed uncertain, and is that acceptable for now?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "A reading experience reflection",
+          "columns": [
+            "Evidence",
+            "Interpretation"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Perspective check",
+          "columns": [
+            "Another viewpoint",
+            "What it changes"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Keep / change / release",
+          "columns": [
+            "Keep doing",
+            "Change next time",
+            "Let go of"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-11",
+    "slug": "reflection-journals-a-collaboration-reflection",
+    "title": "Reflection Journals: A collaboration reflection",
+    "summary": "A private paper journal for a collaboration reflection: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "instructions": "Approach a collaboration reflection the way you would a notebook page nobody else will read: specific, ordinary, and honest. Notice one detail you would normally overlook, test an alternative explanation for it, and end with something you would keep, change, or simply continue. If a line of thought is better left unwritten, write “skip” and move on.",
+    "prompts": [
+      "End with one thing to keep doing exactly as is.",
+      "If you revisited this in a month, what might read differently?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Start here",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "The moment, plainly",
+            "Why it stayed with me",
+            "What I felt at the time"
+          ]
+        },
+        {
+          "heading": "A collaboration reflection",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What I learned",
+            "What remains unclear",
+            "One small next step"
+          ]
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-12",
+    "slug": "reflection-journals-a-personal-priority-review",
+    "title": "Reflection Journals: A personal priority review",
+    "summary": "An optional reflection journal for a personal priority review, paced to notice facts first, interpret second, and choose one small next step.",
+    "instructions": "Choose an ordinary moment connected with a personal priority review, not a private event you would rather keep off paper. Describe what happened before evaluating it, and skip any prompt you prefer not to answer — blank fields are complete answers here. This is an optional reflection sheet, not a mental-health assessment or treatment; nothing is submitted or stored.",
+    "prompts": [
+      "Describe the moment in plain sequence before judging it.",
+      "What detail would you have missed without this page?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "A personal priority review",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What happened, in order?",
+            "What did I notice?",
+            "What did I do?"
+          ]
+        },
+        {
+          "heading": "Make sense of it",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What helped or hindered?",
+            "What was within my control?",
+            "Another way to read it?"
+          ]
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-13",
+    "slug": "reflection-journals-a-question-worth-exploring",
+    "title": "Reflection Journals: A question worth exploring",
+    "summary": "Reflect on a question worth exploring with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "instructions": "For a question worth exploring, start with observable facts: what happened, in what order, and what you actually did. Then separate interpretation from evidence, naming one choice that was within your control. Write one small, concrete next step and when you might try it. Leave anything unfinished unfinished; the journal keeps no score.",
+    "prompts": [
+      "Name one choice that was genuinely within your control.",
+      "What evidence supports the story you are telling yourself?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Notice",
+          "columns": [
+            "What happened?",
+            "What helped?"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "A question worth exploring",
+          "columns": [
+            "One choice within my control",
+            "What I would keep or change"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When I might try it"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-14",
+    "slug": "reflection-journals-a-change-in-perspective-reflection",
+    "title": "Reflection Journals: A change in perspective reflection",
+    "summary": "A private paper journal for a change in perspective reflection: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "instructions": "Approach a change in perspective reflection the way you would a notebook page nobody else will read: specific, ordinary, and honest. Notice one detail you would normally overlook, test an alternative explanation for it, and end with something you would keep, change, or simply continue. If a line of thought is better left unwritten, write “skip” and move on.",
+    "prompts": [
+      "Write the next step small enough to do this week.",
+      "Which assumption did this reflection quietly challenge?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "A change in perspective reflection",
+          "columns": [
+            "Evidence",
+            "Interpretation"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Perspective check",
+          "columns": [
+            "Another viewpoint",
+            "What it changes"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Keep / change / release",
+          "columns": [
+            "Keep doing",
+            "Change next time",
+            "Let go of"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-15",
+    "slug": "reflection-journals-a-small-achievement-record",
+    "title": "Reflection Journals: A small achievement record",
+    "summary": "An optional reflection journal for a small achievement record, paced to notice facts first, interpret second, and choose one small next step.",
+    "instructions": "Choose an ordinary moment connected with a small achievement record, not a private event you would rather keep off paper. Describe what happened before evaluating it, and skip any prompt you prefer not to answer — blank fields are complete answers here. This is an optional reflection sheet, not a mental-health assessment or treatment; nothing is submitted or stored.",
+    "prompts": [
+      "Note what helped, even slightly, and what hindered.",
+      "What would you tell a friend in this same spot?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Start here",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "The moment, plainly",
+            "Why it stayed with me",
+            "What I felt at the time"
+          ]
+        },
+        {
+          "heading": "A small achievement record",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What I learned",
+            "What remains unclear",
+            "One small next step"
+          ]
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-16",
+    "slug": "reflection-journals-an-unfinished-task-reflection",
+    "title": "Reflection Journals: An unfinished task reflection",
+    "summary": "Reflect on an unfinished task reflection with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "instructions": "For an unfinished task reflection, start with observable facts: what happened, in what order, and what you actually did. Then separate interpretation from evidence, naming one choice that was within your control. Write one small, concrete next step and when you might try it. Leave anything unfinished unfinished; the journal keeps no score.",
+    "prompts": [
+      "Keep names and private details out; use roles instead.",
+      "What stayed uncertain, and is that acceptable for now?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "An unfinished task reflection",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What happened, in order?",
+            "What did I notice?",
+            "What did I do?"
+          ]
+        },
+        {
+          "heading": "Make sense of it",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What helped or hindered?",
+            "What was within my control?",
+            "Another way to read it?"
+          ]
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-17",
+    "slug": "reflection-journals-feedback-received-and-next-action",
+    "title": "Reflection Journals: Feedback received and next action",
+    "summary": "A private paper journal for feedback received and next action: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "instructions": "Approach feedback received and next action the way you would a notebook page nobody else will read: specific, ordinary, and honest. Notice one detail you would normally overlook, test an alternative explanation for it, and end with something you would keep, change, or simply continue. If a line of thought is better left unwritten, write “skip” and move on.",
+    "prompts": [
+      "End with one thing to keep doing exactly as is.",
+      "If you revisited this in a month, what might read differently?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Notice",
+          "columns": [
+            "What happened?",
+            "What helped?"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Feedback received and next action",
+          "columns": [
+            "One choice within my control",
+            "What I would keep or change"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When I might try it"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-18",
+    "slug": "reflection-journals-a-week-of-observations",
+    "title": "Reflection Journals: A week of observations",
+    "summary": "An optional reflection journal for a week of observations, paced to notice facts first, interpret second, and choose one small next step.",
+    "instructions": "Choose an ordinary moment connected with a week of observations, not a private event you would rather keep off paper. Describe what happened before evaluating it, and skip any prompt you prefer not to answer — blank fields are complete answers here. This is an optional reflection sheet, not a mental-health assessment or treatment; nothing is submitted or stored.",
+    "prompts": [
+      "Describe the moment in plain sequence before judging it.",
+      "What detail would you have missed without this page?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "A week of observations",
+          "columns": [
+            "Evidence",
+            "Interpretation"
+          ],
+          "rows": 4
+        },
+        {
+          "heading": "Perspective check",
+          "columns": [
+            "Another viewpoint",
+            "What it changes"
+          ],
+          "rows": 3
+        },
+        {
+          "heading": "Keep / change / release",
+          "columns": [
+            "Keep doing",
+            "Change next time",
+            "Let go of"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-19",
+    "slug": "reflection-journals-a-month-of-lessons",
+    "title": "Reflection Journals: A month of lessons",
+    "summary": "Reflect on a month of lessons with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "instructions": "For a month of lessons, start with observable facts: what happened, in what order, and what you actually did. Then separate interpretation from evidence, naming one choice that was within your control. Write one small, concrete next step and when you might try it. Leave anything unfinished unfinished; the journal keeps no score.",
+    "prompts": [
+      "Name one choice that was genuinely within your control.",
+      "What evidence supports the story you are telling yourself?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Start here",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "The moment, plainly",
+            "Why it stayed with me",
+            "What I felt at the time"
+          ]
+        },
+        {
+          "heading": "A month of lessons",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What I learned",
+            "What remains unclear",
+            "One small next step"
+          ]
+        }
+      ]
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "O10",
+    "slotId": "O10-20",
+    "slug": "reflection-journals-a-letter-to-a-future-self",
+    "title": "Reflection Journals: A letter to a future self",
+    "summary": "A private paper journal for a letter to a future self: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "instructions": "Approach a letter to a future self the way you would a notebook page nobody else will read: specific, ordinary, and honest. Notice one detail you would normally overlook, test an alternative explanation for it, and end with something you would keep, change, or simply continue. If a line of thought is better left unwritten, write “skip” and move on.",
+    "prompts": [
+      "Write the next step small enough to do this week.",
+      "Which assumption did this reflection quietly challenge?"
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "A letter to a future self",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What happened, in order?",
+            "What did I notice?",
+            "What did I do?"
+          ]
+        },
+        {
+          "heading": "Make sense of it",
+          "columns": [
+            "Prompt",
+            "Response"
+          ],
+          "rows": 3,
+          "labels": [
+            "What helped or hindered?",
+            "What was within my control?",
+            "Another way to read it?"
+          ]
+        },
+        {
+          "heading": "Next step",
+          "columns": [
+            "One small action",
+            "When"
+          ],
+          "rows": 2
+        }
+      ]
+    },
+    "layout": "ledger"
+  }
+]

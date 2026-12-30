@@ -9,8 +9,15 @@ unique(plan.categories.map(c => c.id), 'category IDs');
 unique(plan.categories.map(c => c.slug), 'category slugs');
 const activities = plan.categories.flatMap(c => c.activities);
 // Every leaf needs at least its slot minimum (20 unless it declares targetActivities). Extra slots are allowed
-// without renumbering existing IDs; the plan total follows them. A leaf may also declare liveMinimum, the number of
-// slots that must be implemented or reviewed as live sheets.
+// without renumbering existing IDs; the plan total follows them. Every leaf declares liveMinimum, the number of
+// slots that must be implemented or reviewed as live sheets: a complete leaf's slot target, or a partial leaf's
+// current live floor (which can only move up as batches land).
+const LIVE_STATUSES = new Set(['implemented', 'existing-live-reviewed']);
+const expectedPublicationState = (category) => {
+  const live = category.activities.filter(a => LIVE_STATUSES.has(a.status)).length;
+  if (category.teacherFocused || live === category.activities.length) return 'implemented';
+  return live > 0 ? 'partial-routed' : 'planned-not-routed';
+};
 const slotTarget = (category) => category.targetActivities ?? 20;
 assert.equal(plan.categories.find(c => c.id === 'P03').targetActivities, 30, 'Mazes keeps its seasonal-batch minimum of 30');
 assert.equal(activities.length, plan.targetActivities, 'the plan total matches the sum of its leaves');
@@ -26,7 +33,7 @@ for (const category of plan.categories) {
   }
   assert.ok(plan.collections.some(c => c.id === category.collection));
   assert.ok(category.evidence.every(id => sources.has(id)));
-  assert.equal(category.publicationState, category.teacherFocused ? 'implemented' : category.activities.some(a => a.status === 'implemented') ? 'partial-not-routed' : 'planned-not-routed');
+  assert.equal(category.publicationState, expectedPublicationState(category), `${category.id} publication state reflects its live sheets`);
   assert.equal(category.monthlySearchVolume, null);
   for (const activity of category.activities) {
     for (const key of ['title', 'brief', 'format', 'answerPolicy', 'acceptance', 'status']) assert.ok(activity[key]?.length, `${activity.id}: ${key}`);
@@ -52,7 +59,7 @@ if (process.argv.includes('--write-docs')) {
   for (const collection of plan.collections) {
     md += `\n## ${collection.name}\n\n`;
     for (const c of plan.categories.filter(c => c.collection === collection.id)) {
-      md += `### ${c.id} — ${c.name}${c.teacherFocused ? ' (teacher-focused)' : ''}\n\nProposed hub: \`${c.path}\` (${c.teacherFocused ? 'implemented' : 'not routed'}). Audiences: ${c.audiences.join(', ')}. Production priority: ${c.priority}; not a measured SEO rank. Evidence: ${c.evidence.join(', ')} (family observation plus editorial inference).\n\n**Leaf contract:** ${c.objective}\n\n`;
+      md += `### ${c.id} — ${c.name}${c.teacherFocused ? ' (teacher-focused)' : ''}\n\nProposed hub: \`${c.path}\` (${c.publicationState}). Audiences: ${c.audiences.join(', ')}. Production priority: ${c.priority}; not a measured SEO rank. Evidence: ${c.evidence.join(', ')} (family observation plus editorial inference).\n\n**Leaf contract:** ${c.objective}\n\n`;
       for (const a of c.activities) md += `#### ${a.id} — ${a.title}\n\n- **Action / status:** ${a.action}; ${a.status}.\n- **Canonical path:** \`${a.canonicalPath}\`.\n- **Audience:** ${c.audiences.join(', ')}.\n- **Task:** ${a.brief}\n- **Format/instructions contract:** ${a.format}. ${c.objective}\n- **Answer guide:** ${a.answerPolicy}.\n- **Acceptance:** ${a.acceptance} All production and print gates in IA-AND-WIREFRAMES.md also apply.\n\n`;
     }
   }

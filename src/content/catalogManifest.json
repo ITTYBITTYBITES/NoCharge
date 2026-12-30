@@ -17016,6 +17016,2723 @@
     "googlePlayUrl": null
   },
   {
+    "id": "printable-weekly-planners-study-deadlines-and-work-blocks",
+    "slug": "weekly-planners-study-deadlines-and-work-blocks",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Study deadlines and work blocks",
+    "summary": "A one-week planner built around study deadlines and work blocks, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-project-milestones-week",
+    "slug": "weekly-planners-project-milestones-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Project milestones week",
+    "summary": "Plan project milestones week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-errands-grouped-by-location",
+    "slug": "weekly-planners-errands-grouped-by-location",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Errands grouped by location",
+    "summary": "A weekly workflow sheet for errands grouped by location that balances a realistic schedule with space to notice what the week actually taught you.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-household-responsibilities-week",
+    "slug": "weekly-planners-household-responsibilities-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Household responsibilities week",
+    "summary": "A one-week planner built around household responsibilities week, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-meal-ideas-and-grocery-notes-week",
+    "slug": "weekly-planners-meal-ideas-and-grocery-notes-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Meal ideas and grocery notes week",
+    "summary": "Plan meal ideas and grocery notes week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-practice-sessions-week",
+    "slug": "weekly-planners-practice-sessions-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Practice sessions week",
+    "summary": "A weekly workflow sheet for practice sessions week that balances a realistic schedule with space to notice what the week actually taught you.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-reading-sessions-week",
+    "slug": "weekly-planners-reading-sessions-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Reading sessions week",
+    "summary": "A one-week planner built around reading sessions week, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-creative-work-and-review-week",
+    "slug": "weekly-planners-creative-work-and-review-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Creative work and review week",
+    "summary": "Plan creative work and review week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-meeting-preparation-week",
+    "slug": "weekly-planners-meeting-preparation-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Meeting preparation week",
+    "summary": "A weekly workflow sheet for meeting preparation week that balances a realistic schedule with space to notice what the week actually taught you.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-volunteer-availability-week",
+    "slug": "weekly-planners-volunteer-availability-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Volunteer availability week",
+    "summary": "A one-week planner built around volunteer availability week, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-work-and-personal-boundary-week",
+    "slug": "weekly-planners-work-and-personal-boundary-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Work and personal boundary week",
+    "summary": "Plan work and personal boundary week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-flexible-unscheduled-week",
+    "slug": "weekly-planners-flexible-unscheduled-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Flexible unscheduled week",
+    "summary": "A weekly workflow sheet for flexible unscheduled week that balances a realistic schedule with space to notice what the week actually taught you.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-two-person-coordination-week",
+    "slug": "weekly-planners-two-person-coordination-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Two-person coordination week",
+    "summary": "A one-week planner built around two-person coordination week, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-weekend-preparation-week",
+    "slug": "weekly-planners-weekend-preparation-week",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Weekend preparation week",
+    "summary": "Plan weekend preparation week across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-weekly-time-estimate-review",
+    "slug": "weekly-planners-weekly-time-estimate-review",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Weekly time estimate review",
+    "summary": "A weekly workflow sheet for weekly time estimate review that balances a realistic schedule with space to notice what the week actually taught you.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-weekly-unfinished-tasks-reset",
+    "slug": "weekly-planners-weekly-unfinished-tasks-reset",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Weekly unfinished tasks reset",
+    "summary": "A one-week planner built around weekly unfinished tasks reset, with room for priorities, day-by-day commitments, and an end-of-week review.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-one-goal-weekly-action-plan",
+    "slug": "weekly-planners-one-goal-weekly-action-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: One-goal weekly action plan",
+    "summary": "Plan one-goal weekly action plan across a full week: fixed points first, flexible work second, and a deliberate carryover strip at the end.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-weekly-planners-weekly-plan-and-reflection-spread",
+    "slug": "weekly-planners-weekly-plan-and-reflection-spread",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Weekly Planners: Weekly plan and reflection spread",
+    "summary": "A weekly workflow sheet for weekly plan and reflection spread that balances a realistic schedule with space to notice what the week actually taught you.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-family-dates-overview",
+    "slug": "monthly-planners-family-dates-overview",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Family dates overview",
+    "summary": "An undated month planner for family dates overview, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-school-assignment-month",
+    "slug": "monthly-planners-school-assignment-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: School assignment month",
+    "summary": "Map school assignment month onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-reading-intentions-month",
+    "slug": "monthly-planners-reading-intentions-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Reading intentions month",
+    "summary": "A month-at-a-glance planning sheet for reading intentions month that keeps recurring commitments visible without forcing a specific calendar month.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-practice-session-month",
+    "slug": "monthly-planners-practice-session-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Practice session month",
+    "summary": "An undated month planner for practice session month, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-household-maintenance-reminders-month",
+    "slug": "monthly-planners-household-maintenance-reminders-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Household maintenance reminders month",
+    "summary": "Map household maintenance reminders month onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-event-preparation-month",
+    "slug": "monthly-planners-event-preparation-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Event preparation month",
+    "summary": "A month-at-a-glance planning sheet for event preparation month that keeps recurring commitments visible without forcing a specific calendar month.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-creative-production-month",
+    "slug": "monthly-planners-creative-production-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Creative production month",
+    "summary": "An undated month planner for creative production month, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-volunteer-commitments-month",
+    "slug": "monthly-planners-volunteer-commitments-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Volunteer commitments month",
+    "summary": "Map volunteer commitments month onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-travel-preparation-month",
+    "slug": "monthly-planners-travel-preparation-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Travel preparation month",
+    "summary": "A month-at-a-glance planning sheet for travel preparation month that keeps recurring commitments visible without forcing a specific calendar month.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-library-return-dates-month",
+    "slug": "monthly-planners-library-return-dates-month",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Library return dates month",
+    "summary": "An undated month planner for library return dates month, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-monthly-review-and-reset",
+    "slug": "monthly-planners-monthly-review-and-reset",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Monthly review and reset",
+    "summary": "Map monthly review and reset onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-monthly-task-distribution",
+    "slug": "monthly-planners-monthly-task-distribution",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Monthly task distribution",
+    "summary": "A month-at-a-glance planning sheet for monthly task distribution that keeps recurring commitments visible without forcing a specific calendar month.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-four-week-focus-cycle",
+    "slug": "monthly-planners-four-week-focus-cycle",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Four-week focus cycle",
+    "summary": "An undated month planner for four-week focus cycle, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-five-week-focus-cycle",
+    "slug": "monthly-planners-five-week-focus-cycle",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Five-week focus cycle",
+    "summary": "Map five-week focus cycle onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-quarter-to-month-breakdown",
+    "slug": "monthly-planners-quarter-to-month-breakdown",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Quarter-to-month breakdown",
+    "summary": "A month-at-a-glance planning sheet for quarter-to-month breakdown that keeps recurring commitments visible without forcing a specific calendar month.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-month-end-carry-forward-plan",
+    "slug": "monthly-planners-month-end-carry-forward-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Month-end carry-forward plan",
+    "summary": "An undated month planner for month-end carry-forward plan, with a four-week rhythm, dated commitments when they are known, and a month-end carry-forward.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-recurring-dates-reference",
+    "slug": "monthly-planners-recurring-dates-reference",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Recurring dates reference",
+    "summary": "Map recurring dates reference onto an un-dated month: important dates first, weekly focus second, and a calm review before the next month begins.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-monthly-planners-monthly-workload-balance-overview",
+    "slug": "monthly-planners-monthly-workload-balance-overview",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Monthly Planners & Calendars: Monthly workload balance overview",
+    "summary": "A month-at-a-glance planning sheet for monthly workload balance overview that keeps recurring commitments visible without forcing a specific calendar month.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-deliverable-breakdown-tree",
+    "slug": "project-planners-deliverable-breakdown-tree",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Deliverable breakdown tree",
+    "summary": "A project workflow sheet for deliverable breakdown tree, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-milestone-and-dependency-map",
+    "slug": "project-planners-milestone-and-dependency-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Milestone and dependency map",
+    "summary": "Plan milestone and dependency map on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-task-owner-responsibility-table",
+    "slug": "project-planners-task-owner-responsibility-table",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Task owner responsibility table",
+    "summary": "A practical project organizer for task owner responsibility table — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-materials-and-resources-checklist",
+    "slug": "project-planners-materials-and-resources-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Materials and resources checklist",
+    "summary": "A project workflow sheet for materials and resources checklist, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-project-question-log",
+    "slug": "project-planners-project-question-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Project question log",
+    "summary": "Plan project question log on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-assumptions-to-verify-log",
+    "slug": "project-planners-assumptions-to-verify-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Assumptions to verify log",
+    "summary": "A practical project organizer for assumptions to verify log — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-decision-and-rationale-record",
+    "slug": "project-planners-decision-and-rationale-record",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Decision and rationale record",
+    "summary": "A project workflow sheet for decision and rationale record, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-risk-and-fallback-planning",
+    "slug": "project-planners-risk-and-fallback-planning",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Risk and fallback planning",
+    "summary": "Plan risk and fallback planning on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-simple-project-timeline",
+    "slug": "project-planners-simple-project-timeline",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Simple project timeline",
+    "summary": "A practical project organizer for simple project timeline — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-weekly-project-checkpoint",
+    "slug": "project-planners-weekly-project-checkpoint",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Weekly project checkpoint",
+    "summary": "A project workflow sheet for weekly project checkpoint, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-feedback-collection-organizer",
+    "slug": "project-planners-feedback-collection-organizer",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Feedback collection organizer",
+    "summary": "Plan feedback collection organizer on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-revision-priority-worksheet",
+    "slug": "project-planners-revision-priority-worksheet",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Revision priority worksheet",
+    "summary": "A practical project organizer for revision priority worksheet — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-prototype-test-record",
+    "slug": "project-planners-prototype-test-record",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Prototype test record",
+    "summary": "A project workflow sheet for prototype test record, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-volunteer-project-coordination",
+    "slug": "project-planners-volunteer-project-coordination",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Volunteer project coordination",
+    "summary": "Plan volunteer project coordination on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-school-project-work-breakdown",
+    "slug": "project-planners-school-project-work-breakdown",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: School project work breakdown",
+    "summary": "A practical project organizer for school project work breakdown — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-creative-commission-personal-checklist",
+    "slug": "project-planners-creative-commission-personal-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Creative commission personal checklist",
+    "summary": "A project workflow sheet for creative commission personal checklist, with space for scope, owners, dependencies, and a review that turns decisions into next steps.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-project-handoff-checklist",
+    "slug": "project-planners-project-handoff-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Project handoff checklist",
+    "summary": "Plan project handoff checklist on one page: break the work into deliverables, assign owners, surface risks early, and track decisions as you go.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-project-planners-project-retrospective-and-lessons",
+    "slug": "project-planners-project-retrospective-and-lessons",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Project Planners: Project retrospective and lessons",
+    "summary": "A practical project organizer for project retrospective and lessons — milestones, questions, assumptions, and handoff notes kept where the work happens.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-daily-reading-session-log",
+    "slug": "reading-logs-daily-reading-session-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Daily reading session log",
+    "summary": "Log daily reading session log with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-weekly-reading-session-log",
+    "slug": "reading-logs-weekly-reading-session-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Weekly reading session log",
+    "summary": "A book-tracker page for weekly reading session log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-monthly-reading-intentions-log",
+    "slug": "reading-logs-monthly-reading-intentions-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Monthly reading intentions log",
+    "summary": "A reading tracking sheet for monthly reading intentions log, with structured session records, honest stopping points, and a place for memorable lines.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-books-finished-tracker",
+    "slug": "reading-logs-books-finished-tracker",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Books finished tracker",
+    "summary": "Log books finished tracker with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-books-to-read-next-list",
+    "slug": "reading-logs-books-to-read-next-list",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Books to read next list",
+    "summary": "A book-tracker page for books to read next list: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-library-borrowing-and-returns-log",
+    "slug": "reading-logs-library-borrowing-and-returns-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Library borrowing and returns log",
+    "summary": "A reading tracking sheet for library borrowing and returns log, with structured session records, honest stopping points, and a place for memorable lines.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-shared-reading-session-log",
+    "slug": "reading-logs-shared-reading-session-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Shared reading session log",
+    "summary": "Log shared reading session log with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-read-aloud-family-log",
+    "slug": "reading-logs-read-aloud-family-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Read-aloud family log",
+    "summary": "A book-tracker page for read-aloud family log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-book-club-schedule-log",
+    "slug": "reading-logs-book-club-schedule-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Book-club schedule log",
+    "summary": "A reading tracking sheet for book-club schedule log, with structured session records, honest stopping points, and a place for memorable lines.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-audiobook-listening-log",
+    "slug": "reading-logs-audiobook-listening-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Audiobook listening log",
+    "summary": "Log audiobook listening log with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-reading-format-comparison-log",
+    "slug": "reading-logs-reading-format-comparison-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Reading format comparison log",
+    "summary": "A book-tracker page for reading format comparison log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-genre-exploration-tracker",
+    "slug": "reading-logs-genre-exploration-tracker",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Genre exploration tracker",
+    "summary": "A reading tracking sheet for genre exploration tracker, with structured session records, honest stopping points, and a place for memorable lines.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-author-exploration-tracker",
+    "slug": "reading-logs-author-exploration-tracker",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Author exploration tracker",
+    "summary": "Log author exploration tracker with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-reading-comfort-observation-log",
+    "slug": "reading-logs-reading-comfort-observation-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Reading comfort observation log",
+    "summary": "A book-tracker page for reading comfort observation log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-reading-interruption-reflection",
+    "slug": "reading-logs-reading-interruption-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Reading interruption reflection",
+    "summary": "A reading tracking sheet for reading interruption reflection, with structured session records, honest stopping points, and a place for memorable lines.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-chapter-stopping-point-log",
+    "slug": "reading-logs-chapter-stopping-point-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Chapter stopping-point log",
+    "summary": "Log chapter stopping-point log with dates, pages, and minutes that add up — plus room for reactions while the reading is still fresh.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reading-logs-reading-quote-reference-log",
+    "slug": "reading-logs-reading-quote-reference-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reading Logs & Book Trackers: Reading quote reference log",
+    "summary": "A book-tracker page for reading quote reference log: sessions, loans, and exits recorded neatly enough to find again months later.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-revision-topic-inventory",
+    "slug": "study-planners-revision-topic-inventory",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Revision topic inventory",
+    "summary": "A study planning sheet for revision topic inventory, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-retrieval-practice-session-plan",
+    "slug": "study-planners-retrieval-practice-session-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Retrieval practice session plan",
+    "summary": "Plan retrieval practice session plan backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-spaced-review-calendar-template",
+    "slug": "study-planners-spaced-review-calendar-template",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Spaced review calendar template",
+    "summary": "A study workflow page for spaced review calendar template that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-exam-preparation-checklist",
+    "slug": "study-planners-exam-preparation-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Exam preparation checklist",
+    "summary": "A study planning sheet for exam preparation checklist, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-reading-assignment-work-plan",
+    "slug": "study-planners-reading-assignment-work-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Reading assignment work plan",
+    "summary": "Plan reading assignment work plan backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-problem-set-progress-tracker",
+    "slug": "study-planners-problem-set-progress-tracker",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Problem-set progress tracker",
+    "summary": "A study workflow page for problem-set progress tracker that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-research-source-collection-plan",
+    "slug": "study-planners-research-source-collection-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Research source collection plan",
+    "summary": "A study planning sheet for research source collection plan, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-essay-deadline-work-back-plan",
+    "slug": "study-planners-essay-deadline-work-back-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Essay deadline work-back plan",
+    "summary": "Plan essay deadline work-back plan backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-presentation-rehearsal-schedule",
+    "slug": "study-planners-presentation-rehearsal-schedule",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Presentation rehearsal schedule",
+    "summary": "A study workflow page for presentation rehearsal schedule that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-study-group-agenda",
+    "slug": "study-planners-study-group-agenda",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Study group agenda",
+    "summary": "A study planning sheet for study group agenda, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-question-to-ask-a-teacher-log",
+    "slug": "study-planners-question-to-ask-a-teacher-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Question to ask a teacher log",
+    "summary": "Plan question to ask a teacher log backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-feedback-to-action-worksheet",
+    "slug": "study-planners-feedback-to-action-worksheet",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Feedback-to-action worksheet",
+    "summary": "A study workflow page for feedback-to-action worksheet that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-practice-test-error-review",
+    "slug": "study-planners-practice-test-error-review",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Practice test error review",
+    "summary": "A study planning sheet for practice test error review, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-course-requirement-overview",
+    "slug": "study-planners-course-requirement-overview",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Course requirement overview",
+    "summary": "Plan course requirement overview backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-weekly-subject-balance-plan",
+    "slug": "study-planners-weekly-subject-balance-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Weekly subject balance plan",
+    "summary": "A study workflow page for weekly subject balance plan that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-independent-learning-project-plan",
+    "slug": "study-planners-independent-learning-project-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Independent learning project plan",
+    "summary": "A study planning sheet for independent learning project plan, with topic inventory, timed sessions, and review built in before the deadline arrives.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-study-environment-experiment-log",
+    "slug": "study-planners-study-environment-experiment-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: Study environment experiment log",
+    "summary": "Plan study environment experiment log backwards from the assessment date: topics, sessions, and spaced reviews scheduled while there is still slack.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-study-planners-end-of-topic-review-checklist",
+    "slug": "study-planners-end-of-topic-review-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Study & Assignment Planners: End-of-topic review checklist",
+    "summary": "A study workflow page for end-of-topic review checklist that turns a syllabus into sessions, checks understanding early, and converts feedback into action.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-typing-accuracy-practice-log",
+    "slug": "practice-logs-typing-accuracy-practice-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Typing accuracy practice log",
+    "summary": "A practice log for typing accuracy practice log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-language-conversation-practice-log",
+    "slug": "practice-logs-language-conversation-practice-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Language conversation practice log",
+    "summary": "Track language conversation practice log session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-handwriting-comfort-practice-log",
+    "slug": "practice-logs-handwriting-comfort-practice-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Handwriting comfort practice log",
+    "summary": "A skill-building record for handwriting comfort practice log — what you practiced, what actually improved, and what to change next time.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-public-speaking-rehearsal-log",
+    "slug": "practice-logs-public-speaking-rehearsal-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Public speaking rehearsal log",
+    "summary": "A practice log for public speaking rehearsal log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-chess-position-study-log",
+    "slug": "practice-logs-chess-position-study-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Chess position study log",
+    "summary": "Track chess position study log session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-puzzle-solving-method-log",
+    "slug": "practice-logs-puzzle-solving-method-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Puzzle solving method log",
+    "summary": "A skill-building record for puzzle solving method log — what you practiced, what actually improved, and what to change next time.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-craft-technique-trial-log",
+    "slug": "practice-logs-craft-technique-trial-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Craft technique trial log",
+    "summary": "A practice log for craft technique trial log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-dance-sequence-personal-notes",
+    "slug": "practice-logs-dance-sequence-personal-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Dance sequence personal notes",
+    "summary": "Track dance sequence personal notes session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-theater-line-rehearsal-log",
+    "slug": "practice-logs-theater-line-rehearsal-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Theater line rehearsal log",
+    "summary": "A skill-building record for theater line rehearsal log — what you practiced, what actually improved, and what to change next time.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-gardening-task-learning-log",
+    "slug": "practice-logs-gardening-task-learning-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Gardening task learning log",
+    "summary": "A practice log for gardening task learning log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-photography-setting-experiment-log",
+    "slug": "practice-logs-photography-setting-experiment-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Photography setting experiment log",
+    "summary": "Track photography setting experiment log session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-cooking-technique-reflection-log",
+    "slug": "practice-logs-cooking-technique-reflection-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Cooking technique reflection log",
+    "summary": "A skill-building record for cooking technique reflection log — what you practiced, what actually improved, and what to change next time.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-coding-exercise-reflection-log",
+    "slug": "practice-logs-coding-exercise-reflection-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Coding exercise reflection log",
+    "summary": "A practice log for coding exercise reflection log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-sewing-seam-practice-log",
+    "slug": "practice-logs-sewing-seam-practice-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Sewing seam practice log",
+    "summary": "Track sewing seam practice log session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-calligraphy-stroke-practice-log",
+    "slug": "practice-logs-calligraphy-stroke-practice-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Calligraphy stroke practice log",
+    "summary": "A skill-building record for calligraphy stroke practice log — what you practiced, what actually improved, and what to change next time.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-memory-strategy-comparison-log",
+    "slug": "practice-logs-memory-strategy-comparison-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Memory strategy comparison log",
+    "summary": "A practice log for memory strategy comparison log, with dated sessions, honest results, and a weekly review that turns observations into adjustments.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-weekly-skill-feedback-review",
+    "slug": "practice-logs-weekly-skill-feedback-review",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Weekly skill feedback review",
+    "summary": "Track weekly skill feedback review session by session: focus, repetitions, results, and the one tweak that made the next attempt better.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-practice-logs-practice-goal-reset-worksheet",
+    "slug": "practice-logs-practice-goal-reset-worksheet",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Practice & Skill Logs: Practice goal reset worksheet",
+    "summary": "A skill-building record for practice goal reset worksheet — what you practiced, what actually improved, and what to change next time.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-weekly-supply-restock-list",
+    "slug": "household-checklists-weekly-supply-restock-list",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Weekly supply restock list",
+    "summary": "A household checklist for weekly supply restock list, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-pantry-inventory-blank-list",
+    "slug": "household-checklists-pantry-inventory-blank-list",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Pantry inventory blank list",
+    "summary": "Stay on top of pantry inventory blank list with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-freezer-inventory-blank-list",
+    "slug": "household-checklists-freezer-inventory-blank-list",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Freezer inventory blank list",
+    "summary": "A practical home organizer for freezer inventory blank list — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-grocery-list-by-store-area",
+    "slug": "household-checklists-grocery-list-by-store-area",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Grocery list by store area",
+    "summary": "A household checklist for grocery list by store area, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-meal-preparation-task-list",
+    "slug": "household-checklists-meal-preparation-task-list",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Meal preparation task list",
+    "summary": "Stay on top of meal preparation task list with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-laundry-workflow-checklist",
+    "slug": "household-checklists-laundry-workflow-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Laundry workflow checklist",
+    "summary": "A practical home organizer for laundry workflow checklist — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-guest-room-preparation-checklist",
+    "slug": "household-checklists-guest-room-preparation-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Guest room preparation checklist",
+    "summary": "A household checklist for guest room preparation checklist, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-moving-box-inventory",
+    "slug": "household-checklists-moving-box-inventory",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Moving box inventory",
+    "summary": "Stay on top of moving box inventory with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-move-in-room-condition-notes",
+    "slug": "household-checklists-move-in-room-condition-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Move-in room condition notes",
+    "summary": "A practical home organizer for move-in room condition notes — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-travel-packing-by-activity",
+    "slug": "household-checklists-travel-packing-by-activity",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Travel packing by activity",
+    "summary": "A household checklist for travel packing by activity, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-weekend-bag-packing-checklist",
+    "slug": "household-checklists-weekend-bag-packing-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Weekend bag packing checklist",
+    "summary": "Stay on top of weekend bag packing checklist with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-school-bag-preparation-checklist",
+    "slug": "household-checklists-school-bag-preparation-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: School bag preparation checklist",
+    "summary": "A practical home organizer for school bag preparation checklist — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-home-workspace-reset",
+    "slug": "household-checklists-home-workspace-reset",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Home workspace reset",
+    "summary": "A household checklist for home workspace reset, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-donation-sorting-checklist",
+    "slug": "household-checklists-donation-sorting-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Donation sorting checklist",
+    "summary": "Stay on top of donation sorting checklist with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-borrowed-item-return-log",
+    "slug": "household-checklists-borrowed-item-return-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Borrowed item return log",
+    "summary": "A practical home organizer for borrowed item return log — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-seasonal-storage-inventory",
+    "slug": "household-checklists-seasonal-storage-inventory",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Seasonal storage inventory",
+    "summary": "A household checklist for seasonal storage inventory, with tick-boxes where they help and notes space where a plain box would hide useful detail.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-houseplant-care-observation-log",
+    "slug": "household-checklists-houseplant-care-observation-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Houseplant care observation log",
+    "summary": "Stay on top of houseplant care observation log with a room-by-room or task-by-task checklist designed to be finished, filed, and reused.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-household-checklists-household-recurring-task-calendar",
+    "slug": "household-checklists-household-recurring-task-calendar",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Household Checklists: Household recurring task calendar",
+    "summary": "A practical home organizer for household recurring task calendar — inventories, restocks, and recurring tasks kept visible instead of remembered.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-decision-and-its-reasons",
+    "slug": "reflection-journals-a-decision-and-its-reasons",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A decision and its reasons",
+    "summary": "An optional reflection journal for a decision and its reasons, paced to notice facts first, interpret second, and choose one small next step.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-an-unexpected-result-reflection",
+    "slug": "reflection-journals-an-unexpected-result-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: An unexpected result reflection",
+    "summary": "Reflect on an unexpected result reflection with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-helpful-conversation-reflection",
+    "slug": "reflection-journals-a-helpful-conversation-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A helpful conversation reflection",
+    "summary": "A private paper journal for a helpful conversation reflection: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-completed-project-reflection",
+    "slug": "reflection-journals-a-completed-project-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A completed project reflection",
+    "summary": "An optional reflection journal for a completed project reflection, paced to notice facts first, interpret second, and choose one small next step.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-difficult-task-strategy-review",
+    "slug": "reflection-journals-a-difficult-task-strategy-review",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A difficult task strategy review",
+    "summary": "Reflect on a difficult task strategy review with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-new-place-observation-journal",
+    "slug": "reflection-journals-a-new-place-observation-journal",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A new place observation journal",
+    "summary": "A private paper journal for a new place observation journal: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-creative-experiment-reflection",
+    "slug": "reflection-journals-a-creative-experiment-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A creative experiment reflection",
+    "summary": "An optional reflection journal for a creative experiment reflection, paced to notice facts first, interpret second, and choose one small next step.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-reading-experience-reflection",
+    "slug": "reflection-journals-a-reading-experience-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A reading experience reflection",
+    "summary": "Reflect on a reading experience reflection with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-collaboration-reflection",
+    "slug": "reflection-journals-a-collaboration-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A collaboration reflection",
+    "summary": "A private paper journal for a collaboration reflection: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-personal-priority-review",
+    "slug": "reflection-journals-a-personal-priority-review",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A personal priority review",
+    "summary": "An optional reflection journal for a personal priority review, paced to notice facts first, interpret second, and choose one small next step.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-question-worth-exploring",
+    "slug": "reflection-journals-a-question-worth-exploring",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A question worth exploring",
+    "summary": "Reflect on a question worth exploring with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-change-in-perspective-reflection",
+    "slug": "reflection-journals-a-change-in-perspective-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A change in perspective reflection",
+    "summary": "A private paper journal for a change in perspective reflection: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-small-achievement-record",
+    "slug": "reflection-journals-a-small-achievement-record",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A small achievement record",
+    "summary": "An optional reflection journal for a small achievement record, paced to notice facts first, interpret second, and choose one small next step.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-an-unfinished-task-reflection",
+    "slug": "reflection-journals-an-unfinished-task-reflection",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: An unfinished task reflection",
+    "summary": "Reflect on an unfinished task reflection with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-feedback-received-and-next-action",
+    "slug": "reflection-journals-feedback-received-and-next-action",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: Feedback received and next action",
+    "summary": "A private paper journal for feedback received and next action: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-week-of-observations",
+    "slug": "reflection-journals-a-week-of-observations",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A week of observations",
+    "summary": "An optional reflection journal for a week of observations, paced to notice facts first, interpret second, and choose one small next step.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-month-of-lessons",
+    "slug": "reflection-journals-a-month-of-lessons",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A month of lessons",
+    "summary": "Reflect on a month of lessons with structured prompts that keep description separate from judgment, and everything written stay on the page.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-reflection-journals-a-letter-to-a-future-self",
+    "slug": "reflection-journals-a-letter-to-a-future-self",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Reflection Journals: A letter to a future self",
+    "summary": "A private paper journal for a letter to a future self: ordinary moments, honest evidence, and a next step small enough to actually take.",
+    "category": "Planning & Logs",
+    "tags": [
+      "printable",
+      "planning"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
     "id": "printable-count-and-compare-small-collections",
     "slug": "count-and-compare-small-collections",
     "section": "printables",
