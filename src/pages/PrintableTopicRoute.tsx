@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ShareControl } from '../components/ShareControl';
 import { Link, useParams } from 'react-router';
 import { PaginatedPrintables } from '../components/PaginatedPrintables';
@@ -10,6 +10,17 @@ import { NotFoundPage } from './NotFoundPage';
 import { LevelDesignHubIntro } from '../components/LevelDesignHubIntro';
 import { LEVEL_DESIGN_TOPIC_SLUG } from '../content/level-design-workflow';
 export { getTeacherTopicDescription } from '../content/printableTopicPresentation';
+
+/** Deterministic per-topic seed used for SSR and first client render, so the
+ *  prerendered slider hydrates without a text/structure mismatch. The session
+ *  rotation below replaces it in an effect after mount. */
+function stableTopicSeed(value: string): number {
+  let hash = 2166136261;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = Math.imul(hash ^ value.charCodeAt(index), 16777619);
+  }
+  return (hash >>> 0) || 1;
+}
 
 /** One seed per browser session, so the "Keep exploring" rotation differs between
  *  visits but stays stable while a visitor is tapping through the slider. */
@@ -43,9 +54,13 @@ export function PrintableTopicRoute() {
   const { slug } = useParams();
   const topics = getPublishedPrintableTopics();
   const topic = topics.find(candidate => candidate.slug === slug);
+  const [exploreSeed, setExploreSeed] = useState(() => stableTopicSeed(topic?.slug ?? ''));
+  useEffect(() => {
+    setExploreSeed(exploreSessionSeed());
+  }, []);
   const rotatedSheets = useMemo(
-    () => seededPick(topic?.entries ?? [], 4, exploreSessionSeed()),
-    [topic],
+    () => seededPick(topic?.entries ?? [], 4, exploreSeed),
+    [topic, exploreSeed],
   );
   if (!topic) return <NotFoundPage />;
   const category = getPrintableCategories().find(candidate => candidate.slug === topic.collection)!;
