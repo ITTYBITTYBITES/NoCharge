@@ -2,7 +2,7 @@
 
 Generated from `production-plan.json` with `node scripts/validate-printables-plan.mjs --write-docs`.
 
-1,210 target slots: 62 existing-review slots and 1,148 original activities. 1006 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch. Remaining original activities are briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
+1,210 target slots: 62 existing-review slots and 1,148 original activities. 1148 new activities are implemented; the 74 empty-category starters, teacher batch, P03 maze batch, and the P02 nonogram and W01 word-search batches are included. P03-01 is reviewed and retained; P03-02–30 are original mazes with verified answer paths; P03-21–30 are the Christmas-themed maze batch; the 143 Planning & Logs O02-O05, O06-O08 and O10 slots and the 142 Art & Design A01-A05, A07-A09 slots are the final completion batches. 0 original activities remain as briefs, not finished worksheets. Exactly ten teacher-focused leaves (E01–E10) sit within the 60.
 
 ## Research references
 
@@ -8376,7 +8376,7 @@ Proposed hub: `/printables/topics/reflection-journals/` (implemented). Audiences
 
 ### A01 — Graph & Coordinate Paper
 
-Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: makers, students, teachers. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/graph-paper/` (implemented). Audiences: makers, students, teachers. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Generate precise vector grids with dimensions, unit labels, and a scale-check mark; paper size and line weight are options, not separate indexable pages.
 
@@ -8402,7 +8402,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-03 — Graph & Coordinate Paper: First-quadrant plotting plane
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-first-quadrant-plotting-plane/`.
 - **Audience:** makers, students, teachers.
 - **Task:** First-quadrant plotting plane
@@ -8412,7 +8412,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-04 — Graph & Coordinate Paper: Two coordinate planes with notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-two-coordinate-planes-with-notes/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Two coordinate planes with notes
@@ -8422,7 +8422,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-05 — Graph & Coordinate Paper: Four coordinate planes comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-four-coordinate-planes-comparison/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Four coordinate planes comparison
@@ -8432,7 +8432,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-06 — Graph & Coordinate Paper: Graph-and-explanation split sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-graph-and-explanation-split-sheet/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Graph-and-explanation split sheet
@@ -8442,7 +8442,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-07 — Graph & Coordinate Paper: Graph-and-data-table split sheet
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-graph-and-data-table-split-sheet/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Graph-and-data-table split sheet
@@ -8452,7 +8452,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-08 — Graph & Coordinate Paper: Engineering grid with major lines
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-engineering-grid-with-major-lines/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Engineering grid with major lines
@@ -8462,7 +8462,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-09 — Graph & Coordinate Paper: Isometric triangle grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-isometric-triangle-grid/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Isometric triangle grid
@@ -8472,7 +8472,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-10 — Graph & Coordinate Paper: Hex-grid mapping paper
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-hex-grid-mapping-paper/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Hex-grid mapping paper
@@ -8482,7 +8482,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-11 — Graph & Coordinate Paper: Polar plotting grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-polar-plotting-grid/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Polar plotting grid
@@ -8492,7 +8492,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-12 — Graph & Coordinate Paper: Logarithmic axis practice paper
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-logarithmic-axis-practice-paper/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Logarithmic axis practice paper
@@ -8502,7 +8502,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-13 — Graph & Coordinate Paper: Cross-stitch design grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-cross-stitch-design-grid/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Cross-stitch design grid
@@ -8512,7 +8512,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-14 — Graph & Coordinate Paper: Knitting ratio grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-knitting-ratio-grid/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Knitting ratio grid
@@ -8522,7 +8522,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-15 — Graph & Coordinate Paper: Room sketch scale grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-room-sketch-scale-grid/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Room sketch scale grid
@@ -8532,7 +8532,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-16 — Graph & Coordinate Paper: Mosaic layout grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-mosaic-layout-grid/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Mosaic layout grid
@@ -8542,7 +8542,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-17 — Graph & Coordinate Paper: Pixel sprite coordinate grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-pixel-sprite-coordinate-grid/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Pixel sprite coordinate grid
@@ -8552,7 +8552,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-18 — Graph & Coordinate Paper: Three-axis sketch grid
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-three-axis-sketch-grid/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Three-axis sketch grid
@@ -8562,7 +8562,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-19 — Graph & Coordinate Paper: Grid with measurement annotation margin
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-grid-with-measurement-annotation-margin/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Grid with measurement annotation margin
@@ -8572,7 +8572,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 #### A01-20 — Graph & Coordinate Paper: Choose and justify a graph format
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/graph-paper-choose-and-justify-a-graph-format/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Choose and justify a graph format
@@ -8582,7 +8582,7 @@ Proposed hub: `/printables/topics/graph-paper/` (partial-routed). Audiences: mak
 
 ### A02 — Dot Grid Paper
 
-Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: makers, adult-learners, students. Production priority: second; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/dot-grid-paper/` (implemented). Audiences: makers, adult-learners, students. Production priority: second; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Give each sheet a different working structure, not just a different dot spacing; dots must remain visible in grayscale and scale consistently.
 
@@ -8608,7 +8608,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-03 — Dot Grid Paper: Dot grid with numbered margins
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-with-numbered-margins/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid with numbered margins
@@ -8618,7 +8618,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-04 — Dot Grid Paper: Dot grid and task checklist
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-and-task-checklist/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid and task checklist
@@ -8628,7 +8628,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-05 — Dot Grid Paper: Dot grid and reflection column
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-and-reflection-column/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid and reflection column
@@ -8638,7 +8638,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-06 — Dot Grid Paper: Two-panel dot comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-two-panel-dot-comparison/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Two-panel dot comparison
@@ -8648,7 +8648,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-07 — Dot Grid Paper: Four-panel dot thumbnails
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-four-panel-dot-thumbnails/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Four-panel dot thumbnails
@@ -8658,7 +8658,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-08 — Dot Grid Paper: Dot grid mind-map center
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-mind-map-center/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid mind-map center
@@ -8668,7 +8668,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-09 — Dot Grid Paper: Dot grid radial planning guide
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-radial-planning-guide/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid radial planning guide
@@ -8678,7 +8678,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-10 — Dot Grid Paper: Dot grid symmetry axis
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-symmetry-axis/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid symmetry axis
@@ -8688,7 +8688,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-11 — Dot Grid Paper: Dot grid isometric guide
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-isometric-guide/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid isometric guide
@@ -8698,7 +8698,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-12 — Dot Grid Paper: Dot grid weekly sketch log
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-weekly-sketch-log/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid weekly sketch log
@@ -8708,7 +8708,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-13 — Dot Grid Paper: Dot grid pattern repeat unit
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-pattern-repeat-unit/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid pattern repeat unit
@@ -8718,7 +8718,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-14 — Dot Grid Paper: Dot grid product sketch notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-product-sketch-notes/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid product sketch notes
@@ -8728,7 +8728,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-15 — Dot Grid Paper: Dot grid workshop notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-workshop-notes/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid workshop notes
@@ -8738,7 +8738,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-16 — Dot Grid Paper: Dot grid field observations
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-field-observations/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid field observations
@@ -8748,7 +8748,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-17 — Dot Grid Paper: Dot grid diagram legend
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-diagram-legend/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid diagram legend
@@ -8758,7 +8758,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-18 — Dot Grid Paper: Dot grid story sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-story-sequence/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid story sequence
@@ -8768,7 +8768,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-19 — Dot Grid Paper: Dot grid experiment record
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-experiment-record/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid experiment record
@@ -8778,7 +8778,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 #### A02-20 — Dot Grid Paper: Dot grid design revision comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/dot-grid-paper-dot-grid-design-revision-comparison/`.
 - **Audience:** makers, adult-learners, students.
 - **Task:** Dot grid design revision comparison
@@ -8788,7 +8788,7 @@ Proposed hub: `/printables/topics/dot-grid-paper/` (partial-routed). Audiences: 
 
 ### A03 — Lined & Note Paper
 
-Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: students, adult-learners, teachers. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/lined-paper/` (implemented). Audiences: students, adult-learners, teachers. Production priority: first; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Offer meaningfully different note-taking structures; line spacing and Letter/A4 belong in controls rather than separate near-duplicate SEO pages.
 
@@ -8814,7 +8814,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-03 — Lined & Note Paper: Two-column compare notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-two-column-compare-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Two-column compare notes
@@ -8824,7 +8824,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-04 — Lined & Note Paper: Meeting actions and notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-meeting-actions-and-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Meeting actions and notes
@@ -8834,7 +8834,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-05 — Lined & Note Paper: Reading quotes and response
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-reading-quotes-and-response/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Reading quotes and response
@@ -8844,7 +8844,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-06 — Lined & Note Paper: Lecture questions and notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-lecture-questions-and-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Lecture questions and notes
@@ -8854,7 +8854,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-07 — Lined & Note Paper: Project decisions and rationale
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-project-decisions-and-rationale/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Project decisions and rationale
@@ -8864,7 +8864,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-08 — Lined & Note Paper: Observation and inference notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-observation-and-inference-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Observation and inference notes
@@ -8874,7 +8874,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-09 — Lined & Note Paper: Claim evidence explanation notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-claim-evidence-explanation-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Claim evidence explanation notes
@@ -8884,7 +8884,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-10 — Lined & Note Paper: Problem steps and checking notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-problem-steps-and-checking-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Problem steps and checking notes
@@ -8894,7 +8894,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-11 — Lined & Note Paper: Interview questions and responses
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-interview-questions-and-responses/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Interview questions and responses
@@ -8904,7 +8904,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-12 — Lined & Note Paper: Vocabulary and examples notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-vocabulary-and-examples-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Vocabulary and examples notes
@@ -8914,7 +8914,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-13 — Lined & Note Paper: Workshop steps and cautions notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-workshop-steps-and-cautions-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Workshop steps and cautions notes
@@ -8924,7 +8924,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-14 — Lined & Note Paper: Travel observation notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-travel-observation-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Travel observation notes
@@ -8934,7 +8934,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-15 — Lined & Note Paper: Left sketch right ruled notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-left-sketch-right-ruled-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Left sketch right ruled notes
@@ -8944,7 +8944,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-16 — Lined & Note Paper: Top diagram bottom ruled notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-top-diagram-bottom-ruled-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Top diagram bottom ruled notes
@@ -8954,7 +8954,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-17 — Lined & Note Paper: Numbered outline notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-numbered-outline-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Numbered outline notes
@@ -8964,7 +8964,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-18 — Lined & Note Paper: Margin annotation notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-margin-annotation-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Margin annotation notes
@@ -8974,7 +8974,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-19 — Lined & Note Paper: Reflection and next action notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-reflection-and-next-action-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Reflection and next action notes
@@ -8984,7 +8984,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 #### A03-20 — Lined & Note Paper: Source reference and summary notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/lined-paper-source-reference-and-summary-notes/`.
 - **Audience:** students, adult-learners, teachers.
 - **Task:** Source reference and summary notes
@@ -8994,7 +8994,7 @@ Proposed hub: `/printables/topics/lined-paper/` (partial-routed). Audiences: stu
 
 ### A04 — Handwriting Practice Paper
 
-Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audiences: families, adult-learners, teachers. Production priority: second; not a measured SEO rank. Evidence: R09, R05 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/handwriting-practice/` (implemented). Audiences: families, adult-learners, teachers. Production priority: second; not a measured SEO rank. Evidence: R09, R05 (family observation plus editorial inference).
 
 **Leaf contract:** State the letter style and direction cues, use properly licensed glyph models, and avoid claims about dysgraphia treatment or universal handwriting development.
 
@@ -9020,7 +9020,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-03 — Handwriting Practice Paper: Print lowercase tall letters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-lowercase-tall-letters/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print lowercase tall letters
@@ -9030,7 +9030,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-04 — Handwriting Practice Paper: Print lowercase descending letters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-lowercase-descending-letters/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print lowercase descending letters
@@ -9040,7 +9040,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-05 — Handwriting Practice Paper: Print uppercase straight-line letters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-uppercase-straight-line-letters/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print uppercase straight-line letters
@@ -9050,7 +9050,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-06 — Handwriting Practice Paper: Print uppercase curved letters
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-uppercase-curved-letters/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print uppercase curved letters
@@ -9060,7 +9060,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-07 — Handwriting Practice Paper: Print letter size comparison
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-letter-size-comparison/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print letter size comparison
@@ -9070,7 +9070,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-08 — Handwriting Practice Paper: Print word spacing practice
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-word-spacing-practice/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print word spacing practice
@@ -9080,7 +9080,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-09 — Handwriting Practice Paper: Print baseline alignment
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-baseline-alignment/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print baseline alignment
@@ -9090,7 +9090,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-10 — Handwriting Practice Paper: Print short sentence copying
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-short-sentence-copying/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print short sentence copying
@@ -9100,7 +9100,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-11 — Handwriting Practice Paper: Print name-free personal word list
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-name-free-personal-word-list/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print name-free personal word list
@@ -9110,7 +9110,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-12 — Handwriting Practice Paper: Print punctuation spacing
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-print-punctuation-spacing/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Print punctuation spacing
@@ -9120,7 +9120,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-13 — Handwriting Practice Paper: Cursive joining introduction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-cursive-joining-introduction/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Cursive joining introduction
@@ -9130,7 +9130,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-14 — Handwriting Practice Paper: Cursive small letter joins
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-cursive-small-letter-joins/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Cursive small letter joins
@@ -9140,7 +9140,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-15 — Handwriting Practice Paper: Cursive tall letter joins
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-cursive-tall-letter-joins/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Cursive tall letter joins
@@ -9150,7 +9150,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-16 — Handwriting Practice Paper: Cursive descending joins
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-cursive-descending-joins/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Cursive descending joins
@@ -9160,7 +9160,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-17 — Handwriting Practice Paper: Cursive short word copying
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-cursive-short-word-copying/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Cursive short word copying
@@ -9170,7 +9170,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-18 — Handwriting Practice Paper: Compare two legible letterforms
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-compare-two-legible-letterforms/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Compare two legible letterforms
@@ -9180,7 +9180,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-19 — Handwriting Practice Paper: Self-check handwriting clarity
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-self-check-handwriting-clarity/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Self-check handwriting clarity
@@ -9190,7 +9190,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 #### A04-20 — Handwriting Practice Paper: Write a short note with a model
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/handwriting-practice-write-a-short-note-with-a-model/`.
 - **Audience:** families, adult-learners, teachers.
 - **Task:** Write a short note with a model
@@ -9200,7 +9200,7 @@ Proposed hub: `/printables/topics/handwriting-practice/` (partial-routed). Audie
 
 ### A05 — Symmetry & Pattern Design
 
-Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Audiences: families, makers, teachers. Production priority: second; not a measured SEO rank. Evidence: R09, R04 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/symmetry-pattern-design/` (implemented). Audiences: families, makers, teachers. Production priority: second; not a measured SEO rank. Evidence: R09, R04 (family observation plus editorial inference).
 
 **Leaf contract:** Focus on constructing and checking line work, reflection, rotation, and repeating units, not on coloring pre-drawn pictures.
 
@@ -9226,7 +9226,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-03 — Symmetry & Pattern Design: Vertical mirror tile construction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-vertical-mirror-tile-construction/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Vertical mirror tile construction
@@ -9236,7 +9236,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-04 — Symmetry & Pattern Design: Horizontal mirror tile construction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-horizontal-mirror-tile-construction/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Horizontal mirror tile construction
@@ -9246,7 +9246,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-05 — Symmetry & Pattern Design: Diagonal mirror construction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-diagonal-mirror-construction/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Diagonal mirror construction
@@ -9256,7 +9256,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-06 — Symmetry & Pattern Design: Two-axis symmetry construction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-two-axis-symmetry-construction/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Two-axis symmetry construction
@@ -9266,7 +9266,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-07 — Symmetry & Pattern Design: Quarter-turn motif construction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-quarter-turn-motif-construction/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Quarter-turn motif construction
@@ -9276,7 +9276,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-08 — Symmetry & Pattern Design: Half-turn motif construction
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-half-turn-motif-construction/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Half-turn motif construction
@@ -9286,7 +9286,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-09 — Symmetry & Pattern Design: Translate a repeating unit
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-translate-a-repeating-unit/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Translate a repeating unit
@@ -9296,7 +9296,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-10 — Symmetry & Pattern Design: Reflect alternate border units
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-reflect-alternate-border-units/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Reflect alternate border units
@@ -9306,7 +9306,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-11 — Symmetry & Pattern Design: Rotate alternate border units
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-rotate-alternate-border-units/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Rotate alternate border units
@@ -9316,7 +9316,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-12 — Symmetry & Pattern Design: Build a checker motif
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-build-a-checker-motif/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Build a checker motif
@@ -9326,7 +9326,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-13 — Symmetry & Pattern Design: Create a stripe-and-gap pattern
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-create-a-stripe-and-gap-pattern/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Create a stripe-and-gap pattern
@@ -9336,7 +9336,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-14 — Symmetry & Pattern Design: Design a radial line motif
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-design-a-radial-line-motif/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Design a radial line motif
@@ -9346,7 +9346,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-15 — Symmetry & Pattern Design: Find a broken repeat
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-find-a-broken-repeat/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Find a broken repeat
@@ -9356,7 +9356,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-16 — Symmetry & Pattern Design: Repair an asymmetric motif
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-repair-an-asymmetric-motif/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Repair an asymmetric motif
@@ -9366,7 +9366,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-17 — Symmetry & Pattern Design: Create a tessellating outline
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-create-a-tessellating-outline/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Create a tessellating outline
@@ -9376,7 +9376,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-18 — Symmetry & Pattern Design: Compare two repeat units
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-compare-two-repeat-units/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Compare two repeat units
@@ -9386,7 +9386,7 @@ Proposed hub: `/printables/topics/symmetry-pattern-design/` (partial-routed). Au
 
 #### A05-19 — Symmetry & Pattern Design: Create a frieze strip
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/symmetry-pattern-design-create-a-frieze-strip/`.
 - **Audience:** families, makers, teachers.
 - **Task:** Create a frieze strip
@@ -9612,7 +9612,7 @@ Proposed hub: `/printables/topics/drawing-prompts/` (implemented). Audiences: fa
 
 ### A07 — Storyboard Templates
 
-Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audiences: makers, students, teachers. Production priority: second; not a measured SEO rank. Evidence: R03, R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/storyboard-templates/` (implemented). Audiences: makers, students, teachers. Production priority: second; not a measured SEO rank. Evidence: R03, R09 (family observation plus editorial inference).
 
 **Leaf contract:** Plan visual sequences through shots, actions, and transitions; distinguish this from dialogue-led comic panels and prose-only story prompts.
 
@@ -9638,7 +9638,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-03 — Storyboard Templates: Eight-shot silent sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-eight-shot-silent-sequence/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Eight-shot silent sequence
@@ -9648,7 +9648,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-04 — Storyboard Templates: Shot and camera angle planner
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-shot-and-camera-angle-planner/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Shot and camera angle planner
@@ -9658,7 +9658,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-05 — Storyboard Templates: Action and sound pairing board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-action-and-sound-pairing-board/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Action and sound pairing board
@@ -9668,7 +9668,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-06 — Storyboard Templates: Interview question and cutaway board
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-interview-question-and-cutaway-board/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Interview question and cutaway board
@@ -9678,7 +9678,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-07 — Storyboard Templates: Instructional demonstration sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-instructional-demonstration-sequence/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Instructional demonstration sequence
@@ -9688,7 +9688,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-08 — Storyboard Templates: Public service message storyboard
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-public-service-message-storyboard/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Public service message storyboard
@@ -9698,7 +9698,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-09 — Storyboard Templates: Product explanation storyboard
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-product-explanation-storyboard/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Product explanation storyboard
@@ -9708,7 +9708,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-10 — Storyboard Templates: Science explanation storyboard
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-science-explanation-storyboard/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Science explanation storyboard
@@ -9718,7 +9718,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-11 — Storyboard Templates: Travel route visual sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-travel-route-visual-sequence/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Travel route visual sequence
@@ -9728,7 +9728,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-12 — Storyboard Templates: Scene continuity checker
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-scene-continuity-checker/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Scene continuity checker
@@ -9738,7 +9738,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-13 — Storyboard Templates: Transition comparison storyboard
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-transition-comparison-storyboard/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Transition comparison storyboard
@@ -9748,7 +9748,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-14 — Storyboard Templates: Two viewpoints one event storyboard
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-two-viewpoints-one-event-storyboard/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Two viewpoints one event storyboard
@@ -9758,7 +9758,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-15 — Storyboard Templates: Wide medium close-up planning
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-wide-medium-close-up-planning/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Wide medium close-up planning
@@ -9768,7 +9768,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-16 — Storyboard Templates: Lighting intention shot notes
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-lighting-intention-shot-notes/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Lighting intention shot notes
@@ -9778,7 +9778,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-17 — Storyboard Templates: Animation keyframe sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-animation-keyframe-sequence/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Animation keyframe sequence
@@ -9788,7 +9788,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-18 — Storyboard Templates: Workshop safety message sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-workshop-safety-message-sequence/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Workshop safety message sequence
@@ -9798,7 +9798,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-19 — Storyboard Templates: Before-and-after revision storyboard
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-before-and-after-revision-storyboard/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Before-and-after revision storyboard
@@ -9808,7 +9808,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 #### A07-20 — Storyboard Templates: Production-ready shot list companion
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/storyboard-templates-production-ready-shot-list-companion/`.
 - **Audience:** makers, students, teachers.
 - **Task:** Production-ready shot list companion
@@ -9818,7 +9818,7 @@ Proposed hub: `/printables/topics/storyboard-templates/` (partial-routed). Audie
 
 ### A08 — Comic Strip Templates
 
-Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences: families, makers, students. Production priority: second; not a measured SEO rank. Evidence: R09, R03 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/comic-templates/` (implemented). Audiences: families, makers, students. Production priority: second; not a measured SEO rank. Evidence: R09, R03 (family observation plus editorial inference).
 
 **Leaf contract:** Provide panel structures with a narrative task, readable balloon space, and original prompts; cosmetic borders alone do not create a new activity.
 
@@ -9844,7 +9844,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-03 — Comic Strip Templates: Six-panel small adventure
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-six-panel-small-adventure/`.
 - **Audience:** families, makers, students.
 - **Task:** Six-panel small adventure
@@ -9854,7 +9854,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-04 — Comic Strip Templates: Two characters one misunderstanding
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-two-characters-one-misunderstanding/`.
 - **Audience:** families, makers, students.
 - **Task:** Two characters one misunderstanding
@@ -9864,7 +9864,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-05 — Comic Strip Templates: Silent comic with clear action
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-silent-comic-with-clear-action/`.
 - **Audience:** families, makers, students.
 - **Task:** Silent comic with clear action
@@ -9874,7 +9874,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-06 — Comic Strip Templates: Dialogue comic with limited balloons
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-dialogue-comic-with-limited-balloons/`.
 - **Audience:** families, makers, students.
 - **Task:** Dialogue comic with limited balloons
@@ -9884,7 +9884,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-07 — Comic Strip Templates: Caption and picture contrast
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-caption-and-picture-contrast/`.
 - **Audience:** families, makers, students.
 - **Task:** Caption and picture contrast
@@ -9894,7 +9894,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-08 — Comic Strip Templates: One event in two timelines
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-one-event-in-two-timelines/`.
 - **Audience:** families, makers, students.
 - **Task:** One event in two timelines
@@ -9904,7 +9904,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-09 — Comic Strip Templates: Character reaction sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-character-reaction-sequence/`.
 - **Audience:** families, makers, students.
 - **Task:** Character reaction sequence
@@ -9914,7 +9914,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-10 — Comic Strip Templates: Comic instruction sequence
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-comic-instruction-sequence/`.
 - **Audience:** families, makers, students.
 - **Task:** Comic instruction sequence
@@ -9924,7 +9924,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-11 — Comic Strip Templates: A joke without mocking a group
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-a-joke-without-mocking-a-group/`.
 - **Audience:** families, makers, students.
 - **Task:** A joke without mocking a group
@@ -9934,7 +9934,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-12 — Comic Strip Templates: A cooperative problem-solving comic
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-a-cooperative-problem-solving-comic/`.
 - **Audience:** families, makers, students.
 - **Task:** A cooperative problem-solving comic
@@ -9944,7 +9944,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-13 — Comic Strip Templates: A scene with a reveal
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-a-scene-with-a-reveal/`.
 - **Audience:** families, makers, students.
 - **Task:** A scene with a reveal
@@ -9954,7 +9954,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-14 — Comic Strip Templates: A comic told by an object
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-a-comic-told-by-an-object/`.
 - **Audience:** families, makers, students.
 - **Task:** A comic told by an object
@@ -9964,7 +9964,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-15 — Comic Strip Templates: A comic with changing viewpoints
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-a-comic-with-changing-viewpoints/`.
 - **Audience:** families, makers, students.
 - **Task:** A comic with changing viewpoints
@@ -9974,7 +9974,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-16 — Comic Strip Templates: A factual explanation comic
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-a-factual-explanation-comic/`.
 - **Audience:** families, makers, students.
 - **Task:** A factual explanation comic
@@ -9984,7 +9984,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-17 — Comic Strip Templates: Revise crowded speech balloons
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-revise-crowded-speech-balloons/`.
 - **Audience:** families, makers, students.
 - **Task:** Revise crowded speech balloons
@@ -9994,7 +9994,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-18 — Comic Strip Templates: Revise unclear panel order
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-revise-unclear-panel-order/`.
 - **Audience:** families, makers, students.
 - **Task:** Revise unclear panel order
@@ -10004,7 +10004,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-19 — Comic Strip Templates: Plan an original recurring character
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-plan-an-original-recurring-character/`.
 - **Audience:** families, makers, students.
 - **Task:** Plan an original recurring character
@@ -10014,7 +10014,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 #### A08-20 — Comic Strip Templates: Create a complete one-page comic
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/comic-templates-create-a-complete-one-page-comic/`.
 - **Audience:** families, makers, students.
 - **Task:** Create a complete one-page comic
@@ -10024,7 +10024,7 @@ Proposed hub: `/printables/topics/comic-templates/` (partial-routed). Audiences:
 
 ### A09 — Map Design & Spatial Planning
 
-Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: makers, families, students. Production priority: second; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
+Proposed hub: `/printables/topics/map-design/` (implemented). Audiences: makers, families, students. Production priority: second; not a measured SEO rank. Evidence: R09 (family observation plus editorial inference).
 
 **Leaf contract:** Create original maps with legends, routes, coordinates, and constraints; avoid copying proprietary maps and separate fictional maps from authoritative navigation.
 
@@ -10050,7 +10050,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-03 — Map Design & Spatial Planning: Tiny town street plan
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-tiny-town-street-plan/`.
 - **Audience:** makers, families, students.
 - **Task:** Tiny town street plan
@@ -10060,7 +10060,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-04 — Map Design & Spatial Planning: Treasure island coordinate map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-treasure-island-coordinate-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Treasure island coordinate map
@@ -10070,7 +10070,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-05 — Map Design & Spatial Planning: School club room layout
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-school-club-room-layout/`.
 - **Audience:** makers, families, students.
 - **Task:** School club room layout
@@ -10080,7 +10080,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-06 — Map Design & Spatial Planning: Library shelf zone map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-library-shelf-zone-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Library shelf zone map
@@ -10090,7 +10090,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-07 — Map Design & Spatial Planning: Community garden plot map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-community-garden-plot-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Community garden plot map
@@ -10100,7 +10100,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-08 — Map Design & Spatial Planning: Fictional park trail map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-fictional-park-trail-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Fictional park trail map
@@ -10110,7 +10110,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-09 — Map Design & Spatial Planning: Museum exhibit route map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-museum-exhibit-route-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Museum exhibit route map
@@ -10120,7 +10120,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-10 — Map Design & Spatial Planning: River crossing settlement map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-river-crossing-settlement-map/`.
 - **Audience:** makers, families, students.
 - **Task:** River crossing settlement map
@@ -10130,7 +10130,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-11 — Map Design & Spatial Planning: Indoor scavenger route map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-indoor-scavenger-route-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Indoor scavenger route map
@@ -10140,7 +10140,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-12 — Map Design & Spatial Planning: Market stall layout map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-market-stall-layout-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Market stall layout map
@@ -10150,7 +10150,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-13 — Map Design & Spatial Planning: Campsite space allocation map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-campsite-space-allocation-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Campsite space allocation map
@@ -10160,7 +10160,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-14 — Map Design & Spatial Planning: Accessible route thought experiment
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-accessible-route-thought-experiment/`.
 - **Audience:** makers, families, students.
 - **Task:** Accessible route thought experiment
@@ -10170,7 +10170,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-15 — Map Design & Spatial Planning: Transit network sketch
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-transit-network-sketch/`.
 - **Audience:** makers, families, students.
 - **Task:** Transit network sketch
@@ -10180,7 +10180,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-16 — Map Design & Spatial Planning: Neighborhood landmark map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-neighborhood-landmark-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Neighborhood landmark map
@@ -10190,7 +10190,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-17 — Map Design & Spatial Planning: Fantasy island terrain map
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-fantasy-island-terrain-map/`.
 - **Audience:** makers, families, students.
 - **Task:** Fantasy island terrain map
@@ -10200,7 +10200,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-18 — Map Design & Spatial Planning: Map legend symbol workshop
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-map-legend-symbol-workshop/`.
 - **Audience:** makers, families, students.
 - **Task:** Map legend symbol workshop
@@ -10210,7 +10210,7 @@ Proposed hub: `/printables/topics/map-design/` (partial-routed). Audiences: make
 
 #### A09-19 — Map Design & Spatial Planning: Scale comparison map exercise
 
-- **Action / status:** create-original; brief-only-not-built.
+- **Action / status:** create-original; implemented.
 - **Canonical path:** `/printables/map-design-scale-comparison-map-exercise/`.
 - **Audience:** makers, families, students.
 - **Task:** Scale comparison map exercise
