@@ -210,8 +210,12 @@ try {
       `${viewport.width}: the Yearglass Sanctuary card is gone from the homepage`);
     assert.equal(await page.locator('a[href="/experiences/barn-road-chronicles/"]').count(), 0,
       `${viewport.width}: the Barn Road Chronicles: Act 1 card is gone from the homepage`);
-    assert.equal(await spotlight.locator('[data-entry-slug="shattered-foil"]').count(), 1,
-      `${viewport.width}: the primary featured Experience card above them is intact`);
+    assert.equal(await spotlight.locator('[data-entry-slug="color-studio"]').count(), 1,
+      `${viewport.width}: the primary featured Color Studio card above them is intact`);
+    assert.ok((await spotlight.locator('a[href="/studio/"]').count()) >= 1,
+      `${viewport.width}: the lead card links to Color Studio`);
+    assert.ok((await page.locator('a[href="/experiences/shattered-foil/"]').count()) >= 1,
+      `${viewport.width}: Shattered Foil remains on the homepage Experiences shelf`);
     assert.ok((await spotlight.innerText()).includes('Explore experience'), `${viewport.width}: the lead card keeps its Explore experience action`);
     assert.equal(await page.locator('.home-spotlight__supporting').count(), 0, `${viewport.width}: no empty supporting column is left behind`);
     assert.equal(await page.locator('[data-holiday-surface="home"]').count(), 1, `${viewport.width}: the December rail below the cards is intact`);
@@ -228,7 +232,7 @@ try {
   }
 
   assert.deepEqual(errors, [], `no page errors: ${JSON.stringify(errors.slice(0, 3))}`);
-  console.log(`Solitaire layout checks passed: right-side draw pile in portrait/landscape/desktop, no Solitaire fullscreen banner, other arcade games untouched, homepage Experience shelf trimmed (${groups} viewport/route groups).`);
+  console.log(`Solitaire layout checks passed: right-side draw pile in portrait/landscape/desktop, no Solitaire fullscreen banner, other arcade games untouched, homepage Color Studio spotlight and Experience shelf checked (${groups} viewport/route groups).`);
 } finally {
   await browser?.close();
   await new Promise((resolve) => server.httpServer.close(resolve));

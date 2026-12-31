@@ -344,6 +344,32 @@ function fakeRecord(overrides) {
   assert.equal(storage.sanitizeSaveRecord({ slug: 42 }), null);
   assert.equal(storage.saveKey('owl-on-branch', 2, null), 'owl-on-branch@2@autosave');
   assert.equal(storage.saveKey('owl-on-branch', 2, 'Draft A'), 'owl-on-branch@2@Draft A');
+
+  // Autosave draft: fills written on edit survive a simulated reload (a
+  // fresh read back from storage) without any manual Save.
+  const draftBacking = new Map();
+  const fakeDraftStorage = {
+    getItem: (k) => (draftBacking.has(k) ? draftBacking.get(k) : null),
+    setItem: (k, v) => draftBacking.set(k, String(v)),
+  };
+  const draftFills = [[1, 4], [7, 12], [42, 3]];
+  assert.equal(
+    storage.writeStudioDraft({ slug: 'owl-on-branch', rev: 2, updatedAt: 123, fills: draftFills, overrides: [[4, 0x112233]] }, fakeDraftStorage),
+    true,
+    'draft writes to storage on edit (autosave, no manual Save)',
+  );
+  assert.ok(draftBacking.has(storage.studioDraftKey('owl-on-branch')), 'draft stored under the contracted per-sheet key');
+  const restoredDraft = storage.readStudioDraft('owl-on-branch', 2, fakeDraftStorage);
+  assert.deepEqual(restoredDraft?.fills, draftFills, 'draft fills survive a simulated reload');
+  assert.deepEqual(restoredDraft?.overrides, [[4, 0x112233]], 'draft overrides survive a simulated reload');
+  assert.equal(storage.readStudioDraft('owl-on-branch', 3, fakeDraftStorage), null, 'draft from another revision is rejected');
+  assert.equal(storage.readStudioDraft('mandala-garden', 2, fakeDraftStorage), null, 'draft for another sheet is rejected');
+  assert.equal(storage.parseStudioDraft('{not json', 'owl-on-branch', 2), null, 'corrupt draft is rejected');
+  assert.equal(
+    storage.parseStudioDraft(JSON.stringify({ slug: 'owl-on-branch', rev: 2, fills: [[1, 'x']], overrides: [] }), 'owl-on-branch', 2),
+    null,
+    'malformed draft fills are rejected',
+  );
 }
 
 // ------------------------------------------------------------ mediums
@@ -422,19 +448,50 @@ function fakeRecord(overrides) {
   assert.equal(mediums.isStudioMediumId('colored-pencil'), true);
   assert.equal(mediums.isStudioMediumId(''), false);
 
-  // Texture tiles: flat is empty, finishes are subtle + deterministic.
-  assert.equal(texture.MEDIUM_TILE_SIZE, 64);
+  // Texture tiles: flat is empty; wax/pencil finishes are strong enough to
+  // read as real mediums at phone zoom, and deterministic.
+  assert.equal(texture.MEDIUM_TILE_SIZE, 128);
   const flat = texture.buildMediumTile('flat');
-  assert.equal(flat.length, 64 * 64 * 4, 'tile is 64x64 RGBA');
+  assert.equal(flat.length, 128 * 128 * 4, 'tile is 128x128 RGBA');
   assert.ok(flat.every((b, i) => i % 4 !== 3 || b === 0), 'flat finish paints no texture');
   for (const finish of ['wax', 'pencil']) {
     const a = texture.buildMediumTile(finish);
     const b = texture.buildMediumTile(finish);
     assert.deepEqual([...a], [...b], `${finish} tile is deterministic`);
-    const alphas = a.filter((_, i) => i % 4 === 3);
+    const alphas = [];
+    let lightCount = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      alphas.push(a[i + 3]);
+      if (a[i] === 255 && a[i + 3] > 0) lightCount += 1;
+    }
     const maxAlpha = Math.max(...alphas);
-    assert.ok(maxAlpha > 0 && maxAlpha <= 40, `${finish} texture is present but subtle (max alpha ${maxAlpha})`);
-    assert.ok(alphas.filter((v) => v > 0).length > 100, `${finish} texture covers the tile`);
+    const coverage = alphas.filter((v) => v > 0).length / alphas.length;
+    const mean = alphas.reduce((s, v) => s + v, 0) / alphas.length;
+    const sd = Math.sqrt(alphas.reduce((s, v) => s + (v - mean) ** 2, 0) / alphas.length);
+    if (finish === 'wax') {
+      assert.ok(maxAlpha >= 80, `wax texture deposits real pigment (max alpha ${maxAlpha})`);
+      assert.ok(coverage >= 0.45, `wax texture covers the tile (${coverage.toFixed(2)})`);
+      const lightFrac = lightCount / alphas.length;
+      assert.ok(lightFrac >= 0.15 && lightFrac <= 0.35, `wax shows paper tooth speckles (${lightFrac.toFixed(2)})`);
+      assert.ok(sd >= 12, `wax density is uneven/mottled (sd ${sd.toFixed(1)})`);
+    } else {
+      assert.ok(maxAlpha >= 90, `pencil strokes are legible, not capped faint (max alpha ${maxAlpha})`);
+      const strongFrac = alphas.filter((v) => v >= 44).length / alphas.length;
+      assert.ok(strongFrac >= 0.15, `pencil stroke bodies cover the tile (${strongFrac.toFixed(2)})`);
+      assert.ok(coverage >= 0.4, `pencil texture covers the tile (${coverage.toFixed(2)})`);
+      const at = (x, y) => a[((((y % 128) + 128) % 128) * 128 + (((x % 128) + 128) % 128)) * 4 + 3];
+      let along = 0;
+      let across = 0;
+      let sampled = 0;
+      for (let y = 0; y < 128; y += 3) {
+        for (let x = 0; x < 128; x += 3) {
+          sampled += 1;
+          if (at(x - 4, y + 3) === at(x, y)) along += 1;
+          if (at(x + 3, y + 4) === at(x, y)) across += 1;
+        }
+      }
+      assert.ok(along / sampled >= across / sampled + 0.05, `pencil shading is directional (~37° strokes: along ${(along / sampled).toFixed(2)} vs across ${(across / sampled).toFixed(2)})`);
+    }
   }
 
   // Wave-2 sheets: hub truth matches the published manifests, zero seams,
