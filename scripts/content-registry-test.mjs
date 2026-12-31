@@ -1079,6 +1079,34 @@ try {
   assert.ok(generatedLlmsFull.includes('Color Studio (https://nocharge.net/studio/)'), 'llms-full.txt lists the indexable Color Studio hub');
   assert.equal(generatedLlms.includes('/studio/color-studio/'), false, 'llms.txt keeps the noindex Color Studio app out of LLM discovery');
   assert.equal(generatedLlmsFull.includes('/studio/color-studio/'), false, 'llms-full.txt keeps the noindex Color Studio app out of LLM discovery');
+  // ---- /studio/ social card --------------------------------------------
+  // The indexable /studio/ entry route carries a dedicated Color Studio
+  // Open Graph / Twitter card baked into the prerendered HTML (no client-side
+  // hydration). The Color Studio hub keeps its noindex prerender record.
+  const studioEntryHtml = prerenderedHtml.get('/studio/');
+  assert.ok(studioEntryHtml, '/studio/ is prerendered');
+  for (const [attribute, key, expected] of [
+    ['property', 'og:type', 'website'],
+    ['property', 'og:url', 'https://nocharge.net/studio/'],
+    ['property', 'og:image', 'https://nocharge.net/og/color-studio.png'],
+    ['property', 'og:image:width', '1200'],
+    ['property', 'og:image:height', '630'],
+    ['name', 'twitter:card', 'summary_large_image'],
+    ['name', 'twitter:image', 'https://nocharge.net/og/color-studio.png'],
+  ]) {
+    const tag = matches(studioEntryHtml, new RegExp(`<meta\\s+${attribute}="${key}"\\s+content="${expected.replaceAll(/[.*+?^${}()|[\]\\]/gu, '\\$&')}"\\s*/>`, 'gu'));
+    assert.ok(tag.length === 1, `/studio/ prerendered head carries exactly one <meta ${attribute}="${key}" content="${expected}">`);
+  }
+  const studioSeo = site.getPageSEO('/studio/');
+  for (const [attribute, key] of [['property', 'og:title'], ['property', 'og:description'], ['name', 'twitter:title'], ['name', 'twitter:description']]) {
+    const expected = attribute === 'property' && key === 'og:title' ? studioSeo.title : attribute === 'property' ? studioSeo.description : (key === 'twitter:title' ? studioSeo.title : studioSeo.description);
+    const tag = matches(studioEntryHtml, new RegExp(`<meta\\s+${attribute}="${key}"\\s+content="${expected.replaceAll(/[.*+?^${}()|[\]\\]/gu, '\\$&')}"\\s*/>`, 'gu'));
+    assert.ok(tag.length === 1, `/studio/ prerendered head carries the SEO ${key} for the card`);
+  }
+  const studioHubHtml = prerenderedHtml.get('/studio/color-studio/');
+  assert.ok(studioHubHtml, '/studio/color-studio/ is prerendered');
+  assert.ok(studioHubHtml.includes('name="robots" content="noindex,follow"'), '/studio/color-studio/ keeps its noindex prerender rule');
+  assert.equal(studioHubHtml.includes('og:image" content="https://nocharge.net/og/color-studio.png'), false, '/studio/color-studio/ keeps the site-wide social card');
   for (const kit of printableKits.getPrintableKits()) assert.ok(generatedLlms.includes(`[${kit.title} kit]`), `llms.txt lists the ${kit.title} kit`);
   for (const category of printableCategories) {
     const categoryHtml = htmlEntities(prerenderedHtml.get(category.path));
