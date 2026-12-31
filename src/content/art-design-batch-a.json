@@ -1,0 +1,1316 @@
+[
+  {
+    "leafId": "A01",
+    "slotId": "A01-03",
+    "slug": "graph-paper-first-quadrant-plotting-plane",
+    "title": "Graph & Coordinate Paper: First-quadrant plotting plane",
+    "summary": "A relative-unit graph workspace for first-quadrant plotting plane, with numbered margins for describing positions and checking equal steps.",
+    "instructions": "Use the numbered margins to describe positions or sketch a shape for first-quadrant plotting plane. Treat every printed step as one relative unit, not a physical measurement; if you measure a drawing, choose your own scale and verify it with a real ruler. Sketch lightly first, label axes or margins once the shape reads clearly, and leave room to correct one point instead of redrawing the whole page.",
+    "prompts": [
+      "Add labels after the drawing reads clearly.",
+      "Note one measurement you verified with a ruler."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "coordinate",
+      "caption": "First-quadrant plotting plane — use the numbered grid as a relative-unit workspace."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-04",
+    "slug": "graph-paper-two-coordinate-planes-with-notes",
+    "title": "Graph & Coordinate Paper: Two coordinate planes with notes",
+    "summary": "Coordinate and grid practice for two coordinate planes with notes: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "instructions": "For two coordinate planes with notes, start from a reference point and keep equal steps consistent across the grid. Add coordinates or margin numbers only after the shape is recognizable, then check one position by counting steps from the origin or margin. Printed cells do not claim a physical measurement, and no curriculum or grade-level claim is made.",
+    "prompts": [
+      "Leave a margin for corrections instead of erasing hard.",
+      "Describe the same shape in words and coordinates."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "coordinate",
+      "caption": "Two coordinate planes with notes — sketch lightly first; add labels only after the shape reads clearly."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-05",
+    "slug": "graph-paper-four-coordinate-planes-comparison",
+    "title": "Graph & Coordinate Paper: Four coordinate planes comparison",
+    "summary": "A reusable graph-paper surface for four coordinate planes comparison that keeps construction honest without claiming printed cells are calibrated.",
+    "instructions": "Work on four coordinate planes comparison in pencil: plot or sketch the main structure first, darken final lines last, and write the unit or scale you chose in the margin. If a line drifts, mark the reference point that went wrong and repair from there. Print at a readable size; verify real-world measurements with a ruler.",
+    "prompts": [
+      "Test the page at arm's length for clutter.",
+      "Write one change you would make on a redraw."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "coordinate",
+      "caption": "Four coordinate planes comparison — keep one consistent scale across the whole page."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-06",
+    "slug": "graph-paper-graph-and-explanation-split-sheet",
+    "title": "Graph & Coordinate Paper: Graph-and-explanation split sheet",
+    "summary": "A relative-unit graph workspace for graph-and-explanation split sheet, with numbered margins for describing positions and checking equal steps.",
+    "instructions": "Use the numbered margins to describe positions or sketch a shape for graph-and-explanation split sheet. Treat every printed step as one relative unit, not a physical measurement; if you measure a drawing, choose your own scale and verify it with a real ruler. Sketch lightly first, label axes or margins once the shape reads clearly, and leave room to correct one point instead of redrawing the whole page.",
+    "prompts": [
+      "Name the unit for this page before you draw anything.",
+      "Mark one point you can describe in coordinates."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Graph-and-explanation split sheet — use the numbered grid as a relative-unit workspace."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-07",
+    "slug": "graph-paper-graph-and-data-table-split-sheet",
+    "title": "Graph & Coordinate Paper: Graph-and-data-table split sheet",
+    "summary": "Coordinate and grid practice for graph-and-data-table split sheet: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "instructions": "For graph-and-data-table split sheet, start from a reference point and keep equal steps consistent across the grid. Add coordinates or margin numbers only after the shape is recognizable, then check one position by counting steps from the origin or margin. Printed cells do not claim a physical measurement, and no curriculum or grade-level claim is made.",
+    "prompts": [
+      "Sketch in pencil first; darken only the final lines.",
+      "Write what each axis or margin means."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Graph-and-data-table split sheet — sketch lightly first; add labels only after the shape reads clearly."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-08",
+    "slug": "graph-paper-engineering-grid-with-major-lines",
+    "title": "Graph & Coordinate Paper: Engineering grid with major lines",
+    "summary": "A reusable graph-paper surface for engineering grid with major lines that keeps construction honest without claiming printed cells are calibrated.",
+    "instructions": "Work on engineering grid with major lines in pencil: plot or sketch the main structure first, darken final lines last, and write the unit or scale you chose in the margin. If a line drifts, mark the reference point that went wrong and repair from there. Print at a readable size; verify real-world measurements with a ruler.",
+    "prompts": [
+      "Check equal steps before trusting a shape.",
+      "Circle the cell or point you used as a reference."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Engineering grid with major lines — keep one consistent scale across the whole page."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-09",
+    "slug": "graph-paper-isometric-triangle-grid",
+    "title": "Graph & Coordinate Paper: Isometric triangle grid",
+    "summary": "A relative-unit graph workspace for isometric triangle grid, with numbered margins for describing positions and checking equal steps.",
+    "instructions": "Use the numbered margins to describe positions or sketch a shape for isometric triangle grid. Treat every printed step as one relative unit, not a physical measurement; if you measure a drawing, choose your own scale and verify it with a real ruler. Sketch lightly first, label axes or margins once the shape reads clearly, and leave room to correct one point instead of redrawing the whole page.",
+    "prompts": [
+      "Add labels after the drawing reads clearly.",
+      "Note one measurement you verified with a ruler."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Isometric triangle grid — use the numbered grid as a relative-unit workspace."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-10",
+    "slug": "graph-paper-hex-grid-mapping-paper",
+    "title": "Graph & Coordinate Paper: Hex-grid mapping paper",
+    "summary": "Coordinate and grid practice for hex-grid mapping paper: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "instructions": "For hex-grid mapping paper, start from a reference point and keep equal steps consistent across the grid. Add coordinates or margin numbers only after the shape is recognizable, then check one position by counting steps from the origin or margin. Printed cells do not claim a physical measurement, and no curriculum or grade-level claim is made.",
+    "prompts": [
+      "Leave a margin for corrections instead of erasing hard.",
+      "Describe the same shape in words and coordinates."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Hex-grid mapping paper — sketch lightly first; add labels only after the shape reads clearly."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-11",
+    "slug": "graph-paper-polar-plotting-grid",
+    "title": "Graph & Coordinate Paper: Polar plotting grid",
+    "summary": "A reusable graph-paper surface for polar plotting grid that keeps construction honest without claiming printed cells are calibrated.",
+    "instructions": "Work on polar plotting grid in pencil: plot or sketch the main structure first, darken final lines last, and write the unit or scale you chose in the margin. If a line drifts, mark the reference point that went wrong and repair from there. Print at a readable size; verify real-world measurements with a ruler.",
+    "prompts": [
+      "Test the page at arm's length for clutter.",
+      "Write one change you would make on a redraw."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "coordinate",
+      "caption": "Polar plotting grid — keep one consistent scale across the whole page."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-12",
+    "slug": "graph-paper-logarithmic-axis-practice-paper",
+    "title": "Graph & Coordinate Paper: Logarithmic axis practice paper",
+    "summary": "A relative-unit graph workspace for logarithmic axis practice paper, with numbered margins for describing positions and checking equal steps.",
+    "instructions": "Use the numbered margins to describe positions or sketch a shape for logarithmic axis practice paper. Treat every printed step as one relative unit, not a physical measurement; if you measure a drawing, choose your own scale and verify it with a real ruler. Sketch lightly first, label axes or margins once the shape reads clearly, and leave room to correct one point instead of redrawing the whole page.",
+    "prompts": [
+      "Name the unit for this page before you draw anything.",
+      "Mark one point you can describe in coordinates."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "coordinate",
+      "caption": "Logarithmic axis practice paper — use the numbered grid as a relative-unit workspace."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-13",
+    "slug": "graph-paper-cross-stitch-design-grid",
+    "title": "Graph & Coordinate Paper: Cross-stitch design grid",
+    "summary": "Coordinate and grid practice for cross-stitch design grid: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "instructions": "For cross-stitch design grid, start from a reference point and keep equal steps consistent across the grid. Add coordinates or margin numbers only after the shape is recognizable, then check one position by counting steps from the origin or margin. Printed cells do not claim a physical measurement, and no curriculum or grade-level claim is made.",
+    "prompts": [
+      "Sketch in pencil first; darken only the final lines.",
+      "Write what each axis or margin means."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Cross-stitch design grid — sketch lightly first; add labels only after the shape reads clearly."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-14",
+    "slug": "graph-paper-knitting-ratio-grid",
+    "title": "Graph & Coordinate Paper: Knitting ratio grid",
+    "summary": "A reusable graph-paper surface for knitting ratio grid that keeps construction honest without claiming printed cells are calibrated.",
+    "instructions": "Work on knitting ratio grid in pencil: plot or sketch the main structure first, darken final lines last, and write the unit or scale you chose in the margin. If a line drifts, mark the reference point that went wrong and repair from there. Print at a readable size; verify real-world measurements with a ruler.",
+    "prompts": [
+      "Check equal steps before trusting a shape.",
+      "Circle the cell or point you used as a reference."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Knitting ratio grid — keep one consistent scale across the whole page."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-15",
+    "slug": "graph-paper-room-sketch-scale-grid",
+    "title": "Graph & Coordinate Paper: Room sketch scale grid",
+    "summary": "A relative-unit graph workspace for room sketch scale grid, with numbered margins for describing positions and checking equal steps.",
+    "instructions": "Use the numbered margins to describe positions or sketch a shape for room sketch scale grid. Treat every printed step as one relative unit, not a physical measurement; if you measure a drawing, choose your own scale and verify it with a real ruler. Sketch lightly first, label axes or margins once the shape reads clearly, and leave room to correct one point instead of redrawing the whole page.",
+    "prompts": [
+      "Add labels after the drawing reads clearly.",
+      "Note one measurement you verified with a ruler."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Room sketch scale grid — use the numbered grid as a relative-unit workspace."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-16",
+    "slug": "graph-paper-mosaic-layout-grid",
+    "title": "Graph & Coordinate Paper: Mosaic layout grid",
+    "summary": "Coordinate and grid practice for mosaic layout grid: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "instructions": "For mosaic layout grid, start from a reference point and keep equal steps consistent across the grid. Add coordinates or margin numbers only after the shape is recognizable, then check one position by counting steps from the origin or margin. Printed cells do not claim a physical measurement, and no curriculum or grade-level claim is made.",
+    "prompts": [
+      "Leave a margin for corrections instead of erasing hard.",
+      "Describe the same shape in words and coordinates."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Mosaic layout grid — sketch lightly first; add labels only after the shape reads clearly."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-17",
+    "slug": "graph-paper-pixel-sprite-coordinate-grid",
+    "title": "Graph & Coordinate Paper: Pixel sprite coordinate grid",
+    "summary": "A reusable graph-paper surface for pixel sprite coordinate grid that keeps construction honest without claiming printed cells are calibrated.",
+    "instructions": "Work on pixel sprite coordinate grid in pencil: plot or sketch the main structure first, darken final lines last, and write the unit or scale you chose in the margin. If a line drifts, mark the reference point that went wrong and repair from there. Print at a readable size; verify real-world measurements with a ruler.",
+    "prompts": [
+      "Test the page at arm's length for clutter.",
+      "Write one change you would make on a redraw."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "coordinate",
+      "caption": "Pixel sprite coordinate grid — keep one consistent scale across the whole page."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-18",
+    "slug": "graph-paper-three-axis-sketch-grid",
+    "title": "Graph & Coordinate Paper: Three-axis sketch grid",
+    "summary": "A relative-unit graph workspace for three-axis sketch grid, with numbered margins for describing positions and checking equal steps.",
+    "instructions": "Use the numbered margins to describe positions or sketch a shape for three-axis sketch grid. Treat every printed step as one relative unit, not a physical measurement; if you measure a drawing, choose your own scale and verify it with a real ruler. Sketch lightly first, label axes or margins once the shape reads clearly, and leave room to correct one point instead of redrawing the whole page.",
+    "prompts": [
+      "Name the unit for this page before you draw anything.",
+      "Mark one point you can describe in coordinates."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "coordinate",
+      "caption": "Three-axis sketch grid — use the numbered grid as a relative-unit workspace."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-19",
+    "slug": "graph-paper-grid-with-measurement-annotation-margin",
+    "title": "Graph & Coordinate Paper: Grid with measurement annotation margin",
+    "summary": "Coordinate and grid practice for grid with measurement annotation margin: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "instructions": "For grid with measurement annotation margin, start from a reference point and keep equal steps consistent across the grid. Add coordinates or margin numbers only after the shape is recognizable, then check one position by counting steps from the origin or margin. Printed cells do not claim a physical measurement, and no curriculum or grade-level claim is made.",
+    "prompts": [
+      "Sketch in pencil first; darken only the final lines.",
+      "Write what each axis or margin means."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Grid with measurement annotation margin — sketch lightly first; add labels only after the shape reads clearly."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A01",
+    "slotId": "A01-20",
+    "slug": "graph-paper-choose-and-justify-a-graph-format",
+    "title": "Graph & Coordinate Paper: Choose and justify a graph format",
+    "summary": "A reusable graph-paper surface for choose and justify a graph format that keeps construction honest without claiming printed cells are calibrated.",
+    "instructions": "Work on choose and justify a graph format in pencil: plot or sketch the main structure first, darken final lines last, and write the unit or scale you chose in the margin. If a line drifts, mark the reference point that went wrong and repair from there. Print at a readable size; verify real-world measurements with a ruler.",
+    "prompts": [
+      "Check equal steps before trusting a shape.",
+      "Circle the cell or point you used as a reference."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Choose and justify a graph format — keep one consistent scale across the whole page."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-03",
+    "slug": "dot-grid-paper-dot-grid-with-numbered-margins",
+    "title": "Dot Grid Paper: Dot grid with numbered margins",
+    "summary": "An open dot-grid workspace for dot grid with numbered margins, where spacing is a relative unit for sketching, planning, and revision.",
+    "instructions": "Choose a starting dot and keep a consistent relative spacing while you work on dot grid with numbered margins. Dot spacing is not a calibrated measurement. Begin with a light thumbnail, add a legend or project notes only for symbols you actually use, and finish by revising one detail instead of decorating the whole page.",
+    "prompts": [
+      "Compare two versions side by side.",
+      "Write what changed between drafts."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid with numbered margins — connect or sketch from dot to dot; spacing is a relative unit."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-04",
+    "slug": "dot-grid-paper-dot-grid-and-task-checklist",
+    "title": "Dot Grid Paper: Dot grid and task checklist",
+    "summary": "Sketch dot grid and task checklist from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "instructions": "For dot grid and task checklist, connect dots to test proportion before adding curves or labels. Keep one area blank for corrections, number the steps in drawing order, and compare a second thumbnails beside the first if the page allows. Add headings last so the sketch, not the title, carries the idea.",
+    "prompts": [
+      "Use the dots to test spacing, not decoration.",
+      "Mark the point where your eye lands first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid and task checklist — start with a light thumbnail before committing to darker lines."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-05",
+    "slug": "dot-grid-paper-dot-grid-and-reflection-column",
+    "title": "Dot Grid Paper: Dot grid and reflection column",
+    "summary": "A flexible dot paper surface for dot grid and reflection column that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "instructions": "Use this dot workspace for dot grid and reflection column by starting small: one thumbnail, one decision, one revision. Invent symbols sparingly and define each in a tiny legend. If measuring a real object, choose your own scale and check it with a ruler; the dots alone make no measurement claim.",
+    "prompts": [
+      "Add headings only after the sketch works.",
+      "Note one revision you can finish in two minutes."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid and reflection column — add a small legend for any symbols you invent."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-06",
+    "slug": "dot-grid-paper-two-panel-dot-comparison",
+    "title": "Dot Grid Paper: Two-panel dot comparison",
+    "summary": "An open dot-grid workspace for two-panel dot comparison, where spacing is a relative unit for sketching, planning, and revision.",
+    "instructions": "Choose a starting dot and keep a consistent relative spacing while you work on two-panel dot comparison. Dot spacing is not a calibrated measurement. Begin with a light thumbnail, add a legend or project notes only for symbols you actually use, and finish by revising one detail instead of decorating the whole page.",
+    "prompts": [
+      "Choose one starting dot and say why.",
+      "Connect three dots before adding curves."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Two-panel dot comparison — connect or sketch from dot to dot; spacing is a relative unit."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-07",
+    "slug": "dot-grid-paper-four-panel-dot-thumbnails",
+    "title": "Dot Grid Paper: Four-panel dot thumbnails",
+    "summary": "Sketch four-panel dot thumbnails from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "instructions": "For four-panel dot thumbnails, connect dots to test proportion before adding curves or labels. Keep one area blank for corrections, number the steps in drawing order, and compare a second thumbnails beside the first if the page allows. Add headings last so the sketch, not the title, carries the idea.",
+    "prompts": [
+      "Keep a legend for every symbol you invent.",
+      "Leave one blank area to catch mistakes early."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Four-panel dot thumbnails — start with a light thumbnail before committing to darker lines."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-08",
+    "slug": "dot-grid-paper-dot-grid-mind-map-center",
+    "title": "Dot Grid Paper: Dot grid mind-map center",
+    "summary": "A flexible dot paper surface for dot grid mind-map center that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "instructions": "Use this dot workspace for dot grid mind-map center by starting small: one thumbnail, one decision, one revision. Invent symbols sparingly and define each in a tiny legend. If measuring a real object, choose your own scale and check it with a ruler; the dots alone make no measurement claim.",
+    "prompts": [
+      "Sketch the smallest thumbnail first.",
+      "Number the steps in the order you drew them."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid mind-map center — add a small legend for any symbols you invent."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-09",
+    "slug": "dot-grid-paper-dot-grid-radial-planning-guide",
+    "title": "Dot Grid Paper: Dot grid radial planning guide",
+    "summary": "An open dot-grid workspace for dot grid radial planning guide, where spacing is a relative unit for sketching, planning, and revision.",
+    "instructions": "Choose a starting dot and keep a consistent relative spacing while you work on dot grid radial planning guide. Dot spacing is not a calibrated measurement. Begin with a light thumbnail, add a legend or project notes only for symbols you actually use, and finish by revising one detail instead of decorating the whole page.",
+    "prompts": [
+      "Compare two versions side by side.",
+      "Write what changed between drafts."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid radial planning guide — connect or sketch from dot to dot; spacing is a relative unit."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-10",
+    "slug": "dot-grid-paper-dot-grid-symmetry-axis",
+    "title": "Dot Grid Paper: Dot grid symmetry axis",
+    "summary": "Sketch dot grid symmetry axis from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "instructions": "For dot grid symmetry axis, connect dots to test proportion before adding curves or labels. Keep one area blank for corrections, number the steps in drawing order, and compare a second thumbnails beside the first if the page allows. Add headings last so the sketch, not the title, carries the idea.",
+    "prompts": [
+      "Use the dots to test spacing, not decoration.",
+      "Mark the point where your eye lands first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid symmetry axis — start with a light thumbnail before committing to darker lines."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-11",
+    "slug": "dot-grid-paper-dot-grid-isometric-guide",
+    "title": "Dot Grid Paper: Dot grid isometric guide",
+    "summary": "A flexible dot paper surface for dot grid isometric guide that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "instructions": "Use this dot workspace for dot grid isometric guide by starting small: one thumbnail, one decision, one revision. Invent symbols sparingly and define each in a tiny legend. If measuring a real object, choose your own scale and check it with a ruler; the dots alone make no measurement claim.",
+    "prompts": [
+      "Add headings only after the sketch works.",
+      "Note one revision you can finish in two minutes."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid isometric guide — add a small legend for any symbols you invent."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-12",
+    "slug": "dot-grid-paper-dot-grid-weekly-sketch-log",
+    "title": "Dot Grid Paper: Dot grid weekly sketch log",
+    "summary": "An open dot-grid workspace for dot grid weekly sketch log, where spacing is a relative unit for sketching, planning, and revision.",
+    "instructions": "Choose a starting dot and keep a consistent relative spacing while you work on dot grid weekly sketch log. Dot spacing is not a calibrated measurement. Begin with a light thumbnail, add a legend or project notes only for symbols you actually use, and finish by revising one detail instead of decorating the whole page.",
+    "prompts": [
+      "Choose one starting dot and say why.",
+      "Connect three dots before adding curves."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid weekly sketch log — connect or sketch from dot to dot; spacing is a relative unit."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-13",
+    "slug": "dot-grid-paper-dot-grid-pattern-repeat-unit",
+    "title": "Dot Grid Paper: Dot grid pattern repeat unit",
+    "summary": "Sketch dot grid pattern repeat unit from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "instructions": "For dot grid pattern repeat unit, connect dots to test proportion before adding curves or labels. Keep one area blank for corrections, number the steps in drawing order, and compare a second thumbnails beside the first if the page allows. Add headings last so the sketch, not the title, carries the idea.",
+    "prompts": [
+      "Keep a legend for every symbol you invent.",
+      "Leave one blank area to catch mistakes early."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid pattern repeat unit — start with a light thumbnail before committing to darker lines."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-14",
+    "slug": "dot-grid-paper-dot-grid-product-sketch-notes",
+    "title": "Dot Grid Paper: Dot grid product sketch notes",
+    "summary": "A flexible dot paper surface for dot grid product sketch notes that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "instructions": "Use this dot workspace for dot grid product sketch notes by starting small: one thumbnail, one decision, one revision. Invent symbols sparingly and define each in a tiny legend. If measuring a real object, choose your own scale and check it with a ruler; the dots alone make no measurement claim.",
+    "prompts": [
+      "Sketch the smallest thumbnail first.",
+      "Number the steps in the order you drew them."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid product sketch notes — add a small legend for any symbols you invent."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-15",
+    "slug": "dot-grid-paper-dot-grid-workshop-notes",
+    "title": "Dot Grid Paper: Dot grid workshop notes",
+    "summary": "An open dot-grid workspace for dot grid workshop notes, where spacing is a relative unit for sketching, planning, and revision.",
+    "instructions": "Choose a starting dot and keep a consistent relative spacing while you work on dot grid workshop notes. Dot spacing is not a calibrated measurement. Begin with a light thumbnail, add a legend or project notes only for symbols you actually use, and finish by revising one detail instead of decorating the whole page.",
+    "prompts": [
+      "Compare two versions side by side.",
+      "Write what changed between drafts."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid workshop notes — connect or sketch from dot to dot; spacing is a relative unit."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-16",
+    "slug": "dot-grid-paper-dot-grid-field-observations",
+    "title": "Dot Grid Paper: Dot grid field observations",
+    "summary": "Sketch dot grid field observations from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "instructions": "For dot grid field observations, connect dots to test proportion before adding curves or labels. Keep one area blank for corrections, number the steps in drawing order, and compare a second thumbnails beside the first if the page allows. Add headings last so the sketch, not the title, carries the idea.",
+    "prompts": [
+      "Use the dots to test spacing, not decoration.",
+      "Mark the point where your eye lands first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid field observations — start with a light thumbnail before committing to darker lines."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-17",
+    "slug": "dot-grid-paper-dot-grid-diagram-legend",
+    "title": "Dot Grid Paper: Dot grid diagram legend",
+    "summary": "A flexible dot paper surface for dot grid diagram legend that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "instructions": "Use this dot workspace for dot grid diagram legend by starting small: one thumbnail, one decision, one revision. Invent symbols sparingly and define each in a tiny legend. If measuring a real object, choose your own scale and check it with a ruler; the dots alone make no measurement claim.",
+    "prompts": [
+      "Add headings only after the sketch works.",
+      "Note one revision you can finish in two minutes."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid diagram legend — add a small legend for any symbols you invent."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-18",
+    "slug": "dot-grid-paper-dot-grid-story-sequence",
+    "title": "Dot Grid Paper: Dot grid story sequence",
+    "summary": "An open dot-grid workspace for dot grid story sequence, where spacing is a relative unit for sketching, planning, and revision.",
+    "instructions": "Choose a starting dot and keep a consistent relative spacing while you work on dot grid story sequence. Dot spacing is not a calibrated measurement. Begin with a light thumbnail, add a legend or project notes only for symbols you actually use, and finish by revising one detail instead of decorating the whole page.",
+    "prompts": [
+      "Choose one starting dot and say why.",
+      "Connect three dots before adding curves."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid story sequence — connect or sketch from dot to dot; spacing is a relative unit."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-19",
+    "slug": "dot-grid-paper-dot-grid-experiment-record",
+    "title": "Dot Grid Paper: Dot grid experiment record",
+    "summary": "Sketch dot grid experiment record from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "instructions": "For dot grid experiment record, connect dots to test proportion before adding curves or labels. Keep one area blank for corrections, number the steps in drawing order, and compare a second thumbnails beside the first if the page allows. Add headings last so the sketch, not the title, carries the idea.",
+    "prompts": [
+      "Keep a legend for every symbol you invent.",
+      "Leave one blank area to catch mistakes early."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid experiment record — start with a light thumbnail before committing to darker lines."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A02",
+    "slotId": "A02-20",
+    "slug": "dot-grid-paper-dot-grid-design-revision-comparison",
+    "title": "Dot Grid Paper: Dot grid design revision comparison",
+    "summary": "A flexible dot paper surface for dot grid design revision comparison that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "instructions": "Use this dot workspace for dot grid design revision comparison by starting small: one thumbnail, one decision, one revision. Invent symbols sparingly and define each in a tiny legend. If measuring a real object, choose your own scale and check it with a ruler; the dots alone make no measurement claim.",
+    "prompts": [
+      "Sketch the smallest thumbnail first.",
+      "Number the steps in the order you drew them."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "dots",
+      "caption": "Dot grid design revision comparison — add a small legend for any symbols you invent."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-03",
+    "slug": "lined-paper-two-column-compare-notes",
+    "title": "Lined & Note Paper: Two-column compare notes",
+    "summary": "A ruled note workspace for two-column compare notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "instructions": "Write a topic and date if useful, then shape this page around two-column compare notes. Capture ideas in the main ruled area, park questions or decisions where they can be found again, and finish with a one-line summary or next action. Leave private details off shared copies, and print at a readable size.",
+    "prompts": [
+      "Quote briefly, then respond in your own words.",
+      "Mark anything you still need to verify."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Two-column compare notes — ruled workspace for notes that need to stay scannable later."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-04",
+    "slug": "lined-paper-meeting-actions-and-notes",
+    "title": "Lined & Note Paper: Meeting actions and notes",
+    "summary": "Organize meeting actions and notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "instructions": "For meeting actions and notes, put headings down before notes so the page stays scannable later. Keep quotes brief and attributed, put your own response beside them, and mark anything unverified with a check action. If a cue-and-summary layout helps, questions belong at the left and explanation in the main area.",
+    "prompts": [
+      "Leave white space where a sketch belongs.",
+      "Summarize the page in one line at the end."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Meeting actions and notes — leave the margin for questions, decisions, or follow-ups."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-05",
+    "slug": "lined-paper-reading-quotes-and-response",
+    "title": "Lined & Note Paper: Reading quotes and response",
+    "summary": "A practical lined sheet for reading quotes and response that separates observation, evidence, and follow-up before the details blur together.",
+    "instructions": "Use these ruled lines for reading quotes and response by separating fact, response, and follow-up as you write. Number steps that must happen in order, star the one item to revisit first, and close by writing the smallest useful next action. No curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Number steps you must do in order.",
+      "Star the item to follow up first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Reading quotes and response — write headings first, then fill the ruled space beneath them."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-06",
+    "slug": "lined-paper-lecture-questions-and-notes",
+    "title": "Lined & Note Paper: Lecture questions and notes",
+    "summary": "A ruled note workspace for lecture questions and notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "instructions": "Write a topic and date if useful, then shape this page around lecture questions and notes. Capture ideas in the main ruled area, park questions or decisions where they can be found again, and finish with a one-line summary or next action. Leave private details off shared copies, and print at a readable size.",
+    "prompts": [
+      "Write the heading before the first note.",
+      "Turn one note into a question."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Lecture questions and notes — ruled workspace for notes that need to stay scannable later."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-07",
+    "slug": "lined-paper-project-decisions-and-rationale",
+    "title": "Lined & Note Paper: Project decisions and rationale",
+    "summary": "Organize project decisions and rationale on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "instructions": "For project decisions and rationale, put headings down before notes so the page stays scannable later. Keep quotes brief and attributed, put your own response beside them, and mark anything unverified with a check action. If a cue-and-summary layout helps, questions belong at the left and explanation in the main area.",
+    "prompts": [
+      "Keep private details off any shared copy.",
+      "Underline the sentence you must not lose."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Project decisions and rationale — leave the margin for questions, decisions, or follow-ups."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-08",
+    "slug": "lined-paper-observation-and-inference-notes",
+    "title": "Lined & Note Paper: Observation and inference notes",
+    "summary": "A practical lined sheet for observation and inference notes that separates observation, evidence, and follow-up before the details blur together.",
+    "instructions": "Use these ruled lines for observation and inference notes by separating fact, response, and follow-up as you write. Number steps that must happen in order, star the one item to revisit first, and close by writing the smallest useful next action. No curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Put decisions in the margin, facts on the lines.",
+      "Add a next action with a date."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Observation and inference notes — write headings first, then fill the ruled space beneath them."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-09",
+    "slug": "lined-paper-claim-evidence-explanation-notes",
+    "title": "Lined & Note Paper: Claim evidence explanation notes",
+    "summary": "A ruled note workspace for claim evidence explanation notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "instructions": "Write a topic and date if useful, then shape this page around claim evidence explanation notes. Capture ideas in the main ruled area, park questions or decisions where they can be found again, and finish with a one-line summary or next action. Leave private details off shared copies, and print at a readable size.",
+    "prompts": [
+      "Quote briefly, then respond in your own words.",
+      "Mark anything you still need to verify."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Claim evidence explanation notes — ruled workspace for notes that need to stay scannable later."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-10",
+    "slug": "lined-paper-problem-steps-and-checking-notes",
+    "title": "Lined & Note Paper: Problem steps and checking notes",
+    "summary": "Organize problem steps and checking notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "instructions": "For problem steps and checking notes, put headings down before notes so the page stays scannable later. Keep quotes brief and attributed, put your own response beside them, and mark anything unverified with a check action. If a cue-and-summary layout helps, questions belong at the left and explanation in the main area.",
+    "prompts": [
+      "Leave white space where a sketch belongs.",
+      "Summarize the page in one line at the end."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Problem steps and checking notes — leave the margin for questions, decisions, or follow-ups."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-11",
+    "slug": "lined-paper-interview-questions-and-responses",
+    "title": "Lined & Note Paper: Interview questions and responses",
+    "summary": "A practical lined sheet for interview questions and responses that separates observation, evidence, and follow-up before the details blur together.",
+    "instructions": "Use these ruled lines for interview questions and responses by separating fact, response, and follow-up as you write. Number steps that must happen in order, star the one item to revisit first, and close by writing the smallest useful next action. No curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Number steps you must do in order.",
+      "Star the item to follow up first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Interview questions and responses — write headings first, then fill the ruled space beneath them."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-12",
+    "slug": "lined-paper-vocabulary-and-examples-notes",
+    "title": "Lined & Note Paper: Vocabulary and examples notes",
+    "summary": "A ruled note workspace for vocabulary and examples notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "instructions": "Write a topic and date if useful, then shape this page around vocabulary and examples notes. Capture ideas in the main ruled area, park questions or decisions where they can be found again, and finish with a one-line summary or next action. Leave private details off shared copies, and print at a readable size.",
+    "prompts": [
+      "Write the heading before the first note.",
+      "Turn one note into a question."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Vocabulary and examples notes — ruled workspace for notes that need to stay scannable later."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-13",
+    "slug": "lined-paper-workshop-steps-and-cautions-notes",
+    "title": "Lined & Note Paper: Workshop steps and cautions notes",
+    "summary": "Organize workshop steps and cautions notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "instructions": "For workshop steps and cautions notes, put headings down before notes so the page stays scannable later. Keep quotes brief and attributed, put your own response beside them, and mark anything unverified with a check action. If a cue-and-summary layout helps, questions belong at the left and explanation in the main area.",
+    "prompts": [
+      "Keep private details off any shared copy.",
+      "Underline the sentence you must not lose."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Workshop steps and cautions notes — leave the margin for questions, decisions, or follow-ups."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-14",
+    "slug": "lined-paper-travel-observation-notes",
+    "title": "Lined & Note Paper: Travel observation notes",
+    "summary": "A practical lined sheet for travel observation notes that separates observation, evidence, and follow-up before the details blur together.",
+    "instructions": "Use these ruled lines for travel observation notes by separating fact, response, and follow-up as you write. Number steps that must happen in order, star the one item to revisit first, and close by writing the smallest useful next action. No curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Put decisions in the margin, facts on the lines.",
+      "Add a next action with a date."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Travel observation notes — write headings first, then fill the ruled space beneath them."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-15",
+    "slug": "lined-paper-left-sketch-right-ruled-notes",
+    "title": "Lined & Note Paper: Left sketch right ruled notes",
+    "summary": "A ruled note workspace for left sketch right ruled notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "instructions": "Write a topic and date if useful, then shape this page around left sketch right ruled notes. Capture ideas in the main ruled area, park questions or decisions where they can be found again, and finish with a one-line summary or next action. Leave private details off shared copies, and print at a readable size.",
+    "prompts": [
+      "Quote briefly, then respond in your own words.",
+      "Mark anything you still need to verify."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Left sketch right ruled notes — ruled workspace for notes that need to stay scannable later."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-16",
+    "slug": "lined-paper-top-diagram-bottom-ruled-notes",
+    "title": "Lined & Note Paper: Top diagram bottom ruled notes",
+    "summary": "Organize top diagram bottom ruled notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "instructions": "For top diagram bottom ruled notes, put headings down before notes so the page stays scannable later. Keep quotes brief and attributed, put your own response beside them, and mark anything unverified with a check action. If a cue-and-summary layout helps, questions belong at the left and explanation in the main area.",
+    "prompts": [
+      "Leave white space where a sketch belongs.",
+      "Summarize the page in one line at the end."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Top diagram bottom ruled notes — leave the margin for questions, decisions, or follow-ups."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-17",
+    "slug": "lined-paper-numbered-outline-notes",
+    "title": "Lined & Note Paper: Numbered outline notes",
+    "summary": "A practical lined sheet for numbered outline notes that separates observation, evidence, and follow-up before the details blur together.",
+    "instructions": "Use these ruled lines for numbered outline notes by separating fact, response, and follow-up as you write. Number steps that must happen in order, star the one item to revisit first, and close by writing the smallest useful next action. No curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Number steps you must do in order.",
+      "Star the item to follow up first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Numbered outline notes — write headings first, then fill the ruled space beneath them."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-18",
+    "slug": "lined-paper-margin-annotation-notes",
+    "title": "Lined & Note Paper: Margin annotation notes",
+    "summary": "A ruled note workspace for margin annotation notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "instructions": "Write a topic and date if useful, then shape this page around margin annotation notes. Capture ideas in the main ruled area, park questions or decisions where they can be found again, and finish with a one-line summary or next action. Leave private details off shared copies, and print at a readable size.",
+    "prompts": [
+      "Write the heading before the first note.",
+      "Turn one note into a question."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Margin annotation notes — ruled workspace for notes that need to stay scannable later."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-19",
+    "slug": "lined-paper-reflection-and-next-action-notes",
+    "title": "Lined & Note Paper: Reflection and next action notes",
+    "summary": "Organize reflection and next action notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "instructions": "For reflection and next action notes, put headings down before notes so the page stays scannable later. Keep quotes brief and attributed, put your own response beside them, and mark anything unverified with a check action. If a cue-and-summary layout helps, questions belong at the left and explanation in the main area.",
+    "prompts": [
+      "Keep private details off any shared copy.",
+      "Underline the sentence you must not lose."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "ruled",
+      "caption": "Reflection and next action notes — leave the margin for questions, decisions, or follow-ups."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A03",
+    "slotId": "A03-20",
+    "slug": "lined-paper-source-reference-and-summary-notes",
+    "title": "Lined & Note Paper: Source reference and summary notes",
+    "summary": "A practical lined sheet for source reference and summary notes that separates observation, evidence, and follow-up before the details blur together.",
+    "instructions": "Use these ruled lines for source reference and summary notes by separating fact, response, and follow-up as you write. Number steps that must happen in order, star the one item to revisit first, and close by writing the smallest useful next action. No curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Put decisions in the margin, facts on the lines.",
+      "Add a next action with a date."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "cornell",
+      "caption": "Source reference and summary notes — write headings first, then fill the ruled space beneath them."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-03",
+    "slug": "handwriting-practice-print-lowercase-tall-letters",
+    "title": "Handwriting Practice Paper: Print lowercase tall letters",
+    "summary": "A guided handwriting practice sheet for print lowercase tall letters, with light models to trace and open guide rows for independent copies.",
+    "instructions": "Use a comfortable grip and a movement range that feels easy for print lowercase tall letters; stop if writing hurts. Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models slowly, then copy in the open space. Letter shapes and teaching methods vary, and no curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Sit every letter on the baseline.",
+      "Compare two attempts and pick the clearer one."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print lowercase tall letters — trace the light models, then copy between the guides.",
+      "sample": "b b b|d d d|l l l|k k k"
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-04",
+    "slug": "handwriting-practice-print-lowercase-descending-letters",
+    "title": "Handwriting Practice Paper: Print lowercase descending letters",
+    "summary": "Practice print lowercase descending letters between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "instructions": "For print lowercase descending letters, follow any start arrow or model direction before adding speed. Keep letters sitting on the baseline, leave finger-space between words, and check size before neatness. If a letterform feels awkward, compare one clear model, copy it once, and move on rather than drilling until tired.",
+    "prompts": [
+      "Rest your hand before grip tightens.",
+      "Rewrite the hardest letter once, slowly."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print lowercase descending letters — start at the model, move slowly, and sit letters on the baseline.",
+      "sample": "g g g|y y y|p p p|q q q"
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-05",
+    "slug": "handwriting-practice-print-uppercase-straight-line-letters",
+    "title": "Handwriting Practice Paper: Print uppercase straight-line letters",
+    "summary": "A calm handwriting workspace for print uppercase straight-line letters that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "instructions": "Work through print uppercase straight-line letters in short rows: trace, copy, hide, and rewrite from memory. Rest your hand whenever grip tightens, and circle the clearest attempt instead of erasing every imperfect letter. Joined forms here are an introduction only; schools and families may teach different shapes.",
+    "prompts": [
+      "Read your line back without guessing.",
+      "Note one letter shape you want to practice again."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print uppercase straight-line letters — comfort first: short rows, clear spacing, then one hidden-model try.",
+      "sample": "E E E|F F F|H H H|I I I"
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-06",
+    "slug": "handwriting-practice-print-uppercase-curved-letters",
+    "title": "Handwriting Practice Paper: Print uppercase curved letters",
+    "summary": "A guided handwriting practice sheet for print uppercase curved letters, with light models to trace and open guide rows for independent copies.",
+    "instructions": "Use a comfortable grip and a movement range that feels easy for print uppercase curved letters; stop if writing hurts. Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models slowly, then copy in the open space. Letter shapes and teaching methods vary, and no curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Trace once slowly, then copy without looking at the model.",
+      "Say the letter name quietly as you form it."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print uppercase curved letters — trace the light models, then copy between the guides.",
+      "sample": "C C C|O O O|S S S|G G G"
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-07",
+    "slug": "handwriting-practice-print-letter-size-comparison",
+    "title": "Handwriting Practice Paper: Print letter size comparison",
+    "summary": "Practice print letter size comparison between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "instructions": "For print letter size comparison, follow any start arrow or model direction before adding speed. Keep letters sitting on the baseline, leave finger-space between words, and check size before neatness. If a letterform feels awkward, compare one clear model, copy it once, and move on rather than drilling until tired.",
+    "prompts": [
+      "Check size before speed on every line.",
+      "Leave a finger-space between words."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print letter size comparison — start at the model, move slowly, and sit letters on the baseline.",
+      "sample": "a A a A|e E e E|m M m M|s S s S"
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-08",
+    "slug": "handwriting-practice-print-word-spacing-practice",
+    "title": "Handwriting Practice Paper: Print word spacing practice",
+    "summary": "A calm handwriting workspace for print word spacing practice that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "instructions": "Work through print word spacing practice in short rows: trace, copy, hide, and rewrite from memory. Rest your hand whenever grip tightens, and circle the clearest attempt instead of erasing every imperfect letter. Joined forms here are an introduction only; schools and families may teach different shapes.",
+    "prompts": [
+      "Copy the model, then hide it and write again.",
+      "Circle the clearest letter on the page."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print word spacing practice — comfort first: short rows, clear spacing, then one hidden-model try.",
+      "sample": "the cat sat|a dog ran|we can go|I see it"
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-09",
+    "slug": "handwriting-practice-print-baseline-alignment",
+    "title": "Handwriting Practice Paper: Print baseline alignment",
+    "summary": "A guided handwriting practice sheet for print baseline alignment, with light models to trace and open guide rows for independent copies.",
+    "instructions": "Use a comfortable grip and a movement range that feels easy for print baseline alignment; stop if writing hurts. Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models slowly, then copy in the open space. Letter shapes and teaching methods vary, and no curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Sit every letter on the baseline.",
+      "Compare two attempts and pick the clearer one."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print baseline alignment — trace the light models, then copy between the guides.",
+      "sample": "m m m m|n n n n|u u u u|w w w w"
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-10",
+    "slug": "handwriting-practice-print-short-sentence-copying",
+    "title": "Handwriting Practice Paper: Print short sentence copying",
+    "summary": "Practice print short sentence copying between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "instructions": "For print short sentence copying, follow any start arrow or model direction before adding speed. Keep letters sitting on the baseline, leave finger-space between words, and check size before neatness. If a letterform feels awkward, compare one clear model, copy it once, and move on rather than drilling until tired.",
+    "prompts": [
+      "Rest your hand before grip tightens.",
+      "Rewrite the hardest letter once, slowly."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print short sentence copying — start at the model, move slowly, and sit letters on the baseline.",
+      "sample": "The cat sat.|Jo can run.|We go home.|I like it."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-11",
+    "slug": "handwriting-practice-print-name-free-personal-word-list",
+    "title": "Handwriting Practice Paper: Print name-free personal word list",
+    "summary": "A calm handwriting workspace for print name-free personal word list that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "instructions": "Work through print name-free personal word list in short rows: trace, copy, hide, and rewrite from memory. Rest your hand whenever grip tightens, and circle the clearest attempt instead of erasing every imperfect letter. Joined forms here are an introduction only; schools and families may teach different shapes.",
+    "prompts": [
+      "Read your line back without guessing.",
+      "Note one letter shape you want to practice again."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print name-free personal word list — comfort first: short rows, clear spacing, then one hidden-model try.",
+      "sample": "hope|kind|slow|bright"
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-12",
+    "slug": "handwriting-practice-print-punctuation-spacing",
+    "title": "Handwriting Practice Paper: Print punctuation spacing",
+    "summary": "A guided handwriting practice sheet for print punctuation spacing, with light models to trace and open guide rows for independent copies.",
+    "instructions": "Use a comfortable grip and a movement range that feels easy for print punctuation spacing; stop if writing hurts. Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models slowly, then copy in the open space. Letter shapes and teaching methods vary, and no curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Trace once slowly, then copy without looking at the model.",
+      "Say the letter name quietly as you form it."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Print punctuation spacing — trace the light models, then copy between the guides.",
+      "sample": "Stop. Go?|Yes, wait.|Look - there.|Now!"
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-13",
+    "slug": "handwriting-practice-cursive-joining-introduction",
+    "title": "Handwriting Practice Paper: Cursive joining introduction",
+    "summary": "Practice cursive joining introduction between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "instructions": "For cursive joining introduction, follow any start arrow or model direction before adding speed. Keep letters sitting on the baseline, leave finger-space between words, and check size before neatness. If a letterform feels awkward, compare one clear model, copy it once, and move on rather than drilling until tired.",
+    "prompts": [
+      "Check size before speed on every line.",
+      "Leave a finger-space between words."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Cursive joining introduction — start at the model, move slowly, and sit letters on the baseline.",
+      "sample": "a n|o n|i m|u m"
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-14",
+    "slug": "handwriting-practice-cursive-small-letter-joins",
+    "title": "Handwriting Practice Paper: Cursive small letter joins",
+    "summary": "A calm handwriting workspace for cursive small letter joins that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "instructions": "Work through cursive small letter joins in short rows: trace, copy, hide, and rewrite from memory. Rest your hand whenever grip tightens, and circle the clearest attempt instead of erasing every imperfect letter. Joined forms here are an introduction only; schools and families may teach different shapes.",
+    "prompts": [
+      "Copy the model, then hide it and write again.",
+      "Circle the clearest letter on the page."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Cursive small letter joins — comfort first: short rows, clear spacing, then one hidden-model try.",
+      "sample": "am an|em en|im in|om on"
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-15",
+    "slug": "handwriting-practice-cursive-tall-letter-joins",
+    "title": "Handwriting Practice Paper: Cursive tall letter joins",
+    "summary": "A guided handwriting practice sheet for cursive tall letter joins, with light models to trace and open guide rows for independent copies.",
+    "instructions": "Use a comfortable grip and a movement range that feels easy for cursive tall letter joins; stop if writing hurts. Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models slowly, then copy in the open space. Letter shapes and teaching methods vary, and no curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Sit every letter on the baseline.",
+      "Compare two attempts and pick the clearer one."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Cursive tall letter joins — trace the light models, then copy between the guides.",
+      "sample": "al an|el en|il in|ol on"
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-16",
+    "slug": "handwriting-practice-cursive-descending-joins",
+    "title": "Handwriting Practice Paper: Cursive descending joins",
+    "summary": "Practice cursive descending joins between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "instructions": "For cursive descending joins, follow any start arrow or model direction before adding speed. Keep letters sitting on the baseline, leave finger-space between words, and check size before neatness. If a letterform feels awkward, compare one clear model, copy it once, and move on rather than drilling until tired.",
+    "prompts": [
+      "Rest your hand before grip tightens.",
+      "Rewrite the hardest letter once, slowly."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Cursive descending joins — start at the model, move slowly, and sit letters on the baseline.",
+      "sample": "ag ag|eg eg|ig ig|og og"
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-17",
+    "slug": "handwriting-practice-cursive-short-word-copying",
+    "title": "Handwriting Practice Paper: Cursive short word copying",
+    "summary": "A calm handwriting workspace for cursive short word copying that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "instructions": "Work through cursive short word copying in short rows: trace, copy, hide, and rewrite from memory. Rest your hand whenever grip tightens, and circle the clearest attempt instead of erasing every imperfect letter. Joined forms here are an introduction only; schools and families may teach different shapes.",
+    "prompts": [
+      "Read your line back without guessing.",
+      "Note one letter shape you want to practice again."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Cursive short word copying — comfort first: short rows, clear spacing, then one hidden-model try.",
+      "sample": "cat|dog|sun|run"
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-18",
+    "slug": "handwriting-practice-compare-two-legible-letterforms",
+    "title": "Handwriting Practice Paper: Compare two legible letterforms",
+    "summary": "A guided handwriting practice sheet for compare two legible letterforms, with light models to trace and open guide rows for independent copies.",
+    "instructions": "Use a comfortable grip and a movement range that feels easy for compare two legible letterforms; stop if writing hurts. Solid lines mark the top and baseline; the dashed line is a midpoint. Trace the light models slowly, then copy in the open space. Letter shapes and teaching methods vary, and no curriculum, grade-level, or clinical claim is made.",
+    "prompts": [
+      "Trace once slowly, then copy without looking at the model.",
+      "Say the letter name quietly as you form it."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Compare two legible letterforms — trace the light models, then copy between the guides.",
+      "sample": "print a / joined a|print g / joined g|print t / joined t"
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-19",
+    "slug": "handwriting-practice-self-check-handwriting-clarity",
+    "title": "Handwriting Practice Paper: Self-check handwriting clarity",
+    "summary": "Practice self-check handwriting clarity between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "instructions": "For self-check handwriting clarity, follow any start arrow or model direction before adding speed. Keep letters sitting on the baseline, leave finger-space between words, and check size before neatness. If a letterform feels awkward, compare one clear model, copy it once, and move on rather than drilling until tired.",
+    "prompts": [
+      "Check size before speed on every line.",
+      "Leave a finger-space between words."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Self-check handwriting clarity — start at the model, move slowly, and sit letters on the baseline.",
+      "sample": "line one|line two|line three|line four"
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A04",
+    "slotId": "A04-20",
+    "slug": "handwriting-practice-write-a-short-note-with-a-model",
+    "title": "Handwriting Practice Paper: Write a short note with a model",
+    "summary": "A calm handwriting workspace for write a short note with a model that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "instructions": "Work through write a short note with a model in short rows: trace, copy, hide, and rewrite from memory. Rest your hand whenever grip tightens, and circle the clearest attempt instead of erasing every imperfect letter. Joined forms here are an introduction only; schools and families may teach different shapes.",
+    "prompts": [
+      "Copy the model, then hide it and write again.",
+      "Circle the clearest letter on the page."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "handwriting",
+      "caption": "Write a short note with a model — comfort first: short rows, clear spacing, then one hidden-model try.",
+      "sample": "Thank you.|See you soon.|With care,|Sam"
+    },
+    "layout": "inventory"
+  }
+]

@@ -1,0 +1,1472 @@
+[
+  {
+    "leafId": "A05",
+    "slotId": "A05-03",
+    "slug": "symmetry-pattern-design-vertical-mirror-tile-construction",
+    "title": "Symmetry & Pattern Design: Vertical mirror tile construction",
+    "summary": "A symmetry construction sheet for vertical mirror tile construction, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "instructions": "Mark the mirror line, centre, or repeat direction for vertical mirror tile construction before filling any cell. Build one motif or unit in pencil, transform it deliberately, and check equal distances from the guide before continuing. If the repeat breaks, circle the first wrong cell and repair from the guide instead of copying the error.",
+    "prompts": [
+      "Keep filled and empty cells intentional.",
+      "Write the rule in one short sentence."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Vertical mirror tile construction — build one half or one unit first, then transform it deliberately."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-04",
+    "slug": "symmetry-pattern-design-horizontal-mirror-tile-construction",
+    "title": "Symmetry & Pattern Design: Horizontal mirror tile construction",
+    "summary": "Design horizontal mirror tile construction on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "instructions": "For horizontal mirror tile construction, draw the guide lightly and place a small test unit first. Reflect, rotate, or translate that unit step by step, checking corners and edges after each move. Keep filled and empty cells intentional, add a tiny legend for symbols, and finish by naming the transformation you used.",
+    "prompts": [
+      "Compare the motif before and after one turn.",
+      "Fix one broken cell and explain the repair."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Horizontal mirror tile construction — mark the mirror, centre, or repeat guide before filling cells."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-05",
+    "slug": "symmetry-pattern-design-diagonal-mirror-construction",
+    "title": "Symmetry & Pattern Design: Diagonal mirror construction",
+    "summary": "A pattern practice workspace for diagonal mirror construction where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "instructions": "Use this grid for diagonal mirror construction by separating construction from decoration: guides and one test unit first, full repeat second. Cover all but one unit to test whether the pattern still reads, then uncover and fix a single broken repeat. There is no single correct motif; clarity of the rule matters more than prettiness.",
+    "prompts": [
+      "Finish the guide before adding decoration.",
+      "Mark the unit a viewer should notice first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Diagonal mirror construction — check the finished repeat against the guide from all four sides."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-06",
+    "slug": "symmetry-pattern-design-two-axis-symmetry-construction",
+    "title": "Symmetry & Pattern Design: Two-axis symmetry construction",
+    "summary": "A symmetry construction sheet for two-axis symmetry construction, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "instructions": "Mark the mirror line, centre, or repeat direction for two-axis symmetry construction before filling any cell. Build one motif or unit in pencil, transform it deliberately, and check equal distances from the guide before continuing. If the repeat breaks, circle the first wrong cell and repair from the guide instead of copying the error.",
+    "prompts": [
+      "Mark the guide line before filling any cell.",
+      "Name the transformation you used in the margin."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Two-axis symmetry construction — build one half or one unit first, then transform it deliberately."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-07",
+    "slug": "symmetry-pattern-design-quarter-turn-motif-construction",
+    "title": "Symmetry & Pattern Design: Quarter-turn motif construction",
+    "summary": "Design quarter-turn motif construction on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "instructions": "For quarter-turn motif construction, draw the guide lightly and place a small test unit first. Reflect, rotate, or translate that unit step by step, checking corners and edges after each move. Keep filled and empty cells intentional, add a tiny legend for symbols, and finish by naming the transformation you used.",
+    "prompts": [
+      "Build one unit, then transform it on purpose.",
+      "Check opposite corners for the same relationship."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Quarter-turn motif construction — mark the mirror, centre, or repeat guide before filling cells."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-08",
+    "slug": "symmetry-pattern-design-half-turn-motif-construction",
+    "title": "Symmetry & Pattern Design: Half-turn motif construction",
+    "summary": "A pattern practice workspace for half-turn motif construction where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "instructions": "Use this grid for half-turn motif construction by separating construction from decoration: guides and one test unit first, full repeat second. Cover all but one unit to test whether the pattern still reads, then uncover and fix a single broken repeat. There is no single correct motif; clarity of the rule matters more than prettiness.",
+    "prompts": [
+      "Test the repeat by covering all but one unit.",
+      "Circle the first cell where the pattern breaks."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Half-turn motif construction — check the finished repeat against the guide from all four sides."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-09",
+    "slug": "symmetry-pattern-design-translate-a-repeating-unit",
+    "title": "Symmetry & Pattern Design: Translate a repeating unit",
+    "summary": "A symmetry construction sheet for translate a repeating unit, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "instructions": "Mark the mirror line, centre, or repeat direction for translate a repeating unit before filling any cell. Build one motif or unit in pencil, transform it deliberately, and check equal distances from the guide before continuing. If the repeat breaks, circle the first wrong cell and repair from the guide instead of copying the error.",
+    "prompts": [
+      "Keep filled and empty cells intentional.",
+      "Write the rule in one short sentence."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Translate a repeating unit — build one half or one unit first, then transform it deliberately."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-10",
+    "slug": "symmetry-pattern-design-reflect-alternate-border-units",
+    "title": "Symmetry & Pattern Design: Reflect alternate border units",
+    "summary": "Design reflect alternate border units on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "instructions": "For reflect alternate border units, draw the guide lightly and place a small test unit first. Reflect, rotate, or translate that unit step by step, checking corners and edges after each move. Keep filled and empty cells intentional, add a tiny legend for symbols, and finish by naming the transformation you used.",
+    "prompts": [
+      "Compare the motif before and after one turn.",
+      "Fix one broken cell and explain the repair."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Reflect alternate border units — mark the mirror, centre, or repeat guide before filling cells."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-11",
+    "slug": "symmetry-pattern-design-rotate-alternate-border-units",
+    "title": "Symmetry & Pattern Design: Rotate alternate border units",
+    "summary": "A pattern practice workspace for rotate alternate border units where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "instructions": "Use this grid for rotate alternate border units by separating construction from decoration: guides and one test unit first, full repeat second. Cover all but one unit to test whether the pattern still reads, then uncover and fix a single broken repeat. There is no single correct motif; clarity of the rule matters more than prettiness.",
+    "prompts": [
+      "Finish the guide before adding decoration.",
+      "Mark the unit a viewer should notice first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Rotate alternate border units — check the finished repeat against the guide from all four sides."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-12",
+    "slug": "symmetry-pattern-design-build-a-checker-motif",
+    "title": "Symmetry & Pattern Design: Build a checker motif",
+    "summary": "A symmetry construction sheet for build a checker motif, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "instructions": "Mark the mirror line, centre, or repeat direction for build a checker motif before filling any cell. Build one motif or unit in pencil, transform it deliberately, and check equal distances from the guide before continuing. If the repeat breaks, circle the first wrong cell and repair from the guide instead of copying the error.",
+    "prompts": [
+      "Mark the guide line before filling any cell.",
+      "Name the transformation you used in the margin."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Build a checker motif — build one half or one unit first, then transform it deliberately."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-13",
+    "slug": "symmetry-pattern-design-create-a-stripe-and-gap-pattern",
+    "title": "Symmetry & Pattern Design: Create a stripe-and-gap pattern",
+    "summary": "Design create a stripe-and-gap pattern on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "instructions": "For create a stripe-and-gap pattern, draw the guide lightly and place a small test unit first. Reflect, rotate, or translate that unit step by step, checking corners and edges after each move. Keep filled and empty cells intentional, add a tiny legend for symbols, and finish by naming the transformation you used.",
+    "prompts": [
+      "Build one unit, then transform it on purpose.",
+      "Check opposite corners for the same relationship."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Create a stripe-and-gap pattern — mark the mirror, centre, or repeat guide before filling cells."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-14",
+    "slug": "symmetry-pattern-design-design-a-radial-line-motif",
+    "title": "Symmetry & Pattern Design: Design a radial line motif",
+    "summary": "A pattern practice workspace for design a radial line motif where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "instructions": "Use this grid for design a radial line motif by separating construction from decoration: guides and one test unit first, full repeat second. Cover all but one unit to test whether the pattern still reads, then uncover and fix a single broken repeat. There is no single correct motif; clarity of the rule matters more than prettiness.",
+    "prompts": [
+      "Test the repeat by covering all but one unit.",
+      "Circle the first cell where the pattern breaks."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Design a radial line motif — check the finished repeat against the guide from all four sides."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-15",
+    "slug": "symmetry-pattern-design-find-a-broken-repeat",
+    "title": "Symmetry & Pattern Design: Find a broken repeat",
+    "summary": "A symmetry construction sheet for find a broken repeat, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "instructions": "Mark the mirror line, centre, or repeat direction for find a broken repeat before filling any cell. Build one motif or unit in pencil, transform it deliberately, and check equal distances from the guide before continuing. If the repeat breaks, circle the first wrong cell and repair from the guide instead of copying the error.",
+    "prompts": [
+      "Keep filled and empty cells intentional.",
+      "Write the rule in one short sentence."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Find a broken repeat — build one half or one unit first, then transform it deliberately."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-16",
+    "slug": "symmetry-pattern-design-repair-an-asymmetric-motif",
+    "title": "Symmetry & Pattern Design: Repair an asymmetric motif",
+    "summary": "Design repair an asymmetric motif on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "instructions": "For repair an asymmetric motif, draw the guide lightly and place a small test unit first. Reflect, rotate, or translate that unit step by step, checking corners and edges after each move. Keep filled and empty cells intentional, add a tiny legend for symbols, and finish by naming the transformation you used.",
+    "prompts": [
+      "Compare the motif before and after one turn.",
+      "Fix one broken cell and explain the repair."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Repair an asymmetric motif — mark the mirror, centre, or repeat guide before filling cells."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-17",
+    "slug": "symmetry-pattern-design-create-a-tessellating-outline",
+    "title": "Symmetry & Pattern Design: Create a tessellating outline",
+    "summary": "A pattern practice workspace for create a tessellating outline where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "instructions": "Use this grid for create a tessellating outline by separating construction from decoration: guides and one test unit first, full repeat second. Cover all but one unit to test whether the pattern still reads, then uncover and fix a single broken repeat. There is no single correct motif; clarity of the rule matters more than prettiness.",
+    "prompts": [
+      "Finish the guide before adding decoration.",
+      "Mark the unit a viewer should notice first."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Create a tessellating outline — check the finished repeat against the guide from all four sides."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-18",
+    "slug": "symmetry-pattern-design-compare-two-repeat-units",
+    "title": "Symmetry & Pattern Design: Compare two repeat units",
+    "summary": "A symmetry construction sheet for compare two repeat units, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "instructions": "Mark the mirror line, centre, or repeat direction for compare two repeat units before filling any cell. Build one motif or unit in pencil, transform it deliberately, and check equal distances from the guide before continuing. If the repeat breaks, circle the first wrong cell and repair from the guide instead of copying the error.",
+    "prompts": [
+      "Mark the guide line before filling any cell.",
+      "Name the transformation you used in the margin."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Compare two repeat units — build one half or one unit first, then transform it deliberately."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A05",
+    "slotId": "A05-19",
+    "slug": "symmetry-pattern-design-create-a-frieze-strip",
+    "title": "Symmetry & Pattern Design: Create a frieze strip",
+    "summary": "Design create a frieze strip on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "instructions": "For create a frieze strip, draw the guide lightly and place a small test unit first. Reflect, rotate, or translate that unit step by step, checking corners and edges after each move. Keep filled and empty cells intentional, add a tiny legend for symbols, and finish by naming the transformation you used.",
+    "prompts": [
+      "Build one unit, then transform it on purpose.",
+      "Check opposite corners for the same relationship."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Create a frieze strip — mark the mirror, centre, or repeat guide before filling cells."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-03",
+    "slug": "storyboard-templates-eight-shot-silent-sequence",
+    "title": "Storyboard Templates: Eight-shot silent sequence",
+    "summary": "A storyboard planning sheet for eight-shot silent sequence, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "instructions": "Plan an original short scene for eight-shot silent sequence. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Mark camera distance only where it changes meaning.",
+      "Circle the frame where the change becomes visible."
+    ],
+    "activity": {
+      "type": "form",
+      "sections": [
+        {
+          "heading": "Eight-shot silent sequence",
+          "columns": [
+            "Shot",
+            "Action / sound",
+            "Camera"
+          ],
+          "rows": 8
+        },
+        {
+          "heading": "Continuity check",
+          "columns": [
+            "Check",
+            "Pass?",
+            "Fix"
+          ],
+          "rows": 3
+        }
+      ]
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-04",
+    "slug": "storyboard-templates-shot-and-camera-angle-planner",
+    "title": "Storyboard Templates: Shot and camera angle planner",
+    "summary": "Plan shot and camera angle planner as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "instructions": "For shot and camera angle planner, decide the viewer goal and the visible change before drawing frame one. Use simple silhouettes first, add camera distance or angle only where it changes meaning, and keep props in consistent places between frames. End by reading only the thumbnails: if the story fails without words, clarify the action drawings.",
+    "prompts": [
+      "Pair each action with at most one sound cue.",
+      "Note any entrance or exit that needs continuity."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Shot and camera angle planner: establish place and goal",
+        "Introduce subject and obstacle",
+        "Show the choice or action",
+        "Show the consequence"
+      ],
+      "columns": 2
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-05",
+    "slug": "storyboard-templates-action-and-sound-pairing-board",
+    "title": "Storyboard Templates: Action and sound pairing board",
+    "summary": "A shot-planning storyboard for action and sound pairing board that keeps camera intent, continuity, and story beats visible before production begins.",
+    "instructions": "Storyboard action and sound pairing board by beats, not decoration: place, goal, obstacle, choice, consequence. Note camera width or angle in the caption area when it matters, pair each action with at most one sound cue, and check continuity of costumes, props, and entrances. Revise one unclear transition before calling the sequence ready.",
+    "prompts": [
+      "End on a changed detail, not a repeated pose.",
+      "Revise one unclear transition before finishing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Action and sound pairing board: wide establishing frame",
+        "Medium shot: subject acts",
+        "Close-up: key detail",
+        "Insert: evidence or object",
+        "Reaction shot",
+        "Final frame: what changed"
+      ],
+      "columns": 2
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-06",
+    "slug": "storyboard-templates-interview-question-and-cutaway-board",
+    "title": "Storyboard Templates: Interview question and cutaway board",
+    "summary": "A storyboard planning sheet for interview question and cutaway board, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "instructions": "Plan an original short scene for interview question and cutaway board. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Give the subject one visible goal in frame one.",
+      "Sketch silhouettes before faces or costume detail."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Interview question and cutaway board: opening frame: place and goal",
+        "Rising action frame",
+        "Turning point",
+        "Aftermath frame"
+      ],
+      "columns": 2
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-07",
+    "slug": "storyboard-templates-instructional-demonstration-sequence",
+    "title": "Storyboard Templates: Instructional demonstration sequence",
+    "summary": "Plan instructional demonstration sequence as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "instructions": "For instructional demonstration sequence, decide the viewer goal and the visible change before drawing frame one. Use simple silhouettes first, add camera distance or angle only where it changes meaning, and keep props in consistent places between frames. End by reading only the thumbnails: if the story fails without words, clarify the action drawings.",
+    "prompts": [
+      "Use arrows for movement, not long explanations.",
+      "Keep dialogue shorter than the drawing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Instructional demonstration sequence: beginning: establish",
+        "Middle: obstacle and choice",
+        "End: consequence"
+      ],
+      "columns": 1
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-08",
+    "slug": "storyboard-templates-public-service-message-storyboard",
+    "title": "Storyboard Templates: Public service message storyboard",
+    "summary": "A shot-planning storyboard for public service message storyboard that keeps camera intent, continuity, and story beats visible before production begins.",
+    "instructions": "Storyboard public service message storyboard by beats, not decoration: place, goal, obstacle, choice, consequence. Note camera width or angle in the caption area when it matters, pair each action with at most one sound cue, and check continuity of costumes, props, and entrances. Revise one unclear transition before calling the sequence ready.",
+    "prompts": [
+      "Check that props stay in the same place between frames.",
+      "Read only the thumbnails and test the story."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Public service message storyboard: establish place and goal",
+        "Introduce subject and obstacle",
+        "Show the choice or action",
+        "Show the consequence"
+      ],
+      "columns": 2
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-09",
+    "slug": "storyboard-templates-product-explanation-storyboard",
+    "title": "Storyboard Templates: Product explanation storyboard",
+    "summary": "A storyboard planning sheet for product explanation storyboard, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "instructions": "Plan an original short scene for product explanation storyboard. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Mark camera distance only where it changes meaning.",
+      "Circle the frame where the change becomes visible."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Product explanation storyboard: wide establishing frame",
+        "Medium shot: subject acts",
+        "Close-up: key detail",
+        "Insert: evidence or object",
+        "Reaction shot",
+        "Final frame: what changed"
+      ],
+      "columns": 2
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-10",
+    "slug": "storyboard-templates-science-explanation-storyboard",
+    "title": "Storyboard Templates: Science explanation storyboard",
+    "summary": "Plan science explanation storyboard as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "instructions": "For science explanation storyboard, decide the viewer goal and the visible change before drawing frame one. Use simple silhouettes first, add camera distance or angle only where it changes meaning, and keep props in consistent places between frames. End by reading only the thumbnails: if the story fails without words, clarify the action drawings.",
+    "prompts": [
+      "Pair each action with at most one sound cue.",
+      "Note any entrance or exit that needs continuity."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Science explanation storyboard: opening frame: place and goal",
+        "Rising action frame",
+        "Turning point",
+        "Aftermath frame"
+      ],
+      "columns": 2
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-11",
+    "slug": "storyboard-templates-travel-route-visual-sequence",
+    "title": "Storyboard Templates: Travel route visual sequence",
+    "summary": "A shot-planning storyboard for travel route visual sequence that keeps camera intent, continuity, and story beats visible before production begins.",
+    "instructions": "Storyboard travel route visual sequence by beats, not decoration: place, goal, obstacle, choice, consequence. Note camera width or angle in the caption area when it matters, pair each action with at most one sound cue, and check continuity of costumes, props, and entrances. Revise one unclear transition before calling the sequence ready.",
+    "prompts": [
+      "End on a changed detail, not a repeated pose.",
+      "Revise one unclear transition before finishing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Travel route visual sequence: beginning: establish",
+        "Middle: obstacle and choice",
+        "End: consequence"
+      ],
+      "columns": 1
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-12",
+    "slug": "storyboard-templates-scene-continuity-checker",
+    "title": "Storyboard Templates: Scene continuity checker",
+    "summary": "A storyboard planning sheet for scene continuity checker, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "instructions": "Plan an original short scene for scene continuity checker. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Give the subject one visible goal in frame one.",
+      "Sketch silhouettes before faces or costume detail."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Scene continuity checker: establish place and goal",
+        "Introduce subject and obstacle",
+        "Show the choice or action",
+        "Show the consequence"
+      ],
+      "columns": 2
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-13",
+    "slug": "storyboard-templates-transition-comparison-storyboard",
+    "title": "Storyboard Templates: Transition comparison storyboard",
+    "summary": "Plan transition comparison storyboard as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "instructions": "For transition comparison storyboard, decide the viewer goal and the visible change before drawing frame one. Use simple silhouettes first, add camera distance or angle only where it changes meaning, and keep props in consistent places between frames. End by reading only the thumbnails: if the story fails without words, clarify the action drawings.",
+    "prompts": [
+      "Use arrows for movement, not long explanations.",
+      "Keep dialogue shorter than the drawing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Transition comparison storyboard: wide establishing frame",
+        "Medium shot: subject acts",
+        "Close-up: key detail",
+        "Insert: evidence or object",
+        "Reaction shot",
+        "Final frame: what changed"
+      ],
+      "columns": 2
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-14",
+    "slug": "storyboard-templates-two-viewpoints-one-event-storyboard",
+    "title": "Storyboard Templates: Two viewpoints one event storyboard",
+    "summary": "A shot-planning storyboard for two viewpoints one event storyboard that keeps camera intent, continuity, and story beats visible before production begins.",
+    "instructions": "Storyboard two viewpoints one event storyboard by beats, not decoration: place, goal, obstacle, choice, consequence. Note camera width or angle in the caption area when it matters, pair each action with at most one sound cue, and check continuity of costumes, props, and entrances. Revise one unclear transition before calling the sequence ready.",
+    "prompts": [
+      "Check that props stay in the same place between frames.",
+      "Read only the thumbnails and test the story."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Two viewpoints one event storyboard: opening frame: place and goal",
+        "Rising action frame",
+        "Turning point",
+        "Aftermath frame"
+      ],
+      "columns": 2
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-15",
+    "slug": "storyboard-templates-wide-medium-close-up-planning",
+    "title": "Storyboard Templates: Wide medium close-up planning",
+    "summary": "A storyboard planning sheet for wide medium close-up planning, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "instructions": "Plan an original short scene for wide medium close-up planning. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Mark camera distance only where it changes meaning.",
+      "Circle the frame where the change becomes visible."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Wide medium close-up planning: beginning: establish",
+        "Middle: obstacle and choice",
+        "End: consequence"
+      ],
+      "columns": 1
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-16",
+    "slug": "storyboard-templates-lighting-intention-shot-notes",
+    "title": "Storyboard Templates: Lighting intention shot notes",
+    "summary": "Plan lighting intention shot notes as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "instructions": "For lighting intention shot notes, decide the viewer goal and the visible change before drawing frame one. Use simple silhouettes first, add camera distance or angle only where it changes meaning, and keep props in consistent places between frames. End by reading only the thumbnails: if the story fails without words, clarify the action drawings.",
+    "prompts": [
+      "Pair each action with at most one sound cue.",
+      "Note any entrance or exit that needs continuity."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Lighting intention shot notes: establish place and goal",
+        "Introduce subject and obstacle",
+        "Show the choice or action",
+        "Show the consequence"
+      ],
+      "columns": 2
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-17",
+    "slug": "storyboard-templates-animation-keyframe-sequence",
+    "title": "Storyboard Templates: Animation keyframe sequence",
+    "summary": "A shot-planning storyboard for animation keyframe sequence that keeps camera intent, continuity, and story beats visible before production begins.",
+    "instructions": "Storyboard animation keyframe sequence by beats, not decoration: place, goal, obstacle, choice, consequence. Note camera width or angle in the caption area when it matters, pair each action with at most one sound cue, and check continuity of costumes, props, and entrances. Revise one unclear transition before calling the sequence ready.",
+    "prompts": [
+      "End on a changed detail, not a repeated pose.",
+      "Revise one unclear transition before finishing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Animation keyframe sequence: wide establishing frame",
+        "Medium shot: subject acts",
+        "Close-up: key detail",
+        "Insert: evidence or object",
+        "Reaction shot",
+        "Final frame: what changed"
+      ],
+      "columns": 2
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-18",
+    "slug": "storyboard-templates-workshop-safety-message-sequence",
+    "title": "Storyboard Templates: Workshop safety message sequence",
+    "summary": "A storyboard planning sheet for workshop safety message sequence, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "instructions": "Plan an original short scene for workshop safety message sequence. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Give the subject one visible goal in frame one.",
+      "Sketch silhouettes before faces or costume detail."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Workshop safety message sequence: opening frame: place and goal",
+        "Rising action frame",
+        "Turning point",
+        "Aftermath frame"
+      ],
+      "columns": 2
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-19",
+    "slug": "storyboard-templates-before-and-after-revision-storyboard",
+    "title": "Storyboard Templates: Before-and-after revision storyboard",
+    "summary": "Plan before-and-after revision storyboard as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "instructions": "For before-and-after revision storyboard, decide the viewer goal and the visible change before drawing frame one. Use simple silhouettes first, add camera distance or angle only where it changes meaning, and keep props in consistent places between frames. End by reading only the thumbnails: if the story fails without words, clarify the action drawings.",
+    "prompts": [
+      "Use arrows for movement, not long explanations.",
+      "Keep dialogue shorter than the drawing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Before-and-after revision storyboard: beginning: establish",
+        "Middle: obstacle and choice",
+        "End: consequence"
+      ],
+      "columns": 1
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A07",
+    "slotId": "A07-20",
+    "slug": "storyboard-templates-production-ready-shot-list-companion",
+    "title": "Storyboard Templates: Production-ready shot list companion",
+    "summary": "A shot-planning storyboard for production-ready shot list companion that keeps camera intent, continuity, and story beats visible before production begins.",
+    "instructions": "Storyboard production-ready shot list companion by beats, not decoration: place, goal, obstacle, choice, consequence. Note camera width or angle in the caption area when it matters, pair each action with at most one sound cue, and check continuity of costumes, props, and entrances. Revise one unclear transition before calling the sequence ready.",
+    "prompts": [
+      "Check that props stay in the same place between frames.",
+      "Read only the thumbnails and test the story."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Production-ready shot list companion: establish place and goal",
+        "Introduce subject and obstacle",
+        "Show the choice or action",
+        "Show the consequence"
+      ],
+      "columns": 2
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-03",
+    "slug": "comic-templates-six-panel-small-adventure",
+    "title": "Comic Strip Templates: Six-panel small adventure",
+    "summary": "A one-page comic template for six-panel small adventure, with numbered drawing space and room for only the words the action cannot carry.",
+    "instructions": "Plan an original short comic for six-panel small adventure. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Show the misunderstanding in pictures first.",
+      "Read the strip silently once before finishing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Six-panel small adventure: setup",
+        "Turn",
+        "Payoff"
+      ],
+      "columns": 1
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-04",
+    "slug": "comic-templates-two-characters-one-misunderstanding",
+    "title": "Comic Strip Templates: Two characters one misunderstanding",
+    "summary": "Plan two characters one misunderstanding panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "instructions": "For two characters one misunderstanding, thumbnail the whole strip before lettering: who wants what, what changes, and how the last panel answers the first. Keep speech balloons shorter than the action they describe, draw expressions large enough to read, and revise any balloon that crowds the art into a caption, sound effect, or clearer picture.",
+    "prompts": [
+      "Give the object or narrator one consistent voice.",
+      "Circle any panel whose order could be swapped."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Two characters one misunderstanding: opening goal",
+        "First attempt",
+        "Helpful turn",
+        "Small setback",
+        "Clever solution",
+        "Visible result"
+      ],
+      "columns": 2
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-05",
+    "slug": "comic-templates-silent-comic-with-clear-action",
+    "title": "Comic Strip Templates: Silent comic with clear action",
+    "summary": "A comic strip workspace for silent comic with clear action that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "instructions": "Use this comic page for silent comic with clear action by numbering panels first and writing dialogue last. Test the strip silently: if a reader cannot follow cause and effect without words, strengthen the pictures. Keep humour aimed at situations, not at mocking a real group, and end on a visible result rather than a repeated pose.",
+    "prompts": [
+      "End on a visible result, not a repeated pose.",
+      "Plan the recurring character's silhouette first."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Silent comic with clear action: cause: action begins",
+        "Reaction",
+        "Complication",
+        "Result"
+      ],
+      "columns": 2
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-06",
+    "slug": "comic-templates-dialogue-comic-with-limited-balloons",
+    "title": "Comic Strip Templates: Dialogue comic with limited balloons",
+    "summary": "A one-page comic template for dialogue comic with limited balloons, with numbered drawing space and room for only the words the action cannot carry.",
+    "instructions": "Plan an original short comic for dialogue comic with limited balloons. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Let the last panel change the first panel's meaning.",
+      "Keep balloons shorter than the action they describe."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Dialogue comic with limited balloons: meet the speaker",
+        "First line",
+        "Reply",
+        "Pause or reaction",
+        "Final line",
+        "Changed expression"
+      ],
+      "columns": 2
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-07",
+    "slug": "comic-templates-caption-and-picture-contrast",
+    "title": "Comic Strip Templates: Caption and picture contrast",
+    "summary": "Plan caption and picture contrast panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "instructions": "For caption and picture contrast, thumbnail the whole strip before lettering: who wants what, what changes, and how the last panel answers the first. Keep speech balloons shorter than the action they describe, draw expressions large enough to read, and revise any balloon that crowds the art into a caption, sound effect, or clearer picture.",
+    "prompts": [
+      "Draw expressions big enough to read at arm's length.",
+      "Number panels before adding lettering."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Caption and picture contrast: setup",
+        "Turn",
+        "Payoff"
+      ],
+      "columns": 1
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-08",
+    "slug": "comic-templates-one-event-in-two-timelines",
+    "title": "Comic Strip Templates: One event in two timelines",
+    "summary": "A comic strip workspace for one event in two timelines that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "instructions": "Use this comic page for one event in two timelines by numbering panels first and writing dialogue last. Test the strip silently: if a reader cannot follow cause and effect without words, strengthen the pictures. Keep humour aimed at situations, not at mocking a real group, and end on a visible result rather than a repeated pose.",
+    "prompts": [
+      "Test the joke without mocking a real group.",
+      "Revise one crowded balloon into action or caption."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "One event in two timelines: opening goal",
+        "First attempt",
+        "Helpful turn",
+        "Small setback",
+        "Clever solution",
+        "Visible result"
+      ],
+      "columns": 2
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-09",
+    "slug": "comic-templates-character-reaction-sequence",
+    "title": "Comic Strip Templates: Character reaction sequence",
+    "summary": "A one-page comic template for character reaction sequence, with numbered drawing space and room for only the words the action cannot carry.",
+    "instructions": "Plan an original short comic for character reaction sequence. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Show the misunderstanding in pictures first.",
+      "Read the strip silently once before finishing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Character reaction sequence: cause: action begins",
+        "Reaction",
+        "Complication",
+        "Result"
+      ],
+      "columns": 2
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-10",
+    "slug": "comic-templates-comic-instruction-sequence",
+    "title": "Comic Strip Templates: Comic instruction sequence",
+    "summary": "Plan comic instruction sequence panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "instructions": "For comic instruction sequence, thumbnail the whole strip before lettering: who wants what, what changes, and how the last panel answers the first. Keep speech balloons shorter than the action they describe, draw expressions large enough to read, and revise any balloon that crowds the art into a caption, sound effect, or clearer picture.",
+    "prompts": [
+      "Give the object or narrator one consistent voice.",
+      "Circle any panel whose order could be swapped."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Comic instruction sequence: meet the speaker",
+        "First line",
+        "Reply",
+        "Pause or reaction",
+        "Final line",
+        "Changed expression"
+      ],
+      "columns": 2
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-11",
+    "slug": "comic-templates-a-joke-without-mocking-a-group",
+    "title": "Comic Strip Templates: A joke without mocking a group",
+    "summary": "A comic strip workspace for a joke without mocking a group that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "instructions": "Use this comic page for a joke without mocking a group by numbering panels first and writing dialogue last. Test the strip silently: if a reader cannot follow cause and effect without words, strengthen the pictures. Keep humour aimed at situations, not at mocking a real group, and end on a visible result rather than a repeated pose.",
+    "prompts": [
+      "End on a visible result, not a repeated pose.",
+      "Plan the recurring character's silhouette first."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "A joke without mocking a group: setup",
+        "Turn",
+        "Payoff"
+      ],
+      "columns": 1
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-12",
+    "slug": "comic-templates-a-cooperative-problem-solving-comic",
+    "title": "Comic Strip Templates: A cooperative problem-solving comic",
+    "summary": "A one-page comic template for a cooperative problem-solving comic, with numbered drawing space and room for only the words the action cannot carry.",
+    "instructions": "Plan an original short comic for a cooperative problem-solving comic. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Let the last panel change the first panel's meaning.",
+      "Keep balloons shorter than the action they describe."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "A cooperative problem-solving comic: opening goal",
+        "First attempt",
+        "Helpful turn",
+        "Small setback",
+        "Clever solution",
+        "Visible result"
+      ],
+      "columns": 2
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-13",
+    "slug": "comic-templates-a-scene-with-a-reveal",
+    "title": "Comic Strip Templates: A scene with a reveal",
+    "summary": "Plan a scene with a reveal panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "instructions": "For a scene with a reveal, thumbnail the whole strip before lettering: who wants what, what changes, and how the last panel answers the first. Keep speech balloons shorter than the action they describe, draw expressions large enough to read, and revise any balloon that crowds the art into a caption, sound effect, or clearer picture.",
+    "prompts": [
+      "Draw expressions big enough to read at arm's length.",
+      "Number panels before adding lettering."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "A scene with a reveal: cause: action begins",
+        "Reaction",
+        "Complication",
+        "Result"
+      ],
+      "columns": 2
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-14",
+    "slug": "comic-templates-a-comic-told-by-an-object",
+    "title": "Comic Strip Templates: A comic told by an object",
+    "summary": "A comic strip workspace for a comic told by an object that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "instructions": "Use this comic page for a comic told by an object by numbering panels first and writing dialogue last. Test the strip silently: if a reader cannot follow cause and effect without words, strengthen the pictures. Keep humour aimed at situations, not at mocking a real group, and end on a visible result rather than a repeated pose.",
+    "prompts": [
+      "Test the joke without mocking a real group.",
+      "Revise one crowded balloon into action or caption."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "A comic told by an object: meet the speaker",
+        "First line",
+        "Reply",
+        "Pause or reaction",
+        "Final line",
+        "Changed expression"
+      ],
+      "columns": 2
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-15",
+    "slug": "comic-templates-a-comic-with-changing-viewpoints",
+    "title": "Comic Strip Templates: A comic with changing viewpoints",
+    "summary": "A one-page comic template for a comic with changing viewpoints, with numbered drawing space and room for only the words the action cannot carry.",
+    "instructions": "Plan an original short comic for a comic with changing viewpoints. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Show the misunderstanding in pictures first.",
+      "Read the strip silently once before finishing."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "A comic with changing viewpoints: setup",
+        "Turn",
+        "Payoff"
+      ],
+      "columns": 1
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-16",
+    "slug": "comic-templates-a-factual-explanation-comic",
+    "title": "Comic Strip Templates: A factual explanation comic",
+    "summary": "Plan a factual explanation comic panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "instructions": "For a factual explanation comic, thumbnail the whole strip before lettering: who wants what, what changes, and how the last panel answers the first. Keep speech balloons shorter than the action they describe, draw expressions large enough to read, and revise any balloon that crowds the art into a caption, sound effect, or clearer picture.",
+    "prompts": [
+      "Give the object or narrator one consistent voice.",
+      "Circle any panel whose order could be swapped."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "A factual explanation comic: opening goal",
+        "First attempt",
+        "Helpful turn",
+        "Small setback",
+        "Clever solution",
+        "Visible result"
+      ],
+      "columns": 2
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-17",
+    "slug": "comic-templates-revise-crowded-speech-balloons",
+    "title": "Comic Strip Templates: Revise crowded speech balloons",
+    "summary": "A comic strip workspace for revise crowded speech balloons that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "instructions": "Use this comic page for revise crowded speech balloons by numbering panels first and writing dialogue last. Test the strip silently: if a reader cannot follow cause and effect without words, strengthen the pictures. Keep humour aimed at situations, not at mocking a real group, and end on a visible result rather than a repeated pose.",
+    "prompts": [
+      "End on a visible result, not a repeated pose.",
+      "Plan the recurring character's silhouette first."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Revise crowded speech balloons: cause: action begins",
+        "Reaction",
+        "Complication",
+        "Result"
+      ],
+      "columns": 2
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-18",
+    "slug": "comic-templates-revise-unclear-panel-order",
+    "title": "Comic Strip Templates: Revise unclear panel order",
+    "summary": "A one-page comic template for revise unclear panel order, with numbered drawing space and room for only the words the action cannot carry.",
+    "instructions": "Plan an original short comic for revise unclear panel order. Keep characters and locations fictional if sharing the page. Sketch one clear action per panel, then add only the dialogue or sound needed to follow the sequence. Stick figures are fine. Read panels in numbered order and check that the final panel follows from what came before.",
+    "prompts": [
+      "Let the last panel change the first panel's meaning.",
+      "Keep balloons shorter than the action they describe."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Revise unclear panel order: meet the speaker",
+        "First line",
+        "Reply",
+        "Pause or reaction",
+        "Final line",
+        "Changed expression"
+      ],
+      "columns": 2
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-19",
+    "slug": "comic-templates-plan-an-original-recurring-character",
+    "title": "Comic Strip Templates: Plan an original recurring character",
+    "summary": "Plan plan an original recurring character panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "instructions": "For plan an original recurring character, thumbnail the whole strip before lettering: who wants what, what changes, and how the last panel answers the first. Keep speech balloons shorter than the action they describe, draw expressions large enough to read, and revise any balloon that crowds the art into a caption, sound effect, or clearer picture.",
+    "prompts": [
+      "Draw expressions big enough to read at arm's length.",
+      "Number panels before adding lettering."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Plan an original recurring character: setup",
+        "Turn",
+        "Payoff"
+      ],
+      "columns": 1
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A08",
+    "slotId": "A08-20",
+    "slug": "comic-templates-create-a-complete-one-page-comic",
+    "title": "Comic Strip Templates: Create a complete one-page comic",
+    "summary": "A comic strip workspace for create a complete one-page comic that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "instructions": "Use this comic page for create a complete one-page comic by numbering panels first and writing dialogue last. Test the strip silently: if a reader cannot follow cause and effect without words, strengthen the pictures. Keep humour aimed at situations, not at mocking a real group, and end on a visible result rather than a repeated pose.",
+    "prompts": [
+      "Test the joke without mocking a real group.",
+      "Revise one crowded balloon into action or caption."
+    ],
+    "activity": {
+      "type": "panels",
+      "captions": [
+        "Create a complete one-page comic: opening goal",
+        "First attempt",
+        "Helpful turn",
+        "Small setback",
+        "Clever solution",
+        "Visible result"
+      ],
+      "columns": 2
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-03",
+    "slug": "map-design-tiny-town-street-plan",
+    "title": "Map Design & Spatial Planning: Tiny town street plan",
+    "summary": "A fictional map-design workspace for tiny town street plan, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "instructions": "Draw zones for tiny town street plan first, routes second, and labels last. Keep one symbol meaning one thing, record it in a legend as you invent it, and trace one complete route with a fingertip before adding decoration. Keep the place fictional or generalized if sharing the page, and do not record private addresses or identifying details. This is a design exercise, not a navigation aid.",
+    "prompts": [
+      "Mark the start and destination clearly.",
+      "Test whether every destination is reachable."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Tiny town street plan — draw zones first, routes second, labels last."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-04",
+    "slug": "map-design-treasure-island-coordinate-map",
+    "title": "Map Design & Spatial Planning: Treasure island coordinate map",
+    "summary": "Plan treasure island coordinate map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "instructions": "For treasure island coordinate map, mark entrances and landmarks before interior detail, then connect them with one clear route. Add a scale note only after choosing your own unit and checking it against the drawing; printed grid cells make no real-world measurement claim. Finish by following the route as a first-time reader and fixing any symbol the legend does not explain.",
+    "prompts": [
+      "Leave breathing room around labels.",
+      "Write the scale unit you chose, if any."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Treasure island coordinate map — keep a symbol legend beside the map as you draw."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-05",
+    "slug": "map-design-school-club-room-layout",
+    "title": "Map Design & Spatial Planning: School club room layout",
+    "summary": "A spatial planning sheet for school club room layout that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "instructions": "Use this map grid for school club room layout by planning spaces as shapes, not lists. Leave breathing room around labels, keep the legend visible while drawing, and test accessibility honestly: could every labelled destination be reached by the route shown? Revise one unclear junction before adding final labels.",
+    "prompts": [
+      "Fix one unclear junction before final labels.",
+      "Read the map as a first-time visitor."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "School club room layout — trace one complete route before adding decorative detail."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-06",
+    "slug": "map-design-library-shelf-zone-map",
+    "title": "Map Design & Spatial Planning: Library shelf zone map",
+    "summary": "A fictional map-design workspace for library shelf zone map, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "instructions": "Draw zones for library shelf zone map first, routes second, and labels last. Keep one symbol meaning one thing, record it in a legend as you invent it, and trace one complete route with a fingertip before adding decoration. Keep the place fictional or generalized if sharing the page, and do not record private addresses or identifying details. This is a design exercise, not a navigation aid.",
+    "prompts": [
+      "Draw zones before routes or decoration.",
+      "Keep one symbol meaning one thing only."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Library shelf zone map — draw zones first, routes second, labels last."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-07",
+    "slug": "map-design-community-garden-plot-map",
+    "title": "Map Design & Spatial Planning: Community garden plot map",
+    "summary": "Plan community garden plot map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "instructions": "For community garden plot map, mark entrances and landmarks before interior detail, then connect them with one clear route. Add a scale note only after choosing your own unit and checking it against the drawing; printed grid cells make no real-world measurement claim. Finish by following the route as a first-time reader and fixing any symbol the legend does not explain.",
+    "prompts": [
+      "Trace the main route with a fingertip.",
+      "Add orientation only if the page needs it."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Community garden plot map — keep a symbol legend beside the map as you draw."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-08",
+    "slug": "map-design-fictional-park-trail-map",
+    "title": "Map Design & Spatial Planning: Fictional park trail map",
+    "summary": "A spatial planning sheet for fictional park trail map that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "instructions": "Use this map grid for fictional park trail map by planning spaces as shapes, not lists. Leave breathing room around labels, keep the legend visible while drawing, and test accessibility honestly: could every labelled destination be reached by the route shown? Revise one unclear junction before adding final labels.",
+    "prompts": [
+      "Label entrances before interior details.",
+      "Check the legend against every symbol used."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Fictional park trail map — trace one complete route before adding decorative detail."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-09",
+    "slug": "map-design-museum-exhibit-route-map",
+    "title": "Map Design & Spatial Planning: Museum exhibit route map",
+    "summary": "A fictional map-design workspace for museum exhibit route map, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "instructions": "Draw zones for museum exhibit route map first, routes second, and labels last. Keep one symbol meaning one thing, record it in a legend as you invent it, and trace one complete route with a fingertip before adding decoration. Keep the place fictional or generalized if sharing the page, and do not record private addresses or identifying details. This is a design exercise, not a navigation aid.",
+    "prompts": [
+      "Mark the start and destination clearly.",
+      "Test whether every destination is reachable."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Museum exhibit route map — draw zones first, routes second, labels last."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-10",
+    "slug": "map-design-river-crossing-settlement-map",
+    "title": "Map Design & Spatial Planning: River crossing settlement map",
+    "summary": "Plan river crossing settlement map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "instructions": "For river crossing settlement map, mark entrances and landmarks before interior detail, then connect them with one clear route. Add a scale note only after choosing your own unit and checking it against the drawing; printed grid cells make no real-world measurement claim. Finish by following the route as a first-time reader and fixing any symbol the legend does not explain.",
+    "prompts": [
+      "Leave breathing room around labels.",
+      "Write the scale unit you chose, if any."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "River crossing settlement map — keep a symbol legend beside the map as you draw."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-11",
+    "slug": "map-design-indoor-scavenger-route-map",
+    "title": "Map Design & Spatial Planning: Indoor scavenger route map",
+    "summary": "A spatial planning sheet for indoor scavenger route map that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "instructions": "Use this map grid for indoor scavenger route map by planning spaces as shapes, not lists. Leave breathing room around labels, keep the legend visible while drawing, and test accessibility honestly: could every labelled destination be reached by the route shown? Revise one unclear junction before adding final labels.",
+    "prompts": [
+      "Fix one unclear junction before final labels.",
+      "Read the map as a first-time visitor."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Indoor scavenger route map — trace one complete route before adding decorative detail."
+    },
+    "layout": "checklist"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-12",
+    "slug": "map-design-market-stall-layout-map",
+    "title": "Map Design & Spatial Planning: Market stall layout map",
+    "summary": "A fictional map-design workspace for market stall layout map, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "instructions": "Draw zones for market stall layout map first, routes second, and labels last. Keep one symbol meaning one thing, record it in a legend as you invent it, and trace one complete route with a fingertip before adding decoration. Keep the place fictional or generalized if sharing the page, and do not record private addresses or identifying details. This is a design exercise, not a navigation aid.",
+    "prompts": [
+      "Draw zones before routes or decoration.",
+      "Keep one symbol meaning one thing only."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Market stall layout map — draw zones first, routes second, labels last."
+    },
+    "layout": "ledger"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-13",
+    "slug": "map-design-campsite-space-allocation-map",
+    "title": "Map Design & Spatial Planning: Campsite space allocation map",
+    "summary": "Plan campsite space allocation map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "instructions": "For campsite space allocation map, mark entrances and landmarks before interior detail, then connect them with one clear route. Add a scale note only after choosing your own unit and checking it against the drawing; printed grid cells make no real-world measurement claim. Finish by following the route as a first-time reader and fixing any symbol the legend does not explain.",
+    "prompts": [
+      "Trace the main route with a fingertip.",
+      "Add orientation only if the page needs it."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Campsite space allocation map — keep a symbol legend beside the map as you draw."
+    },
+    "layout": "inventory"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-14",
+    "slug": "map-design-accessible-route-thought-experiment",
+    "title": "Map Design & Spatial Planning: Accessible route thought experiment",
+    "summary": "A spatial planning sheet for accessible route thought experiment that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "instructions": "Use this map grid for accessible route thought experiment by planning spaces as shapes, not lists. Leave breathing room around labels, keep the legend visible while drawing, and test accessibility honestly: could every labelled destination be reached by the route shown? Revise one unclear junction before adding final labels.",
+    "prompts": [
+      "Label entrances before interior details.",
+      "Check the legend against every symbol used."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Accessible route thought experiment — trace one complete route before adding decorative detail."
+    },
+    "layout": "matrix"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-15",
+    "slug": "map-design-transit-network-sketch",
+    "title": "Map Design & Spatial Planning: Transit network sketch",
+    "summary": "A fictional map-design workspace for transit network sketch, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "instructions": "Draw zones for transit network sketch first, routes second, and labels last. Keep one symbol meaning one thing, record it in a legend as you invent it, and trace one complete route with a fingertip before adding decoration. Keep the place fictional or generalized if sharing the page, and do not record private addresses or identifying details. This is a design exercise, not a navigation aid.",
+    "prompts": [
+      "Mark the start and destination clearly.",
+      "Test whether every destination is reachable."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Transit network sketch — draw zones first, routes second, labels last."
+    },
+    "layout": "timeline"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-16",
+    "slug": "map-design-neighborhood-landmark-map",
+    "title": "Map Design & Spatial Planning: Neighborhood landmark map",
+    "summary": "Plan neighborhood landmark map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "instructions": "For neighborhood landmark map, mark entrances and landmarks before interior detail, then connect them with one clear route. Add a scale note only after choosing your own unit and checking it against the drawing; printed grid cells make no real-world measurement claim. Finish by following the route as a first-time reader and fixing any symbol the legend does not explain.",
+    "prompts": [
+      "Leave breathing room around labels.",
+      "Write the scale unit you chose, if any."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Neighborhood landmark map — keep a symbol legend beside the map as you draw."
+    },
+    "layout": "itinerary"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-17",
+    "slug": "map-design-fantasy-island-terrain-map",
+    "title": "Map Design & Spatial Planning: Fantasy island terrain map",
+    "summary": "A spatial planning sheet for fantasy island terrain map that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "instructions": "Use this map grid for fantasy island terrain map by planning spaces as shapes, not lists. Leave breathing room around labels, keep the legend visible while drawing, and test accessibility honestly: could every labelled destination be reached by the route shown? Revise one unclear junction before adding final labels.",
+    "prompts": [
+      "Fix one unclear junction before final labels.",
+      "Read the map as a first-time visitor."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Fantasy island terrain map — trace one complete route before adding decorative detail."
+    },
+    "layout": "table"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-18",
+    "slug": "map-design-map-legend-symbol-workshop",
+    "title": "Map Design & Spatial Planning: Map legend symbol workshop",
+    "summary": "A fictional map-design workspace for map legend symbol workshop, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "instructions": "Draw zones for map legend symbol workshop first, routes second, and labels last. Keep one symbol meaning one thing, record it in a legend as you invent it, and trace one complete route with a fingertip before adding decoration. Keep the place fictional or generalized if sharing the page, and do not record private addresses or identifying details. This is a design exercise, not a navigation aid.",
+    "prompts": [
+      "Draw zones before routes or decoration.",
+      "Keep one symbol meaning one thing only."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Map legend symbol workshop — draw zones first, routes second, labels last."
+    },
+    "layout": "agenda"
+  },
+  {
+    "leafId": "A09",
+    "slotId": "A09-19",
+    "slug": "map-design-scale-comparison-map-exercise",
+    "title": "Map Design & Spatial Planning: Scale comparison map exercise",
+    "summary": "Plan scale comparison map exercise as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "instructions": "For scale comparison map exercise, mark entrances and landmarks before interior detail, then connect them with one clear route. Add a scale note only after choosing your own unit and checking it against the drawing; printed grid cells make no real-world measurement claim. Finish by following the route as a first-time reader and fixing any symbol the legend does not explain.",
+    "prompts": [
+      "Trace the main route with a fingertip.",
+      "Add orientation only if the page needs it."
+    ],
+    "activity": {
+      "type": "workspace",
+      "style": "square",
+      "caption": "Scale comparison map exercise — keep a symbol legend beside the map as you draw."
+    },
+    "layout": "checklist"
+  }
+]

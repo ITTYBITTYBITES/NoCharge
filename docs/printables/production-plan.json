@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "researchDate": "2026-12-09",
-  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog-prompt5-pending-review-sweep-p08-p09-p10-implemented-prompt6-t05-t10-tabletop-implemented-planning-logs-o02-o10-batch-implemented-plan-state-audit-cleanup",
+  "status": "teacher-batch-empty-category-starters-maze-batch-p02-w01-and-t01-t02-batches-implemented-remainder-backlog-prompt5-pending-review-sweep-p08-p09-p10-implemented-prompt6-t05-t10-tabletop-implemented-planning-logs-o02-o10-batch-implemented-plan-state-audit-cleanup-art-design-batch-implemented",
   "targetLeafCategories": 60,
   "targetActivitiesPerLeaf": 20,
   "targetActivities": 1210,
@@ -10997,7 +10997,7 @@
       "keywordHypothesis": "free printable graph & coordinate paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A01-01",
@@ -11033,7 +11033,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-04",
@@ -11045,7 +11045,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-05",
@@ -11057,7 +11057,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-06",
@@ -11069,7 +11069,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-07",
@@ -11081,7 +11081,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-08",
@@ -11093,7 +11093,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-09",
@@ -11105,7 +11105,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-10",
@@ -11117,7 +11117,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-11",
@@ -11129,7 +11129,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-12",
@@ -11141,7 +11141,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-13",
@@ -11153,7 +11153,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-14",
@@ -11165,7 +11165,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-15",
@@ -11177,7 +11177,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-16",
@@ -11189,7 +11189,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-17",
@@ -11201,7 +11201,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-18",
@@ -11213,7 +11213,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-19",
@@ -11225,7 +11225,7 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A01-20",
@@ -11237,10 +11237,10 @@
           "format": "calibrated grid",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ],
-      "liveMinimum": 2
+      "liveMinimum": 20
     },
     {
       "id": "A02",
@@ -11265,7 +11265,7 @@
       "keywordHypothesis": "free printable dot grid paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A02-01",
@@ -11301,7 +11301,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-04",
@@ -11313,7 +11313,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-05",
@@ -11325,7 +11325,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-06",
@@ -11337,7 +11337,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-07",
@@ -11349,7 +11349,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-08",
@@ -11361,7 +11361,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-09",
@@ -11373,7 +11373,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-10",
@@ -11385,7 +11385,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-11",
@@ -11397,7 +11397,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-12",
@@ -11409,7 +11409,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-13",
@@ -11421,7 +11421,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-14",
@@ -11433,7 +11433,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-15",
@@ -11445,7 +11445,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-16",
@@ -11457,7 +11457,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-17",
@@ -11469,7 +11469,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-18",
@@ -11481,7 +11481,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-19",
@@ -11493,7 +11493,7 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A02-20",
@@ -11505,10 +11505,10 @@
           "format": "vector dot workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ],
-      "liveMinimum": 2
+      "liveMinimum": 20
     },
     {
       "id": "A03",
@@ -11533,7 +11533,7 @@
       "keywordHypothesis": "free printable lined & note paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A03-01",
@@ -11569,7 +11569,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-04",
@@ -11581,7 +11581,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-05",
@@ -11593,7 +11593,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-06",
@@ -11605,7 +11605,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-07",
@@ -11617,7 +11617,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-08",
@@ -11629,7 +11629,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-09",
@@ -11641,7 +11641,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-10",
@@ -11653,7 +11653,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-11",
@@ -11665,7 +11665,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-12",
@@ -11677,7 +11677,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-13",
@@ -11689,7 +11689,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-14",
@@ -11701,7 +11701,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-15",
@@ -11713,7 +11713,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-16",
@@ -11725,7 +11725,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-17",
@@ -11737,7 +11737,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-18",
@@ -11749,7 +11749,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-19",
@@ -11761,7 +11761,7 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A03-20",
@@ -11773,10 +11773,10 @@
           "format": "ruled writing workspace",
           "answerPolicy": "not-applicable",
           "acceptance": "Check the complete working layout, instructions and any scoring or dimension calculations. No answer-key toggle unless a separate solved exercise is explicitly supplied.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ],
-      "liveMinimum": 2
+      "liveMinimum": 20
     },
     {
       "id": "A04",
@@ -11802,7 +11802,7 @@
       "keywordHypothesis": "free printable handwriting practice paper",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A04-01",
@@ -11838,7 +11838,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-04",
@@ -11850,7 +11850,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-05",
@@ -11862,7 +11862,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-06",
@@ -11874,7 +11874,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-07",
@@ -11886,7 +11886,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-08",
@@ -11898,7 +11898,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-09",
@@ -11910,7 +11910,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-10",
@@ -11922,7 +11922,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-11",
@@ -11934,7 +11934,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-12",
@@ -11946,7 +11946,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-13",
@@ -11958,7 +11958,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-14",
@@ -11970,7 +11970,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-15",
@@ -11982,7 +11982,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-16",
@@ -11994,7 +11994,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-17",
@@ -12006,7 +12006,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-18",
@@ -12018,7 +12018,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-19",
@@ -12030,7 +12030,7 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A04-20",
@@ -12042,10 +12042,10 @@
           "format": "ruled letter practice",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ],
-      "liveMinimum": 2
+      "liveMinimum": 20
     },
     {
       "id": "A05",
@@ -12071,7 +12071,7 @@
       "keywordHypothesis": "free printable symmetry & pattern design",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A05-01",
@@ -12107,7 +12107,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-04",
@@ -12119,7 +12119,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-05",
@@ -12131,7 +12131,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-06",
@@ -12143,7 +12143,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-07",
@@ -12155,7 +12155,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-08",
@@ -12167,7 +12167,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-09",
@@ -12179,7 +12179,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-10",
@@ -12191,7 +12191,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-11",
@@ -12203,7 +12203,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-12",
@@ -12215,7 +12215,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-13",
@@ -12227,7 +12227,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-14",
@@ -12239,7 +12239,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-15",
@@ -12251,7 +12251,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-16",
@@ -12263,7 +12263,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-17",
@@ -12275,7 +12275,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-18",
@@ -12287,7 +12287,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-19",
@@ -12299,7 +12299,7 @@
           "format": "construction grid and brief",
           "answerPolicy": "review-guide",
           "acceptance": "Supply a reviewed answer or exemplar guide with justification and explicitly permitted alternative responses; no unvalidated grading or diagnostic claims.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A05-20",
@@ -12314,7 +12314,7 @@
           "status": "existing-live-reviewed"
         }
       ],
-      "liveMinimum": 3
+      "liveMinimum": 20
     },
     {
       "id": "A06",
@@ -12609,7 +12609,7 @@
       "keywordHypothesis": "free printable storyboard templates",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A07-01",
@@ -12645,7 +12645,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-04",
@@ -12657,7 +12657,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-05",
@@ -12669,7 +12669,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-06",
@@ -12681,7 +12681,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-07",
@@ -12693,7 +12693,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-08",
@@ -12705,7 +12705,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-09",
@@ -12717,7 +12717,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-10",
@@ -12729,7 +12729,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-11",
@@ -12741,7 +12741,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-12",
@@ -12753,7 +12753,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-13",
@@ -12765,7 +12765,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-14",
@@ -12777,7 +12777,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-15",
@@ -12789,7 +12789,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-16",
@@ -12801,7 +12801,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-17",
@@ -12813,7 +12813,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-18",
@@ -12825,7 +12825,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-19",
@@ -12837,7 +12837,7 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A07-20",
@@ -12849,10 +12849,10 @@
           "format": "shot planning panels",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ],
-      "liveMinimum": 2
+      "liveMinimum": 20
     },
     {
       "id": "A08",
@@ -12878,7 +12878,7 @@
       "keywordHypothesis": "free printable comic strip templates",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A08-01",
@@ -12914,7 +12914,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-04",
@@ -12926,7 +12926,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-05",
@@ -12938,7 +12938,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-06",
@@ -12950,7 +12950,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-07",
@@ -12962,7 +12962,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-08",
@@ -12974,7 +12974,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-09",
@@ -12986,7 +12986,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-10",
@@ -12998,7 +12998,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-11",
@@ -13010,7 +13010,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-12",
@@ -13022,7 +13022,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-13",
@@ -13034,7 +13034,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-14",
@@ -13046,7 +13046,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-15",
@@ -13058,7 +13058,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-16",
@@ -13070,7 +13070,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-17",
@@ -13082,7 +13082,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-18",
@@ -13094,7 +13094,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-19",
@@ -13106,7 +13106,7 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A08-20",
@@ -13118,10 +13118,10 @@
           "format": "comic panel workspace",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         }
       ],
-      "liveMinimum": 2
+      "liveMinimum": 20
     },
     {
       "id": "A09",
@@ -13146,7 +13146,7 @@
       "keywordHypothesis": "free printable map design & spatial planning",
       "monthlySearchVolume": null,
       "keywordDifficulty": null,
-      "publicationState": "partial-routed",
+      "publicationState": "implemented",
       "activities": [
         {
           "id": "A09-01",
@@ -13182,7 +13182,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-04",
@@ -13194,7 +13194,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-05",
@@ -13206,7 +13206,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-06",
@@ -13218,7 +13218,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-07",
@@ -13230,7 +13230,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-08",
@@ -13242,7 +13242,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-09",
@@ -13254,7 +13254,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-10",
@@ -13266,7 +13266,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-11",
@@ -13278,7 +13278,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-12",
@@ -13290,7 +13290,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-13",
@@ -13302,7 +13302,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-14",
@@ -13314,7 +13314,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-15",
@@ -13326,7 +13326,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-16",
@@ -13338,7 +13338,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-17",
@@ -13350,7 +13350,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-18",
@@ -13362,7 +13362,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-19",
@@ -13374,7 +13374,7 @@
           "format": "map grid and legend",
           "answerPolicy": "open-ended",
           "acceptance": "Provide a clear completion/review checklist and enough work space. Do not display an answer-key toggle for an activity with no fixed answers.",
-          "status": "brief-only-not-built"
+          "status": "implemented"
         },
         {
           "id": "A09-20",
@@ -13389,7 +13389,7 @@
           "status": "existing-live-reviewed"
         }
       ],
-      "liveMinimum": 3
+      "liveMinimum": 20
     },
     {
       "id": "A10",
@@ -16976,6 +16976,6 @@
       "reason": "Preserve canonical URL and review the activity against its proposed leaf contract before assigning the new taxonomy."
     }
   ],
-  "implementedNewActivities": 1006,
-  "remainingNewActivities": 142
+  "implementedNewActivities": 1148,
+  "remainingNewActivities": 0
 }

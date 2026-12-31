@@ -19733,6 +19733,2704 @@
     "googlePlayUrl": null
   },
   {
+    "id": "printable-graph-paper-first-quadrant-plotting-plane",
+    "slug": "graph-paper-first-quadrant-plotting-plane",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: First-quadrant plotting plane",
+    "summary": "A relative-unit graph workspace for first-quadrant plotting plane, with numbered margins for describing positions and checking equal steps.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-two-coordinate-planes-with-notes",
+    "slug": "graph-paper-two-coordinate-planes-with-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Two coordinate planes with notes",
+    "summary": "Coordinate and grid practice for two coordinate planes with notes: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-four-coordinate-planes-comparison",
+    "slug": "graph-paper-four-coordinate-planes-comparison",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Four coordinate planes comparison",
+    "summary": "A reusable graph-paper surface for four coordinate planes comparison that keeps construction honest without claiming printed cells are calibrated.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-graph-and-explanation-split-sheet",
+    "slug": "graph-paper-graph-and-explanation-split-sheet",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Graph-and-explanation split sheet",
+    "summary": "A relative-unit graph workspace for graph-and-explanation split sheet, with numbered margins for describing positions and checking equal steps.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-graph-and-data-table-split-sheet",
+    "slug": "graph-paper-graph-and-data-table-split-sheet",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Graph-and-data-table split sheet",
+    "summary": "Coordinate and grid practice for graph-and-data-table split sheet: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-engineering-grid-with-major-lines",
+    "slug": "graph-paper-engineering-grid-with-major-lines",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Engineering grid with major lines",
+    "summary": "A reusable graph-paper surface for engineering grid with major lines that keeps construction honest without claiming printed cells are calibrated.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-isometric-triangle-grid",
+    "slug": "graph-paper-isometric-triangle-grid",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Isometric triangle grid",
+    "summary": "A relative-unit graph workspace for isometric triangle grid, with numbered margins for describing positions and checking equal steps.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-hex-grid-mapping-paper",
+    "slug": "graph-paper-hex-grid-mapping-paper",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Hex-grid mapping paper",
+    "summary": "Coordinate and grid practice for hex-grid mapping paper: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-polar-plotting-grid",
+    "slug": "graph-paper-polar-plotting-grid",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Polar plotting grid",
+    "summary": "A reusable graph-paper surface for polar plotting grid that keeps construction honest without claiming printed cells are calibrated.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-logarithmic-axis-practice-paper",
+    "slug": "graph-paper-logarithmic-axis-practice-paper",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Logarithmic axis practice paper",
+    "summary": "A relative-unit graph workspace for logarithmic axis practice paper, with numbered margins for describing positions and checking equal steps.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-cross-stitch-design-grid",
+    "slug": "graph-paper-cross-stitch-design-grid",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Cross-stitch design grid",
+    "summary": "Coordinate and grid practice for cross-stitch design grid: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-knitting-ratio-grid",
+    "slug": "graph-paper-knitting-ratio-grid",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Knitting ratio grid",
+    "summary": "A reusable graph-paper surface for knitting ratio grid that keeps construction honest without claiming printed cells are calibrated.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-room-sketch-scale-grid",
+    "slug": "graph-paper-room-sketch-scale-grid",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Room sketch scale grid",
+    "summary": "A relative-unit graph workspace for room sketch scale grid, with numbered margins for describing positions and checking equal steps.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-mosaic-layout-grid",
+    "slug": "graph-paper-mosaic-layout-grid",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Mosaic layout grid",
+    "summary": "Coordinate and grid practice for mosaic layout grid: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-pixel-sprite-coordinate-grid",
+    "slug": "graph-paper-pixel-sprite-coordinate-grid",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Pixel sprite coordinate grid",
+    "summary": "A reusable graph-paper surface for pixel sprite coordinate grid that keeps construction honest without claiming printed cells are calibrated.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-three-axis-sketch-grid",
+    "slug": "graph-paper-three-axis-sketch-grid",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Three-axis sketch grid",
+    "summary": "A relative-unit graph workspace for three-axis sketch grid, with numbered margins for describing positions and checking equal steps.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-grid-with-measurement-annotation-margin",
+    "slug": "graph-paper-grid-with-measurement-annotation-margin",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Grid with measurement annotation margin",
+    "summary": "Coordinate and grid practice for grid with measurement annotation margin: sketch lightly, label the axes or margins, and verify any real measurement with a ruler.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-graph-paper-choose-and-justify-a-graph-format",
+    "slug": "graph-paper-choose-and-justify-a-graph-format",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Graph & Coordinate Paper: Choose and justify a graph format",
+    "summary": "A reusable graph-paper surface for choose and justify a graph format that keeps construction honest without claiming printed cells are calibrated.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-with-numbered-margins",
+    "slug": "dot-grid-paper-dot-grid-with-numbered-margins",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid with numbered margins",
+    "summary": "An open dot-grid workspace for dot grid with numbered margins, where spacing is a relative unit for sketching, planning, and revision.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-and-task-checklist",
+    "slug": "dot-grid-paper-dot-grid-and-task-checklist",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid and task checklist",
+    "summary": "Sketch dot grid and task checklist from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-and-reflection-column",
+    "slug": "dot-grid-paper-dot-grid-and-reflection-column",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid and reflection column",
+    "summary": "A flexible dot paper surface for dot grid and reflection column that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-two-panel-dot-comparison",
+    "slug": "dot-grid-paper-two-panel-dot-comparison",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Two-panel dot comparison",
+    "summary": "An open dot-grid workspace for two-panel dot comparison, where spacing is a relative unit for sketching, planning, and revision.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-four-panel-dot-thumbnails",
+    "slug": "dot-grid-paper-four-panel-dot-thumbnails",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Four-panel dot thumbnails",
+    "summary": "Sketch four-panel dot thumbnails from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-mind-map-center",
+    "slug": "dot-grid-paper-dot-grid-mind-map-center",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid mind-map center",
+    "summary": "A flexible dot paper surface for dot grid mind-map center that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-radial-planning-guide",
+    "slug": "dot-grid-paper-dot-grid-radial-planning-guide",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid radial planning guide",
+    "summary": "An open dot-grid workspace for dot grid radial planning guide, where spacing is a relative unit for sketching, planning, and revision.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-symmetry-axis",
+    "slug": "dot-grid-paper-dot-grid-symmetry-axis",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid symmetry axis",
+    "summary": "Sketch dot grid symmetry axis from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-isometric-guide",
+    "slug": "dot-grid-paper-dot-grid-isometric-guide",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid isometric guide",
+    "summary": "A flexible dot paper surface for dot grid isometric guide that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-weekly-sketch-log",
+    "slug": "dot-grid-paper-dot-grid-weekly-sketch-log",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid weekly sketch log",
+    "summary": "An open dot-grid workspace for dot grid weekly sketch log, where spacing is a relative unit for sketching, planning, and revision.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-pattern-repeat-unit",
+    "slug": "dot-grid-paper-dot-grid-pattern-repeat-unit",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid pattern repeat unit",
+    "summary": "Sketch dot grid pattern repeat unit from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-product-sketch-notes",
+    "slug": "dot-grid-paper-dot-grid-product-sketch-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid product sketch notes",
+    "summary": "A flexible dot paper surface for dot grid product sketch notes that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-workshop-notes",
+    "slug": "dot-grid-paper-dot-grid-workshop-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid workshop notes",
+    "summary": "An open dot-grid workspace for dot grid workshop notes, where spacing is a relative unit for sketching, planning, and revision.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-field-observations",
+    "slug": "dot-grid-paper-dot-grid-field-observations",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid field observations",
+    "summary": "Sketch dot grid field observations from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-diagram-legend",
+    "slug": "dot-grid-paper-dot-grid-diagram-legend",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid diagram legend",
+    "summary": "A flexible dot paper surface for dot grid diagram legend that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-story-sequence",
+    "slug": "dot-grid-paper-dot-grid-story-sequence",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid story sequence",
+    "summary": "An open dot-grid workspace for dot grid story sequence, where spacing is a relative unit for sketching, planning, and revision.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-experiment-record",
+    "slug": "dot-grid-paper-dot-grid-experiment-record",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid experiment record",
+    "summary": "Sketch dot grid experiment record from dot to dot: thumbnails first, legends second, and one deliberate revision before the page is finished.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-dot-grid-paper-dot-grid-design-revision-comparison",
+    "slug": "dot-grid-paper-dot-grid-design-revision-comparison",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Dot Grid Paper: Dot grid design revision comparison",
+    "summary": "A flexible dot paper surface for dot grid design revision comparison that supports diagrams, thumbnails, maps, and notes without forcing a rigid grid.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-two-column-compare-notes",
+    "slug": "lined-paper-two-column-compare-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Two-column compare notes",
+    "summary": "A ruled note workspace for two-column compare notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-meeting-actions-and-notes",
+    "slug": "lined-paper-meeting-actions-and-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Meeting actions and notes",
+    "summary": "Organize meeting actions and notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-reading-quotes-and-response",
+    "slug": "lined-paper-reading-quotes-and-response",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Reading quotes and response",
+    "summary": "A practical lined sheet for reading quotes and response that separates observation, evidence, and follow-up before the details blur together.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-lecture-questions-and-notes",
+    "slug": "lined-paper-lecture-questions-and-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Lecture questions and notes",
+    "summary": "A ruled note workspace for lecture questions and notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-project-decisions-and-rationale",
+    "slug": "lined-paper-project-decisions-and-rationale",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Project decisions and rationale",
+    "summary": "Organize project decisions and rationale on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-observation-and-inference-notes",
+    "slug": "lined-paper-observation-and-inference-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Observation and inference notes",
+    "summary": "A practical lined sheet for observation and inference notes that separates observation, evidence, and follow-up before the details blur together.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-claim-evidence-explanation-notes",
+    "slug": "lined-paper-claim-evidence-explanation-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Claim evidence explanation notes",
+    "summary": "A ruled note workspace for claim evidence explanation notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-problem-steps-and-checking-notes",
+    "slug": "lined-paper-problem-steps-and-checking-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Problem steps and checking notes",
+    "summary": "Organize problem steps and checking notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-interview-questions-and-responses",
+    "slug": "lined-paper-interview-questions-and-responses",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Interview questions and responses",
+    "summary": "A practical lined sheet for interview questions and responses that separates observation, evidence, and follow-up before the details blur together.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-vocabulary-and-examples-notes",
+    "slug": "lined-paper-vocabulary-and-examples-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Vocabulary and examples notes",
+    "summary": "A ruled note workspace for vocabulary and examples notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-workshop-steps-and-cautions-notes",
+    "slug": "lined-paper-workshop-steps-and-cautions-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Workshop steps and cautions notes",
+    "summary": "Organize workshop steps and cautions notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-travel-observation-notes",
+    "slug": "lined-paper-travel-observation-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Travel observation notes",
+    "summary": "A practical lined sheet for travel observation notes that separates observation, evidence, and follow-up before the details blur together.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-left-sketch-right-ruled-notes",
+    "slug": "lined-paper-left-sketch-right-ruled-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Left sketch right ruled notes",
+    "summary": "A ruled note workspace for left sketch right ruled notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-top-diagram-bottom-ruled-notes",
+    "slug": "lined-paper-top-diagram-bottom-ruled-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Top diagram bottom ruled notes",
+    "summary": "Organize top diagram bottom ruled notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-numbered-outline-notes",
+    "slug": "lined-paper-numbered-outline-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Numbered outline notes",
+    "summary": "A practical lined sheet for numbered outline notes that separates observation, evidence, and follow-up before the details blur together.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-margin-annotation-notes",
+    "slug": "lined-paper-margin-annotation-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Margin annotation notes",
+    "summary": "A ruled note workspace for margin annotation notes, with headings first and scannable lines for facts, questions, and next actions.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-reflection-and-next-action-notes",
+    "slug": "lined-paper-reflection-and-next-action-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Reflection and next action notes",
+    "summary": "Organize reflection and next action notes on ruled lines: capture the main material, park questions in the margin, and end with a one-line summary.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-lined-paper-source-reference-and-summary-notes",
+    "slug": "lined-paper-source-reference-and-summary-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Lined & Note Paper: Source reference and summary notes",
+    "summary": "A practical lined sheet for source reference and summary notes that separates observation, evidence, and follow-up before the details blur together.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-lowercase-tall-letters",
+    "slug": "handwriting-practice-print-lowercase-tall-letters",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print lowercase tall letters",
+    "summary": "A guided handwriting practice sheet for print lowercase tall letters, with light models to trace and open guide rows for independent copies.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-lowercase-descending-letters",
+    "slug": "handwriting-practice-print-lowercase-descending-letters",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print lowercase descending letters",
+    "summary": "Practice print lowercase descending letters between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-uppercase-straight-line-letters",
+    "slug": "handwriting-practice-print-uppercase-straight-line-letters",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print uppercase straight-line letters",
+    "summary": "A calm handwriting workspace for print uppercase straight-line letters that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-uppercase-curved-letters",
+    "slug": "handwriting-practice-print-uppercase-curved-letters",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print uppercase curved letters",
+    "summary": "A guided handwriting practice sheet for print uppercase curved letters, with light models to trace and open guide rows for independent copies.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-letter-size-comparison",
+    "slug": "handwriting-practice-print-letter-size-comparison",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print letter size comparison",
+    "summary": "Practice print letter size comparison between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-word-spacing-practice",
+    "slug": "handwriting-practice-print-word-spacing-practice",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print word spacing practice",
+    "summary": "A calm handwriting workspace for print word spacing practice that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-baseline-alignment",
+    "slug": "handwriting-practice-print-baseline-alignment",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print baseline alignment",
+    "summary": "A guided handwriting practice sheet for print baseline alignment, with light models to trace and open guide rows for independent copies.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-short-sentence-copying",
+    "slug": "handwriting-practice-print-short-sentence-copying",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print short sentence copying",
+    "summary": "Practice print short sentence copying between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-name-free-personal-word-list",
+    "slug": "handwriting-practice-print-name-free-personal-word-list",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print name-free personal word list",
+    "summary": "A calm handwriting workspace for print name-free personal word list that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-print-punctuation-spacing",
+    "slug": "handwriting-practice-print-punctuation-spacing",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Print punctuation spacing",
+    "summary": "A guided handwriting practice sheet for print punctuation spacing, with light models to trace and open guide rows for independent copies.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-cursive-joining-introduction",
+    "slug": "handwriting-practice-cursive-joining-introduction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Cursive joining introduction",
+    "summary": "Practice cursive joining introduction between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-cursive-small-letter-joins",
+    "slug": "handwriting-practice-cursive-small-letter-joins",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Cursive small letter joins",
+    "summary": "A calm handwriting workspace for cursive small letter joins that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-cursive-tall-letter-joins",
+    "slug": "handwriting-practice-cursive-tall-letter-joins",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Cursive tall letter joins",
+    "summary": "A guided handwriting practice sheet for cursive tall letter joins, with light models to trace and open guide rows for independent copies.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-cursive-descending-joins",
+    "slug": "handwriting-practice-cursive-descending-joins",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Cursive descending joins",
+    "summary": "Practice cursive descending joins between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-cursive-short-word-copying",
+    "slug": "handwriting-practice-cursive-short-word-copying",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Cursive short word copying",
+    "summary": "A calm handwriting workspace for cursive short word copying that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-compare-two-legible-letterforms",
+    "slug": "handwriting-practice-compare-two-legible-letterforms",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Compare two legible letterforms",
+    "summary": "A guided handwriting practice sheet for compare two legible letterforms, with light models to trace and open guide rows for independent copies.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-self-check-handwriting-clarity",
+    "slug": "handwriting-practice-self-check-handwriting-clarity",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Self-check handwriting clarity",
+    "summary": "Practice self-check handwriting clarity between top and baseline guides: trace the model lightly, copy it, then hide the model and try again.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-handwriting-practice-write-a-short-note-with-a-model",
+    "slug": "handwriting-practice-write-a-short-note-with-a-model",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Handwriting Practice Paper: Write a short note with a model",
+    "summary": "A calm handwriting workspace for write a short note with a model that prioritizes comfort, clear starting points, and legible spacing over speed.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-vertical-mirror-tile-construction",
+    "slug": "symmetry-pattern-design-vertical-mirror-tile-construction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Vertical mirror tile construction",
+    "summary": "A symmetry construction sheet for vertical mirror tile construction, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-horizontal-mirror-tile-construction",
+    "slug": "symmetry-pattern-design-horizontal-mirror-tile-construction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Horizontal mirror tile construction",
+    "summary": "Design horizontal mirror tile construction on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-diagonal-mirror-construction",
+    "slug": "symmetry-pattern-design-diagonal-mirror-construction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Diagonal mirror construction",
+    "summary": "A pattern practice workspace for diagonal mirror construction where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-two-axis-symmetry-construction",
+    "slug": "symmetry-pattern-design-two-axis-symmetry-construction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Two-axis symmetry construction",
+    "summary": "A symmetry construction sheet for two-axis symmetry construction, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-quarter-turn-motif-construction",
+    "slug": "symmetry-pattern-design-quarter-turn-motif-construction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Quarter-turn motif construction",
+    "summary": "Design quarter-turn motif construction on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-half-turn-motif-construction",
+    "slug": "symmetry-pattern-design-half-turn-motif-construction",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Half-turn motif construction",
+    "summary": "A pattern practice workspace for half-turn motif construction where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-translate-a-repeating-unit",
+    "slug": "symmetry-pattern-design-translate-a-repeating-unit",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Translate a repeating unit",
+    "summary": "A symmetry construction sheet for translate a repeating unit, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-reflect-alternate-border-units",
+    "slug": "symmetry-pattern-design-reflect-alternate-border-units",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Reflect alternate border units",
+    "summary": "Design reflect alternate border units on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-rotate-alternate-border-units",
+    "slug": "symmetry-pattern-design-rotate-alternate-border-units",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Rotate alternate border units",
+    "summary": "A pattern practice workspace for rotate alternate border units where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-build-a-checker-motif",
+    "slug": "symmetry-pattern-design-build-a-checker-motif",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Build a checker motif",
+    "summary": "A symmetry construction sheet for build a checker motif, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-create-a-stripe-and-gap-pattern",
+    "slug": "symmetry-pattern-design-create-a-stripe-and-gap-pattern",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Create a stripe-and-gap pattern",
+    "summary": "Design create a stripe-and-gap pattern on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-design-a-radial-line-motif",
+    "slug": "symmetry-pattern-design-design-a-radial-line-motif",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Design a radial line motif",
+    "summary": "A pattern practice workspace for design a radial line motif where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-find-a-broken-repeat",
+    "slug": "symmetry-pattern-design-find-a-broken-repeat",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Find a broken repeat",
+    "summary": "A symmetry construction sheet for find a broken repeat, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-repair-an-asymmetric-motif",
+    "slug": "symmetry-pattern-design-repair-an-asymmetric-motif",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Repair an asymmetric motif",
+    "summary": "Design repair an asymmetric motif on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-create-a-tessellating-outline",
+    "slug": "symmetry-pattern-design-create-a-tessellating-outline",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Create a tessellating outline",
+    "summary": "A pattern practice workspace for create a tessellating outline where mirrors, turns, and translations are tested cell by cell before decoration begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-compare-two-repeat-units",
+    "slug": "symmetry-pattern-design-compare-two-repeat-units",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Compare two repeat units",
+    "summary": "A symmetry construction sheet for compare two repeat units, built from one deliberate guide line, turn, or repeat unit at a time.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-symmetry-pattern-design-create-a-frieze-strip",
+    "slug": "symmetry-pattern-design-create-a-frieze-strip",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Symmetry & Pattern Design: Create a frieze strip",
+    "summary": "Design create a frieze strip on a pencil grid: establish the transformation first, build one unit, then check the repeat before filling the page.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-eight-shot-silent-sequence",
+    "slug": "storyboard-templates-eight-shot-silent-sequence",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Eight-shot silent sequence",
+    "summary": "A storyboard planning sheet for eight-shot silent sequence, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-shot-and-camera-angle-planner",
+    "slug": "storyboard-templates-shot-and-camera-angle-planner",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Shot and camera angle planner",
+    "summary": "Plan shot and camera angle planner as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-action-and-sound-pairing-board",
+    "slug": "storyboard-templates-action-and-sound-pairing-board",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Action and sound pairing board",
+    "summary": "A shot-planning storyboard for action and sound pairing board that keeps camera intent, continuity, and story beats visible before production begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-interview-question-and-cutaway-board",
+    "slug": "storyboard-templates-interview-question-and-cutaway-board",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Interview question and cutaway board",
+    "summary": "A storyboard planning sheet for interview question and cutaway board, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-instructional-demonstration-sequence",
+    "slug": "storyboard-templates-instructional-demonstration-sequence",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Instructional demonstration sequence",
+    "summary": "Plan instructional demonstration sequence as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-public-service-message-storyboard",
+    "slug": "storyboard-templates-public-service-message-storyboard",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Public service message storyboard",
+    "summary": "A shot-planning storyboard for public service message storyboard that keeps camera intent, continuity, and story beats visible before production begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-product-explanation-storyboard",
+    "slug": "storyboard-templates-product-explanation-storyboard",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Product explanation storyboard",
+    "summary": "A storyboard planning sheet for product explanation storyboard, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-science-explanation-storyboard",
+    "slug": "storyboard-templates-science-explanation-storyboard",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Science explanation storyboard",
+    "summary": "Plan science explanation storyboard as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-travel-route-visual-sequence",
+    "slug": "storyboard-templates-travel-route-visual-sequence",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Travel route visual sequence",
+    "summary": "A shot-planning storyboard for travel route visual sequence that keeps camera intent, continuity, and story beats visible before production begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-scene-continuity-checker",
+    "slug": "storyboard-templates-scene-continuity-checker",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Scene continuity checker",
+    "summary": "A storyboard planning sheet for scene continuity checker, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-transition-comparison-storyboard",
+    "slug": "storyboard-templates-transition-comparison-storyboard",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Transition comparison storyboard",
+    "summary": "Plan transition comparison storyboard as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-two-viewpoints-one-event-storyboard",
+    "slug": "storyboard-templates-two-viewpoints-one-event-storyboard",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Two viewpoints one event storyboard",
+    "summary": "A shot-planning storyboard for two viewpoints one event storyboard that keeps camera intent, continuity, and story beats visible before production begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-wide-medium-close-up-planning",
+    "slug": "storyboard-templates-wide-medium-close-up-planning",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Wide medium close-up planning",
+    "summary": "A storyboard planning sheet for wide medium close-up planning, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-lighting-intention-shot-notes",
+    "slug": "storyboard-templates-lighting-intention-shot-notes",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Lighting intention shot notes",
+    "summary": "Plan lighting intention shot notes as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-animation-keyframe-sequence",
+    "slug": "storyboard-templates-animation-keyframe-sequence",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Animation keyframe sequence",
+    "summary": "A shot-planning storyboard for animation keyframe sequence that keeps camera intent, continuity, and story beats visible before production begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-workshop-safety-message-sequence",
+    "slug": "storyboard-templates-workshop-safety-message-sequence",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Workshop safety message sequence",
+    "summary": "A storyboard planning sheet for workshop safety message sequence, with numbered frames for one clear action and only the sound or dialogue needed to follow it.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-before-and-after-revision-storyboard",
+    "slug": "storyboard-templates-before-and-after-revision-storyboard",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Before-and-after revision storyboard",
+    "summary": "Plan before-and-after revision storyboard as a readable sequence: establish the goal, show the change, and make the final frame follow from what came before.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-storyboard-templates-production-ready-shot-list-companion",
+    "slug": "storyboard-templates-production-ready-shot-list-companion",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Storyboard Templates: Production-ready shot list companion",
+    "summary": "A shot-planning storyboard for production-ready shot list companion that keeps camera intent, continuity, and story beats visible before production begins.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-six-panel-small-adventure",
+    "slug": "comic-templates-six-panel-small-adventure",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Six-panel small adventure",
+    "summary": "A one-page comic template for six-panel small adventure, with numbered drawing space and room for only the words the action cannot carry.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-two-characters-one-misunderstanding",
+    "slug": "comic-templates-two-characters-one-misunderstanding",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Two characters one misunderstanding",
+    "summary": "Plan two characters one misunderstanding panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-silent-comic-with-clear-action",
+    "slug": "comic-templates-silent-comic-with-clear-action",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Silent comic with clear action",
+    "summary": "A comic strip workspace for silent comic with clear action that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-dialogue-comic-with-limited-balloons",
+    "slug": "comic-templates-dialogue-comic-with-limited-balloons",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Dialogue comic with limited balloons",
+    "summary": "A one-page comic template for dialogue comic with limited balloons, with numbered drawing space and room for only the words the action cannot carry.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-caption-and-picture-contrast",
+    "slug": "comic-templates-caption-and-picture-contrast",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Caption and picture contrast",
+    "summary": "Plan caption and picture contrast panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-one-event-in-two-timelines",
+    "slug": "comic-templates-one-event-in-two-timelines",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: One event in two timelines",
+    "summary": "A comic strip workspace for one event in two timelines that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-character-reaction-sequence",
+    "slug": "comic-templates-character-reaction-sequence",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Character reaction sequence",
+    "summary": "A one-page comic template for character reaction sequence, with numbered drawing space and room for only the words the action cannot carry.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-comic-instruction-sequence",
+    "slug": "comic-templates-comic-instruction-sequence",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Comic instruction sequence",
+    "summary": "Plan comic instruction sequence panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-a-joke-without-mocking-a-group",
+    "slug": "comic-templates-a-joke-without-mocking-a-group",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: A joke without mocking a group",
+    "summary": "A comic strip workspace for a joke without mocking a group that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-a-cooperative-problem-solving-comic",
+    "slug": "comic-templates-a-cooperative-problem-solving-comic",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: A cooperative problem-solving comic",
+    "summary": "A one-page comic template for a cooperative problem-solving comic, with numbered drawing space and room for only the words the action cannot carry.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-a-scene-with-a-reveal",
+    "slug": "comic-templates-a-scene-with-a-reveal",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: A scene with a reveal",
+    "summary": "Plan a scene with a reveal panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-a-comic-told-by-an-object",
+    "slug": "comic-templates-a-comic-told-by-an-object",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: A comic told by an object",
+    "summary": "A comic strip workspace for a comic told by an object that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-a-comic-with-changing-viewpoints",
+    "slug": "comic-templates-a-comic-with-changing-viewpoints",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: A comic with changing viewpoints",
+    "summary": "A one-page comic template for a comic with changing viewpoints, with numbered drawing space and room for only the words the action cannot carry.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-a-factual-explanation-comic",
+    "slug": "comic-templates-a-factual-explanation-comic",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: A factual explanation comic",
+    "summary": "Plan a factual explanation comic panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-revise-crowded-speech-balloons",
+    "slug": "comic-templates-revise-crowded-speech-balloons",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Revise crowded speech balloons",
+    "summary": "A comic strip workspace for revise crowded speech balloons that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-revise-unclear-panel-order",
+    "slug": "comic-templates-revise-unclear-panel-order",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Revise unclear panel order",
+    "summary": "A one-page comic template for revise unclear panel order, with numbered drawing space and room for only the words the action cannot carry.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-plan-an-original-recurring-character",
+    "slug": "comic-templates-plan-an-original-recurring-character",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Plan an original recurring character",
+    "summary": "Plan plan an original recurring character panel by panel: clear goal, visible turn, readable expressions, and a final panel that pays off the first.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-comic-templates-create-a-complete-one-page-comic",
+    "slug": "comic-templates-create-a-complete-one-page-comic",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Comic Strip Templates: Create a complete one-page comic",
+    "summary": "A comic strip workspace for create a complete one-page comic that keeps balloons short, panel order obvious, and the joke or reveal entirely original.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-tiny-town-street-plan",
+    "slug": "map-design-tiny-town-street-plan",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Tiny town street plan",
+    "summary": "A fictional map-design workspace for tiny town street plan, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-treasure-island-coordinate-map",
+    "slug": "map-design-treasure-island-coordinate-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Treasure island coordinate map",
+    "summary": "Plan treasure island coordinate map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-school-club-room-layout",
+    "slug": "map-design-school-club-room-layout",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: School club room layout",
+    "summary": "A spatial planning sheet for school club room layout that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-library-shelf-zone-map",
+    "slug": "map-design-library-shelf-zone-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Library shelf zone map",
+    "summary": "A fictional map-design workspace for library shelf zone map, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-community-garden-plot-map",
+    "slug": "map-design-community-garden-plot-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Community garden plot map",
+    "summary": "Plan community garden plot map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-fictional-park-trail-map",
+    "slug": "map-design-fictional-park-trail-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Fictional park trail map",
+    "summary": "A spatial planning sheet for fictional park trail map that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-museum-exhibit-route-map",
+    "slug": "map-design-museum-exhibit-route-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Museum exhibit route map",
+    "summary": "A fictional map-design workspace for museum exhibit route map, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-river-crossing-settlement-map",
+    "slug": "map-design-river-crossing-settlement-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: River crossing settlement map",
+    "summary": "Plan river crossing settlement map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-indoor-scavenger-route-map",
+    "slug": "map-design-indoor-scavenger-route-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Indoor scavenger route map",
+    "summary": "A spatial planning sheet for indoor scavenger route map that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-market-stall-layout-map",
+    "slug": "map-design-market-stall-layout-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Market stall layout map",
+    "summary": "A fictional map-design workspace for market stall layout map, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-campsite-space-allocation-map",
+    "slug": "map-design-campsite-space-allocation-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Campsite space allocation map",
+    "summary": "Plan campsite space allocation map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-accessible-route-thought-experiment",
+    "slug": "map-design-accessible-route-thought-experiment",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Accessible route thought experiment",
+    "summary": "A spatial planning sheet for accessible route thought experiment that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-transit-network-sketch",
+    "slug": "map-design-transit-network-sketch",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Transit network sketch",
+    "summary": "A fictional map-design workspace for transit network sketch, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-neighborhood-landmark-map",
+    "slug": "map-design-neighborhood-landmark-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Neighborhood landmark map",
+    "summary": "Plan neighborhood landmark map as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-fantasy-island-terrain-map",
+    "slug": "map-design-fantasy-island-terrain-map",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Fantasy island terrain map",
+    "summary": "A spatial planning sheet for fantasy island terrain map that turns a place or invented setting into zones, symbols, and a route a reader can follow.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-map-legend-symbol-workshop",
+    "slug": "map-design-map-legend-symbol-workshop",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Map legend symbol workshop",
+    "summary": "A fictional map-design workspace for map legend symbol workshop, with zones first, a traced route second, and a symbol legend kept beside the drawing.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
+    "id": "printable-map-design-scale-comparison-map-exercise",
+    "slug": "map-design-scale-comparison-map-exercise",
+    "section": "printables",
+    "kind": "printable",
+    "title": "Map Design & Spatial Planning: Scale comparison map exercise",
+    "summary": "Plan scale comparison map exercise as a readable pencil map: entrances, landmarks, and one continuous route checked before decorative detail is added.",
+    "category": "Art & Design",
+    "tags": [
+      "printable",
+      "paper workspace"
+    ],
+    "featured": false,
+    "publishedAt": "2026-12-31",
+    "updatedAt": "2026-12-31",
+    "assetIconId": null,
+    "presentation": null,
+    "googlePlayUrl": null
+  },
+  {
     "id": "printable-count-and-compare-small-collections",
     "slug": "count-and-compare-small-collections",
     "section": "printables",
