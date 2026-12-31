@@ -110,6 +110,22 @@ exports. Theme never changes fill colors.
 - `print-only` sheets (pipeline.md §6) never count toward the 12-sheet
   threshold and never appear as colorable cards.
 
+### 2.6 Studio social card asset (pending)
+
+- The indexable `/studio/` entry route carries a dedicated Open Graph /
+  Twitter card: `og:image` and `twitter:image` point at
+  `https://nocharge.net/og/color-studio.png` (1200×630). The tags are
+  prerendered into the static HTML by `scripts/prerender.mjs` from the
+  `ogImage`/`ogImageAlt` fields on the `/studio/` SEO record in `src/site.ts`,
+  so link unfurls render the card without client-side hydration.
+- **The asset is not committed yet.** No real 1200×630 PNG has been provided,
+  so no placeholder binary may be committed for it. `src/site.ts` and this
+  section carry the TODO until a real asset lands.
+- When the asset is provided: drop the real 1200×630 PNG at
+  `public/og/color-studio.png`, then run
+  `node scripts/generate-studio-og.mjs --check`, which verifies the file
+  exists and matches the 1200×630 dimensions, and clears the TODO.
+
 ## 3. File layout (scaffold landed 2026-12-26)
 
 ```text
@@ -125,7 +141,9 @@ src/studio/
     artworkManifest.ts    per-artwork regions.json loader (slug-scoped)
 docs/studio/              this bundle (moved here in Phase 1)
 public/studio/art/{slug}/ regions.json · label-map.png · outline.webp
+public/og/color-studio.png  /studio/ social card (1200x630, pending — §2.6)
 scripts/studio-*.mjs      isolation + link-integrity checks (CI)
+scripts/generate-studio-og.mjs  per-sheet + hub social card checks
 ```
 
 > Status after PR #2 + PR #3: `StudioLayout` and scoped `studio.css`

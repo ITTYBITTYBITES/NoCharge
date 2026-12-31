@@ -387,7 +387,18 @@ export const studioPages: PrerenderPage[] = [
   {
     path: '/studio/',
     title: 'NoCharge Studio',
-    seo: pageSEO('/studio/', 'NoCharge Studio | NoCharge', 'NoCharge Studio is a quiet, browser-local coloring desk. Color line-art sheets in your browser with saves that stay on your device — no account and no uploads.', true),
+    // Dedicated Color Studio social card. The og:image/twitter:image swap is
+    // prerendered (scripts/prerender.mjs), so link unfurls see this card without
+    // client-side hydration.
+    // TODO: `public/og/color-studio.png` is not committed yet. Wire the card
+    // only with a real 1200x630 PNG at that path — do not commit a placeholder
+    // binary. Verify with `node scripts/generate-studio-og.mjs --check`; see
+    // docs/studio/architecture.md §2.6.
+    seo: {
+      ...pageSEO('/studio/', 'NoCharge Studio | NoCharge', 'NoCharge Studio is a quiet, browser-local coloring desk. Color line-art sheets in your browser with saves that stay on your device — no account and no uploads.', true),
+      ogImage: new URL('/og/color-studio.png', SITE_URL).toString(),
+      ogImageAlt: 'NoCharge Color Studio — color line-art sheets right in your browser',
+    },
   },
   {
     path: '/studio/color-studio/',
