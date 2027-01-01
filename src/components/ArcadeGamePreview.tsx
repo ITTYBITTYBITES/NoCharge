@@ -13,9 +13,7 @@ export type ArcadePreviewMotif =
 
 const motifBySlug: Record<string, ArcadePreviewMotif> = {
   'pattern-pairs': 'cards',
-  freecell: 'cards',
   klondike: 'cards',
-  'memory-match': 'cards',
   'sum-sprint': 'fan',
   simon: 'sequence',
   'last-token': 'sequence',
@@ -27,7 +25,6 @@ const motifBySlug: Record<string, ArcadePreviewMotif> = {
   'four-in-a-row': 'grid',
   'twenty-forty-eight': 'grid',
   minesweeper: 'grid',
-  'mini-sudoku': 'grid',
   nonogram: 'grid',
   'sudoku-9x9': 'grid',
   'word-loom': 'tiles',

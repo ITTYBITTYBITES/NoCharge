@@ -40,6 +40,24 @@ export const contentAliases: readonly ContentAlias[] = [
     aliasPath: '/tools/team-tournament-bracket-generator/',
     reason: 'Full-title variant of the canonical Team & Tournament Bracket Generator slug.',
   },
+  {
+    section: 'arcade',
+    canonicalSlug: 'sudoku-9x9',
+    aliasPath: '/arcade/mini-sudoku/',
+    reason: 'PR 3 consolidation: Mini Sudoku 6×6 is now a mode of the canonical Sudoku page (9×9 Classic / 6×6 Mini).',
+  },
+  {
+    section: 'arcade',
+    canonicalSlug: 'klondike',
+    aliasPath: '/arcade/freecell/',
+    reason: 'PR 3 consolidation: FreeCell is now a mode of the canonical Solitaire page (Klondike / FreeCell).',
+  },
+  {
+    section: 'arcade',
+    canonicalSlug: 'pattern-pairs',
+    aliasPath: '/arcade/memory-match/',
+    reason: 'PR 3 consolidation: Memory Match is now a mode of the canonical Memory page (Pattern Pairs / Memory Match).',
+  },
 ];
 
 function sectionPath(section: ContentSection): string {

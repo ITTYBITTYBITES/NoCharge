@@ -431,7 +431,7 @@
       },
       {
         "from": "/guides/freecell/",
-        "to": "/arcade/freecell/",
+        "to": "/arcade/klondike/",
         "targetExistsInV2": true
       },
       {
@@ -461,7 +461,7 @@
       },
       {
         "from": "/guides/memory-match/",
-        "to": "/arcade/memory-match/",
+        "to": "/arcade/pattern-pairs/",
         "targetExistsInV2": true
       },
       {
@@ -471,7 +471,7 @@
       },
       {
         "from": "/guides/mini-sudoku/",
-        "to": "/arcade/mini-sudoku/",
+        "to": "/arcade/sudoku-9x9/",
         "targetExistsInV2": true
       },
       {
@@ -566,7 +566,7 @@
       },
       {
         "from": "/games/freecell/",
-        "to": "/arcade/freecell/",
+        "to": "/arcade/klondike/",
         "targetExistsInV2": true
       },
       {
@@ -596,7 +596,7 @@
       },
       {
         "from": "/games/memory-match/",
-        "to": "/arcade/memory-match/",
+        "to": "/arcade/pattern-pairs/",
         "targetExistsInV2": true
       },
       {
@@ -606,7 +606,7 @@
       },
       {
         "from": "/games/mini-sudoku/",
-        "to": "/arcade/mini-sudoku/",
+        "to": "/arcade/sudoku-9x9/",
         "targetExistsInV2": true
       },
       {
@@ -1367,7 +1367,7 @@
       },
       {
         "from": "/guides/freecell/",
-        "to": "/arcade/freecell/",
+        "to": "/arcade/klondike/",
         "targetExistsInV2": true,
         "decisionStatus": "approved-not-applied"
       },
@@ -1403,7 +1403,7 @@
       },
       {
         "from": "/guides/memory-match/",
-        "to": "/arcade/memory-match/",
+        "to": "/arcade/pattern-pairs/",
         "targetExistsInV2": true,
         "decisionStatus": "approved-not-applied"
       },
@@ -1415,7 +1415,7 @@
       },
       {
         "from": "/guides/mini-sudoku/",
-        "to": "/arcade/mini-sudoku/",
+        "to": "/arcade/sudoku-9x9/",
         "targetExistsInV2": true,
         "decisionStatus": "approved-not-applied"
       },
@@ -1529,7 +1529,7 @@
       },
       {
         "from": "/games/freecell/",
-        "to": "/arcade/freecell/",
+        "to": "/arcade/klondike/",
         "targetExistsInV2": true,
         "decisionStatus": "approved-not-applied"
       },
@@ -1565,7 +1565,7 @@
       },
       {
         "from": "/games/memory-match/",
-        "to": "/arcade/memory-match/",
+        "to": "/arcade/pattern-pairs/",
         "targetExistsInV2": true,
         "decisionStatus": "approved-not-applied"
       },
@@ -1577,7 +1577,7 @@
       },
       {
         "from": "/games/mini-sudoku/",
-        "to": "/arcade/mini-sudoku/",
+        "to": "/arcade/sudoku-9x9/",
         "targetExistsInV2": true,
         "decisionStatus": "approved-not-applied"
       },
@@ -5176,7 +5176,7 @@
         "type": "proposed-redirect",
         "status": "approved-not-applied",
         "httpStatus": 301,
-        "targetPath": "/arcade/freecell/",
+        "targetPath": "/arcade/klondike/",
         "targetExistsInV2": true,
         "targetIndexable": true,
         "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page."
@@ -5422,7 +5422,7 @@
         "type": "proposed-redirect",
         "status": "approved-not-applied",
         "httpStatus": 301,
-        "targetPath": "/arcade/memory-match/",
+        "targetPath": "/arcade/pattern-pairs/",
         "targetExistsInV2": true,
         "targetIndexable": true,
         "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page."
@@ -5504,7 +5504,7 @@
         "type": "proposed-redirect",
         "status": "approved-not-applied",
         "httpStatus": 301,
-        "targetPath": "/arcade/mini-sudoku/",
+        "targetPath": "/arcade/sudoku-9x9/",
         "targetExistsInV2": true,
         "targetIndexable": true,
         "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page."
@@ -23025,7 +23025,7 @@
       },
       {
         "from": "/games/freecell/",
-        "to": "/arcade/freecell/",
+        "to": "/arcade/klondike/",
         "status": 301,
         "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page.",
         "decisionStatus": "approved-not-applied"
@@ -23067,7 +23067,7 @@
       },
       {
         "from": "/games/memory-match/",
-        "to": "/arcade/memory-match/",
+        "to": "/arcade/pattern-pairs/",
         "status": 301,
         "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page.",
         "decisionStatus": "approved-not-applied"
@@ -23081,7 +23081,7 @@
       },
       {
         "from": "/games/mini-sudoku/",
-        "to": "/arcade/mini-sudoku/",
+        "to": "/arcade/sudoku-9x9/",
         "status": 301,
         "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page.",
         "decisionStatus": "approved-not-applied"

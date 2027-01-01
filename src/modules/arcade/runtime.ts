@@ -20,8 +20,8 @@ export interface ArcadeRuntimeCoordinatorOptions {
   adapter: ArcadeRuntimeAdapter | Pick<H5GamesAdsAdapter, 'requestBreak'>;
   /** Safety deadline for an adapter that never settles; no network is loaded. */
   rewardTimeoutMs?: number;
-  onBreakpoint?: (point: ArcadeBreakPoint) => void;
-  onPauseStateChange?: (paused: boolean) => void;
+  onBreakpoint?: (point: ArcadeBreakPoint, event: ArcadeBreakEvent) => void;
+  onPauseStateChange?: (paused: boolean, reasons: readonly ArcadePauseReason[]) => void;
 }
 
 /**
@@ -69,6 +69,15 @@ export class ArcadeRuntimeCoordinator {
     this.runtime?.start();
   }
 
+  /** Current pause-reason snapshot (insertion order). Theater reads this to gate UI. */
+  getPauseReasons(): readonly ArcadePauseReason[] {
+    return [...this.pauseReasons];
+  }
+
+  isPaused(): boolean {
+    return this.pauseReasons.size > 0;
+  }
+
   setPauseReason(reason: ArcadePauseReason, active: boolean): void {
     if (this.disposed) return;
     const wasPaused = this.pauseReasons.size > 0;
@@ -82,8 +91,8 @@ export class ArcadeRuntimeCoordinator {
   }
 
   // Terminal notifications remain observable, but never request an interstitial.
-  requestBreak(point: ArcadeBreakPoint, _event: ArcadeBreakEvent): Promise<H5GameAdBreakResult> {
-    if (!this.disposed && this.options.allowedBreakpoints.includes(point)) this.options.onBreakpoint?.(point);
+  requestBreak(point: ArcadeBreakPoint, event: ArcadeBreakEvent): Promise<H5GameAdBreakResult> {
+    if (!this.disposed && this.options.allowedBreakpoints.includes(point)) this.options.onBreakpoint?.(point, event);
     return Promise.resolve({ status: 'inactive', type: 'next' });
   }
 
@@ -161,6 +170,6 @@ export class ArcadeRuntimeCoordinator {
   }
 
   private notifyPauseState(): void {
-    this.options.onPauseStateChange?.(this.pauseReasons.size > 0);
+    this.options.onPauseStateChange?.(this.pauseReasons.size > 0, this.getPauseReasons());
   }
 }

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useLocation } from 'react-router';
 import { diagnosticRoute, trackNoChargeEvent } from '../../integrations/analytics';
-import { useArcadeGameRuntime as useExistingRuntime } from './ArcadeRuntimeProvider';
+import { useArcadeGameRuntime as useExistingRuntime, useArcadeRuntimeControls } from './ArcadeRuntimeProvider';
 import type { ArcadeBreakEvent, ArcadeGameRuntime } from '../../content/schemas';
 import {
   beginArcadeSession,
@@ -27,8 +27,13 @@ export function useArcadeGameRuntime(
   } = {},
 ) {
   const { pathname } = useLocation();
-  const slug = pathname.split('/').filter(Boolean).at(-1) ?? '';
-  const analyticsGameSlug = diagnosticRoute(pathname).gameId;
+  // Context-first slug (PR 2a): the runtime provider's contentId names the mounted
+  // game even after an in-place Theater swap, where the URL still shows the old
+  // detail slug. Non-Arcade mounts (e.g. BRC, contentSlug null) keep the legacy
+  // pathname derivation exactly as before.
+  const controls = useArcadeRuntimeControls();
+  const slug = controls?.contentSlug ?? pathname.split('/').filter(Boolean).at(-1) ?? '';
+  const analyticsGameSlug = controls?.contentSlug ?? diagnosticRoute(pathname).gameId;
   const clock = useRef({ started: 0, pausedAt: 0, pausedMs: 0 });
   const optionsRef = useRef(options);
   optionsRef.current = options;

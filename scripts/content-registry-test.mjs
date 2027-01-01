@@ -51,6 +51,9 @@ try {
     vite.ssrLoadModule('/src/content/homeDiscovery.ts'),
   ]);
 
+  const progressRegistry = await vite.ssrLoadModule('/src/lib/arcadeProgressRegistry.ts');
+  const arcadeAliasTargets = progressRegistry.PROGRESS_GAME_ALIASES;
+  const canonicalArcadeSlug = (slug) => arcadeAliasTargets[slug] ?? slug;
   const redirectPlan = JSON.parse(await readFile(path.join(root, 'scripts', 'fixtures', 'content-audit', 'redirect-plan.json'), 'utf8'));
   const pathParityManifest = JSON.parse(await readFile(path.join(root, 'scripts', 'fixtures', 'content-audit', 'v1-live-parity-manifest.json'), 'utf8'));
   assert.equal(redirectPlan.routeDecisions.length, 42, 'the legacy route ledger retains all 16 tools and 26 game guides');
@@ -67,11 +70,12 @@ try {
     assert.equal(registry.getPublishedBySlug('tools', decision.slug)?.slug, decision.slug, `${decision.slug} resolves from the V2 tool registry`);
   }
   for (const decision of guideDecisions) {
+    const canonicalSlug = canonicalArcadeSlug(decision.slug);
     assert.equal(decision.v2Status, 'published', `${decision.slug} has a published V2 Arcade replacement`);
     assert.equal(decision.action, 'permanent-redirect-to-canonical-arcade-route', `${decision.slug} maps directly from the old game guide to its canonical Arcade route`);
-    assert.equal(decision.targetPath, `/arcade/${decision.slug}/`, `${decision.slug} targets its one-hop canonical Arcade route`);
+    assert.equal(decision.targetPath, `/arcade/${canonicalSlug}/`, `${decision.slug} targets its one-hop canonical Arcade route (PR 3 aliases point straight at the primary, never chain)`);
     assert.equal(decision.httpRedirect, 301, `${decision.slug} proposes one permanent redirect, not a chain`);
-    assert.equal(registry.getPublishedBySlug('arcade', decision.slug)?.slug, decision.slug, `${decision.slug} resolves from the published Arcade registry`);
+    assert.equal(registry.getPublishedBySlug('arcade', canonicalSlug)?.slug, canonicalSlug, `${decision.slug} resolves from the published Arcade registry via its canonical slug ${canonicalSlug}`);
   }
   const proposedRedirects = redirectPlan.permanentRedirects;
   assert.equal(proposedRedirects.length, 59, 'the proposal lists 26 original game-guide redirects plus 33 named Batch 3 path decisions');
@@ -84,8 +88,9 @@ try {
   assert.equal(dailyRedirects.length, 1, 'the single live daily path maps directly to the current Word Loom daily game');
   for (const redirect of gameRedirects) {
     const slug = redirect.from.split('/').filter(Boolean).at(-1);
-    assert.equal(redirect.to, `/arcade/${slug}/`, `${redirect.from} maps directly to the same-slug Arcade route`);
-    assert.equal(registry.getPublishedBySlug('arcade', slug)?.slug, slug, `${redirect.from} has a published Arcade replacement`);
+    const canonicalSlug = canonicalArcadeSlug(slug);
+    assert.equal(redirect.to, `/arcade/${canonicalSlug}/`, `${redirect.from} maps directly to its canonical Arcade route`);
+    assert.equal(registry.getPublishedBySlug('arcade', canonicalSlug)?.slug, canonicalSlug, `${redirect.from} has a published Arcade replacement`);
   }
   const expectedLearnRedirects = {
     '/learn/browser-games-without-accounts/': '/articles/free-browser-games-no-account/',
@@ -144,8 +149,8 @@ try {
   assert.equal(redirectPlan.currentV2Snapshot.publishedDetailRoutes, registry.getPublishedEntries().length, 'redirect ledger is synchronized with the live V2 registry count');
   assert.equal(redirectPlan.currentV2Snapshot.prerenderedPages, site.prerenderPages.length, 'redirect ledger records the current complete prerender route count');
   assert.equal(redirectPlan.currentV2Snapshot.baseLocaleCanonicalSitemapUrls, site.indexablePaths.length, 'redirect ledger records the unlocalized canonical path inventory');
-  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 2 + 60 + 2 + 54 + 2 + 89 + 2 + 55 + 2 + 69 + 2 + 143 + 142, 'the Prompt 4 logic leaves (60 sheets) and two kit guides (2) are counted, and the Prompt 5 Bridges, Loop and Number Path leaves (54 sheets) and two kit guides (2) are counted last; the follow-up adds one guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets (4 guides, 18 printables), and the Nonogram and Word Search overhaul (2 kit guides, 38 net new printable sheets after the two inline records were replaced), and the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net new printable sheets), and the A06, T03, T04 and W08 leaf expansion (76 new printable sheets), and the Sketchbook Warm-Up and Fleet Night kit guides (2 guides), and the Prompt 5 Bridges, Loop and Number Path leaves (54 sheets and 2 kit guides), and the Prompt 6 Tabletop & Game Night T05-T10 completion (89 sheets and 2 kit guides), and the Prompt 7 Words & Language W03-W05-W09 completion (55 sheets and 2 kit guides), and the Prompt 8 Words & Language W02, W06, W07 and W10 completion (69 sheets and 2 kit guides), the Planning & Logs O02-O10 completion (143 sheets), and the Art & Design A01-A05, A07-A09 completion (142 sheets)');
-  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 1 + 2 + site.studioPages.length + 62 + 54 + 2 + 89 + 2 + 55 + 2 + 69 + 2 + 143 + 142, 'the prerender inventory grows by one page after PR #134, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design routes, the Nonogram and Word Search overhaul (2 guides, 38 net sheets), the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net sheets), the A06, T03, T04 and W08 leaf expansion (76 sheets), the Printable Kits subpage, the Studio shell pages, and the Prompt 6 Tabletop & Game Night T05-T10 completion (89 sheets and 2 kit guides), and the Prompt 7 Words & Language W03-W05-W09 completion (55 sheets and 2 kit guides), and the Prompt 8 Words & Language W02, W06, W07 and W10 completion (69 sheets and 2 kit guides), the Planning & Logs O02-O10 completion (143 sheets), and the Art & Design A01-A05, A07-A09 completion (142 sheets)');
+  assert.equal(registry.getPublishedEntries().length, redirectPlan.postPr134Baseline.publishedDetailRoutes + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 2 + 60 + 2 + 54 + 2 + 89 + 2 + 55 + 2 + 69 + 2 + 143 + 142 - 3, 'the PR 3 Arcade consolidations remove three canonical detail routes (mini-sudoku, freecell, memory-match become one-hop aliases), and the Prompt 4 logic leaves (60 sheets) and two kit guides (2) are counted, and the Prompt 5 Bridges, Loop and Number Path leaves (54 sheets) and two kit guides (2) are counted last; the follow-up adds one guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets (4 guides, 18 printables), and the Nonogram and Word Search overhaul (2 kit guides, 38 net new printable sheets after the two inline records were replaced), and the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net new printable sheets), and the A06, T03, T04 and W08 leaf expansion (76 new printable sheets), and the Sketchbook Warm-Up and Fleet Night kit guides (2 guides), and the Prompt 5 Bridges, Loop and Number Path leaves (54 sheets and 2 kit guides), and the Prompt 6 Tabletop & Game Night T05-T10 completion (89 sheets and 2 kit guides), and the Prompt 7 Words & Language W03-W05-W09 completion (55 sheets and 2 kit guides), and the Prompt 8 Words & Language W02, W06, W07 and W10 completion (69 sheets and 2 kit guides), the Planning & Logs O02-O10 completion (143 sheets), and the Art & Design A01-A05, A07-A09 completion (142 sheets)');
+  assert.equal(site.prerenderPages.length, redirectPlan.postPr134Baseline.prerenderedPages + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 1 + 2 + site.studioPages.length + 62 + 54 + 2 + 89 + 2 + 55 + 2 + 69 + 2 + 143 + 142 - 3, 'the PR 3 Arcade consolidations remove three canonical prerendered detail pages (their alias documents are inventoried separately), and the prerender inventory grows by one page after PR #134, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design routes, the Nonogram and Word Search overhaul (2 guides, 38 net sheets), the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net sheets), the A06, T03, T04 and W08 leaf expansion (76 sheets), the Printable Kits subpage, the Studio shell pages, and the Prompt 6 Tabletop & Game Night T05-T10 completion (89 sheets and 2 kit guides), and the Prompt 7 Words & Language W03-W05-W09 completion (55 sheets and 2 kit guides), and the Prompt 8 Words & Language W02, W06, W07 and W10 completion (69 sheets and 2 kit guides), the Planning & Logs O02-O10 completion (143 sheets), and the Art & Design A01-A05, A07-A09 completion (142 sheets)');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsExactV2Route, 285, 'the current audit retains 285 exact live-path matches');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsProposedRedirect, 59, 'the current path ledger contains 59 proposed redirects');
   assert.equal(redirectPlan.currentV2Snapshot.livePathsWithoutRouteOrProposedRedirect, 19, 'the only live paths lacking both a V2 route and redirect are the 19 explicit retirements');
@@ -250,7 +255,7 @@ try {
     'detail prerender paths are derived from the published registry rather than a manual route list',
   );
   assert.ok(sitemapPaths.length > 0, 'the canonical sitemap retains published canonical routes');
-  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 1 + 2 + 62 + 54 + 2 + 89 + 2 + 55 + 2 + 69 + 2 + 143 + 1 + 142, 'the guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets, and the Nonogram and Word Search overhaul (2 guides, 38 net sheets), and the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net sheets), the 76 leaf expansion sheets and the Printable Kits subpage, the Prompt 5 leaves (54 sheets and 2 kit guides), the Prompt 6 Tabletop & Game Night completion (89 sheets and 2 kit guides), the Prompt 7 Words & Language completion (55 sheets and 2 kit guides), the Prompt 8 Words & Language completion (69 sheets and 2 kit guides), the Planning & Logs O02-O10 completion (143 sheets), the Art & Design A01-A05, A07-A09 completion (142 sheets), and the indexable /studio/ entry route add canonical sitemap URLs after PR #134');
+  assert.equal(sitemapPaths.length, redirectPlan.postPr134Baseline.sitemapUrls + 1 + 36 + 12 + 4 + 18 + 2 + 38 + 2 + 38 + 76 + 1 + 2 + 62 + 54 + 2 + 89 + 2 + 55 + 2 + 69 + 2 + 143 + 1 + 142 - 3, 'the PR 3 Arcade consolidations remove three canonical sitemap URLs, and the guide, the 36 planner starter sheets, 12 dice/design sheets, the Game Level Design guides and sheets, and the Nonogram and Word Search overhaul (2 guides, 38 net sheets), and the Dots & Boxes and Tic-Tac-Toe overhaul (2 guides, 38 net sheets), the 76 leaf expansion sheets and the Printable Kits subpage, the Prompt 5 leaves (54 sheets and 2 kit guides), the Prompt 6 Tabletop & Game Night completion (89 sheets and 2 kit guides), the Prompt 7 Words & Language completion (55 sheets and 2 kit guides), the Prompt 8 Words & Language completion (69 sheets and 2 kit guides), the Planning & Logs O02-O10 completion (143 sheets), the Art & Design A01-A05, A07-A09 completion (142 sheets), and the indexable /studio/ entry route add canonical sitemap URLs after PR #134');
   assert.equal(new Set(sitemapPaths).size, sitemapPaths.length, 'the canonical sitemap has no duplicate routes');
   for (const route of ['/arcade/trophies/', '/arcade/sync/']) assert.ok(sitemapPaths.includes(route), `${route} is prerendered and indexed`);
   const localeIds = ['en', 'es', 'zh-Hans', 'ko', 'pt-BR', 'hi', 'ru', 'it'];
@@ -1402,8 +1407,8 @@ try {
   assert.ok(site.publishedContentPages.some((page) => page.path === '/arcade/simon/'), 'the approved Simon pilot receives a prerendered detail route');
   for (const slug of [
     'lights-out', 'last-token', 'hangman', 'tic-tac-toe', 'four-in-a-row', 'twenty-forty-eight', 'word-loom',
-    'beacon-lattice', 'checkers', 'color-flip', 'dots-and-boxes', 'freecell', 'gomoku', 'klondike', 'memory-match',
-    'minesweeper', 'mini-sudoku', 'nine-mens-morris', 'nonogram', 'pass-the-picture', 'reversi', 'sudoku-9x9',
+    'beacon-lattice', 'checkers', 'color-flip', 'dots-and-boxes', 'gomoku', 'klondike',
+    'minesweeper', 'nine-mens-morris', 'nonogram', 'pass-the-picture', 'reversi', 'sudoku-9x9',
     'tile-garden', 'word-search', 'word-tile-rush',
   ]) {
     assert.ok(site.publishedContentPages.some((page) => page.path === `/arcade/${slug}/`), `${slug} receives a prerendered Arcade detail route`);

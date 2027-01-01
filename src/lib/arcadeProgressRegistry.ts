@@ -100,7 +100,20 @@ const shared = new Set([
   'reversi',
   'pass-the-picture',
 ]);
-export const PROGRESS_GAMES: readonly ProgressGame[] = slugs.map(
+/**
+ * PR 3 consolidations: secondary slugs are one-hop aliases of a primary
+ * (canonical) slug. Their rows stay in `slugs` at their original indices so
+ * numeric IDs for every other game never shift; `PROGRESS_GAMES` below exports
+ * canonical records only, and `evaluateProgress` migrates alias tiers/bests/
+ * recent/daily into the canonical record (see arcadeProgression.ts).
+ */
+export const PROGRESS_GAME_ALIASES: Readonly<Record<string, string>> = {
+  'mini-sudoku': 'sudoku-9x9',
+  freecell: 'klondike',
+  'memory-match': 'pattern-pairs',
+};
+
+const ALL_PROGRESS_GAMES: readonly ProgressGame[] = slugs.map(
   (slug, id) => ({
     id,
     slug,
@@ -123,5 +136,28 @@ export const PROGRESS_GAMES: readonly ProgressGame[] = slugs.map(
               : 'logic',
   }),
 );
+/** Canonical progress games only (aliases excluded; IDs keep their legacy sparse values). */
+export const PROGRESS_GAMES: readonly ProgressGame[] = ALL_PROGRESS_GAMES.filter(
+  (game) => !(game.slug in PROGRESS_GAME_ALIASES),
+);
+
+/** Every registry row including retired alias slugs, in legacy ID order. */
+export const ALL_PROGRESS_GAME_RECORDS: readonly ProgressGame[] = ALL_PROGRESS_GAMES;
+
+/** Legacy alias → canonical ID pairs used by progress migration. */
+export const PROGRESS_ALIAS_RECORDS: readonly {
+  aliasSlug: string;
+  aliasId: number;
+  canonicalSlug: string;
+  canonicalId: number;
+}[] = Object.entries(PROGRESS_GAME_ALIASES).map(([aliasSlug, canonicalSlug]) => ({
+  aliasSlug,
+  aliasId: slugs.indexOf(aliasSlug as (typeof slugs)[number]),
+  canonicalSlug,
+  canonicalId: slugs.indexOf(canonicalSlug as (typeof slugs)[number]),
+}));
+
+/** Resolve a slug to its canonical progress record (aliases resolve to their primary). */
 export const progressGame = (slug: string) =>
-  PROGRESS_GAMES.find((game) => game.slug === slug);
+  PROGRESS_GAMES.find((game) => game.slug === slug)
+  ?? PROGRESS_GAMES.find((game) => game.slug === PROGRESS_GAME_ALIASES[slug]);

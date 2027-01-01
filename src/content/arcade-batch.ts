@@ -78,7 +78,7 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
     runtimeContract: 'nocharge-arcade-v1',
     h5Breakpoints: ['game-over'],
     relatedSlugs: ['session-planner', 'touch-target-checker', 'a-local-first-workflow-for-browser-tools'],
-    instructions: 'Choose one of the starting piles, then alternate turns taking one, two, or three tokens. The player who takes the final token loses; the other player wins. The live turn status names the next player, who can choose a legal take after the handoff confirmation, if enabled.',
+    instructions: 'Choose one of the starting piles, then alternate turns taking one, two, or three tokens — two players on one device, or solo against the computer at Casual or Sharp difficulty. Round wins build toward a first-to-three match. The player who takes the final token loses; the other player wins. The live turn status names the next player, who can choose a legal take after the handoff confirmation, if enabled.',
     controls: [
       'Choose a starting pile of 15, 21, or 27 tokens before the round begins. The pile size changes the strategy, not the number of tokens a player may take on one turn.',
       'Tap or click Take 1, Take 2, or Take 3, or focus a valid take button and press Enter or Space. Left/right or up/down arrows move among available choices; an option larger than the remaining pile is disabled.',
@@ -130,7 +130,7 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
     runtimeContract: 'nocharge-arcade-v1',
     h5Breakpoints: ['game-over'],
     relatedSlugs: ['word-scoring', 'focus-order-demo', 'a-local-first-workflow-for-browser-tools'],
-    instructions: 'Start a round to reveal the word length, then choose letters with the on-screen alphabet or a physical keyboard. Correct guesses reveal every matching position; six incorrect letters end the round and show the answer.',
+    instructions: 'Start a round to reveal the word length, then choose letters with the on-screen alphabet or a physical keyboard. Each miss draws one more stage of the gallows figure; six misses end the round. Correct guesses reveal every matching position; at six misses the round ends and shows the answer.',
     controls: [
       'Tap or click a letter button, or type A through Z on a physical keyboard. Each letter is a labeled button and the same guess is accepted once regardless of which input method you use.',
       'Use Start round to begin, New word to prepare the next local word, and Replay word to retry the current one after it ends. There is no countdown, so the guessing pace stays in your hands.',
@@ -182,7 +182,7 @@ export const arcadeBatchEntries: readonly ArcadeItem[] = [
     runtimeContract: 'nocharge-arcade-v1',
     h5Breakpoints: ['round-end', 'game-over'],
     relatedSlugs: ['focus-order-demo', 'touch-target-checker', 'a-local-first-workflow-for-browser-tools'],
-    instructions: 'Choose a three-by-three or four-by-four board and start a match. Players alternate placing X and O; connect three marks on the smaller board or four on the larger one. Each completed board counts toward a match capped at five boards.',
+    instructions: 'Choose a three-by-three or four-by-four board and start a match. Players alternate placing X and O; connect three marks on the smaller board or four on the larger one. Each completed board counts toward a match capped at five boards. Two players can share the device, or you can play solo against the computer (Casual or Sharp) as X.',
     controls: [
       'Choose board size before a match. Tap or click an empty square, or focus a square and press Enter or Space; arrow keys move focus across empty cells without placing a mark.',
       'After each non-terminal move, the status names the next player. The optional handoff pauses input until they are ready; a turn change is not an ad break.',

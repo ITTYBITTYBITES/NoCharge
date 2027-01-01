@@ -11,9 +11,9 @@
     "guideInventory": "src/content/guides/{slug}.md, routed by src/pages/guides/[slug].astro"
   },
   "currentV2Snapshot": {
-    "publishedDetailRoutes": 1308,
+    "publishedDetailRoutes": 1305,
     "publishedCounts": {
-      "arcade": 32,
+      "arcade": 29,
       "experiences": 7,
       "tools": 23,
       "guides": 35,
@@ -38,12 +38,9 @@
       "checkers",
       "color-flip",
       "dots-and-boxes",
-      "freecell",
       "gomoku",
       "klondike",
-      "memory-match",
       "minesweeper",
-      "mini-sudoku",
       "nine-mens-morris",
       "nonogram",
       "pass-the-picture",
@@ -1337,9 +1334,9 @@
       "twosecondwitness",
       "yearglass-sanctuary"
     ],
-    "prerenderedPages": 1688,
-    "baseLocaleCanonicalSitemapUrls": 1661,
-    "canonicalSitemapUrls": 1710,
+    "prerenderedPages": 1685,
+    "baseLocaleCanonicalSitemapUrls": 1658,
+    "canonicalSitemapUrls": 1707,
     "quietSetupPages": 210,
     "quietSetupAmazonLinkInstances": 289,
     "quietSetupAmazonSearchUrls": 111,
@@ -1419,9 +1416,9 @@
     },
     {
       "from": "/guides/freecell/",
-      "to": "/arcade/freecell/",
+      "to": "/arcade/klondike/",
       "status": 301,
-      "reason": "A clean-room V2 Arcade game is published at /arcade/freecell/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination.",
+      "reason": "A clean-room V2 Arcade game is published at /arcade/freecell/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination. PR 3 consolidation: target slug freecell retired to one-hop alias of klondike; redirect goes directly to the canonical primary.",
       "decisionStatus": "approved-not-applied"
     },
     {
@@ -1461,9 +1458,9 @@
     },
     {
       "from": "/guides/memory-match/",
-      "to": "/arcade/memory-match/",
+      "to": "/arcade/pattern-pairs/",
       "status": 301,
-      "reason": "A clean-room V2 Arcade game is published at /arcade/memory-match/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination.",
+      "reason": "A clean-room V2 Arcade game is published at /arcade/memory-match/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination. PR 3 consolidation: target slug memory-match retired to one-hop alias of pattern-pairs; redirect goes directly to the canonical primary.",
       "decisionStatus": "approved-not-applied"
     },
     {
@@ -1475,9 +1472,9 @@
     },
     {
       "from": "/guides/mini-sudoku/",
-      "to": "/arcade/mini-sudoku/",
+      "to": "/arcade/sudoku-9x9/",
       "status": 301,
-      "reason": "A clean-room V2 Arcade game is published at /arcade/mini-sudoku/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination.",
+      "reason": "A clean-room V2 Arcade game is published at /arcade/mini-sudoku/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination. PR 3 consolidation: target slug mini-sudoku retired to one-hop alias of sudoku-9x9; redirect goes directly to the canonical primary.",
       "decisionStatus": "approved-not-applied"
     },
     {
@@ -1608,9 +1605,9 @@
     },
     {
       "from": "/games/freecell/",
-      "to": "/arcade/freecell/",
+      "to": "/arcade/klondike/",
       "status": 301,
-      "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page.",
+      "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page. PR 3 consolidation: target slug freecell retired to one-hop alias of klondike; redirect goes directly to the canonical primary.",
       "decisionStatus": "approved-not-applied"
     },
     {
@@ -1650,9 +1647,9 @@
     },
     {
       "from": "/games/memory-match/",
-      "to": "/arcade/memory-match/",
+      "to": "/arcade/pattern-pairs/",
       "status": 301,
-      "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page.",
+      "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page. PR 3 consolidation: target slug memory-match retired to one-hop alias of pattern-pairs; redirect goes directly to the canonical primary.",
       "decisionStatus": "approved-not-applied"
     },
     {
@@ -1664,9 +1661,9 @@
     },
     {
       "from": "/games/mini-sudoku/",
-      "to": "/arcade/mini-sudoku/",
+      "to": "/arcade/sudoku-9x9/",
       "status": 301,
-      "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page.",
+      "reason": "The legacy game detail has a published V2 Arcade detail with the same slug and play intent. Propose one direct 301 to that built canonical game page. PR 3 consolidation: target slug mini-sudoku retired to one-hop alias of sudoku-9x9; redirect goes directly to the canonical primary.",
       "decisionStatus": "approved-not-applied"
     },
     {
@@ -2094,10 +2091,10 @@
       "legacyFunction": "Face-up solitaire, free cells, tableau moves, and foundations",
       "v2Status": "published",
       "action": "permanent-redirect-to-canonical-arcade-route",
-      "targetPath": "/arcade/freecell/",
+      "targetPath": "/arcade/klondike/",
       "httpRedirect": 301,
       "legacyHandling": "proposed one-hop permanent redirect directly to the published V2 Arcade canonical route; host-level rule remains unapplied until deployment approval",
-      "reason": "A clean-room V2 Arcade game is published at /arcade/freecell/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination."
+      "reason": "A clean-room V2 Arcade game is published at /arcade/freecell/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination. PR 3 consolidation: /arcade/freecell/ is now a one-hop alias of /arcade/klondike/, so this legacy guide redirects directly to the canonical primary (no chain)."
     },
     {
       "contentType": "guide",
@@ -2172,10 +2169,10 @@
       "legacyFunction": "Pair matching, move count, keyboard play, and recall strategy",
       "v2Status": "published",
       "action": "permanent-redirect-to-canonical-arcade-route",
-      "targetPath": "/arcade/memory-match/",
+      "targetPath": "/arcade/pattern-pairs/",
       "httpRedirect": 301,
       "legacyHandling": "proposed one-hop permanent redirect directly to the published V2 Arcade canonical route; host-level rule remains unapplied until deployment approval",
-      "reason": "A clean-room V2 Arcade game is published at /arcade/memory-match/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination."
+      "reason": "A clean-room V2 Arcade game is published at /arcade/memory-match/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination. PR 3 consolidation: /arcade/memory-match/ is now a one-hop alias of /arcade/pattern-pairs/, so this legacy guide redirects directly to the canonical primary (no chain)."
     },
     {
       "contentType": "guide",
@@ -2198,10 +2195,10 @@
       "legacyFunction": "6×6 Sudoku rules, pencil marks, and controls",
       "v2Status": "published",
       "action": "permanent-redirect-to-canonical-arcade-route",
-      "targetPath": "/arcade/mini-sudoku/",
+      "targetPath": "/arcade/sudoku-9x9/",
       "httpRedirect": 301,
       "legacyHandling": "proposed one-hop permanent redirect directly to the published V2 Arcade canonical route; host-level rule remains unapplied until deployment approval",
-      "reason": "A clean-room V2 Arcade game is published at /arcade/mini-sudoku/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination."
+      "reason": "A clean-room V2 Arcade game is published at /arcade/mini-sudoku/; this is a direct one-to-one replacement, not a redirect chain or generic hub destination. PR 3 consolidation: /arcade/mini-sudoku/ is now a one-hop alias of /arcade/sudoku-9x9/, so this legacy guide redirects directly to the canonical primary (no chain)."
     },
     {
       "contentType": "guide",

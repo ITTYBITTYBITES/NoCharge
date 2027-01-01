@@ -3,7 +3,25 @@ import { useArcadeGameRuntime } from './useProgressRuntime';
 import { useLocalArcadeAudio } from './useLocalArcadeAudio';
 import { useT } from '../../i18n/useT';
 
-const WORDS = ['ORCHARD', 'PUZZLE', 'RAINBOW', 'COMPASS', 'JOURNEY', 'LANTERN', 'WHISPER', 'PLANETS'];
+// PR 4 depth: 120-word bank (deterministic round-robin by round number, so
+// replays stay seeded and predictable). Original eight words stay first.
+const WORDS = [
+  'ORCHARD', 'PUZZLE', 'RAINBOW', 'COMPASS', 'JOURNEY', 'LANTERN', 'WHISPER', 'PLANETS',
+  'HARBOR', 'VELVET', 'CANDLE', 'MEADOW', 'FALCON', 'PICNIC', 'SAFFRON', 'TIMBER',
+  'WILLOW', 'ZEPHYR', 'ANCHOR', 'BASKET', 'CINDER', 'DOLPHIN', 'EMBER', 'FEATHER',
+  'GLACIER', 'HARVEST', 'ISLAND', 'JUNGLE', 'KETTLE', 'LAGOON', 'MARBLE', 'NUTMEG',
+  'OCEAN', 'PEBBLE', 'QUILT', 'RIDGE', 'SORREL', 'TUNDRA', 'UMBRA', 'VALLEY',
+  'WALNUT', 'YONDER', 'ZINNIA', 'AMBER', 'BIRCH', 'COBALT', 'DUNE', 'ELM',
+  'FLINT', 'GARNET', 'HAZEL', 'INDIGO', 'JASPER', 'KINDLE', 'LILAC', 'MICA',
+  'NIMBUS', 'ONYX', 'POPPY', 'QUARTZ', 'ROWAN', 'SABLE', 'TOPAZ', 'URBAN',
+  'VIOLET', 'WICKER', 'YARROW', 'ZEST', 'ALDER', 'BRINE', 'CLOVE', 'DRIFT',
+  'ELDER', 'FROST', 'GRANITE', 'HEATHER', 'IRIS', 'JUNIPER', 'KELP', 'LARCH',
+  'MAPLE', 'NARD', 'OCHRE', 'PINE', 'QUILL', 'RUE', 'TAMARIND',
+  'UMBER', 'VERVE', 'WAXWING', 'YEW', 'ZINC', 'WONDER', 'ACACIA', 'BALSAM', 'CEDAR',
+  'DAPHNE', 'ESPALIER', 'FENNEL', 'GENTIAN', 'HYSSOP', 'IPE', 'JACINTH', 'KAVA',
+  'LOTUS', 'MYRRH', 'NECTAR', 'OLEA', 'PISTACHIO', 'QUINCE', 'ROSEMARY', 'SUMAC',
+  'TANSY', 'UVA', 'VETCH', 'WISTERIA', 'YUCCA', 'ZIZIPHUS', 'XYLEM', 'ZEBRA',
+];
 const MAX_MISSES = 6;
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 type BreakEvent = { outcome: 'win' | 'loss'; round: number };
@@ -109,6 +127,15 @@ export default function Hangman() {
         <div><span>{t('hangman.length')}</span><output>{word.length}</output></div>
       </div>
       <p className="module-live-status" role="status" aria-live="polite">{paused ? t('hangman.paused') : message}</p>
+      <svg className="hangman-gallows" viewBox="0 0 120 140" role="img" aria-label={t('hangman.mistakes') + `: ${missed} / ${MAX_MISSES}`} focusable="false">
+        <path d="M14 132 H66 M22 132 V18 M22 18 H82 M82 18 V30 M36 132 L22 108 M22 108 L36 108" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+        {missed >= 1 && <circle cx="82" cy="42" r="12" fill="none" stroke="currentColor" strokeWidth="4" />}
+        {missed >= 2 && <path d="M82 54 V88" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />}
+        {missed >= 3 && <path d="M82 62 L64 74" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />}
+        {missed >= 4 && <path d="M82 62 L100 74" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />}
+        {missed >= 5 && <path d="M82 88 L66 108" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />}
+        {missed >= 6 && <path d="M82 88 L98 108" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />}
+      </svg>
       <p className="hangman-word" aria-label={t('hangman.wordLabel', { pattern: word.split('').map((letter) => guessed.includes(letter) || finished ? letter : t('hangman.blank')).join(' ') })}>
         {word.split('').map((letter, index) => <span key={`${letter}-${index}`} aria-hidden="true">{guessed.includes(letter) || finished ? letter : '_'}</span>)}
       </p>

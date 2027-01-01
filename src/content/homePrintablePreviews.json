@@ -72,7 +72,7 @@
       "description": "Acorn 4×4 Sudoku: a compact pencil puzzle with seven starting digits, outlined two-by-two regions, space for notes, and a hidden completed grid for checking."
     },
     "relatedSlugs": [
-      "mini-sudoku",
+      "sudoku-9x9",
       "sudoku-helper",
       "paper-puzzles-without-a-screen"
     ],

@@ -1,5 +1,6 @@
 import {
   DEFAULT_MASTERY,
+  PROGRESS_ALIAS_RECORDS,
   PROGRESS_GAMES,
   progressGame,
   type ProgressGame,
@@ -248,6 +249,49 @@ export function evaluateProgress(
   games: readonly ProgressGame[] = PROGRESS_GAMES,
 ): ArcadeProgress {
   const state = structuredClone(input);
+  // PR 3 alias migration (idempotent): fold each retired alias slug's tier,
+  // bests, scoped bests, recent stamp, and daily dates into its canonical
+  // record. Actor session ranges are intentionally NOT merged — sequence
+  // numbers are allocated per game ID, so unioning alias+canonical ranges
+  // would collapse distinct sessions. Historical alias counts stay under the
+  // alias ID (stats() totals still include them); nothing is dropped.
+  for (const { aliasId, canonicalId } of PROGRESS_ALIAS_RECORDS) {
+    state.tiers[canonicalId] = Math.max(state.tiers[canonicalId] ?? 0, state.tiers[aliasId] ?? 0);
+    const mergeBest = (target: Best, source: Best): Best => ({
+      ...(target.score !== undefined || source.score !== undefined
+        ? { score: Math.max(target.score ?? 0, source.score ?? 0) }
+        : {}),
+      ...(target.milliseconds !== undefined || source.milliseconds !== undefined
+        ? { milliseconds: Math.min(target.milliseconds ?? Infinity, source.milliseconds ?? Infinity) }
+        : {}),
+    });
+    const aliasBest = state.bests[aliasId];
+    if (aliasBest) state.bests[canonicalId] = mergeBest(state.bests[canonicalId] ?? {}, aliasBest);
+    if (state.scopedBests) {
+      for (const [key, best] of Object.entries(state.scopedBests)) {
+        if (!key.startsWith(`${aliasId}:`)) continue;
+        const canonicalKey = `${canonicalId}:${key.slice(String(aliasId).length + 1)}`;
+        state.scopedBests[canonicalKey] = mergeBest(state.scopedBests[canonicalKey] ?? {}, best);
+      }
+    }
+    if (state.recent[aliasId] !== undefined) {
+      state.recent[canonicalId] = Math.max(state.recent[canonicalId] ?? 0, state.recent[aliasId]);
+    }
+    if (state.daily.some((entry) => entry.startsWith(`${aliasId}:`))) {
+      state.daily = union(
+        state.daily.filter((entry) => !entry.startsWith(`${aliasId}:`)),
+        state.daily
+          .filter((entry) => entry.startsWith(`${aliasId}:`))
+          .map((entry) => `${canonicalId}:${entry.slice(String(aliasId).length + 1)}`),
+      );
+    }
+    // The folded tier now lives only on the canonical record. Deleting the
+    // alias tier key keeps evaluated state canonical-keyed, which the QR/
+    // backup transport relies on: unpacking re-creates zero tier slots for
+    // retired IDs, and merge idempotency requires evaluateProgress to drop
+    // them again. Historical alias bests/recent stamps stay as inert history.
+    delete state.tiers[aliasId];
+  }
   for (const game of games) {
     const rule = game.mastery ?? DEFAULT_MASTERY;
     const counts = gameCounts(state, game.id);

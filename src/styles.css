@@ -1445,7 +1445,7 @@ svg { display: block; }
 .arcade-game-ad-layout { display: grid; min-width: 0; gap: 24px; }
 
 /* --- Arcade stage: fullscreen host chrome --------------------------------- */
-.arcade-game-stage { min-width: 0; display: grid; gap: 10px; }
+.arcade-game-stage { position: relative; min-width: 0; display: grid; gap: 10px; }
 .arcade-game-stage__surface { min-width: 0; }
 .arcade-game-stage__chrome {
   display: flex;
@@ -1504,6 +1504,53 @@ svg { display: block; }
 .game-fullscreen-toggle:hover,
 .game-fullscreen-toggle:focus-visible { color: var(--ink); border-color: var(--focus-color); background: var(--surface-inset); }
 .game-fullscreen-toggle[aria-pressed="true"] { color: var(--ink); border-color: var(--focus-color); }
+
+/* Theater trophies chip + drawer (PR 2b). The drawer is confined to the stage
+   box (absolute within the stage's stacking context, z-9003): in expanded mode
+   the stage bottom stops at the banner strip (root z-9001), so the drawer can
+   never cover or shift the single reserved banner. */
+.arcade-theater-chip {
+  display: inline-flex; align-items: center; gap: 0;
+  min-height: 36px; max-width: 38vw; flex: 0 1 auto;
+  padding: 0 12px;
+  border: 1px solid var(--border-medium);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+  font-size: 11px; font-weight: 800; letter-spacing: .02em;
+  white-space: nowrap; overflow: hidden;
+  cursor: pointer;
+  transition: color var(--ease), border-color var(--ease), background var(--ease);
+}
+.arcade-theater-chip:hover,
+.arcade-theater-chip:focus-visible { color: var(--ink); border-color: var(--focus-color); background: var(--surface-inset); }
+.arcade-theater-chip__text { overflow: hidden; text-overflow: ellipsis; }
+.arcade-theater-chip__tier { flex: 0 0 auto; }
+.arcade-theater-drawer {
+  position: absolute; z-index: 9003;
+  top: 52px; left: 10px; right: 10px; bottom: 10px;
+  overflow: auto;
+  padding: 14px 16px;
+  background: var(--paper-strong);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+}
+.arcade-theater-drawer__header {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+}
+.arcade-theater-drawer__header h2 { margin: 0; font-size: 1.05rem; }
+.arcade-theater-drawer__header .button { min-width: 44px; min-height: 44px; flex: 0 0 auto; }
+.arcade-theater-drawer__rank { margin: .6rem 0 .3rem; font-weight: 800; }
+.arcade-theater-drawer p { margin: .35rem 0; overflow-wrap: anywhere; }
+.arcade-theater-drawer__progress { width: 100%; min-height: 14px; margin: .2rem 0 .4rem; }
+@media (max-width: 680px) {
+  .arcade-theater-chip__tier { display: none; }
+  .arcade-theater-drawer { top: 48px; left: 6px; right: 6px; bottom: 6px; padding: 12px; }
+}
+@media print {
+  .arcade-theater-chip, .arcade-theater-drawer { display: none !important; }
+}
 
 /* Native fullscreen: the stage is the only painted element. */
 .arcade-game-stage:fullscreen,
@@ -1585,6 +1632,71 @@ html[data-game-fullscreen="fallback"]:not(:has(.arcade-inline-banner-strip)) {
 
 /* Respect a reduced-motion preference: no expand/collapse transition. */
 @media (prefers-reduced-motion: reduce) { .game-fullscreen-toggle { transition: none; } }
+
+/* Arcade juice (PR 1): cosmetic motion utilities only — never logic timers.
+   All animation is gated behind [data-juice="on"] (set by useArcadeJuice on
+   <html> or the Theater root) inside no-preference; reduced motion hard-disables. */
+.arcade-game-stage { --arcade-juice-pop-ms: 180ms; --arcade-juice-shake-ms: 220ms; }
+.arcade-juice-pop, .arcade-juice-float { display: inline-block; }
+.arcade-juice-particles { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.arcade-juice-particle {
+  position: absolute; left: 50%; top: 50%;
+  width: 5px; height: 5px; margin: -2px 0 0 -2px;
+  border-radius: 50%; background: var(--lime);
+  opacity: .85;
+}
+.arcade-juice-combo-bar {
+  display: block; width: 100%; height: 4px;
+  border-radius: 999px; background: var(--lime);
+  transform-origin: left center;
+}
+[data-juice="off"] .arcade-juice-pop,
+[data-juice="off"] .arcade-juice-shake,
+[data-juice="off"] .arcade-juice-float,
+[data-juice="off"] .arcade-juice-combo-bar,
+[data-juice="off"] .arcade-juice-particle { animation: none; }
+[data-juice="off"] .arcade-juice-particles { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-juice="on"] .arcade-juice-pop { animation: arcade-juice-pop var(--arcade-juice-pop-ms, 180ms) ease-out; }
+  [data-juice="on"] .arcade-juice-shake { animation: arcade-juice-shake var(--arcade-juice-shake-ms, 220ms) ease-out; }
+  [data-juice="on"] .arcade-juice-float { animation: arcade-juice-float 2.4s ease-in-out infinite; }
+  [data-juice="on"] .arcade-juice-combo-bar { animation: arcade-juice-combo .45s ease-out; }
+  [data-juice="on"] .arcade-juice-particle { animation: arcade-juice-particle .55s ease-out forwards; }
+  @keyframes arcade-juice-pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.06); }
+    100% { transform: scale(1); }
+  }
+  @keyframes arcade-juice-shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    55% { transform: translateX(3px); }
+    80% { transform: translateX(-1px); }
+  }
+  @keyframes arcade-juice-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+  @keyframes arcade-juice-combo {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes arcade-juice-particle {
+    from {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: .85;
+    }
+    to {
+      transform: translate(calc(-50% + var(--juice-x, 0px)), calc(-50% + var(--juice-y, 0px))) scale(.4);
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arcade-juice-pop, .arcade-juice-shake, .arcade-juice-float,
+  .arcade-juice-combo-bar, .arcade-juice-particle { animation: none; }
+  .arcade-juice-particles { display: none; }
+}
 
 /* --- Gameplay banner: >=24px non-ad tap buffer ---------------------------- */
 /* The buffer lives outside the <aside> border so the frame is visually and
@@ -4250,6 +4362,14 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   border: 2px solid var(--border-strong); border-radius: var(--radius-sm);
   pointer-events: none;
 }
+/* PR 2a: in the expanded stage (stage z-9000, banner strip z-9001) the toast at
+   z-40 sits under the stage. Lift it above every Theater layer and park it just
+   above the reserved strip so it never overlaps the banner or game controls.
+   Non-expanded pages keep the z-40 bottom placement above. */
+html[data-game-fullscreen="fallback"] .arcade-progress-notice:not(:empty) {
+  z-index: 9004;
+  bottom: calc(var(--arcade-expanded-strip-h, 0px) + 12px);
+}
 .arcade-progress-page textarea { max-width: 100%; width: 100%; overflow-wrap: anywhere; }
 .arcade-progress-page { overflow-wrap: anywhere; }
 .arcade-progress-page fieldset { min-width: 0; }
@@ -4684,3 +4804,96 @@ html[lang='hi'] :is(.nav-link, .game-fullscreen-toggle, .site-footer__language-l
   .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-pile { gap: 4px; margin: 4px auto; }
   .arcade-game-stage[data-game-fullscreen="fallback"] .last-token-actions { gap: 5px; margin-top: 4px; }
 }
+
+/* PR 3 consolidated mode selector (Sudoku / Solitaire / Memory shells). */
+.arcade-mode-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.arcade-mode-selector button {
+  border: 1px solid var(--border, #8884);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.arcade-mode-selector button[aria-pressed='true'] {
+  background: var(--accent, #2563eb);
+  color: #fff;
+  border-color: transparent;
+}
+
+/* ——— PR 4 visual kit: Hangman gallows, ghost/drag states, medal, themes ——— */
+/* Gallows (Hangman): 6 progressive stages keyed by miss count in markup. */
+.arcade-hangman .hangman-gallows { display: block; width: min(120px, 40vw); height: auto; margin: 4px auto 0; color: var(--text-secondary, #555); }
+
+/* Beacon Lattice ghost preview: dashed outline = fits, hatched + ✕ = blocked (non-color cues). */
+.phase4c-cell--beacon.is-ghost { outline: 2px dashed var(--accent, #2563eb); outline-offset: -4px; opacity: .75; }
+.phase4c-cell--beacon.is-ghost-invalid { outline: 2px dashed #b3261e; outline-offset: -4px; background-image: repeating-linear-gradient(45deg, rgb(179 38 30 / .22) 0 5px, transparent 5px 10px); }
+.phase4c-cell--beacon.is-anchor { box-shadow: inset 0 0 0 2px var(--accent, #2563eb); }
+
+/* Word Search drag-select: board captures the gesture; path cells get a ring. */
+.word-search-board { touch-action: none; }
+.phase4c-word-cell.is-dragging { outline: 2px solid var(--accent, #2563eb); outline-offset: -3px; }
+
+/* Last Token opponent/match controls row mirrors the pile-options row. */
+.last-token-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.last-token-options > span { color: var(--text-secondary); font-size: 12px; font-weight: 750; }
+.last-token-options .button { min-height: 42px; padding-inline: 12px; font-size: 11px; }
+
+/* Tactile tokens: gloss + rim so pieces read by shape/light, not color alone. */
+.checkers-piece { background-image: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .35), transparent 55%); border: 1px solid rgb(0 0 0 / .35); }
+.mancala-stones i { border: 1px solid rgb(0 0 0 / .3); }
+.phase4c-cell--reversi { font-size: clamp(16px, 3.4vw, 24px); line-height: 1; }
+
+/* Subtle board texture (all themes): faint dot lattice over the surface base. */
+.interactive-module.game-module .phase4c-game-surface {
+  background-image: radial-gradient(rgb(127 127 127 / .07) 1px, transparent 1.4px);
+  background-size: 14px 14px;
+}
+
+/* Earned themes (session-only; unlocks derived in ArcadeTheme.tsx). Palettes
+   touch only decorative fills — card backs, textures, token rims — never text
+   colors, so contrast is preserved by construction; patterns differ per theme
+   as a non-color cue. Scoped to arcade game modules only. */
+[data-arcade-theme='classic'] .interactive-module.game-module .phase4c-card.is-face-down {
+  background-color: #31546f;
+  background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .10) 0 4px, transparent 4px 9px);
+}
+[data-arcade-theme='bronze'] .interactive-module.game-module .phase4c-card.is-face-down {
+  background-color: #7a4a21;
+  background-image: repeating-linear-gradient(90deg, rgb(255 214 165 / .16) 0 3px, transparent 3px 8px), repeating-linear-gradient(0deg, rgb(0 0 0 / .18) 0 3px, transparent 3px 8px);
+}
+[data-arcade-theme='bronze'] .interactive-module.game-module .phase4c-game-surface {
+  background-image: radial-gradient(rgb(160 110 60 / .12) 1px, transparent 1.4px);
+}
+[data-arcade-theme='bronze'] .interactive-module.game-module .checkers-piece { box-shadow: inset 0 0 0 2px rgb(0 0 0 / .22), 0 0 0 2px #b0793f; }
+[data-arcade-theme='gilded'] .interactive-module.game-module .phase4c-card.is-face-down {
+  background-color: #8a6d1a;
+  background-image: repeating-linear-gradient(45deg, rgb(255 240 190 / .28) 0 3px, transparent 3px 9px), repeating-linear-gradient(-45deg, rgb(255 240 190 / .28) 0 3px, transparent 3px 9px);
+}
+[data-arcade-theme='gilded'] .interactive-module.game-module .phase4c-game-surface {
+  background-image: radial-gradient(rgb(200 160 40 / .13) 1.2px, transparent 1.6px);
+}
+[data-arcade-theme='gilded'] .interactive-module.game-module .checkers-piece { box-shadow: inset 0 0 0 2px rgb(0 0 0 / .22), 0 0 0 2px #d4a017; }
+[data-arcade-theme='obsidian'] .interactive-module.game-module .phase4c-card.is-face-down {
+  background-color: #1c1c22;
+  background-image: repeating-linear-gradient(45deg, rgb(200 210 225 / .20) 0 2px, transparent 2px 10px), repeating-linear-gradient(-45deg, rgb(200 210 225 / .20) 0 2px, transparent 2px 10px);
+}
+[data-arcade-theme='obsidian'] .interactive-module.game-module .phase4c-game-surface {
+  background-image: radial-gradient(rgb(170 180 200 / .10) 1px, transparent 1.4px);
+}
+[data-arcade-theme='obsidian'] .interactive-module.game-module .checkers-piece { box-shadow: inset 0 0 0 2px rgb(0 0 0 / .22), 0 0 0 2px #c8d2e1; }
+
+/* Trophy medal + theme selector (drawer). */
+.arcade-theater-drawer__tierline { display: flex; align-items: center; gap: 8px; }
+.arcade-theater-medal { width: 26px; height: 31px; flex: none; }
+.arcade-theater-theme { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 4px; }
+.arcade-theater-theme__label { color: var(--text-secondary); font-size: 12px; font-weight: 750; }
+.arcade-theater-theme__options { display: flex; flex-wrap: wrap; gap: 6px; }
+.arcade-theater-theme__option { min-height: 36px; }
+.arcade-theater-theme__applied { color: var(--text-secondary); font-size: 12px; }

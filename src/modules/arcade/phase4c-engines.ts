@@ -7,6 +7,11 @@ export type Phase4cGameId =
   | 'mini-sudoku' | 'nine-mens-morris' | 'nonogram' | 'pass-the-picture'
   | 'reversi' | 'sudoku-9x9' | 'tile-garden' | 'word-search' | 'word-tile-rush';
 
+/** ColorFlip fail-state limit (PR 4): three misses end the session. */
+export const COLOR_FLIP_MAX_MISSES = 3;
+/** ColorFlip streak multiplier for a hit (PR 4). */
+export const colorFlipMultiplier = (streak: number): number => (streak >= 7 ? 4 : streak >= 4 ? 3 : streak >= 2 ? 2 : 1);
+
 export type Phase4cState = Record<string, any>;
 export interface Phase4cAction { type: string; [key: string]: any }
 export interface Phase4cTransition {
@@ -50,7 +55,7 @@ export function createInitialPhase4cState(game: Phase4cGameId): Phase4cState {
       for (let row = 5; row < 8; row += 1) for (let column = 0; column < 8; column += 1) if ((row + column) % 2 === 1) board[row * 8 + column] = 'r';
       return { board, turn: 'r', selected: -1, forced: -1, moveCount: 0, complete: false };
     }
-    case 'color-flip': return { mode: 'trail', colors: ['coral', 'teal', 'gold', 'violet'], activeColor: 'coral', turn: 0, score: 0, target: ['teal', 'gold', 'violet', 'coral', 'gold', 'teal', 'violet', 'coral', 'gold', 'teal'], rotating: false, complete: false };
+    case 'color-flip': return { mode: 'trail', colors: ['coral', 'teal', 'gold', 'violet'], activeColor: 'coral', turn: 0, score: 0, matches: 0, streak: 0, bestStreak: 0, misses: 0, target: ['teal', 'gold', 'violet', 'coral', 'gold', 'teal', 'violet', 'coral', 'gold', 'teal'], rotating: false, complete: false };
     case 'dots-and-boxes': return { horizontal: Array(20).fill(false), vertical: Array(20).fill(false), boxes: Array(16).fill(0), turn: 1, moves: 0, complete: false };
     case 'freecell': {
       const deck = createDeck(0xfce110, true);
@@ -114,17 +119,68 @@ export function makeNonogramState(size: 5 | 10, id = `diamond-${size}`): Phase4c
   return { size, puzzleId: puzzle.id, title: puzzle.title, color: puzzle.color, cellColors: puzzle.cellColors, solution, marks: Array(size * size).fill(0), rowClues, columnClues, selected: 0, complete: false };
 }
 
-export function makeWordSearchState(): Phase4cState {
+export const WORD_SEARCH_WORDS = ['STAR', 'MOON', 'ORBIT', 'COMET'] as const;
+
+export function makeWordSearchState(seed = 0): Phase4cState {
   const size = 8;
-  const grid = Array.from({ length: size * size }, (_, index) => String.fromCharCode(65 + ((index * 17 + 11) % 26)));
-  const words = [
-    { word: 'STAR', cells: [0, 1, 2, 3] },
-    { word: 'MOON', cells: [8, 16, 24, 32] },
-    { word: 'ORBIT', cells: [56, 49, 42, 35, 28] },
-    { word: 'COMET', cells: [19, 20, 21, 22, 23] },
-  ];
-  for (const entry of words) entry.cells.forEach((cell, index) => { grid[cell] = entry.word[index]!; });
-  return { size, grid, words: words.map((entry) => entry.word), placements: words.map((entry) => entry.cells), found: [] as number[], selection: [], complete: false };
+  if (seed === 0) {
+    // Authored legacy layout (kept byte-identical for engine determinism).
+    const grid = Array.from({ length: size * size }, (_, index) => String.fromCharCode(65 + ((index * 17 + 11) % 26)));
+    const words = [
+      { word: 'STAR', cells: [0, 1, 2, 3] },
+      { word: 'MOON', cells: [8, 16, 24, 32] },
+      { word: 'ORBIT', cells: [56, 49, 42, 35, 28] },
+      { word: 'COMET', cells: [19, 20, 21, 22, 23] },
+    ];
+    for (const entry of words) entry.cells.forEach((cell, index) => { grid[cell] = entry.word[index]!; });
+    return { size, grid, words: words.map((entry) => entry.word), placements: words.map((entry) => entry.cells), found: [] as number[], selection: [], complete: false, seed };
+  }
+  // PR 4 seeded grids: deterministic placement from the seed (no Math.random,
+  // per the seeded-board invariant) with seeded filler letters.
+  let state = (seed >>> 0) || 1;
+  const rand = (n: number): number => { state = nextSeed(state); return state % n; };
+  const grid = Array.from({ length: size * size }, () => String.fromCharCode(65 + rand(26)));
+  const directions = [[0, 1], [1, 0], [1, 1], [1, -1], [0, -1], [-1, 0]] as const;
+  const placements: number[][] = [];
+  const occupied = new Set<number>();
+  for (const word of WORD_SEARCH_WORDS) {
+    let placed: number[] | null = null;
+    for (let attempt = 0; attempt < 200 && !placed; attempt += 1) {
+      const [dr, dc] = directions[rand(directions.length)]!;
+      const row = rand(size);
+      const column = rand(size);
+      const cells: number[] = [];
+      let fits = true;
+      for (let i = 0; i < word.length; i += 1) {
+        const r = row + dr * i;
+        const c = column + dc * i;
+        if (r < 0 || r >= size || c < 0 || c >= size) { fits = false; break; }
+        const cell = r * size + c;
+        if (occupied.has(cell) && grid[cell] !== word[i]) { fits = false; break; }
+        cells.push(cell);
+      }
+      if (fits) placed = cells;
+    }
+    if (!placed) {
+      // Deterministic fallback scan (should be unreachable on an 8x8 board).
+      outer: for (let row = 0; row < size; row += 1) for (let column = 0; column < size; column += 1) for (const [dr, dc] of directions) {
+        const cells: number[] = [];
+        let fits = true;
+        for (let i = 0; i < word.length; i += 1) {
+          const r = row + dr * i; const c = column + dc * i;
+          if (r < 0 || r >= size || c < 0 || c >= size) { fits = false; break; }
+          const cell = r * size + c;
+          if (occupied.has(cell) && grid[cell] !== word[i]) { fits = false; break; }
+          cells.push(cell);
+        }
+        if (fits) { placed = cells; break outer; }
+      }
+      placed ??= [0, 1, 2, 3].slice(0, word.length);
+    }
+    placed.forEach((cell, index) => { grid[cell] = word[index]!; occupied.add(cell); });
+    placements.push(placed);
+  }
+  return { size, grid, words: [...WORD_SEARCH_WORDS], placements, found: [] as number[], selection: [], complete: false, seed };
 }
 
 export function makeRushGrid(seed: number): string[] {
@@ -267,13 +323,26 @@ export function phase4cTransition(game: Phase4cGameId, state: Phase4cState, acti
       if (action.type === 'color') return { state: { ...next, activeColor: action.color }, message: `${action.color} selected.` };
       if (action.type === 'rotate') { const colors = next.colors as string[]; const index = colors.indexOf(next.activeColor); return { state: { ...next, activeColor: colors[(index + 1) % colors.length] }, message: 'Active color advanced to the next swatch.' }; }
       if (action.type === 'step') {
-        const turn = next.turn as number; const hit = next.activeColor === next.target[turn]; const score = next.score + (hit ? 1 : 0);
-        if (turn + 1 >= next.target.length) return complete(score === next.target.length ? 'win' : 'draw', `Color session complete. ${score} of ${next.target.length} colors matched.`);
+        const turn = next.turn as number; const hit = next.activeColor === next.target[turn];
+        // PR 4 depth: consecutive hits build a streak multiplier (x1 at 0-1,
+        // x2 at 2-3, x3 at 4-6, x4 at 7+); three misses end the session in a
+        // fail state. `score` is points; `matches` is the plain hit count.
+        const streak = hit ? (next.streak ?? 0) + 1 : 0;
+        const multiplier = streak >= 7 ? 4 : streak >= 4 ? 3 : streak >= 2 ? 2 : 1;
+        const score = next.score + (hit ? multiplier : 0);
+        const matches = (next.matches ?? next.score ?? 0) + (hit ? 1 : 0);
+        const misses = (next.misses ?? 0) + (hit ? 0 : 1);
+        const bestStreak = Math.max(next.bestStreak ?? 0, streak);
+        Object.assign(next, { score, matches, streak, bestStreak, misses });
+        if (!hit && misses >= COLOR_FLIP_MAX_MISSES) {
+          return complete('loss', `Three misses — the trail ends early. ${matches} of ${next.target.length} colors matched for ${score} points.`);
+        }
+        if (turn + 1 >= next.target.length) return complete(matches === next.target.length ? 'win' : 'draw', `Color session complete. ${matches} of ${next.target.length} colors matched for ${score} points (best streak ${bestStreak}).`);
         const colors = next.colors as string[];
         const activeColor = next.mode === 'cycle' || next.rotating
           ? colors[(colors.indexOf(next.activeColor) + 1) % colors.length]
           : next.activeColor;
-        return { state: { ...next, turn: turn + 1, score, activeColor }, message: hit ? `Matched ${next.target[turn]}. ${next.mode === 'cycle' || next.rotating ? `The active swatch rotates to ${activeColor}.` : 'The next color is ready.'}` : `The target was ${next.target[turn]}. Keep going; misses do not end the session.` };
+        return { state: { ...next, turn: turn + 1, score, matches, streak, bestStreak, misses, activeColor }, message: hit ? `Matched ${next.target[turn]}${multiplier > 1 ? ` ×${multiplier} streak` : ''}. ${next.mode === 'cycle' || next.rotating ? `The active swatch rotates to ${activeColor}.` : 'The next color is ready.'}` : `The target was ${next.target[turn]}. Miss ${misses} of ${COLOR_FLIP_MAX_MISSES} — three misses end the session.` };
       }
       return { state, message: '' };
     }
@@ -432,7 +501,7 @@ export function phase4cTransition(game: Phase4cGameId, state: Phase4cState, acti
 }
 
 export const BEACON_NAMES = ['F', 'V', 'I', 'U', 'L'] as const;
-const BEACON_SHAPES: number[][][] = [
+export const BEACON_SHAPES: number[][][] = [
   [[0, 1], [0, 2], [1, 0], [1, 1], [2, 1]],
   [[0, 0], [1, 0], [2, 0], [2, 1], [2, 2]],
   [[0, 0], [1, 0], [2, 0], [3, 0], [4, 0]],
@@ -449,6 +518,24 @@ export function rotateShape(shape: number[][], turns: number): number[][] {
     result = result.map(([row, column]) => [row! - minRow, column! - minColumn]);
   }
   return result;
+}
+
+/**
+ * PR 4 ghost preview: cells the selected beacon would occupy at `anchor`
+ * with its current rotation, and whether placement there is currently legal
+ * (in bounds and every target cell uncovered). Pure — mirrors the legality
+ * check in the beacon-lattice `place` action without mutating state.
+ */
+export function beaconGhostCells(board: readonly number[], piece: number, rotation: number, anchor: number): { cells: number[]; valid: boolean } {
+  const shapes = BEACON_SHAPES[piece] ?? BEACON_SHAPES[0]!;
+  const cells = rotateShape(shapes, rotation).map(([dr, dc]) => (Math.floor(anchor / 5) + dr!) * 5 + (anchor % 5) + dc!);
+  const valid = cells.every((cell) => cell >= 0 && cell < 25 && board[cell] === -1)
+    && rotateShape(shapes, rotation).every(([dr, dc]) => {
+      const r = Math.floor(anchor / 5) + dr!;
+      const c = (anchor % 5) + dc!;
+      return r >= 0 && r < 5 && c >= 0 && c < 5;
+    });
+  return { cells: cells.filter((cell) => cell >= 0 && cell < 25), valid };
 }
 
 function freecellAction(state: Phase4cState, action: Phase4cAction, complete: (outcome: ArcadeGameOutcome, message: string) => Phase4cTransition): Phase4cTransition {

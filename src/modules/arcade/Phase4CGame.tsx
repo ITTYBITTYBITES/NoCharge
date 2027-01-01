@@ -9,12 +9,16 @@ import { readSliceRecords, updateSliceRecords } from './game-storage';
 import {
   allCheckersLegalMoves,
   BEACON_NAMES,
+  beaconGhostCells,
+  COLOR_FLIP_MAX_MISSES,
+  colorFlipMultiplier,
   cardIsRed,
   cardName,
   createInitialPhase4cState,
   getStraightPath,
   morrisNeighbors,
   makeNonogramState,
+  makeWordSearchState,
   MORRIS_POINTS,
   phase4cTransition,
   reversiLegalMoves,
@@ -76,6 +80,11 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   const [showReversiMoves, setShowReversiMoves] = useState(true);
   const [gardenTarget, setGardenTarget] = useState(0);
   const [wordSearchTarget, setWordSearchTarget] = useState(0);
+  const [wordSearchSeed, setWordSearchSeed] = useState(0);
+  const wordSearchSeedRef = useRef(0);
+  const [wsDrag, setWsDrag] = useState<{ start: number; current: number } | null>(null);
+  const suppressWsClickRef = useRef(false);
+  const [beaconHover, setBeaconHover] = useState<number | null>(null);
   const [started, setStarted] = useState(false);
   const [paused, setPaused] = useState(false);
   const { t } = useT();
@@ -94,7 +103,9 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     if (timerRef.current !== null) window.clearInterval(timerRef.current);
     timerRef.current = null;
     const selected = getNonogramPuzzle(chosenPuzzle.current);
-    const fresh = game === 'nonogram' && selected ? makeNonogramState(selected.size, selected.id) : createInitialPhase4cState(game);
+    const fresh = game === 'nonogram' && selected ? makeNonogramState(selected.size, selected.id)
+      : game === 'word-search' ? makeWordSearchState(wordSearchSeedRef.current)
+      : createInitialPhase4cState(game);
     nonogramModelRef.current = fresh;
     strokeRef.current = null;
     setModel(fresh);
@@ -107,6 +118,8 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     setReversiTarget(19);
     setGardenTarget(0);
     setWordSearchTarget(0);
+    setWsDrag(null);
+    setBeaconHover(null);
     setStarted(false);
     setPaused(false);
     pausedRef.current = false;
@@ -143,6 +156,17 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
   const runtime = useArcadeGameRuntime({ init, start, pause, resume, destroy }, {
     mode: () => typeof model.mode === 'string' ? model.mode : typeof model.size === 'number' ? `size-${model.size}` : 'standard',
   });
+
+  const newWordSearchGrid = useCallback(() => {
+    const nextSeed = wordSearchSeedRef.current + 1;
+    wordSearchSeedRef.current = nextSeed;
+    setWordSearchSeed(nextSeed);
+    setWsDrag(null);
+    setModel(makeWordSearchState(nextSeed));
+    setPendingBreak(null);
+    reportedRef.current = false;
+    setStatus({ key: 'p4c.engineMessage', vars: { message: `New seeded grid ${nextSeed}. Find the same four words in new places.` } });
+  }, []);
 
   const act = useCallback((action: Phase4cAction) => {
     const setupAction = action.type === 'mode' || action.type === 'size';
@@ -272,8 +296,11 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
     switch (game) {
       case 'beacon-lattice': {
         const board = model.board as number[];
+        const ghostAnchor = beaconHover ?? beaconAnchor;
+        const ghost = started && !model.complete && model.inventory.length ? beaconGhostCells(board, model.selected, model.rotation, ghostAnchor) : null;
+        const ghostCells = new Set(ghost?.cells ?? []);
         return <>
-          <p className="phase4c-hint">Choose one of five five-cell beacons, rotate it if useful, then place its anchor on an uncovered square.</p>
+          <p className="phase4c-hint">Choose one of five five-cell beacons, rotate it if useful, then place its anchor on an uncovered square. The translucent ghost shows where the selected beacon would land; a hatched ghost means it does not fit there.</p>
           <div className="phase4c-scoreline"><strong>Selected shape: {BEACON_NAMES[model.selected]} · rotation {model.rotation * 90}°</strong><span>{model.inventory.length} beacons remain</span></div>
           <div className="phase4c-piece-row" role="group" aria-label="Beacon inventory">
             {model.inventory.map((piece: number) => actionButton(`Beacon ${piece + 1} · ${BEACON_NAMES[piece]} shape`, { type: 'select-piece', piece }, { pressed: model.selected === piece, disabled: disabled || model.complete }))}
@@ -285,8 +312,8 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
             <label>Anchor column<select aria-label="Beacon anchor column" value={beaconAnchor % 5 + 1} disabled={disabled} onChange={(event) => setBeaconAnchor(Math.floor(beaconAnchor / 5) * 5 + Number(event.target.value) - 1)}>{Array.from({ length: 5 }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label>
             <button className="button button--primary" type="button" disabled={disabled || model.inventory.length === 0} onClick={() => act({ type: 'place', cell: beaconAnchor })}>Place selected beacon at anchor</button>
           </div>
-          <div className="phase4c-grid phase4c-grid--5" role="grid" aria-label="Beacon Lattice five by five coverage board">
-            {board.map((owner, index) => <button className={`phase4c-cell phase4c-cell--beacon${owner >= 0 ? ` is-beacon-${owner}` : ''}`} key={index} type="button" aria-label={`Row ${Math.floor(index / 5) + 1}, column ${index % 5 + 1}, ${owner < 0 ? 'uncovered' : `covered by beacon ${owner + 1}`}`} disabled={disabled || owner >= 0 || model.inventory.length === 0} onClick={() => act({ type: 'place', cell: index })}>{owner >= 0 ? `B${owner + 1}` : '·'}</button>)}
+          <div className="phase4c-grid phase4c-grid--5" role="grid" aria-label="Beacon Lattice five by five coverage board" onMouseLeave={() => setBeaconHover(null)}>
+            {board.map((owner, index) => <button className={`phase4c-cell phase4c-cell--beacon${owner >= 0 ? ` is-beacon-${owner}` : ''}${ghostCells.has(index) && owner < 0 ? (ghost?.valid ? ' is-ghost' : ' is-ghost-invalid') : ''}${index === ghost?.cells[0] ? ' is-anchor' : ''}`} key={index} type="button" aria-label={`Row ${Math.floor(index / 5) + 1}, column ${index % 5 + 1}, ${owner < 0 ? 'uncovered' : `covered by beacon ${owner + 1}`}${ghostCells.has(index) && owner < 0 ? (ghost?.valid ? ', ghost preview fits here' : ', ghost preview does not fit here') : ''}`} disabled={disabled || owner >= 0 || model.inventory.length === 0} onClick={() => act({ type: 'place', cell: index })} onPointerEnter={() => setBeaconHover(index)} onFocus={() => setBeaconHover(index)} onBlur={() => setBeaconHover(null)}>{owner >= 0 ? `B${owner + 1}` : ghostCells.has(index) && !ghost?.valid ? '✕' : '·'}</button>)}
           </div>
         </>;
       }
@@ -315,7 +342,7 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
             {actionButton('Color cycle', { type: 'mode', mode: 'cycle' }, { pressed: model.mode === 'cycle', setup: true })}
             <label className="phase4c-check"><input type="checkbox" checked={model.rotating} disabled={locked} onChange={(event) => setModel((current) => ({ ...current, rotating: event.target.checked }))} /> Rotate palette</label>
           </div>
-          <div className="phase4c-scoreline"><strong>Target {model.turn + 1} of {model.target.length}</strong><span>Next color: <b>{COLOR_NAMES[currentTarget]}</b></span><span>Matches: {model.score}</span></div>
+          <div className="phase4c-scoreline"><strong>Target {model.turn + 1} of {model.target.length}</strong><span>Next color: <b>{COLOR_NAMES[currentTarget]}</b></span><span>Matches: {model.matches ?? model.score}</span><span>Points: {model.score}</span><span>Streak: {model.streak ?? 0} (×{colorFlipMultiplier(model.streak ?? 0)})</span><span aria-label={`${COLOR_FLIP_MAX_MISSES - (model.misses ?? 0)} misses left`}>Misses left: {'✕'.repeat(Math.max(0, COLOR_FLIP_MAX_MISSES - (model.misses ?? 0))) || '0'}</span></div>
           <div className="phase4c-palette" role="group" aria-label="Choose active color">
             {model.colors.map((color: string) => <button key={color} className="button button--secondary phase4c-color-button" type="button" aria-pressed={model.activeColor === color} title={`Select ${COLOR_NAMES[color]}`} disabled={disabled} style={{ backgroundColor: COLOR_HEX[color], color: textColorForFill(COLOR_HEX[color]!) }} onClick={() => act({ type: 'color', color })}>{COLOR_NAMES[color]}</button>)}
             {actionButton('Cycle color', { type: 'rotate' })}
@@ -638,18 +665,37 @@ export function Phase4CGame({ game }: { game: Phase4cGameId }) {
       case 'word-search': {
         const selected = model.selection as number[];
         const selectedPath = selected.length === 2 ? getStraightPath(selected[0]!, selected[1]!, 8) : selected;
+        const dragPath = wsDrag && wsDrag.current !== wsDrag.start ? getStraightPath(wsDrag.start, wsDrag.current, 8) : [];
         const foundPaths = (model.placements as number[][]).filter((_, index) => model.found.includes(model.words[index])).flat();
+        const beginDrag = (index: number) => {
+          if (disabled || model.complete) return;
+          suppressWsClickRef.current = true;
+          setWsDrag({ start: index, current: index });
+          act({ type: 'cell', index });
+        };
+        const dragTo = (index: number) => {
+          if (wsDrag) setWsDrag({ start: wsDrag.start, current: index });
+        };
+        const endDrag = (index: number) => {
+          if (!wsDrag) return;
+          const dragged = index !== wsDrag.start;
+          setWsDrag(null);
+          if (dragged && !disabled && !model.complete) act({ type: 'cell', index });
+        };
         return <>
-          <p className="phase4c-hint">Choose the first and last letter of a straight word. Lines may run horizontally, vertically, or diagonally in either direction.</p>
-          <div className="phase4c-scoreline"><span>Found: {model.found.length} / {model.words.length}</span><span>Tap two endpoints to select one word.</span></div>
+          <p className="phase4c-hint">Tap the first and last letter of a straight word, or press and drag from the first letter to the last. Lines may run horizontally, vertically, or diagonally in either direction.</p>
+          <div className="phase4c-scoreline"><span>Found: {model.found.length} / {model.words.length}</span><span>Grid seed: {wordSearchSeed}</span><span>Tap two endpoints, or drag, to select one word.</span></div>
+          <div className="phase4c-piece-row" role="group" aria-label="Word Search grid seed">
+            {simpleButton(`New seeded grid (${wordSearchSeed + 1})`, newWordSearchGrid, { disabled: disabled || model.complete })}
+          </div>
           <div className="phase4c-word-list" role="list" aria-label="Words to find">{model.words.map((word: string) => <span role="listitem" className={model.found.includes(word) ? 'is-found' : ''} key={word}>{model.found.includes(word) ? '✓ ' : ''}{word}</span>)}</div>
           <div className="phase4c-coordinate-controls" role="group" aria-label="Touch-friendly Word Search endpoint selection">
             <label>Row<select aria-label="Word Search row" value={Math.floor(wordSearchTarget / 8) + 1} disabled={disabled} onChange={(event) => setWordSearchTarget((Number(event.target.value) - 1) * 8 + wordSearchTarget % 8)}>{Array.from({ length: 8 }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label>
             <label>Column<select aria-label="Word Search column" value={wordSearchTarget % 8 + 1} disabled={disabled} onChange={(event) => setWordSearchTarget(Math.floor(wordSearchTarget / 8) * 8 + Number(event.target.value) - 1)}>{Array.from({ length: 8 }, (_, index) => <option key={index} value={index + 1}>{index + 1}</option>)}</select></label>
             <button className="button button--primary" type="button" disabled={disabled} onClick={() => act({ type: 'cell', index: wordSearchTarget })}>Select endpoint</button>
           </div>
-          <div className="phase4c-grid phase4c-grid--8 word-search-board" role="grid" aria-label="Word Search eight by eight letter board">
-            {model.grid.map((letter: string, index: number) => <button key={index} className={`phase4c-cell phase4c-word-cell${selectedPath.includes(index) ? ' is-selected' : ''}${foundPaths.includes(index) ? ' is-found' : ''}`} type="button" aria-label={`Row ${Math.floor(index / 8) + 1}, column ${index % 8 + 1}, letter ${letter}${selectedPath.includes(index) ? ', selected' : ''}`} disabled={disabled} onClick={() => act({ type: 'cell', index })}>{letter}</button>)}
+          <div className="phase4c-grid phase4c-grid--8 word-search-board" role="grid" aria-label="Word Search eight by eight letter board" onPointerLeave={() => setWsDrag(null)}>
+            {model.grid.map((letter: string, index: number) => <button key={index} className={`phase4c-cell phase4c-word-cell${selectedPath.includes(index) ? ' is-selected' : ''}${dragPath.includes(index) ? ' is-dragging' : ''}${foundPaths.includes(index) ? ' is-found' : ''}`} type="button" aria-label={`Row ${Math.floor(index / 8) + 1}, column ${index % 8 + 1}, letter ${letter}${selectedPath.includes(index) || dragPath.includes(index) ? ', selected' : ''}`} disabled={disabled} onPointerDown={() => beginDrag(index)} onPointerEnter={() => dragTo(index)} onPointerUp={() => endDrag(index)} onClick={() => { if (suppressWsClickRef.current) { suppressWsClickRef.current = false; return; } act({ type: 'cell', index }); }}>{letter}</button>)}
           </div>
         </>;
       }

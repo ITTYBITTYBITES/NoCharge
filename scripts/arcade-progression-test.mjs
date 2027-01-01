@@ -19,6 +19,46 @@ try {
       .map((g) => g.slug)
       .sort(),
   );
+  // PR 3 alias map: secondary slugs keep their legacy numeric IDs (never
+  // recycled), leave PROGRESS_GAMES, and resolve to a canonical primary.
+  const publishedSlugs = new Set(
+    catalog.getPublishedEntries().filter((g) => g.section === 'arcade').map((g) => g.slug),
+  );
+  assert.equal(r.ALL_PROGRESS_GAME_RECORDS.length, 32, 'the append-only registry retains all 32 legacy rows');
+  assert.deepEqual(
+    Object.entries(r.PROGRESS_GAME_ALIASES).sort(),
+    [['freecell', 'klondike'], ['memory-match', 'pattern-pairs'], ['mini-sudoku', 'sudoku-9x9']],
+    'PR 3 alias map is exactly the three consolidations',
+  );
+  for (const [aliasSlug, canonicalSlug] of Object.entries(r.PROGRESS_GAME_ALIASES)) {
+    assert.ok(!publishedSlugs.has(aliasSlug), `${aliasSlug} is no longer a published detail page`);
+    assert.ok(publishedSlugs.has(canonicalSlug), `${canonicalSlug} remains the published canonical page`);
+    assert.equal(r.progressGame(aliasSlug)?.slug, canonicalSlug, `${aliasSlug} resolves to ${canonicalSlug}`);
+    const aliasRecord = r.ALL_PROGRESS_GAME_RECORDS.find((g) => g.slug === aliasSlug);
+    const canonicalRecord = r.ALL_PROGRESS_GAME_RECORDS.find((g) => g.slug === canonicalSlug);
+    assert.equal(aliasRecord.id, r.ALL_PROGRESS_GAME_RECORDS.indexOf(aliasRecord), `${aliasSlug} keeps its legacy ID ${aliasRecord.id}`);
+    assert.ok(canonicalRecord.id !== aliasRecord.id, `${canonicalSlug} keeps its own legacy ID`);
+  }
+  // Migration folds alias tier/best/recent into the canonical record and is
+  // idempotent: evaluating twice changes nothing the second time.
+  const legacy = p.emptyProgress('2026-01-01');
+  const aliasEntry = r.ALL_PROGRESS_GAME_RECORDS.find((g) => g.slug === 'mini-sudoku');
+  const canonicalEntry = r.ALL_PROGRESS_GAME_RECORDS.find((g) => g.slug === 'sudoku-9x9');
+  legacy.tiers[aliasEntry.id] = 3;
+  legacy.bests[aliasEntry.id] = { score: 42 };
+  legacy.recent[aliasEntry.id] = 12345;
+  legacy.actors['aaaaaaaa-aaaaaaaa'] = {
+    [aliasEntry.id]: { starts: [[1, 4]], sessions: [[1, 4]], wins: [[1, 2]] },
+  };
+  const migrated = p.evaluateProgress(legacy);
+  assert.ok(migrated.tiers[canonicalEntry.id] >= 3, 'mini-sudoku tier folds into sudoku-9x9');
+  assert.equal(migrated.bests[canonicalEntry.id]?.score, 42, 'mini-sudoku best folds into sudoku-9x9');
+  assert.equal(migrated.recent[canonicalEntry.id], 12345, 'mini-sudoku recent stamp folds into sudoku-9x9');
+  assert.equal(p.stats(migrated).sessions, 4, 'historical alias sessions still count in totals');
+  const remigrated = p.evaluateProgress(migrated);
+  assert.deepEqual(remigrated.tiers, migrated.tiers, 'alias migration is idempotent (tiers)');
+  assert.deepEqual(remigrated.bests, migrated.bests, 'alias migration is idempotent (bests)');
+  assert.equal(p.xp(remigrated), p.xp(migrated), 'alias migration is idempotent (xp)');
   const a = p.emptyProgress('2020-01-01');
   a.actors['aaaaaaaa-aaaaaaaa'] = {
     0: { starts: [[1, 20]], sessions: [[1, 20]], wins: [[1, 2]] },
