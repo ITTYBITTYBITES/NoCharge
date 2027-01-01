@@ -2188,3 +2188,163 @@
 }
 /* The site's light amber token is too dark on the physical postcard reverse. */
 .brc-native-root .postcard-item .postcard-back .from { color: inherit; }
+
+/* ===================== ACT 2 & MENU SYSTEM ===================== */
+.brc-native-root.subtitles-off #narrative-banner { display: none !important; }
+
+.brc-native-root #btn-menu {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  font-size: 16px;
+  line-height: 1;
+}
+
+.brc-native-root .placeholder-plate {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(0, 210, 255, 0.14), transparent 58%),
+    radial-gradient(ellipse at 70% 72%, rgba(255, 183, 0, 0.10), transparent 52%),
+    linear-gradient(180deg, #0b111b 0%, #05080e 100%);
+}
+.brc-native-root .placeholder-tag {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px dashed rgba(0, 210, 255, 0.35);
+  background: rgba(6, 8, 12, 0.72);
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.brc-native-root #act2-finale-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100% - 32px));
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--glass-heavy);
+  text-align: center;
+  display: none;
+  z-index: var(--z-ui);
+}
+.brc-native-root #game-viewport[data-view="view-silas-cabin"].act2-complete #act2-finale-card {
+  display: block;
+}
+.brc-native-root #btn-act3-soon {
+  margin-top: 14px;
+  min-height: var(--touch);
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: 0.75;
+}
+
+.brc-native-root .brc-menu-panel {
+  width: min(440px, 100%);
+  padding: 20px;
+}
+.brc-native-root .brc-menu-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.brc-native-root .brc-menu-btn {
+  min-height: var(--touch);
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  font-weight: 600;
+  text-align: center;
+}
+.brc-native-root .brc-menu-btn.danger {
+  border-color: rgba(255, 122, 134, 0.45);
+  color: var(--danger);
+}
+.brc-native-root .brc-settings-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.brc-native-root .brc-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brc-native-root .brc-setting-col {
+  flex-direction: column;
+  align-items: stretch;
+}
+.brc-native-root .brc-callsign-edit {
+  display: flex;
+  gap: 8px;
+}
+.brc-native-root .brc-callsign-edit input {
+  flex: 1;
+  min-height: var(--touch);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+}
+.brc-native-root .brc-chapter-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.brc-native-root .brc-chapter-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: var(--touch);
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  text-align: left;
+}
+.brc-native-root .brc-chapter-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.brc-native-root .brc-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+.brc-native-root .brc-gallery-card {
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  font-size: 12px;
+}
+.brc-native-root .brc-gallery-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #06080c;
+}
+

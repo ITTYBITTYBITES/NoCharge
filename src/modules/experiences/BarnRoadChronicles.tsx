@@ -49,7 +49,13 @@ export default function BarnRoadChronicles() {
     const rootEl = gameRootRef.current;
     if (!rootEl) return;
 
-    const controller = initBarnRoadGame(rootEl, () => recordRecentPlay('experience-barn-road-chronicles'));
+    const controller = initBarnRoadGame(
+      rootEl,
+      () => recordRecentPlay('experience-barn-road-chronicles'),
+      () => {
+        void runtime.onRoundEnd?.({ round: 1, outcome: 'win' });
+      },
+    );
     controllerRef.current = controller;
     controller.setRuntimePaused(runtimePaused.current);
     setGameReady(true);

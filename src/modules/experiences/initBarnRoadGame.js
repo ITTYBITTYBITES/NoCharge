@@ -1,5 +1,18 @@
 import { createItemFlip } from './itemFlip';
-export function initBarnRoadGame(rootEl, onPlay = () => {}) {
+import {
+  ACT1_VIEWS,
+  ACT1_VIEW_META,
+  ACT1_ITEM_ICONS,
+  ACT1_BARN_LOOT,
+  ACT1_MAILBOX_LOOT,
+  ACT1_LOCK_CODE,
+  ACT1_CHAPTERS,
+  getAct1Clue,
+} from './brc/act1Data';
+import { createDefaultAct2State } from './brc/act2Data';
+import { registerAct2 } from './brc/act2Handlers';
+
+export function initBarnRoadGame(rootEl, onPlay = () => {}, onChapterEnd = () => {}) {
     /* Keep every game timer frozen across an optional rewarded break without mutating global window timers. */
     var runtimePaused = false;
     var runtimeTimerRecords = new Map();
@@ -83,64 +96,16 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
 
       var STORAGE_KEY = 'brc_act1_state';
 
-      var VIEWS = [
-        'view-exterior',
-        'view-outer-barn',
-        'view-chamber',
-        'view-restoration',
-        'view-finale'
-      ];
-
-      var VIEW_META = {
-        'view-exterior':    { name: 'Pine Valley · Barn Gate' },
-        'view-outer-barn':  { name: 'Pine Valley · Outer Barn' },
-        'view-chamber':     { name: 'Pine Valley · Zen Chamber' },
-        'view-restoration': { name: 'Pine Valley · Restoration Bay' },
-        'view-finale':      { name: 'Pine Valley · The Open Road' }
-      };
-
-      var ITEM_ICONS = {
-        letter: '<path d="M4 6h16v12H4z"/><path d="M4 6l8 7 8-7"/>',
-        fuse:   '<rect x="9" y="3" width="6" height="18" rx="1"/><path d="M11 8h2M11 12h2"/>',
-        knob:   '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 5v3"/>',
-        wrench: '<path d="M14 7a4 4 0 1 0-4 4l8 8 3-3-8-8"/>',
-        key:    '<circle cx="8" cy="15" r="4"/><path d="M11 13l9-9M17 5l2 2"/>',
-        'magnifying-glass': '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/><circle cx="10" cy="10" r="2.5"/>',
-        'postcard-1958': '<rect x="3" y="5" width="18" height="14" rx="1.5"/><rect x="5" y="7" width="8" height="6"/><path d="M15 9h4M15 12h4M5 16h14"/>',
-        'crank-handle': '<path d="M7 5v10a3 3 0 0 0 6 0V9h7"/><circle cx="20" cy="9" r="2"/>',
-        'glass-fuse': '<rect x="9" y="3" width="6" height="18" rx="1.5"/><path d="M9 7h6M9 17h6"/><path d="M11 9v6"/>',
-        'radio-knob': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v4"/>'
-      };
-
-      var BARN_LOOT = {
-        'tool-chest': {
-          title: 'Tool Chest',
-          kicker: 'Rusty drawers · oil-stained felt',
-          empty: 'The chest is empty. A ghost of grease, nothing more.',
-          sub: 'Cast iron',
-          item: { id: 'crank-handle', name: 'Crank Handle', icon: 'crank-handle', full: 'Cast-Iron Crank Handle' }
-        },
-        'high-shelf': {
-          title: 'Coffee Tin',
-          kicker: 'High shelf · dented red tin',
-          empty: 'The tin is empty. Coffee grounds and a dry rattle.',
-          sub: '30 amp',
-          item: { id: 'glass-fuse', name: '30A Fuse', icon: 'glass-fuse', full: '30A Glass Fuse' }
-        },
-        'glovebox': {
-          title: 'Glovebox',
-          kicker: 'Tractor cab · cracked bakelite',
-          empty: 'The glovebox is empty.',
-          sub: 'Bakelite',
-          item: { id: 'radio-knob', name: 'Radio Knob', icon: 'radio-knob', full: 'Bakelite Radio Knob' }
-        }
-      };
-
-      var MAILBOX_LOOT = [
-        { id: 'magnifying-glass', name: 'Mag Glass', icon: 'magnifying-glass' },
-        { id: 'postcard-1958', name: '1958 Postcard', icon: 'postcard-1958' }
-      ];
-      var LOCK_CODE = [1, 9, 5, 8];
+      var VIEWS = ACT1_VIEWS.slice();
+      var VIEW_META = Object.assign({}, ACT1_VIEW_META);
+      var ITEM_ICONS = Object.assign({}, ACT1_ITEM_ICONS);
+      var BARN_LOOT = Object.assign({}, ACT1_BARN_LOOT);
+      var MAILBOX_LOOT = ACT1_MAILBOX_LOOT;
+      var LOCK_CODE = ACT1_LOCK_CODE;
+      var CHAPTERS = Object.assign({}, ACT1_CHAPTERS);
+      var hotspotHandlers = {};
+      var clueProviders = {};
+      var ambienceHooks = {};
       var MAG_ZOOM = 2.6;
       var MAG_TOUCH_OFFSET_Y = 60;
 
@@ -172,6 +137,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
 
       function createDefaultState() {
         return {
+          version: 2,
           currentView: 'view-exterior',
           inventory: [],
           unlockedStates: {
@@ -185,12 +151,16 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
           },
           restorationProgress: 0,
           playerName: '',
-          arrivalSeen: false
+          arrivalSeen: false,
+          act2: createDefaultAct2State(),
+          settings: {
+            volume: 0.42,
+            subtitles: true
+          }
         };
       }
 
       var GameState = createDefaultState();
-      var audioCtx = null; /* delegated to SoundEngine */
 
       function hasItem(id) {
         return GameState.inventory.some(function (it) { return it.id === id; });
@@ -230,13 +200,6 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         document.querySelectorAll('.gesture-hint').forEach(function (el) {
           el.classList.remove('dismissed');
         });
-      }
-
-      function bindGestureSurface(el) {
-        if (!el) return;
-        function block(ev) { if (ev.cancelable) ev.preventDefault(); }
-        el.addEventListener('touchstart', block, { passive: false });
-        el.addEventListener('touchmove', block, { passive: false });
       }
 
       function closePuzzleOverlays() {
@@ -279,12 +242,15 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         }).filter(function (it) { return !!it.id; });
       }
 
+      var hasSavedSession = false;
+
       function loadState() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return;
           var parsed = JSON.parse(raw);
           if (!parsed || typeof parsed !== 'object') return;
+          hasSavedSession = true;
           if (VIEWS.indexOf(parsed.currentView) !== -1) GameState.currentView = parsed.currentView;
           GameState.inventory = normalizeInventory(parsed.inventory);
           if (parsed.unlockedStates && typeof parsed.unlockedStates === 'object') {
@@ -301,6 +267,25 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
             GameState.playerName = parsed.playerName;
           }
           if (parsed.arrivalSeen === true) GameState.arrivalSeen = true;
+          if (parsed.act2 && typeof parsed.act2 === 'object') {
+            if (typeof parsed.act2.unlocked === 'boolean') GameState.act2.unlocked = parsed.act2.unlocked;
+            if (typeof parsed.act2.completed === 'boolean') GameState.act2.completed = parsed.act2.completed;
+            if (parsed.act2.unlockedStates && typeof parsed.act2.unlockedStates === 'object') {
+              Object.keys(GameState.act2.unlockedStates).forEach(function (k) {
+                if (typeof parsed.act2.unlockedStates[k] === 'boolean') {
+                  GameState.act2.unlockedStates[k] = parsed.act2.unlockedStates[k];
+                }
+              });
+            }
+          }
+          if (parsed.settings && typeof parsed.settings === 'object') {
+            if (typeof parsed.settings.volume === 'number') {
+              GameState.settings.volume = Math.max(0, Math.min(1, parsed.settings.volume));
+            }
+            if (typeof parsed.settings.subtitles === 'boolean') {
+              GameState.settings.subtitles = parsed.settings.subtitles;
+            }
+          }
           if (GameState.unlockedStates.fuseInstalled) removeItem('glass-fuse');
           if (GameState.unlockedStates.radioKnobInstalled) removeItem('radio-knob');
         } catch (err) { console.warn('[BRC] load failed', err); }
@@ -308,14 +293,18 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
 
       function resetState() {
         var fresh = createDefaultState();
+        hasSavedSession = false;
+        GameState.version = 2;
         GameState.currentView = fresh.currentView;
         GameState.inventory = fresh.inventory;
         GameState.unlockedStates = fresh.unlockedStates;
         GameState.restorationProgress = fresh.restorationProgress;
         GameState.playerName = '';
         GameState.arrivalSeen = false;
+        GameState.act2 = fresh.act2;
         spokeRestore50 = false;
         clearArrivalTimers();
+        if (chapterTimer) { clearTimeout(chapterTimer); chapterTimer = null; }
         if (narrativeTimer) { clearTimeout(narrativeTimer); narrativeTimer = null; }
         cancelAnimationFrame(arrivalRaf);
         arrivalRaf = 0;
@@ -377,8 +366,6 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
          same rectangle, so a projected hotspot lands under the art it names.
          `contain` is kept as a safety net for the one frame before the plate has
          intrinsic dimensions or when a host constrains the root's height. */
-      var PLATE_RATIO = 1376 / 768;
-
       function activeFit(view) {
         var img = view.querySelector('.background-layer img');
         var layer = view.querySelector('.hotspot-layer') || view;
@@ -408,7 +395,12 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         var fit = activeFit(view);
         publishFit(fit, view);
 
-        var touch = 44; // --touch
+        var root = view.closest('.brc-native-root');
+        var touch = 44;
+        if (root) {
+          var cssTouch = parseFloat(getComputedStyle(root).getPropertyValue('--touch'));
+          if (!isNaN(cssTouch) && cssTouch > 0) touch = cssTouch;
+        }
         var half = touch / 2;
         view.querySelectorAll('.hotspot').forEach(function (hs) {
           var x = parseFloat(hs.getAttribute('data-x'));
@@ -530,6 +522,8 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
 
         lab('desk', 'Read Letter');
         lab('platform', u.tarpRemoved ? 'Restoration Bay' : 'Inspect Tarp');
+        var vp = document.getElementById('game-viewport');
+        if (vp) vp.classList.toggle('act2-complete', Boolean(GameState.act2 && GameState.act2.completed));
         if (typeof syncBreakerUI === 'function') syncBreakerUI();
       }
 
@@ -812,7 +806,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
             try {
               this.ctx = new (window.AudioContext || window.webkitAudioContext)();
               this.master = this.ctx.createGain();
-              this.master.gain.value = this.muted ? 0 : 0.42;
+              this.master.gain.value = this.muted ? 0 : (GameState.settings.volume ?? 0.42);
               this.master.connect(this.ctx.destination);
             } catch (e) { this.ctx = null; return null; }
           }
@@ -820,8 +814,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
             var p = this.ctx.resume();
             if (p && p.catch) p.catch(function () {});
           }
-          audioCtx = this.ctx;
-          if (!this.muted && this.master) this.master.gain.setTargetAtTime(0.42, this.ctx.currentTime, 0.02);
+          if (!this.muted && this.master) this.master.gain.setTargetAtTime(GameState.settings.volume ?? 0.42, this.ctx.currentTime, 0.02);
           return this.ctx;
         },
         unlockContext: function () {
@@ -1090,7 +1083,9 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
           var ctx = this.resume(); if (!ctx) return;
           var amb = { srcs: [], timers: [], master: this._ambMaster(ctx) };
           this._amb = amb;
-          if (viewId === 'view-exterior' || viewId === 'view-finale') {
+          if (ambienceHooks[viewId]) {
+            ambienceHooks[viewId](ctx, amb, this);
+          } else if (viewId === 'view-exterior' || viewId === 'view-finale') {
             this._softRain(ctx, amb);
           } else if (GameState.unlockedStates && GameState.unlockedStates.powerRestored &&
                      (viewId === 'view-outer-barn' || viewId === 'view-restoration' || viewId === 'view-chamber')) {
@@ -1117,7 +1112,6 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
             var suspended = context.suspend();
             if (suspended && suspended.catch) suspended.catch(function () {});
           }
-          if (typeof Narration !== 'undefined') Narration.silence();
         },
         resumeAfterRuntime: function () {
           if (this.muted) return;
@@ -1152,11 +1146,10 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
           try { localStorage.setItem('brc_act1_mute', this.muted ? '1' : '0'); } catch (e) {}
           var ctx = this.resume();
           if (this.master && ctx) {
-            this.master.gain.setTargetAtTime(this.muted ? 0 : 0.42, ctx.currentTime, 0.04);
+            this.master.gain.setTargetAtTime(this.muted ? 0 : (GameState.settings.volume ?? 0.42), ctx.currentTime, 0.04);
           }
           if (this.muted) {
             this.stopLoops();
-            Narration.silence();
           } else {
             this.setAmbience(GameState.currentView);
             if (GameState.unlockedStates.powerRestored) this.powerHum();
@@ -1173,69 +1166,6 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         loadMute: function () {
           try { this.muted = localStorage.getItem('brc_act1_mute') === '1'; } catch (e) {}
           this.syncBtn();
-        }
-      };
-
-      var Narration = {
-        cache: {},
-        current: null,
-        primed: false,
-        files: {
-          gate: '/experiences/barn-road-chronicles/game/assets/audio/narration/gate-monologue.mp3',
-          mailbox: '/experiences/barn-road-chronicles/game/assets/audio/narration/mailbox-inspect.mp3',
-          padlock: '/experiences/barn-road-chronicles/game/assets/audio/narration/padlock-unlock.mp3',
-          barn: '/experiences/barn-road-chronicles/game/assets/audio/narration/barn-enter.mp3',
-          breaker: '/experiences/barn-road-chronicles/game/assets/audio/narration/breaker-restore.mp3',
-          tarp: '/experiences/barn-road-chronicles/game/assets/audio/narration/tarp-reveal.mp3',
-          restore50: '/experiences/barn-road-chronicles/game/assets/audio/narration/restore-50.mp3',
-          finale: '/experiences/barn-road-chronicles/game/assets/audio/narration/act1-finale.mp3'
-        },
-        prime: function () { this.primed = true; },
-        silence: function () {
-          this.gen = (this.gen || 0) + 1;
-          if (this.el) {
-            try { this.el.pause(); this.el.removeAttribute('src'); this.el.load(); } catch (e) {}
-          }
-          this.current = null;
-        },
-        tts: function () {
-          // Narration is local-file-only. If a supplied file is unavailable, the
-          // game's visible narrative text remains available without remote speech.
-        },
-        playFile: function (url, fallbackText) {
-          var self = this;
-          this.gen = (this.gen || 0) + 1;
-          var gen = this.gen;
-          if (!this.el) this.el = new Audio();
-          var audio = this.el;
-          try { audio.pause(); } catch (e) {}
-          function fail() {
-            if (gen !== self.gen) return;
-            self.cache[url] = false;
-            self.current = null;
-            self.tts(fallbackText);
-          }
-          function ready() {
-            if (gen !== self.gen) return;
-            self.cache[url] = true;
-            if (SoundEngine.muted) return;
-            self.current = audio;
-            audio.volume = 1;
-            var playP = audio.play();
-            if (playP && playP.catch) playP.catch(fail);
-          }
-          audio.addEventListener('error', fail, { once: true });
-          audio.addEventListener('canplaythrough', ready, { once: true });
-          audio.src = url;
-          audio.load();
-        },
-        speak: function (key, text) {
-          this.silence();
-          if (SoundEngine.muted) return;
-          var url = key && this.files[key];
-          if (!url) { this.tts(text); return; }
-          if (this.cache[url] === false) { this.tts(text); return; }
-          this.playFile(url, text);
         }
       };
 
@@ -1275,7 +1205,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         },
         resize: function () {
           if (!this.canvas) return;
-          var dpr = Math.min(window.devicePixelRatio || 1, 3);
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
           this.w = this.canvas.clientWidth || window.innerWidth;
           this.h = this.canvas.clientHeight || window.innerHeight;
           this.canvas.width = this.w * dpr;
@@ -1362,9 +1292,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
           }
         },
         restoreEmbers: function () {
-          var pct = (window.GameState && GameState.restorationProgress) || 0;
-          if (typeof GameState === 'undefined') return;
-          pct = GameState.restorationProgress || 0;
+          var pct = GameState.restorationProgress || 0;
           if (GameState.currentView !== 'view-restoration' || pct < 12) return;
           if (Math.random() > pct / 140) return;
           var bay = document.getElementById('restoration-bay');
@@ -1430,7 +1358,6 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
       };
 
 
-      function ensureAudio() { return SoundEngine.resume(); }
       function playTick(harsh) { SoundEngine.lockClick(harsh); }
       function playUnlockSound() { SoundEngine.unlock(); }
 
@@ -1451,27 +1378,9 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
       }
 
       function revealRewardClue() {
-        var states = GameState.unlockedStates;
-        var clue = 'Look closely at the active scene and inspect each glowing point.';
-        if (GameState.currentView === 'view-exterior') {
-          clue = states.padlockUnlocked
-            ? 'The gate is open. Search the barn for the parts needed to restore power.'
-            : 'The mailbox holds a postcard. Its year is the four-number combination for the gate lock.';
-        } else if (GameState.currentView === 'view-outer-barn') {
-          clue = states.powerRestored
-            ? 'A loose floor panel in the Zen Chamber hides the next part of Silas’s trail.'
-            : 'Look in the tool chest, high shelf, and tractor cab. The breaker needs a crank, a fuse, and a radio knob.';
-        } else if (GameState.currentView === 'view-chamber') {
-          clue = !states.powerRestored
-            ? 'Restore the barn circuit first: find the fuse and radio knob, then tune the breaker.'
-            : !states.tarpRemoved
-              ? 'Swipe down each of the four glowing ropes to release the tarp.'
-              : 'The exposed flywheel needs the crank handle. Turn it clockwise to open the bay.';
-        } else if (GameState.currentView === 'view-restoration') {
-          clue = 'Choose the scrub tool to clear grime, then switch to spray to finish restoring the Atom.';
-        } else if (GameState.currentView === 'view-finale') {
-          clue = 'The Apex Atom is ready. Follow the open road to close Act I.';
-        }
+        var clue = clueProviders[GameState.currentView]
+          ? clueProviders[GameState.currentView](GameState.currentView)
+          : getAct1Clue(GameState.currentView, GameState.unlockedStates);
         showToast('FIELD CLUE · ' + clue);
       }
       function pickupToast(name) {
@@ -1814,7 +1723,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         if (!imgDirty) {
           imgDirty = new Image();
           imgDirty.onload = function () { paintDirtLayer(imgDirty); };
-          imgDirty.src = '/experiences/barn-road-chronicles/game/assets/vehicles/apex-atom-dirty.png';
+          imgDirty.src = '/experiences/barn-road-chronicles/game/assets/vehicles/apex-atom-dirty.webp';
           ensureRestoreCanvas._dirty = imgDirty;
         }
         if (c.clean.complete) sizeRestoreCanvas(imgDirty);
@@ -2021,17 +1930,28 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         root.setAttribute('aria-hidden', open ? 'false' : 'true');
       }
 
+      function on(el, type, fn, opts) {
+        if (!el) return;
+        var o = typeof opts === 'object' && opts ? Object.assign({}, opts, { signal: lifecycleSignal }) : { capture: Boolean(opts), signal: lifecycleSignal };
+        el.addEventListener(type, fn, o);
+      }
+
       function bind() {
-        function armUnlock(e) {
+        function armUnlock() {
           SoundEngine.unlockContext();
-          Narration.prime();
-          if (window.FX) FX.kick();
+          FX.kick();
         }
-        rootEl.addEventListener('pointerdown', armUnlock, { capture: true, signal: lifecycleSignal });
-        rootEl.addEventListener('touchstart', armUnlock, { capture: true, passive: true, signal: lifecycleSignal });
-        document.getElementById('game-viewport').addEventListener('pointerdown', armUnlock);
-        document.getElementById('btn-mute').addEventListener('click', function () {
+        on(rootEl, 'pointerdown', armUnlock, { capture: true });
+        on(rootEl, 'touchstart', armUnlock, { capture: true, passive: true });
+        on(document.getElementById('game-viewport'), 'pointerdown', armUnlock);
+        on(document.getElementById('btn-mute'), 'click', function () {
           SoundEngine.toggleMute();
+          syncSettingsUI();
+        });
+        on(window, 'blur', function () {
+          restorePainting = false;
+          restoreSrc = null;
+          if (sonicTimer) { clearInterval(sonicTimer); sonicTimer = null; }
         });
 
         document.getElementById('dev-toggle').addEventListener('click', function () {
@@ -2325,6 +2245,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
           });
           if (!hs) return;
           var id = hs.getAttribute('data-hotspot');
+          if (hotspotHandlers[id]) { hotspotHandlers[id](); return; }
           if (id === 'mailbox') { openMailbox(); return; }
           if (id === 'padlock') { openPadlock(); return; }
           if (id === 'tool-chest' || id === 'high-shelf' || id === 'glovebox') { openLoot(id); return; }
@@ -2454,20 +2375,24 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         }, { passive: false, signal: lifecycleSignal });
 
         bindPlayerNameModal();
-        document.getElementById('btn-step-out').addEventListener('click', function () {
+        on(document.getElementById('btn-step-out'), 'click', function () {
           SoundEngine.unlockContext();
-          Narration.prime();
           endArrival();
         });
-        document.getElementById('arrival-overlay').addEventListener('pointerdown', function () {
+        on(document.getElementById('arrival-overlay'), 'pointerdown', function () {
           SoundEngine.unlockContext();
-          Narration.prime();
           SoundEngine.arrival();
         });
-        document.getElementById('arrival-overlay').addEventListener('touchstart', function () {
+        on(document.getElementById('arrival-overlay'), 'touchstart', function () {
           SoundEngine.unlockContext();
-          Narration.prime();
         }, { passive: true });
+        on(document.getElementById('btn-pine-valley'), 'click', function () {
+          onPlay();
+          GameState.act2.unlocked = true;
+          saveState();
+          switchView('view-main-street');
+        });
+        bindMenus();
       }
 
       var NAME_BLOCK = [
@@ -2561,7 +2486,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         return GameState.playerName || 'Mechanic';
       }
 
-      function speakLine(body, key) {
+      function speakLine(body) {
         var el = document.getElementById('narrative-banner');
         if (!el) return;
         var nameEl = el.querySelector('.nar-name');
@@ -2571,7 +2496,6 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         el.classList.remove('show');
         void el.offsetWidth;
         el.classList.add('show');
-        Narration.speak(key, liveName() + '. ' + body);
       }
 
       function speakView(viewId) {
@@ -2604,6 +2528,7 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         if (narrativeTimer) { clearTimeout(narrativeTimer); narrativeTimer = null; }
         if (title) {
           showChapter(title);
+          onChapterEnd(title);
           narrativeTimer = setTimeout(function () { speakView(next); }, 2000);
         } else {
           speakView(next);
@@ -2670,7 +2595,6 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         if (btn) btn.classList.remove('ready');
         runHeadlights();
         SoundEngine.unlockContext();
-        Narration.prime();
         SoundEngine.arrival();
         clearArrivalTimers();
         var lines = ov.querySelectorAll('.arrival-line');
@@ -2697,12 +2621,215 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
         }
         SoundEngine.setAmbience(GameState.currentView || 'view-exterior');
         speakView(GameState.currentView || 'view-exterior');
-        if (typeof FX !== 'undefined' && FX.kick) FX.kick();
+        onChapterEnd('arrival');
+        FX.kick();
+      }
+
+      function syncSettingsUI() {
+        var audioBtn = document.getElementById('btn-settings-audio');
+        if (audioBtn) audioBtn.textContent = SoundEngine.muted ? 'Off' : 'On';
+        var vol = document.getElementById('settings-volume');
+        if (vol) vol.value = String(Math.round((GameState.settings.volume ?? 0.42) * 100));
+        var subBtn = document.getElementById('btn-settings-subtitles');
+        if (subBtn) subBtn.textContent = GameState.settings.subtitles ? 'On' : 'Off';
+        rootEl.classList.toggle('subtitles-off', !GameState.settings.subtitles);
+        var cs = document.getElementById('settings-callsign');
+        if (cs) cs.value = GameState.playerName || 'Mechanic';
+      }
+
+      function renderChapterSelect() {
+        var host = document.getElementById('chapter-list');
+        if (!host) return;
+        var u = GameState.unlockedStates;
+        var a2 = GameState.act2.unlockedStates;
+        var chapters = [
+          { view: 'view-exterior', label: 'Act I · Barn Gate', unlocked: true },
+          { view: 'view-outer-barn', label: 'Act I · Chapter I: Outer Barn', unlocked: u.padlockUnlocked },
+          { view: 'view-chamber', label: 'Act I · Chapter II: Zen Chamber', unlocked: u.floorOpened },
+          { view: 'view-restoration', label: 'Act I · Chapter III: Restoration Bay', unlocked: u.tarpRemoved },
+          { view: 'view-main-street', label: 'Act II · Chapter I: Pine Valley', unlocked: GameState.act2.unlocked },
+          { view: 'view-archive', label: 'Act II · Chapter II: Town Archive', unlocked: GameState.act2.unlocked && (a2.ledgerFound || a2.archiveUnlocked) },
+          { view: 'view-silas-cabin', label: "Act II · Chapter III: Silas's Cabin", unlocked: a2.cabinUnlocked },
+        ];
+        host.innerHTML = '';
+        chapters.forEach(function (ch) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'brc-chapter-item';
+          btn.disabled = !ch.unlocked;
+          btn.innerHTML = '<span>' + ch.label + '</span><span>' + (ch.unlocked ? 'Play' : 'Locked') + '</span>';
+          if (ch.unlocked) {
+            btn.addEventListener('click', function () {
+              setScrim('chapter-modal', false);
+              setScrim('title-menu-modal', false);
+              setScrim('pause-menu-modal', false);
+              switchView(ch.view);
+            }, { signal: lifecycleSignal });
+          }
+          host.appendChild(btn);
+        });
+      }
+
+      function renderGallery() {
+        var host = document.getElementById('gallery-grid');
+        if (!host) return;
+        var cards = [
+          { title: 'Apex Atom (Dirty)', src: '/experiences/barn-road-chronicles/game/assets/vehicles/apex-atom-dirty.webp', unlocked: GameState.unlockedStates.tarpRemoved },
+          { title: 'Apex Atom (Restored)', src: '/experiences/barn-road-chronicles/game/assets/vehicles/apex-atom-clean.webp', unlocked: GameState.unlockedStates.carRestored },
+          { title: 'Apex Atom (Painted)', src: '/experiences/barn-road-chronicles/game/assets/vehicles/apex-atom-paint.webp', unlocked: GameState.unlockedStates.carRestored },
+          { title: '1958 Postcard', src: '/experiences/barn-road-chronicles/game/assets/ui/postcard-1958.jpg', unlocked: hasItem('postcard-1958') },
+        ];
+        host.innerHTML = '';
+        cards.forEach(function (c) {
+          var el = document.createElement('div');
+          el.className = 'brc-gallery-card';
+          if (c.unlocked) {
+            el.innerHTML = '<img src="' + c.src + '" alt="' + c.title + '" loading="lazy" /><span>' + c.title + '</span>';
+          } else {
+            el.innerHTML = '<span>Locked · ' + c.title + '</span>';
+          }
+          host.appendChild(el);
+        });
+      }
+
+      function openTitleMenu() {
+        var cont = document.getElementById('btn-title-continue');
+        if (cont) cont.style.display = hasSavedSession ? 'block' : 'none';
+        setScrim('title-menu-modal', true);
+      }
+
+      function bindMenus() {
+        on(document.getElementById('btn-menu'), 'click', function () {
+          setScrim('pause-menu-modal', true);
+        });
+        on(document.getElementById('pause-close'), 'click', function () { setScrim('pause-menu-modal', false); });
+        on(document.getElementById('btn-pause-resume'), 'click', function () { setScrim('pause-menu-modal', false); });
+        on(document.getElementById('btn-pause-chapters'), 'click', function () {
+          setScrim('pause-menu-modal', false);
+          renderChapterSelect();
+          setScrim('chapter-modal', true);
+        });
+        on(document.getElementById('btn-pause-gallery'), 'click', function () {
+          setScrim('pause-menu-modal', false);
+          renderGallery();
+          setScrim('gallery-modal', true);
+        });
+        on(document.getElementById('btn-pause-settings'), 'click', function () {
+          setScrim('pause-menu-modal', false);
+          syncSettingsUI();
+          setScrim('settings-modal', true);
+        });
+        on(document.getElementById('btn-pause-quit'), 'click', function () {
+          saveState();
+          setScrim('pause-menu-modal', false);
+          openTitleMenu();
+        });
+        on(document.getElementById('btn-pause-reset'), 'click', function () {
+          setScrim('pause-menu-modal', false);
+          setModal(true);
+        });
+
+        on(document.getElementById('btn-title-continue'), 'click', function () {
+          setScrim('title-menu-modal', false);
+        });
+        on(document.getElementById('btn-title-new'), 'click', function () {
+          setScrim('title-menu-modal', false);
+          resetState();
+          openPlayerNameModal();
+        });
+        on(document.getElementById('btn-title-chapters'), 'click', function () {
+          renderChapterSelect();
+          setScrim('chapter-modal', true);
+        });
+        on(document.getElementById('btn-title-gallery'), 'click', function () {
+          renderGallery();
+          setScrim('gallery-modal', true);
+        });
+        on(document.getElementById('btn-title-settings'), 'click', function () {
+          syncSettingsUI();
+          setScrim('settings-modal', true);
+        });
+        on(document.getElementById('btn-title-credits'), 'click', function () {
+          setScrim('credits-modal', true);
+        });
+
+        on(document.getElementById('settings-close'), 'click', function () { setScrim('settings-modal', false); });
+        on(document.getElementById('chapter-close'), 'click', function () { setScrim('chapter-modal', false); });
+        on(document.getElementById('gallery-close'), 'click', function () { setScrim('gallery-modal', false); });
+        on(document.getElementById('credits-close'), 'click', function () { setScrim('credits-modal', false); });
+
+        on(document.getElementById('btn-settings-audio'), 'click', function () {
+          SoundEngine.toggleMute();
+          syncSettingsUI();
+        });
+        on(document.getElementById('settings-volume'), 'input', function (e) {
+          var v = Math.max(0, Math.min(1, Number(e.target.value) / 100));
+          GameState.settings.volume = v;
+          saveState();
+          if (SoundEngine.master && SoundEngine.ctx && !SoundEngine.muted) {
+            SoundEngine.master.gain.setTargetAtTime(v, SoundEngine.ctx.currentTime, 0.02);
+          }
+        });
+        on(document.getElementById('btn-settings-subtitles'), 'click', function () {
+          GameState.settings.subtitles = !GameState.settings.subtitles;
+          saveState();
+          syncSettingsUI();
+        });
+        on(document.getElementById('btn-settings-save-name'), 'click', function () {
+          var cs = document.getElementById('settings-callsign');
+          var res = sanitizePlayerName(cs ? cs.value : '');
+          GameState.playerName = res.name;
+          saveState();
+          syncSettingsUI();
+          showToast('Call sign updated');
+        });
+        on(document.getElementById('btn-settings-reset'), 'click', function () {
+          setScrim('settings-modal', false);
+          setModal(true);
+        });
       }
 
       function init() {
+        registerAct2({
+          registerView: function (id, meta, ch) {
+            if (VIEWS.indexOf(id) === -1) VIEWS.push(id);
+            VIEW_META[id] = meta;
+            if (ch) Object.assign(CHAPTERS, ch);
+          },
+          registerHotspotHandler: function (id, fn) { hotspotHandlers[id] = fn; },
+          registerItemIcons: function (icons) { Object.assign(ITEM_ICONS, icons); },
+          registerLootSpecs: function (specs) { Object.assign(BARN_LOOT, specs); },
+          registerClueProvider: function (viewIds, fn) {
+            viewIds.forEach(function (v) { clueProviders[v] = fn; });
+          },
+          setAmbienceHook: function (viewId, fn) { ambienceHooks[viewId] = fn; },
+          getState: function () { return GameState; },
+          hasItem: hasItem,
+          addItem: addItem,
+          removeItem: removeItem,
+          saveState: saveState,
+          renderInventory: renderInventory,
+          syncWorld: syncWorld,
+          switchView: switchView,
+          openLoot: openLoot,
+          showNotice: showNotice,
+          showToast: showToast,
+          pickupToast: pickupToast,
+          speakLine: speakLine,
+          playUnlockSound: playUnlockSound,
+          playTick: playTick,
+          soundRain: function () {
+            var ctx = SoundEngine.resume();
+            if (ctx && SoundEngine._amb) SoundEngine._softRain(ctx, SoundEngine._amb);
+          },
+          soundHum: function (lvl) {
+            var ctx = SoundEngine.resume();
+            if (ctx && SoundEngine._amb) SoundEngine._softHum(ctx, SoundEngine._amb, lvl || 0.02);
+          },
+        });
         loadState();
         SoundEngine.loadMute();
+        syncSettingsUI();
         bind();
         FX.init();
         renderAll();
@@ -2756,14 +2883,13 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
           }
         },
         destroy: function () {
-          // A destroyed controller is not "paused" — it is gone. Painting the
-          // veil here is what left the z-index 99999 ::after swallowing every
-          // pointer event after the StrictMode dispose race in dev.
-          brcController.setRuntimePaused(false);
+          runtimePaused = false;
           rootEl.removeAttribute('data-runtime-paused');
           rootEl.classList.remove('runtime-paused');
           lifecycleAbort.abort();
-          Narration.silence();
+          if (FX.raf) { cancelAnimationFrame(FX.raf); FX.raf = 0; }
+          FX.paused = true;
+          if (arrivalRaf) { cancelAnimationFrame(arrivalRaf); arrivalRaf = 0; }
           if (SoundEngine.ctx && SoundEngine.ctx.state !== 'closed') {
             try { SoundEngine.ctx.close(); } catch (e) {}
             SoundEngine.ctx = null;
@@ -2773,11 +2899,11 @@ export function initBarnRoadGame(rootEl, onPlay = () => {}) {
             if (record.nativeId !== null) nativeClearTimeout(record.nativeId);
           });
           runtimeTimerRecords.clear();
-          if (window.BRC === brcController) delete window.BRC;
+          if (import.meta.env.DEV && window.BRC === brcController) delete window.BRC;
         }
       };
 
-      window.BRC = brcController;
+      if (import.meta.env.DEV) window.BRC = brcController;
       return brcController;
     })();
 }
