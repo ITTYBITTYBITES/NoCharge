@@ -259,7 +259,7 @@ try {
                 const gameRoot = article.locator('.brc-native-root');
                 await gameRoot.locator('#game-viewport').waitFor({ state: 'attached' });
                 assert.equal(await gameRoot.isVisible(), false, 'BRC is gated behind Play');
-                assert.equal(await gameRoot.locator('.scene-view').count(), 5, 'the local BRC game has all five scenes in every seasonal theme');
+                assert.equal(await gameRoot.locator('.scene-view').count(), 10, 'the local BRC game has all ten scenes (Act 1 + Act 2) in every seasonal theme');
                 assert.equal(await page.locator('html').getAttribute('data-theme'), mode, 'the selected light/dark theme reaches the native BRC mount');
               }
             }

@@ -336,7 +336,7 @@ async function inspectLocalBarnRoad(page, mode, viewport, event, exerciseGame = 
 
   const game = article.locator('.brc-native-root');
   await game.locator('#game-viewport').waitFor({ state: 'visible' });
-  assert.equal(await game.locator('.scene-view').count(), 5, 'the supplied local game retains all five scenes');
+  assert.equal(await game.locator('.scene-view').count(), 10, 'the supplied local game retains all ten scenes (Act 1 + Act 2)');
   assert.equal(await game.locator('#game-viewport').getAttribute('data-view'), 'view-exterior', 'the game opens at Barn Gate');
   assert.equal(await page.locator('html').getAttribute('data-theme'), mode, `the NoCharge ${mode} theme is active on the native game`);
   assert.equal(await article.locator('.arcade-runtime-provider').getAttribute('data-arcade-paused'), 'false', 'focusing the native game does not trigger a false shell-window blur pause');
