@@ -63,8 +63,9 @@ try {
     await mode.selectOption('single-player');
     assert.equal(new URL(page.url()).searchParams.get('mode'), 'single-player');
     assert.ok(Math.abs((await page.evaluate(() => window.scrollY)) - scrollBefore) < 2, 'changing a filter does not jump to the top');
-    await page.waitForFunction(() => document.querySelectorAll('.catalog-directory .catalog-card').length === 22);
-    assert.equal(await page.locator('.catalog-directory .catalog-card').count(), 22);
+    // 29 published Arcade games post-consolidation: 10 pass-and-play + 19 single-player.
+    await page.waitForFunction(() => document.querySelectorAll('.catalog-directory .catalog-card').length === 19);
+    assert.equal(await page.locator('.catalog-directory .catalog-card').count(), 19);
     await page.goto(`${origin}/arcade/?tag=not-a-real-tag`);
     await page.waitForFunction(() => document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') === 'declined');
     assert.equal(await page.getByRole('combobox', { name: 'Filter by tag' }).inputValue(), 'all');

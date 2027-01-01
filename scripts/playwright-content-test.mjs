@@ -59,17 +59,14 @@ const routes = [
   { path: '/arcade/checkers/', selector: '.detail-header h1', text: 'Checkers' },
   { path: '/arcade/color-flip/', selector: '.detail-header h1', text: 'Color Flip' },
   { path: '/arcade/dots-and-boxes/', selector: '.detail-header h1', text: 'Dots & Boxes' },
-  { path: '/arcade/freecell/', selector: '.detail-header h1', text: 'FreeCell' },
   { path: '/arcade/gomoku/', selector: '.detail-header h1', text: 'Gomoku' },
   { path: '/arcade/klondike/', selector: '.detail-header h1', text: 'Klondike' },
-  { path: '/arcade/memory-match/', selector: '.detail-header h1', text: 'Memory Match' },
   { path: '/arcade/minesweeper/', selector: '.detail-header h1', text: 'Minesweeper' },
-  { path: '/arcade/mini-sudoku/', selector: '.detail-header h1', text: 'Mini Sudoku' },
   { path: '/arcade/nine-mens-morris/', selector: '.detail-header h1', text: "Nine Men's Morris" },
   { path: '/arcade/nonogram/', selector: '.detail-header h1', text: 'Nonogram' },
   { path: '/arcade/pass-the-picture/', selector: '.detail-header h1', text: 'Pass the Picture' },
   { path: '/arcade/reversi/', selector: '.detail-header h1', text: 'Reversi' },
-  { path: '/arcade/sudoku-9x9/', selector: '.detail-header h1', text: 'Sudoku 9×9' },
+  { path: '/arcade/sudoku-9x9/', selector: '.detail-header h1', text: 'Sudoku — 9×9 & 6×6 Mini' },
   { path: '/arcade/tile-garden/', selector: '.detail-header h1', text: 'Tile Garden' },
   { path: '/arcade/word-search/', selector: '.detail-header h1', text: 'Word Search' },
   { path: '/arcade/word-tile-rush/', selector: '.detail-header h1', text: 'Word Tile Rush' },
@@ -112,12 +109,9 @@ const phase4cRouteIds = {
   '/arcade/checkers/': 'checkers',
   '/arcade/color-flip/': 'color-flip',
   '/arcade/dots-and-boxes/': 'dots-and-boxes',
-  '/arcade/freecell/': 'freecell',
   '/arcade/gomoku/': 'gomoku',
   '/arcade/klondike/': 'klondike',
-  '/arcade/memory-match/': 'memory-match',
   '/arcade/minesweeper/': 'minesweeper',
-  '/arcade/mini-sudoku/': 'mini-sudoku',
   '/arcade/nine-mens-morris/': 'nine-mens-morris',
   '/arcade/nonogram/': 'nonogram',
   '/arcade/pass-the-picture/': 'pass-the-picture',
@@ -209,8 +203,14 @@ async function expectPageHasNoBrokenLabels(page, route) {
   assert.deepEqual(result.missingLabelTargets, [], `${route} aria-labelledby targets exist`);
 }
 
-async function startPhase4cGame(page, route) {
+async function startPhase4cGame(page, route, mode) {
   await page.goto(pathWithEvent(route), { waitUntil: 'domcontentloaded' });
+  if (mode) {
+    // Consolidated shells (Sudoku/Solitaire/Memory): switch to the secondary
+    // board first and wait for its engine remount before starting.
+    await page.getByRole('button', { name: mode.button, exact: true }).click();
+    await page.waitForFunction((id) => document.querySelector('.phase4c-game')?.getAttribute('data-game-id') === id, mode.gameId);
+  }
   const game = page.locator('.phase4c-game');
   await game.waitFor({ state: 'visible' });
   await page.getByRole('button', { name: 'Start game' }).click();
@@ -563,9 +563,9 @@ try {
               assert.ok(lifecycleControls.every((box) => box.width >= 44 && box.height >= 44 && box.left >= 0 && box.right <= viewport.width), `${route.path} lifecycle controls are touch-sized and fit 390px`);
               const mobileTargets = {
                 'beacon-lattice': '.phase4c-coordinate-controls select', 'checkers': '.phase4c-coordinate-controls select', 'color-flip': '.phase4c-color-button',
-                'dots-and-boxes': '.phase4c-coordinate-controls select', 'freecell': '.phase4c-card', 'gomoku': '.phase4c-coordinate-controls select',
-                'klondike': '.phase4c-card', 'memory-match': '.phase4c-memory-card', 'minesweeper': '.phase4c-coordinate-controls select',
-                'mini-sudoku': '.phase4c-sudoku-cell', 'nine-mens-morris': '.phase4c-coordinate-controls select',
+                'dots-and-boxes': '.phase4c-coordinate-controls select', 'gomoku': '.phase4c-coordinate-controls select',
+                'klondike': '.phase4c-card', 'minesweeper': '.phase4c-coordinate-controls select',
+                'nine-mens-morris': '.phase4c-coordinate-controls select',
                 'nonogram': '.phase4c-nonogram-cell', 'pass-the-picture': '.phase4c-action-row .button',
                 'reversi': '.phase4c-coordinate-controls select', 'sudoku-9x9': '.phase4c-coordinate-controls select',
                 'tile-garden': '.phase4c-coordinate-controls select', 'word-search': '.phase4c-coordinate-controls select', 'word-tile-rush': '.phase4c-rush-cell',
@@ -1042,8 +1042,8 @@ try {
         assert.equal(await page.locator('.arcade-runtime-provider').getAttribute('data-h5-last-breakpoint'), 'none', 'ordinary edges and a claimed-box extra turn do not request an ad break');
         interactionChecks += 1;
 
-        currentRoute = '/arcade/freecell/ (card move, capacity layout, and pause)';
-        const freecell = await startPhase4cGame(page, '/arcade/freecell/');
+        currentRoute = '/arcade/klondike/ (FreeCell mode: card move, capacity layout, and pause)';
+        const freecell = await startPhase4cGame(page, '/arcade/klondike/', { button: 'FreeCell', gameId: 'freecell' });
         await verifyArcadePauseResume(page, 'FreeCell', true);
         const exposedFreeCellCard = page.locator('.phase4c-tableau--8 .phase4c-card-column').first().locator('.phase4c-card').last();
         await exposedFreeCellCard.click();
@@ -1073,8 +1073,8 @@ try {
         assert.ok((await klondike.locator('.phase4c-pile-row').innerText()).includes('Stock · 24'), 'Klondike reset restores the same full stock');
         interactionChecks += 1;
 
-        currentRoute = '/arcade/memory-match/ (pair selection and mismatch pause)';
-        const memory = await startPhase4cGame(page, '/arcade/memory-match/');
+        currentRoute = '/arcade/pattern-pairs/ (Memory Match mode: pair selection and mismatch pause)';
+        const memory = await startPhase4cGame(page, '/arcade/pattern-pairs/', { button: 'Memory Match', gameId: 'memory-match' });
         await page.locator('.phase4c-memory-card').first().click();
         assert.equal(await page.locator('.phase4c-memory-card.is-face-up').count(), 1, 'Memory Match reveals the first selected card');
         await verifyArcadePauseResume(page, 'Memory Match', true);
@@ -1096,8 +1096,8 @@ try {
         assert.equal(await minesweeper.locator('.phase4c-mine-cell.is-open').count(), 0, 'Minesweeper reset hides the seeded map again');
         interactionChecks += 1;
 
-        currentRoute = '/arcade/mini-sudoku/ (digit validation and pause)';
-        const miniSudoku = await startPhase4cGame(page, '/arcade/mini-sudoku/');
+        currentRoute = '/arcade/sudoku-9x9/ (Mini mode: digit validation and pause)';
+        const miniSudoku = await startPhase4cGame(page, '/arcade/sudoku-9x9/', { button: '6×6 Mini', gameId: 'mini-sudoku' });
         await page.getByRole('button', { name: '6', exact: true }).click();
         assert.equal(await page.locator('.phase4c-sudoku-cell').nth(5).innerText(), '6', 'Mini Sudoku accepts a non-duplicate digit in the selected cell');
         await verifyArcadePauseResume(page, 'Mini Sudoku', true);
@@ -1296,7 +1296,7 @@ try {
         await page.locator('article.phase3b-tool__card').first().waitFor();
         await page.waitForFunction(() => ['accepted', 'declined'].includes(document.querySelector('[data-analytics-toggle]')?.getAttribute('data-analytics-state') ?? ''));
         assert.equal(await page.locator('article.phase3b-tool__card').count(), arcadeCount, 'Game Finder lists every published Arcade game');
-        await page.getByRole('radio', { name: 'Memory puzzle', exact: true }).check();
+        await page.getByRole('radio', { name: 'Sequence', exact: true }).check();
         assert.equal(await page.locator('article.phase3b-tool__card').count(), 1);
         await page.getByRole('radio', { name: 'Mouse or touch' }).check();
         assert.equal(await page.locator('article.phase3b-tool__card').count(), 1);
