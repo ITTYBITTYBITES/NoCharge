@@ -1458,6 +1458,9 @@ svg { display: block; }
   display: inline-flex;
   align-items: center;
   gap: 7px;
+  /* Ellipsizes before the chip/control shrink: the label is decorative text,
+     the actions are controls that must stay usable targets. */
+  flex: 0 3 auto;
   min-width: 0;
   margin: 0;
   overflow: hidden;
@@ -1474,11 +1477,14 @@ svg { display: block; }
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  /* The actions keep their intrinsic width so the control can never spill out
-     of its box and cover the stage label. Longer interface languages (Spanish
-     "Pantalla completa") truncate the label instead of overlapping it. */
-  flex: 0 0 auto;
-  flex-wrap: wrap;
+  /* The actions may shrink (never below the full-screen control, which stays
+     flex: 0 0 auto) so the row always fits the chrome box: the trophies chip
+     truncates before the control does (339px scrollWidth at 320px in Spanish,
+     where "Pantalla completa" + the chip exceed the stage width). One row is
+     kept at normal phone widths so the chrome height never changes; only
+     below 340px may the chip wrap above the control (see media query). */
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
   gap: 6px;
   min-width: 0;
 }
@@ -1511,7 +1517,7 @@ svg { display: block; }
    never cover or shift the single reserved banner. */
 .arcade-theater-chip {
   display: inline-flex; align-items: center; gap: 0;
-  min-height: 36px; max-width: 38vw; flex: 0 1 auto;
+  min-height: 36px; max-width: 38vw; flex: 0 1 auto; min-width: 0;
   padding: 0 12px;
   border: 1px solid var(--border-medium);
   border-radius: 999px;
@@ -1524,7 +1530,7 @@ svg { display: block; }
 }
 .arcade-theater-chip:hover,
 .arcade-theater-chip:focus-visible { color: var(--ink); border-color: var(--focus-color); background: var(--surface-inset); }
-.arcade-theater-chip__text { overflow: hidden; text-overflow: ellipsis; }
+.arcade-theater-chip__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .arcade-theater-chip__tier { flex: 0 0 auto; }
 .arcade-theater-drawer {
   position: absolute; z-index: 9003;
@@ -1544,6 +1550,12 @@ svg { display: block; }
 .arcade-theater-drawer__rank { margin: .6rem 0 .3rem; font-weight: 800; }
 .arcade-theater-drawer p { margin: .35rem 0; overflow-wrap: anywhere; }
 .arcade-theater-drawer__progress { width: 100%; min-height: 14px; margin: .2rem 0 .4rem; }
+/* Extreme narrow widths (320px in long locales): let the chip wrap above the
+   control rather than crushing it to a sliver. Wider phones keep the single
+   truncating row above so chrome height — and everything below it — is stable. */
+@media (max-width: 340px) {
+  .arcade-game-stage__chrome-actions { flex-wrap: wrap; }
+}
 @media (max-width: 680px) {
   .arcade-theater-chip__tier { display: none; }
   .arcade-theater-drawer { top: 48px; left: 6px; right: 6px; bottom: 6px; padding: 12px; }
@@ -4612,7 +4624,7 @@ html[data-game-fullscreen="fallback"] .arcade-progress-notice:not(:empty) {
 
 /* Keep the Tic-Tac-Toe board above the reserved expanded-stage banner. */
 @media (max-width: 680px) {
-  .arcade-game-stage[data-game-fullscreen="fallback"] .tic-tac-toe-grid { max-width: 360px; }
+  .arcade-game-stage[data-game-fullscreen="fallback"] .tic-tac-toe-grid { max-width: 300px; }
 }
 .mancala-rules summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; }
 .mancala-rules summary::before { content: '▸'; margin-right: 8px; }
@@ -4841,9 +4853,41 @@ html[data-game-fullscreen="fallback"] .arcade-progress-notice:not(:empty) {
 .phase4c-word-cell.is-dragging { outline: 2px solid var(--accent, #2563eb); outline-offset: -3px; }
 
 /* Last Token opponent/match controls row mirrors the pile-options row. */
-.last-token-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
+.last-token-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
 .last-token-options > span { color: var(--text-secondary); font-size: 12px; font-weight: 750; }
 .last-token-options .button { min-height: 42px; padding-inline: 12px; font-size: 11px; }
+
+/* Last Token must fit the 640px runtime-contract reservation at 390px so the
+   delayed game chunk never moves the inline banner below its reserved stage
+   (playwright-bundle-loading-test). The PR 4 opponent row added ~54px over
+   the pre-PR4 height (639.8px). Compact the pile-options row toward one line
+   (10.5px labels, as in .tic-tac-toe-options), let the decorative token pile
+   use smaller cells, and trim LastToken-only vertical margins/padding so the
+   surface fits with margin even if the pile row wraps. Buttons stay 42px
+   tall; pile tokens are non-interactive list items. */
+.last-token-pile-options { gap: 5px; margin: 8px 0 10px; }
+.last-token-pile-options > span { font-size: 10px; }
+.last-token-pile-options .button { min-height: 42px; padding-inline: 6px; font-size: 10.5px; }
+.last-token-pile { grid-template-columns: repeat(auto-fit, minmax(34px, 1fr)); margin: 10px auto; }
+.arcade-last-token .module-scoreboard { margin-bottom: 10px; }
+.arcade-last-token .module-scoreboard > div { padding: 8px 12px; }
+.arcade-last-token > .module-live-status { min-height: 40px; margin: 6px 0 8px; }
+.arcade-last-token .module-actions { margin-top: 10px; }
+
+/* Tic-Tac-Toe: keep the started board above the reserved banner strip in
+   expanded mode at 360-412px (playwright-pass-play-handoff-test). The PR 4
+   opponent row pushed the board ~54px past the stage bottom; compact options
+   chips and one tighter margin rhythm restore the fit. Buttons stay 42px
+   tall. */
+.arcade-tic-tac-toe .tic-tac-toe-options { gap: 6px; margin: 2px 0 6px; }
+.arcade-tic-tac-toe .tic-tac-toe-options > span { font-size: 11px; }
+.arcade-tic-tac-toe .tic-tac-toe-options .button { min-height: 42px; padding-inline: 7px; font-size: 10.5px; }
+
+/* Reservation safeguard: on mobile widths the loaded Last Token surface must
+   never start below the placeholder height, even if font metrics differ. */
+@media (max-width: 680px) {
+  .interactive-viewport[data-arcade-runtime-contract][data-module-id="last-token"] { min-height: 680px; }
+}
 
 /* Tactile tokens: gloss + rim so pieces read by shape/light, not color alone. */
 .checkers-piece { background-image: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .35), transparent 55%); border: 1px solid rgb(0 0 0 / .35); }

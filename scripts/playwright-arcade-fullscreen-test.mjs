@@ -18,7 +18,8 @@ try {
     const strip = page.locator('.arcade-inline-banner-strip');
     const button = stage.locator('[data-game-fullscreen-toggle]');
     await page.locator('.arcade-inline-banner-strip .ad-slot[data-ad-unit]').waitFor();
-    assert.equal(await stage.locator('.arcade-game-stage__chrome button').count(), 1);
+    assert.equal(await stage.locator('.arcade-game-stage__chrome button').count(), 2, 'chrome holds the trophies chip and the full-screen toggle');
+    assert.equal(await stage.locator('[data-arcade-trophies-chip]').count(), 1, 'the Trophies chip is present in the stage chrome');
     assert.equal(await button.textContent(), 'Full screen');
     assert.equal(await button.getAttribute('aria-pressed'), 'false');
     await stage.scrollIntoViewIfNeeded();
