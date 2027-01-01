@@ -274,7 +274,7 @@ try {
     && !barnRoadHtml.includes('data-google-play-link="barn-road-chronicles"')
     && !barnRoadHtml.includes('/privacy/barn-road-chronicles/')
     && !barnRoadHtml.includes('/terms/barn-road-chronicles/'), 'BRC has no invented product website, Android listing, or app-policy route');
-  for (const detail of ['HTML5', 'itch.io', 'five scenes', 'browser save', 'audio preference', 'narration files are served locally', 'same-origin frame', 'future H5 Games Ads candidate']) {
+  for (const detail of ['HTML5', 'itch.io', 'five scenes', 'browser save', 'audio preference', 'same-origin frame', 'future H5 Games Ads candidate']) {
     assert.ok(htmlEntities(barnRoadHtml).toLocaleLowerCase('en').includes(detail.toLocaleLowerCase('en')), `Barn Road Chronicles has source-scoped editorial about ${detail}`);
   }
   for (const heading of ['Overview', 'Key Features', 'How Act I Works', 'Platform &amp; Availability', 'FAQ']) {
@@ -304,14 +304,14 @@ try {
   const gameAssetPaths = [
     'assets/scenes/barn-gate.jpg', 'assets/scenes/outer-barn.jpg', 'assets/scenes/zen-chamber.jpg',
     'assets/scenes/restoration-bay.jpg', 'assets/scenes/open-road.jpg', 'assets/ui/postcard-1958.jpg',
-    'assets/vehicles/apex-atom-clean.png', 'assets/vehicles/apex-atom-dirty.png',
-    'assets/audio/narration/gate-monologue.mp3', 'assets/audio/narration/mailbox-inspect.mp3',
-    'assets/audio/narration/padlock-unlock.mp3', 'assets/audio/narration/barn-enter.mp3',
-    'assets/audio/narration/breaker-restore.mp3', 'assets/audio/narration/tarp-reveal.mp3',
-    'assets/audio/narration/restore-50.mp3', 'assets/audio/narration/act1-finale.mp3',
+    'assets/vehicles/apex-atom-clean.webp', 'assets/vehicles/apex-atom-dirty.webp',
+    'assets/vehicles/apex-atom-paint.webp',
   ];
   const barnRoadNativeSource = await readFile(path.join(root, 'src', 'modules', 'experiences', 'barnRoadGameMarkup.ts'), 'utf8')
-    + await readFile(path.join(root, 'src', 'modules', 'experiences', 'initBarnRoadGame.js'), 'utf8');
+    + await readFile(path.join(root, 'src', 'modules', 'experiences', 'initBarnRoadGame.js'), 'utf8')
+    + await readFile(path.join(root, 'src', 'modules', 'experiences', 'brc', 'act1Data.ts'), 'utf8')
+    + await readFile(path.join(root, 'src', 'modules', 'experiences', 'brc', 'act2Data.ts'), 'utf8')
+    + await readFile(path.join(root, 'src', 'modules', 'experiences', 'brc', 'act2Handlers.ts'), 'utf8');
   for (const assetPath of gameAssetPaths) {
     assert.ok(barnRoadNativeSource.includes(`/experiences/barn-road-chronicles/game/${assetPath}`), `local BRC native module references ${assetPath}`);
     const asset = await readFile(path.join(barnRoadGameRoot, assetPath));

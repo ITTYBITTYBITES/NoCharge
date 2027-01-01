@@ -22,6 +22,8 @@ field recordings. `prefers-reduced-motion` changes visual motion only; sound has
   enabled sound. Unmount stops all tones and closes the context. The preference is module state,
   not a storage key.
 
+- **Barn Road Chronicles** (`src/modules/experiences/initBarnRoadGame.js`, `/experiences/barn-road-chronicles/`): procedural Web Audio `SoundEngine` (filtered-noise rain, 60 Hz hum, radio static, mechanical clicks, chimes) with zero downloaded audio files; story dialogue is delivered via in-game subtitles.
+
 No other V2 module creates audio nodes. The V1 ambient engine (`audio/*` modules, AudioWorklet
 noise source, ten-soundscape catalogue, `nocharge:pref:*` audio keys, per-game
 `shared/audio/play()` events) is retired; its history is in
