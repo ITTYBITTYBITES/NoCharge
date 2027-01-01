@@ -1,4 +1,8 @@
 import { PassPlayHandoff } from './PassPlayHandoff';
+import { ArcadeAudioProvider } from './ArcadeAudioContext';
+import { ArcadeJuiceRoot } from './ArcadeJuice';
+import { ArcadeThemeRoot } from './ArcadeTheme';
+import { ArcadeTrophiesChip } from './ArcadeTheaterTrophies';
 import { useRef, type PropsWithChildren, type ReactNode } from 'react';
 import { useT } from '../../i18n/useT';
 import { GameFullscreenButton, useArcadeFullscreenContext, useGameFullscreen } from './GameFullscreen';
@@ -17,12 +21,18 @@ export function ArcadeGameStage({
   children,
 }: PropsWithChildren<{ gameId: string; title: string; orientation?: 'portrait' | 'landscape'; passAndPlay?: boolean }>): ReactNode {
   const stageRef = useRef<HTMLDivElement>(null);
+  const surfaceRef = useRef<HTMLDivElement>(null);
   const scope = useArcadeFullscreenContext();
   // Both hooks always run so the hook order stays stable. The local handle is
   // only consulted when the stage is rendered without a surrounding scope.
   const localFullscreen = useGameFullscreen(stageRef);
   const fullscreen = scope ?? localFullscreen;
   const { t } = useT();
+  // Slug for the trophies chip's active-game tier (gameId is the entry id).
+  const slug = gameId.startsWith('arcade-') && gameId.length > 'arcade-'.length
+    ? gameId.slice('arcade-'.length)
+    : null;
+  const surface = passAndPlay ? <PassPlayHandoff>{children}</PassPlayHandoff> : children;
 
   return (
     <div
@@ -39,11 +49,19 @@ export function ArcadeGameStage({
           {title}
         </p>
         <div className="arcade-game-stage__chrome-actions">
+          <ArcadeTrophiesChip slug={slug} title={title} surfaceRef={surfaceRef} />
           <GameFullscreenButton handle={fullscreen} />
         </div>
       </div>
-      <div className="arcade-game-stage__surface" data-game-surface>
-        {passAndPlay ? <PassPlayHandoff>{children}</PassPlayHandoff> : children}
+      <div ref={surfaceRef} className="arcade-game-stage__surface" data-game-surface>
+        {/* Singleton audio + juice live above the game surface and survive any
+            future in-place swap (PR 2c keys the slot/provider per moduleId;
+            the AudioContext itself is module-level and never closes). */}
+        <ArcadeAudioProvider>
+          <ArcadeJuiceRoot>
+            <ArcadeThemeRoot>{surface}</ArcadeThemeRoot>
+          </ArcadeJuiceRoot>
+        </ArcadeAudioProvider>
       </div>
     </div>
   );

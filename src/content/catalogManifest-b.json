@@ -1,47 +1,5 @@
 [
   {
-    "id": "printable-round-robin-schedules-schedule-fairness-review-checklist",
-    "slug": "round-robin-schedules-schedule-fairness-review-checklist",
-    "section": "printables",
-    "kind": "printable",
-    "title": "Round Robin Schedules: Schedule fairness review checklist",
-    "summary": "A schedule fairness review checklist: the host audits pairings, rests, court balance and tie-breaks before the first match is played.",
-    "category": "Tabletop & Game Night",
-    "tags": [
-      "printable",
-      "round robin",
-      "paper games",
-      "pencil activity"
-    ],
-    "featured": false,
-    "publishedAt": "2026-12-30",
-    "updatedAt": "2026-12-30",
-    "assetIconId": null,
-    "presentation": null,
-    "googlePlayUrl": null
-  },
-  {
-    "id": "printable-dice-games-push-or-stop-points-game",
-    "slug": "dice-games-push-or-stop-points-game",
-    "section": "printables",
-    "kind": "printable",
-    "title": "Dice & Roll-and-Write Games: Push-or-stop points game",
-    "summary": "A push-or-stop dice game over eight turns each: keep rolling into the turn pile or bank it, but snake eyes busts the pile.",
-    "category": "Tabletop & Game Night",
-    "tags": [
-      "printable",
-      "dice game",
-      "paper games",
-      "pencil activity"
-    ],
-    "featured": false,
-    "publishedAt": "2026-12-30",
-    "updatedAt": "2026-12-30",
-    "assetIconId": null,
-    "presentation": null,
-    "googlePlayUrl": null
-  },
-  {
     "id": "printable-dice-games-two-dice-path-movement-game",
     "slug": "dice-games-two-dice-path-movement-game",
     "section": "printables",

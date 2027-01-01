@@ -289,32 +289,30 @@ export default function TwentyFortyEight() {
     const direction = directionForSwipe(dx, dy);
     if (direction) slide(direction);
   };
+  // PR 4: undo is a free production control (no rewarded-break gate). One use
+  // per run is kept so mistakes still carry weight; the run becomes assisted
+  // and best-score records stay tied to unassisted play, as before.
   const requestUndo = () => {
     const saved = snapshot.current;
     if (!saved || undoUsed) return;
-    const expectedRevision = revision.current;
-    const placement = gameOver ? 'second-chance-undo' : 'undo-last-move';
-    void runtime.requestRewardedBreak(placement, () => {
-      if (revision.current !== expectedRevision) return;
-      revision.current += 1;
-      setBoard(saved.board);
-      setScore(saved.score);
-      setMoves(saved.moves);
-      randomState.current = saved.seed;
-      setMilestoneReached(saved.milestone);
-      setMotion(null);
-      setCombo(0);
-      setGained(0);
-      setGameOver(false);
-      setPendingBreak(null);
-      reported.current = false;
-      setAssisted(true);
-      setUndoUsed(true);
-      snapshot.current = null;
-      audio.play(392, 0, 0.1, 'triangle');
-      audio.play(523.25, 0.07, 0.14, 'triangle');
-      setMessage('Last move restored. This run is assisted; unassisted records stay unchanged.');
-    });
+    revision.current += 1;
+    setBoard(saved.board);
+    setScore(saved.score);
+    setMoves(saved.moves);
+    randomState.current = saved.seed;
+    setMilestoneReached(saved.milestone);
+    setMotion(null);
+    setCombo(0);
+    setGained(0);
+    setGameOver(false);
+    setPendingBreak(null);
+    reported.current = false;
+    setAssisted(true);
+    setUndoUsed(true);
+    snapshot.current = null;
+    audio.play(392, 0, 0.1, 'triangle');
+    audio.play(523.25, 0.07, 0.14, 'triangle');
+    setMessage('Last move restored. This run is assisted; unassisted records stay unchanged.');
   };
 
   const movementButtons: ReadonlyArray<{ direction: Direction; label: string; glyph: string }> = [
@@ -393,7 +391,7 @@ export default function TwentyFortyEight() {
         <button className="button button--secondary" type="button" aria-pressed={audio.enabled} onClick={audio.toggle} disabled={paused}>{t('hud.sound', { state: t(audio.enabled ? 'hud.sound.on' : 'hud.sound.off') })}</button>
         {import.meta.env.DEV && (
           <button className="button button--secondary" type="button" onClick={requestUndo} disabled={paused || !snapshot.current || undoUsed}>
-            {gameOver ? 'Watch Ad for Second Chance' : 'Watch Ad to Undo Move'}
+            {gameOver ? 'Undo — second chance' : 'Undo last move'}
           </button>
         )}
         <p>{t('tfe.note')}</p>

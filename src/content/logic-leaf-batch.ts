@@ -20,7 +20,7 @@ interface AuthoredLogicSheet {
 
 const PUBLISHED = '2026-12-25';
 const RELATED_BY_LEAF: Record<string, readonly string[]> = {
-  P01: ['mini-sudoku', 'sudoku-helper', 'paper-puzzles-without-a-screen'],
+  P01: ['sudoku-9x9', 'sudoku-helper', 'paper-puzzles-without-a-screen'],
   P05: ['paper-puzzles-without-a-screen', 'printing-browser-sheets-on-letter-and-a4'],
   P06: ['paper-puzzles-without-a-screen', 'printing-browser-sheets-on-letter-and-a4'],
   P07: ['paper-puzzles-without-a-screen', 'printing-browser-sheets-on-letter-and-a4'],

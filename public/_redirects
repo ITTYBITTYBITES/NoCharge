@@ -13,8 +13,8 @@
 /games/dots-and-boxes https://nocharge.net/arcade/dots-and-boxes/ 301
 /games/four-in-a-row/ https://nocharge.net/arcade/four-in-a-row/ 301
 /games/four-in-a-row https://nocharge.net/arcade/four-in-a-row/ 301
-/games/freecell/ https://nocharge.net/arcade/freecell/ 301
-/games/freecell https://nocharge.net/arcade/freecell/ 301
+/games/freecell/ https://nocharge.net/arcade/klondike/ 301
+/games/freecell https://nocharge.net/arcade/klondike/ 301
 /games/gomoku/ https://nocharge.net/arcade/gomoku/ 301
 /games/gomoku https://nocharge.net/arcade/gomoku/ 301
 /games/hangman/ https://nocharge.net/arcade/hangman/ 301
@@ -25,12 +25,12 @@
 /games/last-token https://nocharge.net/arcade/last-token/ 301
 /games/lights-out/ https://nocharge.net/arcade/lights-out/ 301
 /games/lights-out https://nocharge.net/arcade/lights-out/ 301
-/games/memory-match/ https://nocharge.net/arcade/memory-match/ 301
-/games/memory-match https://nocharge.net/arcade/memory-match/ 301
+/games/memory-match/ https://nocharge.net/arcade/pattern-pairs/ 301
+/games/memory-match https://nocharge.net/arcade/pattern-pairs/ 301
 /games/minesweeper/ https://nocharge.net/arcade/minesweeper/ 301
 /games/minesweeper https://nocharge.net/arcade/minesweeper/ 301
-/games/mini-sudoku/ https://nocharge.net/arcade/mini-sudoku/ 301
-/games/mini-sudoku https://nocharge.net/arcade/mini-sudoku/ 301
+/games/mini-sudoku/ https://nocharge.net/arcade/sudoku-9x9/ 301
+/games/mini-sudoku https://nocharge.net/arcade/sudoku-9x9/ 301
 /games/nine-mens-morris/ https://nocharge.net/arcade/nine-mens-morris/ 301
 /games/nine-mens-morris https://nocharge.net/arcade/nine-mens-morris/ 301
 /games/nonogram/ https://nocharge.net/arcade/nonogram/ 301
@@ -65,8 +65,8 @@
 /guides/dots-and-boxes https://nocharge.net/arcade/dots-and-boxes/ 301
 /guides/four-in-a-row/ https://nocharge.net/arcade/four-in-a-row/ 301
 /guides/four-in-a-row https://nocharge.net/arcade/four-in-a-row/ 301
-/guides/freecell/ https://nocharge.net/arcade/freecell/ 301
-/guides/freecell https://nocharge.net/arcade/freecell/ 301
+/guides/freecell/ https://nocharge.net/arcade/klondike/ 301
+/guides/freecell https://nocharge.net/arcade/klondike/ 301
 /guides/gomoku/ https://nocharge.net/arcade/gomoku/ 301
 /guides/gomoku https://nocharge.net/arcade/gomoku/ 301
 /guides/hangman/ https://nocharge.net/arcade/hangman/ 301
@@ -77,12 +77,12 @@
 /guides/last-token https://nocharge.net/arcade/last-token/ 301
 /guides/lights-out/ https://nocharge.net/arcade/lights-out/ 301
 /guides/lights-out https://nocharge.net/arcade/lights-out/ 301
-/guides/memory-match/ https://nocharge.net/arcade/memory-match/ 301
-/guides/memory-match https://nocharge.net/arcade/memory-match/ 301
+/guides/memory-match/ https://nocharge.net/arcade/pattern-pairs/ 301
+/guides/memory-match https://nocharge.net/arcade/pattern-pairs/ 301
 /guides/minesweeper/ https://nocharge.net/arcade/minesweeper/ 301
 /guides/minesweeper https://nocharge.net/arcade/minesweeper/ 301
-/guides/mini-sudoku/ https://nocharge.net/arcade/mini-sudoku/ 301
-/guides/mini-sudoku https://nocharge.net/arcade/mini-sudoku/ 301
+/guides/mini-sudoku/ https://nocharge.net/arcade/sudoku-9x9/ 301
+/guides/mini-sudoku https://nocharge.net/arcade/sudoku-9x9/ 301
 /guides/nine-mens-morris/ https://nocharge.net/arcade/nine-mens-morris/ 301
 /guides/nine-mens-morris https://nocharge.net/arcade/nine-mens-morris/ 301
 /guides/nonogram/ https://nocharge.net/arcade/nonogram/ 301
@@ -123,3 +123,11 @@
 /tools/tournament-bracket-generator https://nocharge.net/tools/tournament-bracket/ 301
 /tools/team-tournament-bracket-generator/ https://nocharge.net/tools/tournament-bracket/ 301
 /tools/team-tournament-bracket-generator https://nocharge.net/tools/tournament-bracket/ 301
+
+# PR 3 consolidated Arcade aliases — one hop to the canonical primary page.
+/arcade/mini-sudoku/ https://nocharge.net/arcade/sudoku-9x9/ 301
+/arcade/mini-sudoku https://nocharge.net/arcade/sudoku-9x9/ 301
+/arcade/freecell/ https://nocharge.net/arcade/klondike/ 301
+/arcade/freecell https://nocharge.net/arcade/klondike/ 301
+/arcade/memory-match/ https://nocharge.net/arcade/pattern-pairs/ 301
+/arcade/memory-match https://nocharge.net/arcade/pattern-pairs/ 301

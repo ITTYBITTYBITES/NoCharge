@@ -8,7 +8,7 @@ export type ContentSection = 'arcade' | 'experiences' | 'tools' | 'guides' | 'pr
 
 export type InteractiveModuleId =
   | 'mancala' | 'slitherlink' | 'warehouse-push' | 'pipe-connect'
-  | 'pattern-pairs'
+  | 'memory'
   | 'sum-sprint'
   | 'simon'
   | 'lights-out'
@@ -22,17 +22,14 @@ export type InteractiveModuleId =
   | 'checkers'
   | 'color-flip'
   | 'dots-and-boxes'
-  | 'freecell'
+  | 'solitaire'
   | 'gomoku'
-  | 'klondike'
-  | 'memory-match'
   | 'minesweeper'
-  | 'mini-sudoku'
+  | 'sudoku'
   | 'nine-mens-morris'
   | 'nonogram'
   | 'pass-the-picture'
   | 'reversi'
-  | 'sudoku-9x9'
   | 'tile-garden'
   | 'word-search'
   | 'word-tile-rush'
@@ -90,7 +87,7 @@ export interface CatalogEntryBase<S extends ContentSection, K extends string> {
 
 export type ArcadeRuntimeContractVersion = 'nocharge-arcade-v1';
 export type ArcadeBreakPoint = 'round-end' | 'game-over';
-export type ArcadePauseReason = 'hidden' | 'blur' | 'ad-break';
+export type ArcadePauseReason = 'hidden' | 'blur' | 'ad-break' | 'user';
 export type ArcadeGameOutcome = 'win' | 'loss' | 'draw';
 
 export interface ArcadeBreakEvent {
@@ -123,12 +120,12 @@ export interface ArcadeItem extends CatalogEntryBase<'arcade', 'arcade'> {
   orientation?: 'portrait' | 'landscape';
   moduleId:
     | 'mancala' | 'slitherlink' | 'warehouse-push' | 'pipe-connect'
-    | 'pattern-pairs' | 'sum-sprint' | 'simon'
+    | 'memory' | 'sum-sprint' | 'simon'
     | 'lights-out' | 'last-token' | 'hangman' | 'tic-tac-toe'
     | 'four-in-a-row' | 'twenty-forty-eight' | 'word-loom'
-    | 'beacon-lattice' | 'checkers' | 'color-flip' | 'dots-and-boxes' | 'freecell'
-    | 'gomoku' | 'klondike' | 'memory-match' | 'minesweeper' | 'mini-sudoku'
-    | 'nine-mens-morris' | 'nonogram' | 'pass-the-picture' | 'reversi' | 'sudoku-9x9'
+    | 'beacon-lattice' | 'checkers' | 'color-flip' | 'dots-and-boxes' | 'solitaire'
+    | 'gomoku' | 'minesweeper' | 'sudoku' | 'nine-mens-morris'
+    | 'nonogram' | 'pass-the-picture' | 'reversi'
     | 'tile-garden' | 'word-search' | 'word-tile-rush' | 'draft-game';
   moduleLoader: InteractiveModuleLoader;
   /** Explicit lifecycle contract required by all published Arcade modules. */

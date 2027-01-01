@@ -42,8 +42,57 @@ function findBoardWinner(board: Cell[], size: BoardSize): Mark | null {
   return null;
 }
 
+/** PR 4 solo AI: full minimax on 3x3; win/block/center heuristic on 4x4. */
+function minimax(board: Cell[], size: BoardSize, turn: Mark, depth: number): number {
+  const winner = findBoardWinner(board, size);
+  if (winner === 'O') return 10 - depth;
+  if (winner === 'X') return depth - 10;
+  if (board.every((cell) => cell !== null)) return 0;
+  const next: Mark = turn === 'O' ? 'X' : 'O';
+  let best = turn === 'O' ? -Infinity : Infinity;
+  for (let index = 0; index < board.length; index += 1) {
+    if (board[index] !== null) continue;
+    board[index] = turn;
+    const score = minimax(board, size, next, depth + 1);
+    board[index] = null;
+    best = turn === 'O' ? Math.max(best, score) : Math.min(best, score);
+  }
+  return best;
+}
+
+function minimaxMove(board: Cell[], size: BoardSize): number {
+  let bestScore = -Infinity;
+  let bestIndex = board.indexOf(null);
+  for (let index = 0; index < board.length; index += 1) {
+    if (board[index] !== null) continue;
+    board[index] = 'O';
+    const score = minimax(board, size, 'X', 1);
+    board[index] = null;
+    if (score > bestScore) { bestScore = score; bestIndex = index; }
+  }
+  return bestIndex;
+}
+
+function computerMoveFor(boardNow: Cell[], sizeNow: BoardSize, difficulty: 'casual' | 'sharp'): number {
+  const empties = boardNow.map((cell, index) => (cell === null ? index : -1)).filter((index) => index >= 0);
+  const winningMove = empties.find((index) => { boardNow[index] = 'O'; const won = findBoardWinner(boardNow, sizeNow) === 'O'; boardNow[index] = null; return won; });
+  const blockingMove = empties.find((index) => { boardNow[index] = 'X'; const won = findBoardWinner(boardNow, sizeNow) === 'X'; boardNow[index] = null; return won; });
+  const sharpMove = sizeNow === 3
+    ? minimaxMove([...boardNow], 3)
+    : (winningMove ?? blockingMove ?? empties.find((index) => index === 5 || index === 6 || index === 9 || index === 10) ?? empties[0]!);
+  if (difficulty === 'sharp') return sharpMove;
+  // Casual: deterministic by board signature (no Math.random — seeded boards
+  // stay reproducible), mostly sensible but fallible.
+  const signature = boardNow.reduce((sum, cell, index) => sum + (cell === 'O' ? (index + 3) * 7 : cell === 'X' ? (index + 1) * 13 : 0), 0);
+  const roll = (signature * 2654435761 >>> 0) % 100;
+  if (roll < 45) return empties[(signature >>> 0) % empties.length]!;
+  return winningMove ?? (blockingMove !== undefined && roll < 85 ? blockingMove : sharpMove);
+}
+
 export default function TicTacToe() {
   const handoff = usePassPlayHandoff();
+  const [mode, setMode] = useState<'two' | 'solo'>('two');
+  const [difficulty, setDifficulty] = useState<'casual' | 'sharp'>('casual');
   const [size, setSize] = useState<BoardSize>(3);
   const [board, setBoard] = useState<Cell[]>(() => emptyBoard(3));
   const [player, setPlayer] = useState<1 | 2>(1);
@@ -143,8 +192,10 @@ export default function TicTacToe() {
     }
   };
 
-  const playCell = (index: number) => {
-    if (!started || pausedRef.current || handoff.blocked() || finished || board[index] !== null) return;
+  const solo = mode === 'solo';
+  const applyMove = (index: number) => {
+    if (!started || pausedRef.current || finished || board[index] !== null) return;
+    if (!solo && handoff.blocked()) return;
     const mark: Mark = player === 1 ? 'X' : 'O';
     const nextBoard = [...board];
     nextBoard[index] = mark;
@@ -153,7 +204,7 @@ export default function TicTacToe() {
     const isDraw = !boardWinner && nextBoard.every((cell) => cell !== null);
     if (boardWinner || isDraw) {
       setFinished(true);
-      handoff.endTurn();
+      if (!solo) handoff.endTurn();
         let nextWins: [number, number] = [wins[0], wins[1]];
       let nextDraws = draws;
       if (boardWinner) {
@@ -171,7 +222,7 @@ export default function TicTacToe() {
       const winnerIndex = nextWins[0] === nextWins[1] ? null : nextWins[0] > nextWins[1] ? 1 : 2;
       if (terminal) {
         setMatchOver(true);
-        const outcome = winnerIndex === null ? 'draw' : 'win';
+        const outcome = winnerIndex === null ? 'draw' : solo ? (winnerIndex === 1 ? 'win' : 'loss') : 'win';
         // Two keys rather than a concatenated sentence: the board result and the
         // match result are separate translated strings, so word order stays
         // natural in every locale.
@@ -192,15 +243,32 @@ export default function TicTacToe() {
         setStatus(boardWinner
           ? { key: 'ttt.boardWin', vars: { player: boardWinner === 'X' ? 1 : 2, round: completedRound, first: nextWins[0], second: nextWins[1] } }
           : { key: 'ttt.boardDraw', vars: { round: completedRound } });
-        setPendingBreak({ point: 'round-end', outcome: boardWinner ? 'win' : 'draw', round: completedRound });
+        setPendingBreak({ point: 'round-end', outcome: boardWinner ? (solo && boardWinner === 'O' ? 'loss' : 'win') : 'draw', round: completedRound });
       }
       return;
     }
     const nextPlayer: 1 | 2 = player === 1 ? 2 : 1;
     setPlayer(nextPlayer);
-    handoff.request(nextPlayer);
-    setStatus({ key: 'ttt.turn', vars: { player: nextPlayer, mark: nextPlayer === 1 ? 'X' : 'O' } });
+    if (!solo) handoff.request(nextPlayer);
+    setStatus(solo && nextPlayer === 2
+      ? { key: 'ttt.computerTurn' }
+      : { key: 'ttt.turn', vars: { player: nextPlayer, mark: nextPlayer === 1 ? 'X' : 'O' } });
   };
+  const playCell = (index: number) => {
+    if (solo && player === 2) return; // Computer moves only through its effect.
+    applyMove(index);
+  };
+  const applyMoveRef = useRef(applyMove);
+  applyMoveRef.current = applyMove;
+
+  // Computer reply (solo only): re-arms after pause via the `paused` dep.
+  useEffect(() => {
+    if (!solo || !started || paused || finished || player !== 2) return undefined;
+    const timer = window.setTimeout(() => {
+      if (!pausedRef.current) applyMoveRef.current(computerMoveFor([...board], size, difficulty));
+    }, 460);
+    return () => window.clearTimeout(timer);
+  }, [solo, started, paused, finished, player, board, size, difficulty]);
 
   const nextBoard = () => {
     if (pausedRef.current || !finished || matchOver) return;
@@ -209,10 +277,12 @@ export default function TicTacToe() {
     setRound(nextRound);
     setStarter(nextStarter);
     setPlayer(nextStarter);
-    handoff.request(nextStarter);
     setBoard(emptyBoard(size));
     setFinished(false);
-    setStatus({ key: 'ttt.turn', vars: { player: nextStarter, mark: nextStarter === 1 ? 'X' : 'O' } });
+    if (!solo) handoff.request(nextStarter);
+    setStatus(solo && nextStarter === 2
+      ? { key: 'ttt.computerTurn' }
+      : { key: 'ttt.turn', vars: { player: nextStarter, mark: nextStarter === 1 ? 'X' : 'O' } });
   };
 
 
@@ -221,7 +291,7 @@ export default function TicTacToe() {
       <div className="module-scoreboard" aria-label={t('ttt.hudLabel')}>
         <div><span>{t('ttt.player1')}</span><output aria-label={t('ttt.playerWins', { player: 1 })}>{wins[0]}</output></div>
         <div><span>{t('ttt.board')}</span><output aria-label={t('ttt.currentBoard')}>{started ? t('ttt.boardCount', { round, total: MAX_ROUNDS }) : t('ttt.dimensions', { size })}</output></div>
-        <div><span>{t('ttt.player2')}</span><output aria-label={t('ttt.playerWins', { player: 2 })}>{wins[1]}</output></div>
+        <div><span>{solo ? t('ttt.computer') : t('ttt.player2')}</span><output aria-label={t('ttt.playerWins', { player: 2 })}>{wins[1]}</output></div>
       </div>
       <p className="module-live-status" role="status" aria-live="polite">{paused ? t('ttt.paused') : message}</p>
       <div className="tic-tac-toe-options" role="group" aria-label={t('ttt.sizeLabel')}>
@@ -233,6 +303,17 @@ export default function TicTacToe() {
         ))}
         <span className="tic-tac-toe-draws">{t('ttt.draws', { count: draws })}</span>
       </div>
+      <div className="tic-tac-toe-options" role="group" aria-label={t('ttt.modeLabel')}>
+        <button className="button button--secondary" type="button" aria-pressed={mode === 'two'} disabled={(started && !matchOver) || paused} onClick={() => setMode('two')}>{t('ttt.modeTwo')}</button>
+        <button className="button button--secondary" type="button" aria-pressed={mode === 'solo'} disabled={(started && !matchOver) || paused} onClick={() => setMode('solo')}>{t('ttt.modeSolo')}</button>
+        {solo && (
+          <>
+            <span>{t('ttt.difficultyLabel')}</span>
+            <button className="button button--secondary" type="button" aria-pressed={difficulty === 'casual'} disabled={(started && !matchOver) || paused} onClick={() => setDifficulty('casual')}>{t('ttt.difficultyCasual')}</button>
+            <button className="button button--secondary" type="button" aria-pressed={difficulty === 'sharp'} disabled={(started && !matchOver) || paused} onClick={() => setDifficulty('sharp')}>{t('ttt.difficultySharp')}</button>
+          </>
+        )}
+      </div>
       <div className={`tic-tac-toe-grid tic-tac-toe-grid--${size}`} role="group" aria-label={t('ttt.boardLabel', { size })}>
         {board.map((cell, index) => (
           <button
@@ -243,7 +324,7 @@ export default function TicTacToe() {
             aria-label={cell
               ? t('ttt.cell.taken', { row: Math.floor(index / size) + 1, column: index % size + 1, mark: cell, player: cell === 'X' ? 1 : 2 })
               : t('ttt.cell.empty', { row: Math.floor(index / size) + 1, column: index % size + 1 })}
-            disabled={!started || paused || finished || cell !== null}
+            disabled={!started || paused || finished || cell !== null || (solo && player === 2)}
             onKeyDown={(event) => moveFocus(event, index)}
             onClick={() => playCell(index)}
           >{cell ?? ''}</button>

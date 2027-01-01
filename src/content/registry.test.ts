@@ -17,6 +17,10 @@ import { scoreWordGuess } from '../modules/arcade/WordLoom';
 import { addTile, hasLegalMove, moveBoard, startingBoard } from '../modules/arcade/TwentyFortyEight';
 import {
   allCheckersLegalMoves,
+  beaconGhostCells,
+  COLOR_FLIP_MAX_MISSES,
+  colorFlipMultiplier,
+  makeWordSearchState,
   createInitialPhase4cState,
   getStraightPath,
   hasFive,
@@ -62,7 +66,7 @@ for (const game of phase4cIds) {
   truthy(JSON.stringify(createInitialPhase4cState(game)) === JSON.stringify(createInitialPhase4cState(game)), `${game} reset starts from a deterministic seeded state`);
 }
 const phase4cRegistryEntries = contentRegistry.filter((entry) => entry.section === 'arcade' && phase4cIds.includes(entry.slug as Phase4cGameId));
-equal(phase4cRegistryEntries.length, 18, 'all remaining Tier 2 and Tier 3 games have registry records');
+equal(phase4cRegistryEntries.length, 15, 'all remaining Tier 2 and Tier 3 games have registry records (PR 3: freecell, memory-match, and mini-sudoku are one-hop alias modes of klondike, pattern-pairs, and sudoku-9x9, so their engines are covered below without separate detail records)');
 for (const entry of phase4cRegistryEntries) {
   truthy(entry.kind === 'arcade' && entry.status === 'published', `${entry.slug} passes the content publication gate`);
   truthy(entry.kind === 'arcade' && entry.runtimeContract === 'nocharge-arcade-v1' && entry.h5Breakpoints.join(',') === 'game-over', `${entry.slug} has only its terminal natural lifecycle boundary`);
@@ -87,6 +91,45 @@ const colorStart = createInitialPhase4cState('color-flip');
 const colorCycle = phase4cTransition('color-flip', colorStart, { type: 'mode', mode: 'cycle' }).state;
 const colorStep = phase4cTransition('color-flip', colorCycle, { type: 'step' });
 equal(colorStep.state.activeColor, 'teal', 'Color Flip cycling mode advances the selected palette');
+// PR 4 ColorFlip depth: streak multiplier scoring + three-miss fail-state.
+let colorTrail = createInitialPhase4cState('color-flip');
+for (let missRound = 0; missRound < COLOR_FLIP_MAX_MISSES; missRound += 1) {
+  const target = colorTrail.target[colorTrail.turn];
+  colorTrail = phase4cTransition('color-flip', colorTrail, { type: 'color', color: colorTrail.colors.find((candidate: string) => candidate !== target) }).state;
+  const stepped = phase4cTransition('color-flip', colorTrail, { type: 'step' });
+  colorTrail = stepped.state;
+  if (missRound < COLOR_FLIP_MAX_MISSES - 1) equal(colorTrail.complete, false, 'Color Flip continues after one or two misses');
+}
+equal(colorTrail.complete, true, 'Color Flip ends the session at the third miss');
+equal(colorTrail.misses, COLOR_FLIP_MAX_MISSES, 'Color Flip counts every miss toward the fail-state limit');
+let colorStreak = createInitialPhase4cState('color-flip');
+const expectedPoints = [1, 2, 2, 3, 3];
+for (let hitRound = 0; hitRound < expectedPoints.length; hitRound += 1) {
+  colorStreak = phase4cTransition('color-flip', colorStreak, { type: 'color', color: colorStreak.target[colorStreak.turn] }).state;
+  colorStreak = phase4cTransition('color-flip', colorStreak, { type: 'step' }).state;
+  equal(colorFlipMultiplier(colorStreak.streak), hitRound < 1 ? 1 : hitRound < 3 ? 2 : 3, `Color Flip streak ${colorStreak.streak} uses the PR 4 multiplier ladder`);
+}
+equal(colorStreak.score, expectedPoints.reduce((sum, points) => sum + points, 0), 'Color Flip points accumulate by streak multiplier (1+2+2+3+3)');
+// PR 4 WordSearch seeded grids: seed 0 is the authored layout; seeded grids
+// are deterministic and every placement spells its listed word.
+const legacyGrid = makeWordSearchState(0);
+equal((legacyGrid.placements as number[][])[0]!.map((cell: number) => legacyGrid.grid[cell]).join(''), 'STAR', 'Word Search seed 0 keeps the authored STAR placement');
+const seededA = makeWordSearchState(7);
+const seededB = makeWordSearchState(7);
+equal(JSON.stringify(seededA), JSON.stringify(seededB), 'Word Search seeded grids are deterministic for a fixed seed');
+let seededSpells = true;
+(seededA.words as string[]).forEach((word, wordIndex) => {
+  const spelled = (seededA.placements as number[][])[wordIndex]!.map((cell: number) => seededA.grid[cell]).join('');
+  if (spelled !== word && spelled !== [...word].reverse().join('')) seededSpells = false;
+});
+truthy(seededSpells, 'Word Search seeded placements spell their listed words');
+truthy(JSON.stringify(makeWordSearchState(7).placements) !== JSON.stringify(makeWordSearchState(8).placements), 'Word Search different seeds deal different layouts');
+// PR 4 BeaconLattice ghost preview mirrors placement legality.
+const emptyLattice = Array(25).fill(-1);
+equal(beaconGhostCells(emptyLattice, 2, 0, 0).valid, true, 'Beacon ghost: vertical I fits at the corner anchor');
+equal(beaconGhostCells(emptyLattice, 2, 0, 5).valid, false, 'Beacon ghost: vertical I overhangs the bottom edge from row two');
+const occupiedLattice = [...emptyLattice]; occupiedLattice[5] = 0;
+equal(beaconGhostCells(occupiedLattice, 2, 0, 0).valid, false, 'Beacon ghost: overlap with a placed beacon is invalid');
 let boxes = createInitialPhase4cState('dots-and-boxes');
 let lastBoxesResult;
 for (let row = 0; row < 5; row += 1) for (let column = 0; column < 4; column += 1) {
