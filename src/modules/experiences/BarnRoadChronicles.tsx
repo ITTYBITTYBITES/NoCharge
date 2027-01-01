@@ -97,9 +97,9 @@ export default function BarnRoadChronicles() {
     <div className="interactive-module barn-road-game" data-barn-road-game="local-build">
       <section className="barn-road-game__console" aria-labelledby="barn-road-game-title">
         <div className="barn-road-game__console-copy">
-          <p className="eyebrow">Local HTML5 build · Act I</p>
+          <p className="eyebrow">Local HTML5 build · Act I & Act II</p>
           <h2 id="barn-road-game-title">Pine Valley field console</h2>
-          <p>Explore five connected scenes, collect useful objects, and follow Silas’s trail. The game, artwork, and narration load from this site.</p>
+          <p>Explore ten connected scenes across Act I and Act II—from the Barn Gate to Pine Valley—collect useful objects, and follow Silas’s trail. Glass menus cover pause, chapters, gallery, and settings. The game, artwork, and narration load from this site.</p>
         </div>
         <div className="barn-road-game__reward" data-reward-action="explicit-click-only">
           <div>
