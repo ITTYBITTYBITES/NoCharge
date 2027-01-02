@@ -715,9 +715,9 @@ try {
         await dialogInput.fill('pocket beat');
         await dialog.getByRole('status').getByText('No published content matches', { exact: false }).waitFor({ state: 'visible' });
         await dialogInput.fill('Barn Road Chronicles');
-        await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).waitFor({ state: 'visible' });
-        await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1' }).click();
-        await page.locator('.detail-header h1').getByText('Barn Road Chronicles: Act 1', { exact: true }).waitFor({ state: 'visible' });
+        await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1 & Act 2' }).waitFor({ state: 'visible' });
+        await dialog.getByRole('link', { name: 'Barn Road Chronicles: Act 1 & Act 2' }).click();
+        await page.locator('.detail-header h1').getByText('Barn Road Chronicles: Act 1 & Act 2', { exact: true }).waitFor({ state: 'visible' });
         assert.equal(await page.locator('iframe:not([data-ad-frame])').count(), 0, 'the BRC page contains no non-ad iframe and mounts its game natively');
         await page.locator('.experience-stage').getByRole('button', { name: 'Play', exact: true }).click();
         const barnRoadRoot = page.locator('.brc-native-root');

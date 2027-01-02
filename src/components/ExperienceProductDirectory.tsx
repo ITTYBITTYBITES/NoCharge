@@ -263,9 +263,9 @@ export function ExperienceProductDirectory({
                   </div>
                   <div className="ittybitty-prototype-card__body">
                     <div className="ittybitty-prototype-card__copy">
-                      <h3>Barn Road Chronicles: Act 1</h3>
+                      <h3>Barn Road Chronicles: Act 1 & Act 2</h3>
                       <p>
-                        Play the supplied Act 1 build here: inspect the 1958 postcard, restore the barn circuit, free the Apex Atom, and follow Silas’s trail across five responsive scenes.
+                        Play the supplied Act 1 & Act 2 build here: inspect the 1958 postcard, restore the barn circuit, free the Apex Atom, then drive to Pine Valley and follow Silas’s trail across ten responsive scenes.
                       </p>
                     </div>
                     <div className="ittybitty-prototype-card__actions">
@@ -273,13 +273,13 @@ export function ExperienceProductDirectory({
                       <Link
                         className="button button--primary"
                         to="/experiences/barn-road-chronicles/"
-                        aria-label="Play Barn Road Chronicles: Act 1"
+                        aria-label="Play Barn Road Chronicles: Act 1 & Act 2"
                         data-experience-detail-link="barn-road-chronicles"
                         data-experience-detail-kind="interactive-demo"
                       >
-                        Play Act 1
+                        Play Act 1 & Act 2
                       </Link>
-                      {detailsButton('barn-road-chronicles', 'Play Act 1', 'Barn Road Chronicles: Act 1')}
+                      {detailsButton('barn-road-chronicles', 'Play Act 1 & Act 2', 'Barn Road Chronicles: Act 1 & Act 2')}
                     </div>
                   </div>
                 </article>
